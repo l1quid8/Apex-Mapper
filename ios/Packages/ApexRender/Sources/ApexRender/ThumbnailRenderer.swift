@@ -291,17 +291,34 @@ public final class ThumbnailRenderer: @unchecked Sendable {
         var videoTexturesBySlotID: [String: MTLTexture] = [:]
         var videoTexturesByInput: [VisualInput: MTLTexture] = [:]
         for batch in batches {
-            guard case .video(let name, let ext, _) = batch.source else { continue }
-            let input = slotInputsByID[batch.slotID] ?? VisualInput(kind: .video, name: name, ext: ext)
-            if let existing = videoTexturesByInput[input] {
-                videoTexturesBySlotID[batch.slotID] = existing
+            let input: VisualInput
+            let stillImage: CGImage?
+            switch batch.source {
+            case .video(let name, let ext, _):
+                input = slotInputsByID[batch.slotID] ?? VisualInput(kind: .video, name: name, ext: ext)
+                if let existing = videoTexturesByInput[input] {
+                    videoTexturesBySlotID[batch.slotID] = existing
+                    continue
+                }
+                stillImage = mediaStore.extractVideoStillFrame(
+                    for: input,
+                    atSeconds: Double(plan.elapsed),
+                    maximumSize: pixelSize
+                )
+            case .image(let name, let ext, _):
+                input = slotInputsByID[batch.slotID] ?? VisualInput(kind: .image, name: name, ext: ext)
+                if let existing = videoTexturesByInput[input] {
+                    videoTexturesBySlotID[batch.slotID] = existing
+                    continue
+                }
+                stillImage = mediaStore.loadImage(
+                    for: input,
+                    maxPixelSize: Int(max(pixelSize.width, pixelSize.height))
+                )
+            case .procedural:
                 continue
             }
-            if let stillImage = mediaStore.extractVideoStillFrame(
-                for: input,
-                atSeconds: Double(plan.elapsed),
-                maximumSize: pixelSize
-            ),
+            if let stillImage,
                let texture = makeTexture(from: stillImage) {
                 videoTexturesByInput[input] = texture
                 videoTexturesBySlotID[batch.slotID] = texture
@@ -358,49 +375,7 @@ public final class ThumbnailRenderer: @unchecked Sendable {
     }
 
     private func makeTexture(from cgImage: CGImage) -> MTLTexture? {
-        let width = cgImage.width
-        let height = cgImage.height
-        guard width > 0, height > 0 else { return nil }
-
-        let bytesPerRow = width * 4
-        var pixels = [UInt8](repeating: 0, count: bytesPerRow * height)
-        let colorSpace = CGColorSpaceCreateDeviceRGB()
-        let bitmapInfo = CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.premultipliedFirst.rawValue
-
-        let drew: Bool = pixels.withUnsafeMutableBytes { rawBuffer in
-            guard let baseAddress = rawBuffer.baseAddress,
-                  let context = CGContext(
-                    data: baseAddress,
-                    width: width,
-                    height: height,
-                    bitsPerComponent: 8,
-                    bytesPerRow: bytesPerRow,
-                    space: colorSpace,
-                    bitmapInfo: bitmapInfo
-                  ) else {
-                return false
-            }
-            context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
-            return true
-        }
-        guard drew else { return nil }
-
-        let desc = MTLTextureDescriptor.texture2DDescriptor(
-            pixelFormat: .bgra8Unorm,
-            width: width,
-            height: height,
-            mipmapped: false
-        )
-        desc.usage = [.shaderRead]
-        desc.storageMode = .shared
-        guard let texture = device.makeTexture(descriptor: desc) else { return nil }
-        texture.replace(
-            region: MTLRegionMake2D(0, 0, width, height),
-            mipmapLevel: 0,
-            withBytes: pixels,
-            bytesPerRow: bytesPerRow
-        )
-        return texture
+        StillImageTexture.make(from: cgImage, device: device)
     }
 
     private func makeCGImage(from texture: MTLTexture) -> CGImage? {

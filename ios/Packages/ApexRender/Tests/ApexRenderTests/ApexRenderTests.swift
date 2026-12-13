@@ -875,4 +875,15 @@ final class ApexRenderTests: XCTestCase {
         )
         return (pixel[0], pixel[1], pixel[2], pixel[3])
     }
+
+    func testImageInputsRenderThroughTheMediaTexturePath() {
+        let slot = VisualSlot(slotID: "img", name: "img", input: VisualInput(kind: .image, name: "wall", ext: "jpg"),
+                              cropRect: .unit, opacity: 1, selectedWarpIDs: [], maskWarpIDs: [], fxStack: [],
+                              fxCropSplitIndex: 0)
+        let batch = RenderSceneBuilder.buildSourcePreviewBatch(slot: slot)
+        XCTAssertEqual(batch.source, .image(name: "wall", ext: "jpg", fallback: .calibrationGrid))
+        XCTAssertTrue(batch.source.isMedia)
+        XCTAssertTrue(RenderVisualSource.video(name: "v", ext: "mp4", fallback: .calibrationGrid).isMedia)
+        XCTAssertFalse(RenderVisualSource.procedural(.aurora).isMedia)
+    }
 }

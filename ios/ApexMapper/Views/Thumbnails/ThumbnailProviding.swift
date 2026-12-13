@@ -5,12 +5,14 @@ import ApexCore
 import ApexMedia
 
 /// Content a still thumbnail can be produced for. Only real, renderable content is representable:
-/// starter shaders, local video files and whole mapping documents (presets or the current project).
+/// starter shaders, local video and image files and whole mapping documents (presets or the current project).
 enum ThumbnailSubject: Hashable, Sendable {
     /// One built-in procedural shader filling the frame.
     case shader(StarterShaderID)
     /// A still frame from a local video file (never a live player).
     case video(URL)
+    /// An imported still image in the media store.
+    case image(URL)
     /// A full mapping document composited through its quads, letterboxed to its projector aspect.
     case document(MappingDocument)
     case render(ThumbnailRequest)

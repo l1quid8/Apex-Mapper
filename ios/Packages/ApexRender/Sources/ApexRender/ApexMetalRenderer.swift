@@ -272,7 +272,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             elapsed: elapsed,
             waitsForVisualLibrary: false
         ) { [videoPool] batch in
-            guard case .video = batch.source else { return nil }
+            guard batch.source.isMedia else { return nil }
             return videoPool.texture(forSlotID: batch.slotID, hostTime: now)
         }
 
@@ -387,8 +387,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             if let externalTex = externalTextureForSlot?(batch) {
                 currentSource = externalTex
                 nextScratch = bufA
-            } else if case .video = batch.source {
-                // Leave the black clear (or the layer underneath) visible while video decodes.
+            } else if batch.source.isMedia {
+                // Leave the black clear (or the layer underneath) visible while media decodes or loads.
                 // A calibration pattern must never flash through on a timeline cut.
                 continue
             } else {

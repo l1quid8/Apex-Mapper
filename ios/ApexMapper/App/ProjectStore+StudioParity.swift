@@ -30,14 +30,14 @@ extension ProjectStore {
         missingMediaBannerDismissed = true
     }
 
-    /// Selects the first slot in the active scene that references a missing video file so the Visual Browser
+    /// Selects the first slot in the active scene that references a missing video or image file so the Visual Browser
     /// replaces the right slot. Returns `true` if a matching slot was found and selected.
     @discardableResult
     func selectFirstMissingMediaSlot() -> Bool {
         let missingKeys = Set(missingMediaInputs.map { "\($0.name)|\($0.ext ?? "")" })
         guard !missingKeys.isEmpty else { return false }
         if let idx = document.play.slots.firstIndex(where: { slot in
-            slot.input.kind == .video && missingKeys.contains("\(slot.input.name)|\(slot.input.ext ?? "")")
+            (slot.input.kind == .video || slot.input.kind == .image) && missingKeys.contains("\(slot.input.name)|\(slot.input.ext ?? "")")
         }) {
             selectSlot(at: idx)
             return true
