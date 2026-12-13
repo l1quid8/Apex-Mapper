@@ -29,8 +29,9 @@ IPA are Apple's and the developer's, not ours.
 - **The on-demand videos.** They live on Apple's CDN and are fetched by tag. The
   `.mapping.json` documents refer to them by name; `LazyLighting.ipa` does not contain
   them.
-- **The mapmap side.** The importer that consumes these presets is
-  `scripts/convert-lazylighting-project.py` in the mapmap repository.
+- **The mapmap side.** The importer that consumes these presets used to be
+  `scripts/convert-lazylighting-project.py` in the mapmap repository. It now lives
+  here, in this repository's `scripts/`, along with its tests.
 
 ## Re-extracting from scratch
 

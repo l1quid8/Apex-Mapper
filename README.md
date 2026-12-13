@@ -4,6 +4,9 @@ Home for the projector mapping application. Nothing in here is copied from
 Lazy Lighting's code: its own binaries are encrypted, and what was readable was
 its documents, resources and shaders. See `lazylighting/` for that record.
 
+Large binaries (the `.ipa`, the extracted app bundle) are in Git LFS, so clone
+with `git lfs install` in place or they come down as pointer files.
+
 ## Layout
 
 - `lazylighting/` — everything taken out of the Lazy Lighting `.ipa`: the app
