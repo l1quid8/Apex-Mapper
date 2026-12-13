@@ -49,8 +49,9 @@ struct RootEditorView: View {
         .fullScreenCover(isPresented: $showGallery) {
             GalleryView(store: store)
         }
-        .fullScreenCover(isPresented: $showBrowser) {
+        .sheet(isPresented: $showBrowser) {
             VisualBrowserView(store: store, adding: addingVisual)
+                .presentationDetents([.large])
         }
     }
 
@@ -83,8 +84,9 @@ struct RootEditorView: View {
     private var playHeader: some View {
         HStack(spacing: 4) {
             projectButton
-                .frame(maxWidth: 148)
+                .frame(maxWidth: 154)
             ShowSceneChipButton(store: store)
+                .frame(maxWidth: 108)
                 .layoutPriority(2)
             Spacer(minLength: 0)
             Button {
@@ -134,12 +136,15 @@ struct RootEditorView: View {
             showGallery = true
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "square.grid.2x2")
-                    .font(.system(size: 18, weight: .regular))
-                    .foregroundStyle(.white)
-                    .padding(.trailing, 8)
+                if !isPlay {
+                    Image(systemName: "square.grid.2x2")
+                        .font(.system(size: 18, weight: .regular))
+                        .foregroundStyle(.white)
+                        .padding(.trailing, 6)
+                }
                 Text(store.document.name)
                     .font(.system(size: 15, weight: .semibold))
+                    .minimumScaleFactor(0.78)
                     .foregroundStyle(ApexTheme.Palette.textPrimary)
                     .lineLimit(1)
                     .truncationMode(.tail)

@@ -55,7 +55,7 @@ enum ShowTimelineMath {
 
     /// A split is valid only when the playhead is strictly inside the clip (never on a boundary).
     static func canSplit(_ clip: TimelineClipModel, at ticks: Int64) -> Bool {
-        ticks > clip.startTicks && ticks < clip.startTicks + clip.durationTicks
+        ticks >= clip.startTicks + minimumClipTicks && ticks <= clip.startTicks + clip.durationTicks - minimumClipTicks
     }
 
     /// Recomputes contiguous start times in order (clips are back to back from zero).

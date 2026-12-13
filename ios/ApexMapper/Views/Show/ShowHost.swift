@@ -171,6 +171,9 @@ struct ShowHost: View {
                     VStack(spacing: 12) {
                         header
                         ShowPreviewStage(store: store).padding(.horizontal, 12)
+                        if geo.size.height > 605 {
+                            sceneTray
+                        }
                         Spacer(minLength: 0)
                         ShowTimelineHost(store: store, onOpenScene: onOpenScene)
                     }
@@ -183,6 +186,45 @@ struct ShowHost: View {
         } message: {
             Text(store.lastOperationError ?? "")
         }
+    }
+
+    private var sceneTray: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Add a scene to the timeline")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
+                .padding(.horizontal, 16)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 10) {
+                    ForEach(store.scenes, id: \.id) { scene in
+                        Button {
+                            if store.appendClip(sceneID: scene.id) != nil { store.enterTimelinePreview() }
+                        } label: {
+                            VStack(spacing: 6) {
+                                ThumbnailView(subject: .render(.scene(scene, mapping: store.document.mapping)),
+                                              renderSize: CGSize(width: 128, height: 72))
+                                    .frame(width: 116, height: 65)
+                                    .clipShape(RoundedRectangle(cornerRadius: 6))
+                                HStack(spacing: 4) {
+                                    Circle().fill(ShowSceneColor.color(ShowSceneColor.index(forHex: scene.color)))
+                                        .frame(width: 8, height: 8)
+                                    Text(scene.name).font(.caption).lineLimit(1)
+                                    Spacer(minLength: 2)
+                                    Image(systemName: "plus").font(.caption.bold())
+                                }
+                                .frame(width: 116)
+                            }
+                            .padding(6)
+                            .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 10))
+                        }
+                        .buttonStyle(ApexPressStyle())
+                        .accessibilityLabel("Append \(scene.name)")
+                    }
+                }
+                .padding(.horizontal, 12)
+            }
+        }
+        .frame(height: 132)
     }
 
     private var header: some View {

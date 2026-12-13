@@ -41,6 +41,29 @@ struct ShowTimelineView: View {
             Divider().overlay(ApexTheme.Palette.hairline)
             timelineScroller
             Divider().overlay(ApexTheme.Palette.hairline)
+            if let clip = selectedClip, let index = state.clips.firstIndex(where: { $0.id == clip.id }) {
+                HStack(spacing: 4) {
+                    iconButton("arrow.left", label: "Move clip earlier") { actions.moveClip(clip.id, index - 1) }
+                        .disabled(index == 0)
+                    iconButton("arrow.right", label: "Move clip later") { actions.moveClip(clip.id, index + 1) }
+                        .disabled(index + 1 >= state.clips.count)
+                    Spacer()
+                    iconButton("minus.circle", label: "Shorten by half a second") {
+                        actions.trimClip(clip.id, max(ShowTimelineMath.minimumClipTicks, clip.durationTicks - 300))
+                    }
+                    .disabled(clip.durationTicks <= ShowTimelineMath.minimumClipTicks)
+                    Text(ShowTime.timecode(clip.durationTicks))
+                        .font(ApexTheme.numberFont(14))
+                        .lineLimit(1)
+                        .accessibilityLabel("Clip duration")
+                    iconButton("plus.circle", label: "Extend by half a second") {
+                        actions.trimClip(clip.id, clip.durationTicks + 300)
+                    }
+                    Spacer()
+                    iconButton("xmark", label: "Deselect clip") { selectedClipID = nil }
+                }
+                .padding(.horizontal, 8)
+            }
             clipToolbar
         }
         .background(ApexTheme.Palette.panel)
@@ -48,6 +71,13 @@ struct ShowTimelineView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(errorMessage ?? "")
+        }
+        .onDisappear {
+            finishTrim()
+            if moveSession != nil {
+                moveSession = nil
+                actions.endTimelineEdit()
+            }
         }
         .onChange(of: trimActive) { _, active in if !active { finishTrim() } }
         .onChange(of: moveActive) { _, active in if !active { finishMove() } }
@@ -115,6 +145,7 @@ struct ShowTimelineView: View {
             let contentWidth = max(geo.size.width,
                                    ShowTimelineMath.x(forTicks: totalTicks, pointsPerSecond: pps,
                                                       leadingInset: leadingInset) + trailingPadding)
+            ScrollViewReader { proxy in
             ScrollView(.horizontal, showsIndicators: false) {
                 ZStack(alignment: .topLeading) {
                     VStack(spacing: 0) {
@@ -125,6 +156,13 @@ struct ShowTimelineView: View {
                 }
                 .frame(width: contentWidth, alignment: .leading)
             }
+            .onChange(of: state.transport.playheadTicks) { before, tick in
+                guard state.transport.isPlaying || tick == 0 else { return }
+                let page = max(1, ShowTime.ticks(Double(geo.size.width * 0.72 / pps)))
+                if tick == 0 || tick / page != before / page || tick < before {
+                    proxy.scrollTo("cursor", anchor: .init(x: 0.12, y: 0.5))
+                }
+            }
             .simultaneousGesture(
                 MagnifyGesture()
                     .updating($pinchScale) { value, scale, _ in scale = value.magnification }
@@ -132,6 +170,7 @@ struct ShowTimelineView: View {
                         pointsPerSecond = ShowTimelineMath.clampedZoom(pointsPerSecond * value.magnification)
                     }
             )
+            }
         }
         .frame(height: rulerHeight + trackHeight + ApexTheme.Space.m * 2)
     }
@@ -167,6 +206,7 @@ struct ShowTimelineView: View {
         .gesture(
             DragGesture(minimumDistance: 0)
                 .onChanged { value in
+                    if state.transport.isPlaying { actions.pause() }
                     actions.seek(ShowTimelineMath.ticks(forX: value.location.x, pointsPerSecond: pps,
                                                         leadingInset: leadingInset, totalTicks: totalTicks))
                 }
@@ -200,6 +240,7 @@ struct ShowTimelineView: View {
         }
         .frame(width: 12, height: rulerHeight + trackHeight + ApexTheme.Space.m * 2)
         .offset(x: x - 6)
+        .id("cursor")
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
@@ -209,7 +250,7 @@ struct ShowTimelineView: View {
     private func track(width: CGFloat) -> some View {
         ZStack(alignment: .topLeading) {
             if state.clips.isEmpty {
-                Text("Add a scene to the timeline from Scenes.")
+                Text("Tap Add clip to start your show.")
                     .font(.footnote)
                     .foregroundStyle(ApexTheme.Palette.textTertiary)
                     .frame(height: trackHeight)
@@ -247,7 +288,8 @@ struct ShowTimelineView: View {
                 .strokeBorder(isSelected ? Color.white : Color.black.opacity(0.35), lineWidth: isSelected ? 2 : 1)
             Text(scene?.name ?? "Missing scene")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(.black.opacity(0.8))
+                .foregroundStyle(.white)
+                .shadow(color: .black, radius: 1)
                 .lineLimit(1)
                 .padding(.horizontal, 6)
                 .padding(.trailing, isSelected ? 14 : 0)
@@ -259,7 +301,6 @@ struct ShowTimelineView: View {
         .scaleEffect(isMoving ? 1.04 : 1)
         .shadow(color: .black.opacity(isMoving ? 0.5 : 0), radius: 6)
         .zIndex(isMoving ? 2 : (isSelected ? 1 : 0))
-        .offset(x: x)
         .contentShape(Rectangle())
         .onTapGesture { selectedClipID = clip.id }
         .gesture(moveGesture(clip, index: index))
@@ -284,6 +325,9 @@ struct ShowTimelineView: View {
             if shorter != clip.durationTicks { editing { actions.trimClip(clip.id, shorter) } }
         }
         .accessibilityAction(named: "Split at playhead") { split(clip) }
+        // Move the hit region together with the block, including all its gestures.
+        .offset(x: x)
+        .id(clip.id)
     }
 
     private func trimHandle(_ clip: TimelineClipModel, width: CGFloat) -> some View {
@@ -298,7 +342,7 @@ struct ShowTimelineView: View {
             .frame(width: 22, height: ApexTheme.minTarget)
             // Widen the touch area past the visible edge to reach 44 pt.
             .contentShape(Rectangle().inset(by: -11))
-            .gesture(trimGesture(clip))
+             .highPriorityGesture(trimGesture(clip))
             .accessibilityHidden(true)
         }
         .frame(width: width)
@@ -401,7 +445,7 @@ struct ShowTimelineView: View {
                         .accessibilityHint("Edits to this scene currently change \(uses) clips. Gives this clip its own copy.")
                     }
                 } else {
-                    Text("Tap a clip to edit it. Long-press and drag to reorder.")
+                    Text("Tap to edit · Hold to reorder")
                         .font(.footnote)
                         .foregroundStyle(ApexTheme.Palette.textTertiary)
                         .padding(.horizontal, ApexTheme.Space.s)
