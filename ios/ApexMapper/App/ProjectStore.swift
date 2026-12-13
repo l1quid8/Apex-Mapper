@@ -159,12 +159,15 @@ final class ProjectStore: ObservableObject {
     }
 
     func duplicateSelectedQuad() {
-        guard let current = selectedWarp else { return }
+        guard let current = selectedWarp,
+              let shifted = QuadDuplicator.nudgedCopy(
+                  of: current.points,
+                  canvasRect: document.mapping.canvasRect
+              ) else {
+            return
+        }
         pushUndoSnapshot()
         let newID = UUID().uuidString
-        let shifted = current.points.map {
-            NormalizedPoint(x: min($0.x + 0.05, 0.98), y: min($0.y + 0.05, 0.98))
-        }
         let copy = WarpView(
             warpID: newID,
             kind: current.kind,
@@ -172,7 +175,8 @@ final class ProjectStore: ObservableObject {
             cornerRadius: current.cornerRadius,
             isSphere: current.isSphere,
             isVisible: true,
-            isSelected: true
+            isSelected: true,
+            extraFields: current.extraFields
         )
         document.mapping.warpViews.append(copy)
         if !document.play.slots.isEmpty {

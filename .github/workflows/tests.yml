@@ -15,3 +15,23 @@ jobs:
           python-version: '3.12'
       - name: Run the converter tests
         run: python3 tests/test_convert_lazylighting_project.py
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Run the package unit tests
+        run: |
+          swift test --package-path ios/Packages/ApexCore
+          swift test --package-path ios/Packages/ApexMedia
+          swift test --package-path ios/Packages/ApexRender
+
+      - name: Build the app for the simulator
+        run: |
+          cd ios
+          xcodegen generate
+          xcodebuild build -project ApexMapper.xcodeproj -scheme ApexMapper -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO

@@ -9,6 +9,10 @@ struct MappingCanvasView: View {
     @State private var activeDragBaseline: [NormalizedPoint]?
     @State private var isCornerDragging: Bool = false
 
+    /// Named canvas space so drag locations are measured from the canvas origin, not from the
+    /// handle view's own centre (a local-space drag jumps by half a handle on first touch).
+    private static let canvasSpace = "mappingCanvas"
+
     private let cornerLabels = ["TL", "TR", "BR", "BL"]
 
     var body: some View {
@@ -27,6 +31,7 @@ struct MappingCanvasView: View {
                     editorOverlay(in: size)
                 }
             }
+            .coordinateSpace(name: Self.canvasSpace)
             .contentShape(Rectangle())
             .onTapGesture { location in
                 guard store.editorMode == .mapping, size.width > 1, size.height > 1 else { return }
@@ -170,7 +175,7 @@ struct MappingCanvasView: View {
         .position(pos)
         .accessibilityLabel("Quad corner \(cornerLabels[cornerIndex])")
         .gesture(
-            DragGesture(minimumDistance: 0, coordinateSpace: .local)
+            DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.canvasSpace))
                 .onChanged { value in
                     if !isCornerDragging {
                         isCornerDragging = true
@@ -228,7 +233,7 @@ struct MappingCanvasView: View {
 
     private func hitTestWarp(at point: NormalizedPoint) -> String? {
         // Test front-to-back so overlapping quads select the top-most one
-        for warp in store.document.mapping.warpViews.reversed() {
+        for warp in store.document.mapping.warpViews.reversed() where warp.isVisible {
             if let h = HomographySolver.solve(quad: warp.points),
                let uv = HomographySolver.project(SIMD2<Float>(Float(point.x), Float(point.y)), using: h.quadToUnit),
                uv.x >= 0, uv.x <= 1, uv.y >= 0, uv.y <= 1 {
