@@ -97,6 +97,7 @@ final class ProjectStore: ObservableObject {
     }
 
     private var synchronizedVideos: [String: VisualInput]?
+    private var synchronizedImages: [String: VisualInput]?
     private var lastVideoInputs: Set<VisualInput> = []
 
     private var undoStack: [UndoSnapshot] = []
@@ -429,7 +430,7 @@ final class ProjectStore: ObservableObject {
         let references = videoSlots.reduce(into: [String: VisualInput]()) { $0[$1.slotID] = $1.input }
         var videosChanged = synchronizedVideos != references
         if videosChanged || scenes != previousScenes {
-            let allSlots = scenes.flatMap(\.slots).filter { $0.input.kind == .video }
+            let allSlots = scenes.flatMap(\.slots).filter { $0.input.kind == .video || $0.input.kind == .image }
             let inputs = Set(allSlots.map(\.input))
             if inputs != lastVideoInputs {
                 lastVideoInputs = inputs
@@ -442,6 +443,13 @@ final class ProjectStore: ObservableObject {
             }
         }
         synchronizedVideos = references
+
+        let imageSlots = nextPresentation.play.slots.filter { $0.input.kind == .image }
+        let imageReferences = imageSlots.reduce(into: [String: VisualInput]()) { $0[$1.slotID] = $1.input }
+        if synchronizedImages != imageReferences {
+            synchronizedImages = imageReferences
+            videoPool?.syncImages(slots: imageSlots)
+        }
 
         if isTimelinePreviewActive, let resolved = activeTimelinePosition {
             let effectivePlaying = isPlaying && !resolved.isHoldingLastFrame
@@ -813,6 +821,15 @@ final class ProjectStore: ObservableObject {
         if let data = try? JSONEncoder().encode(prefs) {
             UserDefaults.standard.set(data, forKey: preferencesKey)
         }
+    }
+
+    /// Re-checks every video and image file after media was deleted or replaced on disk, so the
+    /// missing-media banner and the renderers pick up the change.
+    func mediaFilesDidChange() {
+        lastVideoInputs = []
+        synchronizedVideos = nil
+        synchronizedImages = nil
+        refreshPresentationAndMedia(forceVideoSeek: false)
     }
 
     /// Resumes live-mode video slots when returning to the foreground without restarting a paused timeline.

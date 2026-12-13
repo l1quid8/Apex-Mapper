@@ -13,6 +13,10 @@ struct StudioThumbnails: ThumbnailProviding {
             request = .source(VisualInput(kind: .video,
                                           name: url.deletingPathExtension().lastPathComponent,
                                           ext: url.pathExtension))
+        case .image(let url):
+            request = .source(VisualInput(kind: .image,
+                                          name: url.deletingPathExtension().lastPathComponent,
+                                          ext: url.pathExtension.lowercased()))
         case .document(let document):
             request = .document(document)
         case .render(let value):

@@ -259,7 +259,7 @@ struct RootEditorView: View {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(ApexTheme.Palette.destructive)
-            Text("Missing video: \(names)")
+            Text("Missing media: \(names)")
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(ApexTheme.Palette.textPrimary)
                 .lineLimit(2)

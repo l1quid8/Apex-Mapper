@@ -30,14 +30,14 @@ extension ProjectStore {
         missingMediaBannerDismissed = true
     }
 
-    /// Selects the first slot in the active scene that references a missing video file so the Visual Browser
+    /// Selects the first slot in the active scene that references a missing video or image file so the Visual Browser
     /// replaces the right slot. Returns `true` if a matching slot was found and selected.
     @discardableResult
     func selectFirstMissingMediaSlot() -> Bool {
         let missingKeys = Set(missingMediaInputs.map { "\($0.name)|\($0.ext ?? "")" })
         guard !missingKeys.isEmpty else { return false }
         if let idx = document.play.slots.firstIndex(where: { slot in
-            slot.input.kind == .video && missingKeys.contains("\(slot.input.name)|\(slot.input.ext ?? "")")
+            (slot.input.kind == .video || slot.input.kind == .image) && missingKeys.contains("\(slot.input.name)|\(slot.input.ext ?? "")")
         }) {
             selectSlot(at: idx)
             return true
@@ -694,7 +694,16 @@ extension ProjectStore {
     func importMappingBackgroundImage(from url: URL) {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
-        if let data = try? Data(contentsOf: url), let image = UIImage(data: data) {
+        guard let data = try? Data(contentsOf: url) else {
+            lastOperationError = "Could not load selected image."
+            return
+        }
+        setMappingBackgroundImage(data: data)
+    }
+
+    /// Shared by the Files importer and the Photos picker.
+    func setMappingBackgroundImage(data: Data) {
+        if let image = UIImage(data: data) {
             mappingBackgroundImage = image
             statusMessage = "Loaded mapping background reference"
         } else {

@@ -147,13 +147,23 @@ public struct RenderFXStage: Equatable, Sendable {
 public enum RenderVisualSource: Equatable, Sendable {
     case procedural(StarterShaderID)
     case video(name: String, ext: String, fallback: StarterShaderID)
+    /// A still image from the media store, drawn through the same texture path as video.
+    case image(name: String, ext: String, fallback: StarterShaderID)
 
     public var fallbackShader: StarterShaderID {
         switch self {
         case .procedural(let shader):
             return shader
-        case .video(_, _, let fallback):
+        case .video(_, _, let fallback), .image(_, _, let fallback):
             return fallback
+        }
+    }
+
+    /// `true` for sources drawn from a media texture (video or image) rather than a procedural shader.
+    public var isMedia: Bool {
+        switch self {
+        case .procedural: return false
+        case .video, .image: return true
         }
     }
 }
@@ -304,7 +314,9 @@ public enum RenderSceneBuilder {
                 resolvedSource = .procedural(shader)
             case .videoAsset(let name, let ext):
                 resolvedSource = .video(name: name, ext: ext, fallback: .calibrationGrid)
-            case .imageAsset, .unresolved:
+            case .imageAsset(let name, let ext):
+                resolvedSource = .image(name: name, ext: (ext?.isEmpty == false) ? ext! : "jpg", fallback: .calibrationGrid)
+            case .unresolved:
                 resolvedSource = .procedural(.calibrationGrid)
             }
 
@@ -423,7 +435,9 @@ public enum RenderSceneBuilder {
             resolvedSource = .procedural(shader)
         case .videoAsset(let name, let ext):
             resolvedSource = .video(name: name, ext: ext, fallback: .calibrationGrid)
-        case .imageAsset, .unresolved:
+        case .imageAsset(let name, let ext):
+            resolvedSource = .image(name: name, ext: (ext?.isEmpty == false) ? ext! : "jpg", fallback: .calibrationGrid)
+        case .unresolved:
             resolvedSource = .procedural(.calibrationGrid)
         }
         let adjust = slot.adjustParams

@@ -573,4 +573,51 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(BrandFooter.versionText(info: ["CFBundleVersion": "56"]), "Build 56")
         XCTAssertEqual(BrandFooter.versionText(info: [:]), "Apex Mapper")
     }
+
+    func testPhotosImportCopiesMovieAndSetsBackgroundFromData() throws {
+        let source = FileManager.default.temporaryDirectory.appendingPathComponent("IMG_0001.MOV")
+        try Data([1, 2, 3]).write(to: source)
+        defer { try? FileManager.default.removeItem(at: source) }
+        let movie = PickedMovie(url: try PickedMovie.copyToTemporaryFolder(source))
+        XCTAssertEqual(movie.url.lastPathComponent, "IMG_0001.MOV")
+        XCTAssertEqual(try Data(contentsOf: movie.url), Data([1, 2, 3]))
+        movie.discard()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: movie.url.deletingLastPathComponent().path))
+
+        let store = freshStore()
+        let png = UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).pngData { $0.fill(CGRect(x: 0, y: 0, width: 4, height: 4)) }
+        store.setMappingBackgroundImage(data: png)
+        XCTAssertNotNil(store.mappingBackgroundImage)
+        store.clearMappingBackgroundImage()
+        store.setMappingBackgroundImage(data: Data([0]))
+        XCTAssertNil(store.mappingBackgroundImage)
+        XCTAssertEqual(store.lastOperationError, "Could not load selected image.")
+    }
+
+    func testImportedImagesShowInMediaAndCanBeDeleted() throws {
+        let store = freshStore()
+        let png = UIGraphicsImageRenderer(size: CGSize(width: 8, height: 4)).pngData { $0.fill(CGRect(x: 0, y: 0, width: 8, height: 4)) }
+        let input = try store.mediaStore.importImage(data: png, suggestedName: "Wall \(UUID().uuidString)")
+        let url = try XCTUnwrap(store.mediaStore.resolveImageURL(for: input))
+        defer { try? FileManager.default.removeItem(at: url) }
+
+        XCTAssertTrue(VisualBrowserView.isImage(url))
+        XCTAssertFalse(VisualBrowserView.isImage(URL(fileURLWithPath: "/x/clip.mov")))
+        XCTAssertTrue(VisualBrowserView.input(input, refersTo: url))
+        XCTAssertFalse(VisualBrowserView.input(VisualInput(kind: .shader, name: input.name), refersTo: url))
+        XCTAssertEqual(VisualBrowserItem(id: "m", title: "t", subtitle: "s", action: .localFile(url)).deletableURL, url)
+        XCTAssertNil(VisualBrowserItem(id: "d", title: "t", subtitle: "s", action: .demoLoop).deletableURL)
+        XCTAssertTrue(store.mediaStore.importedMedia().contains(url))
+
+        store.addSlot()
+        let slot = try XCTUnwrap(store.activeSlot)
+        XCTAssertTrue(store.setSlotInput(input, sceneID: store.activeSceneID, slotID: slot.slotID))
+        XCTAssertTrue(store.missingMediaInputs.isEmpty)
+
+        try store.mediaStore.deleteMedia(at: url)
+        store.mediaFilesDidChange()
+        XCTAssertEqual(store.missingMediaInputs, [input], "a deleted image in use shows the missing-media banner")
+        XCTAssertTrue(store.selectFirstMissingMediaSlot())
+        XCTAssertEqual(store.activeSlot?.slotID, slot.slotID)
+    }
 }

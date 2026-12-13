@@ -1,4 +1,5 @@
 import Foundation
+import ImageIO
 import Metal
 import QuartzCore
 import ApexCore
@@ -19,6 +20,13 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
     private var preloadedOrder: [String] = []
     private var _isPlaying: Bool = true
     private var _targetSeekSeconds: Double?
+
+    // Still images: one texture per file, shared by every slot that shows it. Loaded off the main thread.
+    private var imageURLBySlotID: [String: URL] = [:]
+    private var preloadedImageURLs: Set<URL> = []
+    private var imageTextureByURL: [URL: MTLTexture] = [:]
+    private var imageLoadsInFlight: Set<URL> = []
+    private let imageQueue = DispatchQueue(label: "apex.media.image-textures", qos: .userInitiated)
 
     public var isPlaying: Bool {
         stateLock.lock()
@@ -137,6 +145,13 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         }
 
         let safeTarget: Double? = targetSeconds.map { $0.isFinite ? max(0, $0) : 0 }
+        // Only the upcoming clip's images stay warm; older preloads are released.
+        let upcomingImages = Set(imageURLs(in: slots).values)
+        stateLock.lock()
+        preloadedImageURLs = upcomingImages
+        pruneImageTexturesLocked()
+        stateLock.unlock()
+        warmImages(upcomingImages)
 
         var desiredPreload: [(slotID: String, url: URL)] = []
         var seen: Set<String> = []
@@ -219,6 +234,8 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         preloadedProvidersBySlotID.removeAll()
         preloadedURLBySlotID.removeAll()
         preloadedOrder.removeAll()
+        preloadedImageURLs.removeAll()
+        pruneImageTexturesLocked()
         stateLock.unlock()
 
         for provider in all {
@@ -283,12 +300,90 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         mediaStore.missingVideoInputs(in: slots)
     }
 
-    /// Fetches the current Metal texture for a video slot, if decoded and ready.
+    /// Fetches the current Metal texture for a video or image slot, if decoded and ready.
     public func texture(forSlotID slotID: String, hostTime: CFTimeInterval = CACurrentMediaTime()) -> MTLTexture? {
         stateLock.lock()
         let provider = providersBySlotID[slotID]
+        let image = imageURLBySlotID[slotID].flatMap { imageTextureByURL[$0] }
         stateLock.unlock()
+        if let image { return image }
         return provider?.currentMetalTexture(for: hostTime)
+    }
+
+    /// Points each image slot at its file and loads any textures not yet on the GPU. Textures no longer
+    /// used by an active or preloaded slot are released. Call when the set of image slots changes.
+    public func syncImages(slots: [VisualSlot]) {
+        let desired = imageURLs(in: slots)
+        stateLock.lock()
+        imageURLBySlotID = desired
+        pruneImageTexturesLocked()
+        stateLock.unlock()
+        warmImages(Set(desired.values))
+    }
+
+    /// `true` once the image texture for `slotID` is ready to draw. Used by tests.
+    public func hasImageTexture(forSlotID slotID: String) -> Bool {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return imageURLBySlotID[slotID].flatMap { imageTextureByURL[$0] } != nil
+    }
+
+    /// Number of image textures currently held on the GPU.
+    public var imageTextureCount: Int {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return imageTextureByURL.count
+    }
+
+    private func imageURLs(in slots: [VisualSlot]) -> [String: URL] {
+        var result: [String: URL] = [:]
+        for slot in slots {
+            if let url = mediaStore.resolveImageURL(for: slot.input) {
+                result[slot.slotID] = url.standardizedFileURL
+            }
+        }
+        return result
+    }
+
+    /// Drops textures that no active or preloaded slot shows. Call with `stateLock` held.
+    private func pruneImageTexturesLocked() {
+        let keep = Set(imageURLBySlotID.values).union(preloadedImageURLs)
+        imageTextureByURL = imageTextureByURL.filter { keep.contains($0.key) }
+    }
+
+    private func warmImages(_ urls: Set<URL>) {
+        stateLock.lock()
+        let toLoad = urls.filter { imageTextureByURL[$0] == nil && !imageLoadsInFlight.contains($0) }
+        imageLoadsInFlight.formUnion(toLoad)
+        stateLock.unlock()
+
+        for url in toLoad {
+            imageQueue.async { [weak self] in
+                guard let self else { return }
+                let texture = Self.loadTexture(url: url, device: self.device)
+                self.stateLock.lock()
+                self.imageLoadsInFlight.remove(url)
+                let stillWanted = self.imageURLBySlotID.values.contains(url) || self.preloadedImageURLs.contains(url)
+                if let texture, stillWanted {
+                    self.imageTextureByURL[url] = texture
+                }
+                self.stateLock.unlock()
+            }
+        }
+    }
+
+    private static func loadTexture(url: URL, device: MTLDevice) -> MTLTexture? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: MediaAssetStore.maxImagePixelSize,
+            kCGImageSourceShouldCacheImmediately: true
+        ]
+        guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else {
+            return nil
+        }
+        return StillImageTexture.make(from: image, device: device)
     }
 
     /// Returns the number of active video slot players currently managed.
@@ -330,6 +425,9 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         preloadedProvidersBySlotID.removeAll()
         preloadedURLBySlotID.removeAll()
         preloadedOrder.removeAll()
+        imageURLBySlotID.removeAll()
+        preloadedImageURLs.removeAll()
+        imageTextureByURL.removeAll()
         stateLock.unlock()
 
         for provider in all {
