@@ -1,0 +1,367 @@
+{
+    "layers": [
+        {
+            "depth": 0,
+            "destination": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        1026.278,
+                        614.113
+                    ],
+                    [
+                        1083.661,
+                        612.914
+                    ],
+                    [
+                        1026.278,
+                        650.058
+                    ],
+                    [
+                        1082.953,
+                        646.864
+                    ]
+                ]
+            },
+            "id": 1,
+            "locked": false,
+            "opacity": 1.0,
+            "source": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        640,
+                        0
+                    ],
+                    [
+                        0,
+                        480
+                    ],
+                    [
+                        640,
+                        480
+                    ]
+                ]
+            },
+            "source_id": 2,
+            "type": "mapmap:texture-layer",
+            "visible": true
+        },
+        {
+            "depth": 1,
+            "destination": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        1007.86,
+                        610.518
+                    ],
+                    [
+                        1026.278,
+                        614.113
+                    ],
+                    [
+                        1007.86,
+                        646.464
+                    ],
+                    [
+                        1026.278,
+                        650.058
+                    ]
+                ]
+            },
+            "id": 2,
+            "locked": false,
+            "opacity": 1.0,
+            "source": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        640,
+                        0
+                    ],
+                    [
+                        0,
+                        480
+                    ],
+                    [
+                        640,
+                        480
+                    ]
+                ]
+            },
+            "source_id": 2,
+            "type": "mapmap:texture-layer",
+            "visible": true
+        },
+        {
+            "depth": 2,
+            "destination": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        867.59,
+                        412.413
+                    ],
+                    [
+                        883.177,
+                        412.413
+                    ],
+                    [
+                        839.962,
+                        434.78
+                    ],
+                    [
+                        926.39,
+                        446.363
+                    ]
+                ]
+            },
+            "id": 3,
+            "locked": false,
+            "opacity": 1.0,
+            "source": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        640,
+                        0
+                    ],
+                    [
+                        0,
+                        480
+                    ],
+                    [
+                        640,
+                        480
+                    ]
+                ]
+            },
+            "source_id": 2,
+            "type": "mapmap:texture-layer",
+            "visible": true
+        },
+        {
+            "depth": 3,
+            "destination": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        839.962,
+                        434.78
+                    ],
+                    [
+                        926.39,
+                        446.363
+                    ],
+                    [
+                        838.545,
+                        535.031
+                    ],
+                    [
+                        924.973,
+                        550.208
+                    ]
+                ]
+            },
+            "id": 4,
+            "locked": false,
+            "opacity": 1.0,
+            "source": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        640,
+                        0
+                    ],
+                    [
+                        0,
+                        480
+                    ],
+                    [
+                        640,
+                        480
+                    ]
+                ]
+            },
+            "source_id": 1,
+            "type": "mapmap:texture-layer",
+            "visible": true
+        },
+        {
+            "depth": 4,
+            "destination": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        791.08,
+                        526.643
+                    ],
+                    [
+                        924.973,
+                        550.208
+                    ],
+                    [
+                        784.704,
+                        638.477
+                    ],
+                    [
+                        922.848,
+                        667.632
+                    ]
+                ]
+            },
+            "id": 5,
+            "locked": false,
+            "opacity": 1.0,
+            "source": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        640,
+                        0
+                    ],
+                    [
+                        0,
+                        480
+                    ],
+                    [
+                        640,
+                        480
+                    ]
+                ]
+            },
+            "source_id": 1,
+            "type": "mapmap:texture-layer",
+            "visible": true
+        },
+        {
+            "depth": 5,
+            "destination": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        926.39,
+                        446.363
+                    ],
+                    [
+                        1135.379,
+                        440.372
+                    ],
+                    [
+                        922.848,
+                        667.632
+                    ],
+                    [
+                        1124.751,
+                        653.654
+                    ]
+                ]
+            },
+            "id": 6,
+            "locked": false,
+            "opacity": 1.0,
+            "source": {
+                "locked": false,
+                "n_columns": 2,
+                "n_rows": 2,
+                "type": "mapmap:mesh",
+                "vertices": [
+                    [
+                        0,
+                        0
+                    ],
+                    [
+                        640,
+                        0
+                    ],
+                    [
+                        0,
+                        480
+                    ],
+                    [
+                        640,
+                        480
+                    ]
+                ]
+            },
+            "source_id": 1,
+            "type": "mapmap:texture-layer",
+            "visible": true
+        }
+    ],
+    "output_resolution": {
+        "height": 1080,
+        "width": 1920
+    },
+    "sources": [
+        {
+            "id": 1,
+            "locked": false,
+            "opacity": 1,
+            "type": "mapmap:video",
+            "uri": "xmas-two-tone-dots-gifts-cozy-cranberry-14s-16x9.mp4"
+        },
+        {
+            "id": 2,
+            "locked": false,
+            "opacity": 1,
+            "type": "mapmap:video",
+            "uri": "xmas-candy-cane-stripes-6s-1080p.mp4"
+        }
+    ],
+    "version": "1.0.0-beta.2"
+}

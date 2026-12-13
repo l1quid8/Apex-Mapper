@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Palautettu
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Palautus epäonnistui
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Ostoksesi on palautettu.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Kiitos
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Ostosta ei voitu viimeistellä. Yritä uudelleen.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Palautettasi ei voitu lähettää. Tarkista internetyhteys ja yritä uudelleen.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Palautetta ei lähetetty
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Palautteesi on lähetetty.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Osto epäonnistui
+Alert.strings::ALERT_NETWORK_TITLE	Ei verkkoyhteyttä
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Ostoksia ei voitu palauttaa. Yritä uudelleen.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Tarkista verkkoyhteys ja yritä uudelleen.
+Audio.strings::AUDIO_ROTATION	Kierto
+Audio.strings::GENERATOR_INFO_TRIGGER	Mikä sen laukaisee. Kun käytössä on Ääni, se laukeaa aina, kun valittu taajuusalue — tai Äänenvoimakkuus-valinnalla kokonaistaso — nousee mittarin viivan yli; vedä liukusäädintä asettaaksesi viivan kohdan. Kun käytössä on MIDI, sen laukaisee nuotti: mikä tahansa nuotti tai tietty nuotti, jonka valitset tai opetat painamalla ohjaimesi kosketinta. Tämä liipaisu on generaattorin oma; se ei käytä Ääni-näkymän asetuksia.
+Audio.strings::AUDIO_MIN	Min.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Tallennettu: kan. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Kan. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Jokainen liipaisu toistaa koko muodon alusta loppuun, oli isku tai painallus kuinka lyhyt tahansa. Luonteva valinta biitteihin.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Jaa tämä laite Bluetoothin kautta, jotta lähellä olevat laitteet löytävät sen.
+Audio.strings::AUDIO_BASS	Basso
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Pankin %@ tulot
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Pankin %@ parametrit
+Audio.strings::AUDIO_MIDI_LEARN	MIDI-oppiminen
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Nuotti %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Taajuusalueen asetukset on koottu yhden Asetukset-rivin alle, jossa lukee ”Auto”, kun kaikki asetukset käyttävät alueen sisäänrakennettuja arvoja. Avaa asetukset napauttamalla riviä: jokainen näyttää nykyisen arvonsa ja vieressään Auto-painikkeen. Napauta painiketta (tai riviä), niin otat asetuksen omaan hallintaasi ja sen liukusäädin avautuu. Napauta painiketta uudelleen, niin asetus palaa Auto-tilaan. Rivillä lukee ”Mukautettu”, kun jokin asetus on omassa hallinnassasi. Portin kohdalla Auto myös seuraa musiikkia jatkuvasti ja sijoittaa porttipisteen alueen pohjatason ja huippujen väliin, jotta alue laukeaa biitin tahdissa kappaleen muuttuessakin ja piste pysyy paikallaan biitittömissä kohdissa.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Nuotti: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Seuranta %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Kuinka kauan taajuusalueelta kestää nousta huippuunsa laukeamisen jälkeen. Lyhyt aika reagoi napakasti biittiin, pidempi nousee pehmeästi.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Jako %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Taajuus %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Nuotti %ld
+Audio.strings::AUDIO_DISTANCE	Etäisyys
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Kuinka paljon taajuusalue pysyy ylhäällä iskujen välillä. Pitotaso seuraa alueen omaa tasoa: tasainen bassolinja pitää visualisoinnin osittain ylhäällä, ja bassorummun iskut nousevat silti sen päältä 100:aan, kun taas jakso ilman bassoa antaa sen laskea nollaan. Arvolla 0 alue reagoi vain iskuihin.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Jokaisen taajuusalueen keskitaajuus on spektrissä sen viivan alla oleva kahva — siirrä aluetta vetämällä kahvaa sivuttain. Basso, Keskialue ja Diskantti liikkuvat kukin omalla alueellaan.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Säädin %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth-MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Kuinka kauan taajuusalueelta kestää laskea takaisin iskun jälkeen. Lyhyt aika on napakka, pidempi hiipuu hitaasti.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Vahvistaa mikrofonin signaalia. Koko spektri skaalautuu vahvistuksen mukana, mutta porttipisteet pysyvät paikallaan. Kun Auto on päällä (oletus), vahvistus seuraa musiikkia itsestään: se pienenee nopeasti äänen voimistuessa, kasvaa hitaasti hiljaisemmissa kohdissa eikä koskaan kasva hiljaisuudessa. Jos haluat säätää vahvistusta käsin, poista Auto käytöstä napauttamalla sitä — nosta vahvistusta, jos palkit tuskin liikkuvat, ja laske sitä, jos kaikki on jatkuvasti ylhäällä.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Liitä MIDI-ohjain USB:llä ja käytä sitä heti ilman käyttöönottoa.
+Audio.strings::AUDIO_MAX	Maks.
+Audio.strings::AUDIO_CLEAR	Tyhjennä
+Audio.strings::GENERATOR_INFO_GATE	Muoto seuraa liipaisua: se nousee, asettuu pitotasolle ja pysyy siinä niin kauan kuin ääni pysyy viivan yläpuolella tai kosketin painettuna, ja laskee sitten, kun liipaisu päättyy.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Tee MIDI-laite näkyväksi
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Etsi paikallisessa MIDI-verkossa käytettävissä olevia laitteita.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Toistaa parametrille kiinteän muodon jokaisella liipaisulla sen sijaan, että seuraisi suoraan äänitasoa. Jokaisella parametrilla on oma generaattorinsa, joten yhden parametrin hidas paisuminen voi elää rinnakkain toisen terävän nykäyksen kanssa.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Ohjattu määritys — Pankki %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Kuinka paljon kunkin iskun voimakkuus vaikuttaa taajuusalueen huippuun. Arvolla 0 jokainen isku nousee 100:aan asti. Kun nostat arvoa, huippu seuraa iskua: alueen viimeaikaisten iskujen veroinen isku jää hieman alle 100:n, selvästi voimakkaampi — korostus tai dropin ensimmäiset bassorummun iskut — yltää 100:aan ja hiljaisemmat iskut jäävät alemmas. Taajuusalue oppii muutaman iskun aikana uudelleen, mikä lasketaan kovaksi, joten hiljaisempi jakso nousee hetken kuluttua taas ylemmäs.
+Audio.strings::AUDIO_LEARN_HELP	Käytä oppimista tai syötä kanava ja CC käsin.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Liikuta tulon %ld säädintä
+Audio.strings::AUDIO_SETUP_MIDI	MIDI-asetukset
+Audio.strings::GENERATOR_INFO_ATTACK	Aika liipaisusta muodon huippuun.
+Audio.strings::GENERATOR_INFO_RELEASE	Aika, jossa taso laskee nollaan liipaisun päätyttyä. Vain Portti-tilassa.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Tulo %ld
+Audio.strings::AUDIO_MIDDLE	Keskialue
+Audio.strings::AUDIO_VERTICAL	Pystysuunta
+Audio.strings::AUDIO_TREBLE	Diskantti
+Audio.strings::GENERATOR_INFO_SUSTAIN	Taso, jolla muoto pysyy, kun liipaisu on vielä päällä. Vain Portti-tilassa.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Kan. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Liikuta parametrin %ld säädintä
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Ääni • %@
+Audio.strings::AUDIO_HAND_TRACKING	Käsien seuranta
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Nuotti %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Tallennettu: kan. %ld • nuotti %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Tämän taajuusalueen liipaisukorkeus eli piste sen viivalla. Kun alueen signaali nousee pisteen yläpuolelle, alue nousee arvoon 100, ja kun signaali laskee pisteen alle, alue palaa arvoon 0. Piste on täytetty niin kauan kuin alue on liipaistu.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Aika, jossa taso laskee huipusta pitotasolle. Kertalaukaisussa pitotasoa ei ole, joten se on aika, jossa taso laskee takaisin nollaan asti.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Kan. %ld • Nuotti %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Alue
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Kan. %ld Nuotti %ld
+Audio.strings::AUDIO_TOTAL	Kokonaisuus
+Audio.strings::AUDIO_AUDIO	Ääni
+Audio.strings::AUDIO_ENABLE_MIC	Ota mikrofoni käyttöön
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Etsi MIDI-laite
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Kaista %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Odotetaan signaalia… liikuta nuppia tai liukusäädintä
+Home.strings::HOME_ADVENT_REMINDER_BODY	Avaa se, niin saat päivän jouluvisuaalin käyttöösi. Saat pitää sen.
+Home.strings::HOME_SORT_ALPHABETICAL	Aakkosjärjestys
+Home.strings::HOME_CATEGORY_ALL	Poiminnat
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Voit avata päivän lahjan!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Havaittu: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Syötä television IP-osoite, joka näkyy kohdassa ”Manual Connection”.
+Home.strings::HOME_NEW_MAPPING	Uusi projekti
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Marjojen viivat
+Home.strings::HOME_CONNECT_WIRED	Kaapeli
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Tätä projektia ei voi palauttaa.
+Home.strings::HOME_IDEA_COZY_CABIN	Kotoisa mökki
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	AirPlay: avaa Ohjauskeskus, napauta Näytön peilaus ja sitten Lopeta peilaus. Jos käytät kaapelia, irrota sovitin.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Retroajo
+Home.strings::HOME_STEP_ONE	Vaihe 1
+Home.strings::CAST_STARTED_MESSAGE	Suoratoisto projektorin Lazy Lighting Link -sovellukseen on käynnissä.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Huurteiset kellot
+Home.strings::HOME_FULL_DOCUMENTATION	Koko ohjeistus
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Mitattuja ruutuja varjostinta kohti lämmittelyn jälkeen: %d, tarkkuus %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Hanki Lazy Lighting Pro ja avaa kaikki lahjat heti
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Avaamasi lahjat pysyvät ilmaisina %@ asti – tai pysyvästi, jos sinulla on Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Avautuu %@ päästä
+Home.strings::HOME_TEMPLATES	Aloita mallipohjasta
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Anna televisiossa näkyvä nelinumeroinen PIN-koodi.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Keskiyön kuvio
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Suoratoista projektorin kuva Lazy Lighting Linkiin
+Home.strings::HOME_SAVED_SESSIONS	Tallennetut istunnot
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Kurpitsahehku
+Home.strings::HOME_ADVENT_REMINDERS	Lahjamuistutukset
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Saa ilmoitus päivittäisistä lahjoista
+Home.strings::HOME_THIS_SESSION	Tämä istunto
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Enint. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Luo projisointi
+Home.strings::HOME_FREE_SLOT_REPLACE	Aloita uusi projekti
+Home.strings::HOME_PROJECTS	Projektit
+Home.strings::HOME_SECTION_PROJECTOR	Projektori
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Yhdistetty
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Valmis • Varjostimia: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Kummitusikkuna
+Home.strings::HOME_PROJECT_BADGE	Muotoja: %d · Visuaaleja: %d
+Home.strings::HOME_OPEN_WARNING	Nykyisen projisoinnin muutoksia ei tallenneta. Jatketaanko?
+Home.strings::HOME_PROJECTOR_OUTPUT	Ulostulo
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Avaa ”%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	Juhlapäivät
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Vilkuttava lumiukko -neule
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Minulla ei ole projektoria
+Home.strings::EXTERNAL_DISPLAY_TITLE	Ulkoinen näyttö
+Home.strings::HOME_RENAME_TAKEN	Tämänniminen projekti on jo olemassa.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Uusi projekti
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Tulossa pian
+Home.strings::HOME_FREE_SLOT_GET_PRO	Hanki Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Haluatko varmasti korvata tämän tallennustiedoston?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Metsän viivat
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Ilmaisilla tileillä on yksi projekti. Uuden aloittaminen poistaa projektin “%@” pysyvästi.
+Home.strings::HOME_GALLERY_COMING_SOON	Tulossa pian
+Home.strings::HOME_SHADER_AUDIT_TITLE	Varjostinten tarkistus
+Home.strings::HOME_CREATE_BLANK_PROJECT	Aloita tyhjästä
+Home.strings::HOME_START_NEW_MAPPING	Uusi tyhjä projekti
+Home.strings::HOME_TEMPLATE_CUBE	Kuutio
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Ei vielä tuloksia
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU-odotus
+Home.strings::HOME_ADVENT_REVEAL_DONE	Valmis
+Home.strings::HOME_FREE_SLOT_GO_PRO	Rajattomasti projekteja
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Tarkistetaan %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Havulahjat
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Salli ilmoitukset
+Home.strings::HOME_FREE_SLOT_START_TITLE	Aloitetaanko uusi projekti?
+Home.strings::HOME_LOAD_PROJECT	Lataa projekti
+Home.strings::HOME_ADVENT_INTRO_TITLE	Avaa joka päivä ilmainen jouluvisuaali!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Pohjoismainen kirjoneule
+Home.strings::HOME_IDEA_FREE	ILMAINEN
+Home.strings::HOME_IDEA_USE	Käytä
+Home.strings::HOME_RESTORE_SESSION	Palauta edellinen istunto
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Päivä %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Rytmikuutio
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projektori yhdistetty
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Tapahtuma päättyy %@ päästä
+Home.strings::HOME_CONNECT_PROJECTOR	Yhdistä projektori
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Keskim. %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Ei nyt
+Home.strings::HOME_QUICK_START_GUIDE	Pikaopas
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Viimeinen joulukalenterilahjasi odottaa. Avaa se, niin saat päivän jouluvisuaalin käyttöösi.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld lahjapäivää
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Seuraavaan lahjaan
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link tai AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Ilmaisilla tileillä on yksi projekti. Uuden aloittaminen siirtää projektin “%@” Roskakoriin.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Paras laatu, vakaa ja viiveetön
+Home.strings::HOME_CATEGORY_CUTE	Söpö
+Home.strings::HOME_PROJECTOR_LAG_TIP	Jos huomaat viivettä, kokeile mieluummin kaapeliyhteyttä.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Bassopulssiseinä
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Pingviinibileet-neule
+Home.strings::HOME_CONNECT_WIRELESS	Langaton
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Kuplajuhlat
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Hoh hoh hoh -neule
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Joulukalenterilahjasi on täällä 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Yhteys
+Home.strings::HOME_DUPLICATE	Monista
+Home.strings::HOME_PROJECT_NAME_BASE	Projekti
+Home.strings::HOME_IDEA_NEON_HORIZON	Neonhorisontti
+Home.strings::HOME_RENAME_TITLE	Nimeä projekti uudelleen
+Home.strings::HOME_ADVENT_OPEN	Avaa
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Kaikki lahjat avattu!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Mittaa jokaisen varjostimen renderöintiaika
+Home.strings::HOME_FILTER_ALL	Kaikki
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Salvianvihreät kellot ja kuuset
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Karpalolahjat
+Home.strings::HOME_SAVE_PROJECT	Tallenna projekti
+Home.strings::HOME_AUTOSAVED	Tallennettu automaattisesti
+Home.strings::HOME_ADVENT_OPEN_ALL	Avaa kaikki
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Lumiukkokuvio
+Home.strings::HOME_CONTINUE	Jatka
+Home.strings::HOME_IDEAS_ZONE	Aloita ideasta
+Home.strings::HOME_SAVED_PROJECTS	Tallennetut projektit
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Piparminttukuvio
+Home.strings::SHADER_AUDIT_FAILED_ROW	Epäonnistui
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projektoria ei ole yhdistetty
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Ilmaisversiossa voi olla vain yksi aktiivinen projekti.\n“%@” poistetaan.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Visuaali avattu!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Tallennettu automaattisesti · %@
+Home.strings::HOME_TAB_IDEAS	Ideat
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Joulupukin reki
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Vedä irronnut kulma paikalleen.
+Home.strings::HOME_SECTION_DESIGNS	Suunnitelmat
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Pastellivirtaus
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Havujen viivat
+Home.strings::HOME_SECTION_GET_STARTED	Aloita
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Hyvää joulua! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Avaa lahja napauttamalla sitä
+Home.strings::HOME_SORT_LAST_EDITED	Viimeksi muokattu
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Katkaise Lazy Lighting Link- tai AirPlay-yhteys
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld visuaalia avattu!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Valospiraalikuusi
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Luontipäivä
+Home.strings::CAST_STARTED_TITLE	Yhteys muodostettu
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Projisointi
+Home.strings::HOME_END_CONNECTION	Katkaise yhteys
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Hehkuvat kuuset -neule
+Home.strings::HOME_MY_PROJECTS	Omat projektit
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Valmiit projektit tulevat myöhemmässä päivityksessä. Tämä on esikatselu.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Ikkunavalot
+Home.strings::HOME_WIRELESS_CONNECTION	Langaton yhteys
+Home.strings::CAST_STOPPED_TITLE	Langaton lähetys lopetettu
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Havukuvio
+Home.strings::HOME_ADVENT_CARD_TODAY	Päivän lahja odottaa avaamista
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Ei yhteyttä
+Home.strings::HOME_LAST_SESSION	Viimeisin istunto
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Kuusikuvio
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Keskiyön viivat
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Hiljainen lumisade
+Home.strings::CAST_FAILED_TITLE	Langaton lähetys epäonnistui
+Home.strings::HOME_TEMPLATE_CIRCLE	Ympyrä
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Piparkakkuparaati
+Home.strings::HOME_TEMPLATE_SQUARE	Neliö
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Esittely
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Lahjakuvio
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Näytteitä: %d • Ajanmittaus: %@
+Home.strings::HOME_GALLERY	Lazy Lighting -galleria
+Home.strings::HOME_DESIGNS_EMPTY	Uusin projektisi näkyy tässä.
+Home.strings::HOME_FREE_SLOT_TITLE	Korvataanko projektisi?
+Home.strings::HOME_RESUME	Jatka
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Karkkikeppikuja-neule
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Avaamasi lahjat pysyvät ilmaisina %@ asti.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Yhdistä langattomasti
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Karkkikeppiraidat
+Home.strings::HOME_PRESET_LOAD_FAILED	Tämän mallin lataaminen epäonnistui
+Home.strings::HOME_ADVENT_INTRO_OK	Selvä
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting ohjaa valitun älyvalon väriä ja kirkkautta HomeKitin avulla.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting käyttää kameraa muotojen tunnistamiseen, live-kameravisuaalien näyttämiseen, liikkeen seurantaan ja laiteparikoodien skannaamiseen.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting lähettää videota laitteidesi ja TV-vastaanottimesi välillä lähiverkkosi kautta.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Käyttää Bluetoothia MIDI-laitteisiin yhdistämiseen
+InfoPlist.strings::NSUserTrackingUsageDescription	Seurannan avulla selvitämme, miten käyttäjät löysivät sovelluksemme
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting tallentaa viedyt kuvat ja videot kamerarullaasi.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting käyttää mikrofonia, jotta visuaalisi voivat reagoida musiikkiin ja ääneen.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Liitä projektori tai ulkoinen näyttö ennen AprilTag-seurannan aloittamista.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Valitse muokattava muoto
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Pääkohde löytyi. Napauta Valmis tai valitse Muodot piirtääksesi ääriviivat käsin.
+Mapping.strings::MAPPING_SHAPE_BOX	Laatikko
+Mapping.strings::MAPPING_DUPLICATE	Monista
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Ympyrä
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Mäppäystausta
+Mapping.strings::MAPPING_SHAPE_SQUARE	Neliö
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Tallenna kamerarullaan
+Mapping.strings::MAPPING_RESET	Nollaa
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Monipisteistä muotoa ei voi taivuttaa. Jatka palauttamalla muoto nelikulmioksi.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Kuva
+Mapping.strings::Allow camera access to detect shapes with the camera.	Salli kameran käyttö, jotta voit tunnistaa muotoja kameralla.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normaali
+Mapping.strings::MAPPING_HIDE	Piilota
+Mapping.strings::MAPPING_SHAPE_CUBE	Kuutio
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Näillä asetuksilla syvyysaluetta ei jää jäljelle. Pienennä sisennystä tai säädä rajoja.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Lisää toinen ankkuri
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Selkeät
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Valitse kuvalähde.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Valitse kuva. Tunnistetut suorakulmiot rajataan mustalla.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Etsitään pääkohdetta...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Pysty, vasen
+Mapping.strings::MAPPING_TAB	Mäppäys
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Tarkkuus
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Suorakulmioiden tunnistusvirhe: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Mallin vienti epäonnistui
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Piirrä suurempi ääriviiva
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Lukittu
+Mapping.strings::MAPPING_CONTOUR_MODE	Tila
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Piirrä yhtenäinen ääriviiva
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Pysty, oikea
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Ei liitettävää kuvaa
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Oikea
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Siisti
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Kohdistus
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Napauta muotoa
+Mapping.strings::Import from Photos	Tuo Kuvat-apista
+Mapping.strings::MAPPING_TUT_4_BODY	Liitä ääni, MIDI ja liike mihin tahansa parametriin, niin valosi liikkuu rytmissä.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Poimi
+Mapping.strings::MAPPING_CURVE	Kaari
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision-irrotus
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Peittävyys
+Mapping.strings::Allow camera access for April Tag Tracking.	Salli kameran käyttö AprilTag-seurantaa varten.
+Mapping.strings::Camera	Kamera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Peilaa vaakaan
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Yritä tallentaa tai jakaa malli uudelleen.
+Mapping.strings::MAPPING_WIDTH	Leveys
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Palauta monikulmioksi
+Mapping.strings::MAPPING_SPHERE	Pallo
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Kun mäppäys on valmis, lisää visuaalista sisältöä Toisto-tilassa.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normaali
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Analysoidaan kuvaa…
+Mapping.strings::MAPPING_NEW_SHAPE	Uusi muoto
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Tarttuminen käytössä
+Mapping.strings::Mini-map Thumbnails	Minikartan pikkukuvat
+Mapping.strings::MAPPING_EDIT	Muokkaa
+Mapping.strings::MAPPING_RADIUS	Pyöristetty
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Palautetaanko monikulmioksi?
+Mapping.strings::MAPPING_DEPTH	Syvyys
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Löytyneitä muotoja: %1$d. Valitse ne painikkeilla ja napauta Valmis.
+Mapping.strings::MAPPING_HEIGHT	Korkeus
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Läpinäkyvä PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Pieni
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Poista valittu muoto
+Mapping.strings::MAPPING_FLIP	Peilaa
+Mapping.strings::MAPPING_CUBE_SIZE	Koko
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Salli kuvakirjaston käyttö Asetuksissa, jotta malli voidaan tallentaa. Voit myös viedä sen Jaa-toiminnolla.
+Mapping.strings::MAPPING_BEND_COACH	Lisää taivutus napauttamalla muodon reunaa
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Säädä
+Mapping.strings::MAPPING_EDGE_HANDLES	Reunakahvat
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Ääriviiva
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automaattisesti
+Mapping.strings::MAPPING_DEPTH_CURVE	Syvyyskäyrä
+Mapping.strings::MAPPING_DEPTH_INSET	Reunan sisennys
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Korvataanko mäppäystausta?
+Mapping.strings::MAPPING_CUBE_TITLE	3D-kuutio
+Mapping.strings::MAPPING_SNAP_CORNERS	Tartu kulmiin
+Mapping.strings::MAPPING_TUT_4_TITLE	Reagoi musiikkiin
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Kaarevaan muotoon ei voi lisätä pisteitä. Jatka palauttamalla muoto nelikulmioksi.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Valitse toinen muoto
+Mapping.strings::MAPPING_ANCHOR_COUNT	Ankkurit: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Lisää kuvia ja tehosteita
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Analysoi uudelleen
+Mapping.strings::April Tag Tracking	AprilTag-seuranta
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Luo viitekuva heijastuksen kohdistamiseen.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Vaaka
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Kulmapisteen koko
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Valittuja: %d. Lisää napauttamalla.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Pääkohteen maskia ei voitu luoda.
+Mapping.strings::MAPPING_TUT_2_TITLE	Luo ja sovita muotoja
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Näytä reuna
+Mapping.strings::MAPPING_CONTOUR_FAST	Nopea
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Mapping-malli
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Ota heijastuksesta kuva ja käytä sitä mäppäystaustana.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Yleiset asetukset
+Mapping.strings::MAPPING_TUT_3_BODY	Täytä muodot reaaliaikaisilla varjostimilla, videoilla ja tehosteilla Toisto-tilassa.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Tarkka
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Älä näytä uudelleen
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Kaukana → Lähellä. Tee yksi pehmeä kaari vetämällä käyrää tai sen kahvaa.
+Mapping.strings::Allow camera access to capture a mapping background.	Salli kameran käyttö, jotta voit kuvata mäppäystaustan.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Liitä leikepöydältä
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Ensimmäisellä käyttökerralla ladataan syvyysmalli (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Muokkaa sisältöä
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Mapping-mallin esikatselu
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Suuri
+Mapping.strings::MAPPING_DEPTH_PHOTO	Valokuva
+Mapping.strings::MAPPING_RECTANGLE_NONE	Suorakulmioita ei löytynyt.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Tunnistetaan muotoa...
+Mapping.strings::MAPPING_TUT_1_TITLE	Heijasta mille tahansa
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Avaa Asetukset
+Mapping.strings::MAPPING_UNHIDE	Näytä
+Mapping.strings::MAPPING_ANCHOR_POINT	Ankkuripiste
+Mapping.strings::MASK	MASKI
+Mapping.strings::MAPPING_BEND	Taivuta
+Mapping.strings::MAPPING_POINT	Lisää piste
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Tunnistetaan suorakulmioita…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Tuo kuva, jossa on läpinäkyvä tausta
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Vedä kulmat pinnan reunoille
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Siirrä ankkuria %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Älykäs muodontunnistus
+Mapping.strings::MAPPING_CONTOUR_FINE	Hieno
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analyysi aikakatkaistiin. Kokeile yksinkertaisempaa kuvaa.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Esikatselu
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Poista ankkuri %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Lisää muoto
+Mapping.strings::MAPPING_PERSPECTIVE	Perspektiivi
+Mapping.strings::MAPPING_ROTATE	Kierrä
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Avaa kuvagalleria
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Lisää läpinäkyvä kuva
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Projektorin suunta
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Raja %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Valokuvatausta
+Mapping.strings::MAPPING_TUT_COACH_ADD	Lisää ensimmäinen muoto napauttamalla +
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Pääkohde
+Mapping.strings::MAPPING_EDGES	Reunat
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Shakkiruudukko
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Virheellinen kuva
+Mapping.strings::MAPPING_EXPORT_SAVED	Tallennettu kamerarullaan
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Valitse PNG-kuva, jossa on läpinäkyvä tausta.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Tunnistettuja suorakulmioita: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Muokkaa syvyyttä
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Salli tallennus Kuviin
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Korvaa
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Peruttu.
+Mapping.strings::MAPPING_TUT_SKIP	Ohita opastus
+Mapping.strings::4 (Square)	4 (neliö)
+Mapping.strings::MAPPING_TRANSFORM	Muunna
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Lukitse yksityiskohta napauttamalla sitä kuvassa. Peru napauttamalla Ankkuripiste uudelleen.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Vasen
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Pääkohdetta ei löytynyt.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Pysty
+Mapping.strings::MAPPING_TUT_2_BODY	Lisää neliöitä, ympyröitä, kuutioita ja tekstiä. Vedä kulmat esineen reunoille.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Tästä ei löytynyt muotoa. Napauta uudelleen.
+Mapping.strings::MAPPING_EXPORT_SHARE	Jaa
+Mapping.strings::MAPPING_RETURN_HOME	Aloitusnäyttöön
+Mapping.strings::MAPPING_TUT_CONTINUE	Aloita luominen
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Ylösalaisin
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Keskikoko
+Mapping.strings::MAPPING_EXPORT_SAVING	Tallennetaan…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Analysoidaan muotoja...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Käytä valokuvaa taustan viitekuvana.
+Mapping.strings::MAPPING_SHOW_VISUAL	Näytä sisältö
+Mapping.strings::Corners	Kulmat
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Malli
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Oletus
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Selkeitä muotoja ei löytynyt. Pienennä Vähimmäiskokoa, aseta Kohdistus arvoon Kaikki tai käytä Pääkohdetta.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Napauta muotoa, jonka haluat poimia.
+Mapping.strings::MAPPING_TUT_NEXT	Seuraava
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Vaihtaa Rajauksen, Syvyyden ja Viivojen välillä.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Siirrä ankkuria
+Mapping.strings::MAPPING_DELETE	Poista
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Valitse, miten haluat käyttää kuvaa Mäppäys-tilassa.
+Mapping.strings::MAPPING_SHAPE_TEXT	Teksti
+Mapping.strings::Use Template Image	Käytä mallikuvaa
+Mapping.strings::MAPPING_ROUND_CORNER	Pyöristä kulma
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Monikulmioilla ei voi vääntää lähteiden kuvaa. Näytä ne napauttamalla Toisto ja vaihtamalla maskitilaan.
+Mapping.strings::MAPPING_CORNER_RADIUS	Kulman säde
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Ei käyttökelpoista kuvadataa.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Peilaa pystyyn
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Poista ankkuri
+Mapping.strings::A camera is required to capture a mapping background.	Mäppäystaustan kuvaamiseen tarvitaan kamera.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Käytä mallikuvaa
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Valinnat
+Mapping.strings::A camera is required for April Tag Tracking.	AprilTag-seurantaan tarvitaan kamera.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Heijasta neljä AprilTag-merkkiä, jotta tausta voidaan kuvata ja kohdistaa automaattisesti.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Mäppäystaustoja voi olla vain yksi. Uusi tausta korvaa nykyisen.
+Mapping.strings::MAPPING_CUBE_ROLL	Kallistus
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Kontrastivärit
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Kuva ladattu. Tunnistetaan suorakulmioita…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Herkkyys
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Kirjoita teksti
+Mapping.strings::MAPPING_SHAPE_POLYGON	Monikulmio
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Ota kuva ja tunnista muodot automaattisesti
+Mapping.strings::MAPPING_REMOVE_WELD	Irrota kulmat
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Lisää mäppäystausta
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Kameran käyttöoikeus tarvitaan
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Kopioi ensin kuva leikepöydälle ja yritä uudelleen.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Käsin
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Muodon tarkkuus
+Mapping.strings::MAPPING_TUT_1_BODY	Mäppäys muuttaa oikeat esineet näytöiksi. Tähän piirtämäsi muodot näkyvät projektorin valona.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Vähimmäiskoko
+Mapping.strings::MAPPING_ROTATE_180	Kierrä 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Valitse, miten haluat kuvata heijastuspinnan.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Mäppäysasetukset
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Monikulmioita voi käyttää vain maskitilassa
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Suorakulmiomaski
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Se on paikallaan
+Onboarding.strings::CONNECTION_PLACE_TITLE	Aseta projektori paikalleen
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Vie 1–2 minuuttia
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Yhdistä molemmat samaan Wi-Fi-verkkoon
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Ei, tarvitsen projektorin
+Onboarding.strings::CONNECTION_LINK_MANUAL	Yhdistä manuaalisesti
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Valitse asetuksesi
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Luo näyttäviä visuaaleja, jotka herättävät tilasi eloon.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Se on kytketty
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Luo ensimmäinen testiprojektiosi
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Ei projektoria? Ei hätää.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Valitse se AirPlay-luettelosta
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projektori yhdistetty
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Helpoin käyttöönotto
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Yhdistä projektori
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Tavoite
+Onboarding.strings::WELCOME_TITLE	Tervetuloa\nLazy Lighting -sovellukseen
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Kokeile tällä näytöllä
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link tai AirPlay, sopii hyvin kokeiluun.
+Onboarding.strings::CONNECTION_DONE_BODY	Projektorisi on valmis. Mapataan ensimmäinen kohteesi.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Yksivärinen
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Himmennä valoja, niin värit näyttävät parhailta
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Kytke HDMI-pää projektoriin
+Onboarding.strings::CONNECTION_HELP_CABLE	Paina kaapeli tiukasti kiinni molemmista päistä
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Projektiomäppäys taskussasi
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Käytä sen sijaan AirPlayta
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Muokkaa projektiosi asetuksia
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Lisää muoto napauttamalla ”%@”.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Näin se toimii
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Kaikki valmista!
+Onboarding.strings::CONNECTION_HELP_LENS	Avaa linssinsuojus ja herätä projektori valmiustilasta
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Avaa Lazy Lighting Link projektorissa
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Toimii minkä tahansa projektorin kanssa
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Käynnistä projektori ja valitse HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Etsitään kissaa
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Projektoria ei vielä tarvita
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Käynnistä Apple TV tai AirPlay-projektori
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Kokeile näitä ja tarkista sitten uudelleen.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Se on auki
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Ne ovat samassa Wi-Fissä
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Vedä irronnut kulma paikalleen.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Aloita luominen nyt, lisää projektori myöhemmin
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Ensimmäinen projektiosi on valmis
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Yhdistä %@–HDMI-kaapelilla
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Tutustu suosittelemiimme laitteisiin ja kokoa täydellinen projisointijärjestelmä.
+Onboarding.strings::ONBOARDING_TAGLINE	Projektiomäppäys taskussasi.
+Onboarding.strings::CONNECTION_POWER_BODY	Paina virtapainiketta ja avaa linssinsuojus, jos sellainen on.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Suunnittele ensimmäinen kohdistettu projektiosi
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Luo ensimmäinen esityksesi minuuteissa
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Ensimmäinen mappaukseni
+Onboarding.strings::CONNECTION_CONNECTING	Yhdistetään…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Mappaa mitä vain – pelkällä puhelimella.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Yhdistä projektori ja näytä projektiosi
+Onboarding.strings::CONNECTION_SKIP_SETUP	Ohita projektorin käyttöönotto
+Onboarding.strings::CONNECTION_HELP_POWER	Varmista, että projektori on päällä
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Laatat
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Katso suositellut\nprojektorit ja tarvikkeet
+Onboarding.strings::CONNECTION_METHOD_TITLE	Valitse yhteystapa
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Aloita ilman projektoria
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link tekee projektorista langattoman näytön ja toistaa valmiit videot myös itsenäisesti. Lataa se projektorin sovelluskaupasta.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Katso, kun se syttyy
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Hienoa! Toistetaan uusi projektiosi.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Napauta korostettua visuaalia, niin se syttyy.
+Onboarding.strings::WELCOME_SUBTITLE	Projektiomäppäystä helposti
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Yhdistä %@-laitteesi Lightning-portti projektorin HDMI-porttiin.
+Onboarding.strings::CONNECTION_METHOD_BODY	Yhdistä projektori tähän laitteeseen ja luo ensimmäinen kohdistettu projektiosi.
+Onboarding.strings::CONNECTION_DONE_TITLE	Kaikki valmista!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Yhdistä %@-laitteesi USB-portti projektorin HDMI-porttiin.
+Onboarding.strings::CONNECTION_PLACE_BODY	Laita se pöydälle tai jalustalle ja suuntaa se kohteeseen, jonka haluat valaista.
+Onboarding.strings::WELCOME_START_BUTTON	Aloita
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Valmistellaan projektiasi
+Onboarding.strings::CONNECTION_CHECK_NO	Ei, en näe sitä
+Onboarding.strings::CONNECTION_TV_TITLE	Ei projektoria? Ei hätää.
+Onboarding.strings::ONBOARDING_PICK_BODY	Aloita valitsemalla pohja
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Emme vielä löydä projektoriasi
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Projektio valmis!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Avaa sovelluksessa Live Cast
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Yhdistä langattomasti
+Onboarding.strings::CONNECTION_CHECK_BODY	Projektorin pitäisi nyt näyttää valkoinen ruudukko ja Lazy Lighting -logo.
+Onboarding.strings::CONNECTION_READY_BODY	Jos sinulla on jo projektori, autamme yhdistämään sen hetkessä. Jos ei, voit silti aloittaa luomisen heti.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Kytke kaapeli laitteeseesi (%@)
+Onboarding.strings::CONNECTION_HELP_PORT	Kokeile toista HDMI-porttia tai kaapelia
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Tallennetaan projektiota
+Onboarding.strings::CONNECTION_HELP_RETRY	Tarkista uudelleen
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Jatkamalla hyväksyt asiakirjat ”%1$@” ja ”%2$@”
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Kyllä, myös sitä, joka lojuu kaapin perällä.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Valitse tyyli
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Jos sovittimessa on latausportti, kytke siihen virta
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Ei viivettä
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Ensimmäinen kerta? Avaa opas
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	%@ ja projektori pitää yhdistää samaan verkkoon.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Kohdetta kohti, suunnilleen keskelle
+Onboarding.strings::CONNECTION_CABLE	Yhdistä kaapelilla
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Kaapelilla tai langattomasti
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Tarvitsetko kaapelin?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Vaihda projektorin tuloksi HDMI, jos yhteys ei muodostu automaattisesti.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Käynnistä Apple TV tai AirPlay-projektori ja valitse se luettelosta.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Ladataan visuaaleja
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Irrota kaapeli ja kytke se uudelleen
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Saadaan kuva seinälle
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Noin 1–3 metrin päähän
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Voit muuttaa tätä myöhemmin.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Odotetaan projektoria…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Napauta + ja valitse visuaali.
+Onboarding.strings::CONNECTION_POWER_TITLE	Käynnistä projektori
+Onboarding.strings::CONNECTION_HDMI_TITLE	Valitse projektorista HDMI
+Onboarding.strings::CONNECTION_HELP_INPUT	Valitse projektorin tuloksi (lähteeksi) HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Etsitään projektoriasi…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Laatikko
+Onboarding.strings::CONNECTION_CHECK_TITLE	Näkyykö tämä seinälläsi?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Hienosäädä kohdistusta
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Laitteesi on yhdistetty, joten syy on yleensä projektorin asetuksissa.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Aloita mappaus
+Onboarding.strings::CONNECTION_TV_BODY	Toista visuaaleja suoraan tällä näytöllä ja yhdistä projektori, kun saat sellaisen.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Otetaan tyylisi käyttöön
+Onboarding.strings::WELCOME_TITLE_ALT	Tervetuloa\nLazy Lighting -sovellukseen⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Enää yksi askel ensimmäiseen kohdistettuun projektioosi
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Avaa yhteysopas
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Käytä mitä tahansa projektoria
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Se on päällä
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Yhdistä projektorini
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Luo ensimmäinen mappauksesi
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Valitse pohja
+Onboarding.strings::CONNECTION_CHECK_YES	Kyllä, näen sen
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Aloita visuaalien luominen heti ja yhdistä projektori myöhemmin.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Projektori näkyy alla. Yhdistä napauttamalla sitä.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Kaikki osuu täydellisesti kohdalleen.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Luo ensimmäinen projektisi
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Katso sopivat kaapelit
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Lataa se projektorin sovelluskaupasta, jos sitä ei ole vielä asennettu.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Mappaa mitä vain – pelkällä iPadilla.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Minulla ei vielä ole projektoria
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Pyörre
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Tuike
+Parameters.strings::PARAMETERS_BLOOM	Valon leviäminen
+Parameters.strings::PARAMETERS_CHARGE	Varaus
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Ajautuminen
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Syvyyshehku
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Tasojen määrä
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Fasettien kulma
+Parameters.strings::PARAMETERS_SHATTER	Pirstoutuminen
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Varjon ulottuvuus
+Parameters.strings::PARAMETERS_VEL_FLOW	Nopeusvirtaus
+Parameters.strings::PARAMETERS_GROUP_TIME	Aika
+Parameters.strings::PARAMETERS_TRAILS	Jäljet
+Parameters.strings::PARAMETERS_TILE_SIZE	Laatan koko
+Parameters.strings::PARAMETERS_SMOKE	Savu
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Langan leveys
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Palojen sävytys
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Reunakontrasti
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Liekin kiemurat
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Lampun lämpö
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Läpinäkyvä tausta
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Värien hajonta
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Lankojen määrä
+Parameters.strings::PARAMETERS_NODE_COUNT	Solmujen määrä
+Parameters.strings::PARAMETERS_ROTATE_X	Kierto X
+Parameters.strings::PARAMETERS_SLICES	Lohkot
+Parameters.strings::PARAMETERS_GROUP_RING	Rengas
+Parameters.strings::PARAMETERS_GROUP_FX	Tehosteet
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Paletin nopeus
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Kynän kipinä
+Parameters.strings::PARAMETERS_BRIGHTNESS	Kirkkaus
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Reunahehku
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Pehmeys
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Dispersio
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Viivojen värinä
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Pisteiden hengitys
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Merkkitiheys
+Parameters.strings::PARAMETERS_CHAOS	Kaaos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Nopeus
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Repeämä
+Parameters.strings::PARAMETERS_SPREAD	Hajonta
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Salaman leveys
+Parameters.strings::PARAMETERS_VALUE	Arvo
+Parameters.strings::PARAMETERS_BORDER_COLOR	Reunan väri
+Parameters.strings::PARAMETERS_SWIRL	Pyörre
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Metallin lämpö
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Tunnelin nopeus
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Vasarointisyvyys
+Parameters.strings::PARAMETERS_FLICKER	Välkyntä
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Möykyn pehmennys
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fysiikka
+Parameters.strings::PARAMETERS_POST_FX	Jälkitehosteet
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Sarjakuvamuste
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Syvyysparallaksi
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Palojen ajelehtiminen
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Suonien skaala
+Parameters.strings::PARAMETERS_TILES	Laatat
+Parameters.strings::PARAMETERS_VIEW_Y	Näkymä Y
+Parameters.strings::PARAMETERS_BOUNCE	Pomppu
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Värien erottelu
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Valon korkeus
+Parameters.strings::PARAMETERS_NODES	Solmut
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Alueiden sekoitus
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Paletin taajuus
+Parameters.strings::PARAMETERS_PHASE_B	Sinisen vaihe
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Valon leveys
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Möykyn aaltoilu
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Värikierrot
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Valuman hehku
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Kaikujen määrä
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Viivoituskerrokset
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Valon kulma
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Kaikujen väli
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Palojen koko
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Halo
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Kuvio
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Kerrosten määrä
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Pikselimuutos
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Jälkihehku
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Aukon leveys
+Parameters.strings::PARAMETERS_GROUP_BOX	Laatikko
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Liekin väri
+Parameters.strings::PARAMETERS_POS_Y	Sijainti Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Pyyhkäisyn leveys
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Sateen määrä
+Parameters.strings::PARAMETERS_DETAIL	Tarkkuus
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Sävysiirtymä
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Verhojen terävyys
+Parameters.strings::PARAMETERS_OBLIQUE	Viisto
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Levyjen liike
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB-erottelu
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Vetojärjestys
+Parameters.strings::PARAMETERS_ROTATE	Kierrä
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Reliefin syvyys
+Parameters.strings::PARAMETERS_WARMTH	Lämpö
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Tilkkukuvio
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Salamien määrä
+Parameters.strings::PARAMETERS_COLOR	Väri
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Pisaroiden kiilto
+Parameters.strings::PARAMETERS_SMOOTHNESS	Pehmeys
+Parameters.strings::PARAMETERS_VIGNETTE	Vinjetti
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Putkien kirjo
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Pisteiden koko
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Kimallepyyhkäisy
+Parameters.strings::PARAMETERS_DRAW_HUE	Piirron sävy
+Parameters.strings::PARAMETERS_WALL_HUE	Seinän sävy
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Viivojen veto
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Vaeltelu
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Valo 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Zoomausnopeus
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Välkkymisnopeus
+Parameters.strings::PARAMETERS_FLOW_SPEED	Virtausnopeus
+Parameters.strings::PARAMETERS_GROUP_COLOR	Väri
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Pulssin leveys
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Punainen valo
+Parameters.strings::PARAMETERS_PHASE	Vaihe
+Parameters.strings::PARAMETERS_REPETITIONS	Toistot
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Tähtien sävy
+Parameters.strings::PARAMETERS_BREATHE	Hengitys
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Kohdistusvirhe
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Rinnevaste
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Törmäys
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Kaskadi
+Parameters.strings::PARAMETERS_HUE_SHIFT	Sävysiirtymä
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Syvyyden hajonta
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Juovien leveys
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Renkaiden väli
+Parameters.strings::PARAMETERS_DYE_FLOW	Väriaineen virtaus
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Viivan leveys
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Saumojen hehku
+Parameters.strings::PARAMETERS_MODE	Tila
+Parameters.strings::PARAMETERS_RING_WIDTH	Renkaan leveys
+Parameters.strings::PARAMETERS_DEPTH	Syvyys
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Vedon pituus
+Parameters.strings::PARAMETERS_GROUP_OPENING	Aukko
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Viivoituksen kontrasti
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Siveltimen koko
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Keskivalo
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Möykyn säde
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Laserin leveys
+Parameters.strings::PARAMETERS_DEPTH_CURL	Kiharrus
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Skannausjälki
+Parameters.strings::PARAMETERS_ERUPTION	Purkaus
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Värin taajuus
+Parameters.strings::PARAMETERS_VEL_TRAILS	Nopeusjäljet
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Peittävyys
+Parameters.strings::PARAMETERS_SQUARE	Neliö
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Välke
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Korostuksen kylläisyys
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Kynän leveys
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Tekstuurin vääristymä
+Parameters.strings::PARAMETERS_ACCENT_HUE	Korostussävy
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Aallon ulottuvuus
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spiraalit
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Värin määrä
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Kiilto
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Taustaviivat
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Raidat / Vinjetti
+Parameters.strings::PARAMETERS_EXPONENT	Eksponentti
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Heilunnan nopeus
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Värikierron nopeus
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Heijastusskaala
+Parameters.strings::PARAMETERS_RINGS	Renkaat
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Valon leviäminen
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Vaimennus
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Tason alfa
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Pisaroiden koko
+Parameters.strings::PARAMETERS_NODE_ORBIT	Solmujen rata
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Kuumuus
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Valojen voimistus
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Veden valo
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Lyijyn leveys
+Parameters.strings::PARAMETERS_CORE_BIAS	Keskustan painotus
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2-voimakkuus
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Helmenvalkoinen
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Aukon korkeus
+Parameters.strings::PARAMETERS_SEQUENCE	Sarja
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Solujen skaala
+Parameters.strings::PARAMETERS_PALETTE	Paletti
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Väriportaat
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Syvyysvaraus
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Kylläisyys
+Parameters.strings::PARAMETERS_KALEIDO	Kaleidoskooppi
+Parameters.strings::PARAMETERS_SPEED	Nopeus
+Parameters.strings::PARAMETERS_CURVE	Käyrä
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Muodon vahvistus
+Parameters.strings::PARAMETERS_NODE_SIZE	Solmujen koko
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Jäljen hehku
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Kontrasti
+Parameters.strings::PARAMETERS_GRAVITY	Painovoima
+Parameters.strings::PARAMETERS_HORIZONTAL	Vaaka
+Parameters.strings::PARAMETERS_ITERATIONS	Iteraatiot
+Parameters.strings::PARAMETERS_LINE_WIDTH	Viivan leveys
+Parameters.strings::PARAMETERS_BREAKUP	Hajoaminen
+Parameters.strings::PARAMETERS_COLOR_BOOST	Värin vahvistus
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Nauhojen määrä
+Parameters.strings::PARAMETERS_INTENSITY	Voimakkuus
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Kierron nopeus
+Parameters.strings::PARAMETERS_RAINBOW	Sateenkaari
+Parameters.strings::PARAMETERS_PULSE	Pulssi
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Muoto
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Rakenne
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Kankaan valo
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Seinän paksuus
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Tuulen huojunta
+Parameters.strings::PARAMETERS_BANDS	Nauhat
+Parameters.strings::PARAMETERS_WIDTH	Leveys
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Käden vapina
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Virtaus
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Pyyhkäisyn suunta
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Verhojen määrä
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Surina
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Laserin sävy
+Parameters.strings::PARAMETERS_ROTATE_Y	Kierto Y
+Parameters.strings::PARAMETERS_PETALS	Terälehdet
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Sateenkaaren hajonta
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Sävy A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Taustavalo
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Lämpökamera
+Parameters.strings::PARAMETERS_PAN_BASE	Perussiirtymä
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Vääristymän määrä
+Parameters.strings::PARAMETERS_WAVE_SPEED	Aallon nopeus
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Juovat
+Parameters.strings::PARAMETERS_OVERSCAN	Ylipiirto
+Parameters.strings::PARAMETERS_WARP_SCALE	Vääristymän skaala
+Parameters.strings::PARAMETERS_FOV	Näkökenttä
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Syvyyskäyrä
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Syttyneet putket
+Parameters.strings::PARAMETERS_INK_TRAILS	Mustejäljet
+Parameters.strings::PARAMETERS_ROUGHNESS	Karheus
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Harjan terävyys
+Parameters.strings::PARAMETERS_Z_SPEED	Z-nopeus
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Säteen leveys
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Savun pehmeys
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Vihreä / Violetti
+Parameters.strings::PARAMETERS_SCALE	Skaala
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Värikierto
+Parameters.strings::PARAMETERS_GAMMA	Gamma
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Kaleidon pehmennys
+Parameters.strings::PARAMETERS_GROUP_BORDER	Reuna
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Parven koko
+Parameters.strings::PARAMETERS_GROUP_DRAW	Piirto
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Sininen valo
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Kosketus
+Parameters.strings::PARAMETERS_REPEAT	Toista
+Parameters.strings::PARAMETERS_ROTATE_BASE	Peruskierto
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Poimujen syvyys
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Valo
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Kuoren valo
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Syvyysvääristymä
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Materiaali
+Parameters.strings::PARAMETERS_LIGHT_MODE	Vaalea tila
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Hiilloksen hehku
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Valumisnopeus
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Rakeisuus
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Muunnos
+Parameters.strings::PARAMETERS_RADIUS	Säde
+Parameters.strings::PARAMETERS_TWIST	Kierre
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Sarakkeiden määrä
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Kierre
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Kipinäpurkaus
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Kuoro
+Parameters.strings::PARAMETERS_WIGGLE	Heilunta
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Viivoituksen väli
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Renkaan leveys
+Parameters.strings::PARAMETERS_HUE_SPEED	Sävyn nopeus
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Taittuminen
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Reunojen pito
+Parameters.strings::PARAMETERS_FILL_OPACITY	Täytön peittävyys
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Lakan kiilto
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplitudi
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Repeämän siirtymä
+Parameters.strings::PARAMETERS_THICKNESS	Paksuus
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Paletin lähde
+Parameters.strings::PARAMETERS_EMBERS	Hiillos
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Hengitys
+Parameters.strings::PARAMETERS_GROUP_LOOK	Ulkoasu
+Parameters.strings::PARAMETERS_COLOR_FLOW	Värivirtaus
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Juovien kontrasti
+Parameters.strings::PARAMETERS_VIEW_X	Näkymä X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Haarat
+Parameters.strings::PARAMETERS_BACKGROUND	Tausta
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Sektorin täyttö
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Tekstuurin virtaus
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Pisteväli
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Musteen paksuus
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Tekstuurin kontrasti
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Valon korkeus
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Sävykaista
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Musteen väri
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Muotojen törmäykset
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Pinnan kohokuvio
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Heilunnan taajuus
+Parameters.strings::PARAMETERS_GROUP_POST	Jälkikäsittely
+Parameters.strings::PARAMETERS_FADE	Häivytys
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Vihreä valo
+Parameters.strings::PARAMETERS_MELT	Sulaminen
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Yhteyksien ulottuvuus
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Taitoksen pehmennys
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Poimujen määrä
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Linssin voimakkuus
+Parameters.strings::PARAMETERS_LIGHT	Valo
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Muodon painotus
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Iskujen levinneisyys
+Parameters.strings::PARAMETERS_SHARPNESS	Terävyys
+Parameters.strings::PARAMETERS_CORONA	Valokehä
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Syvyystaivutus
+Parameters.strings::PARAMETERS_BRANCHES	Haarat
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Peruskierto Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Sumun skaala
+Parameters.strings::PARAMETERS_STRIPES_VIG	Raidat/Vinj.
+Parameters.strings::PARAMETERS_DEPTH_HUE	Sävy
+Parameters.strings::PARAMETERS_FLOW	Virtaus
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Sävyn määrä
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Peiliheijastus
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Käytä kaikkiin videoihin
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Väreily
+Parameters.strings::PARAMETERS_MOTION	Liike
+Parameters.strings::PARAMETERS_SIZE	Koko
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Nauhan leveys
+Parameters.strings::PARAMETERS_LAYERS	Tasot
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Paineiteraatiot
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Skaalan kasvu
+Parameters.strings::PARAMETERS_LIQUIFY	Nesteytä
+Parameters.strings::PARAMETERS_WARP_SPEED	Vääristymän nopeus
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Musteen sävy
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Tekstuurin skaala
+Parameters.strings::PARAMETERS_GROUP_MOTION	Liike
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Haarautuminen
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Värin tarkkuus
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Häiriötiheys
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Kirkkaus
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Kaiun vaimeneminen
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Taustan peittävyys
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Tähtien hehku
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Valonläpäisy
+Parameters.strings::PARAMETERS_GROUP_GLOW	Hohto
+Parameters.strings::PARAMETERS_WARP_AMT	Vääristymän määrä
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Juoksijat
+Parameters.strings::PARAMETERS_ROT_X_BASE	Peruskierto X
+Parameters.strings::PARAMETERS_STYLE	Tyyli
+Parameters.strings::PARAMETERS_PALETTE_VAL	Paletin kirkkaus
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Liekin korkeus
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Ulottuvuus
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Sävytyksen määrä
+Parameters.strings::PARAMETERS_FOCAL	Polttoväli
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Pehmeä alfa
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Harjan väri
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Solun säde
+Parameters.strings::PARAMETERS_SPIN	Pyörintä
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Kimallus
+Parameters.strings::PARAMETERS_CURL	Kiharrus
+Parameters.strings::PARAMETERS_ORBIT	Kiertorata
+Parameters.strings::PARAMETERS_COVERAGE	Kattavuus
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Seuraa vetoja
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Vetojen yksityiskohdat
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Fraktaalin skaala
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Kerrosten väli
+Parameters.strings::PARAMETERS_SPARK	Kipinä
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Ääriviivojen määrä
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Pito
+Parameters.strings::PARAMETERS_HUE	Sävy
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Hohto
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Taivaan välähdys
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Juoksijan sävy
+Parameters.strings::PARAMETERS_FALLOFF	Vaimennus
+Parameters.strings::PARAMETERS_GROUP_NOISE	Kohina
+Parameters.strings::PARAMETERS_BORDER	Reuna
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Rivien määrä
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Syvyysvaste
+Parameters.strings::PARAMETERS_TORUS_TUBE	Toruksen putki
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Tulikärpästen hehku
+Parameters.strings::PARAMETERS_VIEW_Z	Näkymä Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin-tila
+Parameters.strings::PARAMETERS_SHAPE	Muoto
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulenssi
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Skannauskulma
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Murtuma
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Aallon syvyys
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Möykkyjen hajonta
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Pop-kontrasti
+Parameters.strings::PARAMETERS_OPEN	Avaa
+Parameters.strings::PARAMETERS_WAVE	Aalto
+Parameters.strings::PARAMETERS_CLEAR	Tyhjennä
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Tunneli
+Parameters.strings::PARAMETERS_ROUNDNESS	Pyöreys
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Värikierto
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Iskutiheys
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Kiertonopeus
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Rasterin kierto
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Aallon voimakkuus
+Parameters.strings::PARAMETERS_GLOW	Hohto
+Parameters.strings::PARAMETERS_INK	Muste
+Parameters.strings::PARAMETERS_GROUP_BLOB	Möykky
+Parameters.strings::PARAMETERS_PALETTE_SAT	Paletin kylläisyys
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Heittovarjot
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Saumojen leveys
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Renkaiden määrä
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Veden taittuminen
+Parameters.strings::PARAMETERS_PHASE_R	Punaisen vaihe
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Kierto
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Prisman skaala
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Tekstuurin kierto
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Reunapainotus
+Parameters.strings::PARAMETERS_WOBBLE	Huojunta
+Parameters.strings::PARAMETERS_LINES	Viivat
+Parameters.strings::PARAMETERS_COMPLEXITY	Monimutkaisuus
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Jäljen pituus
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Vasarointiskaala
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Valon voimakkuus
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Taitoksen siirtymä
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Valaistus
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Lämpötila
+Parameters.strings::PARAMETERS_ECHO	Kaiku
+Parameters.strings::PARAMETERS_INK_BRIGHT	Musteen kirkkaus
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Käyrien tiheys
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Valo 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Vaaleus
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Ruutujen skaala
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Toruksen säde
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Irisointi
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Värisekoitus
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Syvyystaitto
+Parameters.strings::PARAMETERS_DARKNESS	Tummuus
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Ruudukon väli
+Parameters.strings::PARAMETERS_RATE	Tahti
+Parameters.strings::PARAMETERS_BEND	Taivutus
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Värin kulku
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Viipymä
+Parameters.strings::PARAMETERS_FOLD	Taitos
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Välkyntä
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Sumun kirkkaus
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Neste
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Tekstuuri
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Savun skaala
+Parameters.strings::PARAMETERS_TINT	Väritys
+Parameters.strings::PARAMETERS_FILL_COLOR	Täyttöväri
+Parameters.strings::PARAMETERS_EVOLVE	Kehittyminen
+Parameters.strings::PARAMETERS_COLOR_SPEED	Värin nopeus
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1-voimakkuus
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Värisiirtymä
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Juovien määrä
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Rosoisuus
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Juovan pituus
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Täyttömäärä
+Parameters.strings::PARAMETERS_ROTATION	Kierto
+Parameters.strings::PARAMETERS_ZOOM	Zoomaus
+Parameters.strings::PARAMETERS_BACK_Z	Tausta Z
+Parameters.strings::PARAMETERS_DROP	Putoaminen
+Parameters.strings::PARAMETERS_DARK_MODE	Tumma tila
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Sävyn heilahdus
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Tähtien koko
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Putken paksuus
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Värien voimistus
+Parameters.strings::PARAMETERS_POS_X	Sijainti X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Möykyn koko
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Kaistojen täyttö
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Valumiskulma
+Parameters.strings::PARAMETERS_BLOB_COUNT	Möykkyjen määrä
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Yhteyksien pulssi
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Läpikuultavuus
+Parameters.strings::PARAMETERS_FREQUENCY	Taajuus
+Parameters.strings::PARAMETERS_MORPH	Muodonvaihto
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fraktaali
+Parameters.strings::PARAMETERS_SHINE	Hohde
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Pään hehku
+Parameters.strings::PARAMETERS_AMOEBAS	Amebat
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Sulamispiste
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Polttoaine
+Parameters.strings::PARAMETERS_VERTICAL	Pysty
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Fasettien skaala
+Parameters.strings::PARAMETERS_SATURATION	Kylläisyys
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Syvyysalue
+Parameters.strings::PARAMETERS_GROUP_FILL	Täyttö
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Sarakkeiden kaaos
+Parameters.strings::PARAMETERS_FORCE	Voima
+Parameters.strings::PARAMETERS_CELL_SIZE	Solun koko
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Veden skaala
+Parameters.strings::PARAMETERS_GROUP_FLARE	Leimahdus
+Parameters.strings::PARAMETERS_MOVE	Siirto
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Kaasun väri
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Valumapituus
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Kierto
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Lohkon koko
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Väreily
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Ristiaallot
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Pistetiheys
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Virtojen määrä
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometria
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Hengitystahti
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Kiertokulma
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Tähtien määrä
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Säätimet
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Signaali
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Tulikärpästen sävy
+Parameters.strings::PARAMETERS_ANIM_SPEED	Animointinopeus
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Ääriviivojen hehku
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Sävytyksen sävy
+Parameters.strings::PARAMETERS_GROUP_VIEW	Näkymä
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulenssi
+Parameters.strings::PARAMETERS_DRIFT	Ajautuminen
+Parameters.strings::PARAMETERS_PHASE_G	Vihreän vaihe
+Parameters.strings::PARAMETERS_WANDER	Vaeltelu
+Parameters.strings::PARAMETERS_STRANDS	Säikeet
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Reunahehku
+Parameters.strings::PARAMETERS_WARP	Vääristymä
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Ulostulon kirkkaus
+Parameters.strings::PARAMETERS_OPACITY	Peittävyys
+Parameters.strings::PARAMETERS_RIPPLE	Väreily
+Parameters.strings::PARAMETERS_AMBIENT	Ympäristövalo
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Asettelu
+Parameters.strings::PARAMETERS_DOT_RADIUS	Pisteen säde
+Parameters.strings::PARAMETERS_SPACING	Väli
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Pikselien määrä
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Vastasuunnan nopeus
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Ulostulo
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plasma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Salaman sävy
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Lasin huuru
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Eloisuus
+Parameters.strings::PARAMETERS_OCTAVES	Oktaavit
+Parameters.strings::PARAMETERS_CONTRAST	Kontrasti
+Parameters.strings::PARAMETERS_DENSITY	Tiheys
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Tähtitiheys
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Värin poiminta
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Komeetan pyrstö
+Parameters.strings::PARAMETERS_VARIATION	Vaihtelu
+Parameters.strings::PARAMETERS_SCROLL	Vieritys
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Reitit
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Suonien leveys
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Kiillotus
+Parameters.strings::PARAMETERS_GROUP_RINGS	Renkaat
+Parameters.strings::PARAMETERS_TIME_SPEED	Ajan nopeus
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Nauhan leveys
+Parameters.strings::PARAMETERS_GROUP_WARP	Vääristymä
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Sävy B
+Parameters.strings::PARAMETERS_BAND_PUSH	Nauhojen työntö
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Reunan peittävyys
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Johtokäyrät
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Haluatko korvata sen vai tallentaa uuden kopion?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Häivytä kohtaus seuraavaan
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Kameroita ei löytynyt. Liitä kamera ja napauta Päivitä.
+Play.strings::PLAY_ALL	Kaikki
+Play.strings::TV_AIRPLAY_PICKER_HELP	Valitse projektori, televisio tai Apple TV. Yhteys muodostuu automaattisesti. Eikö laite näy? Käytä Näytön peilausta Ohjauskeskuksessa.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Avaa Ohjauskeskus
+Play.strings::TV_UPLOAD_MISSING_FILE	Tallennetiedosto puuttuu.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Syötön voimakkuus
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Ladataan tarvittaessa iCloudista. Pidä tämä näkymä auki tai napauta Peruuta.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Pienempi bittinopeus ja suurempi lähetysvara tasaavat toistoa.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Muodoilla maskattu taustavisualisointi: sama yhtenäinen kuva kaikkien muotojen yli.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Naapuriruutujen peittävyys
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Yhdistä
+Play.strings::SKETCH_ERASER	Pyyhekumi
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Televisioon ei saatu yhteyttä. Varmista, että molemmat laitteet ovat samassa Wi-Fi-verkossa ja TV-appi on auki.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Vedä kuvan kulmia, kunnes valkoinen 16:9-kehys vastaa projisointia. Zoomaa nipistämällä ja siirrä kuvaa tarkempaa kohdistusta varten.
+Play.strings::TV_WIRELESS_CAST_TITLE	Langaton yhteys
+Play.strings::TV_LAZY_LINK_TITLE	Yhdistä Lazy Lighting Linkillä
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — odottaa signaalia…
+Play.strings::TV_PAIR_REJECTED_FORMAT	Televisio hylkäsi todennuksen (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d r
+Play.strings::PLAY_DRAW_EFFECTS	Piirtotehosteet
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Valitse, mitkä tehosteet käytetään ennen tulon rajausta ja mitkä sen jälkeen.
+Play.strings::SKETCH_DRAW_IN	Piirrä alueelle
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Piirron sävy
+Play.strings::FX_NAME_ZOOM	Zoomaus
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Parillinen–pariton
+Play.strings::PLAY_SHADERS	Shaderit
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Päivitetty: %@
+Play.strings::PLAY_BANK_HEADING	PANKKI
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Lisää ensimmäinen tehoste
+Play.strings::SHADER_PARAM_SPEED	Nopeus
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Vastaanottaa kaikilla MIDI-kanavilla
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Valitse laite luettelosta
+Play.strings::TV_NO_PROJECTORS_FOUND	Projektoreita ei löytynyt
+Play.strings::PARAM_INFO_SET_BPM	Aseta BPM
+Play.strings::PLAY_SAVE_CANCEL	Peruuta
+Play.strings::PLAY_FX_PRE_CROP	Ennen rajausta
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Tehosteet pinoutuvat visualisoinnin päälle.\nKokeile Kaleidoskooppia tai Laatoitusta.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Salli Lazy Lightingille paikallisverkon käyttö Asetuksissa, jotta se löytää televisiosi.
+Play.strings::PLAY_FULL_SCREEN	Koko näyttö
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Palauta
+Play.strings::PLAY_RECORD_DURATION	Kesto
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Jos haluat määrittää projektorin myöhemmin, voit tehdä sen täällä.
+Play.strings::PLAY_RECORD_TITLE	Tallenna video
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Peruuta
+Play.strings::PLAY_DRAW	Piirrä
+Play.strings::PLAY_PREVIEW_EMPTY	Aloita lisäämällä visualisointi
+Play.strings::PLAY_VISIBILITY	Näkyvyys
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Lataa Lazy Lighting Link -appi projektoriin, jossa on Android TV tai Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Palauttaa visualisoinnin asetukset, rajauksen ja tehosteet oletuksiin.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Näyttää projektin nimen yläpalkissa asetuskuvakkeen vieressä.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Määritä MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Liikuta laitteiston säädintä määritystä varten tai syötä sen CC-numero.
+Play.strings::TV_CAST_WIFI_HINT	Varmista, että Lazy Lighting Link ja laitteesi ovat samassa Wi-Fi-verkossa.
+Play.strings::PARAM_AUDIO_VOLUME	Äänenvoimakkuus
+Play.strings::PLAY_SAVE_SAVE_NEW	Tallenna uutena
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Yhdistetty televisioon
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Taustavalo
+Play.strings::SKETCH_REGION_OUTSIDE	Muotojen ulkopuolella
+Play.strings::SHADER_PARAM_DIAGONAL	Diagonaali
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Tallennettua lähdekuvaa ei voitu lukea.
+Play.strings::PARAM_MIDI_LEARN	Opi
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Visualisointeja: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Ylipiirto
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Ulostulo
+Play.strings::SHADER_PARAM_ENABLED	Käytössä
+Play.strings::PARAM_MIDI_MORE_INFO	Lisätietoja
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Lähdekuvaa ei voitu muuntaa dataksi.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Lisää parametri
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Avaa Playback Lazy Lighting Link -apissa ja varmista, että molemmat laitteet ovat samassa Wi-Fi-verkossa.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Näytä muodon ääriviiva rajauksessa
+Play.strings::PLAY_VIDEO_APPLY_ALL	Käytä kaikkiin videoihin
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Syötä IP-osoite
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Valitse projektori
+Play.strings::PLAY_RECORD_START	Aloita
+Play.strings::PLAY_BALL_DROP_CIRCLE	Ympyrä
+Play.strings::PLAY_SAVE_OVERWRITE	Korvaa
+Play.strings::TV_PLAYBACK_AVAILABLE	Valmis toistoon
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Pienemmät arvot keventävät renderöintiä ja voivat estää FPS:n laskun.
+Play.strings::PARAM_INFO_VALUE_BODY	Liukusäädin asettaa parametrin perusarvon. Kun modulaatiolähde on määritetty, se ohjaa parametria automaattisesti ja aluesäädin määrää alku- ja loppuarvon. Vedä kahva toisen ohi kääntääksesi vasteen. Kapea alue tuottaa hienovaraista liikettä, leveä voimakasta.
+Play.strings::SHADER_PARAM_CENTER_X	Keskikohta X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Suihkesivellin
+Play.strings::SKETCH_STROKE_SMOOTHING	Viivan tasoitus
+Play.strings::PLAY_DRAG_TO_DRAW	Piirrä vetämällä
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Reunan leveys
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Liitä projektori tai ulkoinen näyttö, jotta näet ulostulon reaaliaikaiset tilastot.
+Play.strings::PLAY_MASK_NO_SHAPES	Lisää kartoitusmuoto, jotta voit käyttää maskia tai leikkausta.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Lisää ensimmäinen tehoste
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Suihke
+Play.strings::PARAM_PREVIEW_RESIZE	Muuta esikatselun kokoa
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Koko
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Ei käytettävissä
+Play.strings::PLAY_EDIT_MAPPING	Muokkaa kartoitusta
+Play.strings::TV_MANUAL_ENTRY	Käsin
+Play.strings::PLAY_LOAD	Lataa
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Tehosteet
+Play.strings::TV_STOP_WIRELESS_CAST	Lopeta langaton lähetys
+Play.strings::SKETCH_UPDATED_JUST_NOW	Juuri nyt
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Maskattujen muotojen päällekkäisyydessä Parillinen–pariton poistaa yhteisen alueen, Yhdistä pitää sen täytettynä.
+Play.strings::SHADER_PARAM_AMOUNT	Määrä
+Play.strings::PLAY_VISUAL_UNASSIGNED	Ei liitetty muotoon
+Play.strings::FX_NAME_FISHEYE	Kalansilmä
+Play.strings::TV_COULD_NOT_CONNECT	Yhdistäminen epäonnistui
+Play.strings::PLAY_HIDE	Piilota
+Play.strings::TV_CONNECT_MANUALLY	Yhdistä käsin
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Lähetä televisioon
+Play.strings::PLAY_VIDEO_PAUSE	Tauko
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Jälkihehkun voimakkuus
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viskositeetti
+Play.strings::PLAY_RESET_VISUAL	Nollaa visualisointi
+Play.strings::TV_MANUAL_IP_MESSAGE	Anna television IP-osoite, joka näkyy kohdassa Manuaalinen yhteys.
+Play.strings::PLAY_UNHIDE_VISUAL	Näytä visualisointi
+Play.strings::TV_AIRPLAY_BODY	Avaa Ohjauskeskus, napauta Näytön peilaus ja valitse Apple TV tai AirPlay-näyttö. Lazy Lighting tunnistaa näytön ja lähettää heijastuksen siihen automaattisesti.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Nykyinen ruutu tallennettiin Kuviin.
+Play.strings::PLAY_PRESET_DELETE	Poista esiasetus
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Tallennetut kartoitukset
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Lisää ensimmäinen visualisointi\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Tämä projektori ei tue asetusta %@. Havaittu virkistystaajuus: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Yritä uudelleen
+Play.strings::PLAY_SCENE_TRANSITION	Siirtymä
+Play.strings::PLAY_VISUAL_COVERED	Toisen visualisoinnin peitossa
+Play.strings::PLAY_PERFORMANCE_MODE	Suorituskyky
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Lisää ensimmäinen visualisointi napauttamalla
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay voi aiheuttaa viivettä ja heikentää laatua. Käytä HDMI:tä, jos mahdollista.
+Play.strings::PLAY_SCENE_COLOR	Kohtauksen väri
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Näytä vääristetty näkymä
+Play.strings::FX_NAME_KALEIDOSCOPE	Kaleidoskooppi
+Play.strings::PLAY_SETTINGS_TITLE	Toistoasetukset
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Piilottaa vain visualisointiluettelon, kun vierität Säädä- tai Tehosteet-näkymää.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Siirrä toistopäätä kauemmas leikkeen reunasta.
+Play.strings::SKETCH_CLOSE_TITLE	Suljetaanko luonnos?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Tallenna
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Renderöidään %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Siirrä taaksepäin
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Näytämme projektorilla valkoista ja avaamme kameran. Sitten voit kohdistaa kuvan kulmista ennen kuin piirrät ruutu kerrallaan.
+Play.strings::SKETCH_DEVICE_PHOTO	Laitteen kuva
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Tuo äänitiedosto
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Hehkun voimakkuus
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — ei määritetty
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Kohtaus %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Salli Kuvien käyttö Asetuksissa, jotta viety video voidaan tallentaa.
+Play.strings::TV_HAVING_ISSUES	Etkö löydä projektoria?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Lähetä televisioon
+Play.strings::PARAM_INFO_FACE_TITLE	Kasvojen seuranta
+Play.strings::PLAY_SCENES_INFO_BODY	Kohtaus tallentaa visualisointisi kokonaan: kaikki määritykset, tehosteet ja asetukset. Luo kohtaus esityksen joka vaiheeseen (alku, drop, tunnelmointi…) ja vaihda niitä yhdellä napautuksella esiintyessäsi; projisoinnin kohdistus pysyy paikallaan. Muutokset tallentuvat aina aktiiviseen kohtaukseen.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Syötä määritettävän laitteistosäätimen CC-numero.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Jälkihehkun häivytys
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Lisää vähintään yksi kohtaus ennen vientiä.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Ei voi jakaa tästä
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Järjestä kohtaukset musiikkiin
+Play.strings::TV_RECOMMENDED_BADGE	SUOSITELTU
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Kohdista projisoitu alue sisempään suorakulmioon. Ympäröivä reunus säilytetään.
+Play.strings::SKETCH_BRUSH_SIZE	Siveltimen koko
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Paikallisverkon käyttö on pois päältä
+Play.strings::PLAY_TRANSITION_DISSOLVE	Ristihäivytys
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gamma
+Play.strings::PLAY_INVERSE_MASK	Käänteinen maski
+Play.strings::TV_PROJECTORS_SECTION	Saatavilla olevat projektorit
+Play.strings::PLAY_TIMELINE_MUSIC	Musiikki
+Play.strings::TV_MANUAL_SCAN_QR	Skannaa QR-koodi
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Valitse kamera
+Play.strings::PLAY_CUTOUT	Leikkaus
+Play.strings::PLAY_HIDE_ON_PAUSE	Piilota tauolla
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Mykistä tuodut videot
+Play.strings::PLAY_ABOUT_MASKS	Tietoja maskeista
+Play.strings::PLAY_FADE	Häivytys
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Valitse kesto ja aloita tallennus
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Nollataanko visualisointi?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Avaa yhteysopas
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Reunan sävy
+Play.strings::TV_PAIR_INVALID_RESPONSE	Televisio palautti virheellisen todennusvastauksen.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Pitää yläpalkin ja visualisointiluettelon näkyvissä vieritettäessä.
+Play.strings::PLAY_NONE	Tyhjennä
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Lähetys epäonnistui
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Siirrä eteenpäin
+Play.strings::TV_CAST_REJECTED	Televisio hylkäsi yhteyden. Yritä uudelleen.
+Play.strings::PLAY_CROP_UNIFORM	Tasainen
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Voit nyt sulkea apin. Visuaalisen sisällön toisto jatkuu televisiossa.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Syötä käsin
+Play.strings::PLAY_TUT_TAP_SHAPES	Käytä visualisointeja napauttamalla muotoja
+Play.strings::PARAM_INFO_FACE_BODY	Ohjaa parametria pään liikkeillä kameran kautta: X ja Y seuraavat kasvojen sijaintia, Kierto niiden kallistusta. Ota ensin seuranta käyttöön Ääneen reagoiva -valikossa.
+Play.strings::PLAY_IMPORT_IMAGE	Tuo kuva
+Play.strings::TV_CAST_BUFFER_SECTION	Lähetyspuskuri
+Play.strings::PLAY_DELETE	Poista
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Kuvaa ei voitu ladata
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Salli Kuvien käyttö, jotta viety video voidaan tallentaa.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Piilottaa yläpalkin ja visualisointiluettelon, kun vierität Säädä-näkymää.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Heijastuksen terävyys
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Visualisointeja: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Yleiset asetukset
+Play.strings::TV_PLAYBACK_SENDING	Lähetetään laitteeseen %@…
+Play.strings::PLAY_REMOTE_VIDEO	Etävideo
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Ohjaa parametria laitteiston nupilla tai liukusäätimellä. Avaa MIDI, valitse Opi ja liikuta säädintä tai syötä sen CC-numero käsin. Parametrimääritykset vastaanottavat kyseisen CC-numeron kaikilla MIDI-kanavilla. Liitä ohjaimet Ääneen reagoiva -valikossa.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Kuvaa ei voitu ladata. Muodoksi palautettiin Ympyrä.
+Play.strings::PLAY_IMPORT_VIDEO	Tuo video
+Play.strings::PLAY_FULLSCREEN	Koko näyttö
+Play.strings::PARAM_INFO_AUDIO_BODY	Anna visualisoinnin reagoida musiikkiin mikrofonin kautta. Basso, Keskiäänet ja Diskantti seuraavat omia taajuuskaistojaan: basso sykkii bassorummun ja diskantti hi-hatin mukana. Äänenvoimakkuus seuraa kokonaisvoimakkuutta. Määritä lähde napauttamalla ja säädä voimakkuus alueella. Vinkki: basso koko- tai kirkkausparametrissa tuottaa tutun rytmipulssin.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Valittu televisio ei ole enää käytettävissä.
+Play.strings::PLAY_SEND_TO_BACK	Siirrä takimmaiseksi
+Play.strings::PLAY_VIDEO_PLAY	Toista
+Play.strings::PARAM_MIDI_ASSIGN	Määritä
+Play.strings::PLAY_SOLID_COLOR_MASK	Yksivärinen maski
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Kuvien käyttöoikeus tarvitaan
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Muotoja: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Vaihda live-lähetykseen
+Play.strings::SHADER_PARAM_SLICES	Lohkot
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Keho %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulenssi
+Play.strings::PLAY_TAP_TO_ADD_FX	Lisää tehoste napauttamalla
+Play.strings::TV_CAST_BUSY	Toinen laite lähettää jo tähän televisioon. Lopeta se lähetys ja yritä uudelleen.
+Play.strings::SKETCH_REGION_INSIDE	Muotojen sisällä
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Lähetystä ei voitu valmistella.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Maski näyttää visualisoinnin vain valittujen muotojen sisällä. Leikkaus poistaa valitut muodot visualisoinnista.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Ruutu %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Arvo ja alue
+Play.strings::PLAY_RECORD_CLOSE	Sulje
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Nykyistä ruutua ei voitu tallentaa.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Kierron nopeus
+Play.strings::PLAY_LEARN_MORE	Lue lisää
+Play.strings::PLAY_SAVE_UPDATED_DATE	Päivitetty 
+Play.strings::PARAM_INFO_HAND_TITLE	Käden seuranta
+Play.strings::PLAY_BALL_DROP_GRAVITY	Painovoima
+Play.strings::PLAY_REORDER_INPUT	Järjestä syötteet
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	On jo olemassa
+Play.strings::PLAY_SAVE_SAVED	Tallennettu
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Lisätään ääntä…
+Play.strings::PLAY_VISUAL_HIDDEN	Visualisointi piilotettu
+Play.strings::SHADER_PARAM_CENTER_Y	Keskikohta Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Visualisointia ei voitu ladata
+Play.strings::PLAY_EDIT_CROP	Muokkaa rajausta
+Play.strings::PLAY_VISUALS_SEE_ALL	Näytä kaikki
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Tehosteet ja rajaus
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Nuotti %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Pomppu
+Play.strings::PLAY_FIRST_EFFECT_BODY	Tehosteet pinoutuvat visualisoinnin päälle.\nKokeile Kaleidoskooppia tai Laatoitusta.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Pidä puhelin mahdollisimman lähellä projektorin linssiä.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Suunta
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Leikkaa suoraan seuraavaan kohtaukseen
+Play.strings::TV_CONNECTING	Yhdistetään…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Näyttää pienen reaaliaikaisen FPS-mittarin Toisto-näkymän otsakkeessa.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Suuntaa projektori pintaan, jonka ääriviivat haluat jäljentää.
+Play.strings::PLAY_ABOUT_EFFECTS	Tietoja tehosteista
+Play.strings::PLAY_SAVE_UPDATED	Päivitetty
+Play.strings::TV_PAIR_PIN_TITLE	Syötä television PIN
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Kierto
+Play.strings::PARAM_INFO_MOD_BODY	LFO:t nostavat ja laskevat parametria toistuvana aaltona ilman tulosignaalia. Synkronoidut LFO:t seuraavat yleistä BPM:ää. Verhokäyrät nousevat ja laskevat kerran jokaisella laukaisulla. Molempia on neljä; säädä nopeus ja muoto Ääneen reagoiva -valikossa. Yksi LFO voi ohjata useita parametreja yhtä aikaa.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Tarkkuus
+Play.strings::TV_AIRPLAY_NOTE	AirPlayssa on enemmän viivettä kuin Lazy Lighting Linkissä. Suosittelemme Lazy Lighting Linkiä live-esityksiin.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Napauta Näytön peilaus
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Keskikokoinen puskuri. Hyvä oletusvalinta paikalliseen lähetykseen.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Läikkien voimakkuus
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Vieritettäessä
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Sovita kehys.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Visualisointi näkyy vain valituilla muodoilla.
+Play.strings::PLAY_PLAYBACK_REPEAT	Toista
+Play.strings::PLAY_SAVE_FAILED	Tallennus epäonnistui
+Play.strings::PLAY_SCENE_OPEN	Avaa
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Näyttää Sovitus-näkymässä viimeksi valitun muodon, joka ei ole suorakulmio.
+Play.strings::SKETCH_REGION_INVERSE	Käänteinen
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Pieni puskuri. Lyhin viive, mutta vaatii vakaan Wi-Fi-yhteyden.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Poistetaanko ”%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Kaikkialla
+Play.strings::PLAY_PLAYBACK_ONCE	Kerran
+Play.strings::TV_READ_CONNECTION_GUIDE	Lue yhdistämisohje
+Play.strings::PARAM_INFO_MOD_TITLE	LFO ja verhokäyrä
+Play.strings::Adjust audio to new scene length	Sovita ääni kohtauksen uuteen pituuteen
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Käänteinen tasojärjestys
+Play.strings::SKETCH_NAME_PLACEHOLDER	Luonnoksen nimi
+Play.strings::PLAY_CUTOUT_APPLIED	Leikkaus käytössä
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Käsin lisätty projektori
+Play.strings::PLAY_FX_POST_CROP	Rajauksen jälkeen
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Avaa Asetukset
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Mykistää Toisto-näkymään tuomasi videot.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Häivytä mustan kautta kohtausten välillä
+Play.strings::PLAY_VIDEO_RESTART	Aloita alusta
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Palautetaanko kaikki esiasetukset?
+Play.strings::SKETCH_DELETE_MESSAGE	Kaikki sen ruudut poistetaan. Tätä ei voi kumota.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Ei vielä syvyyttä. Lisää se Mäppäyksen Valinnoista.
+Play.strings::SKETCH_SMOOTH_STROKES	Tasoita
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Tämä korvaa nykyisen kartoituksen.
+Play.strings::TV_SCANNER_CONNECTING	Yhdistetään…
+Play.strings::PLAY_SCENES_INFO_TITLE	Kohtaukset
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Ei tallennettuja kartoituksia
+Play.strings::SKETCH_RENAME_TITLE	Nimeä luonnos uudelleen
+Play.strings::PLAY_REPLACE_VISUAL	Korvaa visualisointi
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Syötä TV-apin Manual Connection -kohdassa näkyvä IP-osoite.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Ohjaa projektorin reaaliaikaista renderöintiä. Korkeammat asetukset voivat kuluttaa enemmän virtaa.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Tasoita
+Play.strings::PLAY_BALL_DROP_RESET	Nollaa
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Piirrä
+Play.strings::PLAY_PRESET_UPDATE	Päivitä esiasetus
+Play.strings::TV_CONNECT_WITH_CABLE	Yhdistä kaapelilla
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Verho %1$d
+Play.strings::PARAM_INFO_SET_UP	Määritä seuranta
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Siirto
+Play.strings::PLAY_PLAYBACK_LOOP	Silmukka
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Editori
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Päähäivytys
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Ei mitään
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Toisen visualisoinnin takana — siirrä eteen napauttamalla
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Piirros %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Tasapainoinen
+Play.strings::PLAY_HIDE_VISUAL	Piilota visualisointi
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Palauta kaikki esiasetukset
+Play.strings::TV_CAST_SEARCHING_DETAIL	Varmista, että projektorissa on Live Cast -välilehti auki ja että se on samassa Wi-Fi-verkossa.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Kamera ei ole käytettävissä
+Play.strings::FX_NAME_BLUR	Sumennus
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Lataa kuva
+Play.strings::PLAY_ADD_SHAPES_HINT	Lisää muotoja
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Tallenna kartoitus
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Ohjaa toistoa, uudelleenkäynnistystä ja kiertoa yhdessä.
+Play.strings::SHADER_PARAM_BLUR	Sumennus
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — aikakatkaisu
+Play.strings::TV_PAIR_PIN_MESSAGE	Anna televisiossa näkyvä nelinumeroinen PIN-koodi.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	”Lähetä televisioon” toimii Wi-Fin kautta Lazy Lighting Link -apin kanssa projektorissa, jossa on Android TV tai Google TV. Voit myös napauttaa ”Lataa”, kopioida videon USB-muistiin ja toistaa sen suoraan projektorista.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	nykyinen projektori
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Analysoidaan musiikkia...
+Play.strings::PLAY_TIMELINE_SPLIT	Jaa
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Ilmaiset
+Play.strings::PLAY_VIDEO_MUTE	Mykistä ääni
+Play.strings::PARAM_MIDI_CC_PROMPT	Syötä CC-numero väliltä 0–127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Ota kuva, kohdista se ja piirrä animaation ruudut sen päälle.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 muoto
+Play.strings::SKETCH_BRUSH_MARKER	Tussi
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Livevideon tulo
+Play.strings::PLAY_SHOW_PROJECT_NAME	Näytä projektin nimi
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Ulkoasu
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Tyhjennä
+Play.strings::SKETCH_DELETE_TITLE	Poistetaanko luonnos?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	LIVEVIDEO
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Valitse nimi
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Aikajana
+Play.strings::PARAM_INFO_HAND_BODY	Ohjaa parametria kädellä kameran kautta: X ja Y seuraavat käden sijaintia, Kierto kulmaa ja Etäisyys läheisyyttä. Ota ensin seuranta käyttöön Ääneen reagoiva -valikossa.
+Play.strings::PLAY_TIMELINE_FLATTEN	Tasoita
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Piilota palkit vieritettäessä
+Play.strings::FX_NAME_COLOR_CYCLE	Värikierto
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Rajaus tehdään ensin, ja sitten tehosteet käytetään vain rajattuun osaan, joten tehoste pysyy rajauksen sisällä.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Virtausnopeus
+Play.strings::PLAY_SCENES_INFO_WATCH	Katso opastus
+Play.strings::PLAY_VIDEO_SCOPE	Kohde
+Play.strings::TV_PAIR_BUSY	Televisio on varattu. Palaa sen Home- tai Live Cast -näyttöön ja yritä uudelleen.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Nykyinen BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Minikartan pikkukuvat
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Piilota visualisointilista
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Tallennettu Kuviin
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Visualisointi täyttää pinnan, mutta valitut muodot leikataan pois ja jäävät pimeiksi.
+Play.strings::SHADER_PARAM_TILES	Laatat
+Play.strings::PLAY_EXPORT_FINISHING	Viimeistellään videota…
+Play.strings::TV_OPEN_AIRPLAY	Avaa AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Aikajanan kuvaa ei voitu kaapata.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Uudet tasot näkyvät luetteloiden vasemmalla tai ylhäällä lopun sijaan.
+Play.strings::PLAY_SAVE_SAVE_COPY	Tallenna kopiona
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 parametri
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Saatavilla olevat TV-apit
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Esiasetus %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Televisioon ei saatu yhteyttä. Pidä television appi auki, yhdistä molemmat laitteet samaan Wi-Fi-verkkoon ja salli Lazy Lightingille paikallisverkon käyttö Asetuksissa. Vierasverkko tai VPN voi estää yhteyden.
+Play.strings::TV_SCANNER_INSTRUCTION	Skannaa televisiossa näkyvä QR-koodi
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Kynäsivellin
+Play.strings::TV_AIRPLAY_TITLE	Yhdistä AirPlaylla
+Play.strings::PLAY_ENABLE	Ota käyttöön
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Nauhasivellin
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Yhdistä
+Play.strings::PLAY_UNHIDE	Näytä
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Mustavalkoinen
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Korvataanko nykyinen tallennus ”%@”?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Tussisivellin
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Etsi näytön peilauksen painike
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Manuaalinen yhteys
+Play.strings::TV_SWITCH_TO_PLAYBACK	Vaihda toistotilaan
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d s
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Videota ei voitu ladata. Tarkista yhteys.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	PNG-kuvaa ei voitu luoda
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	”%@” on jo olemassa
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Heijastuksen voimakkuus
+Play.strings::SKETCH_CAPTURE_INTRO	Kuvaa projisointisi ja piirrä animaatio suoraan sen päälle.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Seuraava visualisointi
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Poistaa kaikki tämän visualisoinnin tallennetut esiasetukset ja palaa Esiasetukseen A.
+Play.strings::PLAY_SHOW_FPS	Näytä FPS
+Play.strings::PLAY_VISUALS	Visualisoinnit
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Ota kuva mahdollisimman läheltä projektoria.
+Play.strings::PLAY_ADD_FX	Lisää tehoste
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Tallennus epäonnistui
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Tehosteet
+Play.strings::SKETCH_BRUSH_GLOW	Hohto
+Play.strings::PLAY_MASK	Maski
+Play.strings::TV_SEARCHING	Etsitään Lazy Lighting Linkiä…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Renderöi kohtaukset videoksi
+Play.strings::PLAY_VIDEO_VOLUME	Äänenvoimakkuus
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Videon vientiä ei voitu aloittaa.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Työntövoima
+Play.strings::SKETCH_PROJECTOR_PHOTO	Projektorin kuva
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Eteenpäin
+Play.strings::SKETCH_ERASER_SIZE	Pyyhekumin koko
+Play.strings::PLAY_PERFORMANCE_EMPTY	Lisää visualisointi ohjattavaksi
+Play.strings::PLAY_DELETE_FAILED	Poisto epäonnistui
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Edellinen visualisointi
+Play.strings::PLAY_ADD_TO_TIMELINE	Lisää aikajanalle
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Sisällytä koko valaistu alue kuva-alueeseen.
+Play.strings::PARAM_OUTPUT_RANGE	Ulostuloalue
+Play.strings::PLAY_MASK_APPLIED	Maski käytössä
+Play.strings::PLAY_FIRST_VISUAL_BODY	Visualisoinnit toistuvat kohdistamiesi muotojen sisällä. Aloita shaderista, videosta tai kuvasta.
+Play.strings::TV_CAST_PROFILE_LIVE	Suora
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projektoria ei ole yhdistetty
+Play.strings::PLAY_REORDER	Järjestä uudelleen
+Play.strings::PLAY_VIDEO_UNMUTE	Poista mykistys
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Täyttösivellin
+Play.strings::SKETCH_CLOSE_MESSAGE	Luomuksesi sulkeutuu, eikä sitä lisätä esitykseen. Napauta Valmis, jos haluat tallentaa sen ensin.
+Play.strings::PLAY_CROP_ASPECT	Kuvasuhde
+Play.strings::PLAY_SELECT_INPUT	Valitse visualisointi
+Play.strings::PLAY_PLAYBACK_PING_PONG	Edestakaisin
+Play.strings::FX_NAME_TILE	Laatoitus
+Play.strings::PLAY_SAVE_NEXT	Seuraava
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Sävyn kierto
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Parametreja: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	Televisio hylkäsi lähetyksen (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Nykyisen visualisoinnin toisto jatkuu. Yritä valita seuraava visualisointi uudelleen.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Helppo vienti
+Play.strings::SKETCH_DRAFT_SAVED	Luonnos tallennettu
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Kuvien käyttö ei ole sallittu: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Kuvaa ei voitu ladata. Aiempi kuvasi säilytettiin.
+Play.strings::PLAY_FILL	Tausta
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Diffuusio
+Play.strings::TV_UPLOAD_NO_RESPONSE	Televisio ei vastannut.
+Play.strings::SKETCH_BRUSH_PEN	Kynä
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 visualisointi
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Videon vienti epäonnistui.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Projektorin havaittu resoluutio on %@, joten %@-ulostulo ei ole käytettävissä.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Ladataanko ”%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Äänireaktiivisuus
+Play.strings::PLAY_SEND_TO_FRONT	Siirrä etummaiseksi
+Play.strings::TV_PLAYBACK_SENT	Lähetetty televisioon
+Play.strings::PLAY_VIDEO_ROTATE	Kierrä 90°
+Play.strings::PLAY_TROUBLESHOOT	Vianmääritys
+Play.strings::PLAY_BALL_DROP_IMAGE	Kuva
+Play.strings::SKETCH_ANIMATION_STYLE	Animaatiotyyli
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Päällekkäisellä muodolla maskattu visualisointi näkyy vain leikkausalueella.
+Play.strings::PLAY_VIDEO_AUDIO	Ääni
+Play.strings::SKETCH_ANIMATIONS_BODY	Luo animaatioita ruutu kerrallaan ja projisoi ne toistuvina silmukoina. Muodot-toiminnolla voit piirtää kohdistettujen muotojen sisään tai ulkopuolelle.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Tehosteet käytetään ensin koko visuaaliin, ja sitten rajaus leikkaa siitä oman osasi, joten tehoste voi katketa rajauksen reunoilla.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projektori yhdistetty
+Play.strings::PLAY_TIMELINE	Aikajana
+Play.strings::SKETCH_ALIGN	Kohdista
+Play.strings::PLAY_VIDEO_PLAYBACK	Toisto
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Pyyhkäise alas oikeasta yläkulmasta
+Play.strings::TV_MANUAL_ENTER_CODE	Syötä IP-osoite
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Valmis renderöimään: %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Visuaaleja ei löytynyt
+Play.strings::PLAY_SCENES_TITLE	Kohtaukset
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Yritä uudelleen vientinäytöltä.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Määritä uudet visualisoinnit automaattisesti
+Play.strings::About Effects	Tietoja tehosteista
+Play.strings::PARAM_ASSIGNED_BADGE	Määritetty
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simulaatio
+Play.strings::PLAY_ADD_SCENE	Lisää kohtaus
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Hehkusivellin
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f s
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Hae visuaaleja
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Siirrä toistopäätä kauemmas jakson reunasta.
+Play.strings::PLAY_TUT_SCENES_HERE	Avaa kohtauksesi tästä
+Play.strings::FX_NAME_INVERT	Käänteiset värit
+Play.strings::PLAY_MASK_INFO_TITLE	Maskit ja leikkaukset
+Play.strings::PLAY_SEND_FORWARD	Siirrä eteenpäin
+Play.strings::SKETCH_ANIMATIONS_TITLE	Piirrosanimaatiot
+Play.strings::SKETCH_ERROR_TITLE	Luonnosvirhe
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ valmis
+Play.strings::PLAY_BALL_DROP_SPACE	Avaruus
+Play.strings::PLAY_INPUT_CROP_LOCATION	Syötteen rajauksen paikka
+Play.strings::SKETCH_BRUSH_RIBBON	Nauha
+Play.strings::TV_LAZY_LINK_BODY	Avaa Lazy Lighting TV -appi projektorissa tai televisiossa ja valitse laite alta. Molempien laitteiden on oltava samassa Wi-Fi-verkossa.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Liian monta pariliitosyritystä. Odota hetki ja yritä uudelleen.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Voit avata sen uudelleen luonnoskamerasta; se avautuu kohdistusvaiheeseen.
+Play.strings::PLAY_EXPORT_TIMELINE	Vie aikajana
+Play.strings::TV_LAZY_LINK_SUBTITLE	Lataa appi projektoriin, jossa on Android TV tai Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Siirrä taaksepäin
+Settings.strings::SETTINGS_REMOTE_VIDEO	Käytä etävideolähteenä
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Välimuisti tyhjennetty
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Viesti
+Settings.strings::SETTINGS_GUIDE	Opas
+Settings.strings::DOWNLOAD_VISUALS_ALL	Lataa kaikki
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Koot ovat videotiedostojen likimääräisiä kokoja. Ladatut silmukat pysyvät käytettävissä, kun appi on auki; iOS voi poistaa ne myöhemmin, jos tallennustila käy vähiin.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	Visualisointeja: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Lataus keskeytettiin. Valmiit visualisoinnit ovat käytettävissä.
+Settings.strings::SETTINGS_FAQ	Usein kysyttyä
+Settings.strings::SETTINGS_VERSION_FORMAT	Versio %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Vaalea
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Vaatii latauksen
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Anna palautetta
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Lazy Lighting Pro -tilaus aktiivinen
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Nämä videot ladataan uudelleen, kun käytät niitä seuraavan kerran.
+Settings.strings::DOWNLOAD_VISUALS	Lataa visualisointeja
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Lazy Lighting Pro -tilaus aktiivinen
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Videoiden välimuisti
+Settings.strings::SETTINGS_CONTACT_US	Ota yhteyttä
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	Ladattavana: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Sovelluksen kieli
+Settings.strings::SETTINGS_APPEARANCE	Ulkoasu
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Lataamatta jääneitä visualisointeja: %d. Yritä uudelleen napauttamalla luokkaa.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Ladataan visualisointeja…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Kaikki valitut visualisoinnit on ladattu.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Ladattu
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Shader-, piirros- ja syvyysvisualisoinnit sisältyvät jo sovellukseen. Lataa videosilmukat luokittain tai kaikki kerralla.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	Sähköposti (valinnainen)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Palauta ostokset
+Settings.strings::SETTINGS_TITLE	Asetukset
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Ladatut VJ-silmukat poistetaan. Tallennetut projektit ja tuodut videot säilyvät ennallaan.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Poistetaanko ladatut videot?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Tumma
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Lasketaan…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Maksaisitko mieluummin kuukausittain?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Tämä visuaali vaatii Pron
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	7 päivää ilmaiseksi
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	Saat 7 päivää ilmaiseksi. Mitään ei veloiteta ennen kokeilun päättymistä.
+Subscription.strings::SPECIAL_OFFER_TITLE	Avaa 30 päivää Lazy Lighting Prota
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	7 päivän kuluttua
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Avaa kaikki visuaalit
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Aloita ilmainen viikko
+Subscription.strings::SETUP_OFFER_START	Aloita 30 ilmaista päivää
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Poista vesileima
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Sen jälkeen %@/vuosi. Peru milloin vain.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	5 päivän kuluttua
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Kokeilusi päättyy 2 päivän kuluttua.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Jatka
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Ei vesileimaa · Rajattomasti projekteja · Kaikki visuaalit
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Tilaa napauttamalla
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Kertaostos
+Subscription.strings::SUBSCRIPTION_YEAR	Vuosi
+Subscription.strings::SPECIAL_OFFER_CTA	Aloita 30 ilmaista päivää
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Hanki Lazy Lighting Pro sen sijaan hintaan %@. Peru milloin vain.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Videoiden vienti vaatii Pron
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Ilmainen kokeilu
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Sinulta veloitetaan %@ joka vuosi, kunnes perut tilauksen.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Kuukausilaskutus, peru milloin vain
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Tilaa nyt
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	7 päivää ilmaiseksi, sitten %1$@ (%2$@/kk)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 päivää ilmaiseksi
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	7 päivää ilmaiseksi, sitten %@/kk
+Subscription.strings::SURVEY_REVIEW_01	Tämä sovellus toimii todella hyvin. Tehosteet muuttavat minkä tahansa pinnan heti mielikuvituksen leikkikentäksi.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Reagointi ääneen
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Avaa koko sovellus, tallenna projekteja ja poista vesileima
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Älykkäät muodot vaativat Pron
+Subscription.strings::SURVEY_REVIEW_02	Sovellus on hauska ja helppokäyttöinen, varsinkin jos olet vasta aloittamassa projektiomappausta. Suosittelen lämpimästi!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Poista vesileima, tallenna projekti ja käytä kaikkia Pro-toimintoja.
+Subscription.strings::SETUP_OFFER_BODY	Aloita 30 ilmaisella päivällä ja avaa premium-visuaalit, Pro-työkalut ja rajattomat luovat istunnot.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Avaa koko sovelluksen käyttöön
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Edullisin
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Läpinäkyvät kuvat vaativat Pron
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Ääneen reagointi vaatii Pron
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Kaikki visuaalit, omat mappaukset, tallennus ja vienti. Ei vesileimaa.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Kokeile 7 päivää
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Osto
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Avaa pysyvä käyttöoikeus
+Subscription.strings::SURVEY_REVIEW_03	Teen tällä valokoristeita olohuoneeseen juhlapyhiksi. Käyttö on hauskaa ja käyttöönotto helppoa. Lapseni ja minä olemme aivan innoissamme!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Näytä tilaukset
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Tilaa
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Tallenna projektisi
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Ilmainen
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Luo omia mappauksia
+Subscription.strings::SPECIAL_OFFER_DECLINE	Ei kiitos
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	7 päivän ilmaisen kokeilun jälkeen veloitetaan %@ kuukaudessa, ellet peru tilausta.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Suora kamerakuva vaatii Pron
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Vesileiman poisto vaatii Pron
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Päivitä Prohon
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Tämä malli on Pro-ominaisuus
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Kokeile ilmaiseksi
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Tee mistä tahansa pinnasta show
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Kokeile hintaan %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Vedä jokainen kulma kuution päälle · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Kaikki Pro-toiminnot käyttöösi
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	7 päivän ilmaisen kokeilun jälkeen veloitetaan %@ vuodessa, ellet peru tilausta.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/vuosi
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Tallenna mappaukset
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Avaa Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Säästä %lld %%
+Subscription.strings::SURVEY_REVIEW_04	Olitpa DJ tai halusitpa vain kokeilla projektoria ja iPadia kotona, tässä on etsimäsi sovellus!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/kk
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Valitse kuukausitilaus
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Luo mappauksia
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Kertamaksu
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 päivää ilmaiseksi
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Mäppää kuutio ja avaa erikoistarjouksesi
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Kertamaksu %@. Pysyvä käyttöoikeus.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modulaatio vaatii Pron
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Muistutamme sinua kokeilun päättymisestä.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Säästä 48 %
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Peru milloin vain ennen kokeilun päättymistä
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Kuvien tuonti vaatii Pron
+Subscription.strings::SURVEY_REVIEW_05	Etsin helppoa tapaa tehdä projektiomappausta. On mahtavaa, että voin tehdä sen iPadilla ja lähettää projektoriin AirPlaylla!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	Ensimmäiset 7 päivää ilmaiseksi
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Hanki Lazy Lighting Pro tänään
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Lataa videoita ja kuvia
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Ei kiitos
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Peru milloin tahansa.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Projektorin ulostulo
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Aloita ilmainen kokeilusi
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Avaa Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Valmiit visuaalit
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	Ensimmäiset 7 päivää ilmaiseksi, sen jälkeen %@. Peru milloin vain.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Poista vesileimat
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	On ihanaa, että voin luoda hienoja tehosteita myös liikkeellä kannettavalla projektorilla ja iPadilla!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Viikoittain
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Peru milloin tahansa App Storen asetuksista.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Hanki Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/kk
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Vuosittain
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Suora videolähde vaatii Pron
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Mappauksen tausta vaatii Pron
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Sinulle valitut Pro-ominaisuudet
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Kuvamuodot vaativat Pron
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Tämä tehoste vaatii Pron
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Tallenna ja lataa projekteja Lazy Lighting Prolla
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Sinulta veloitetaan %@ joka kuukausi, kunnes perut tilauksen.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Veloitus alkaa. Voit perua milloin vain ennen sitä.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Mäpätty!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Tallenna ja vie
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Valitse tilaus
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Vie projekti
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Suora videolähde
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Rajattomat projektit vaativat Pron
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Videoiden tuonti vaatii Pron
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Aloita ilmainen kokeilu
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Käytä tätä pohjaa sovelluksen täysillä ominaisuuksilla
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Näytä kaikki tilaukset
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Sen jälkeen %@/kk. Peru milloin vain.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Pysyvä
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Sen jälkeen %@/kk. Peru milloin vain.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Muistutamme sinua 2 päivää ennen kokeilun päättymistä
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Aloita ilmainen viikko
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Kertatarjous
+Subscription.strings::SUBSCRIPTION_LETS_GO	Aloitetaan
+Subscription.strings::SETUP_OFFER_SKIP	Ohita tarjous
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Poista vesileima
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Kuukausittain
+Subscription.strings::SUBSCRIPTION_MONTH	Kuukausi
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Vuosilaskutus, vain %@/kk
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Tänään
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Tee mistä tahansa pinnasta luova kangas.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Oppaat
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Keskitaso
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Se näkyy juuri nyt projektorin kuvassa.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Olen kokeillut vähän ja osaan vain perusteet.
+Survey.strings::SURVEY_TARGET_HOUSE	Taloni ulkoseinät
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Voit aloittaa luomisen heti.
+Survey.strings::SURVEY_WISH_LOOKING	Katselen vain
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Lisää projektori, kun olet valmis
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Videon vienti
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Mäppäystausta
+Survey.strings::SURVEY_BEFORE_LABEL	Ennen
+Survey.strings::SURVEY_TIME_TITLE	Useimmat tekevät ensimmäisen projisointinsa alle 3 minuutissa
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Haluan vain kokeilla
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Valmiit projektit
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Liity joukkoon: yli %@ ihmistä käyttää Lazy Lightingia
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Tallenna niin monta projektia kuin haluat
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Voit ohittaa tämän vaiheen
+Survey.strings::SURVEY_WISH_MUSIC	Musiikin tahdissa liikkuvat visuaalit
+Survey.strings::SURVEY_TASTE_NEON	Neonvalot
+Survey.strings::SURVEY_FAVORITES_TITLE	Valitse mieleisesi mappingit
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Heijasta suoraa kamerakuvaa
+Survey.strings::SURVEY_TASTE_OPTICAL	Mustavalkoinen illuusio
+Survey.strings::SURVEY_WISH_PROJECTS	Useita projekteja
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Kokeilen projektiomäppäystä ensimmäistä kertaa.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Kodin esineisiin
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	En tiedä vielä
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Tallenna esityksesi videoksi jaettavaksi
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Ulkokohteisiin
+Survey.strings::SURVEY_GENDER_MALE	Mies
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Ei vesileimaa
+Survey.strings::SURVEY_USE_CASE_HOME	Kodin ja juhlapyhien koristelu
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Suosituskoodi
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Kyllä, näen sen
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Aloita valmiista malleista taloille, lahjoille ja muulle
+Survey.strings::SURVEY_PROJECTOR_TITLE	Onko sinulla projektori?
+Survey.strings::SURVEY_TIME_BODY	Kokemusta ei tarvita.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Etkö näe sitä projektorin kuvassa?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Asiantuntija
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Kaikki animoidut visuaalit ja videosilmukat
+Survey.strings::SURVEY_WISH_HOLIDAY	Juhlapäivien teemavisuaalit
+Survey.strings::SURVEY_PICKS_BODY	Pro-työkalut juuri sinun tapaasi käyttää Lazy Lighting -sovellusta.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Ei haittaa, jos ei ole – voit aloittaa suoraan iPadillasi.
+Survey.strings::SURVEY_PHONE_POINT_TV	Näytä se televisiossa AirPlayn avulla
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Ei se mitään! Voimme ottaa sen käyttöön myöhemmin.
+Survey.strings::SURVEY_TARGET_WALL	Seinä tai huone
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Vedä muodon kulmia, niin se sopii mihin tahansa esineeseen
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Suora kamerakuva
+Survey.strings::SURVEY_CORNER_CANT_SEE	En näe sitä projektorin kuvassa
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Jatka laitteellasi
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Yhteisö
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Millainen sisältö sinua kiinnostaa?
+Survey.strings::SURVEY_REFERRAL_TITLE	Mistä kuulit meistä?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Ei kokemusta
+Survey.strings::SURVEY_REFERRAL_OTHER	Muu
+Survey.strings::SURVEY_PICKS_TITLE	Valittu sinulle
+Survey.strings::SURVEY_WISHES_TITLE	Mahtavaa!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Lisää hehkua, väriä ja liikettä mihin tahansa visuaaliin
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Ystäviltä tai perheeltä
+Survey.strings::SURVEY_PICKS_BASED_ON	Valintasi:
+Survey.strings::SURVEY_GENDER_TITLE	Mikä on sukupuolesi?
+Survey.strings::SURVEY_TARGET_OBJECT	Esine, kuten laatikko tai patsas
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Ei vesileimaa
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Aloittelija
+Survey.strings::SURVEY_TASTE_ORGANIC	Pehmeä ja orgaaninen
+Survey.strings::SURVEY_PHONE_BODY	Kaikki toimii ensin tällä näytöllä.
+Survey.strings::SURVEY_CONTENT_GEAR	Laitesuositukset
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Yhdistä projektori, kun olet valmis
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Autamme yhdistämään sen hetkessä
+Survey.strings::SURVEY_CORNER_DONE	Täydellistä! Tätä on projektiomäppäys.
+Survey.strings::SURVEY_TASTE_PATTERN	Värikkäät muodot
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Ei hätää!
+Survey.strings::SURVEY_ANALYZING_TITLE	Mukautamme kokemustasi
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Kyllä, jopa sen, joka lojuu kaapin perällä.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Rajattomasti projekteja
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Lähetä
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Nainen
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Visuaalit sykkivät ja liikkuvat musiikkisi tahtiin
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI-ohjaus
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Reagointi ääneen
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Lazy Lighting muuttaa minkä tahansa tilan valoshowksi
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Minkä ikäinen olet?
+Survey.strings::SURVEY_CORNER_BODY	Seuraa projektorin kuvaa samalla kun vedät.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Esikatsele kaikkia visuaaleja ja luo kokonaisia mappauksia pelkällä puhelimella
+Survey.strings::SURVEY_FEATURES_TITLE	Tee mistä tahansa valoshow
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Arvosana %@ App Storessa
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Some-livelähetykset
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Olen jo projektiomäppäyksen ammattilainen.
+Survey.strings::SURVEY_PROJECTOR_NO	Ei vielä
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Tämä auttaa meitä kehittämään tulevien päivitysten ominaisuuksia.
+Survey.strings::SURVEY_USE_CASE_PARTY	Järjestän juhlat
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Mihin aiot projisoida?
+Survey.strings::SURVEY_VISUALS_BODY	Jotain jokaiselle seinälle, esineelle ja vuodenajalle.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Paljonko kokemusta sinulla on projektiomäppäyksestä?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Esikatsele kaikkia visuaaleja ja luo kokonaisia mappauksia pelkällä iPadilla
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Täytä se animoiduilla visuaaleilla, videoilla tai omilla kuvillasi
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Mistä visualisoinnista pidät eniten?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Musiikki- ja VJ-esityksiin
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Älykkäät muodot
+Survey.strings::SURVEY_AGE_UNDER_18	Alle 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Analysoimme vastauksiasi
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Ei, en näe sitä
+Survey.strings::SURVEY_TARGET_TITLE	Mitä valaisisit ensimmäisenä?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Aloita luominen puhelimellasi heti
+Survey.strings::SURVEY_VISUALS_TITLE	Valitse yli 100 visualisoinnista tai luo omasi
+Survey.strings::SURVEY_PHONE_TITLE	Eikö projektoria vielä ole? Aloita puhelimella
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting heijastaa valoa oikeisiin esineisiin, lahjapaketista koko taloon.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Aloita luominen nyt ja yhdistä projektori myöhemmin
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Olen tehnyt oikeita projekteja, mutta opettelen vielä.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Voit käyttää mitä tahansa projektoria
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Sovitamme visuaalit tilaasi
+Survey.strings::SURVEY_GENDER_OTHER	Muu
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Suunnittele ja esikatsele mäppäystäsi heti tässä
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Syötä suosituskoodi\n(valinnainen)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Kaikki tehosteet
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Näkyykö Lazy Lighting -logo projektorin kuvassa?
+Survey.strings::SURVEY_WISHES_BODY	Mitä ominaisuuksia haluaisit käyttää?
+Survey.strings::SURVEY_CORNER_TITLE	Vedä kulmaa, kunnes se täyttää projektorin kuvan
+Survey.strings::SURVEY_AFTER_LABEL	Jälkeen
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Omien kuvien ja videoiden käyttö
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Puhdas kuva projektorilla
+Survey.strings::SURVEY_FAVORITES_BODY	Näin voimme mukauttaa kokemustasi.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Ohjaa esitystäsi livenä MIDI-ohjaimella
+Survey.strings::SURVEY_PROJECTOR_YES	Kyllä, minulla on
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Anna sen liikkua musiikkisi tahdissa
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Valmiit mallipohjat
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Kaikki visuaalit
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Valitsemme ideoita sinulle
+Survey.strings::SURVEY_PROJECTOR_BODY	Ei haittaa, jos ei ole – voit aloittaa suoraan puhelimellasi.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Suunnittele mäppäys tilasi valokuvan päälle
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Ammatti-installaatioihin
+Survey.strings::SURVEY_USE_CASE_SHOWS	Esitykset, tapahtumat ja installaatiot
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Ota kuva ja leikkaa kohteesi irti muodoksi
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generaattori
+UI.strings::General	Yleiset
+UI.strings::Static	Staattinen
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Ristiviivoitus
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Etsitään kohteita…
+UI.strings::Listening for MIDI	Odotetaan MIDIä
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Särkyvä mosaiikki
+UI.strings::Fill Color	Täyttöväri
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Prismalasi
+UI.strings::Color Drift	Värin liukuminen
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Spektrinen pyyhkäisy valaisee terävät syvyyden ääriviivat.
+UI.strings::Settings	Asetukset
+UI.strings::Smooth Squiggle Contours	Pehmeät aaltoääriviivat
+UI.strings::Neon Grid	Neonruudukko
+UI.strings::Time to fall back to zero.	Aika, jossa taso laskee takaisin nollaan.
+UI.strings::Reveal	Paljastus
+UI.strings::Abstract Crystal Soup	Abstrakti kristallikeitto
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Valitse shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Voit muuttaa tätä myöhemmin.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Toistaa koko muodon jokaisella liipaisulla, oli isku kuinka lyhyt tahansa.
+UI.strings::Done	Valmis
+UI.strings::Accent Color	Korostusväri
+UI.strings::Abstract Liquid Wire	Abstrakti nestelanka
+UI.strings::Fill	Täyttö
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Pyyhi
+UI.strings::Adjust bands until the meter follows the music	Säädä taajuusalueita, kunnes mittari seuraa musiikkia
+UI.strings::Next	Seuraava
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Pulssilasikerrokset
+UI.strings::Timing	Ajoitus
+UI.strings::Audio reactive	Ääneen reagoiva
+UI.strings::UI_UNDO	Kumoa
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Sävypyyhkäisy
+UI.strings::Border and Pin Color	Reunan ja kulmapisteiden väri
+UI.strings::Corner	Kulma
+UI.strings::Soft Blob	Pehmeä möykky
+UI.strings::Gift Ribbon	Lahjanauha
+UI.strings::Line Drop	Putoavat viivat
+UI.strings::DEPTH_CUTOUT_TITLE	Tarkista irrotus
+UI.strings::Pom Bow	Tupsurusetti
+UI.strings::Sketch	Piirros
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Haarautuvat salamat rätisevät ääriviivoja pitkin.
+UI.strings::DEPTH_FINISHING	Valmistellaan muotoa…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Toistaa muodon tälle parametrille jokaisella liipaisulla — musiikin iskusta tai MIDI-nuotista.
+UI.strings::Draw frame-by-frame animations for your projection.	Piirrä projisointiin animaatioita ruutu kerrallaan.
+UI.strings::Center	Keskikohta
+UI.strings::Signal Square Tunnel	Neliösignaalitunneli
+UI.strings::Fader (pitch bend)	Liukusäädin (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Hehkuvat virrat valuvat syvyyspinnan rinteitä pitkin.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Pyörivä säde paljastaa syvyyden muovaamat etäisyysrenkaat ja kaiut.
+UI.strings::Play music in the room	Soita musiikkia huoneessa
+UI.strings::Gift Bow	Lahjarusetti
+UI.strings::Adjustment	Säätö
+UI.strings::Last Control	Viimeisin säädin
+UI.strings::Looking for 4 tags	Etsitään 4 merkkiä
+UI.strings::Show visuals in mapping	Näytä visuaalit mäppäyksessä
+UI.strings::Autosave and Return Home	Tallenna automaattisesti ja palaa aloitusnäyttöön
+UI.strings::Telephoto	Telekamera
+UI.strings::BuiltInUltraWideCamera	Ultralaajakulmakamera
+UI.strings::Prismatic Reef	Prismariutta
+UI.strings::Hand Control	Eleohjaus
+UI.strings::Assign to Buttons	Määritä painikkeisiin
+UI.strings::Amoeba Walk	Liikkuva ameeba
+UI.strings::Gain	Vahvistus
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Ei vielä visuaaleja
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Lasimaalaus
+UI.strings::DEPTH_RETAKE	Ota uusi kuva
+UI.strings::Wired MIDI	Langallinen MIDI
+UI.strings::4 tags locked	4 merkkiä lukittu
+UI.strings::Save Draft	Tallenna luonnos
+UI.strings::Color Spread	Värien hajonta
+UI.strings::Terms of Use	Käyttöehdot
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Vastakkaiset pyyhkäisyt törmäävät syvyyden ääriviivoilla.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Tähtikuviot
+UI.strings::Primary Color	Pääväri
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Digitaalinen sade
+UI.strings::Eyes	Silmät
+UI.strings::Grid Sections	Ruudukon jaot
+UI.strings::Blob Jello	Hyytelömöykky
+UI.strings::Pixel Kaleido Burst	Pikselikaleidoskoopin purkaus
+UI.strings::Preparing camera	Valmistellaan kameraa
+UI.strings::Remove	Poista
+UI.strings::This resets the colors and pattern on this page to their defaults.	Tämä palauttaa sivun värit ja kuvion oletusarvoihin.
+UI.strings::Unassigned	Ei määritetty
+UI.strings::Camera	Kamera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Pulssikaiku
+UI.strings::UI_REDO	Tee uudelleen
+UI.strings::Neon Ember	Neonhiillos
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Anna valojen seurata suoraa ääntä, mikrofonia, linjatuloa tai järjestelmän ääntä.
+UI.strings::Full	Täysi tarkkuus
+UI.strings::Restore to Defaults	Palauta oletukset
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Muokkaa
+UI.strings::0.5x Ultra Wide	Ultralaajakulma 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Kumoa
+UI.strings::Color	Väri
+UI.strings::Skip	Ohita
+UI.strings::1x Wide	Laajakulma 1×
+UI.strings::Oil Swirl	Öljypyörre
+UI.strings::Configure Audio	Ääniasetukset
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Pulssiparallaksikudos
+UI.strings::Pick an input source. You can change this any time in Settings.	Valitse tulolähde. Voit vaihtaa sen myöhemmin asetuksissa.
+UI.strings::Adjust Bass, Mid, and Treble bands	Säädä basso-, keski- ja diskanttialueita
+UI.strings::Unused	Käyttämätön
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Väreet leviävät jokaisesta ääriviivasta ja taittavat värejä kuin vesi.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Napauta kohdetta pitääksesi tai poistaaksesi sen.
+UI.strings::Bubbles	Kuplat
+UI.strings::Connections	Yhteydet
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Neonkyltti
+UI.strings::Please try again.	Yritä uudelleen.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Toimivat vain Kuvan viivat -muotojen kanssa.
+UI.strings::Style	Tyyli
+UI.strings::Device	Laite
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Seuraa iskua: pysyy ylhäällä niin kauan kuin ääni on viivan yläpuolella ja laskee sitten.
+UI.strings::Pad or key	Padi tai kosketin
+UI.strings::Receive wireless video from another device.	Vastaanota langatonta videota toisesta laitteesta.
+UI.strings::Add Background Image	Lisää taustakuva
+UI.strings::No controllable input selected	Ohjattavaa syötettä ei ole valittu
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Sateenkaari
+UI.strings::Enable Mask Mode	Ota maskitila käyttöön
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Revityt, väriä vaihtavat syvyysviivat ryömivät muodon poikki.
+UI.strings::Grid Line Color	Ruudukon viivan väri
+UI.strings::Shape	Muoto
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Siveltimen koko
+UI.strings::Front Camera	Etukamera
+UI.strings::How will you drive the show?	Miten haluat ohjata esitystä?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Valitse analysoitava äänilähde reaaliaikaisia äänireaktiivisia tehosteita varten.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Sateenkaaren väriset syvyysviivat kulkevat ja sykkivät yhdessä.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Lämmin vasaroitu metalli hitaasti vierivässä valossa.
+UI.strings::PHOTO_DEPTH_LOADING	Ladataan kuvaa…
+UI.strings::Switch Scene (Backward)	Vaihda kohtausta (taaksepäin)
+UI.strings::Connected: %@	Yhdistetty: %@
+UI.strings::Abstract Ink Vortex	Abstrakti mustepyörre
+UI.strings::UI_IMPORT_FROM_PHOTOS	Tuo Kuvat-apista
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Valoa taittava sateenkaarilasi, jonka pinnalla liikkuu kiiltoja.
+UI.strings::Recommended	Suositeltu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Liikkuva valo paljastaa korkeuserot kiiltojen ja heittovarjojen avulla.
+UI.strings::Filled	Täytetty
+UI.strings::Text	Teksti
+UI.strings::Live VJ	Live-VJ
+UI.strings::Overlay Accent	Päällekkäisyyksien korostus
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Hehkuvat jalokivenväriset lasiruudut taipuvat kohteen syvyyden mukaan.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Värien raja pyyhkii syvyyden läpi yhä uudelleen samaan suuntaan.
+UI.strings::Shader	Varjostin
+UI.strings::Adjust	Säädä
+UI.strings::Controls the local mapping editor shape design.	Määrittää muotojen ulkoasun laitteen mäppäyseditorissa.
+UI.strings::DEPTH_CROP_GUIDE	Muuta kokoa vetämällä kulmia tai siirrä vetämällä sisältä. ”Suorakulmio” pitää reunat suorina; ”Vapaa” liikuttaa jokaista kulmaa erikseen.
+UI.strings::Pie Shape	Ympyräsektori
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Salli kameran käyttö Asetuksissa, jotta voit käyttää käsien ja kasvojen seurantaa.
+UI.strings::Timeline	Aikajana
+UI.strings::Squiggle Contours	Aaltoääriviivat
+UI.strings::Interference	Interferenssi
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Kristallifasetit
+UI.strings::DEPTH_DETECTION_SUBTITLE	Muuta kuva muodoksi, jossa on syvyyteen reagoivia visualisointeja.
+UI.strings::Monthly	Kuukausittain
+UI.strings::No HomeKit light bulbs found.	HomeKit-lamppuja ei löytynyt.
+UI.strings::External	Ulkoinen
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Haarautuvat salamat seuraavat kohokuviota pehmeän jälkihehkun kera.
+UI.strings::Sine Warp Thing	Sinivääristymä
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Abstrakti plasmasumu
+UI.strings::Any	Mikä tahansa
+UI.strings::Brush Cycle	Sivellinkierto
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Pulssipistepilvi
+UI.strings::Vhs Tape Contour	VHS-nauhan ääriviivat
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Kylmä, käänteinen pyyhkäisy paljastaa hienot syvyystasanteet.
+UI.strings::Abstract Pulse Veins	Abstraktit pulssisuonet
+UI.strings::Listening for Note	Odotetaan nuottia
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Pulssirailosilmukka
+UI.strings::No device connected	Ei yhdistettyä laitetta
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Seuraa kosketinta: pysyy ylhäällä, kun kosketin on painettuna, ja laskee, kun se vapautetaan.
+UI.strings::Recent	Viimeisimmät
+UI.strings::Get notified	Salli ilmoitukset
+UI.strings::Play All Visuals	Toista kaikki visualisoinnit
+UI.strings::Play Once	Toista kerran
+UI.strings::Restore Purchases	Palauta ostot
+UI.strings::Synthwave Chrome Road	Synthwave-kromitie
+UI.strings::Delete	Poista
+UI.strings::Tags locked. Capturing...	Merkit lukittu. Kuvataan…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Kuva hajoaa liukuviksi lasimaalauspaloiksi.
+UI.strings::PULSE_VISUALS	Pulssi
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Ota tai valitse kuva. Poistamme taustan ja laskemme syvyyden laitteellasi.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Äänen synkronoinnin asetukset koskevat koko projektia ja kaikkia visualisointeja.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Kaleidoskooppi 2
+UI.strings::Chrome Weave	Kromikudos
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Reunaliekit
+UI.strings::Psychedelic Velvet Star	Psykedeelinen samettitähti
+UI.strings::DEPTH_CROP_RESET	Nollaa rajaus
+UI.strings::Get Started	Aloita
+UI.strings::Sky	Taivaansininen
+UI.strings::Bend ch %d	Bend kan. %d
+UI.strings::Would you like push notifications?	Haluatko push-ilmoituksia?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Pulssirinnevirta
+UI.strings::Mapping Design	Mäppäyksen ulkoasu
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Kysy meiltä tai kerro, miten voimme parantaa Lazy Lightingia.
+UI.strings::Open Audio MIDI Setup on your Mac	Avaa Macin Ääni- ja MIDI-asetukset
+UI.strings::DEPTH_REVIEW_GUIDE	Vaaleampi on lähempänä. Seuraava lisää muodon kuvan mukaiseen kohtaan; kohdista se siirtämällä ja vääntämällä.
+UI.strings::Smart Bulb	Älylamppu
+UI.strings::Template Image Opacity	Mallikuvan peittävyys
+UI.strings::Draw	Piirrä
+UI.strings::Bank Controls	Pankin säätimet
+UI.strings::Ambient Glow	Tunnelmahehku
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Valosta ja varjosta piirretyt korkeuskäyrät liukuvat kuvan poikki.
+UI.strings::BuiltInTrueDepthCamera	TrueDepth-kamera
+UI.strings::Use the built-in camera or add an external feed.	Käytä sisäistä kameraa tai lisää ulkoinen kuvalähde.
+UI.strings::Laser Lattice	Laserverkko
+UI.strings::Brush Speed	Sivellinnopeus
+UI.strings::Face Tracking adds eye circle controls here.	Kasvojenseuranta lisää tähän silmäympyröiden säätimet.
+UI.strings::Onion Skin Frames	Viiteruudut
+UI.strings::Large-scale mapping	Laaja projektiomäppäys
+UI.strings::Accent	Korostusväri
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Pehmeät helmiäisvärit hohtavat pinnan ääriviivoilla.
+UI.strings::PHOTO_LINES_SUBTITLE	Tee maalauksesta tai kuvasta muoto, jonka visuaalit seuraavat sen viivoja.
+UI.strings::Clear	Tyhjennä
+UI.strings::Window	Ikkuna
+UI.strings::Free	Vapaa tempo
+UI.strings::DEPTH_USE_PHOTO	Käytä kuvaa
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Valitse päälaitteessa ”Livevideon tulo” ja sitten ”Etsi etävideota”.
+UI.strings::Ready	Valmis
+UI.strings::BEST SIGNAL	Paras signaali
+UI.strings::Privacy Policy	Tietosuojakäytäntö
+UI.strings::Psychedelic	Psykedeelinen
+UI.strings::Saved	Tallennettu
+UI.strings::Not assigned	Ei määritetty
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Syvyyslevyt hengittävät ja syttyvät kaskadina.
+UI.strings::Info	Tietoja
+UI.strings::Stop Cast	Lopeta lähetys
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Spiraalimaiset syvyysviivat pyörivät pinnan yllä.
+UI.strings::Sketch Animation	Piirretty animaatio
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Valokomeetat kiitävät kuvan jokaista viivaa pitkin.
+UI.strings::Speed	Nopeus
+UI.strings::Special Offer	Erikoistarjous
+UI.strings::React to your mapped shapes	Reagoivat mäpättyihin muotoihin
+UI.strings::Fade	Häivytys
+UI.strings::Looking for body	Etsitään henkilöä
+UI.strings::Neon Ribbons	Neonnauhat
+UI.strings::No saved sketches yet.	Ei vielä tallennettuja piirroksia.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Maalaa pyyhkiäksesi alueita tai lisätäksesi ne takaisin. Siirrä ja zoomaa kahdella sormella.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Virhe: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Samettiaallot
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Hehkuvat syvyysrenkaat ajelehtivat ja lepattavat kuin kuumat hiilet.
+UI.strings::Density	Tiheys
+UI.strings::Your project will be auto-saved.	Projekti tallennetaan automaattisesti.
+UI.strings::Psychedelic Candy Warp	Psykedeelinen karkkivääristymä
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Syvyysmallia ei voitu ladata. Tarkista yhteys ja napauta Yritä uudelleen.
+UI.strings::Warp	Vääristymä
+UI.strings::Triangle	Kolmioaalto
+UI.strings::White	Valkoinen
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Vaihda kohtausta (eteenpäin)
+UI.strings::Shaders	Shaderit
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Sykkivät, hehkuvat solut ajelehtivat valokuvatun pinnan poikki.
+UI.strings::External Watermark	Ulkoisen näytön vesileima
+UI.strings::App animations can cause visuals to lag or drop frames.	Appianimaatiot voivat viivästyttää visuaaleja tai pudottaa ruutuja.
+UI.strings::Border Color	Reunan väri
+UI.strings::PHOTO_LINES_FEWER	Vähemmän viivoja
+UI.strings::Your current session will close.	Nykyinen istunto suljetaan.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Kuuma rintama jättää jälkeensä hehkuvia kerroksia.
+UI.strings::Camera access is needed	Kameran käyttöoikeus tarvitaan
+UI.strings::Microphone	Mikrofoni
+UI.strings::PHOTO_DEPTH_FAILED	Kuvaa ei voitu käsitellä. Yritä uudelleen tai palaa takaisin ja valitse toinen kuva.
+UI.strings::PHOTO_DEPTH_CLOSE	Sulje
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Merivalo
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Etualalta ei löytynyt kohdetta. Palaa takaisin ja kokeile kuvaa, jossa kohde erottuu selvemmin taustasta.
+UI.strings::Line-in or System Output	Linjatulo tai järjestelmän ääni
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Kaksoisklikkaa Verkko-kohtaa MIDI-studiossa
+UI.strings::Reset	Nollaa
+UI.strings::Oscillo Ring	Värähtelevä rengas
+UI.strings::Synthwave Glow Rain	Synthwave-valosade
+UI.strings::UI_SAVE	Tallenna
+UI.strings::Amoeba Smooth	Pehmeä ameeba
+UI.strings::Ring	Rengas
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Kuva rakentuu uudelleen liukuvista sarjakuvapisteistä.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Salli ilmoitukset uusista toiminnoista ja hyödyllisistä muistutuksista.
+UI.strings::UI_OPEN	Avaa
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Pulssijää (alkuperäinen)
+UI.strings::Sine	Siniaalto
+UI.strings::Mint	Minttu
+UI.strings::PHOTO_LINES_TRACING	Jäljitetään viivoja…
+UI.strings::Choose Parameter	Valitse parametri
+UI.strings::DEPTH_CROP_FREE	Vapaa
+UI.strings::Disable app animations	Poista appianimaatiot käytöstä
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Säädä kamerakuvan reaaliaikaisia arvoja ja seurantamerkkejä.
+UI.strings::Previous Sketches	Aiemmat piirrokset
+UI.strings::UI_CAMERA	Kamera
+UI.strings::Pixel Acid Checker	Räikeä pikselishakki
+UI.strings::Enable audio reactive	Ota äänireaktio käyttöön
+UI.strings::Liquid	Neste
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Muotoihin reagoiva
+UI.strings::Square Sequence Tiles	Neliösarjalaatat
+UI.strings::Output	Ulostulo
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Plasmanauhat
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Napauta Opi ja paina sitten ohjaimen painiketta. Määritys tallennetaan tähän laitteeseen kaikkia projekteja varten.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Valitse ohjaimellesi, tietokoneellesi tai laitteellesi sopiva kokoonpano.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Kolmen hiipuvan kaiun sarjat kulkevat jokaisen syvyyskerroksen läpi.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Viistovalo
+UI.strings::Redo	Tee uudelleen
+UI.strings::Bass	Basso
+UI.strings::Keep Editing	Jatka muokkausta
+UI.strings::Show Visual	Näytä sisältö
+UI.strings::Checkerboard Sections	Shakkilaudan ruudut
+UI.strings::AUD	ÄÄNI
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Salli mikrofonin käyttö, jotta voit ohjata visuaaleja ympäristön äänellä.
+UI.strings::Connect the controller with USB or an adapter	Liitä ohjain USB:llä tai sovittimella
+UI.strings::Time to rise to the top.	Aika, jossa taso nousee huippuun.
+UI.strings::Pair controller	Muodosta ohjainpari
+UI.strings::Got feedback?	Onko palautetta?
+UI.strings::UI_RESET	Nollaa
+UI.strings::Audio • Treble	Ääni • Diskantti
+UI.strings::DEPTH_REMOVING_BACKGROUND	Poistetaan taustaa…
+UI.strings::Pixel Square Tunnel	Pikselineliötunneli
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Pulssireliefimajakka
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Edessä • %@
+UI.strings::Configure	Määritä
+UI.strings::Return Home?	Palaa alkuun?
+UI.strings::Cloudscape Drift	Lipuvat pilvet
+UI.strings::Pick the tool that feels closest to your current workflow.	Valitse työkalu, joka vastaa parhaiten nykyistä työtapaasi.
+UI.strings::Recent Messages	Viimeisimmät viestit
+UI.strings::Medium	Keskikoko
+UI.strings::Warp Plasma	Vääristynyt plasma
+UI.strings::Level it holds at while the trigger is on.	Taso, jolla se pysyy liipaisun ollessa päällä.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Vasaroitu kulta hehkuu, kun pehmeä aalto saavuttaa kunkin syvyyskerroksen.
+UI.strings::What audio should it follow?	Mitä ääntä valot seuraavat?
+UI.strings::MIDI Monitor	MIDI-monitori
+UI.strings::BEST FOR COMPUTER SETUPS	Sopii tietokoneelle
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Sonaripulssi
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Sulava maali
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Tulikärpäsparvi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Pulssiportaat
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Saat puhtaamman signaalin käyttämällä äänikorttia, mikseriä tai reititettyä äänilähtöä.
+UI.strings::Ready-made video loops	Valmiit videosilmukat
+UI.strings::Tap to learn	Määritä napauttamalla
+UI.strings::Off	Pois
+UI.strings::UI_SELECT_PHOTO	Valitse kuva
+UI.strings::Time to fall back to zero once the trigger ends.	Aika, jossa taso laskee nollaan liipaisun päätyttyä.
+UI.strings::Audio	Ääni
+UI.strings::Grid	Ruudukko
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Kaksi vastakkaista viivakenttää synnyttää kirkkaita törmäyksiä.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Pehmeät sateenkaaren värit kiertävät koko syvyysalueen läpi.
+UI.strings::Mid	Keskialue
+UI.strings::Ready. Tags found.	Valmis. Merkit löytyivät.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Hehkuvat laavasuonet virtaavat syvyyden muovaaman pinnan läpi.
+UI.strings::%@ active	%@ käytössä
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Ääriviivojen väreet
+UI.strings::Perfect for animating via timeline or reacting to audio	Sopii aikajanan animaatioihin tai ääneen reagointiin
+UI.strings::Neon Runner	Neonjuoksu
+UI.strings::Hand Tracking	Käsien seuranta
+UI.strings::NO CABLES	Ei johtoja
+UI.strings::Targets	Kohteet
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Tutkapyyhkäisy
+UI.strings::LOW LATENCY	Pieni viive
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Käytä nuppia, liukusäädintä tai padia — kaikki, mitä ohjain lähettää, näkyy tässä.
+UI.strings::Neon Strands	Neonlangat
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Revontulipulssi
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Neonääriviivat
+UI.strings::Synthwave Wire Tunnel	Synthwave-lankatunneli
+UI.strings::Ready. Hold still.	Valmis. Pysy paikallasi.
+UI.strings::Cycle Speed	Kierron nopeus
+UI.strings::Live Performances	Live-esitykset
+UI.strings::PHOTO_DEPTH_LIBRARY	Valitse kuva
+UI.strings::All	Kaikki
+UI.strings::Modulation settings are project-wide on all visuals.	Modulaatioasetukset koskevat koko projektia ja kaikkia visualisointeja.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Kuva repeää äkillisinä purkauksina lohkoiksi ja erkaantuviksi väreiksi.
+UI.strings::UI_ADD	Lisää
+UI.strings::Box Grid	Kuutioruudukko
+UI.strings::DEPTH_DOWNLOADING	Ladataan syvyysmallia…
+UI.strings::Live	Suora
+UI.strings::UI_BACKGROUND	Tausta
+UI.strings::Rotation	Kierto
+UI.strings::Spin	Pyörintä
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Erillisiä kohteita ei löytynyt. Poista alueita Pyyhi-työkalulla.
+UI.strings::Nothing received yet	Mitään ei ole vielä vastaanotettu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Murtuneet jääviivat liukuvat ja säkenöivät syvyyden poikki.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Koskee ulkoisen näytön kuvaa.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Voimme ilmoittaa uusista malleista, toiminnoista ja hyödyllisistä muistutuksista.
+UI.strings::Power	Virta
+UI.strings::Note	Nuotti
+UI.strings::Restore	Palauta
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Salli Lazy Lightingille kameran käyttö Asetuksissa tai valitse kuva alta.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Abstrakti pulssiverkko
+UI.strings::Microphone access denied	Mikrofonin käyttö estetty
+UI.strings::Geometric	Geometrinen
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	Avaa MIDI-asetukset ja tarkista, että laite näkyy
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Kirkas maali valuu juovina alas, kunnes reuna pysäyttää sen.
+UI.strings::Press a button…	Paina nappia…
+UI.strings::DEPTH_REVIEW_TITLE	Tarkista syvyys
+UI.strings::Neon Boxes	Neonkuutiot
+UI.strings::Projection Mapping	Projektiomäppäys
+UI.strings::Source	Lähde
+UI.strings::Flow Gradient	Virtaava liukuväri
+UI.strings::Sketch Flow	Piirtäminen
+UI.strings::Brightness	Kirkkaus
+UI.strings::Fit	Sovitus
+UI.strings::Turbo Lence	Turbulenssi
+UI.strings::CAMERAS	Kamerat
+UI.strings::Frames Per Second	Ruutuja sekunnissa
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Kulmista ja risteyksistä tulee tuikkivia tähtiä, jotka yhdistyvät tähtikuvioiksi.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Kosminen pöly
+UI.strings::Photo Library	Kuvakirjasto
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Lataa
+UI.strings::PHOTO_DEPTH_CAMERA	Ota kuva
+UI.strings::Controller	Ohjain
+UI.strings::CC	CC
+UI.strings::Annual	Vuosittain
+UI.strings::DEPTH_RETRY	Yritä uudelleen
+UI.strings::Incoming MIDI ready	MIDI-syöte valmis
+UI.strings::Undo	Kumoa
+UI.strings::Ball Drop	Putoavat pallot
+UI.strings::Holiday	Juhlapäivät
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Diskantti
+UI.strings::DEPTH_SETTING_UP	Valmistellaan syvyydentunnistusta…
+UI.strings::Input	Tulo
+UI.strings::Open Settings	Avaa Asetukset
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Yhdistetään laitteeseen %@…
+UI.strings::Choose the input source	Valitse tulolähde
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Laserskannaus
+UI.strings::How is MIDI connected?	Miten MIDI on yhdistetty?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume tai muu verkko-MIDIä lähettävä appi.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Rasteripop
+UI.strings::Brush Size	Siveltimen koko
+UI.strings::Visuals & Motion	Visuaalit ja liike
+UI.strings::Connect an interface or routed system output, then choose the source.	Liitä äänikortti tai reititetty järjestelmän äänilähtö ja valitse lähde.
+UI.strings::Custom	Mukautettu
+UI.strings::Shapes	Muodot
+UI.strings::FOUND	Löytyi
+UI.strings::Move	Liike
+UI.strings::Play	Toista
+UI.strings::Pop-up events	Pop-up-tapahtumat
+UI.strings::Hue	Sävy
+UI.strings::UI_SEND	Lähetä
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Jalokivensävyiset fasetit sieppaavat liikkuvaa valoa syvyyskartalla.
+UI.strings::Psychedelic Oil	Psykedeelinen öljy
+UI.strings::BuiltInWideAngleCamera	Laajakulmakamera
+UI.strings::Brand new to this	Vasta-alkaja
+UI.strings::Exporting...	Viedään…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Vihreät ja violetit valoverhot taipuvat ja ajelehtivat syvyyden mukana.
+UI.strings::PHOTO_DEPTH_TITLE	Syvyydentunnistus
+UI.strings::Dot	Piste
+UI.strings::Return Rate	Palautumisnopeus
+UI.strings::Solid Color	Yksivärinen
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Koko kuva
+UI.strings::Band	Taajuusalue
+UI.strings::DEPTH_VISUALS_SUBTITLE	Toimivat vain syvyysmuotojen kanssa.
+UI.strings::Neon Contour Field	Neonääriviivakenttä
+UI.strings::Pixel Plasma Tiles	Pikseliplasmalaatat
+UI.strings::Random	Satunnainen
+UI.strings::Audio Bands	Taajuusalueet
+UI.strings::Abstract Matter Bloom	Abstrakti aineen kukinta
+UI.strings::Mask	Maski
+UI.strings::Resume Last Drawing	Jatka viimeistä piirrosta
+UI.strings::Importing video	Tuodaan videota
+UI.strings::Save Current Frame to Photos	Tallenna nykyinen ruutu Kuviin
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Pulssikaiku (alkuperäinen)
+UI.strings::Watermark	Vesileima
+UI.strings::Modulation	Modulaatio
+UI.strings::Tracked Parameters	Seuratut parametrit
+UI.strings::Eye Indicators	Silmien osoittimet
+UI.strings::One Shot	Kertalaukaisu
+UI.strings::Watermark Settings	Vesileiman asetukset
+UI.strings::Abstract Ribbon Storm	Abstrakti nauhamyrsky
+UI.strings::Turn one control at a time.	Käännä yhtä säädintä kerrallaan.
+UI.strings::Attack	Nousuaika
+UI.strings::GREAT FOR AMBIENT ROOMS	Sopii tunnelmavalaistukseen
+UI.strings::PHOTO_SHAPE_TITLE	Kohteen rajaus
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Kasvoihin ei ole vielä liitetty parametreja
+UI.strings::Lavender	Laventeli
+UI.strings::DEPTH_DETECTION_TITLE	Syvyydentunnistus
+UI.strings::Treb	Diskantti
+UI.strings::CTRL	OHJ.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Useat kirkkaat kaiut kulkevat syvyyskerrosten läpi.
+UI.strings::Listening for CC	Odotetaan CC:tä
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Pulssiportaat (alkuperäinen)
+UI.strings::Allow microphone access when prompted	Salli mikrofonin käyttö pyydettäessä
+UI.strings::Rot	kierto
+UI.strings::Bubble Edge	Kuplan reuna
+UI.strings::Opacity (All)	Peittävyys (kaikki)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Matala valo kiertää kuvaa ja veistää sen vedot reliefiksi.
+UI.strings::Value Indicators	Arvojen osoittimet
+UI.strings::Abstract Square Tunnel	Abstrakti neliötunneli
+UI.strings::Sides	Sivut
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Pulssirailo (alkuperäinen)
+UI.strings::Turbulence	Turbulenssi
+UI.strings::Trigger	Liipaisu
+UI.strings::PHOTO_LINES_ADD_SHAPE	Lisää muoto
+UI.strings::ch %d	kan. %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Muotoillut samettipoimut sieppaavat pehmeää, värillistä valoa.
+UI.strings::Connect your audio interface or mixer	Liitä äänikortti tai mikseri
+UI.strings::Overlay Indicators	Kuvan päällä näkyvät osoittimet
+UI.strings::MIDI controller connected	MIDI-ohjain yhdistetty
+UI.strings::Missing Visual	Visuaali puuttuu
+UI.strings::How to set up Network MIDI in Ableton / Logic	Verkko-MIDIn määritys Abletonissa / Logicissa
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Pulssisateenkaari
+UI.strings::Position	Sijainti
+UI.strings::No parameters available	Ei käytettävissä olevia parametreja
+UI.strings::PHOTO_LINES_MORE	Enemmän viivoja
+UI.strings::Plasma Glow	Plasmahehku
+UI.strings::Visuals	Visualisoinnit
+UI.strings::LIVE VIDEO	Livevideo
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Tukee syvyysvisuaaleja
+UI.strings::Synth Tiles	Synth-laatat
+UI.strings::Not Now	Ei nyt
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Sulan kullan pulssi
+UI.strings::USB MIDI Device	USB-MIDI-laite
+UI.strings::Audio • Total	Ääni • Kokonaisuus
+UI.strings::No active visual	Ei aktiivista visuaalia
+UI.strings::Switching camera	Vaihdetaan kameraa
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Heijastava kromi tulee esiin, kun pehmeä aalto kulkee jokaisen syvyyskerroksen läpi.
+UI.strings::Background Image	Taustakuva
+UI.strings::Neon Pulse	Neonpulssi
+UI.strings::Wireless MIDI	Langaton MIDI
+UI.strings::Try again	Yritä uudelleen
+UI.strings::Taking photo	Otetaan kuvaa
+UI.strings::Split Canvas	Jaa piirtoalue
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Rajauksesi
+UI.strings::Professional Install	Ammattiasennus
+UI.strings::Enable this iPhone in the Directory list	Ota tämä iPhone käyttöön Hakemisto-luettelossa
+UI.strings::Pause All Visuals	Tauota kaikki visualisoinnit
+UI.strings::Customize	Mukauta
+UI.strings::Close Sketch	Sulje piirros
+UI.strings::Dual Wide	Kaksoislaajakulmakamera
+UI.strings::Network Session 1	Verkkoistunto 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminesenssi
+UI.strings::4 tags found	4 merkkiä löytyi
+UI.strings::Neon Aurora	Neonrevontulet
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Jokainen värialue vaihtaa hitaasti sävyään omassa rytmissään.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Pulssisateenkaari (alkuperäinen)
+UI.strings::Sine Warp	Sinivääristymä
+UI.strings::Videos	Videot
+UI.strings::UI_SELECT_ALL	Valitse kaikki
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Kirkkaat neonnauhat kiertyvät valokuvatun pinnan ympärille.
+UI.strings::PHOTO_LINE_VISUALS	Kuvan viivat
+UI.strings::Watch · 2 min	Katso · 2 min
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Kudotut valolangat liikkuvat eri nopeuksilla syvyyspinnan poikki.
+UI.strings::No Source	Ei lähdettä
+UI.strings::Start	Aloita
+UI.strings::Turn on Bluetooth for this device	Laita laitteen Bluetooth päälle
+UI.strings::Menu	Valikko
+UI.strings::Crop	Rajaa
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Pehmeä revontulisavu sykkii kuvan syvyyden läpi.
+UI.strings::Visual	Visuaali
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Elävä paletti
+UI.strings::Synthwave Neon Sun Bands	Synthwave-neonaurinkoraidat
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Datahäiriö
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Alue: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Pulssi-interferenssi (alkuperäinen)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Viivojen herkkyys
+UI.strings::Channel %d	Kanava %d
+UI.strings::BuiltInTripleCamera	Kolmoiskamera
+UI.strings::Ready. Looking for 4 tags.	Valmis. Etsitään 4 merkkiä.
+UI.strings::Tap to enable microphone	Ota mikrofoni käyttöön napauttamalla
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Valon kynänvedot seuraavat siveltimenjälkeä ja piirtävät kuvan uudelleen.
+UI.strings::Audio Reactive	Ääneen reagoiva
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Pulssijää
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Hehkuva pyyhkäisy etenee kaukaisista pinnoista kohti lähempiä.
+UI.strings::Time to settle from the top down to the sustain level.	Aika, jossa taso laskee huipusta pitotasolle.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Syvyys
+UI.strings::UI_PAIR	Muodosta pari
+UI.strings::Hand	Käsi
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Jokaisesta ääriviivasta tulee surisevaa, välkkyvää neonputkea.
+UI.strings::Pixel	Pikseli
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Viivat
+UI.strings::Searching for main device...	Etsitään päälaitetta…
+UI.strings::UI_RENAME	Nimeä uudelleen
+UI.strings::Icon	Kuvake
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Ota verkkoistunto 1 käyttöön Macissa ja yhdistä se tähän iPhoneen.
+UI.strings::Parameter	Parametri
+UI.strings::VJ Loops	VJ-silmukat
+UI.strings::Music & DAWs	Musiikki ja DAW:t
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Sähkömyrsky
+UI.strings::Waveform	Aaltomuoto
+UI.strings::FASTEST SETUP	Nopea käyttöönotto
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Pulssikiertorata
+UI.strings::Large	Suuri
+UI.strings::Connect your DAW	Yhdistä DAW
+UI.strings::DEPTH_RETRY_GUIDE	Yritä uudelleen tai ota uusi kuva.
+UI.strings::Distance	Etäisyys
+UI.strings::Loading HomeKit bulbs...	Ladataan HomeKit-lamppuja...
+UI.strings::Contours	Ääriviivat
+UI.strings::Release	Laskuaika
+UI.strings::Search for Remote Video	Etsi etävideota
+UI.strings::Body tracking test	Kehon seurannan testi
+UI.strings::Effects	Tehosteet
+UI.strings::Live Video	Suora video
+UI.strings::Connect input	Yhdistä tulo
+UI.strings::Back	Takaisin
+UI.strings::PHOTO_LINES_NONE_FOUND	Viivoja ei löytynyt. Siirrä liukusäädintä kohti ”Enemmän viivoja”.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Sadepisarat helmeilevät ja valuvat lasia pitkin taittaen värit sen takana.
+UI.strings::Abstract Shape Rift	Abstrakti muotorepeämä
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Maali virtaa omien siveltimenvetojensa suuntaan.
+UI.strings::Use as Remote Video	Käytä etävideolähteenä
+UI.strings::Color Explosion	Väriräjähdys
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Hehkuvia merkkejä valuu sarakkeina pinnan kohokuvion yli.
+UI.strings::Secondary Color	Toissijainen väri
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Uima-altaan väreilevä valo virtaa kohteesi syvyyden yllä.
+UI.strings::Levels Squares	Kerroksittaiset neliöt
+UI.strings::Bands	Taajuusalueet
+UI.strings::Neon Polys	Neonmonikulmiot
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Tarkastele reunoja nipistämällä tai kaksoisnapauttamalla. Ruudukkokuvio tarkoittaa läpinäkyvää aluetta.
+UI.strings::Circle Sequence Static	Staattinen ympyräsarja
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Hehkuvat ääriviivat liikkuvat samansyvyisten pintojen yli.
+UI.strings::Welcome to Lazy Lighting	Tervetuloa Lazy Lightingiin
+UI.strings::Abstract Cloud Tunnel	Abstrakti pilvitunneli
+UI.strings::Wireless Cast	Langaton lähetys
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Kaksoiskamera
+UI.strings::DEPTH_CROP_RECTANGLE	Suorakulmio
+UI.strings::Square	Kanttiaalto
+UI.strings::Torch	Taskulamppu
+UI.strings::Camera output unavailable	Kameran kuva ei ole käytettävissä
+UI.strings::Hardware input	Laitetulo
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Sula kulta
+UI.strings::Audio • Mid	Ääni • Keskialue
+UI.strings::Audio Input	Äänitulo
+UI.strings::Close	Sulje
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Irrotus on tyhjä. Laske kynnysarvoa, laajenna reunaa tai nollaa säädöt.
+UI.strings::Decay	Lasku
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Syvyystila
+UI.strings::Connect Parameter	Yhdistä parametri
+UI.strings::Return Home	Aloitusnäyttöön
+UI.strings::Map	Mäppäys
+UI.strings::Take a Picture	Ota kuva
+UI.strings::Face	Kasvot
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Telekamera
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Sävykierto
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Värilliset lasikerrokset erkanevat ja taittavat valoa liikkuessaan.
+UI.strings::Press a key on your MIDI device…	Paina kosketinta MIDI-laitteessa…
+UI.strings::Tunnel	Tunneli
+UI.strings::Oil Flow	Öljyvirtaus
+UI.strings::Flow	Virtaus
+UI.strings::Audio • Bass	Ääni • Basso
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Näyttää maski- ja leikkaussäätimet Sovitus-välilehdessä.
+UI.strings::Size	Koko
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Siveltimen virtaus
+UI.strings::DEPTH_NEXT	Seuraava · Lisää muoto
+UI.strings::Kaleido 2	Kaleidoskooppi 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Nestemäinen kromi
+UI.strings::Controls	Säätimet
+UI.strings::Reactive	Reagoiva
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Irisoiva helmi
+UI.strings::Select a bulb, then adjust the controls.	Valitse lamppu ja säädä sen asetuksia.
+UI.strings::Tap	Naputa tempo
+UI.strings::Neon Smoke	Neonsavu
+UI.strings::Onion Skin	Ruudun haamukuva
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologrammi
+UI.strings::Things at home	Kodin esineet
+UI.strings::Draw your own flowing visuals	Piirrä omia virtaavia visuaaleja
+UI.strings::Box Ray	Kuutiosäteet
+UI.strings::Fairy Lights	Valosarja
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Tukee tavallisia visuaaleja ja videoita
+UI.strings::Glow	Hohto
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB-MIDI-koskettimistot, rumpupadit, liitännät ja laiteohjaimet.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Projektisi tallennetaan automaattisesti.
+UI.strings::Tap a lighting control and move a knob or key	Napauta valosäädintä ja kierrä säädintä tai paina kosketinta
+UI.strings::Max	Maks.
+UI.strings::FX	Tehosteet
+UI.strings::Export	Vie
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Lähetetään videota laitteeseen %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Salamaviivat
+UI.strings::Save Failed	Tallennus epäonnistui
+UI.strings::TRACKING VALUE	Seuranta-arvo
+UI.strings::Liquid Bubbles	Nestekuplat
+UI.strings::Look	Ulkoasu
+UI.strings::How do you plan to use Lazy Lighting?	Miten aiot käyttää Lazy Lightingia?
+UI.strings::Saw	Sahalaita-aalto
+UI.strings::Dist	etäisyys
+UI.strings::Triple Camera	Kolmoiskamera
+UI.strings::iPhone Microphone	iPhonen mikrofoni
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Testiprojekti – Muutoksia ei tallenneta
+UI.strings::Preview	Esikatselu
+UI.strings::Purchase Failed	Osto epäonnistui
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Valojuoksijat
+UI.strings::DEPTH_CUTOUT_GUIDE	Käytä tätä irrotusta syvyyden laskemiseen.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Liekit nousevat ja lepattavat jokaisesta ääriviivasta.
+UI.strings::Opacity	Peittävyys
+UI.strings::DEPTH_EDIT_CROP	Muokkaa rajausta
+UI.strings::Show Watermark	Näytä vesileima
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Lisää
+UI.strings::VHS Tape Contour	VHS-nauhan ääriviivat
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Laavavirta
+UI.strings::Abstract Pulse Core	Abstrakti pulssiydin
+UI.strings::Envelope	Verhokäyrä
+UI.strings::Add visuals on the play screen first	Lisää ensin visuaaleja toistonäkymässä
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Syaaninväriset juovat ja hehkuvat reunat tuovat esiin pinnan kohokuvion.
+UI.strings::Image	Kuva
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Muodosta tulee syvyyden mukaan sijoiteltuja pisteitä, jotka pyörivät tilassa.
+UI.strings::ADJUSTMENT	Säätö
+UI.strings::UI_SHAPE	Muoto
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Liikkuva raja vaihtaa syvyysportaiden värejä.
+UI.strings::Hobby	Harrastus
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Pulssi-interferenssi
+UI.strings::Display visual on creation	Näytä visuaalit luotaessa
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Kaarevat pyyhkäisyrintamat kiertävät kiinteiden syvyysviivojen yllä.
+UI.strings::RECOMMENDED FOR LIVE SETS	Suositus live-esityksiin
+UI.strings::Pixel Rainbow Spiral	Pikselisateenkaarispiraali
+UI.strings::Body Tracking	Kehonseuranta
+UI.strings::Import	Tuo
+UI.strings::Move a knob or key to test incoming MIDI	Testaa MIDI-tuloa kiertämällä säädintä tai painamalla kosketinta
+UI.strings::Capturing without tags	Kuvataan ilman merkkejä
+UI.strings::Fires each time the volume rises past the line below.	Laukeaa aina, kun äänenvoimakkuus nousee alla olevan viivan yli.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Ota kuva esineestä tai maalauksesta.
+UI.strings::Secondary	Toissijainen väri
+UI.strings::Checkerboard	Shakkilauta
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Pulssihiillos (alkuperäinen)
+UI.strings::Wireless Controller	Langaton ohjain
+UI.strings::Connect	Yhdistä
+UI.strings::BuiltInDualWideCamera	Kaksoislaajakulmakamera
+UI.strings::Restore Defaults?	Palautetaanko oletukset?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Tulikärpäset vaeltavat, välkkyvät ja asettuvat viivoille.
+UI.strings::Indicators	Osoittimet
+UI.strings::Abstract	Abstrakti
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Korkeuskäyrät
+UI.strings::Frame Options	Ruudun asetukset
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Nestekromipulssi
+UI.strings::Pattern	Kuvio
+UI.strings::DEPTH_VISUALS	Syvyysvisualisoinnit
+UI.strings::Camera unavailable	Kamera ei ole käytettävissä
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Laukeaa aina, kun %@ nousee alla olevan viivan yli.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Valo nousee tummimmista sävyistä kirkkaimpiin valoihin.
+UI.strings::Mode	Tila
+UI.strings::UI_DUPLICATE	Monista
+UI.strings::UI_EDIT	Muokkaa
+UI.strings::Gate	Portti
+UI.strings::No hand-linked parameters yet	Käteen ei ole vielä liitetty parametreja
+UI.strings::Not sure yet	En vielä tiedä
+UI.strings::Oscillator	Oskillaattori
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Aseta ohjain paritustilaan ja yhdistä se Bluetooth-MIDIllä.
+UI.strings::DEPTH_CALCULATING	Lasketaan syvyyttä…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Luonnos paljastuu
+UI.strings::Connect audio input	Yhdistä äänitulo
+UI.strings::PHOTO_SHAPE_TAG_LINES	Viivojen jäljitys
+UI.strings::Surface Pull	Pintajännitys
+UI.strings::Trigger Point	Liipaisukohta
+UI.strings::Open Bluetooth MIDI and pair your controller	Avaa Bluetooth-MIDI ja muodosta pari ohjaimen kanssa
+UI.strings::Dynamics	Dynamiikka
+UI.strings::Use	Käytä
+UI.strings::Cancel	Peruuta
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Tukee viivavisuaaleja
+UI.strings::VJ Loop %@	VJ-silmukka %@
+UI.strings::Channel	Kanava
+UI.strings::Connect wired MIDI	Yhdistä langallinen MIDI
+UI.strings::Outdoor mapping	Ulkokohteisiin
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Kohteet
+UI.strings::Thickness	Paksuus
+UI.strings::Smart Select	Älykäs valinta
+UI.strings::Sustain	Pitotaso
+UI.strings::DEPTH_SOURCE_SUBJECT	Kohde
+UI.strings::Audio Sync	Äänen synkronointi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Pehmeästi varjostetut syvyysterassit hehkuvat, kun valo kulkee niiden yli.
+UI.strings::Export Failed	Vienti epäonnistui
+UI.strings::Tracking	Seuranta
+UI.strings::Sync to BPM	Synkronoi BPM:ään
+UI.strings::Select your first visual	Valitse ensimmäinen visuaali
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Pulssirailo
+UI.strings::Continue	Jatka
+UI.strings::Something else	Jokin muu
+UI.strings::Use the device mic for room audio and ambient sound.	Käytä laitteen mikrofonia huoneen ja ympäristön ääniin.
+UI.strings::Parameters	Parametrit
+UI.strings::Learn	Opi
+UI.strings::Manual & Modulators	Käsin ja modulaattoreilla
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Pulssihiillos
+UI.strings::Network MIDI	Verkko-MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Pulssikiertorata (alkuperäinen)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Yhteys laitteeseen %@ katkesi. Etsitään…
+UI.strings::Saturation	Kylläisyys
+UI.strings::New Preset	Uusi esiasetus
+UI.strings::Save Drawing	Tallenna piirros
+UI.strings::Bluetooth MIDI Controller	Bluetooth-MIDI-ohjain
+UI.strings::UI_SETTINGS	Asetukset
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Viivat piirtyvät veto vedolta ja häipyvät sitten.
+UI.strings::New visuals appear immediately when created.	Uudet visuaalit näytetään heti luomisen jälkeen.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Revontulet
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Rajaus
+UI.strings::Pixel Solar Flare	Pikseliaurinkopurkaus
+UI.strings::Let us know how we can improve Lazy Lighting.	Kerro meille, miten voimme parantaa Lazy Lightingia.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Tuikkivat tähdet leijuvat syvyyden muovaaman tähtisumun yllä.
+UI.strings::Rainbow	Sateenkaari
+UI.strings::Art gallery	Taidegalleria
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Siirrä liukusäädintä, kunnes näet viivat, joita haluat valon seuraavan.
+UI.strings::Configure Modulation	Modulaatioasetukset
+UI.strings::Fractal Ribbons	Fraktaalinauhat
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Käynnistä kohtauksia ja moduloi parametreja ohjaimella, DAW:lla tai muulla laitteella.
+UI.strings::Add Frame	Lisää ruutu
+UI.strings::Motion	Liike
+UI.strings::What software have you used?	Mitä ohjelmistoja olet käyttänyt?
+UI.strings::Face Tracking	Kasvojen seuranta
+UI.strings::Mapping Style	Mäppäyksen tyyli
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Tässä laitteessa ei ole käytettävissä olevaa kameraa. Valitse kuva kokeillaksesi samaa toimintoa.
+UI.strings::MIDI Learn	MIDI-oppiminen
+UI.strings::Remote Video	Etävideo
+UI.strings::CAMERA_BACK_NAME_FORMAT	Takana • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Laser pyyhkii yli ja kipinöi jokaisella viivalla, jonka ylittää.
+UI.strings::New Sketch	Uusi piirros
+UI.strings::Device Display	Laitteen näyttö
+UI.strings::Liquid Draw	Nestepiirros
+UI.strings::Spectrum	Spektri
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Liikkuvat heijastukset muovaavat kiillotetun metallipinnan.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Sadelasi
+UI.strings::Animated procedural visuals	Laskennallisesti tuotettuja liikkuvia visuaaleja
+UI.strings::BuiltInDualCamera	Kaksoiskamera
+UI.strings::Crop Clip	Rajaa klippi
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Nuppi tai liukusäädin
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth-MIDI-ohjaimet ja lähellä olevat langattomat laitteet.
+UI.strings::Glow Border	Hehkuva reuna
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Liitä ohjain tai MIDI-liitäntä ja valitse se MIDI-asetuksissa.
+UI.strings::Psychedelic Petal Tunnel	Psykedeelinen terälehtitunneli
+UI.strings::Blobs	Läiskät
+UI.strings::Disco Texture	Diskopinta
+UI.strings::No MIDI controller connected	MIDI-ohjainta ei ole yhdistetty
+UI.strings::Small	Pieni

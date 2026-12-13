@@ -1,0 +1,317 @@
+{
+  "createdAt": "2026-10-21T12:00:00Z",
+  "lastMode": "mapping",
+  "mapping": {
+    "canvasRect": {
+      "h": 0.2813261408492664,
+      "w": 0.4989945417983338,
+      "x": 0.2505240086394927,
+      "y": 0.3593582091140263
+    },
+    "warpViews": [
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.319393,
+            "y": 0.447066
+          },
+          {
+            "x": 0.364963,
+            "y": 0.449714
+          },
+          {
+            "x": 0.364963,
+            "y": 0.498035
+          },
+          {
+            "x": 0.320053,
+            "y": 0.498697
+          }
+        ],
+        "warpID": "8D50335B-5676-5C0F-BE45-BA4390B4D983"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.410532,
+            "y": 0.451699
+          },
+          {
+            "x": 0.449498,
+            "y": 0.453685
+          },
+          {
+            "x": 0.449498,
+            "y": 0.498035
+          },
+          {
+            "x": 0.411193,
+            "y": 0.498035
+          }
+        ],
+        "warpID": "D1224A63-DAF9-5C4B-9975-0EA353F3A5B4"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.487803,
+            "y": 0.453685
+          },
+          {
+            "x": 0.504975,
+            "y": 0.453685
+          },
+          {
+            "x": 0.504975,
+            "y": 0.497374
+          },
+          {
+            "x": 0.489124,
+            "y": 0.498035
+          }
+        ],
+        "warpID": "15CD6488-8E84-53B1-AB8C-7436F9F53785"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.367604,
+            "y": 0.498035
+          },
+          {
+            "x": 0.409872,
+            "y": 0.499359
+          },
+          {
+            "x": 0.410532,
+            "y": 0.544372
+          },
+          {
+            "x": 0.367604,
+            "y": 0.547019
+          }
+        ],
+        "warpID": "DF9B7FFA-9A5E-5382-9038-27E54FE6EA8E"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.450159,
+            "y": 0.498697
+          },
+          {
+            "x": 0.487143,
+            "y": 0.498697
+          },
+          {
+            "x": 0.487143,
+            "y": 0.541062
+          },
+          {
+            "x": 0.451479,
+            "y": 0.543048
+          }
+        ],
+        "warpID": "C2F22449-F7EB-5508-8EEE-E2813763D92C"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.504975,
+            "y": 0.497374
+          },
+          {
+            "x": 0.530071,
+            "y": 0.498697
+          },
+          {
+            "x": 0.531392,
+            "y": 0.542386
+          },
+          {
+            "x": 0.504314,
+            "y": 0.541062
+          }
+        ],
+        "warpID": "7885A7C0-5C4C-5B88-BDA0-CEE8E2A0EE06"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.532713,
+            "y": 0.452361
+          },
+          {
+            "x": 0.562432,
+            "y": 0.449714
+          },
+          {
+            "x": 0.561772,
+            "y": 0.496712
+          },
+          {
+            "x": 0.532713,
+            "y": 0.496712
+          }
+        ],
+        "warpID": "E6CFCF8B-EC02-5766-B346-D999FC9CE7B2"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.598756,
+            "y": 0.447728
+          },
+          {
+            "x": 0.636401,
+            "y": 0.443756
+          },
+          {
+            "x": 0.63574,
+            "y": 0.498035
+          },
+          {
+            "x": 0.596775,
+            "y": 0.497374
+          }
+        ],
+        "warpID": "A9EEA947-EC17-54BE-BC3B-C4FF2374CDBA"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.563093,
+            "y": 0.497374
+          },
+          {
+            "x": 0.596114,
+            "y": 0.498697
+          },
+          {
+            "x": 0.595454,
+            "y": 0.549005
+          },
+          {
+            "x": 0.562432,
+            "y": 0.545695
+          }
+        ],
+        "warpID": "59D938C0-22B2-574F-85AB-8897B4DFE399"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.636401,
+            "y": 0.498697
+          },
+          {
+            "x": 0.68065,
+            "y": 0.498697
+          },
+          {
+            "x": 0.68065,
+            "y": 0.556287
+          },
+          {
+            "x": 0.637061,
+            "y": 0.552315
+          }
+        ],
+        "warpID": "5139E912-5F84-5ED9-9586-3FAC09CE9161"
+      }
+    ]
+  },
+  "name": "Tiles",
+  "play": {
+    "activeSlotIndex": 0,
+    "slots": [
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.5625,
+          "x": 0.21875,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-santa-s-sleigh-16s-1080p"
+        },
+        "isBankActive": false,
+        "maskInverse": false,
+        "maskWarpIDs": [],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "8D50335B-5676-5C0F-BE45-BA4390B4D983",
+          "D1224A63-DAF9-5C4B-9975-0EA353F3A5B4",
+          "15CD6488-8E84-53B1-AB8C-7436F9F53785",
+          "DF9B7FFA-9A5E-5382-9038-27E54FE6EA8E",
+          "C2F22449-F7EB-5508-8EEE-E2813763D92C",
+          "7885A7C0-5C4C-5B88-BDA0-CEE8E2A0EE06",
+          "E6CFCF8B-EC02-5766-B346-D999FC9CE7B2",
+          "A9EEA947-EC17-54BE-BC3B-C4FF2374CDBA",
+          "59D938C0-22B2-574F-85AB-8897B4DFE399",
+          "5139E912-5F84-5ED9-9586-3FAC09CE9161"
+        ],
+        "slotID": "85E1FBF4-EA74-5814-9089-CBBBAE5C182B",
+        "videoCropUsesFittedCanvasCoordinates": true
+      }
+    ]
+  },
+  "updatedAt": "2026-10-21T12:00:00Z"
+}

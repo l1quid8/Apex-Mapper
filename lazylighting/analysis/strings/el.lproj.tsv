@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Έγινε επαναφορά
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Αποτυχία επαναφοράς
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Οι αγορές σας επαναφέρθηκαν με επιτυχία.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Ευχαριστούμε
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Δεν ήταν δυνατή η ολοκλήρωση της αγοράς σας. Δοκιμάστε ξανά.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Δεν ήταν δυνατή η αποστολή των σχολίων σας. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Τα σχόλια δεν στάλθηκαν
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Τα σχόλιά σας στάλθηκαν με επιτυχία.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Αποτυχία αγοράς
+Alert.strings::ALERT_NETWORK_TITLE	Χωρίς σύνδεση
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Δεν ήταν δυνατή η επαναφορά των αγορών σας. Δοκιμάστε ξανά.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Ελέγξτε τη σύνδεση δικτύου και δοκιμάστε ξανά.
+Audio.strings::AUDIO_ROTATION	Περιστροφή
+Audio.strings::GENERATOR_INFO_TRIGGER	Τι την ενεργοποιεί. Με την επιλογή «Ήχος», ενεργοποιείται κάθε φορά που η επιλεγμένη ζώνη — ή η συνολική στάθμη, στην επιλογή «Ένταση» — ξεπερνά τη γραμμή στον μετρητή· σύρετε τον ολισθητή για να ορίσετε πού βρίσκεται αυτή η γραμμή. Με την επιλογή «MIDI», ενεργοποιείται από μια νότα: οποιαδήποτε νότα ή μία που επιλέγετε ή μαθαίνετε πατώντας ένα πλήκτρο στον ελεγκτή σας. Αυτό το έναυσμα ανήκει μόνο στη γεννήτρια· δεν χρησιμοποιεί τις ρυθμίσεις της οθόνης «Ήχος».
+Audio.strings::AUDIO_MIN	Ελάχ.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Αποθηκεύτηκε: καν. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Καν. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Κάθε έναυσμα εφαρμόζει ολόκληρο το σχήμα από την αρχή ως το τέλος, όσο σύντομο κι αν είναι το χτύπημα ή το πάτημα. Η φυσική επιλογή για ρυθμικά χτυπήματα.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Κάντε αυτή τη συσκευή ορατή μέσω Bluetooth για να τη βρίσκουν οι κοντινές συσκευές.
+Audio.strings::AUDIO_BASS	Μπάσα
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Είσοδοι τράπεζας %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Παράμετροι τράπεζας %@
+Audio.strings::AUDIO_MIDI_LEARN	Εκμάθηση MIDI
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Νότα %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Οι ρυθμίσεις μιας ζώνης συμπτύσσονται κάτω από μία γραμμή «Ρυθμίσεις», που δείχνει «Αυτόματο» όσο όλες χρησιμοποιούν τις ενσωματωμένες τιμές της ζώνης. Πατήστε τη για να τις ανοίξετε: η καθεμία δείχνει την τρέχουσα τιμή της με ένα «Αυτόματο» δίπλα. Πατήστε το «Αυτόματο» (ή τη γραμμή της) για να αναλάβετε εσείς τη ρύθμιση, και ο ολισθητής της θα αναπτυχθεί· πατήστε ξανά το «Αυτόματο» για να την επιστρέψετε. Η γραμμή «Ρυθμίσεις» δείχνει «Προσαρμοσμένο» μόλις αναλάβετε κάποια ρύθμιση. Στο Gate, το «Αυτόματο» επιπλέον παρακολουθεί συνεχώς τη μουσική και τοποθετεί το κατώφλι ανάμεσα στο κατώτατο επίπεδο της ζώνης και στις κορυφές της, ώστε η ζώνη να ενεργοποιείται στον ρυθμό καθώς αλλάζει το τραγούδι, ενώ το κατώφλι μένει ακίνητο στα σημεία χωρίς ρυθμό.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Νότα: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Παρακολούθηση %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Πόσο χρόνο χρειάζεται η ζώνη για να φτάσει στην κορυφή της μόλις ενεργοποιηθεί. Ένας σύντομος χρόνος χτυπά ακριβώς στον ρυθμό· ένας μεγαλύτερος μπαίνει ομαλά.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Διαίρεση %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Συχν. %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Νότα %ld
+Audio.strings::AUDIO_DISTANCE	Απόσταση
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Πόσο μένει ψηλά η ζώνη ανάμεσα στα χτυπήματα. Ακολουθεί το επίπεδο της ίδιας της ζώνης: μια σταθερή μπασογραμμή κρατά το οπτικό σε κάποιο ύψος, ενώ οι κάσες εξακολουθούν να χτυπούν μέχρι το 100 από πάνω, και ένα σημείο χωρίς μπάσο το αφήνει να πέσει στο μηδέν. Στο 0 η ζώνη αντιδρά μόνο στα χτυπήματα.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Η κεντρική συχνότητα κάθε ζώνης είναι η λαβή κάτω από τη γραμμή της στο φάσμα — σύρετέ την προς τα πλάγια για να μετακινήσετε τη ζώνη. Τα Μπάσα, τα Μεσαία και τα Πρίμα έχουν το καθένα το δικό του εύρος.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Χειριστήριο %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Πόσο χρόνο χρειάζεται η ζώνη για να πέσει ξανά μετά από ένα χτύπημα. Ένας σύντομος χρόνος δίνει κοφτό, δυναμικό αποτέλεσμα· ένας μεγαλύτερος σβήνει σταδιακά.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Ενισχύει το σήμα του μικροφώνου. Όλο το φάσμα μεγαλώνει ή μικραίνει μαζί της, ενώ οι κουκκίδες του Gate μένουν στη θέση τους. Με το «Αυτόματο» ενεργό (προεπιλογή), ακολουθεί μόνη της τη μουσική: μειώνεται γρήγορα όταν ο ήχος δυναμώνει, αυξάνεται αργά όταν χαμηλώνει και δεν αυξάνεται ποτέ στη σιωπή. Πατήστε το «Αυτόματο» για να το απενεργοποιήσετε και να τη ρυθμίσετε χειροκίνητα: αυξήστε την αν οι μπάρες σχεδόν δεν κινούνται και μειώστε την αν όλα μένουν στο τέρμα.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Συνδέστε έναν ελεγκτή MIDI μέσω USB και χρησιμοποιήστε τον αμέσως, χωρίς ρύθμιση.
+Audio.strings::AUDIO_MAX	Μέγ.
+Audio.strings::AUDIO_CLEAR	Εκκαθάριση
+Audio.strings::GENERATOR_INFO_GATE	Το σχήμα ακολουθεί το έναυσμα: ανεβαίνει, σταθεροποιείται στο επίπεδο διατήρησης και μένει εκεί όσο ο ήχος είναι πάνω από τη γραμμή ή το πλήκτρο παραμένει πατημένο· μετά σβήνει μόλις αυτό τελειώσει.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Ορατή συσκευή MIDI
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Αναζητήστε διαθέσιμες συσκευές στο τοπικό δίκτυο MIDI.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Εφαρμόζει ένα σταθερό σχήμα στην παράμετρο κάθε φορά που ενεργοποιείται, αντί να ακολουθεί απευθείας τη στάθμη του ήχου. Κάθε παράμετρος έχει τη δική της γεννήτρια, οπότε ένα αργό φούντωμα σε μία μπορεί να συνυπάρχει με ένα απότομο τίναγμα σε άλλη.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Οδηγός αντιστοίχισης — Τράπεζα %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Πόσο επηρεάζει η δύναμη κάθε χτυπήματος την κορυφή της ζώνης. Στο 0 κάθε χτύπημα φτάνει μέχρι το 100. Αυξήστε την και η κορυφή ακολουθεί το χτύπημα: ένα χτύπημα τόσο δυνατό όσο τα πρόσφατα της ζώνης φτάνει λίγο κάτω από το 100, ένα πολύ δυνατότερο — ένας τονισμός ή τα πρώτα χτυπήματα της κάσας σε ένα drop — φτάνει στο 100, ενώ τα πιο απαλά σταματούν χαμηλότερα. Η ζώνη μαθαίνει ξανά μέσα σε λίγα χτυπήματα τι θεωρείται δυνατό, οπότε σε ένα πιο ήσυχο σημείο οι κορυφές ανεβαίνουν ξανά μετά από λίγο.
+Audio.strings::AUDIO_LEARN_HELP	Χρησιμοποιήστε την εκμάθηση ή εισαγάγετε κανάλι και CC χειροκίνητα.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Κινήστε το χειριστήριο για είσοδο %ld
+Audio.strings::AUDIO_SETUP_MIDI	Ρύθμιση MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Χρόνος από το έναυσμα ως την κορυφή του σχήματος.
+Audio.strings::GENERATOR_INFO_RELEASE	Χρόνος για να επιστρέψει στο μηδέν όταν λήξει το έναυσμα. Μόνο στο Gate.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Είσοδος %ld
+Audio.strings::AUDIO_MIDDLE	Μεσαία
+Audio.strings::AUDIO_VERTICAL	Κατακόρυφα
+Audio.strings::AUDIO_TREBLE	Πρίμα
+Audio.strings::GENERATOR_INFO_SUSTAIN	Το επίπεδο στο οποίο μένει το σχήμα όσο το έναυσμα είναι ακόμη ενεργό. Μόνο στο Gate.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Καν. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Κινήστε το χειριστήριο για παράμετρο %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Ήχος • %@
+Audio.strings::AUDIO_HAND_TRACKING	Παρακολούθηση χεριών
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Νότα %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Αποθηκεύτηκε: καν. %ld • νότα %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Το ύψος ενεργοποίησης αυτής της ζώνης — η κουκκίδα στη γραμμή της. Όταν το σήμα της ζώνης ανεβαίνει πάνω από την κουκκίδα, η ζώνη πηγαίνει στο 100· όταν πέφτει κάτω από αυτήν, επιστρέφει στο 0. Η κουκκίδα γεμίζει όσο η ζώνη είναι ενεργοποιημένη.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Χρόνος για να κατέβει από την κορυφή στο επίπεδο διατήρησης. Στο One Shot δεν υπάρχει διατήρηση, οπότε είναι ο χρόνος για να επιστρέψει εντελώς στο μηδέν.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Καν. %ld • Νότα %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Εύρος
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Καν. %ld Νότα %ld
+Audio.strings::AUDIO_TOTAL	Σύνολο
+Audio.strings::AUDIO_AUDIO	Ήχος
+Audio.strings::AUDIO_ENABLE_MIC	Ενεργοποίηση μικροφώνου
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Εύρεση συσκευής MIDI
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Ζώνη %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Αναμονή σήματος… κινήστε ένα ποτενσιόμετρο ή fader
+Home.strings::HOME_ADVENT_REMINDER_BODY	Ανοίξτε το για να ξεκλειδώσετε το σημερινό χριστουγεννιάτικο οπτικό εφέ. Είναι δικό σας για πάντα.
+Home.strings::HOME_SORT_ALPHABETICAL	Αλφαβητικά
+Home.strings::HOME_CATEGORY_ALL	Προτεινόμενα
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Μπορείτε να ανοίξετε το σημερινό δώρο!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Εντοπίστηκε: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Εισαγάγετε τη διεύθυνση IP της τηλεόρασης που εμφανίζεται στο «Manual Connection».
+Home.strings::HOME_NEW_MAPPING	Νέο έργο
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Μούρα σε γραμμικό σχέδιο
+Home.strings::HOME_CONNECT_WIRED	Ενσύρματα
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Αυτό το έργο δεν θα μπορεί να ανακτηθεί.
+Home.strings::HOME_IDEA_COZY_CABIN	Ζεστή καλύβα
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Για AirPlay, ανοίξτε το Κέντρο ελέγχου, πατήστε Κατοπτρισμός οθόνης και μετά Διακοπή κατοπτρισμού. Για σύνδεση με καλώδιο, αποσυνδέστε τον προσαρμογέα.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Ρετρό διαδρομή
+Home.strings::HOME_STEP_ONE	Βήμα 1
+Home.strings::CAST_STARTED_MESSAGE	Γίνεται τώρα μετάδοση στην εφαρμογή Lazy Lighting Link στον προβολέα σας.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Παγωμένες καμπάνες
+Home.strings::HOME_FULL_DOCUMENTATION	Πλήρης τεκμηρίωση
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Μετρημένα καρέ ανά shader μετά την προθέρμανση: %d σε %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Αποκτήστε το Lazy Lighting Pro για να ανοίξετε αμέσως όλα τα δώρα
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Τα δώρα που ξεκλειδώνετε θα παραμείνουν δωρεάν έως τις %@ ή για πάντα με το Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Ανοίγει σε %@
+Home.strings::HOME_TEMPLATES	Ξεκινήστε με ένα πρότυπο
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Εισαγάγετε το τετραψήφιο PIN που εμφανίζεται στην τηλεόραση.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Μοτίβο μεσάνυχτων
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Μετάδοση εξόδου προβολέα στο Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Αποθηκευμένες συνεδρίες
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Λάμψη κολοκύθας
+Home.strings::HOME_ADVENT_REMINDERS	Υπενθυμίσεις δώρων
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Ενημερωθείτε για τα καθημερινά δώρα
+Home.strings::HOME_THIS_SESSION	Αυτή η συνεδρία
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Μέγ. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Δημιουργία προβολής
+Home.strings::HOME_FREE_SLOT_REPLACE	Νέο έργο
+Home.strings::HOME_PROJECTS	Έργα
+Home.strings::HOME_SECTION_PROJECTOR	Προβολέας
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Συνδεδεμένο
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Ολοκληρώθηκε • Shader: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Στοιχειωμένο παράθυρο
+Home.strings::HOME_PROJECT_BADGE	Σχήματα: %d · Οπτικά: %d
+Home.strings::HOME_OPEN_WARNING	Οι αλλαγές στην τρέχουσα προβολή δεν θα αποθηκευτούν. Συνέχεια;
+Home.strings::HOME_PROJECTOR_OUTPUT	Έξοδος
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Άνοιγμα «%@»
+Home.strings::HOME_CATEGORY_HOLIDAYS	Γιορτές
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Πουλόβερ με χιονάνθρωπο που χαιρετά
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Δεν έχω προβολέα
+Home.strings::EXTERNAL_DISPLAY_TITLE	Εξωτερική οθόνη
+Home.strings::HOME_RENAME_TAKEN	Υπάρχει ήδη έργο με αυτό το όνομα.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Νέο έργο
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Σύντομα κοντά σας
+Home.strings::HOME_FREE_SLOT_GET_PRO	Απόκτησε το Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Θέλετε σίγουρα να αντικαταστήσετε αυτό το αποθηκευμένο αρχείο;
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Δάσος σε γραμμικό σχέδιο
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Οι δωρεάν λογαριασμοί κρατούν ένα έργο. Με νέο έργο, το “%@” διαγράφεται οριστικά.
+Home.strings::HOME_GALLERY_COMING_SOON	Σύντομα κοντά σας
+Home.strings::HOME_SHADER_AUDIT_TITLE	Έλεγχος shader
+Home.strings::HOME_CREATE_BLANK_PROJECT	Έναρξη από το μηδέν
+Home.strings::HOME_START_NEW_MAPPING	Νέο κενό έργο
+Home.strings::HOME_TEMPLATE_CUBE	Κύβος
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Δεν υπάρχουν αποτελέσματα ακόμα
+Home.strings::SHADER_AUDIT_CPU_TIMING	Αναμονή CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	Τέλος
+Home.strings::HOME_FREE_SLOT_GO_PRO	Απεριόριστα έργα
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Έλεγχος %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Δώρα σε πράσινο ελάτου
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Ενεργοποίηση γνωστοποιήσεων
+Home.strings::HOME_FREE_SLOT_START_TITLE	Έναρξη νέου έργου;
+Home.strings::HOME_LOAD_PROJECT	Φόρτωση έργου
+Home.strings::HOME_ADVENT_INTRO_TITLE	Ξεκλειδώστε ένα δωρεάν γιορτινό οπτικό εφέ κάθε μέρα!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Σκανδιναβικό πλεκτό πουλόβερ
+Home.strings::HOME_IDEA_FREE	ΔΩΡΕΑΝ
+Home.strings::HOME_IDEA_USE	Χρήση
+Home.strings::HOME_RESTORE_SESSION	Επαναφορά προηγούμενης
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Ημέρα %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Ρυθμικός κύβος
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Ο προβολέας συνδέθηκε
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Η εκδήλωση λήγει σε %@
+Home.strings::HOME_CONNECT_PROJECTOR	Σύνδεση προβολέα
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Μ.Ο. %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Όχι τώρα
+Home.strings::HOME_QUICK_START_GUIDE	Οδηγός γρήγορης έναρξης
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Το τελευταίο σας δώρο σάς περιμένει. Ανοίξτε το για να ξεκλειδώσετε το σημερινό χριστουγεννιάτικο οπτικό εφέ.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld ημέρες δώρων
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Επόμενο δώρο σε
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link ή AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Οι δωρεάν λογαριασμοί κρατούν ένα έργο. Με νέο έργο, το “%@” μεταφέρεται στον Κάδο.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Καλύτερη ποιότητα, σταθερά και χωρίς καθυστέρηση
+Home.strings::HOME_CATEGORY_CUTE	Χαριτωμένα
+Home.strings::HOME_PROJECTOR_LAG_TIP	Αν παρατηρήσεις καθυστέρηση, δοκίμασε καλύτερα ενσύρματη σύνδεση.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Τοίχος παλμών μπάσου
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Πουλόβερ με πάρτι πιγκουίνων
+Home.strings::HOME_CONNECT_WIRELESS	Ασύρματα
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Πάρτι με φυσαλίδες
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Πουλόβερ Χο Χο Χο
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Το σημερινό σας δώρο έφτασε 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Σύνδεση
+Home.strings::HOME_DUPLICATE	Δημιουργία αντιγράφου
+Home.strings::HOME_PROJECT_NAME_BASE	Έργο
+Home.strings::HOME_IDEA_NEON_HORIZON	Ορίζοντας νέον
+Home.strings::HOME_RENAME_TITLE	Μετονομασία έργου
+Home.strings::HOME_ADVENT_OPEN	Άνοιγμα
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Όλα τα δώρα ξεκλειδώθηκαν!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Μέτρηση χρόνου απόδοσης κάθε shader
+Home.strings::HOME_FILTER_ALL	Όλα
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Καμπανούλες και δέντρα σε φασκομηλί
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Δώρα σε βυσσινί
+Home.strings::HOME_SAVE_PROJECT	Αποθήκευση έργου
+Home.strings::HOME_AUTOSAVED	Αυτόματη αποθήκευση
+Home.strings::HOME_ADVENT_OPEN_ALL	Άνοιγμα όλων
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Μοτίβο με χιονάνθρωπους
+Home.strings::HOME_CONTINUE	Συνέχεια
+Home.strings::HOME_IDEAS_ZONE	Ξεκινήστε με μια ιδέα
+Home.strings::HOME_SAVED_PROJECTS	Αποθηκευμένα έργα
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Μοτίβο με καραμέλες μέντας
+Home.strings::SHADER_AUDIT_FAILED_ROW	Απέτυχε
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Προβολέας εκτός σύνδεσης
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Η δωρεάν έκδοση περιορίζεται σε ένα ενεργό έργο.\nΤο “%@” θα διαγραφεί.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Το οπτικό εφέ ξεκλειδώθηκε!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Αυτόματη αποθήκευση · %@
+Home.strings::HOME_TAB_IDEAS	Ιδέες
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Το έλκηθρο του Αϊ-Βασίλη
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Σύρετε τη γωνία που ξέφυγε στη θέση της.
+Home.strings::HOME_SECTION_DESIGNS	Σχέδια
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Παστέλ ροή
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Έλατα σε γραμμικό σχέδιο
+Home.strings::HOME_SECTION_GET_STARTED	Ξεκινήστε
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Καλά Χριστούγεννα! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Αγγίξτε το δώρο για να το ανοίξετε
+Home.strings::HOME_SORT_LAST_EDITED	Τελευταία επεξεργασία
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Αποσύνδεση Lazy Lighting Link ή AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	Ξεκλειδώθηκαν %ld οπτικά!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Δέντρο από σπιράλ φώτα
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Ημερομηνία δημιουργίας
+Home.strings::CAST_STARTED_TITLE	Η σύνδεση ολοκληρώθηκε
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Προβολή
+Home.strings::HOME_END_CONNECTION	Αποσύνδεση
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Πουλόβερ με φωτεινά δεντράκια
+Home.strings::HOME_MY_PROJECTS	Τα έργα μου
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Έτοιμα έργα έρχονται σε μελλοντική ενημέρωση. Αυτή είναι μια προεπισκόπηση.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Φώτα παραθύρου
+Home.strings::HOME_WIRELESS_CONNECTION	Ασύρματη σύνδεση
+Home.strings::CAST_STOPPED_TITLE	Η ασύρματη μετάδοση σταμάτησε
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Μοτίβο με έλατα
+Home.strings::HOME_ADVENT_CARD_TODAY	Το σημερινό δώρο είναι έτοιμο να ανοίξει
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Μη συνδεδεμένο
+Home.strings::HOME_LAST_SESSION	Τελευταία συνεδρία
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Μοτίβο με δέντρα
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Μεσάνυχτα σε γραμμικό σχέδιο
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Απαλή χιονόπτωση
+Home.strings::CAST_FAILED_TITLE	Αποτυχία ασύρματης μετάδοσης
+Home.strings::HOME_TEMPLATE_CIRCLE	Κύκλος
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Παρέλαση μπισκοτανθρώπων
+Home.strings::HOME_TEMPLATE_SQUARE	Τετράγωνο
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Ξενάγηση
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Μοτίβο με δώρα
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Δείγματα: %d • Χρονισμός: %@
+Home.strings::HOME_GALLERY	Συλλογή Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	Το πιο πρόσφατο έργο σας θα εμφανιστεί εδώ.
+Home.strings::HOME_FREE_SLOT_TITLE	Αντικατάσταση του έργου σας;
+Home.strings::HOME_RESUME	Συνέχιση
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Πουλόβερ με ζαχαρωτά μπαστουνάκια
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Τα δώρα που ξεκλειδώνετε θα παραμείνουν δωρεάν έως τις %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Χάλοουιν
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Ασύρματη σύνδεση
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Ζαχαρωτές ρίγες
+Home.strings::HOME_PRESET_LOAD_FAILED	Δεν ήταν δυνατή η φόρτωση αυτού του προτύπου
+Home.strings::HOME_ADVENT_INTRO_OK	Κατάλαβα
+InfoPlist.strings::NSHomeKitUsageDescription	Το Lazy Lighting χρησιμοποιεί το HomeKit για τον έλεγχο του χρώματος και της φωτεινότητας του επιλεγμένου έξυπνου φωτιστικού.
+InfoPlist.strings::NSCameraUsageDescription	Το Lazy Lighting χρησιμοποιεί την κάμερα για ανίχνευση σχημάτων, προβολή ζωντανών οπτικών κάμερας, παρακολούθηση κίνησης και σάρωση κωδικών σύζευξης.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Το Lazy Lighting χρησιμοποιεί το τοπικό σας δίκτυο για αποστολή βίντεο μεταξύ των συσκευών σας και του δέκτη της τηλεόρασης.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Χρησιμοποιεί Bluetooth για σύνδεση με συσκευές MIDI
+InfoPlist.strings::NSUserTrackingUsageDescription	Χρησιμοποιούμε την παρακολούθηση για να μάθουμε πώς οι χρήστες ανακάλυψαν την εφαρμογή μας
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Το Lazy Lighting αποθηκεύει τις εξαγόμενες εικόνες και τα βίντεο στο άλμπουμ σου.
+InfoPlist.strings::NSMicrophoneUsageDescription	Το Lazy Lighting χρησιμοποιεί το μικρόφωνο ώστε τα οπτικά σας να αντιδρούν στη μουσική και στον ήχο.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Συνδέστε προβολέα ή εξωτερική οθόνη πριν ξεκινήσετε την παρακολούθηση AprilTag.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Επιλέξτε σχήμα για επεξεργασία
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Βρέθηκε το κύριο αντικείμενο. Πατήστε Τέλος ή επιλέξτε Σχήματα για χειροκίνητα περιγράμματα.
+Mapping.strings::MAPPING_SHAPE_BOX	Ορθογώνιο στερεό
+Mapping.strings::MAPPING_DUPLICATE	Διπλότυπο
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Κύκλος
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Φόντο χαρτογράφησης
+Mapping.strings::MAPPING_SHAPE_SQUARE	Τετράγωνο
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Αποθήκευση στο Άλμπουμ
+Mapping.strings::MAPPING_RESET	Επαναφορά
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Δεν μπορείτε να λυγίσετε ένα σχήμα με πολλά σημεία. Επαναφέρετέ το σε τετράπλευρο για να συνεχίσετε.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Εικόνα
+Mapping.strings::Allow camera access to detect shapes with the camera.	Επιτρέψτε την πρόσβαση στην κάμερα για να ανιχνεύετε σχήματα με αυτήν.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Κανονικό
+Mapping.strings::MAPPING_HIDE	Απόκρυψη
+Mapping.strings::MAPPING_SHAPE_CUBE	Κύβος
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Με αυτές τις ρυθμίσεις δεν απομένει καμία περιοχή βάθους. Μειώστε την εσοχή ή προσαρμόστε τα όρια.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Προσθήκη δεύτερης άγκυρας
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Έντονα
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Επιλέξτε πηγή εικόνας.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Επιλέξτε φωτογραφία. Τα ορθογώνια που εντοπίζονται θα έχουν μαύρο περίγραμμα.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Εύρεση κύριου αντικειμένου...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Κατακόρυφα αριστερά
+Mapping.strings::MAPPING_TAB	Χαρτογράφηση
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Λεπτομέρεια
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Σφάλμα ανίχνευσης ορθογωνίων: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Δεν ήταν δυνατή η εξαγωγή του προτύπου
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Σχεδιάστε μεγαλύτερο περίγραμμα
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Κλειδωμένη
+Mapping.strings::MAPPING_CONTOUR_MODE	Λειτουργία
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Σχεδιάστε ένα συνεχές περίγραμμα
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Κατακόρυφα δεξιά
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Δεν υπάρχει εικόνα για επικόλληση
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Δεξιά
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Καθαρά
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Εστίαση
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Πατήστε ένα σχήμα
+Mapping.strings::Import from Photos	Εισαγωγή από Φωτογραφίες
+Mapping.strings::MAPPING_TUT_4_BODY	Συνδέστε ήχο, MIDI και κίνηση με οποιαδήποτε παράμετρο, ώστε το φως να ακολουθεί τον ρυθμό.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Εξαγωγή σχήματος
+Mapping.strings::MAPPING_CURVE	Καμπύλη
+Mapping.strings::MAPPING_CONTOUR_TITLE	Αποκοπή Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Αδιαφάνεια
+Mapping.strings::Allow camera access for April Tag Tracking.	Επιτρέψτε την πρόσβαση στην κάμερα για παρακολούθηση AprilTag.
+Mapping.strings::Camera	Κάμερα
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Οριζ. αναστροφή
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Δοκίμασε ξανά να αποθηκεύσεις ή να μοιραστείς το πρότυπο.
+Mapping.strings::MAPPING_WIDTH	Πλάτος
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Επαναφορά σε πολύγωνο
+Mapping.strings::MAPPING_SPHERE	Σφαίρα
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Όταν ολοκληρώσετε τη χαρτογράφηση, μεταβείτε στην Αναπαραγωγή για να προσθέσετε εικόνες.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Κανονικό
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Ανάλυση εικόνας…
+Mapping.strings::MAPPING_NEW_SHAPE	Νέο σχήμα
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Προσκόλληση ενεργή
+Mapping.strings::Mini-map Thumbnails	Μικρογραφίες μικρού χάρτη
+Mapping.strings::MAPPING_EDIT	Επεξεργασία
+Mapping.strings::MAPPING_RADIUS	Στρογγυλεμένο
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Επαναφορά σε πολύγωνο;
+Mapping.strings::MAPPING_DEPTH	Βάθος
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Σχήματα που βρέθηκαν: %1$d. Επιλέξτε τα με τα κουμπιά και πατήστε Τέλος.
+Mapping.strings::MAPPING_HEIGHT	Ύψος
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Διαφανές PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Μικρό
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Διαγραφή επιλεγμένου σχήματος
+Mapping.strings::MAPPING_FLIP	Αναστροφή
+Mapping.strings::MAPPING_CUBE_SIZE	Μέγεθος
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Επίτρεψε την πρόσβαση στη βιβλιοθήκη φωτογραφιών από τις Ρυθμίσεις για να αποθηκεύσεις το πρότυπο. Μπορείς επίσης να το εξαγάγεις με την Κοινή χρήση.
+Mapping.strings::MAPPING_BEND_COACH	Πατήστε στην ακμή ενός σχήματος για να προσθέσετε κάμψη
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Προσαρμογή
+Mapping.strings::MAPPING_EDGE_HANDLES	Λαβές ακμών
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Περίγραμμα
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Αυτόματα
+Mapping.strings::MAPPING_DEPTH_CURVE	Καμπύλη βάθους
+Mapping.strings::MAPPING_DEPTH_INSET	Εσοχή περιγράμματος
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Αντικατάσταση φόντου χαρτογράφησης;
+Mapping.strings::MAPPING_CUBE_TITLE	Κύβος 3D
+Mapping.strings::MAPPING_SNAP_CORNERS	Προσκόλληση γωνιών
+Mapping.strings::MAPPING_TUT_4_TITLE	Ακολουθήστε τη μουσική
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Δεν μπορείτε να προσθέσετε σημεία σε καμπύλο σχήμα. Επαναφέρετέ το σε τετράπλευρο για να συνεχίσετε.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Επιλογή άλλου σχήματος
+Mapping.strings::MAPPING_ANCHOR_COUNT	Άγκυρες: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Προσθέστε εικόνες και εφέ
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Νέα ανάλυση
+Mapping.strings::April Tag Tracking	Παρακολούθηση AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Δημιουργήστε εικόνα αναφοράς για την ευθυγράμμιση της προβολής.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Οριζόντια
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Μέγεθος σημείων
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Επιλεγμένα: %d. Πατήστε για προσθήκη κι άλλων.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Δεν ήταν δυνατή η δημιουργία μάσκας του κύριου αντικειμένου.
+Mapping.strings::MAPPING_TUT_2_TITLE	Δημιουργήστε και προσαρμόστε σχήματα
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Εμφάνιση περιγράμματος
+Mapping.strings::MAPPING_CONTOUR_FAST	Γρήγορα
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Πρότυπο mapping
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Φωτογραφίστε την προβολή και χρησιμοποιήστε τη ως φόντο χαρτογράφησης.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Γενικές ρυθμίσεις
+Mapping.strings::MAPPING_TUT_3_BODY	Στην Αναπαραγωγή, γεμίστε τα σχήματα με ζωντανά shader, βίντεο και εφέ.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Λεπτομερώς
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Να μην εμφανιστεί ξανά
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Μακριά → Κοντά. Σύρετε την καμπύλη ή τη λαβή της για να σχηματίσετε μία ομαλή καμπή.
+Mapping.strings::Allow camera access to capture a mapping background.	Επιτρέψτε την πρόσβαση στην κάμερα για λήψη φόντου χαρτογράφησης.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Επικόλληση από πρόχειρο
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Με την πρώτη χρήση γίνεται λήψη του μοντέλου βάθους (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Επεξεργασία εικόνας
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Προεπισκόπηση προτύπου mapping
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Μεγάλο
+Mapping.strings::MAPPING_DEPTH_PHOTO	Φωτογραφία
+Mapping.strings::MAPPING_RECTANGLE_NONE	Δεν βρέθηκαν ορθογώνια.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Αναγνώριση σχήματος...
+Mapping.strings::MAPPING_TUT_1_TITLE	Προβάλετε σε οτιδήποτε
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Άνοιγμα Ρυθμίσεων
+Mapping.strings::MAPPING_UNHIDE	Εμφάνιση
+Mapping.strings::MAPPING_ANCHOR_POINT	Άγκυρα
+Mapping.strings::MASK	ΜΑΣΚΑ
+Mapping.strings::MAPPING_BEND	Κάμψη
+Mapping.strings::MAPPING_POINT	Προσθήκη σημείου
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Ανίχνευση ορθογωνίων…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Εισαγάγετε εικόνα με διαφανές φόντο
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Σύρετε τις γωνίες ώστε να ταιριάζουν στην επιφάνεια
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Μετακίνηση άγκυρας %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Έξυπνη ανίχνευση σχημάτων
+Mapping.strings::MAPPING_CONTOUR_FINE	Λεπτά
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Η ανάλυση άργησε πολύ. Δοκιμάστε απλούστερη εικόνα.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Προεπισκόπηση
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Αφαίρεση άγκυρας %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Προσθήκη σχήματος
+Mapping.strings::MAPPING_PERSPECTIVE	Προοπτική
+Mapping.strings::MAPPING_ROTATE	Περιστροφή
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Άνοιγμα συλλογής φωτογραφιών
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Προσθήκη διαφανούς εικόνας
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Προσανατολισμός προβολέα
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Όριο %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Φωτογραφικό φόντο
+Mapping.strings::MAPPING_TUT_COACH_ADD	Πατήστε + για να προσθέσετε το πρώτο σχήμα
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Κύριο αντικείμενο
+Mapping.strings::MAPPING_EDGES	Ακμές
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Σκακιέρα
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Μη έγκυρη εικόνα
+Mapping.strings::MAPPING_EXPORT_SAVED	Αποθηκεύτηκε στο Άλμπουμ
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Επιλέξτε εικόνα PNG με διαφανές φόντο.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Ορθογώνια που εντοπίστηκαν: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Επεξεργασία βάθους
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Να επιτρέπεται η αποθήκευση στις Φωτογραφίες
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Αντικατάσταση
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Ακυρώθηκε.
+Mapping.strings::MAPPING_TUT_SKIP	Παράλειψη οδηγού
+Mapping.strings::4 (Square)	4 (τετράγωνο)
+Mapping.strings::MAPPING_TRANSFORM	Μετασχηματισμός
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Πατήστε μια λεπτομέρεια στη φωτογραφία για να την κλειδώσετε. Πατήστε ξανά «Άγκυρα» για ακύρωση.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Αριστερά
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Δεν βρέθηκε κύριο αντικείμενο.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Κατακόρυφα
+Mapping.strings::MAPPING_TUT_2_BODY	Προσθέστε τετράγωνα, κύκλους, κύβους και κείμενο. Σύρετε τις γωνίες ώστε να εφαρμόζουν στο αντικείμενο.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Δεν βρέθηκε σχήμα σε αυτό το σημείο. Πατήστε ξανά.
+Mapping.strings::MAPPING_EXPORT_SHARE	Κοινή χρήση
+Mapping.strings::MAPPING_RETURN_HOME	Στην αρχική
+Mapping.strings::MAPPING_TUT_CONTINUE	Ξεκινήστε να δημιουργείτε
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Ανάποδα
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Μεσαίο
+Mapping.strings::MAPPING_EXPORT_SAVING	Αποθήκευση…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Ανάλυση σχημάτων...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Χρησιμοποιήστε φωτογραφία ως φόντο αναφοράς.
+Mapping.strings::MAPPING_SHOW_VISUAL	Εμφάνιση εικόνας
+Mapping.strings::Corners	Γωνίες
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Πρότυπο
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Προεπιλογή
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Δεν βρέθηκαν έντονα σχήματα. Μειώστε το Ελάχ. μέγεθος, ορίστε την Εστίαση σε Όλα ή επιλέξτε Κύριο αντικείμενο.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Πατήστε το σχήμα που θέλετε να εξαγάγετε.
+Mapping.strings::MAPPING_TUT_NEXT	Επόμενο
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Εναλλάσσει μεταξύ Αποκοπής, Βάθους και Γραμμών.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Επανατοποθέτηση άγκυρας
+Mapping.strings::MAPPING_DELETE	Διαγραφή
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Επιλέξτε πώς θέλετε να χρησιμοποιήσετε τη φωτογραφία στη Χαρτογράφηση.
+Mapping.strings::MAPPING_SHAPE_TEXT	Κείμενο
+Mapping.strings::Use Template Image	Χρήση εικόνας προτύπου
+Mapping.strings::MAPPING_ROUND_CORNER	Στρογγύλεμα γωνίας
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Τα πολύγωνα δεν μπορούν να παραμορφώσουν την εικόνα εισόδου. Πατήστε Αναπαραγωγή και επιλέξτε λειτουργία μάσκας για να εμφανιστούν.
+Mapping.strings::MAPPING_CORNER_RADIUS	Ακτίνα γωνίας
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Δεν υπάρχουν έγκυρα δεδομένα εικόνας.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Κατακ. αναστροφή
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Αφαίρεση άγκυρας
+Mapping.strings::A camera is required to capture a mapping background.	Απαιτείται κάμερα για λήψη φόντου χαρτογράφησης.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Χρήση εικόνας προτύπου
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Επιλογές
+Mapping.strings::A camera is required for April Tag Tracking.	Απαιτείται κάμερα για παρακολούθηση AprilTag.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Προβάλετε τέσσερα AprilTag για αυτόματη λήψη και ευθυγράμμιση του φόντου.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Μπορείτε να έχετε μόνο ένα φόντο χαρτογράφησης. Το νέο θα αντικαταστήσει το τρέχον.
+Mapping.strings::MAPPING_CUBE_ROLL	Κλίση
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Χρώματα αντίθεσης
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Η εικόνα φορτώθηκε. Ανίχνευση ορθογωνίων…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Ευαισθησία
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Εισαγάγετε κείμενο
+Mapping.strings::MAPPING_SHAPE_POLYGON	Πολύγωνο
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Τραβήξτε φωτογραφία και εντοπίστε αυτόματα τα σχήματα
+Mapping.strings::MAPPING_REMOVE_WELD	Αποσύνδεση γωνιών
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Προσθήκη φόντου χαρτογράφησης
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Απαιτείται πρόσβαση στην κάμερα
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Αντιγράψτε πρώτα μια εικόνα στο πρόχειρο και δοκιμάστε ξανά.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Χειροκίνητα
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Λεπτομέρεια σχήματος
+Mapping.strings::MAPPING_TUT_1_BODY	Η χαρτογράφηση προβολής μετατρέπει πραγματικά αντικείμενα σε οθόνες. Τα σχήματα που σχεδιάζετε εδώ γίνονται φως από τον προβολέα.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Ελάχ. μέγεθος
+Mapping.strings::MAPPING_ROTATE_180	Περιστροφή 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Επιλέξτε πώς θέλετε να φωτογραφίσετε την επιφάνεια προβολής.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Ρυθμίσεις χαρτογράφησης
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Τα πολύγωνα χρησιμοποιούνται μόνο σε λειτουργία μάσκας
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Ορθογώνια μάσκα
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Είναι στη θέση του
+Onboarding.strings::CONNECTION_PLACE_TITLE	Τοποθετήστε τον προβολέα
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Διαρκεί 1–2 λεπτά
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Συνδέστε και τα δύο στο ίδιο Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Όχι, χρειάζομαι προβολέα
+Onboarding.strings::CONNECTION_LINK_MANUAL	Χειροκίνητη σύνδεση
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Ορίστε τις προτιμήσεις σας
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Δημιουργήστε εντυπωσιακά οπτικά που ζωντανεύουν τον χώρο σας.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Συνδέθηκε
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Δημιουργήστε την πρώτη δοκιμαστική προβολή σας
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Χωρίς προβολέα; Κανένα πρόβλημα.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Επιλέξτε τον από τη λίστα AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Ο προβολέας συνδέθηκε
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Η πιο εύκολη ρύθμιση
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Συνδέστε τον προβολέα σας
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Στόχος
+Onboarding.strings::WELCOME_TITLE	Καλώς ήρθατε στο\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Δοκίμασέ το σε αυτή την οθόνη
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link ή AirPlay, ιδανικό για δοκιμές.
+Onboarding.strings::CONNECTION_DONE_BODY	Ο προβολέας σας είναι έτοιμος. Ας κάνουμε mapping στο πρώτο σας αντικείμενο.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Απλό
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Χαμηλώστε τα φώτα για τα καλύτερα χρώματα
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Συνδέστε το άκρο HDMI στον προβολέα
+Onboarding.strings::CONNECTION_HELP_CABLE	Σπρώξτε καλά το καλώδιο και στις δύο άκρες
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Projection mapping στην τσέπη σας
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Χρήση AirPlay αντί γι' αυτό
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Προσαρμόστε τις προτιμήσεις της προβολής σας
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Πατήστε «%@» για να προσθέσετε ένα σχήμα.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Πώς λειτουργεί
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Είστε έτοιμοι!
+Onboarding.strings::CONNECTION_HELP_LENS	Ανοίξτε το κάλυμμα του φακού και ξυπνήστε τον προβολέα από την αναμονή
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Ανοίξτε το Lazy Lighting Link στον προβολέα
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Λειτουργεί με κάθε προβολέα
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Ανοίξτε τον προβολέα και επιλέξτε HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Ψάχνουμε τη γάτα
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Δεν χρειάζεστε ακόμα προβολέα
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Ανοίξτε το Apple TV ή τον προβολέα AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Δοκιμάστε τα παρακάτω και ελέγξτε ξανά.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Είναι ανοιχτό
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Είναι στο ίδιο Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Σύρετε τη γωνία που ξέφυγε στη θέση της.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Ξεκίνα να δημιουργείς τώρα, πρόσθεσε προβολέα αργότερα
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Η πρώτη σας προβολή είναι έτοιμη
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Συνδέστε με καλώδιο %@ σε HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Δείτε τον προτεινόμενο εξοπλισμό μας για μια πλήρη εγκατάσταση προβολών.
+Onboarding.strings::ONBOARDING_TAGLINE	Projection mapping στην τσέπη σας.
+Onboarding.strings::CONNECTION_POWER_BODY	Πατήστε το κουμπί λειτουργίας και αφαιρέστε το κάλυμμα του φακού, αν υπάρχει.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Σχεδιάστε την πρώτη σας προβολή
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Δημιουργήστε το πρώτο σας σόου σε λίγα λεπτά
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Η πρώτη μου χαρτογράφηση
+Onboarding.strings::CONNECTION_CONNECTING	Σύνδεση…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Κάντε mapping σε οτιδήποτε, μόνο με το κινητό σας.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Συνδέστε τον προβολέα σας για να δείξετε την προβολή σας
+Onboarding.strings::CONNECTION_SKIP_SETUP	Παράλειψη ρύθμισης προβολέα
+Onboarding.strings::CONNECTION_HELP_POWER	Βεβαιωθείτε ότι ο προβολέας είναι ενεργοποιημένος
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Πλακάκια
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Δείτε προτεινόμενους\nπροβολείς και αξεσουάρ
+Onboarding.strings::CONNECTION_METHOD_TITLE	Επιλέξτε τρόπο σύνδεσης
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Έναρξη χωρίς προβολέα
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Το Lazy Lighting Link κάνει τον προβολέα σας ασύρματη οθόνη και μπορεί να παίζει μόνο του ολοκληρωμένα βίντεο. Κατεβάστε το από το κατάστημα εφαρμογών του προβολέα.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Δείτε το να φωτίζεται
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Τέλεια! Ας παίξουμε τη νέα σας προβολή.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Πατήστε το επισημασμένο οπτικό για να φωτιστεί.
+Onboarding.strings::WELCOME_SUBTITLE	Το projection mapping γίνεται απλό
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Συνδέστε τη θύρα Lightning του %@ στη θύρα HDMI του προβολέα.
+Onboarding.strings::CONNECTION_METHOD_BODY	Συνδέστε τον προβολέα σε αυτή τη συσκευή για να δημιουργήσετε την πρώτη σας προβολή.
+Onboarding.strings::CONNECTION_DONE_TITLE	Όλα έτοιμα!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Συνδέστε τη θύρα USB του %@ στη θύρα HDMI του προβολέα.
+Onboarding.strings::CONNECTION_PLACE_BODY	Βάλτε τον σε τραπέζι ή τρίποδο και στρέψτε τον σε ό,τι θέλετε να φωτίσετε.
+Onboarding.strings::WELCOME_START_BUTTON	Ξεκινήστε
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Ετοιμάζουμε το έργο σας
+Onboarding.strings::CONNECTION_CHECK_NO	Όχι, δεν το βλέπω
+Onboarding.strings::CONNECTION_TV_TITLE	Χωρίς προβολέα; Κανένα πρόβλημα.
+Onboarding.strings::ONBOARDING_PICK_BODY	Επιλέξτε ένα πρότυπο για να ξεκινήσετε
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Δεν βρίσκουμε ακόμα τον προβολέα σας
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Η προβολή ολοκληρώθηκε!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Ανοίξτε το Live Cast στην εφαρμογή
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Ασύρματη σύνδεση
+Onboarding.strings::CONNECTION_CHECK_BODY	Ο προβολέας θα πρέπει τώρα να δείχνει ένα λευκό πλέγμα με το λογότυπο του Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	Αν έχετε ήδη προβολέα, θα σας βοηθήσουμε να τον συνδέσετε σε ένα λεπτό. Αν όχι, μπορείτε να αρχίσετε να δημιουργείτε αμέσως.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Συνδέστε το καλώδιο στο %@ σας
+Onboarding.strings::CONNECTION_HELP_PORT	Δοκιμάστε άλλη θύρα HDMI ή άλλο καλώδιο
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Αποθήκευση της προβολής σας
+Onboarding.strings::CONNECTION_HELP_RETRY	Έλεγχος ξανά
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Συνεχίζοντας, αποδέχεστε τα έγγραφα «%1$@» και «%2$@»
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Ναι, ακόμα και αυτόν που κρύβεται στο βάθος της ντουλάπας σας.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Επιλέξτε στυλ
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Αν ο αντάπτορας έχει θύρα φόρτισης, συνδέστε τον στο ρεύμα
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Χωρίς καθυστέρηση
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Πρώτη φορά; Ανοίξτε τον οδηγό
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	Το %@ και ο προβολέας πρέπει να είναι στο ίδιο δίκτυο.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Στραμμένος στο αντικείμενο, περίπου στο κέντρο
+Onboarding.strings::CONNECTION_CABLE	Σύνδεση με καλώδιο
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Με καλώδιο ή ασύρματα
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Χρειάζεστε καλώδιο;
+Onboarding.strings::CONNECTION_HDMI_INPUT	Αν δεν συνδεθεί αυτόματα, αλλάξτε την είσοδο του προβολέα σε HDMI.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Ανοίξτε το Apple TV ή τον προβολέα AirPlay και επιλέξτε τον από τη λίστα.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Φόρτωση των εφέ σας
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Αποσυνδέστε το καλώδιο και συνδέστε το ξανά
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Ας φέρουμε την εικόνα στον τοίχο
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Σε απόσταση περίπου 1–3 μ.
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Μπορείτε να το αλλάξετε αργότερα.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Αναμονή για τον προβολέα…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Πατήστε + για να επιλέξετε ένα οπτικό.
+Onboarding.strings::CONNECTION_POWER_TITLE	Ανοίξτε τον προβολέα
+Onboarding.strings::CONNECTION_HDMI_TITLE	Επιλέξτε HDMI στον προβολέα
+Onboarding.strings::CONNECTION_HELP_INPUT	Ορίστε την είσοδο (πηγή) του προβολέα σε HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Αναζήτηση του προβολέα σας…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Κουτί
+Onboarding.strings::CONNECTION_CHECK_TITLE	Βλέπετε αυτό στον τοίχο σας;
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Ρυθμίστε την προβολή
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Η συσκευή σας είναι συνδεδεμένη, οπότε συνήθως φταίει μια ρύθμιση του προβολέα.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Έναρξη mapping
+Onboarding.strings::CONNECTION_TV_BODY	Παίξε οπτικά εδώ στην οθόνη σου και σύνδεσε προβολέα όποτε αποκτήσεις.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Εφαρμογή του στυλ σας
+Onboarding.strings::WELCOME_TITLE_ALT	Καλώς ήρθατε στο\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Ένα βήμα πριν από την πρώτη σας προβολή
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Οδηγός σύνδεσης
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Χρησιμοποιήστε οποιονδήποτε προβολέα
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Είναι ανοιχτός
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Σύνδεση του προβολέα μου
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Δημιουργήστε την πρώτη σας χαρτογράφηση
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Επιλέξτε ένα πρότυπο
+Onboarding.strings::CONNECTION_CHECK_YES	Ναι, το βλέπω
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Αρχίστε να δημιουργείτε οπτικά τώρα και συνδέστε τον προβολέα αργότερα.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Ο προβολέας θα εμφανιστεί παρακάτω. Πατήστε τον για σύνδεση.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Όλα ταιριάζουν τέλεια.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Δημιουργήστε το πρώτο σας έργο
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Δείτε συμβατά καλώδια
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Αν δεν είναι ακόμα εγκατεστημένο, κατεβάστε το από το κατάστημα εφαρμογών του προβολέα.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Κάντε mapping σε οτιδήποτε, μόνο με το iPad σας.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Δεν έχω ακόμα προβολέα
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Δίνη
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Λαμπύρισμα
+Parameters.strings::PARAMETERS_BLOOM	Διάχυση φωτός
+Parameters.strings::PARAMETERS_CHARGE	Φόρτιση
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Ολίσθηση
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Διάχυση βάθους
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Πλήθος στρώσεων
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Κλίση εδρών
+Parameters.strings::PARAMETERS_SHATTER	Θρυμματισμός
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Μήκος σκιάς
+Parameters.strings::PARAMETERS_VEL_FLOW	Ροή ταχύτητας
+Parameters.strings::PARAMETERS_GROUP_TIME	Χρόνος
+Parameters.strings::PARAMETERS_TRAILS	Ίχνη
+Parameters.strings::PARAMETERS_TILE_SIZE	Μέγεθος πλακιδίων
+Parameters.strings::PARAMETERS_SMOKE	Καπνός
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Πάχος νημάτων
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Απόχρωση ψηφίδων
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Αντίθεση ακμών
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Κατσάρωμα φλόγας
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Ζεστασιά λάμπας
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Διαφανές φόντο
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Διασπορά χρωμάτων
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Πλήθος νημάτων
+Parameters.strings::PARAMETERS_NODE_COUNT	Πλήθος κόμβων
+Parameters.strings::PARAMETERS_ROTATE_X	Περιστροφή X
+Parameters.strings::PARAMETERS_SLICES	Τομείς
+Parameters.strings::PARAMETERS_GROUP_RING	Δακτύλιος
+Parameters.strings::PARAMETERS_GROUP_FX	Εφέ
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Ταχύτητα παλέτας
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Σπίθα πένας
+Parameters.strings::PARAMETERS_BRIGHTNESS	Φωτεινότητα
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Λάμψη άκρων
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Ομαλότητα
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Διασκεδασμός
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Τρεμόπαιγμα γραμμών
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Ανάσα κουκκίδων
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Πυκνότητα συμβόλων
+Parameters.strings::PARAMETERS_CHAOS	Χάος
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Ταχύτητα
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Σκίσιμο
+Parameters.strings::PARAMETERS_SPREAD	Διασπορά
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Πάχος κεραυνών
+Parameters.strings::PARAMETERS_VALUE	Τιμή
+Parameters.strings::PARAMETERS_BORDER_COLOR	Χρώμα περιγράμματος
+Parameters.strings::PARAMETERS_SWIRL	Δίνη
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Θερμότητα μετάλλου
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Ταχύτητα σήραγγας
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Βάθος υφής
+Parameters.strings::PARAMETERS_FLICKER	Τρεμόπαιγμα
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Εξομάλυνση κηλίδων
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Φυσική
+Parameters.strings::PARAMETERS_POST_FX	Τελικά εφέ
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Μελάνι κόμικ
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Παράλλαξη βάθους
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Μετατόπιση ψηφίδων
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Κλίμακα φλεβών
+Parameters.strings::PARAMETERS_TILES	Πλακίδια
+Parameters.strings::PARAMETERS_VIEW_Y	Προβολή Y
+Parameters.strings::PARAMETERS_BOUNCE	Αναπήδηση
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Διαχωρισμός χρωμάτων
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Ύψος φωτός
+Parameters.strings::PARAMETERS_NODES	Κόμβοι
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Ανακάτεμα περιοχών
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Συχνότητα παλέτας
+Parameters.strings::PARAMETERS_PHASE_B	Φάση μπλε
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Πλάτος φωτός
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Κυματισμός κηλίδων
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Κύκλοι χρωμάτων
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Λάμψη σταξίματος
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Πλήθος αντηχήσεων
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Στρώσεις γραμμοσκίασης
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Γωνία φωτός
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Απόσταση αντηχήσεων
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Μέγεθος ψηφίδων
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Φωτοστέφανο
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Μοτίβο
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Πλήθος στρώσεων
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Αλλαγή pixel
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Απόλαμψη
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Πλάτος ανοίγματος
+Parameters.strings::PARAMETERS_GROUP_BOX	Κουτί
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Χρώμα φλόγας
+Parameters.strings::PARAMETERS_POS_Y	Θέση Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Πλάτος σάρωσης
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Ποσότητα βροχής
+Parameters.strings::PARAMETERS_DETAIL	Λεπτομέρεια
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Μετατόπιση απόχρωσης
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Ευκρίνεια κουρτινών
+Parameters.strings::PARAMETERS_OBLIQUE	Λοξότητα
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Κίνηση πλακών
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	Διαχωρισμός RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Σειρά πινελιών
+Parameters.strings::PARAMETERS_ROTATE	Περιστροφή
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Βάθος ανάγλυφου
+Parameters.strings::PARAMETERS_WARMTH	Ζεστασιά
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Μωσαϊκό
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Πλήθος κεραυνών
+Parameters.strings::PARAMETERS_COLOR	Χρώμα
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Γυαλάδα σταγόνων
+Parameters.strings::PARAMETERS_SMOOTHNESS	Εξομάλυνση
+Parameters.strings::PARAMETERS_VIGNETTE	Βινιέτα
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Μείξη σωλήνων
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Μέγεθος σημείων
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Σάρωση λάμψης
+Parameters.strings::PARAMETERS_DRAW_HUE	Απόχρωση σχεδίου
+Parameters.strings::PARAMETERS_WALL_HUE	Απόχρωση τοίχου
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Έλξη γραμμών
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Περιπλάνηση
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Φως 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Ταχύτητα ζουμ
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Ρυθμός αναλαμπής
+Parameters.strings::PARAMETERS_FLOW_SPEED	Ταχύτητα ροής
+Parameters.strings::PARAMETERS_GROUP_COLOR	Χρώμα
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Πλάτος παλμού
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Κόκκινο φως
+Parameters.strings::PARAMETERS_PHASE	Φάση
+Parameters.strings::PARAMETERS_REPETITIONS	Επαναλήψεις
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Απόχρωση αστεριών
+Parameters.strings::PARAMETERS_BREATHE	Αναπνοή
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Απόκλιση εκτύπωσης
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Απόκριση κλίσης
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Σύγκρουση
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Διαδοχή
+Parameters.strings::PARAMETERS_HUE_SHIFT	Μετατόπιση απόχρωσης
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Διασπορά βάθους
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Πλάτος γραμμών
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Απόσταση δακτυλίων
+Parameters.strings::PARAMETERS_DYE_FLOW	Ροή βαφής
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Πλάτος γραμμής
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Λάμψη αρμού
+Parameters.strings::PARAMETERS_MODE	Λειτουργία
+Parameters.strings::PARAMETERS_RING_WIDTH	Πλάτος δακτυλίου
+Parameters.strings::PARAMETERS_DEPTH	Βάθος
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Μήκος πινελιάς
+Parameters.strings::PARAMETERS_GROUP_OPENING	Άνοιγμα
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Αντίθεση γραμμοσκίασης
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Μέγεθος πινέλου
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Κεντρικό φως
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Ακτίνα κηλίδων
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Πλάτος λέιζερ
+Parameters.strings::PARAMETERS_DEPTH_CURL	Στροβιλισμός
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Ίχνος σάρωσης
+Parameters.strings::PARAMETERS_ERUPTION	Έκρηξη
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Συχνότητα χρώματος
+Parameters.strings::PARAMETERS_VEL_TRAILS	Ίχνη ταχύτητας
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Αδιαφάνεια
+Parameters.strings::PARAMETERS_SQUARE	Τετράγωνο
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Ανταύγεια
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Κορεσμός έμφασης
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Πάχος πένας
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Παραμόρφωση υφής
+Parameters.strings::PARAMETERS_ACCENT_HUE	Απόχρωση έμφασης
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Εμβέλεια κύματος
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Σπείρες
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Ποσότητα χρώματος
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Γυαλάδα
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Γραμμές φόντου
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Ρίγες / Βινιέτα
+Parameters.strings::PARAMETERS_EXPONENT	Εκθέτης
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Ταχύτητα ταλάντωσης
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Ρυθμός κύκλου χρωμάτων
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Κλίμακα ανακλάσεων
+Parameters.strings::PARAMETERS_RINGS	Δακτύλιοι
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Διάχυση φωτός
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Εξασθένηση
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Άλφα στρώσης
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Μέγεθος σταγόνων
+Parameters.strings::PARAMETERS_NODE_ORBIT	Τροχιά κόμβων
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Θερμότητα
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Ενίσχυση φωτεινών σημείων
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Φως νερού
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Πλάτος μολύβδου
+Parameters.strings::PARAMETERS_CORE_BIAS	Βαρύτητα κέντρου
+Parameters.strings::PARAMETERS_L2_INTENSITY	Ένταση L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Λευκό περλέ
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Ύψος ανοίγματος
+Parameters.strings::PARAMETERS_SEQUENCE	Ακολουθία
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Κλίμακα κυττάρων
+Parameters.strings::PARAMETERS_PALETTE	Παλέτα
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Βαθμίδες χρώματος
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Φόρτιση βάθους
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Κορεσμός
+Parameters.strings::PARAMETERS_KALEIDO	Καλειδοσκόπιο
+Parameters.strings::PARAMETERS_SPEED	Ταχύτητα
+Parameters.strings::PARAMETERS_CURVE	Καμπύλη
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Ενίσχυση σχήματος
+Parameters.strings::PARAMETERS_NODE_SIZE	Μέγεθος κόμβων
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Λάμψη ίχνους
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Αντίθεση
+Parameters.strings::PARAMETERS_GRAVITY	Βαρύτητα
+Parameters.strings::PARAMETERS_HORIZONTAL	Οριζόντια
+Parameters.strings::PARAMETERS_ITERATIONS	Επαναλήψεις
+Parameters.strings::PARAMETERS_LINE_WIDTH	Πλάτος γραμμής
+Parameters.strings::PARAMETERS_BREAKUP	Διάσπαση
+Parameters.strings::PARAMETERS_COLOR_BOOST	Ενίσχυση χρώματος
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Πλήθος κορδελών
+Parameters.strings::PARAMETERS_INTENSITY	Ένταση
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Ταχύτητα κύκλου
+Parameters.strings::PARAMETERS_RAINBOW	Ουράνιο τόξο
+Parameters.strings::PARAMETERS_PULSE	Παλμός
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Σχήμα
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Δομή
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Φως υφάσματος
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Πάχος τοίχου
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Ταλάντευση ανέμου
+Parameters.strings::PARAMETERS_BANDS	Ζώνες
+Parameters.strings::PARAMETERS_WIDTH	Πλάτος
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Τρέμουλο χεριού
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Ροή
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Διαδρομή σάρωσης
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Πλήθος κουρτινών
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Βουητό
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Απόχρωση λέιζερ
+Parameters.strings::PARAMETERS_ROTATE_Y	Περιστροφή Y
+Parameters.strings::PARAMETERS_PETALS	Πέταλα
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Διασπορά ουράνιου τόξου
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Απόχρωση A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Φως φόντου
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Θερμική
+Parameters.strings::PARAMETERS_PAN_BASE	Βασική μετατόπιση
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Ποσότητα παραμόρφ.
+Parameters.strings::PARAMETERS_WAVE_SPEED	Ταχύτητα κύματος
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Γραμμές σάρωσης
+Parameters.strings::PARAMETERS_OVERSCAN	Υπερσάρωση
+Parameters.strings::PARAMETERS_WARP_SCALE	Κλίμακα παραμόρφ.
+Parameters.strings::PARAMETERS_FOV	Οπτικό πεδίο
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Καμπύλη βάθους
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Αναμμένοι σωλήνες
+Parameters.strings::PARAMETERS_INK_TRAILS	Ίχνη μελανιού
+Parameters.strings::PARAMETERS_ROUGHNESS	Τραχύτητα
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Οξύτητα κορυφής
+Parameters.strings::PARAMETERS_Z_SPEED	Ταχύτητα Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Πλάτος δέσμης
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Απαλότητα καπνού
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Πράσινο / Βιολετί
+Parameters.strings::PARAMETERS_SCALE	Κλίμακα
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Κύκλος χρωμάτων
+Parameters.strings::PARAMETERS_GAMMA	Γάμμα
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Εξομάλυνση καλειδ.
+Parameters.strings::PARAMETERS_GROUP_BORDER	Περίγραμμα
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Μέγεθος σμήνους
+Parameters.strings::PARAMETERS_GROUP_DRAW	Σχέδιο
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Μπλε φως
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Αφή
+Parameters.strings::PARAMETERS_REPEAT	Επανάληψη
+Parameters.strings::PARAMETERS_ROTATE_BASE	Βασική περιστροφή
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Βάθος πτυχών
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Φως
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Φως κρούστας
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Παραμόρφωση βάθους
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Υλικό
+Parameters.strings::PARAMETERS_LIGHT_MODE	Φωτεινή λειτουργία
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Λάμψη θράκας
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Ταχύτητα ολίσθησης
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Κόκκος
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Μετασχηματισμός
+Parameters.strings::PARAMETERS_RADIUS	Ακτίνα
+Parameters.strings::PARAMETERS_TWIST	Συστροφή
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Πλήθος στηλών
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Συστροφή
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Έκρηξη σπινθήρων
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Χορωδία
+Parameters.strings::PARAMETERS_WIGGLE	Ταλάντωση
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Απόσταση γραμμοσκίασης
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Πλάτος δακτυλίου
+Parameters.strings::PARAMETERS_HUE_SPEED	Ταχύτητα απόχρωσης
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Διάθλαση
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Συγκράτηση ακμών
+Parameters.strings::PARAMETERS_FILL_OPACITY	Αδιαφάνεια γεμίσματος
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Γυαλάδα βερνικιού
+Parameters.strings::PARAMETERS_AMPLITUDE	Πλάτος
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Μετατόπιση σκισίματος
+Parameters.strings::PARAMETERS_THICKNESS	Πάχος
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Πηγή παλέτας
+Parameters.strings::PARAMETERS_EMBERS	Θράκα
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Ανάσα
+Parameters.strings::PARAMETERS_GROUP_LOOK	Εμφάνιση
+Parameters.strings::PARAMETERS_COLOR_FLOW	Ροή χρώματος
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Αντίθεση ραβδώσεων
+Parameters.strings::PARAMETERS_VIEW_X	Προβολή X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Διακλαδώσεις
+Parameters.strings::PARAMETERS_BACKGROUND	Φόντο
+Parameters.strings::PARAMETERS_ALPHA	Άλφα
+Parameters.strings::PARAMETERS_PIE_FILL	Γέμισμα τομέα
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Ροή υφής
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Βήμα κουκκίδων
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Πάχος μελανιού
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Αντίθεση υφής
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Ύψος φωτός
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Ζώνη τόνου
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Χρώμα μελανιού
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Συγκρούσεις σχημάτων
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Ανάγλυφο επιφάνειας
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Συχνότητα ταλάντωσης
+Parameters.strings::PARAMETERS_GROUP_POST	Μετεπεξεργασία
+Parameters.strings::PARAMETERS_FADE	Σβήσιμο
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Πράσινο φως
+Parameters.strings::PARAMETERS_MELT	Τήξη
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Εμβέλεια συνδέσεων
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Εξομάλυνση πτυχών
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Πλήθος πτυχών
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Ισχύς φακού
+Parameters.strings::PARAMETERS_LIGHT	Φως
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Βαρύτητα σχήματος
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Εξάπλωση κεραυνών
+Parameters.strings::PARAMETERS_SHARPNESS	Ευκρίνεια
+Parameters.strings::PARAMETERS_CORONA	Φωτεινή στεφάνη
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Κάμψη βάθους
+Parameters.strings::PARAMETERS_BRANCHES	Κλάδοι
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Βασική περιστροφή Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Κλίμακα νεφελώματος
+Parameters.strings::PARAMETERS_STRIPES_VIG	Ρίγες/Βινιέτα
+Parameters.strings::PARAMETERS_DEPTH_HUE	Απόχρωση
+Parameters.strings::PARAMETERS_FLOW	Ροή
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Ποσότητα απόχρωσης
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Κατοπτρική ανάκλαση
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Εφαρμογή σε όλα τα βίντεο
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Μαρμαρυγή
+Parameters.strings::PARAMETERS_MOTION	Κίνηση
+Parameters.strings::PARAMETERS_SIZE	Μέγεθος
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Πλάτος κορδέλας
+Parameters.strings::PARAMETERS_LAYERS	Στρώσεις
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Επαναλήψεις πίεσης
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Αύξηση κλίμακας
+Parameters.strings::PARAMETERS_LIQUIFY	Ρευστοποίηση
+Parameters.strings::PARAMETERS_WARP_SPEED	Ταχύτητα παραμόρφ.
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Τόνος μελανιού
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Κλίμακα υφής
+Parameters.strings::PARAMETERS_GROUP_MOTION	Κίνηση
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Διακλάδωση
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Λεπτομέρεια χρώματος
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Συχνότητα σφαλμάτων
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Φωτεινότητα
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Απόσβεση αντηχήσεων
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Αδιαφάνεια φόντου
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Λάμψη αστεριών
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Διαπερατότητα
+Parameters.strings::PARAMETERS_GROUP_GLOW	Λάμψη
+Parameters.strings::PARAMETERS_WARP_AMT	Ποσότητα παραμόρφ.
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Δρομείς
+Parameters.strings::PARAMETERS_ROT_X_BASE	Βασική περιστροφή X
+Parameters.strings::PARAMETERS_STYLE	Στυλ
+Parameters.strings::PARAMETERS_PALETTE_VAL	Τιμή παλέτας
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Ύψος φλόγας
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Εμβέλεια
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Ένταση τόνωσης
+Parameters.strings::PARAMETERS_FOCAL	Εστιακή απόσταση
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Απαλό άλφα
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Χρώμα κορυφής
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Ακτίνα κυττάρων
+Parameters.strings::PARAMETERS_SPIN	Περιστροφή
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Σπινθηροβόλημα
+Parameters.strings::PARAMETERS_CURL	Στροβιλισμός
+Parameters.strings::PARAMETERS_ORBIT	Τροχιά
+Parameters.strings::PARAMETERS_COVERAGE	Κάλυψη
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Ακολουθία πινελιών
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Λεπτομέρεια πινελιών
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Κλίμακα φράκταλ
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Απόσταση στρώσεων
+Parameters.strings::PARAMETERS_SPARK	Σπίθα
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Πλήθος ισοϋψών
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Παύση
+Parameters.strings::PARAMETERS_HUE	Απόχρωση
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Λάμψη
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Λάμψη ουρανού
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Απόχρωση δρομέα
+Parameters.strings::PARAMETERS_FALLOFF	Εξασθένηση
+Parameters.strings::PARAMETERS_GROUP_NOISE	Θόρυβος
+Parameters.strings::PARAMETERS_BORDER	Περίγραμμα
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Πλήθος γραμμών
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Απόκριση βάθους
+Parameters.strings::PARAMETERS_TORUS_TUBE	Σωλήνας τόρου
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Λάμψη πυγολαμπίδων
+Parameters.strings::PARAMETERS_VIEW_Z	Προβολή Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Λειτουργία Perlin
+Parameters.strings::PARAMETERS_SHAPE	Σχήμα
+Parameters.strings::PARAMETERS_TURBULENCE	Αναταράξεις
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Γωνία σάρωσης
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Θραύση
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Βάθος κύματος
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Διασπορά κηλίδων
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Αντίθεση ποπ
+Parameters.strings::PARAMETERS_OPEN	Άνοιγμα
+Parameters.strings::PARAMETERS_WAVE	Κύμα
+Parameters.strings::PARAMETERS_CLEAR	Εκκαθάριση
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Σήραγγα
+Parameters.strings::PARAMETERS_ROUNDNESS	Στρογγυλότητα
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Κύκλος χρωμάτων
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Συχνότητα κεραυνών
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Ταχύτητα περιστρ.
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Περιστροφή ράστερ
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Ένταση κύματος
+Parameters.strings::PARAMETERS_GLOW	Λάμψη
+Parameters.strings::PARAMETERS_INK	Μελάνι
+Parameters.strings::PARAMETERS_GROUP_BLOB	Κηλίδα
+Parameters.strings::PARAMETERS_PALETTE_SAT	Κορεσμός παλέτας
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Ριχτές σκιές
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Πλάτος αρμού
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Πλήθος δακτυλίων
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Διάθλαση νερού
+Parameters.strings::PARAMETERS_PHASE_R	Φάση κόκκινου
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Περιστροφή
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Κλίμακα πρισμάτων
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Περιστροφή υφής
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Εστίαση στις ακμές
+Parameters.strings::PARAMETERS_WOBBLE	Κλυδωνισμός
+Parameters.strings::PARAMETERS_LINES	Γραμμές
+Parameters.strings::PARAMETERS_COMPLEXITY	Πολυπλοκότητα
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Μήκος ίχνους
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Κλίμακα υφής
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Ένταση φωτός
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Μετατόπιση πτυχών
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Φωτισμός
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Θερμοκρασία
+Parameters.strings::PARAMETERS_ECHO	Ηχώ
+Parameters.strings::PARAMETERS_INK_BRIGHT	Φωτεινότητα μελανιού
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Πυκνότητα ισοϋψών
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Φως 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Φωτεινότητα χρώματος
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Κλίμακα τζαμιών
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Ακτίνα τόρου
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Ιριδισμός
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Μίξη χρώματος
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Διάθλαση βάθους
+Parameters.strings::PARAMETERS_DARKNESS	Σκοτάδι
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Βήμα πλέγματος
+Parameters.strings::PARAMETERS_RATE	Ρυθμός
+Parameters.strings::PARAMETERS_BEND	Κάμψη
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Κίνηση χρώματος
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Παραμονή
+Parameters.strings::PARAMETERS_FOLD	Πτύχωση
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Τρεμόπαιγμα
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Φως νεφελώματος
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Υγρό
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Υφή
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Κλίμακα καπνού
+Parameters.strings::PARAMETERS_TINT	Χρωματισμός
+Parameters.strings::PARAMETERS_FILL_COLOR	Χρώμα γεμίσματος
+Parameters.strings::PARAMETERS_EVOLVE	Εξέλιξη
+Parameters.strings::PARAMETERS_COLOR_SPEED	Ταχύτητα χρώματος
+Parameters.strings::PARAMETERS_L1_INTENSITY	Ένταση L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Μετατόπιση χρώματος
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Πλήθος γραμμών
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Οδόντωση
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Μήκος ραβδώσεων
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Ποσότητα γεμίσματος
+Parameters.strings::PARAMETERS_ROTATION	Περιστροφή
+Parameters.strings::PARAMETERS_ZOOM	Ζουμ
+Parameters.strings::PARAMETERS_BACK_Z	Πίσω τοίχος Z
+Parameters.strings::PARAMETERS_DROP	Πτώση
+Parameters.strings::PARAMETERS_DARK_MODE	Σκούρα λειτουργία
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Ταλάντωση απόχρωσης
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Μέγεθος αστεριών
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Πάχος σωλήνα
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Ενίσχυση χρώματος
+Parameters.strings::PARAMETERS_POS_X	Θέση X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Μέγεθος κηλίδων
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Γέμισμα ζωνών
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Γωνία σταξίματος
+Parameters.strings::PARAMETERS_BLOB_COUNT	Πλήθος κηλίδων
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Παλμός συνδέσεων
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Ημιδιαφάνεια
+Parameters.strings::PARAMETERS_FREQUENCY	Συχνότητα
+Parameters.strings::PARAMETERS_MORPH	Μεταμόρφωση
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Φράκταλ
+Parameters.strings::PARAMETERS_SHINE	Λάμψη
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Λάμψη κεφαλής
+Parameters.strings::PARAMETERS_AMOEBAS	Αμοιβάδες
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Σημείο τήξης
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Καύσιμο
+Parameters.strings::PARAMETERS_VERTICAL	Κατακόρυφα
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Κλίμακα εδρών
+Parameters.strings::PARAMETERS_SATURATION	Κορεσμός
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Εύρος βάθους
+Parameters.strings::PARAMETERS_GROUP_FILL	Γέμισμα
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Χάος στηλών
+Parameters.strings::PARAMETERS_FORCE	Δύναμη
+Parameters.strings::PARAMETERS_CELL_SIZE	Μέγεθος κελιών
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Κλίμακα νερού
+Parameters.strings::PARAMETERS_GROUP_FLARE	Αναλαμπή
+Parameters.strings::PARAMETERS_MOVE	Μετακίνηση
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Χρώμα αερίου
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Μήκος σταξίματος
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Περιστροφή
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Μέγεθος μπλοκ
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Κυματισμός
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Διασταυρούμενα κύματα
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Πυκνότητα σημείων
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Πλήθος ρευμάτων
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Γεωμετρία
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Ρυθμός αναπνοής
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Γωνία τροχιάς
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Πλήθος αστεριών
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Χειριστήρια
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Σήμα
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Απόχρωση πυγολαμπίδων
+Parameters.strings::PARAMETERS_ANIM_SPEED	Ταχύτητα κίνησης
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Λάμψη περιγράμματος
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Απόχρωση τόνωσης
+Parameters.strings::PARAMETERS_GROUP_VIEW	Προβολή
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Αναταράξεις
+Parameters.strings::PARAMETERS_DRIFT	Ολίσθηση
+Parameters.strings::PARAMETERS_PHASE_G	Φάση πράσινου
+Parameters.strings::PARAMETERS_WANDER	Περιπλάνηση
+Parameters.strings::PARAMETERS_STRANDS	Νήματα
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Λάμψη ακμών
+Parameters.strings::PARAMETERS_WARP	Παραμόρφωση
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Φωτεινότητα εξόδου
+Parameters.strings::PARAMETERS_OPACITY	Αδιαφάνεια
+Parameters.strings::PARAMETERS_RIPPLE	Κυματισμός
+Parameters.strings::PARAMETERS_AMBIENT	Φως περιβάλλοντος
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Διάταξη
+Parameters.strings::PARAMETERS_DOT_RADIUS	Ακτίνα κουκκίδας
+Parameters.strings::PARAMETERS_SPACING	Απόσταση
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Πλήθος pixel
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Αντίθετη ταχύτητα
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Έξοδος
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Πλάσμα
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Απόχρωση κεραυνού
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Θόλωμα τζαμιού
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Ζωντάνια
+Parameters.strings::PARAMETERS_OCTAVES	Οκτάβες
+Parameters.strings::PARAMETERS_CONTRAST	Αντίθεση
+Parameters.strings::PARAMETERS_DENSITY	Πυκνότητα
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Πυκνότητα αστεριών
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Λήψη χρώματος
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Ουρά κομήτη
+Parameters.strings::PARAMETERS_VARIATION	Παραλλαγή
+Parameters.strings::PARAMETERS_SCROLL	Κύλιση
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Διαδρομές
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Πλάτος φλεβών
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Γυάλισμα
+Parameters.strings::PARAMETERS_GROUP_RINGS	Δακτύλιοι
+Parameters.strings::PARAMETERS_TIME_SPEED	Ταχύτητα χρόνου
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Πλάτος κορδέλας
+Parameters.strings::PARAMETERS_GROUP_WARP	Παραμόρφωση
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Απόχρωση B
+Parameters.strings::PARAMETERS_BAND_PUSH	Ώθηση ζωνών
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Αδιαφάνεια περιγρ.
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Κύριες ισοϋψείς
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Θέλετε να το αντικαταστήσετε ή να αποθηκεύσετε νέο αντίγραφο;
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Ομαλή μίξη μιας σκηνής στην επόμενη
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Βίντεο
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Δεν βρέθηκαν κάμερες. Συνδέστε μια κάμερα και πατήστε Ανανέωση.
+Play.strings::PLAY_ALL	Όλα
+Play.strings::TV_AIRPLAY_PICKER_HELP	Επιλέξτε προβολέα, τηλεόραση ή Apple TV — συνδέεται αυτόματα. Δεν εμφανίζεται; Χρησιμοποιήστε τον Κατοπτρισμό οθόνης στο Κέντρο ελέγχου.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Ανοίξτε το Κέντρο ελέγχου
+Play.strings::TV_UPLOAD_MISSING_FILE	Το αρχείο εγγραφής λείπει.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Ένταση έγχυσης
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Γίνεται λήψη από το iCloud αν χρειάζεται. Κρατήστε αυτή την οθόνη ανοιχτή ή αγγίξτε Ακύρωση.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Χαμηλότερο bitrate και μεγαλύτερο περιθώριο αποστολής για σταθερότερη αναπαραγωγή.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Ένα οπτικό φόντου με μάσκα σχημάτων: ένα συνεχές οπτικό σε όλα τα σχήματα.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Αδιαφάνεια γειτονικών καρέ
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Σύνδεση
+Play.strings::SKETCH_ERASER	Γόμα
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Δεν είναι δυνατή η επικοινωνία με την τηλεόραση. Ελέγξτε ότι οι δύο συσκευές είναι στο ίδιο Wi-Fi και η εφαρμογή TV είναι ανοιχτή.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Σύρετε τις γωνίες ώσπου το λευκό πλαίσιο 16:9 να ταιριάξει με την προβολή. Με δύο δάχτυλα κάντε ζουμ και μετακινήστε την εικόνα για πιο ακριβή ρύθμιση.
+Play.strings::TV_WIRELESS_CAST_TITLE	Ασύρματη σύνδεση
+Play.strings::TV_LAZY_LINK_TITLE	Σύνδεση με Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — αναμονή σήματος…
+Play.strings::TV_PAIR_REJECTED_FORMAT	Η τηλεόραση απέρριψε τον έλεγχο ταυτότητας (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d κ
+Play.strings::PLAY_DRAW_EFFECTS	Εφέ σχεδίασης
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Επιλέξτε ποια εφέ εφαρμόζονται πριν και μετά την περικοπή εισόδου.
+Play.strings::SKETCH_DRAW_IN	Σχεδίαση σε
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Απόχρωση σχεδίου
+Play.strings::FX_NAME_ZOOM	Ζουμ
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Άρτιο-περιττό
+Play.strings::PLAY_SHADERS	Shader
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Ενημερώθηκε: %@
+Play.strings::PLAY_BANK_HEADING	ΟΜΑΔΑ
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Προσθέστε το πρώτο σας εφέ
+Play.strings::SHADER_PARAM_SPEED	Ταχύτητα
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Λήψη σε όλα τα κανάλια MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Επιλέξτε τη συσκευή από τη λίστα
+Play.strings::TV_NO_PROJECTORS_FOUND	Δεν βρέθηκαν προβολείς
+Play.strings::PARAM_INFO_SET_BPM	Ρύθμιση BPM
+Play.strings::PLAY_SAVE_CANCEL	Ακύρωση
+Play.strings::PLAY_FX_PRE_CROP	Πριν την περικοπή
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Τα εφέ στοιβάζονται πάνω από το οπτικό.\nΔοκιμάστε Καλειδοσκόπιο ή Πλακίδια.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Επιτρέψτε στο Lazy Lighting την πρόσβαση στο τοπικό δίκτυο από τις Ρυθμίσεις για να βρει την τηλεόρασή σας.
+Play.strings::PLAY_FULL_SCREEN	Πλήρης οθόνη
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Επαναφορά
+Play.strings::PLAY_RECORD_DURATION	Διάρκεια
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Αν θέλετε να ρυθμίσετε τον προβολέα σας αργότερα, μπορείτε να το κάνετε εδώ.
+Play.strings::PLAY_RECORD_TITLE	Εγγραφή
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Ακύρωση
+Play.strings::PLAY_DRAW	Σχεδίαση
+Play.strings::PLAY_PREVIEW_EMPTY	Προσθέστε ένα οπτικό για αρχή
+Play.strings::PLAY_VISIBILITY	Ορατότητα
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Κατεβάστε την εφαρμογή Lazy Lighting Link στον προβολέα σας με Android TV ή Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Επαναφέρει τις ρυθμίσεις, την περικοπή και τα εφέ του οπτικού στις προεπιλογές.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Εμφανίζει το όνομα του έργου δίπλα στο εικονίδιο ρυθμίσεων στην επάνω γραμμή.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Ανάθεση MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Κινήστε ένα φυσικό χειριστήριο για ανάθεση ή εισαγάγετε τον αριθμό CC του.
+Play.strings::TV_CAST_WIFI_HINT	Βεβαιωθείτε ότι το Lazy Lighting Link και η συσκευή σας είναι στο ίδιο Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Ένταση
+Play.strings::PLAY_SAVE_SAVE_NEW	Αποθήκευση ως νέο
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Συνδέθηκε στην τηλεόραση
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Οπίσθιος φωτισμός
+Play.strings::SKETCH_REGION_OUTSIDE	Έξω από τα σχήματα
+Play.strings::SHADER_PARAM_DIAGONAL	Διαγώνιος
+Play.strings::PLAY_VIDEO	Βίντεο
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Δεν ήταν δυνατή η ανάγνωση της αποθηκευμένης αρχικής εικόνας.
+Play.strings::PARAM_MIDI_LEARN	Εκμάθηση
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Οπτικά: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Υπερσάρωση
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Έξοδος
+Play.strings::SHADER_PARAM_ENABLED	Ενεργό
+Play.strings::PARAM_MIDI_MORE_INFO	Περισσότερα
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Δεν ήταν δυνατή η μετατροπή της αρχικής εικόνας σε δεδομένα.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Προσθήκη παραμέτρου
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Ανοίξτε την καρτέλα «Playback» στην εφαρμογή Lazy Lighting Link και βεβαιωθείτε ότι οι δύο συσκευές είναι στο ίδιο Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Εμφάνιση περιγράμματος στην περικοπή
+Play.strings::PLAY_VIDEO_APPLY_ALL	Εφαρμογή σε όλα τα βίντεο
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Εισαγωγή διεύθυνσης IP
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Επιλέξτε τον προβολέα
+Play.strings::PLAY_RECORD_START	Έναρξη
+Play.strings::PLAY_BALL_DROP_CIRCLE	Κύκλος
+Play.strings::PLAY_SAVE_OVERWRITE	Αντικατάσταση
+Play.strings::TV_PLAYBACK_AVAILABLE	Έτοιμο για αναπαραγωγή
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Οι χαμηλότερες τιμές μειώνουν τον φόρτο απόδοσης και μπορούν να αποτρέψουν πτώσεις FPS.
+Play.strings::PARAM_INFO_VALUE_BODY	Ο ολισθητής ορίζει τη βασική τιμή της παραμέτρου. Με ανατεθειμένη πηγή διαμόρφωσης, η πηγή την ελέγχει αυτόματα και ο ολισθητής εύρους ορίζει αρχική και τελική τιμή. Σύρετε τη μία λαβή πέρα από την άλλη για αντιστροφή. Στενό εύρος δίνει διακριτική κίνηση, πλατύ έντονη.
+Play.strings::SHADER_PARAM_CENTER_X	Κέντρο X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Πινέλο σπρέι
+Play.strings::SKETCH_STROKE_SMOOTHING	Εξομάλυνση γραμμών
+Play.strings::PLAY_DRAG_TO_DRAW	Σύρετε για σχεδίαση
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Πλάτος ακμής
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Συνδέστε προβολέα ή εξωτερική οθόνη για ζωντανά στατιστικά εξόδου.
+Play.strings::PLAY_MASK_NO_SHAPES	Προσθέστε ένα σχήμα χαρτογράφησης για να χρησιμοποιήσετε Μάσκα ή Αποκοπή.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Προσθέστε το πρώτο σας εφέ
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Σπρέι
+Play.strings::PARAM_PREVIEW_RESIZE	Αλλαγή μεγέθους προεπισκόπησης
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Μέγεθος
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Μη διαθέσιμο
+Play.strings::PLAY_EDIT_MAPPING	Επεξεργασία χαρτογράφησης
+Play.strings::TV_MANUAL_ENTRY	Χειροκίνητα
+Play.strings::PLAY_LOAD	Φόρτωση
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Εφέ
+Play.strings::TV_STOP_WIRELESS_CAST	Διακοπή ασύρματης μετάδοσης
+Play.strings::SKETCH_UPDATED_JUST_NOW	Μόλις τώρα
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Στις επικαλύψεις μασκών, το Άρτιο-περιττό αφαιρεί την κοινή περιοχή, ενώ ο Συνδυασμός την κρατά γεμάτη.
+Play.strings::SHADER_PARAM_AMOUNT	Ποσότητα
+Play.strings::PLAY_VISUAL_UNASSIGNED	Δεν έχει συνδεθεί με σχήμα
+Play.strings::FX_NAME_FISHEYE	Μάτι ψαριού
+Play.strings::TV_COULD_NOT_CONNECT	Αποτυχία σύνδεσης
+Play.strings::PLAY_HIDE	Απόκρυψη
+Play.strings::TV_CONNECT_MANUALLY	Χειροκίνητη σύνδεση
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Αποστολή στην τηλεόραση
+Play.strings::PLAY_VIDEO_PAUSE	Παύση
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Ένταση απόλαμψης
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Ιξώδες
+Play.strings::PLAY_RESET_VISUAL	Επαναφορά οπτικού
+Play.strings::TV_MANUAL_IP_MESSAGE	Εισαγάγετε τη διεύθυνση IP της τηλεόρασης που εμφανίζεται στη Χειροκίνητη σύνδεση.
+Play.strings::PLAY_UNHIDE_VISUAL	Εμφάνιση οπτικού
+Play.strings::TV_AIRPLAY_BODY	Ανοίξτε το Κέντρο ελέγχου, αγγίξτε «Κατοπτρισμός οθόνης» και επιλέξτε το Apple TV ή την οθόνη AirPlay. Το Lazy Lighting εντοπίζει αυτόματα την οθόνη και στέλνει εκεί την προβολή.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Το τρέχον καρέ αποθηκεύτηκε στις Φωτογραφίες.
+Play.strings::PLAY_PRESET_DELETE	Διαγραφή προρύθμισης
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Αποθηκευμένες χαρτογραφήσεις
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Προσθέστε το πρώτο σας οπτικό\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Ο προβολέας δεν υποστηρίζει %@. Ρυθμός ανανέωσης που εντοπίστηκε: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Δοκιμή ξανά
+Play.strings::PLAY_SCENE_TRANSITION	Μετάβαση
+Play.strings::PLAY_VISUAL_COVERED	Κρυμμένο πίσω από άλλο οπτικό
+Play.strings::PLAY_PERFORMANCE_MODE	Απόδοση
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Πατήστε για το πρώτο σας οπτικό
+Play.strings::TV_AIRPLAY_LAG_WARNING	Το AirPlay μπορεί να προκαλέσει καθυστέρηση και χαμηλή ποιότητα. Χρησιμοποιήστε HDMI όπου γίνεται.
+Play.strings::PLAY_SCENE_COLOR	Χρώμα σκηνής
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Εμφάνιση παραμορφωμένης προβολής
+Play.strings::FX_NAME_KALEIDOSCOPE	Καλειδοσκόπιο
+Play.strings::PLAY_SETTINGS_TITLE	Ρυθμίσεις αναπαραγωγής
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Κρύβει μόνο τη λίστα οπτικών κατά την κύλιση σε Προσαρμογή ή Εφέ.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Μετακινήστε την κεφαλή αναπαραγωγής πιο μακριά από την άκρη του κλιπ.
+Play.strings::SKETCH_CLOSE_TITLE	Κλείσιμο αυτού του σκίτσου;
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Αποθήκευση
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Απόδοση %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Ένα επίπεδο πίσω
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Θα φωτίσουμε λευκά τον προβολέα και θα ανοίξουμε την κάμερα. Μετά θα προσαρμόσετε τις γωνίες της φωτογραφίας πριν σχεδιάσετε καρέ καρέ.
+Play.strings::SKETCH_DEVICE_PHOTO	Φωτογραφία στη συσκευή
+Play.strings::FX_NAME_VINTAGE	Ρετρό
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Εισαγωγή αρχείου ήχου
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Ένταση λάμψης
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — δεν ανατέθηκε
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Σκηνή %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Επιτρέψτε την πρόσβαση στις Φωτογραφίες από τις Ρυθμίσεις για αποθήκευση του εξαγόμενου βίντεο.
+Play.strings::TV_HAVING_ISSUES	Δεν βρίσκετε τον προβολέα;
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Αποστολή στην τηλεόραση
+Play.strings::PARAM_INFO_FACE_TITLE	Παρακολούθηση προσώπου
+Play.strings::PLAY_SCENES_INFO_BODY	Η σκηνή αποτυπώνει πλήρως τα οπτικά σας: κάθε ανάθεση, εφέ και ρύθμιση. Φτιάξτε μία για κάθε στιγμή της παράστασης (εισαγωγή, κορύφωση, ατμόσφαιρα…) και αλλάξτε με ένα πάτημα κατά την εκτέλεση· η χαρτογράφηση προβολής μένει στη θέση της. Οι αλλαγές αποθηκεύονται πάντα στην ενεργή σκηνή.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Εισαγάγετε τον αριθμό CC του φυσικού χειριστηρίου που θέλετε να αναθέσετε.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Σβήσιμο απόλαμψης
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Προσθέστε τουλάχιστον μία σκηνή πριν από την εξαγωγή.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Δεν γίνεται διαίρεση εδώ
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Τοποθετήστε σκηνές με μουσική
+Play.strings::TV_RECOMMENDED_BADGE	ΠΡΟΤΕΙΝΟΜΕΝΟ
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Ευθυγραμμίστε την προβαλλόμενη περιοχή με το εσωτερικό ορθογώνιο. Το περιθώριο γύρω του θα διατηρηθεί.
+Play.strings::SKETCH_BRUSH_SIZE	Μέγεθος πινέλου
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Η πρόσβαση στο τοπικό δίκτυο είναι απενεργοποιημένη
+Play.strings::PLAY_TRANSITION_DISSOLVE	Διάλυση
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Γάμμα
+Play.strings::PLAY_INVERSE_MASK	Αντίστροφη μάσκα
+Play.strings::TV_PROJECTORS_SECTION	Διαθέσιμοι προβολείς
+Play.strings::PLAY_TIMELINE_MUSIC	Μουσική
+Play.strings::TV_MANUAL_SCAN_QR	Σάρωση κωδικού QR
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Επιλογή κάμερας
+Play.strings::PLAY_CUTOUT	Αποκοπή
+Play.strings::PLAY_HIDE_ON_PAUSE	Απόκρυψη στην παύση
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Σίγαση εισαγόμενων βίντεο
+Play.strings::PLAY_ABOUT_MASKS	Σχετικά με τις μάσκες
+Play.strings::PLAY_FADE	Σβήσιμο
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Επιλέξτε διάρκεια και ξεκινήστε εγγραφή
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Επαναφορά οπτικού;
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Οδηγός σύνδεσης
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Απόχρωση ακμής
+Play.strings::TV_PAIR_INVALID_RESPONSE	Η τηλεόραση επέστρεψε μη έγκυρη απάντηση ελέγχου ταυτότητας.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Κρατά ορατή την επάνω γραμμή και τη λίστα οπτικών κατά την κύλιση.
+Play.strings::PLAY_NONE	Εκκαθάριση
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Αποτυχία αποστολής
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Ένα επίπεδο μπροστά
+Play.strings::TV_CAST_REJECTED	Η τηλεόραση απέρριψε τη σύνδεση. Δοκιμάστε ξανά.
+Play.strings::PLAY_CROP_UNIFORM	Ομοιόμορφα
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Μπορείτε να κλείσετε την εφαρμογή. Το οπτικό περιεχόμενο θα συνεχίσει να παίζει στην τηλεόραση.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Χειροκίνητη εισαγωγή
+Play.strings::PLAY_TUT_TAP_SHAPES	Πατήστε σχήματα για εφαρμογή οπτικών
+Play.strings::PARAM_INFO_FACE_BODY	Ελέγξτε την παράμετρο με το κεφάλι σας μέσω της κάμερας: τα X και Y ακολουθούν τη θέση του προσώπου και η Περιστροφή την κλίση του. Ενεργοποιήστε πρώτα την παρακολούθηση στο μενού Αντίδραση στον ήχο.
+Play.strings::PLAY_IMPORT_IMAGE	Εισαγωγή εικόνας
+Play.strings::TV_CAST_BUFFER_SECTION	Προσωρινή μνήμη μετάδοσης
+Play.strings::PLAY_DELETE	Διαγραφή
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Αδυναμία φόρτωσης φωτογραφίας
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Επιτρέψτε την πρόσβαση στις Φωτογραφίες για αποθήκευση του εξαγόμενου βίντεο.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Κρύβει την επάνω γραμμή και τη λίστα οπτικών κατά την κύλιση στην Προσαρμογή.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Οξύτητα αντανάκλασης
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Οπτικά: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Γενικές ρυθμίσεις
+Play.strings::TV_PLAYBACK_SENDING	Αποστολή στο %@…
+Play.strings::PLAY_REMOTE_VIDEO	Απομακρυσμένο βίντεο
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Ελέγξτε την παράμετρο με φυσικό περιστροφικό χειριστήριο ή fader. Ανοίξτε το MIDI, επιλέξτε Εκμάθηση και κινήστε ένα χειριστήριο ή εισαγάγετε το CC του. Οι αναθέσεις παραμέτρων λαμβάνουν αυτό το CC σε όλα τα κανάλια MIDI. Συνδέστε ελεγκτές στο μενού Αντίδραση στον ήχο.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Δεν ήταν δυνατή η φόρτωση της φωτογραφίας. Επαναφέρθηκε το σχήμα Κύκλος.
+Play.strings::PLAY_IMPORT_VIDEO	Εισαγωγή βίντεο
+Play.strings::PLAY_FULLSCREEN	Πλήρης οθόνη
+Play.strings::PARAM_INFO_AUDIO_BODY	Κάντε το οπτικό να αντιδρά στη μουσική μέσω μικροφώνου. Μπάσα, Μεσαία και Πρίμα ακολουθούν ξεχωριστές ζώνες: τα Μπάσα πάλλονται με την κάσα, τα Πρίμα με το hi-hat. Η Ένταση ακολουθεί τη συνολική στάθμη. Πατήστε μια πηγή για ανάθεση και ρυθμίστε το εύρος αντίδρασης. Συμβουλή: Μπάσα σε μέγεθος ή φωτεινότητα δίνουν παλμό στον ρυθμό.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Η επιλεγμένη τηλεόραση δεν είναι πλέον διαθέσιμη.
+Play.strings::PLAY_SEND_TO_BACK	Μεταφορά στο πίσω μέρος
+Play.strings::PLAY_VIDEO_PLAY	Αναπαραγωγή
+Play.strings::PARAM_MIDI_ASSIGN	Ανάθεση
+Play.strings::PLAY_SOLID_COLOR_MASK	Μάσκα ενιαίου χρώματος
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Απαιτείται πρόσβαση στις Φωτογραφίες
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Σχήματα: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Μετάβαση στη ζωντανή μετάδοση
+Play.strings::SHADER_PARAM_SLICES	Τομείς
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Σώμα %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Αναταράξεις
+Play.strings::PLAY_TAP_TO_ADD_FX	Πατήστε για προσθήκη εφέ
+Play.strings::TV_CAST_BUSY	Μια άλλη συσκευή μεταδίδει ήδη σε αυτήν την τηλεόραση. Σταματήστε αυτή τη μετάδοση και δοκιμάστε ξανά.
+Play.strings::SKETCH_REGION_INSIDE	Μέσα στα σχήματα
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Δεν ήταν δυνατή η προετοιμασία της αποστολής.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Η Μάσκα δείχνει το οπτικό μόνο μέσα στα επιλεγμένα σχήματα. Η Αποκοπή αφαιρεί αυτά τα σχήματα από το οπτικό.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Καρέ %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Τιμή και εύρος
+Play.strings::PLAY_RECORD_CLOSE	Κλείσιμο
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Δεν ήταν δυνατή η αποθήκευση του τρέχοντος καρέ.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Ταχύτητα κύκλου
+Play.strings::PLAY_LEARN_MORE	Μάθετε περισσότερα
+Play.strings::PLAY_SAVE_UPDATED_DATE	Ενημερώθηκε 
+Play.strings::PARAM_INFO_HAND_TITLE	Παρακολούθηση χεριού
+Play.strings::PLAY_BALL_DROP_GRAVITY	Βαρύτητα
+Play.strings::PLAY_REORDER_INPUT	Αναδιάταξη εισόδων
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Υπάρχει ήδη
+Play.strings::PLAY_SAVE_SAVED	Αποθηκεύτηκε
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Προσθήκη ήχου…
+Play.strings::PLAY_VISUAL_HIDDEN	Το οπτικό είναι κρυφό
+Play.strings::SHADER_PARAM_CENTER_Y	Κέντρο Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Δεν ήταν δυνατή η φόρτωση του οπτικού
+Play.strings::PLAY_EDIT_CROP	Επεξεργασία περικοπής
+Play.strings::PLAY_VISUALS_SEE_ALL	Εμφάνιση όλων
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Εφέ και περικοπή
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Νότα %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Αναπήδηση
+Play.strings::PLAY_FIRST_EFFECT_BODY	Τα εφέ στοιβάζονται πάνω από το οπτικό.\nΔοκιμάστε Καλειδοσκόπιο ή Πλακίδια.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Κρατήστε το τηλέφωνο όσο πιο κοντά γίνεται στον φακό του προβολέα.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Κατεύθυνση
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Άμεση εναλλαγή στην επόμενη σκηνή
+Play.strings::TV_CONNECTING	Σύνδεση…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Εμφανίζει μικρό μετρητή ζωντανών FPS στην κεφαλίδα Αναπαραγωγής.
+Play.strings::PLAY_NEON	Νέον
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Στρέψτε τον προβολέα προς την επιφάνεια που θέλετε να αντιγράψετε σχεδιάζοντας.
+Play.strings::PLAY_ABOUT_EFFECTS	Σχετικά με τα εφέ
+Play.strings::PLAY_SAVE_UPDATED	Ενημερώθηκε
+Play.strings::TV_PAIR_PIN_TITLE	Εισαγωγή PIN τηλεόρασης
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Περιστροφή
+Play.strings::PARAM_INFO_MOD_BODY	Τα LFO αυξομειώνουν την παράμετρο σε επαναλαμβανόμενο κύμα, χωρίς είσοδο. Τα συγχρονισμένα LFO ακολουθούν το γενικό BPM. Οι περιβάλλουσες ανεβαίνουν και κατεβαίνουν μία φορά ανά ενεργοποίηση. Υπάρχουν τέσσερα από κάθε είδος· ρυθμίστε ταχύτητα και σχήμα στο μενού Αντίδραση στον ήχο. Ένα LFO μπορεί να ελέγχει πολλές παραμέτρους μαζί.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Ανάλυση
+Play.strings::TV_AIRPLAY_NOTE	Το AirPlay έχει μεγαλύτερη καθυστέρηση από το Lazy Lighting Link. Για ζωντανές εμφανίσεις προτείνουμε το Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Αγγίξτε «Κατοπτρισμός οθόνης»
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Μεσαία μνήμη. Καλή προεπιλογή για τοπική μετάδοση.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Ένταση κηλίδων
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Κατά την κύλιση
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Ταιριάξτε το πλαίσιο.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Το οπτικό εμφανίζεται μόνο στα επιλεγμένα σχήματα.
+Play.strings::PLAY_PLAYBACK_REPEAT	Επανάληψη
+Play.strings::PLAY_SAVE_FAILED	Αποτυχία αποθήκευσης
+Play.strings::PLAY_SCENE_OPEN	Άνοιγμα
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Δείχνει στην Προσαρμογή το τελευταίο επιλεγμένο μη ορθογώνιο σχήμα.
+Play.strings::SKETCH_REGION_INVERSE	Αντίστροφο
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Μικρή μνήμη. Ελάχιστη καθυστέρηση, αλλά απαιτεί σταθερό Wi-Fi.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Διαγραφή του «%@»;
+Play.strings::SKETCH_REGION_EVERYWHERE	Παντού
+Play.strings::PLAY_PLAYBACK_ONCE	Μία φορά
+Play.strings::TV_READ_CONNECTION_GUIDE	Διαβάστε τον οδηγό σύνδεσης
+Play.strings::PARAM_INFO_MOD_TITLE	LFO και περιβάλλουσα
+Play.strings::Adjust audio to new scene length	Προσαρμογή ήχου στη νέα διάρκεια σκηνής
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Αντίστροφη σειρά επιπέδων
+Play.strings::SKETCH_NAME_PLACEHOLDER	Όνομα σκίτσου
+Play.strings::PLAY_CUTOUT_APPLIED	Εφαρμόστηκε αποκοπή
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Χειροκίνητος προβολέας
+Play.strings::PLAY_FX_POST_CROP	Μετά την περικοπή
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Άνοιγμα Ρυθμίσεων
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Απενεργοποιεί τον ήχο στα βίντεο που εισάγετε στην Αναπαραγωγή.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Σβήσιμο σε μαύρο μεταξύ σκηνών
+Play.strings::PLAY_VIDEO_RESTART	Επανεκκίνηση
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Επαναφορά όλων των προρυθμίσεων;
+Play.strings::SKETCH_DELETE_MESSAGE	Όλα τα καρέ της θα διαγραφούν. Αυτό δεν αναιρείται.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Δεν έχει ακόμα βάθος. Προσθέστε το από τις Επιλογές στη Χαρτογράφηση.
+Play.strings::SKETCH_SMOOTH_STROKES	Εξομάλυνση
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Αυτό θα αντικαταστήσει την τρέχουσα χαρτογράφηση.
+Play.strings::TV_SCANNER_CONNECTING	Σύνδεση…
+Play.strings::PLAY_SCENES_INFO_TITLE	Σκηνές
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Καμία αποθηκευμένη διάταξη
+Play.strings::SKETCH_RENAME_TITLE	Μετονομασία σκίτσου
+Play.strings::PLAY_REPLACE_VISUAL	Αντικατάσταση οπτικού
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Εισαγάγετε τη διεύθυνση IP που εμφανίζεται στο «Manual Connection» της εφαρμογής της τηλεόρασης.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Ελέγχει τη ζωντανή απόδοση του προβολέα. Οι υψηλότερες ρυθμίσεις μπορεί να καταναλώνουν περισσότερη ενέργεια.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Εξομάλυνση
+Play.strings::PLAY_BALL_DROP_RESET	Επαναφορά
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Σχεδίαση
+Play.strings::PLAY_PRESET_UPDATE	Ενημέρωση προρύθμισης
+Play.strings::TV_CONNECT_WITH_CABLE	Σύνδεση με καλώδιο
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Περιβ. %1$d
+Play.strings::PARAM_INFO_SET_UP	Ρύθμιση παρακολούθησης
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Μετατόπιση
+Play.strings::PLAY_PLAYBACK_LOOP	Επανάληψη
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Επεξεργαστής
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Κύριο σβήσιμο
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Κανένα
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Κρυμμένο πίσω από άλλο οπτικό — πατήστε για μετακίνηση μπροστά
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Σχέδιο %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Ισορροπημένο
+Play.strings::PLAY_HIDE_VISUAL	Απόκρυψη οπτικού
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Επαναφορά όλων των προρυθμίσεων
+Play.strings::TV_CAST_SEARCHING_DETAIL	Βεβαιωθείτε ότι ο προβολέας είναι στην καρτέλα «Live Cast» και στο ίδιο Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Κάμερα μη διαθέσιμη
+Play.strings::FX_NAME_BLUR	Θόλωση
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Μεταφόρτωση εικόνας
+Play.strings::PLAY_ADD_SHAPES_HINT	Προσθήκη σχημάτων
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Αποθήκευση χαρτογράφησης
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Ελέγξτε μαζί αναπαραγωγή, επανεκκίνηση και περιστροφή.
+Play.strings::SHADER_PARAM_BLUR	Θόλωση
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — έληξε ο χρόνος
+Play.strings::TV_PAIR_PIN_MESSAGE	Εισαγάγετε το τετραψήφιο PIN που εμφανίζεται στην τηλεόραση.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	Η «Αποστολή στην τηλεόραση» λειτουργεί μέσω Wi-Fi με την εφαρμογή Lazy Lighting Link σε προβολέα με Android TV ή Google TV. Εναλλακτικά, πατήστε «Λήψη», αντιγράψτε το βίντεο σε μονάδα USB και αναπαράγετέ το απευθείας από τον προβολέα σας.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	ο τρέχων προβολέας
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Ανάλυση μουσικής...
+Play.strings::PLAY_TIMELINE_SPLIT	Διαίρεση
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Δωρεάν
+Play.strings::PLAY_VIDEO_MUTE	Σίγαση ήχου
+Play.strings::PARAM_MIDI_CC_PROMPT	Εισαγάγετε αριθμό CC από 0 έως 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Τραβήξτε τη φωτογραφία, ευθυγραμμίστε την και σχεδιάστε από πάνω καρέ κίνησης.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 σχήμα
+Play.strings::SKETCH_BRUSH_MARKER	Μαρκαδόρος
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Είσοδος ζωντανού βίντεο
+Play.strings::PLAY_SHOW_PROJECT_NAME	Εμφάνιση ονόματος έργου
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Εμφάνιση
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Εκκαθάριση
+Play.strings::SKETCH_DELETE_TITLE	Διαγραφή αυτού του σκίτσου;
+Play.strings::PLAY_LIVE_VIDEO_HEADING	ΖΩΝΤΑΝΟ ΒΙΝΤΕΟ
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Επιλέξτε όνομα
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Χρονογραμμή
+Play.strings::PARAM_INFO_HAND_BODY	Ελέγξτε την παράμετρο με το χέρι σας μέσω της κάμερας: τα X και Y ακολουθούν τη θέση του, η Περιστροφή τη γωνία και η Απόσταση το πόσο κοντά είναι. Ενεργοποιήστε πρώτα την παρακολούθηση στο μενού Αντίδραση στον ήχο.
+Play.strings::PLAY_TIMELINE_FLATTEN	Ισοπέδωση
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Απόκρυψη γραμμών στην κύλιση
+Play.strings::FX_NAME_COLOR_CYCLE	Κύκλος χρωμάτων
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Πρώτα γίνεται η περικοπή και μετά τα εφέ εφαρμόζονται μόνο στο περικομμένο κομμάτι, οπότε το εφέ μένει μέσα στην περικοπή.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Ταχύτητα ροής
+Play.strings::PLAY_SCENES_INFO_WATCH	Δείτε το μάθημα
+Play.strings::PLAY_VIDEO_SCOPE	Πεδίο εφαρμογής
+Play.strings::TV_PAIR_BUSY	Η τηλεόραση είναι απασχολημένη. Επιστρέψτε στην οθόνη «Home» ή «Live Cast» της και δοκιμάστε ξανά.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Τρέχον BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Μικρογραφίες μικρού χάρτη
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Απόκρυψη λίστας οπτικών
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Αποθηκεύτηκε στις Φωτογραφίες
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Το οπτικό γεμίζει την επιφάνεια, ενώ τα επιλεγμένα σχήματα αφαιρούνται και μένουν σκοτεινά.
+Play.strings::SHADER_PARAM_TILES	Πλήθος πλακιδίων
+Play.strings::PLAY_EXPORT_FINISHING	Ολοκλήρωση βίντεο…
+Play.strings::TV_OPEN_AIRPLAY	Άνοιγμα AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Δεν ήταν δυνατή η λήψη του καρέ της χρονογραμμής.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Τα νέα επίπεδα εμφανίζονται αριστερά ή επάνω στις λίστες αντί στο τέλος.
+Play.strings::PLAY_SAVE_SAVE_COPY	Αποθήκευση αντιγράφου
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 παράμετρος
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Διαθέσιμες εφαρμογές TV
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Προρύθμιση %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Δεν ήταν δυνατή η σύνδεση με την τηλεόραση. Κράτα την εφαρμογή της τηλεόρασης ανοιχτή, σύνδεσε και τις δύο συσκευές στο ίδιο Wi-Fi και επίτρεψε την πρόσβαση στο τοπικό δίκτυο για το Lazy Lighting στις Ρυθμίσεις. Ένα Wi-Fi επισκεπτών ή ένα VPN μπορεί να μπλοκάρει τη σύνδεση.
+Play.strings::TV_SCANNER_INSTRUCTION	Σαρώστε τον κωδικό QR στην τηλεόραση
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Πινέλο πένας
+Play.strings::TV_AIRPLAY_TITLE	Σύνδεση με AirPlay
+Play.strings::PLAY_ENABLE	Ενεργοποίηση
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Πινέλο κορδέλας
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Συνδυασμός
+Play.strings::PLAY_UNHIDE	Εμφάνιση
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Ασπρόμαυρο
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Αντικατάσταση της αποθήκευσης «%@»;
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Πινέλο μαρκαδόρου
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Βρείτε το κουμπί κατοπτρισμού
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Χειροκίνητη σύνδεση
+Play.strings::TV_SWITCH_TO_PLAYBACK	Μετάβαση στην αναπαραγωγή
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d δ
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Δεν ήταν δυνατή η λήψη ενός βίντεο. Ελέγξτε τη σύνδεσή σας.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Αδυναμία δημιουργίας εικόνας PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	Το «%@» υπάρχει ήδη
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Ένταση αντανάκλασης
+Play.strings::SKETCH_CAPTURE_INTRO	Φωτογραφίστε την προβολή και σχεδιάστε κίνηση ακριβώς πάνω της.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Επόμενο οπτικό
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Διαγράφει όλες τις αποθηκευμένες προρυθμίσεις αυτού του οπτικού και επιστρέφει στην Προρύθμιση A.
+Play.strings::PLAY_SHOW_FPS	Εμφάνιση FPS
+Play.strings::PLAY_VISUALS	Οπτικά
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Τραβήξτε τη φωτογραφία όσο πιο κοντά γίνεται στον προβολέα.
+Play.strings::PLAY_ADD_FX	Προσθήκη εφέ
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Αποτυχία αποθήκευσης
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Εφέ
+Play.strings::SKETCH_BRUSH_GLOW	Λάμψη
+Play.strings::PLAY_MASK	Μάσκα
+Play.strings::TV_SEARCHING	Αναζήτηση Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Αποδώστε τις σκηνές σε βίντεο
+Play.strings::PLAY_VIDEO_VOLUME	Ένταση
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Δεν ήταν δυνατή η έναρξη εξαγωγής βίντεο.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Δύναμη ώθησης
+Play.strings::SKETCH_PROJECTOR_PHOTO	Φωτογραφία στον προβολέα
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Μπροστά
+Play.strings::SKETCH_ERASER_SIZE	Μέγεθος γόμας
+Play.strings::PLAY_PERFORMANCE_EMPTY	Προσθέστε ένα οπτικό για έλεγχο
+Play.strings::PLAY_DELETE_FAILED	Αποτυχία διαγραφής
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Προηγούμενο οπτικό
+Play.strings::PLAY_ADD_TO_TIMELINE	Προσθήκη στη χρονογραμμή
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Συμπεριλάβετε όλη τη φωτισμένη περιοχή μέσα στην περιοχή φωτογραφίας.
+Play.strings::PARAM_OUTPUT_RANGE	Εύρος εξόδου
+Play.strings::PLAY_MASK_APPLIED	Εφαρμόστηκε μάσκα
+Play.strings::PLAY_FIRST_VISUAL_BODY	Τα οπτικά παίζουν μέσα στα χαρτογραφημένα σχήματα προβολής. Ξεκινήστε με shader, βίντεο ή εικόνα.
+Play.strings::TV_CAST_PROFILE_LIVE	Ζωντανά
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Προβολέας εκτός σύνδεσης
+Play.strings::PLAY_REORDER	Αναδιάταξη
+Play.strings::PLAY_VIDEO_UNMUTE	Ενεργοποίηση ήχου
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Πινέλο γεμίσματος
+Play.strings::SKETCH_CLOSE_MESSAGE	Η δημιουργία σας θα κλείσει χωρίς να προστεθεί στην παράσταση. Πατήστε Τέλος για να την αποθηκεύσετε πρώτα.
+Play.strings::PLAY_CROP_ASPECT	Αναλογία
+Play.strings::PLAY_SELECT_INPUT	Επιλογή οπτικού
+Play.strings::PLAY_PLAYBACK_PING_PONG	Μπρος-πίσω
+Play.strings::FX_NAME_TILE	Πλακίδια
+Play.strings::PLAY_SAVE_NEXT	Επόμενο
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Κύκλος απόχρωσης
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Παράμετροι: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	Η τηλεόραση απέρριψε την αποστολή (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Το τρέχον οπτικό συνεχίζει να παίζει. Δοκιμάστε ξανά να επιλέξετε το επόμενο οπτικό.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Απλή εξαγωγή
+Play.strings::SKETCH_DRAFT_SAVED	Το πρόχειρο αποθηκεύτηκε
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Δεν επιτρέπεται πρόσβαση στις Φωτογραφίες: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Δεν ήταν δυνατή η φόρτωση της φωτογραφίας. Διατηρήθηκε η προηγούμενη εικόνα σας.
+Play.strings::PLAY_FILL	Φόντο
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Διάχυση
+Play.strings::TV_UPLOAD_NO_RESPONSE	Η τηλεόραση δεν απάντησε.
+Play.strings::SKETCH_BRUSH_PEN	Πένα
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 οπτικό
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Η εξαγωγή βίντεο απέτυχε.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Η ανάλυση του προβολέα εντοπίστηκε ως %@, οπότε η έξοδος %@ δεν είναι διαθέσιμη.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Φόρτωση του «%@»;
+Play.strings::PARAM_INFO_AUDIO_TITLE	Αντίδραση στον ήχο
+Play.strings::PLAY_SEND_TO_FRONT	Μεταφορά στο μπροστινό μέρος
+Play.strings::TV_PLAYBACK_SENT	Στάλθηκε στην τηλεόραση
+Play.strings::PLAY_VIDEO_ROTATE	Περιστροφή 90°
+Play.strings::PLAY_TROUBLESHOOT	Αντιμετώπιση προβλημάτων
+Play.strings::PLAY_BALL_DROP_IMAGE	Εικόνα
+Play.strings::SKETCH_ANIMATION_STYLE	Στυλ κίνησης
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Με μάσκα από επικαλυπτόμενο σχήμα, το οπτικό φαίνεται μόνο στην τομή.
+Play.strings::PLAY_VIDEO_AUDIO	Ήχος
+Play.strings::SKETCH_ANIMATIONS_BODY	Δημιουργήστε κινούμενα σχέδια καρέ καρέ και προβάλετέ τα σε επανάληψη. Χρησιμοποιήστε τα Σχήματα για να σχεδιάσετε μέσα ή έξω από τα χαρτογραφημένα σχήματα προβολής.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Τα εφέ εφαρμόζονται πρώτα σε όλο το οπτικό και μετά η περικοπή κρατά το δικό σας κομμάτι, οπότε το εφέ μπορεί να κόβεται στις άκρες της περικοπής.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Ο προβολέας συνδέθηκε
+Play.strings::PLAY_TIMELINE	Χρονογραμμή
+Play.strings::SKETCH_ALIGN	Ευθυγράμμιση
+Play.strings::PLAY_VIDEO_PLAYBACK	Αναπαραγωγή
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Σαρώστε προς τα κάτω από πάνω δεξιά
+Play.strings::TV_MANUAL_ENTER_CODE	Εισαγωγή διεύθυνσης IP
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Έτοιμο για απόδοση σε %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Δεν βρέθηκαν οπτικά
+Play.strings::PLAY_SCENES_TITLE	Σκηνές
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Δοκιμάστε ξανά από την οθόνη εξαγωγής.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Αυτόματη ανάθεση νέων οπτικών
+Play.strings::About Effects	Σχετικά με τα εφέ
+Play.strings::PARAM_ASSIGNED_BADGE	Ανατέθηκε
+Play.strings::PLAY_LIQUID_DRAW_SIM	Προσομοίωση
+Play.strings::PLAY_ADD_SCENE	Προσθήκη σκηνής
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Πινέλο λάμψης
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f δ
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Αναζήτηση οπτικών
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Μετακινήστε την κεφαλή αναπαραγωγής πιο μακριά από την άκρη του τμήματος.
+Play.strings::PLAY_TUT_SCENES_HERE	Βρείτε τις σκηνές σας εδώ
+Play.strings::FX_NAME_INVERT	Αντιστροφή
+Play.strings::PLAY_MASK_INFO_TITLE	Μάσκες και αποκοπές
+Play.strings::PLAY_SEND_FORWARD	Ένα επίπεδο μπροστά
+Play.strings::SKETCH_ANIMATIONS_TITLE	Κινούμενα σκίτσα
+Play.strings::SKETCH_ERROR_TITLE	Σφάλμα σκίτσου
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ έτοιμο
+Play.strings::PLAY_BALL_DROP_SPACE	Διάστημα
+Play.strings::PLAY_INPUT_CROP_LOCATION	Θέση περικοπής εισόδου
+Play.strings::SKETCH_BRUSH_RIBBON	Κορδέλα
+Play.strings::TV_LAZY_LINK_BODY	Ανοίξτε την εφαρμογή Lazy Lighting TV στον προβολέα ή την τηλεόραση και επιλέξτε τη συσκευή παρακάτω. Και οι δύο συσκευές πρέπει να είναι στο ίδιο Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Πάρα πολλές προσπάθειες ζευγοποίησης. Περιμένετε λίγο και δοκιμάστε ξανά.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Μπορείτε να την ανοίξετε ξανά από την κάμερα σκίτσου· θα ξεκινήσει από την ευθυγράμμιση.
+Play.strings::PLAY_EXPORT_TIMELINE	Εξαγωγή χρονογραμμής
+Play.strings::TV_LAZY_LINK_SUBTITLE	Κατεβάστε την εφαρμογή στον προβολέα σας με Android TV ή Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Ένα επίπεδο πίσω
+Settings.strings::SETTINGS_REMOTE_VIDEO	Χρήση ως απομακρυσμένη πηγή βίντεο
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Η κρυφή μνήμη εκκαθαρίστηκε
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Μήνυμα
+Settings.strings::SETTINGS_GUIDE	Οδηγός
+Settings.strings::DOWNLOAD_VISUALS_ALL	Λήψη όλων
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Τα μεγέθη αντιστοιχούν κατά προσέγγιση στα αρχεία βίντεο. Οι λούπες που κατεβάσατε μένουν διαθέσιμες όσο η εφαρμογή είναι ανοιχτή. Αργότερα, το iOS μπορεί να τις αφαιρέσει αν ο αποθηκευτικός χώρος είναι λίγος.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	Οπτικά: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Η λήψη διακόπηκε. Τα οπτικά που ολοκληρώθηκαν είναι έτοιμα για χρήση.
+Settings.strings::SETTINGS_FAQ	Συχνές ερωτήσεις
+Settings.strings::SETTINGS_VERSION_FORMAT	Έκδοση %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Ανοιχτόχρωμη
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Απαιτείται λήψη
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Αποστολή σχολίων
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Ενεργή συνδρομή Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Αυτά τα βίντεο θα ληφθούν ξανά την επόμενη φορά που θα τα χρησιμοποιήσετε.
+Settings.strings::DOWNLOAD_VISUALS	Λήψη οπτικών
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Ενεργή συνδρομή Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Κρυφή μνήμη βίντεο
+Settings.strings::SETTINGS_CONTACT_US	Επικοινωνία
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	Για λήψη: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Γλώσσα εφαρμογής
+Settings.strings::SETTINGS_APPEARANCE	Εμφάνιση
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Αποτυχία λήψης οπτικών: %d. Πατήστε μια κατηγορία για να δοκιμάσετε ξανά.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Λήψη οπτικών…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Όλα τα επιλεγμένα οπτικά έχουν ληφθεί.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Έγινε λήψη
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Τα οπτικά shader, σχεδίασης και βάθους περιλαμβάνονται ήδη. Κατεβάστε λούπες βίντεο ανά κατηγορία ή όλες μαζί.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	Email (προαιρετικό)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Επαναφορά αγορών
+Settings.strings::SETTINGS_TITLE	Ρυθμίσεις
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Οι ληφθείσες λούπες VJ θα διαγραφούν. Τα αποθηκευμένα έργα και τα εισαγόμενα βίντεο δεν θα επηρεαστούν.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Διαγραφή ληφθέντων βίντεο;
+Settings.strings::SETTINGS_APPEARANCE_DARK	Σκουρόχρωμη
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Υπολογισμός…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Προτιμάτε μηνιαία πληρωμή;
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Αυτό το οπτικό απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Δωρεάν για 7 ημέρες
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7 ημέρες δωρεάν. Δεν χρεώνεται τίποτα μέχρι να λήξει η δοκιμή.
+Subscription.strings::SPECIAL_OFFER_TITLE	Ξεκλειδώστε 30 ημέρες Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Σε 7 ημέρες
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Ξεκλείδωμα όλων των οπτικών
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Έναρξη δωρεάν εβδομάδας
+Subscription.strings::SETUP_OFFER_START	Έναρξη 30 δωρεάν ημερών
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Αφαίρεση υδατογραφήματος
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Έπειτα %@ τον χρόνο. Ακύρωση οποτεδήποτε.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Σε 5 ημέρες
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Η δοκιμή σας θα λήξει σε 2 ημέρες.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Συνέχεια
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Χωρίς υδατογράφημα · Απεριόριστα έργα · Όλα τα οπτικά
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Αγγίξτε για συνδρομή
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Εφάπαξ αγορά
+Subscription.strings::SUBSCRIPTION_YEAR	Έτος
+Subscription.strings::SPECIAL_OFFER_CTA	Έναρξη 30 δωρεάν ημερών
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Ή αποκτήστε το Lazy Lighting Pro με %@. Ακύρωση οποτεδήποτε.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Η εξαγωγή βίντεο απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Δωρεάν δοκιμή
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Θα χρεώνεστε %@ κάθε χρόνο μέχρι να ακυρώσετε.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Μηνιαία χρέωση, ακύρωση οποτεδήποτε
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Εγγραφή τώρα
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	7 ημέρες δωρεάν, μετά %1$@ (%2$@/μήνα)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 ημέρες δωρεάν
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	7 ημέρες δωρεάν, μετά %@/μήνα
+Subscription.strings::SURVEY_REVIEW_01	Αυτή η εφαρμογή λειτουργεί εξαιρετικά. Τα εφέ μετατρέπουν αμέσως κάθε επιφάνεια σε χώρο παιχνιδιού για τη φαντασία σας.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Αντίδραση στον ήχο
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Ξεκλειδώστε όλη την εφαρμογή, αποθηκεύστε έργα και αφαιρέστε το υδατογράφημα
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Τα έξυπνα σχήματα απαιτούν Pro
+Subscription.strings::SURVEY_REVIEW_02	Η εφαρμογή είναι διασκεδαστική και εύχρηστη, ειδικά αν τώρα ξεκινάτε με το projection mapping. Τη συνιστώ ανεπιφύλακτα!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Αφαιρέστε το υδατογράφημα, αποθηκεύστε το έργο σας και αποκτήστε όλες τις λειτουργίες Pro.
+Subscription.strings::SETUP_OFFER_BODY	Ξεκινήστε με 30 δωρεάν ημέρες και ξεκλειδώστε premium οπτικά, εργαλεία Pro και απεριόριστες δημιουργικές συνεδρίες.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Ξεκλειδώνει όλη την εφαρμογή
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Καλύτερη τιμή
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Οι διαφανείς εικόνες απαιτούν Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Η αντίδραση στον ήχο απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Όλα τα visuals, προσαρμοσμένα mappings, αποθήκευση και εξαγωγή. Χωρίς υδατογράφημα.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Δοκιμή 7 ημερών
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Αγορά
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Ξεκλείδωμα ισόβιας πρόσβασης
+Subscription.strings::SURVEY_REVIEW_03	Τη χρησιμοποιώ για φωτεινές διακοσμήσεις στο σαλόνι τις γιορτές. Είναι διασκεδαστική και στήνεται εύκολα. Τα παιδιά μου κι εγώ περνάμε υπέροχα!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Προβολή προγραμμάτων
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Συνδρομή
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Αποθήκευση του έργου σας
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Δωρεάν
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Δημιουργία δικών σας χαρτογραφήσεων
+Subscription.strings::SPECIAL_OFFER_DECLINE	Όχι, ευχαριστώ
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	Μετά τη δωρεάν δοκιμή 7 ημερών θα χρεώνεστε %@ κάθε μήνα, εκτός αν ακυρώσετε.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Η ζωντανή κάμερα απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Η αφαίρεση υδατογραφήματος απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Αναβάθμιση σε Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Αυτό το πρότυπο είναι λειτουργία Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Δοκιμάστε δωρεάν
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Μετατρέψτε κάθε επιφάνεια σε παράσταση
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Δοκιμάστε με %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Σύρετε κάθε γωνία πάνω στον κύβο · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Όλες οι λειτουργίες Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	Μετά τη δωρεάν δοκιμή 7 ημερών θα χρεώνεστε %@ κάθε χρόνο, εκτός αν ακυρώσετε.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/έτος
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Αποθήκευση χαρτογραφήσεων
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Ξεκλείδωμα Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Εξοικονομήστε %lld%%
+Subscription.strings::SURVEY_REVIEW_04	Είτε είστε DJ είτε απλώς θέλετε να πειραματιστείτε στο σπίτι με έναν προβολέα και το iPad σας, αυτή είναι η εφαρμογή που ψάχνετε!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/μήνα
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Επιλογή μηνιαίου
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Δημιουργία χαρτογραφήσεων
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Εφάπαξ
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 ημέρες δωρεάν
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Χαρτογραφήστε τον κύβο για να ξεκλειδώσετε την ειδική σας προσφορά
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Μία πληρωμή %@ για πρόσβαση για πάντα.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Η διαμόρφωση απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Θα σας υπενθυμίσουμε ότι η δοκιμή λήγει σύντομα.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Εξοικονομήστε 48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Ακυρώστε οποτεδήποτε πριν λήξει η δοκιμή
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Η εισαγωγή εικόνων απαιτεί Pro
+Subscription.strings::SURVEY_REVIEW_05	Έψαχνα έναν εύκολο τρόπο για projection mapping. Το να μπορώ να το κάνω από το iPad και να στέλνω την εικόνα στον προβολέα μέσω AirPlay είναι καταπληκτικό!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	Οι πρώτες 7 ημέρες δωρεάν
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Αποκτήστε Lazy Lighting Pro σήμερα
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Μεταφόρτωση βίντεο και εικόνων
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Όχι, ευχαριστώ
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Ακυρώστε ανά πάσα στιγμή.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Έξοδος προβολέα
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Ξεκινήστε τη δωρεάν δοκιμή σας
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Ξεκλείδωμα Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Ενσωματωμένα οπτικά
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	Οι πρώτες 7 ημέρες δωρεάν, έπειτα %@. Ακύρωση οποτεδήποτε.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Αφαίρεση υδατογραφημάτων
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Μου αρέσει που με τον φορητό προβολέα και το iPad μου μπορώ να δημιουργώ υπέροχα εφέ όπου κι αν βρίσκομαι!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Εβδομαδιαίο
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Ακυρώστε ανά πάσα στιγμή από τις ρυθμίσεις του App Store.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Αποκτήστε Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/μήνα
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Ετήσιο
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Η ζωντανή είσοδος βίντεο απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Το φόντο χαρτογράφησης απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Λειτουργίες Pro επιλεγμένες για εσάς
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Τα σχήματα εικόνας απαιτούν Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Αυτό το εφέ απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Αποθηκεύστε και φορτώστε έργα με το Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Θα χρεώνεστε %@ κάθε μήνα μέχρι να ακυρώσετε.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Θα αρχίσει η χρέωση. Μπορείτε να ακυρώσετε οποτεδήποτε πριν από τότε.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Χαρτογραφήθηκε!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Αποθήκευση και εξαγωγή
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Επιλέξτε το πρόγραμμά σας
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Εξαγωγή έργου
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Ζωντανή είσοδος βίντεο
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Τα απεριόριστα έργα απαιτούν Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Η εισαγωγή βίντεο απαιτεί Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Έναρξη δωρεάν δοκιμής
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Χρησιμοποιήστε αυτό το πρότυπο με πλήρη πρόσβαση στην εφαρμογή
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Προβολή όλων των προγραμμάτων
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Έπειτα %@ τον μήνα. Ακύρωση οποτεδήποτε.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Εφ’ όρου ζωής
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Έπειτα %@ τον μήνα. Ακύρωση οποτεδήποτε.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Θα σας υπενθυμίσουμε 2 ημέρες πριν λήξει η δοκιμή
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Έναρξη δωρεάν εβδομάδας
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Μοναδική προσφορά
+Subscription.strings::SUBSCRIPTION_LETS_GO	Πάμε
+Subscription.strings::SETUP_OFFER_SKIP	Παράλειψη προσφοράς
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Αφαίρεση υδατογραφήματος
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Μηνιαίο
+Subscription.strings::SUBSCRIPTION_MONTH	Μήνας
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Ετήσια χρέωση, μόνο %@/μήνα
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Σήμερα
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Μετατρέψτε κάθε επιφάνεια σε δημιουργικό καμβά.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Οδηγοί εκμάθησης
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Μέτριο επίπεδο
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Εμφανίζεται αυτή τη στιγμή στον προβολέα σου.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Το έχω δοκιμάσει λίγο. Γνωρίζω μόνο τα βασικά.
+Survey.strings::SURVEY_TARGET_HOUSE	Το εξωτερικό του σπιτιού μου
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Μπορείς να αρχίσεις να δημιουργείς αμέσως.
+Survey.strings::SURVEY_WISH_LOOKING	Απλώς ρίχνω μια ματιά
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Πρόσθεσε προβολέα όποτε είσαι έτοιμος
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Εξαγωγή βίντεο
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Φόντο χαρτογράφησης
+Survey.strings::SURVEY_BEFORE_LABEL	Πριν
+Survey.strings::SURVEY_TIME_TITLE	Οι περισσότεροι δημιουργούν την πρώτη τους προβολή σε λιγότερο από 3 λεπτά
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Θέλω απλώς να το δοκιμάσω
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Έτοιμα έργα
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Ενώσου με περισσότερους από %@ χρήστες του Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Αποθήκευσε όσα έργα θέλεις
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Μπορείτε να παραλείψετε αυτό το βήμα
+Survey.strings::SURVEY_WISH_MUSIC	Οπτικά συγχρονισμένα με μουσική
+Survey.strings::SURVEY_TASTE_NEON	Φώτα νέον
+Survey.strings::SURVEY_FAVORITES_TITLE	Διάλεξε όσα mapping σού αρέσουν
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Πρόβαλε ζωντανή εικόνα από κάμερα
+Survey.strings::SURVEY_TASTE_OPTICAL	Ασπρόμαυρη οπτική ψευδαίσθηση
+Survey.strings::SURVEY_WISH_PROJECTS	Πολλά έργα
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Δοκιμάζω projection mapping για πρώτη φορά.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Σε αντικείμενα στο σπίτι
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Δεν έχω αποφασίσει
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Κατέγραψε το σόου σου σε βίντεο για να το μοιραστείς
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Σε εξωτερικούς χώρους
+Survey.strings::SURVEY_GENDER_MALE	Άνδρας
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Χωρίς υδατογράφημα
+Survey.strings::SURVEY_USE_CASE_HOME	Διακόσμηση σπιτιού & γιορτών
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Κωδικός παραπομπής
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Ναι, το βλέπω
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Ξεκίνα από σχέδια για σπίτια, δώρα και άλλα
+Survey.strings::SURVEY_PROJECTOR_TITLE	Έχεις προβολέα;
+Survey.strings::SURVEY_TIME_BODY	Δεν χρειάζεται εμπειρία.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Δεν το βλέπεις στον προβολέα;
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Ειδικός
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Όλα τα κινούμενα οπτικά και τα βίντεο σε λούπα
+Survey.strings::SURVEY_WISH_HOLIDAY	Οπτικά με θέμα τις γιορτές
+Survey.strings::SURVEY_PICKS_BODY	Εργαλεία Pro που ταιριάζουν στον τρόπο που θέλεις να χρησιμοποιείς το Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Κανένα πρόβλημα αν όχι — μπορείς να ξεκινήσεις απευθείας στο iPad σου.
+Survey.strings::SURVEY_PHONE_POINT_TV	Δείξ’ το σε τηλεόραση με AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Δεν πειράζει! Μπορούμε να τον ρυθμίσουμε αργότερα.
+Survey.strings::SURVEY_TARGET_WALL	Ένας τοίχος ή ένα δωμάτιο
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Σύρε τις γωνίες ενός σχήματος για να ταιριάξει σε οποιοδήποτε αντικείμενο
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Ζωντανή κάμερα
+Survey.strings::SURVEY_CORNER_CANT_SEE	Δεν το βλέπω στον προβολέα μου
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Κοίτα τη συσκευή σου για να συνεχίσεις
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Κοινότητα
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Τι περιεχόμενο σας ενδιαφέρει;
+Survey.strings::SURVEY_REFERRAL_TITLE	Πώς μάθατε για εμάς;
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Καμία εμπειρία
+Survey.strings::SURVEY_REFERRAL_OTHER	Άλλο
+Survey.strings::SURVEY_PICKS_TITLE	Επιλεγμένα για σένα
+Survey.strings::SURVEY_WISHES_TITLE	Τέλεια!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Πρόσθεσε λάμψη, χρώμα και κίνηση σε οποιοδήποτε οπτικό
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Φίλοι ή οικογένεια
+Survey.strings::SURVEY_PICKS_BASED_ON	Για:
+Survey.strings::SURVEY_GENDER_TITLE	Ποιο είναι το φύλο σας;
+Survey.strings::SURVEY_TARGET_OBJECT	Ένα αντικείμενο, όπως ένα κουτί ή ένα άγαλμα
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Χωρίς υδατογράφημα
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Αρχάριος
+Survey.strings::SURVEY_TASTE_ORGANIC	Απαλό και οργανικό
+Survey.strings::SURVEY_PHONE_BODY	Όλα λειτουργούν πρώτα σε αυτή την οθόνη.
+Survey.strings::SURVEY_CONTENT_GEAR	Προτάσεις εξοπλισμού
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Σύνδεσε προβολέα όποτε είσαι έτοιμος
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Θα σε βοηθήσουμε να τον συνδέσεις σε ένα λεπτό
+Survey.strings::SURVEY_CORNER_DONE	Τέλεια! Αυτό είναι το projection mapping.
+Survey.strings::SURVEY_TASTE_PATTERN	Πολύχρωμα σχήματα
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Κανένα πρόβλημα!
+Survey.strings::SURVEY_ANALYZING_TITLE	Εξατομικεύουμε την εμπειρία σου
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Ναι, ακόμα κι αυτόν που ξέχασες στο βάθος της ντουλάπας.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Απεριόριστα έργα
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Υποβολή
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Γυναίκα
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Τα οπτικά πάλλονται και κινούνται με τη μουσική σου
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	Έλεγχος MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Αντίδραση στον ήχο
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Μετάτρεψε κάθε χώρο σε σόου φωτός με το Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Πόσο χρονών είστε;
+Survey.strings::SURVEY_CORNER_BODY	Κοίτα τον προβολέα καθώς σέρνεις.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Δες όλα τα οπτικά και δημιούργησε ολοκληρωμένες χαρτογραφήσεις μόνο με το κινητό σου
+Survey.strings::SURVEY_FEATURES_TITLE	Μετάτρεψε τα πάντα σε σόου φωτός
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Βαθμολογία %@ στο App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Ζωντανά στα κοινωνικά δίκτυα
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Ασχολούμαι ήδη επαγγελματικά με το projection mapping.
+Survey.strings::SURVEY_PROJECTOR_NO	Όχι ακόμα
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Έτσι μας βοηθάτε να αναπτύξουμε λειτουργίες για μελλοντικές ενημερώσεις.
+Survey.strings::SURVEY_USE_CASE_PARTY	Κάνω πάρτι
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Πού σκοπεύετε να προβάλετε;
+Survey.strings::SURVEY_VISUALS_BODY	Κάτι για κάθε τοίχο, αντικείμενο και εποχή.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Τι εμπειρία έχετε με το projection mapping;
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Δες όλα τα οπτικά και δημιούργησε ολοκληρωμένες χαρτογραφήσεις μόνο με το iPad σου
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Γέμισέ το με κινούμενα γραφικά, βίντεο ή δικές σου φωτογραφίες
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Ποιο οπτικό σού αρέσει περισσότερο;
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Σε μουσικές παραστάσεις VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Έξυπνα σχήματα
+Survey.strings::SURVEY_AGE_UNDER_18	Κάτω των 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Αναλύουμε τις απαντήσεις σου
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Όχι, δεν το βλέπω
+Survey.strings::SURVEY_TARGET_TITLE	Τι θα φώτιζες πρώτο;
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Ξεκίνα να δημιουργείς στο τηλέφωνό σου τώρα
+Survey.strings::SURVEY_VISUALS_TITLE	Διάλεξε από 100+ οπτικά ή δημιούργησε τα δικά σου
+Survey.strings::SURVEY_PHONE_TITLE	Δεν έχεις ακόμα προβολέα; Ξεκίνα στο τηλέφωνό σου
+Survey.strings::SURVEY_FEATURES_BODY	Το Lazy Lighting προβάλλει φως πάνω σε πραγματικά αντικείμενα, από ένα κουτί δώρου μέχρι ολόκληρο το σπίτι σου.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Ξεκίνα να δημιουργείς και σύνδεσε τον προβολέα σου αργότερα
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Έχω ολοκληρώσει έργα, αλλά ακόμα μαθαίνω.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Μπορείς να χρησιμοποιήσεις οποιονδήποτε προβολέα
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Ταιριάζουμε τα εφέ με τον χώρο σου
+Survey.strings::SURVEY_GENDER_OTHER	Άλλο
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Σχεδίασε και δες την προεπισκόπηση του mapping σου εδώ
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Εισαγάγετε κωδικό παραπομπής\n(προαιρετικό)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Όλα τα εφέ
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Βλέπεις το λογότυπο του Lazy Lighting στον προβολέα σου;
+Survey.strings::SURVEY_WISHES_BODY	Ποιες λειτουργίες θέλεις να χρησιμοποιήσεις;
+Survey.strings::SURVEY_CORNER_TITLE	Σύρε τη γωνία για να γεμίσεις την προβολή
+Survey.strings::SURVEY_AFTER_LABEL	Μετά
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Χρήση των δικών μου εικόνων και βίντεο
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Καθαρή εικόνα στον προβολέα σου
+Survey.strings::SURVEY_FAVORITES_BODY	Θα μας βοηθήσει να εξατομικεύσουμε την εμπειρία σου.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Έλεγξε το σόου σου ζωντανά από ελεγκτή MIDI
+Survey.strings::SURVEY_PROJECTOR_YES	Ναι, έχω
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Κάν’ το να κινείται στον ρυθμό της μουσικής σου
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Έτοιμα πρότυπα
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Όλα τα οπτικά
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Επιλέγουμε ιδέες για σένα
+Survey.strings::SURVEY_PROJECTOR_BODY	Κανένα πρόβλημα αν όχι — μπορείς να ξεκινήσεις απευθείας στο τηλέφωνό σου.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Σχεδίασε τη χαρτογράφηση πάνω σε μια φωτογραφία του χώρου σου
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Σε επαγγελματικές εγκαταστάσεις
+Survey.strings::SURVEY_USE_CASE_SHOWS	Παραστάσεις, εκδηλώσεις & εγκαταστάσεις
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Τράβηξε μια φωτογραφία και κόψε το αντικείμενό σου ως σχήμα
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Γεννήτρια
+UI.strings::General	Γενικά
+UI.strings::Static	Στατικά
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Διασταυρούμενη γραμμοσκίαση
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Αναζήτηση αντικειμένων…
+UI.strings::Listening for MIDI	Αναμονή για MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Θρυμματισμένο ψηφιδωτό
+UI.strings::Fill Color	Χρώμα γεμίσματος
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Πρισματικό γυαλί
+UI.strings::Color Drift	Ολίσθηση χρωμάτων
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Μια φασματική σάρωση φωτίζει καθαρά περιγράμματα βάθους.
+UI.strings::Settings	Ρυθμίσεις
+UI.strings::Smooth Squiggle Contours	Ομαλά κυματιστά περιγράμματα
+UI.strings::Neon Grid	Πλέγμα νέον
+UI.strings::Time to fall back to zero.	Χρόνος για να επιστρέψει στο μηδέν.
+UI.strings::Reveal	Αποκάλυψη
+UI.strings::Abstract Crystal Soup	Αφηρημένη κρυστάλλινη σούπα
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Επιλογή shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Μπορείτε να το αλλάξετε αργότερα.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Εφαρμόζει ολόκληρο το σχήμα σε κάθε έναυσμα, όσο σύντομο κι αν είναι το χτύπημα.
+UI.strings::Done	Τέλος
+UI.strings::Accent Color	Χρώμα έμφασης
+UI.strings::Abstract Liquid Wire	Αφηρημένο υγρό σύρμα
+UI.strings::Fill	Γέμισμα
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Σβήσιμο
+UI.strings::Adjust bands until the meter follows the music	Ρυθμίστε τις ζώνες ώσπου ο μετρητής να ακολουθεί τη μουσική
+UI.strings::Next	Επόμενο
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Παλμός γυάλινων στρώσεων
+UI.strings::Timing	Χρονισμός
+UI.strings::Audio reactive	Αντίδραση στον ήχο
+UI.strings::UI_UNDO	Αναίρεση
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Σάρωση τόνων
+UI.strings::Border and Pin Color	Χρώμα περιγράμματος και σημείων
+UI.strings::Corner	Γωνία
+UI.strings::Soft Blob	Απαλή μάζα
+UI.strings::Gift Ribbon	Κορδέλα δώρου
+UI.strings::Line Drop	Πτώση γραμμών
+UI.strings::DEPTH_CUTOUT_TITLE	Έλεγχος αποκοπής
+UI.strings::Pom Bow	Φιόγκος πομ-πομ
+UI.strings::Sketch	Σχέδιο
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Διχαλωτοί κεραυνοί τριζοβολούν κατά μήκος των περιγραμμάτων.
+UI.strings::DEPTH_FINISHING	Προετοιμασία σχήματος…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Εφαρμόζει ένα σχήμα σε αυτή την παράμετρο κάθε φορά που ενεργοποιείται — από ένα χτύπημα στη μουσική ή μια νότα MIDI.
+UI.strings::Draw frame-by-frame animations for your projection.	Σχεδιάστε κινούμενα σχέδια καρέ καρέ για την προβολή σας.
+UI.strings::Center	Κέντρο
+UI.strings::Signal Square Tunnel	Τετράγωνη σήραγγα σημάτων
+UI.strings::Fader (pitch bend)	Fader (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Φωτεινά ρεύματα κυλούν στις πλαγιές της επιφάνειας βάθους.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Μια περιστρεφόμενη δέσμη αποκαλύπτει δακτυλίους απόστασης και αντηχήσεις που ακολουθούν το βάθος.
+UI.strings::Play music in the room	Παίξτε μουσική στον χώρο
+UI.strings::Gift Bow	Φιόγκος δώρου
+UI.strings::Adjustment	Ρύθμιση
+UI.strings::Last Control	Τελευταίο χειριστήριο
+UI.strings::Looking for 4 tags	Αναζήτηση 4 δεικτών
+UI.strings::Show visuals in mapping	Εμφάνιση εφέ στη χαρτογράφηση
+UI.strings::Autosave and Return Home	Αυτόματη αποθήκευση και επιστροφή στην αρχική
+UI.strings::Telephoto	Τηλεφακός
+UI.strings::BuiltInUltraWideCamera	Υπερευρυγώνια κάμερα
+UI.strings::Prismatic Reef	Πρισματικός ύφαλος
+UI.strings::Hand Control	Έλεγχος με χειρονομίες
+UI.strings::Assign to Buttons	Ανάθεση σε κουμπιά
+UI.strings::Amoeba Walk	Κινούμενη αμοιβάδα
+UI.strings::Gain	Ενίσχυση
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Δεν υπάρχουν οπτικά εφέ ακόμη
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Βιτρό
+UI.strings::DEPTH_RETAKE	Νέα φωτογραφία
+UI.strings::Wired MIDI	Ενσύρματο MIDI
+UI.strings::4 tags locked	Κλειδώθηκαν 4 δείκτες
+UI.strings::Save Draft	Αποθήκευση προχείρου
+UI.strings::Color Spread	Διασπορά χρωμάτων
+UI.strings::Terms of Use	Όροι χρήσης
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Αντίθετες σαρώσεις συγκρούονται πάνω στα περιγράμματα βάθους.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Αστερισμοί
+UI.strings::Primary Color	Κύριο χρώμα
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Ψηφιακή βροχή
+UI.strings::Eyes	Μάτια
+UI.strings::Grid Sections	Διαιρέσεις πλέγματος
+UI.strings::Blob Jello	Μάζα ζελέ
+UI.strings::Pixel Kaleido Burst	Καλειδοσκοπική έκρηξη πίξελ
+UI.strings::Preparing camera	Προετοιμασία κάμερας
+UI.strings::Remove	Αφαίρεση
+UI.strings::This resets the colors and pattern on this page to their defaults.	Τα χρώματα και το μοτίβο αυτής της σελίδας θα επανέλθουν στις προεπιλογές.
+UI.strings::Unassigned	Χωρίς ανάθεση
+UI.strings::Camera	Κάμερα
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Παλμός ηχούς
+UI.strings::UI_REDO	Επανάληψη
+UI.strings::Neon Ember	Χόβολη νέον
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Αφήστε τον φωτισμό να ακολουθεί ζωντανό ήχο, μικρόφωνο, είσοδο γραμμής ή έξοδο συστήματος.
+UI.strings::Full	Πλήρης ανάλυση
+UI.strings::Restore to Defaults	Επαναφορά προεπιλογών
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Επεξεργασία
+UI.strings::0.5x Ultra Wide	Υπερευρυγώνιος 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Αναίρεση
+UI.strings::Color	Χρώμα
+UI.strings::Skip	Παράλειψη
+UI.strings::1x Wide	Ευρυγώνιος 1×
+UI.strings::Oil Swirl	Δίνη λαδιού
+UI.strings::Configure Audio	Ρύθμιση ήχου
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Παλμός πλέξης παράλλαξης
+UI.strings::Pick an input source. You can change this any time in Settings.	Επιλέξτε πηγή εισόδου. Μπορείτε να την αλλάξετε όποτε θέλετε στις Ρυθμίσεις.
+UI.strings::Adjust Bass, Mid, and Treble bands	Ρυθμίστε τις χαμηλές, μεσαίες και υψηλές συχνότητες
+UI.strings::Unused	Αχρησιμοποίητα
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Κυματισμοί απλώνονται από κάθε περίγραμμα και λυγίζουν τα χρώματα σαν νερό.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Πατήστε ένα αντικείμενο για να το κρατήσετε ή να το αφαιρέσετε.
+UI.strings::Bubbles	Φυσαλίδες
+UI.strings::Connections	Συνδέσεις
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Επιγραφή νέον
+UI.strings::Please try again.	Δοκιμάστε ξανά.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Λειτουργούν μόνο με σχήματα Γραμμών φωτογραφίας.
+UI.strings::Style	Στυλ
+UI.strings::Device	Συσκευή
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Ακολουθεί το χτύπημα: διατηρείται όσο ο ήχος μένει πάνω από τη γραμμή και μετά πέφτει.
+UI.strings::Pad or key	Pad ή πλήκτρο
+UI.strings::Receive wireless video from another device.	Λάβετε ασύρματα βίντεο από άλλη συσκευή.
+UI.strings::Add Background Image	Προσθήκη εικόνας φόντου
+UI.strings::No controllable input selected	Δεν επιλέχθηκε ελεγχόμενη είσοδος
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Ουράνιο τόξο
+UI.strings::Enable Mask Mode	Ενεργοποίηση λειτουργίας μάσκας
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Σκισμένες γραμμές βάθους που αλλάζουν χρώμα σέρνονται πάνω στο σχήμα.
+UI.strings::Grid Line Color	Χρώμα γραμμών πλέγματος
+UI.strings::Shape	Σχήμα
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Μέγεθος πινέλου
+UI.strings::Front Camera	Μπροστινή κάμερα
+UI.strings::How will you drive the show?	Πώς θα ελέγχετε την παράσταση;
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Επιλέξτε πηγή ήχου για ανάλυση και εφέ που αντιδρούν ζωντανά στον ήχο.
+UI.strings::Neon	Νέον
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Γραμμές βάθους σε χρώματα ουράνιου τόξου ταξιδεύουν και πάλλονται μαζί.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Ζεστό σφυρήλατο μέταλλο κάτω από φως που κυλά αργά.
+UI.strings::PHOTO_DEPTH_LOADING	Φόρτωση φωτογραφίας…
+UI.strings::Switch Scene (Backward)	Αλλαγή σκηνής (πίσω)
+UI.strings::Connected: %@	Συνδεδεμένο: %@
+UI.strings::Abstract Ink Vortex	Αφηρημένη δίνη μελανιού
+UI.strings::UI_IMPORT_FROM_PHOTOS	Εισαγωγή από Φωτογραφίες
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Γυαλί που διαθλά τα χρώματα του ουράνιου τόξου, με κινούμενες ανταύγειες στην επιφάνεια.
+UI.strings::Recommended	Προτεινόμενο
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Ένα κινούμενο φως αποκαλύπτει το ύψος μέσα από ανταύγειες και ριγμένες σκιές.
+UI.strings::Filled	Γεμάτο
+UI.strings::Text	Κείμενο
+UI.strings::Live VJ	Ζωντανό VJ
+UI.strings::Overlay Accent	Έμφαση επικάλυψης
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Φωτεινά τζάμια σε χρώματα πολύτιμων λίθων λυγίζουν ακολουθώντας το βάθος του αντικειμένου.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Το χρωματικό όριο σαρώνει ξανά και ξανά το βάθος προς μία κατεύθυνση.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Προσαρμογή
+UI.strings::Controls the local mapping editor shape design.	Ρυθμίζει την εμφάνιση των σχημάτων στον επεξεργαστή χαρτογράφησης της συσκευής.
+UI.strings::DEPTH_CROP_GUIDE	Σύρετε τις γωνίες για αλλαγή μεγέθους ή σύρετε στο εσωτερικό για μετακίνηση. Το «Ορθογώνιο» κρατά τις ακμές ευθείες· το «Ελεύθερο» μετακινεί κάθε γωνία ξεχωριστά.
+UI.strings::Pie Shape	Κυκλικός τομέας
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Επιτρέψτε την πρόσβαση στην κάμερα από τις Ρυθμίσεις για να χρησιμοποιήσετε την παρακολούθηση χεριών και προσώπου.
+UI.strings::Timeline	Χρονογραμμή
+UI.strings::Squiggle Contours	Κυματιστά περιγράμματα
+UI.strings::Interference	Συμβολή
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Κρυστάλλινες έδρες
+UI.strings::DEPTH_DETECTION_SUBTITLE	Μετατρέψτε μια φωτογραφία σε σχήμα με οπτικά που αντιδρούν στο βάθος.
+UI.strings::Monthly	Μηνιαίο
+UI.strings::No HomeKit light bulbs found.	Δεν βρέθηκαν λαμπτήρες HomeKit.
+UI.strings::External	Εξωτερική
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Διακλαδισμένοι κεραυνοί ακολουθούν το ανάγλυφο με απαλή απόλαμψη.
+UI.strings::Sine Warp Thing	Ημιτονοειδής παραμόρφωση
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Αφηρημένη ομίχλη πλάσματος
+UI.strings::Any	Οποιαδήποτε
+UI.strings::Brush Cycle	Κύκλος πινέλου
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Παλμός νέφους σημείων
+UI.strings::Vhs Tape Contour	Περιγράμματα ταινίας VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Μια ψυχρή αντίστροφη σάρωση αποκαλύπτει λεπτά επίπεδα βάθους.
+UI.strings::Abstract Pulse Veins	Αφηρημένες παλλόμενες φλέβες
+UI.strings::Listening for Note	Αναμονή για νότα
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Παλμός ρήγματος σε βρόχο
+UI.strings::No device connected	Καμία συνδεδεμένη συσκευή
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Ακολουθεί το πλήκτρο: διατηρείται όσο είναι πατημένο και πέφτει όταν το αφήσετε.
+UI.strings::Recent	Πρόσφατα
+UI.strings::Get notified	Λήψη γνωστοποιήσεων
+UI.strings::Play All Visuals	Αναπαραγωγή όλων των οπτικών
+UI.strings::Play Once	Αναπαραγωγή μία φορά
+UI.strings::Restore Purchases	Επαναφορά αγορών
+UI.strings::Synthwave Chrome Road	Δρόμος χρωμίου synthwave
+UI.strings::Delete	Διαγραφή
+UI.strings::Tags locked. Capturing...	Οι δείκτες κλειδώθηκαν. Λήψη…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Η εικόνα σπάει σε κομμάτια βιτρό που μετακινούνται.
+UI.strings::PULSE_VISUALS	Παλμός
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Τραβήξτε ή επιλέξτε μια φωτογραφία. Θα αφαιρέσουμε το φόντο και θα υπολογίσουμε το βάθος στη συσκευή σας.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Οι ρυθμίσεις Συγχρονισμού ήχου ισχύουν για όλο το έργο, σε όλα τα οπτικά.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Καλειδοσκόπιο 2
+UI.strings::Chrome Weave	Πλέξη χρωμίου
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Φλόγες στις ακμές
+UI.strings::Psychedelic Velvet Star	Ψυχεδελικό βελούδινο αστέρι
+UI.strings::DEPTH_CROP_RESET	Επαναφορά περικοπής
+UI.strings::Get Started	Ξεκινήστε
+UI.strings::Sky	Γαλάζιο
+UI.strings::Bend ch %d	Bend καν. %d
+UI.strings::Would you like push notifications?	Θέλετε γνωστοποιήσεις push;
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Παλμός ρεύματος πλαγιάς
+UI.strings::Mapping Design	Εμφάνιση χαρτογράφησης
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Ρωτήστε μας ή πείτε μας πώς να βελτιώσουμε το Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Ανοίξτε τη Διαμόρφωση MIDI ήχου στο Mac
+UI.strings::DEPTH_REVIEW_GUIDE	Πιο ανοιχτό σημαίνει πιο κοντά. Το «Επόμενο» προσθέτει το σχήμα στη θέση του στη φωτογραφία. Μετακινήστε και παραμορφώστε το για να το ευθυγραμμίσετε.
+UI.strings::Smart Bulb	Έξυπνος λαμπτήρας
+UI.strings::Template Image Opacity	Αδιαφάνεια εικόνας προτύπου
+UI.strings::Draw	Σχεδίαση
+UI.strings::Bank Controls	Χειριστήρια τράπεζας
+UI.strings::Ambient Glow	Ατμοσφαιρική λάμψη
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Ισοϋψείς από φως και σκιά κινούνται πάνω στην εικόνα.
+UI.strings::BuiltInTrueDepthCamera	Κάμερα TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	Χρησιμοποιήστε την ενσωματωμένη κάμερα ή προσθέστε εξωτερική πηγή βίντεο.
+UI.strings::Laser Lattice	Πλέγμα λέιζερ
+UI.strings::Brush Speed	Ταχύτητα πινέλου
+UI.strings::Face Tracking adds eye circle controls here.	Η παρακολούθηση προσώπου προσθέτει εδώ χειριστήρια για τους κύκλους των ματιών.
+UI.strings::Onion Skin Frames	Καρέ αναφοράς
+UI.strings::Large-scale mapping	Χαρτογράφηση μεγάλης κλίμακας
+UI.strings::Accent	Χρώμα έμφασης
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Απαλά σεντεφένια χρώματα λαμπυρίζουν στα περιγράμματα της επιφάνειας.
+UI.strings::PHOTO_LINES_SUBTITLE	Μετατρέψτε έναν πίνακα ή μια φωτογραφία σε σχήμα με οπτικά εφέ που ακολουθούν τις γραμμές του.
+UI.strings::Clear	Εκκαθάριση
+UI.strings::Window	Παράθυρο
+UI.strings::Free	Ελεύθερα
+UI.strings::DEPTH_USE_PHOTO	Χρήση φωτογραφίας
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Στην κύρια συσκευή, επιλέξτε «Είσοδος ζωντανού βίντεο» και μετά «Αναζήτηση απομακρυσμένου βίντεο».
+UI.strings::Ready	Έτοιμο
+UI.strings::BEST SIGNAL	Καλύτερο σήμα
+UI.strings::Privacy Policy	Πολιτική απορρήτου
+UI.strings::Psychedelic	Ψυχεδελικά
+UI.strings::Saved	Αποθηκεύτηκε
+UI.strings::Not assigned	Δεν ανατέθηκε
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Οι πλάκες βάθους αναπνέουν και φωτίζονται διαδοχικά.
+UI.strings::Info	Πληροφορίες
+UI.strings::Stop Cast	Διακοπή μετάδοσης
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Σπειροειδείς γραμμές βάθους περιστρέφονται πάνω στην επιφάνεια.
+UI.strings::Sketch Animation	Κινούμενο σχέδιο
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Κομήτες φωτός τρέχουν κατά μήκος κάθε γραμμής της φωτογραφίας.
+UI.strings::Speed	Ταχύτητα
+UI.strings::Special Offer	Ειδική προσφορά
+UI.strings::React to your mapped shapes	Αντιδρούν στα χαρτογραφημένα σχήματα
+UI.strings::Fade	Σβήσιμο
+UI.strings::Looking for body	Αναζήτηση σώματος
+UI.strings::Neon Ribbons	Κορδέλες νέον
+UI.strings::No saved sketches yet.	Δεν υπάρχουν αποθηκευμένα σχέδια ακόμη.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Βάψτε για να σβήσετε περιοχές ή να τις προσθέσετε ξανά. Με δύο δάχτυλα μετακινείτε και κάνετε ζουμ.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Σφάλμα: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Βελούδινα κύματα
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Πυρακτωμένοι δακτύλιοι βάθους παρασύρονται και τρεμοπαίζουν σαν καυτή θράκα.
+UI.strings::Density	Πυκνότητα
+UI.strings::Your project will be auto-saved.	Το έργο θα αποθηκευτεί αυτόματα.
+UI.strings::Psychedelic Candy Warp	Ψυχεδελική παραμόρφωση καραμέλας
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Δεν ήταν δυνατή η λήψη του μοντέλου βάθους. Ελέγξτε τη σύνδεσή σας και πατήστε «Δοκιμάστε ξανά».
+UI.strings::Warp	Παραμόρφωση
+UI.strings::Triangle	Τριγωνικό κύμα
+UI.strings::White	Λευκό
+UI.strings::Auto	Αυτόματο
+UI.strings::Switch Scene (Forward)	Αλλαγή σκηνής (εμπρός)
+UI.strings::Shaders	Shader
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Παλλόμενα φωτεινά κύτταρα κινούνται αργά πάνω στη φωτογραφημένη επιφάνεια.
+UI.strings::External Watermark	Εξωτερικό υδατογράφημα
+UI.strings::App animations can cause visuals to lag or drop frames.	Οι κινήσεις της εφαρμογής μπορεί να προκαλέσουν καθυστέρηση ή απώλεια καρέ.
+UI.strings::Border Color	Χρώμα περιγράμματος
+UI.strings::PHOTO_LINES_FEWER	Λιγότερες γραμμές
+UI.strings::Your current session will close.	Η τρέχουσα συνεδρία θα κλείσει.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Ένα καυτό μέτωπο αφήνει πίσω του πυρακτωμένες στρώσεις.
+UI.strings::Camera access is needed	Απαιτείται πρόσβαση στην κάμερα
+UI.strings::Microphone	Μικρόφωνο
+UI.strings::PHOTO_DEPTH_FAILED	Δεν ήταν δυνατή η επεξεργασία αυτής της εικόνας. Δοκιμάστε ξανά ή επιστρέψτε και επιλέξτε άλλη φωτογραφία.
+UI.strings::PHOTO_DEPTH_CLOSE	Κλείσιμο
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Ανταύγειες ωκεανού
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Δεν βρέθηκε θέμα στο προσκήνιο. Επιστρέψτε και δοκιμάστε μια φωτογραφία όπου το θέμα ξεχωρίζει πιο καθαρά από το φόντο.
+UI.strings::Line-in or System Output	Είσοδος γραμμής ή έξοδος συστήματος
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Κάντε διπλό κλικ στο Δίκτυο στο στούντιο MIDI
+UI.strings::Reset	Επαναφορά
+UI.strings::Oscillo Ring	Παλλόμενος δακτύλιος
+UI.strings::Synthwave Glow Rain	Φωτεινή βροχή synthwave
+UI.strings::UI_SAVE	Αποθήκευση
+UI.strings::Amoeba Smooth	Ομαλή αμοιβάδα
+UI.strings::Ring	Δακτύλιος
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Η εικόνα ξαναχτίζεται από κουκκίδες κόμικ που μετακινούνται.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Ενεργοποιήστε γνωστοποιήσεις για νέες λειτουργίες και χρήσιμες υπενθυμίσεις.
+UI.strings::UI_OPEN	Άνοιγμα
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Παλμός πάγου (πρωτότυπο)
+UI.strings::Sine	Ημιτονοειδές κύμα
+UI.strings::Mint	Μέντα
+UI.strings::PHOTO_LINES_TRACING	Ανίχνευση γραμμών…
+UI.strings::Choose Parameter	Επιλογή παραμέτρου
+UI.strings::DEPTH_CROP_FREE	Ελεύθερο
+UI.strings::Disable app animations	Απενεργοποίηση κινήσεων εφαρμογής
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Ρυθμίστε τις ζωντανές τιμές και τους δείκτες παρακολούθησης στην εικόνα της κάμερας.
+UI.strings::Previous Sketches	Προηγούμενα σχέδια
+UI.strings::UI_CAMERA	Κάμερα
+UI.strings::Pixel Acid Checker	Έντονη σκακιέρα πίξελ
+UI.strings::Enable audio reactive	Ενεργοποίηση αντίδρασης στον ήχο
+UI.strings::Liquid	Υγρό
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Αντίδραση στα σχήματα
+UI.strings::Square Sequence Tiles	Πλακίδια διαδοχικών τετραγώνων
+UI.strings::Output	Έξοδος
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Κορδέλες πλάσματος
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Αγγίξτε Εκμάθηση και μετά πατήστε το κουμπί στον ελεγκτή σας. Αποθηκεύεται σε αυτή τη συσκευή για όλα τα έργα.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Επιλέξτε τη ρύθμιση που ταιριάζει στον ελεγκτή, τον υπολογιστή ή τη συσκευή σας.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Σειρές από τρεις αντηχήσεις που σβήνουν περνούν από κάθε στρώση βάθους.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Πλάγιος φωτισμός
+UI.strings::Redo	Επανάληψη
+UI.strings::Bass	Μπάσα
+UI.strings::Keep Editing	Συνέχεια επεξεργασίας
+UI.strings::Show Visual	Εμφάνιση εικόνας
+UI.strings::Checkerboard Sections	Τμήματα σκακιέρας
+UI.strings::AUD	ΗΧΟΣ
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Επιτρέψτε το μικρόφωνο για έλεγχο των εφέ με τον ήχο του χώρου.
+UI.strings::Connect the controller with USB or an adapter	Συνδέστε τον ελεγκτή με USB ή προσαρμογέα
+UI.strings::Time to rise to the top.	Χρόνος για να φτάσει στην κορυφή.
+UI.strings::Pair controller	Ζευγοποίηση ελεγκτή
+UI.strings::Got feedback?	Έχετε σχόλια;
+UI.strings::UI_RESET	Επαναφορά
+UI.strings::Audio • Treble	Ήχος • Πρίμα
+UI.strings::DEPTH_REMOVING_BACKGROUND	Αφαίρεση φόντου…
+UI.strings::Pixel Square Tunnel	Τετράγωνη σήραγγα πίξελ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Παλμός φάρου αναγλύφου
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Μπροστά • %@
+UI.strings::Configure	Διαμόρφωση
+UI.strings::Return Home?	Επιστροφή στην αρχική;
+UI.strings::Cloudscape Drift	Σύννεφα που παρασύρονται
+UI.strings::Pick the tool that feels closest to your current workflow.	Επιλέξτε το εργαλείο που ταιριάζει περισσότερο στον τρόπο εργασίας σας.
+UI.strings::Recent Messages	Πρόσφατα μηνύματα
+UI.strings::Medium	Μεσαίο
+UI.strings::Warp Plasma	Παραμορφωμένο πλάσμα
+UI.strings::Level it holds at while the trigger is on.	Επίπεδο που διατηρεί όσο το έναυσμα είναι ενεργό.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Σφυρήλατο χρυσάφι λάμπει καθώς ένα απαλό κύμα φτάνει σε κάθε στρώση βάθους.
+UI.strings::What audio should it follow?	Ποιον ήχο να ακολουθεί ο φωτισμός;
+UI.strings::MIDI Monitor	Παρακολούθηση MIDI
+UI.strings::BEST FOR COMPUTER SETUPS	Ιδανικό για υπολογιστή
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Παλμός σόναρ
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Λιωμένη μπογιά
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Σμήνος πυγολαμπίδων
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Παλμός βαθμίδων
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Χρησιμοποιήστε κάρτα ήχου, μίκτη ή δρομολογημένη έξοδο για καθαρότερο σήμα.
+UI.strings::Ready-made video loops	Έτοιμα βίντεο σε βρόχο
+UI.strings::Tap to learn	Αγγίξτε για αντιστοίχιση
+UI.strings::Off	Ανενεργό
+UI.strings::UI_SELECT_PHOTO	Επιλογή φωτογραφίας
+UI.strings::Time to fall back to zero once the trigger ends.	Χρόνος για να επιστρέψει στο μηδέν όταν λήξει το έναυσμα.
+UI.strings::Audio	Ήχος
+UI.strings::Grid	Πλέγμα
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Δύο αντίθετα πεδία γραμμών δημιουργούν φωτεινές συγκρούσεις.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Απαλά χρώματα ουράνιου τόξου εναλλάσσονται σε όλο το εύρος βάθους.
+UI.strings::Mid	Μεσαία
+UI.strings::Ready. Tags found.	Έτοιμο. Βρέθηκαν δείκτες.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Πυρακτωμένες φλέβες λιωμένης λάβας ρέουν στην επιφάνεια που σχηματίζει το βάθος.
+UI.strings::%@ active	Ενεργή πηγή: %@
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Κυματισμοί περιγραμμάτων
+UI.strings::Perfect for animating via timeline or reacting to audio	Ιδανικό για κινούμενα εφέ στη γραμμή χρόνου ή αντίδραση στον ήχο
+UI.strings::Neon Runner	Διαδρομή νέον
+UI.strings::Hand Tracking	Παρακολούθηση χεριών
+UI.strings::NO CABLES	Χωρίς καλώδια
+UI.strings::Targets	Προορισμοί
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Σάρωση ραντάρ
+UI.strings::LOW LATENCY	Χαμηλή καθυστέρηση
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Γυρίστε ένα κουμπί, μετακινήστε ένα fader ή πατήστε ένα pad — ό,τι στέλνει ο ελεγκτής εμφανίζεται εδώ.
+UI.strings::Neon Strands	Νήματα νέον
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Παλμός σέλαος
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Περιγράμματα νέον
+UI.strings::Synthwave Wire Tunnel	Συρμάτινη σήραγγα synthwave
+UI.strings::Ready. Hold still.	Έτοιμο. Μείνετε ακίνητοι.
+UI.strings::Cycle Speed	Ταχύτητα κύκλου
+UI.strings::Live Performances	Ζωντανές εμφανίσεις
+UI.strings::PHOTO_DEPTH_LIBRARY	Επιλογή φωτογραφίας
+UI.strings::All	Όλα
+UI.strings::Modulation settings are project-wide on all visuals.	Οι ρυθμίσεις διαμόρφωσης ισχύουν για όλο το έργο, σε όλα τα οπτικά.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Η εικόνα σκίζεται σε μπλοκ και διασπασμένα χρώματα σε ξαφνικές εκρήξεις.
+UI.strings::UI_ADD	Προσθήκη
+UI.strings::Box Grid	Πλέγμα κύβων
+UI.strings::DEPTH_DOWNLOADING	Λήψη μοντέλου βάθους…
+UI.strings::Live	Ζωντανά
+UI.strings::UI_BACKGROUND	Φόντο
+UI.strings::Rotation	Περιστροφή
+UI.strings::Spin	Περιστροφή
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Δεν βρέθηκαν ξεχωριστά αντικείμενα. Χρησιμοποιήστε το Σβήσιμο για να αφαιρέσετε περιοχές.
+UI.strings::Nothing received yet	Δεν έχει ληφθεί τίποτα ακόμη
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Ραγισμένες γραμμές πάγου γλιστρούν και σπινθηρίζουν στο βάθος.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Ισχύει για την έξοδο στην εξωτερική οθόνη.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Μπορούμε να σας ενημερώνουμε για νέα πρότυπα, λειτουργίες και χρήσιμες υπενθυμίσεις.
+UI.strings::Power	Τροφοδοσία
+UI.strings::Note	Νότα
+UI.strings::Restore	Επαναφορά
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Ενεργοποιήστε την πρόσβαση στην κάμερα για το Lazy Lighting στις Ρυθμίσεις ή επιλέξτε μια φωτογραφία παρακάτω.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Αφηρημένος παλλόμενος ιστός
+UI.strings::Microphone access denied	Δεν επιτρέπεται το μικρόφωνο
+UI.strings::Geometric	Γεωμετρικά
+UI.strings::Min	Ελάχ.
+UI.strings::Open MIDI settings and confirm it appears	Ανοίξτε τις ρυθμίσεις MIDI και βεβαιωθείτε ότι εμφανίζεται η συσκευή
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Η φωτεινή μπογιά στάζει σε ραβδώσεις μέχρι να τη σταματήσει μια ακμή.
+UI.strings::Press a button…	Αναμονή…
+UI.strings::DEPTH_REVIEW_TITLE	Έλεγχος βάθους
+UI.strings::Neon Boxes	Κύβοι νέον
+UI.strings::Projection Mapping	Χαρτογράφηση προβολής
+UI.strings::Source	Πηγή
+UI.strings::Flow Gradient	Ρευστή διαβάθμιση
+UI.strings::Sketch Flow	Ροή σχεδίασης
+UI.strings::Brightness	Φωτεινότητα
+UI.strings::Fit	Προσαρμογή
+UI.strings::Turbo Lence	Αναταράξεις
+UI.strings::CAMERAS	Κάμερες
+UI.strings::Frames Per Second	Καρέ ανά δευτερόλεπτο
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Γωνίες και διασταυρώσεις γίνονται αστέρια που λαμπυρίζουν, ενωμένα σε αστερισμούς.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Κοσμική σκόνη
+UI.strings::Photo Library	Βιβλιοθήκη φωτογραφιών
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Λήψη
+UI.strings::PHOTO_DEPTH_CAMERA	Λήψη φωτογραφίας
+UI.strings::Controller	Ελεγκτής
+UI.strings::CC	CC
+UI.strings::Annual	Ετήσιο
+UI.strings::DEPTH_RETRY	Δοκιμάστε ξανά
+UI.strings::Incoming MIDI ready	Η είσοδος MIDI είναι έτοιμη
+UI.strings::Undo	Αναίρεση
+UI.strings::Ball Drop	Μπάλες που πέφτουν
+UI.strings::Holiday	Γιορτές
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Πρίμα
+UI.strings::DEPTH_SETTING_UP	Προετοιμασία ανίχνευσης βάθους…
+UI.strings::Input	Είσοδος
+UI.strings::Open Settings	Άνοιγμα Ρυθμίσεων
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Σύνδεση με %@…
+UI.strings::Choose the input source	Επιλογή πηγής εισόδου
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Σάρωση λέιζερ
+UI.strings::How is MIDI connected?	Πώς συνδέεται το MIDI;
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume ή άλλη εφαρμογή που στέλνει MIDI μέσω δικτύου.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Ποπ ράστερ
+UI.strings::Brush Size	Μέγεθος πινέλου
+UI.strings::Visuals & Motion	Οπτικά εφέ και κίνηση
+UI.strings::Connect an interface or routed system output, then choose the source.	Συνδέστε κάρτα ήχου ή δρομολογημένη έξοδο συστήματος και επιλέξτε πηγή.
+UI.strings::Custom	Προσαρμοσμένο
+UI.strings::Shapes	Σχήματα
+UI.strings::FOUND	Βρέθηκε
+UI.strings::Move	Κίνηση
+UI.strings::Play	Αναπαραγωγή
+UI.strings::Pop-up events	Προσωρινές εκδηλώσεις
+UI.strings::Hue	Απόχρωση
+UI.strings::UI_SEND	Αποστολή
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Έδρες σε χρώματα πολύτιμων λίθων πιάνουν κινούμενο φως σε όλο τον χάρτη βάθους.
+UI.strings::Psychedelic Oil	Ψυχεδελικό λάδι
+UI.strings::BuiltInWideAngleCamera	Ευρυγώνια κάμερα
+UI.strings::Brand new to this	Μόλις ξεκινώ
+UI.strings::Exporting...	Εξαγωγή…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Πράσινες και βιολετί κουρτίνες φωτός λυγίζουν και κινούνται με το βάθος.
+UI.strings::PHOTO_DEPTH_TITLE	Ανίχνευση βάθους
+UI.strings::Dot	Κουκκίδα
+UI.strings::Return Rate	Ταχύτητα επιστροφής
+UI.strings::Solid Color	Ενιαίο χρώμα
+UI.strings::Video	Βίντεο
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Ολόκληρη φωτογραφία
+UI.strings::Band	Ζώνη
+UI.strings::DEPTH_VISUALS_SUBTITLE	Λειτουργούν μόνο με σχήματα βάθους.
+UI.strings::Neon Contour Field	Πεδίο περιγραμμάτων νέον
+UI.strings::Pixel Plasma Tiles	Πλακίδια πλάσματος πίξελ
+UI.strings::Random	Τυχαίο
+UI.strings::Audio Bands	Ζώνες συχνοτήτων
+UI.strings::Abstract Matter Bloom	Αφηρημένη άνθηση ύλης
+UI.strings::Mask	Μάσκα
+UI.strings::Resume Last Drawing	Συνέχεια τελευταίου σχεδίου
+UI.strings::Importing video	Εισαγωγή βίντεο
+UI.strings::Save Current Frame to Photos	Αποθήκευση καρέ στις Φωτογραφίες
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Παλμός ηχούς (πρωτότυπο)
+UI.strings::Watermark	Υδατογράφημα
+UI.strings::Modulation	Διαμόρφωση
+UI.strings::Tracked Parameters	Παράμετροι παρακολούθησης
+UI.strings::Eye Indicators	Ενδείξεις ματιών
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Ρυθμίσεις υδατογραφήματος
+UI.strings::Abstract Ribbon Storm	Αφηρημένη θύελλα κορδελών
+UI.strings::Turn one control at a time.	Γυρίστε ένα χειριστήριο κάθε φορά.
+UI.strings::Attack	Χρόνος ανόδου
+UI.strings::GREAT FOR AMBIENT ROOMS	Ιδανικό για ατμοσφαιρικό φωτισμό
+UI.strings::PHOTO_SHAPE_TITLE	Αποκοπή αντικειμένου
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Δεν υπάρχουν παράμετροι συνδεδεμένες με το πρόσωπο
+UI.strings::Lavender	Λεβάντα
+UI.strings::DEPTH_DETECTION_TITLE	Ανίχνευση βάθους
+UI.strings::Treb	Πρίμα
+UI.strings::CTRL	ΕΛΕΓΧ.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Πολλές φωτεινές αντηχήσεις ταξιδεύουν μέσα από τις στρώσεις βάθους.
+UI.strings::Listening for CC	Αναμονή για CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Παλμός βαθμίδων (πρωτότυπο)
+UI.strings::Allow microphone access when prompted	Επιτρέψτε την πρόσβαση στο μικρόφωνο όταν ζητηθεί
+UI.strings::Rot	Περιστρ.
+UI.strings::Bubble Edge	Άκρη φυσαλίδων
+UI.strings::Opacity (All)	Αδιαφάνεια (όλα)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Ένα χαμηλό φως κάνει κύκλους γύρω από την εικόνα και σμιλεύει τις πινελιές σε ανάγλυφο.
+UI.strings::Value Indicators	Ενδείξεις τιμών
+UI.strings::Abstract Square Tunnel	Αφηρημένη τετράγωνη σήραγγα
+UI.strings::Sides	Πλευρές
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Παλμός ρήγματος (πρωτότυπο)
+UI.strings::Turbulence	Αναταράξεις
+UI.strings::Trigger	Έναυσμα
+UI.strings::PHOTO_LINES_ADD_SHAPE	Προσθήκη σχήματος
+UI.strings::ch %d	καν. %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Σμιλεμένες βελούδινες πτυχές πιάνουν απαλό χρωματιστό φως.
+UI.strings::Connect your audio interface or mixer	Συνδέστε την κάρτα ήχου ή τον μίκτη
+UI.strings::Overlay Indicators	Ενδείξεις επικάλυψης
+UI.strings::MIDI controller connected	Συνδεδεμένος ελεγκτής MIDI
+UI.strings::Missing Visual	Λείπει οπτικό εφέ
+UI.strings::How to set up Network MIDI in Ableton / Logic	Ρύθμιση MIDI δικτύου σε Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Παλμός ουράνιου τόξου
+UI.strings::Position	Θέση
+UI.strings::No parameters available	Δεν υπάρχουν διαθέσιμες παράμετροι
+UI.strings::PHOTO_LINES_MORE	Περισσότερες γραμμές
+UI.strings::Plasma Glow	Λάμψη πλάσματος
+UI.strings::Visuals	Οπτικά
+UI.strings::LIVE VIDEO	Ζωντανό βίντεο
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Υποστηρίζει οπτικά βάθους
+UI.strings::Synth Tiles	Πλακίδια synth
+UI.strings::Not Now	Όχι τώρα
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Παλμός λιωμένου χρυσαφιού
+UI.strings::USB MIDI Device	Συσκευή MIDI USB
+UI.strings::Audio • Total	Ήχος • Σύνολο
+UI.strings::No active visual	Κανένα ενεργό οπτικό
+UI.strings::Switching camera	Αλλαγή κάμερας
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Ανακλαστικό χρώμιο εμφανίζεται καθώς ένα απαλό κύμα περνά από κάθε στρώση βάθους.
+UI.strings::Background Image	Εικόνα φόντου
+UI.strings::Neon Pulse	Παλμός νέον
+UI.strings::Wireless MIDI	Ασύρματο MIDI
+UI.strings::Try again	Δοκιμάστε ξανά
+UI.strings::Taking photo	Λήψη φωτογραφίας…
+UI.strings::Split Canvas	Διαίρεση καμβά
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Η αποκοπή σας
+UI.strings::Professional Install	Επαγγελματική εγκατάσταση
+UI.strings::Enable this iPhone in the Directory list	Ενεργοποιήστε αυτό το iPhone στη λίστα Κατάλογος
+UI.strings::Pause All Visuals	Παύση όλων των οπτικών
+UI.strings::Customize	Προσαρμογή
+UI.strings::Close Sketch	Κλείσιμο σχεδίου
+UI.strings::Dual Wide	Διπλή ευρυγώνια κάμερα
+UI.strings::Network Session 1	Συνεδρία δικτύου 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Βιοφωταύγεια
+UI.strings::4 tags found	Βρέθηκαν 4 δείκτες
+UI.strings::Neon Aurora	Σέλας νέον
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Κάθε χρωματική περιοχή αλλάζει αργά απόχρωση στον δικό της ρυθμό.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Παλμός ουράνιου τόξου (πρωτότυπο)
+UI.strings::Sine Warp	Ημιτονοειδής παραμόρφωση
+UI.strings::Videos	Βίντεο
+UI.strings::UI_SELECT_ALL	Επιλογή όλων
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Φωτεινές κορδέλες νέον τυλίγονται γύρω από τη φωτογραφημένη επιφάνεια.
+UI.strings::PHOTO_LINE_VISUALS	Γραμμές φωτογραφίας
+UI.strings::Watch · 2 min	Δείτε · 2 λεπτά
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Υφασμένα νήματα φωτός μετατοπίζονται με διαφορετική ταχύτητα πάνω στην επιφάνεια βάθους.
+UI.strings::No Source	Καμία πηγή
+UI.strings::Start	Έναρξη
+UI.strings::Turn on Bluetooth for this device	Ενεργοποιήστε το Bluetooth της συσκευής
+UI.strings::Menu	Μενού
+UI.strings::Crop	Περικοπή
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Απαλός καπνός σέλαος πάλλεται μέσα στο βάθος της φωτογραφίας.
+UI.strings::Visual	Οπτικό εφέ
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Ζωντανή παλέτα
+UI.strings::Synthwave Neon Sun Bands	Ριγέ ήλιος νέον synthwave
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Ψηφιακό σφάλμα
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Εύρος: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Παλμός συμβολής (πρωτότυπο)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Ευαισθησία γραμμών
+UI.strings::Channel %d	Κανάλι %d
+UI.strings::BuiltInTripleCamera	Τριπλή κάμερα
+UI.strings::Ready. Looking for 4 tags.	Έτοιμο. Αναζήτηση 4 δεικτών.
+UI.strings::Tap to enable microphone	Αγγίξτε για ενεργοποίηση μικροφώνου
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Πενιές φωτός ακολουθούν τις πινελιές και ξανασχεδιάζουν την εικόνα.
+UI.strings::Audio Reactive	Αντίδραση στον ήχο
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Παλμός πάγου
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Μια φωτεινή σάρωση κινείται από τις μακρινές επιφάνειες προς τις κοντινές.
+UI.strings::Time to settle from the top down to the sustain level.	Χρόνος για να κατέβει από την κορυφή στο επίπεδο διατήρησης.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Βάθος
+UI.strings::UI_PAIR	Ζευγοποίηση
+UI.strings::Hand	Χέρι
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Κάθε περίγραμμα γίνεται ένας σωλήνας νέον που βουίζει και τρεμοπαίζει.
+UI.strings::Pixel	Πίξελ
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Γραμμές
+UI.strings::Searching for main device...	Αναζήτηση κύριας συσκευής…
+UI.strings::UI_RENAME	Μετονομασία
+UI.strings::Icon	Εικονίδιο
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Ενεργοποιήστε τη συνεδρία δικτύου 1 στο Mac και συνδέστε τη σε αυτό το iPhone.
+UI.strings::Parameter	Παράμετρος
+UI.strings::VJ Loops	Βρόχοι VJ
+UI.strings::Music & DAWs	Μουσική και DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Ηλεκτρική καταιγίδα
+UI.strings::Waveform	Κυματομορφή
+UI.strings::FASTEST SETUP	Γρήγορη ρύθμιση
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Παλμός τροχιάς
+UI.strings::Large	Μεγάλο
+UI.strings::Connect your DAW	Σύνδεση DAW
+UI.strings::DEPTH_RETRY_GUIDE	Δοκιμάστε ξανά ή τραβήξτε νέα φωτογραφία.
+UI.strings::Distance	Απόσταση
+UI.strings::Loading HomeKit bulbs...	Φόρτωση λαμπτήρων HomeKit...
+UI.strings::Contours	Περιγράμματα
+UI.strings::Release	Χρόνος σβησίματος
+UI.strings::Search for Remote Video	Αναζήτηση απομακρυσμένου βίντεο
+UI.strings::Body tracking test	Δοκιμή παρακολούθησης σώματος
+UI.strings::Effects	Εφέ
+UI.strings::Live Video	Ζωντανό βίντεο
+UI.strings::Connect input	Σύνδεση εισόδου
+UI.strings::Back	Πίσω
+UI.strings::PHOTO_LINES_NONE_FOUND	Δεν βρέθηκαν γραμμές. Σύρετε προς «Περισσότερες γραμμές».
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Σταγόνες βροχής κυλούν στο τζάμι και λυγίζουν τα χρώματα πίσω του.
+UI.strings::Abstract Shape Rift	Αφηρημένο ρήγμα σχημάτων
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Το χρώμα κυλά κατά μήκος των δικών του πινελιών.
+UI.strings::Use as Remote Video	Χρήση ως απομακρυσμένη πηγή βίντεο
+UI.strings::Color Explosion	Έκρηξη χρωμάτων
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Στήλες από φωτεινά σύμβολα πέφτουν πάνω στο ανάγλυφο της επιφάνειας.
+UI.strings::Secondary Color	Δευτερεύον χρώμα
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Λαμπυριστό φως πισίνας κυλά πάνω στο βάθος του αντικειμένου σας.
+UI.strings::Levels Squares	Τετράγωνα σε επίπεδα
+UI.strings::Bands	Ζώνες
+UI.strings::Neon Polys	Πολύγωνα νέον
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Κάντε τσίμπημα ή διπλό πάτημα για να ελέγξετε τις άκρες. Το μοτίβο σκακιέρας δείχνει τη διαφάνεια.
+UI.strings::Circle Sequence Static	Στατική ακολουθία κύκλων
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Φωτεινές ισοϋψείς γραμμές κινούνται σε επιφάνειες ίδιου βάθους.
+UI.strings::Welcome to Lazy Lighting	Καλώς ήρθατε στο Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Αφηρημένη σήραγγα νεφών
+UI.strings::Wireless Cast	Ασύρματη μετάδοση
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Διπλή κάμερα
+UI.strings::DEPTH_CROP_RECTANGLE	Ορθογώνιο
+UI.strings::Square	Τετραγωνικό κύμα
+UI.strings::Torch	Φως κάμερας
+UI.strings::Camera output unavailable	Η έξοδος κάμερας δεν είναι διαθέσιμη
+UI.strings::Hardware input	Είσοδος συσκευής
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Λιωμένο χρυσάφι
+UI.strings::Audio • Mid	Ήχος • Μεσαία
+UI.strings::Audio Input	Είσοδος ήχου
+UI.strings::Close	Κλείσιμο
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Η αποκοπή είναι κενή. Χαμηλώστε το κατώφλι, επεκτείνετε την άκρη ή επαναφέρετε τις ρυθμίσεις.
+UI.strings::Decay	Απόσβεση
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Λειτουργία βάθους
+UI.strings::Connect Parameter	Αντιστοίχιση παραμέτρου
+UI.strings::Return Home	Στην αρχική
+UI.strings::Map	Χαρτογράφηση
+UI.strings::Take a Picture	Λήψη φωτογραφίας
+UI.strings::Face	Πρόσωπο
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Τηλεφακός
+UI.strings::Halloween	Χάλοουιν
+UI.strings::Hue Cycle	Κύκλος απόχρωσης
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Χρωματιστές γυάλινες στρώσεις διαχωρίζονται και διαθλούν το φως καθώς κινούνται.
+UI.strings::Press a key on your MIDI device…	Πατήστε ένα πλήκτρο MIDI…
+UI.strings::Tunnel	Σήραγγα
+UI.strings::Oil Flow	Ροή λαδιού
+UI.strings::Flow	Ροή
+UI.strings::Audio • Bass	Ήχος • Μπάσα
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Εμφανίζει τα στοιχεία μάσκας και αποκοπής στην καρτέλα Προσαρμογή.
+UI.strings::Size	Μέγεθος
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Ροή πινελιάς
+UI.strings::DEPTH_NEXT	Επόμενο · Προσθήκη σχήματος
+UI.strings::Kaleido 2	Καλειδοσκόπιο 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Υγρό χρώμιο
+UI.strings::Controls	Χειριστήρια
+UI.strings::Reactive	Αντιδραστικά
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Ιριδίζον μαργαριτάρι
+UI.strings::Select a bulb, then adjust the controls.	Επιλέξτε έναν λαμπτήρα και ρυθμίστε τα χειριστήρια.
+UI.strings::Tap	Χτύπος τέμπο
+UI.strings::Neon Smoke	Καπνός νέον
+UI.strings::Onion Skin	Επικάλυψη καρέ
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Ολόγραμμα
+UI.strings::Things at home	Αντικείμενα στο σπίτι
+UI.strings::Draw your own flowing visuals	Σχεδιάστε δικά σας ρευστά οπτικά εφέ
+UI.strings::Box Ray	Ακτίνες κύβων
+UI.strings::Fairy Lights	Λαμπάκια
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Υποστηρίζει κανονικά οπτικά και βίντεο
+UI.strings::Glow	Λάμψη
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	Πληκτρολόγια MIDI USB, pads τυμπάνων, διεπαφές και ελεγκτές υλικού.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Το έργο σας θα αποθηκευτεί αυτόματα.
+UI.strings::Tap a lighting control and move a knob or key	Αγγίξτε ένα στοιχείο φωτισμού και στρέψτε ένα κουμπί ή πατήστε ένα πλήκτρο
+UI.strings::Max	Μέγ.
+UI.strings::FX	Εφέ
+UI.strings::Export	Εξαγωγή
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Αποστολή βίντεο στο %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Γραμμές κεραυνών
+UI.strings::Save Failed	Αποτυχία αποθήκευσης
+UI.strings::TRACKING VALUE	Τιμή παρακολούθησης
+UI.strings::Liquid Bubbles	Ρευστές φυσαλίδες
+UI.strings::Look	Εμφάνιση
+UI.strings::How do you plan to use Lazy Lighting?	Πώς σκοπεύετε να χρησιμοποιήσετε το Lazy Lighting;
+UI.strings::Saw	Πριονωτό κύμα
+UI.strings::Dist	Απόστ.
+UI.strings::Triple Camera	Τριπλή κάμερα
+UI.strings::iPhone Microphone	Μικρόφωνο iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Δοκιμαστικό έργο – Οι αλλαγές δεν αποθηκεύονται
+UI.strings::Preview	Προεπισκόπηση
+UI.strings::Purchase Failed	Αποτυχία αγοράς
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Δρομείς φωτός
+UI.strings::DEPTH_CUTOUT_GUIDE	Χρησιμοποιήστε αυτή την αποκοπή για τον υπολογισμό του βάθους.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Φλόγες υψώνονται και τρεμοπαίζουν από κάθε περίγραμμα.
+UI.strings::Opacity	Αδιαφάνεια
+UI.strings::DEPTH_EDIT_CROP	Επεξεργασία περικοπής
+UI.strings::Show Watermark	Εμφάνιση υδατογραφήματος
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Προσθήκη
+UI.strings::VHS Tape Contour	Περιγράμματα ταινίας VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Ροή λάβας
+UI.strings::Abstract Pulse Core	Αφηρημένος παλλόμενος πυρήνας
+UI.strings::Envelope	Περιβάλλουσα
+UI.strings::Add visuals on the play screen first	Προσθέστε πρώτα οπτικά εφέ στην οθόνη αναπαραγωγής
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Κυανές γραμμές σάρωσης και φωτεινές ακμές αποκαλύπτουν το ανάγλυφο της επιφάνειας.
+UI.strings::Image	Εικόνα
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Το σχήμα γίνεται σημεία τοποθετημένα κατά βάθος που περιστρέφονται στον χώρο.
+UI.strings::ADJUSTMENT	Ρύθμιση
+UI.strings::UI_SHAPE	Σχήμα
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Ένα κινούμενο όριο αλλάζει τα χρώματα των βαθμίδων βάθους.
+UI.strings::Hobby	Χόμπι
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Παλμός συμβολής
+UI.strings::Display visual on creation	Εμφάνιση εφέ κατά τη δημιουργία
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Καμπύλα μέτωπα σάρωσης περιστρέφονται πάνω από σταθερές γραμμές βάθους.
+UI.strings::RECOMMENDED FOR LIVE SETS	Προτείνεται για ζωντανές εμφανίσεις
+UI.strings::Pixel Rainbow Spiral	Σπείρα ουράνιου τόξου πίξελ
+UI.strings::Body Tracking	Παρακολούθηση σώματος
+UI.strings::Import	Εισαγωγή
+UI.strings::Move a knob or key to test incoming MIDI	Στρέψτε ένα κουμπί ή πατήστε ένα πλήκτρο για δοκιμή της εισόδου MIDI
+UI.strings::Capturing without tags	Λήψη χωρίς δείκτες
+UI.strings::Fires each time the volume rises past the line below.	Ενεργοποιείται κάθε φορά που η ένταση ξεπερνά την παρακάτω γραμμή.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Τραβήξτε φωτογραφία ενός αντικειμένου ή ενός πίνακα.
+UI.strings::Secondary	Δευτερεύον χρώμα
+UI.strings::Checkerboard	Σκακιέρα
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Παλμός θράκας (πρωτότυπο)
+UI.strings::Wireless Controller	Ασύρματος ελεγκτής
+UI.strings::Connect	Σύνδεση
+UI.strings::BuiltInDualWideCamera	Διπλή ευρυγώνια κάμερα
+UI.strings::Restore Defaults?	Επαναφορά προεπιλογών;
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Πυγολαμπίδες περιπλανιούνται, αναβοσβήνουν και κάθονται πάνω στις γραμμές.
+UI.strings::Indicators	Ενδείξεις
+UI.strings::Abstract	Αφηρημένα
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Ισοϋψείς
+UI.strings::Frame Options	Επιλογές καρέ
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Παλμός υγρού χρωμίου
+UI.strings::Pattern	Μοτίβο
+UI.strings::DEPTH_VISUALS	Οπτικά βάθους
+UI.strings::Camera unavailable	Η κάμερα δεν είναι διαθέσιμη
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Ενεργοποιείται κάθε φορά που η ζώνη «%@» ξεπερνά την παρακάτω γραμμή.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Το φως ανεβαίνει από τις πιο σκοτεινές αποχρώσεις ως τα πιο φωτεινά σημεία.
+UI.strings::Mode	Λειτουργία
+UI.strings::UI_DUPLICATE	Δημιουργία αντιγράφου
+UI.strings::UI_EDIT	Επεξεργασία
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Δεν υπάρχουν παράμετροι συνδεδεμένες με το χέρι
+UI.strings::Not sure yet	Δεν ξέρω ακόμη
+UI.strings::Oscillator	Ταλαντωτής
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Βάλτε τον ελεγκτή σε λειτουργία ζευγοποίησης και συνδέστε τον μέσω MIDI Bluetooth.
+UI.strings::DEPTH_CALCULATING	Υπολογισμός βάθους…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Αποκάλυψη σκίτσου
+UI.strings::Connect audio input	Σύνδεση εισόδου ήχου
+UI.strings::PHOTO_SHAPE_TAG_LINES	Ιχνηλάτηση γραμμών
+UI.strings::Surface Pull	Επιφανειακή τάση
+UI.strings::Trigger Point	Σημείο ενεργοποίησης
+UI.strings::Open Bluetooth MIDI and pair your controller	Ανοίξτε το MIDI Bluetooth και ζευγοποιήστε τον ελεγκτή
+UI.strings::Dynamics	Δυναμική
+UI.strings::Use	Χρήση
+UI.strings::Cancel	Ακύρωση
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Υποστηρίζει οπτικά γραμμών
+UI.strings::VJ Loop %@	Βρόχος VJ %@
+UI.strings::Channel	Κανάλι
+UI.strings::Connect wired MIDI	Σύνδεση ενσύρματου MIDI
+UI.strings::Outdoor mapping	Σε εξωτερικούς χώρους
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Αντικείμενα
+UI.strings::Thickness	Πάχος
+UI.strings::Smart Select	Έξυπνη επιλογή
+UI.strings::Sustain	Διατήρηση
+UI.strings::DEPTH_SOURCE_SUBJECT	Θέμα
+UI.strings::Audio Sync	Συγχρονισμός ήχου
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Ομαλές, σκιασμένες αναβαθμίδες βάθους λάμπουν καθώς το φως περνά από πάνω τους.
+UI.strings::Export Failed	Η εξαγωγή απέτυχε
+UI.strings::Tracking	Παρακολούθηση
+UI.strings::Sync to BPM	Συγχρονισμός με BPM
+UI.strings::Select your first visual	Επιλέξτε το πρώτο οπτικό εφέ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Παλμός ρήγματος
+UI.strings::Continue	Συνέχεια
+UI.strings::Something else	Κάτι άλλο
+UI.strings::Use the device mic for room audio and ambient sound.	Χρησιμοποιήστε το μικρόφωνο της συσκευής για τον ήχο του χώρου και του περιβάλλοντος.
+UI.strings::Parameters	Παράμετροι
+UI.strings::Learn	Εκμάθηση
+UI.strings::Manual & Modulators	Χειροκίνητα και διαμορφωτές
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Παλμός θράκας
+UI.strings::Network MIDI	MIDI δικτύου
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Παλμός τροχιάς (πρωτότυπο)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Χάθηκε η σύνδεση με %@. Αναζήτηση…
+UI.strings::Saturation	Κορεσμός
+UI.strings::New Preset	Νέα προρύθμιση
+UI.strings::Save Drawing	Αποθήκευση σχεδίου
+UI.strings::Bluetooth MIDI Controller	Ελεγκτής MIDI Bluetooth
+UI.strings::UI_SETTINGS	Ρυθμίσεις
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Οι γραμμές σχεδιάζονται μόνες τους, πινελιά πινελιά, και μετά σβήνουν.
+UI.strings::New visuals appear immediately when created.	Τα νέα οπτικά εφέ εμφανίζονται αμέσως μόλις δημιουργηθούν.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Σέλας
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Αποκοπή
+UI.strings::Pixel Solar Flare	Ηλιακή έκλαμψη πίξελ
+UI.strings::Let us know how we can improve Lazy Lighting.	Πείτε μας πώς να βελτιώσουμε το Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Αστέρια που τρεμοπαίζουν αιωρούνται πάνω από ένα νεφέλωμα που σχηματίζει το βάθος.
+UI.strings::Rainbow	Ουράνιο τόξο
+UI.strings::Art gallery	Γκαλερί τέχνης
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Σύρετε το ρυθμιστικό μέχρι να εμφανιστούν οι γραμμές που θέλετε να ακολουθεί το φως.
+UI.strings::Configure Modulation	Ρύθμιση διαμόρφωσης
+UI.strings::Fractal Ribbons	Κορδέλες φράκταλ
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Ενεργοποιήστε σκηνές και διαμορφώστε παραμέτρους με ελεγκτή, DAW ή άλλη συσκευή.
+UI.strings::Add Frame	Προσθήκη καρέ
+UI.strings::Motion	Κίνηση
+UI.strings::What software have you used?	Ποιο λογισμικό έχετε χρησιμοποιήσει;
+UI.strings::Face Tracking	Παρακολούθηση προσώπου
+UI.strings::Mapping Style	Στιλ χαρτογράφησης
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Δεν υπάρχει διαθέσιμη κάμερα σε αυτή τη συσκευή. Επιλέξτε μια φωτογραφία για να δοκιμάσετε την ίδια διαδικασία.
+UI.strings::MIDI Learn	Εκμάθηση MIDI
+UI.strings::Remote Video	Απομακρυσμένο βίντεο
+UI.strings::CAMERA_BACK_NAME_FORMAT	Πίσω • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Ένα λέιζερ σαρώνει και σπινθηρίζει σε κάθε γραμμή που διασχίζει.
+UI.strings::New Sketch	Νέο σχέδιο
+UI.strings::Device Display	Οθόνη συσκευής
+UI.strings::Liquid Draw	Ρευστή ζωγραφική
+UI.strings::Spectrum	Φάσμα
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Κινούμενες αντανακλάσεις σμιλεύουν μια γυαλισμένη μεταλλική επιφάνεια.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Βρεγμένο τζάμι
+UI.strings::Animated procedural visuals	Κινούμενα εφέ που δημιουργούνται αλγοριθμικά
+UI.strings::BuiltInDualCamera	Διπλή κάμερα
+UI.strings::Crop Clip	Περικοπή κλιπ
+UI.strings::Tempo	Τέμπο
+UI.strings::Knob or fader	Περιστροφικό κουμπί ή fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Ελεγκτές MIDI Bluetooth και κοντινές ασύρματες συσκευές.
+UI.strings::Glow Border	Φωτεινό περίγραμμα
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Συνδέστε τον ελεγκτή ή τη διεπαφή MIDI και επιλέξτε τη συσκευή στις ρυθμίσεις MIDI.
+UI.strings::Psychedelic Petal Tunnel	Ψυχεδελική σήραγγα πετάλων
+UI.strings::Blobs	Σταγόνες
+UI.strings::Disco Texture	Υφή ντίσκο
+UI.strings::No MIDI controller connected	Δεν συνδέθηκε ελεγκτής MIDI
+UI.strings::Small	Μικρό

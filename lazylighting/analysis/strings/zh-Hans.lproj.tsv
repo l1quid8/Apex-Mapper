@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	已恢复
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	恢复失败
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	购买项目已成功恢复。
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	谢谢
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	无法完成购买，请重试。
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	无法发送反馈。请检查网络连接后重试。
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	反馈未发送
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	反馈已成功提交。
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	购买失败
+Alert.strings::ALERT_NETWORK_TITLE	无网络连接
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	无法恢复购买项目，请重试。
+Alert.strings::ALERT_OK	好
+Alert.strings::ALERT_NETWORK_MESSAGE	请检查网络连接后重试。
+Audio.strings::AUDIO_ROTATION	旋转
+Audio.strings::GENERATOR_INFO_TRIGGER	决定生成器由什么触发。选择“音频”时，每当所选频段（选择“音量”时则为整体电平）超过电平表上的线，就会触发；拖动滑块可设置这条线的位置。选择 MIDI 时，由音符触发：可以是任意音符，也可以是你选择的音符，或在控制器上按下一个键来学习。此触发为生成器独有，不使用“音频同步”页面上的设置。
+Audio.strings::AUDIO_MIN	最小
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	包络 %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	已保存：通道 %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • 通道 %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	每次触发都会从头到尾完整播放整个形状，无论击打或按键多么短暂。跟随节拍时的首选。
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	通过蓝牙公开此设备，让附近的其他设备可以找到它。
+Audio.strings::AUDIO_BASS	低频
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	组 %@ 输入
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	组 %@ 参数
+Audio.strings::AUDIO_MIDI_LEARN	MIDI 学习
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	包络 %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • 音符 %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	每个频段的设置都收在一行“设置”下，只要全部使用频段的内置值，这一行就显示“自动”。轻点即可展开；每项设置都会显示当前值，旁边有一个“自动”按钮——轻点按钮（或该行）即可接管这项设置，其滑块随之展开；再次轻点按钮即可交还。只要有任何一项由你设置，该行就会显示“自定义”。对于“门控”，“自动”还会持续聆听音乐，将门控置于频段的低谷与峰值之间，让它在歌曲变化时仍能踩准节拍触发，并在没有节拍的段落保持不动。
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	音符：%ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	跟踪 %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	频段触发后升至峰值所需的时间。短则紧贴节拍瞬间弹起，长则缓缓渐入。
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	分拍 %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	频率 %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	包络 %ld • 音符 %ld
+Audio.strings::AUDIO_DISTANCE	距离
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	频段在两次击打之间保持的程度。它跟随频段自身的电平：稳定的贝斯线会让视觉内容保持在一定高度，底鼓依然能在其上冲到 100；没有贝斯的段落则让它回落到零。为 0 时，频段只响应击打。
+Audio.strings::AUDIO_BANDS_INFO_BAND	每个频段的中心频率就是频谱上该频段线条下方的手柄，左右拖动即可移动频段。低频、中频和高频各有自己的范围。
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	控件 %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	蓝牙 MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	频段在一次击打后回落所需的时间。短则干脆有力，长则缓缓拖尾。
+Audio.strings::AUDIO_BANDS_INFO_GAIN	放大麦克风信号。整个频谱会随之缩放，门控圆点则保持不动。开启“自动”（默认）时，增益会自行跟随音乐：声音变响时迅速降低，变轻时缓慢升高，静音时绝不升高。轻点“自动”将其关闭即可手动设置——柱条几乎不动时调高，全都顶到最上方时调低。
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	通过 USB 连接 MIDI 控制器即可直接使用，无需设置。
+Audio.strings::AUDIO_MAX	最大
+Audio.strings::AUDIO_CLEAR	清除
+Audio.strings::GENERATOR_INFO_GATE	形状跟随触发：先上升，再回落到延音电平并保持，直到声音降到线以下或按键松开，随后进入释音。
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	允许发现 MIDI 设备
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	搜索本地 MIDI 网络中可用的设备。
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	每次被触发时，在参数上播放一个固定的形状，而不是直接跟随声音电平。每个参数都有自己的生成器，因此一个参数缓缓绽放的同时，另一个参数可以利落地一弹。
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	引导分配 — 组 %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	每次击打的响度对频段峰值的影响程度。为 0 时，每次击打都会升到 100。调高后，峰值会跟随击打：与该频段近期击打一样响的击打会略低于 100，响得多的击打（例如重音，或高潮段落开头的几下底鼓）会达到 100，较轻的击打则停在更低处。频段会在几次击打内重新判断多响才算响，因此进入较安静的段落后，峰值过一会儿就会回升。
+Audio.strings::AUDIO_LEARN_HELP	使用学习功能，或手动输入通道和 CC。
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	操作要分配给输入 %ld 的控件
+Audio.strings::AUDIO_SETUP_MIDI	设置 MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	从触发到形状顶点的时间。
+Audio.strings::GENERATOR_INFO_RELEASE	触发结束后回落到零所需的时间。仅适用于“门控”模式。
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	输入 %ld
+Audio.strings::AUDIO_MIDDLE	中频
+Audio.strings::AUDIO_VERTICAL	垂直
+Audio.strings::AUDIO_TREBLE	高频
+Audio.strings::GENERATOR_INFO_SUSTAIN	触发仍在持续时，形状保持的电平。仅适用于“门控”模式。
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	通道 %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	操作要分配给参数 %ld 的控件
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	音频 • %@
+Audio.strings::AUDIO_HAND_TRACKING	手部跟踪
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	音符 %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	已保存：通道 %ld • 音符 %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	该频段的触发高度，即其线条上的圆点。频段信号升过圆点时，频段变为 100；降到圆点以下时，回到 0。频段处于触发状态时，圆点会变为实心。
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	包络 %ld
+Audio.strings::GENERATOR_INFO_DECAY	从顶点回落并稳定在延音电平所需的时间。“单次触发”模式没有延音，因此这是一路回落到零所需的时间。
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC：%ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld 毫秒
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	通道 %ld • 音符 %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f 秒
+Audio.strings::AUDIO_RANGE	范围
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • 通道 %ld 音符 %ld
+Audio.strings::AUDIO_TOTAL	全频
+Audio.strings::AUDIO_AUDIO	音频
+Audio.strings::AUDIO_ENABLE_MIC	启用麦克风
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	查找 MIDI 设备
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	频段 %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	包络 %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	等待信号…请转动旋钮或移动推子
+Home.strings::HOME_ADVENT_REMINDER_BODY	拆开礼物，解锁今天的圣诞视觉效果，永久归你所有。
+Home.strings::HOME_SORT_ALPHABETICAL	按字母顺序
+Home.strings::HOME_CATEGORY_ALL	精选
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	今天的礼物可以拆开啦！
+Home.strings::EXTERNAL_DISPLAY_DETAILS	检测到：%@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	输入电视上“Manual Connection”下显示的 IP 地址。
+Home.strings::HOME_NEW_MAPPING	新建项目
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	浆果线条画
+Home.strings::HOME_CONNECT_WIRED	有线
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	这个项目将无法恢复。
+Home.strings::HOME_IDEA_COZY_CABIN	温馨小屋
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	使用 AirPlay 时，打开控制中心，轻点“屏幕镜像”，然后轻点“停止镜像”。使用线缆连接时，请拔下转换器。
+Home.strings::HOME_IDEA_RETRO_DRIVE	复古驰骋
+Home.strings::HOME_STEP_ONE	第 1 步
+Home.strings::CAST_STARTED_MESSAGE	正在投屏到投影仪上的 Lazy Lighting Link 应用。
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	霜雪铃铛
+Home.strings::HOME_FULL_DOCUMENTATION	完整文档
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	预热后，每个着色器测量 %d 帧，分辨率为 %@。
+Home.strings::HOME_ADVENT_SUBSCRIBE	获取 Lazy Lighting Pro，立即拆开全部礼物
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	你解锁的礼物可免费使用至 %@，获取 Lazy Lighting Pro 即可永久使用。
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	%@ 后开启
+Home.strings::HOME_TEMPLATES	从模板开始
+Home.strings::CAST_PAIRING_PIN_MESSAGE	输入电视上显示的四位 PIN 码。
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	午夜图案
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	将投影输出串流到 Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	已保存的会话
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	南瓜微光
+Home.strings::HOME_ADVENT_REMINDERS	礼物提醒
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	接收每日礼物提醒
+Home.strings::HOME_THIS_SESSION	当前会话
+Home.strings::SHADER_AUDIT_MAX_FORMAT	最长 %.2f ms
+Home.strings::HOME_MAPPING_TITLE	创建投影映射
+Home.strings::HOME_FREE_SLOT_REPLACE	新建项目
+Home.strings::HOME_PROJECTS	项目
+Home.strings::HOME_SECTION_PROJECTOR	投影仪
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	已连接
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	完成 • 着色器：%d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	幽灵之窗
+Home.strings::HOME_PROJECT_BADGE	形状：%d · 视觉效果：%d
+Home.strings::HOME_OPEN_WARNING	当前投影映射的更改将不会保存。继续吗？
+Home.strings::HOME_PROJECTOR_OUTPUT	输出
+Home.strings::HOME_OPEN_PROJECT_FORMAT	打开“%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	节日
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	挥手雪人毛衣
+Home.strings::HOME_CONNECT_NO_PROJECTOR	我没有投影仪
+Home.strings::EXTERNAL_DISPLAY_TITLE	外接显示器
+Home.strings::HOME_RENAME_TAKEN	已有同名项目。
+Home.strings::HOME_START_NEW_PROJECT_TITLE	新建项目
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	即将推出
+Home.strings::HOME_FREE_SLOT_GET_PRO	获取 Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	确定要覆盖此存档吗？
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	森林线条画
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	免费账户只能保留一个项目。新建项目会永久删除“%@”。
+Home.strings::HOME_GALLERY_COMING_SOON	即将推出
+Home.strings::HOME_SHADER_AUDIT_TITLE	着色器性能检测
+Home.strings::HOME_CREATE_BLANK_PROJECT	从空白开始
+Home.strings::HOME_START_NEW_MAPPING	新建空白项目
+Home.strings::HOME_TEMPLATE_CUBE	立方体
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	暂无结果
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU 等待
+Home.strings::HOME_ADVENT_REVEAL_DONE	完成
+Home.strings::HOME_FREE_SLOT_GO_PRO	无限项目
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	正在检测 %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	松绿礼物
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	开启通知
+Home.strings::HOME_FREE_SLOT_START_TITLE	开始新项目？
+Home.strings::HOME_LOAD_PROJECT	载入项目
+Home.strings::HOME_ADVENT_INTRO_TITLE	每天解锁一个免费节日视觉效果！
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	北欧费尔岛毛衣
+Home.strings::HOME_IDEA_FREE	免费
+Home.strings::HOME_IDEA_USE	使用
+Home.strings::HOME_RESTORE_SESSION	恢复上次会话
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	第 %ld 天
+Home.strings::HOME_IDEA_BEAT_CUBE	节拍方块
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	投影仪已连接
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	距活动结束还有 %@
+Home.strings::HOME_CONNECT_PROJECTOR	连接投影仪
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	平均 %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	暂不
+Home.strings::HOME_QUICK_START_GUIDE	快速入门指南
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	最后一份圣诞倒数礼物正等着你。拆开它，解锁今天的圣诞视觉效果。
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld 天好礼
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	距下一份礼物还有
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link 或 AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	免费账户只能保留一个项目。新建项目会将“%@”移到废纸篓。
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	画质最佳、稳定无延迟
+Home.strings::HOME_CATEGORY_CUTE	可爱
+Home.strings::HOME_PROJECTOR_LAG_TIP	如果感觉有延迟，请改用有线连接。
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	低音脉冲墙
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	企鹅派对毛衣
+Home.strings::HOME_CONNECT_WIRELESS	无线
+Home.strings::HOME_IDEA_BUBBLE_PARTY	泡泡派对
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	嗬嗬嗬毛衣
+Home.strings::HOME_ADVENT_REMINDER_TITLE	你的圣诞倒数礼物到啦 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	连接
+Home.strings::HOME_DUPLICATE	创建副本
+Home.strings::HOME_PROJECT_NAME_BASE	项目
+Home.strings::HOME_IDEA_NEON_HORIZON	霓虹地平线
+Home.strings::HOME_RENAME_TITLE	重命名项目
+Home.strings::HOME_ADVENT_OPEN	打开
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	全部礼物已解锁！
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	测量每个着色器的渲染耗时
+Home.strings::HOME_FILTER_ALL	全部
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	灰绿铃铛与圣诞树
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	蔓越莓红礼物
+Home.strings::HOME_SAVE_PROJECT	保存项目
+Home.strings::HOME_AUTOSAVED	已自动保存
+Home.strings::HOME_ADVENT_OPEN_ALL	全部打开
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	雪人图案
+Home.strings::HOME_CONTINUE	继续
+Home.strings::HOME_IDEAS_ZONE	从灵感开始
+Home.strings::HOME_SAVED_PROJECTS	已保存的项目
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	薄荷糖图案
+Home.strings::SHADER_AUDIT_FAILED_ROW	失败
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	投影仪未连接
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	免费版仅限一个活跃项目。\n“%@”将被删除。
+Home.strings::HOME_ADVENT_REVEAL_TITLE	视觉效果已解锁！
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	已自动保存 · %@
+Home.strings::HOME_TAB_IDEAS	灵感
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	圣诞老人的雪橇
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	把错位的角点拖回原位。
+Home.strings::HOME_SECTION_DESIGNS	设计
+Home.strings::HOME_IDEA_PASTEL_DRIFT	粉彩流动
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	松树线条画
+Home.strings::HOME_SECTION_GET_STARTED	开始使用
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	圣诞快乐！🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	轻点礼物即可拆开
+Home.strings::HOME_SORT_LAST_EDITED	最近编辑
+Home.strings::HOME_END_CONNECTION_SUBTITLE	断开 Lazy Lighting Link 或 AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	已解锁 %ld 个视觉效果！
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	螺旋灯光树
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	创建日期
+Home.strings::CAST_STARTED_TITLE	连接成功
+Home.strings::HOME_DEFAULT_PROJECT_NAME	投影映射
+Home.strings::HOME_END_CONNECTION	断开连接
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	闪亮圣诞树毛衣
+Home.strings::HOME_MY_PROJECTS	我的项目
+Home.strings::HOME_IDEA_COMING_SOON_BODY	现成项目将在后续更新中推出。这仅是预览。
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	窗边灯光
+Home.strings::HOME_WIRELESS_CONNECTION	无线连接
+Home.strings::CAST_STOPPED_TITLE	无线投屏已停止
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	松枝图案
+Home.strings::HOME_ADVENT_CARD_TODAY	今天的礼物可以拆开了
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	未连接
+Home.strings::HOME_LAST_SESSION	上次会话
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	圣诞树图案
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	午夜线条画
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	轻柔飘雪
+Home.strings::CAST_FAILED_TITLE	无线投屏失败
+Home.strings::HOME_TEMPLATE_CIRCLE	圆形
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	姜饼人游行
+Home.strings::HOME_TEMPLATE_SQUARE	正方形
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	导览
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	礼物图案
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	采样数：%d • %@ 计时
+Home.strings::HOME_GALLERY	Lazy Lighting 作品库
+Home.strings::HOME_DESIGNS_EMPTY	最近的项目会显示在这里。
+Home.strings::HOME_FREE_SLOT_TITLE	要替换你的项目吗？
+Home.strings::HOME_RESUME	继续编辑
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	拐杖糖小街毛衣
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	你解锁的礼物可免费使用至 %@。
+Home.strings::HOME_CATEGORY_HALLOWEEN	万圣节
+Home.strings::HOME_LAZY_LINK_SUBTITLE	无线连接
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	拐杖糖条纹
+Home.strings::HOME_PRESET_LOAD_FAILED	无法加载此预设
+Home.strings::HOME_ADVENT_INTRO_OK	知道了
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting 使用 HomeKit 控制所选智能灯的颜色和亮度。
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting 使用摄像头来检测形状、显示实时摄像头视觉效果、追踪动作以及扫描配对码。
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting 使用本地网络在你的设备和电视接收端之间传输视频。
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	使用蓝牙连接 MIDI 设备
+InfoPlist.strings::NSUserTrackingUsageDescription	我们通过跟踪了解用户发现本应用的渠道
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting 会将导出的图片和视频存储到你的照片图库。
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting 使用麦克风，让你的视觉效果能随音乐和声音变化。
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	请先连接投影仪或外接显示器，再启动 AprilTag 跟踪。
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	选择要编辑的形状
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	已找到主体。轻点“完成”，或切换到“形状”手动设置轮廓。
+Mapping.strings::MAPPING_SHAPE_BOX	长方体
+Mapping.strings::MAPPING_DUPLICATE	复制
+Mapping.strings::MAPPING_SHAPE_CIRCLE	圆形
+Mapping.strings::MAPPING_BACKGROUND_TITLE	映射背景
+Mapping.strings::MAPPING_SHAPE_SQUARE	方形
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	存储到相机胶卷
+Mapping.strings::MAPPING_RESET	重置
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	无法为多点形状添加弯曲。请将此形状重置为四边形后继续。
+Mapping.strings::MAPPING_SHAPE_IMAGE	图像
+Mapping.strings::Allow camera access to detect shapes with the camera.	请允许访问相机，以便用相机检测形状。
+Mapping.strings::MAPPING_CONTOUR_NORMAL	标准
+Mapping.strings::MAPPING_HIDE	隐藏
+Mapping.strings::MAPPING_SHAPE_CUBE	立方体
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	当前设置下没有剩余的深度区域。请减小内缩或调整边界。
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	添加第二个锚点
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	明显
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	选择图像来源。
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	选择照片。检测到的矩形将以黑色轮廓标出。
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	正在查找主体...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	竖向朝左
+Mapping.strings::MAPPING_TAB	映射
+Mapping.strings::MAPPING_CONTOUR_DETAIL	精细度
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	矩形检测出错：%1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	无法导出模板
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	请绘制更大的轮廓
+Mapping.strings::MAPPING_ANCHOR_LOCKED	已锁定
+Mapping.strings::MAPPING_CONTOUR_MODE	模式
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	绘制一条连续的轮廓
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	竖向朝右
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	没有可粘贴的图像
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	右
+Mapping.strings::MAPPING_CONTOUR_CLEAN	平滑
+Mapping.strings::MAPPING_CONTOUR_FOCUS	范围
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	轻点形状
+Mapping.strings::Import from Photos	从“照片”导入
+Mapping.strings::MAPPING_TUT_4_BODY	将音频、MIDI 和动作关联到任意参数，让光影跟随节拍。
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	提取
+Mapping.strings::MAPPING_CURVE	曲线
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision 抠图
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	不透明度
+Mapping.strings::Allow camera access for April Tag Tracking.	请允许访问相机，以使用 AprilTag 跟踪。
+Mapping.strings::Camera	相机
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	水平翻转
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	请重试存储或共享模板。
+Mapping.strings::MAPPING_WIDTH	宽度
+Mapping.strings::MAPPING_RESET_TO_POLYGON	重置为多边形
+Mapping.strings::MAPPING_SPHERE	球体
+Mapping.strings::MAPPING_TUT_COACH_PLAY	完成映射后，前往“播放”模式添加画面。
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	标准
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	正在分析图像…
+Mapping.strings::MAPPING_NEW_SHAPE	新形状
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	启用吸附
+Mapping.strings::Mini-map Thumbnails	小地图缩略图
+Mapping.strings::MAPPING_EDIT	编辑
+Mapping.strings::MAPPING_RADIUS	圆润
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	重置为多边形？
+Mapping.strings::MAPPING_DEPTH	深度
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	找到 %1$d 个形状。通过按钮选择后，轻点“完成”。
+Mapping.strings::MAPPING_HEIGHT	高度
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	透明 PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	小
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	删除所选形状
+Mapping.strings::MAPPING_FLIP	翻转
+Mapping.strings::MAPPING_CUBE_SIZE	大小
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	请在“设置”中允许访问照片图库以存储此模板。你也可以通过“共享”导出。
+Mapping.strings::MAPPING_BEND_COACH	轻点形状边缘以添加弯曲
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	调整
+Mapping.strings::MAPPING_EDGE_HANDLES	边缘控制柄
+Mapping.strings::MAPPING_SHAPE_OUTLINE	轮廓
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	自动
+Mapping.strings::MAPPING_DEPTH_CURVE	深度曲线
+Mapping.strings::MAPPING_DEPTH_INSET	边框内缩
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	替换映射背景？
+Mapping.strings::MAPPING_CUBE_TITLE	3D 立方体
+Mapping.strings::MAPPING_SNAP_CORNERS	角点吸附
+Mapping.strings::MAPPING_TUT_4_TITLE	随音乐律动
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	无法为曲面形状添加点。请将此形状重置为四边形后继续。
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	选择其他形状
+Mapping.strings::MAPPING_ANCHOR_COUNT	锚点：%d
+Mapping.strings::MAPPING_TUT_3_TITLE	添加画面与效果
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	重新分析
+Mapping.strings::April Tag Tracking	AprilTag 跟踪
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	创建参考图像，用于对齐投影。
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	水平
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	控制点大小
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	已选 %d 个。轻点可继续添加。
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	无法生成主体蒙版。
+Mapping.strings::MAPPING_TUT_2_TITLE	创建并贴合形状
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	显示边框
+Mapping.strings::MAPPING_CONTOUR_FAST	快速
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	映射模板
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	拍摄投影画面，并将照片用作映射背景。
+Mapping.strings::MAPPING_GENERAL_SETTINGS	通用设置
+Mapping.strings::MAPPING_TUT_3_BODY	在“播放”中，为形状填入实时着色器、视频和效果。
+Mapping.strings::MAPPING_CONTOUR_DETAILED	详细
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	不再显示
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	远 → 近。拖动曲线或其控制柄，即可形成一道平滑的弯曲。
+Mapping.strings::Allow camera access to capture a mapping background.	请允许访问相机，以拍摄映射背景。
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	从剪贴板粘贴
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	首次使用会下载深度模型（%@）。
+Mapping.strings::MAPPING_EDIT_VISUAL	编辑画面
+Mapping.strings::MAPPING_EXPORT_PREVIEW	映射模板预览
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	大
+Mapping.strings::MAPPING_DEPTH_PHOTO	照片
+Mapping.strings::MAPPING_RECTANGLE_NONE	未找到矩形。
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	正在识别形状...
+Mapping.strings::MAPPING_TUT_1_TITLE	投影到任何物体
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	打开设置
+Mapping.strings::MAPPING_UNHIDE	取消隐藏
+Mapping.strings::MAPPING_ANCHOR_POINT	锚点
+Mapping.strings::MASK	蒙版
+Mapping.strings::MAPPING_BEND	弯曲
+Mapping.strings::MAPPING_POINT	添加点
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	正在检测矩形…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	导入背景透明的图像
+Mapping.strings::MAPPING_TUT_COACH_DRAG	拖动角点，让形状贴合投影表面
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	移动锚点 %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	智能形状检测
+Mapping.strings::MAPPING_CONTOUR_FINE	精细
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	分析超时，请尝试更简单的图像。
+Mapping.strings::MAPPING_DEPTH_PREVIEW	预览
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	移除锚点 %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	添加形状
+Mapping.strings::MAPPING_PERSPECTIVE	透视
+Mapping.strings::MAPPING_ROTATE	旋转
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	打开照片图库
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	添加透明图像
+Mapping.strings::MAPPING_ORIENTATION_TITLE	投影仪方向
+Mapping.strings::MAPPING_DEPTH_DIVIDER	边界 %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	照片背景
+Mapping.strings::MAPPING_TUT_COACH_ADD	轻点 + 添加第一个形状
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	主体
+Mapping.strings::MAPPING_EDGES	边缘
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	棋盘格
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	图像无效
+Mapping.strings::MAPPING_EXPORT_SAVED	已存储到相机胶卷
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	请选择背景透明的 PNG 图像。
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	检测到 %1$d 个矩形。
+Mapping.strings::MAPPING_DEPTH_EDIT	编辑深度
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	允许存储到照片
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	替换
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	已取消。
+Mapping.strings::MAPPING_TUT_SKIP	跳过教程
+Mapping.strings::4 (Square)	4（方形）
+Mapping.strings::MAPPING_TRANSFORM	变换
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	轻点照片中的某个细节即可将其锁定。再次轻点“锚点”可取消。
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	左
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	未找到主体。
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	垂直
+Mapping.strings::MAPPING_TUT_2_BODY	添加方形、圆形、立方体和文字，再拖动角点，让形状贴合真实物体。
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	此处未找到形状，请再次轻点。
+Mapping.strings::MAPPING_EXPORT_SHARE	共享
+Mapping.strings::MAPPING_RETURN_HOME	返回主页
+Mapping.strings::MAPPING_TUT_CONTINUE	开始创作
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	倒置
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	中
+Mapping.strings::MAPPING_EXPORT_SAVING	正在存储…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	正在分析形状...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	将照片用作背景参考。
+Mapping.strings::MAPPING_SHOW_VISUAL	显示画面
+Mapping.strings::Corners	角点
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	模板
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	默认
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	未找到明显形状。请减小“最小尺寸”、将“范围”设为“全部”，或使用“主体”。
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	轻点要提取的形状。
+Mapping.strings::MAPPING_TUT_NEXT	下一步
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	在抠图、深度和线条之间切换。
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	重新放置锚点
+Mapping.strings::MAPPING_DELETE	删除
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	选择如何将照片用于映射。
+Mapping.strings::MAPPING_SHAPE_TEXT	文字
+Mapping.strings::Use Template Image	使用模板图像
+Mapping.strings::MAPPING_ROUND_CORNER	圆角
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	多边形不能用于输入画面的变形。轻点“播放”后，切换到蒙版模式即可显示。
+Mapping.strings::MAPPING_CORNER_RADIUS	圆角半径
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	没有可用的图像数据。
+Mapping.strings::MAPPING_FLIP_VERTICAL	垂直翻转
+Mapping.strings::MAPPING_ANCHOR_REMOVE	移除锚点
+Mapping.strings::A camera is required to capture a mapping background.	拍摄映射背景需要摄像头。
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	使用模板图像
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	选项
+Mapping.strings::A camera is required for April Tag Tracking.	AprilTag 跟踪需要摄像头。
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	投射四个 AprilTag，自动拍摄并对齐背景。
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	只能使用一张映射背景。添加新背景会替换当前背景。
+Mapping.strings::MAPPING_CUBE_ROLL	横滚
+Mapping.strings::MAPPING_EXPORT_CONTRAST	对比色
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	图像已载入，正在检测矩形…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	灵敏度
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	输入文字
+Mapping.strings::MAPPING_SHAPE_POLYGON	多边形
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	拍照并自动识别形状
+Mapping.strings::MAPPING_REMOVE_WELD	解除角点连接
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	添加映射背景
+Mapping.strings::MAPPING_OK	好
+Mapping.strings::Camera access needed	需要相机访问权限
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	请先将图像复制到剪贴板，然后重试。
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	手动
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	形状精细度
+Mapping.strings::MAPPING_TUT_1_BODY	投影映射让真实物体变成屏幕。在这里绘制的形状，会化作投影仪发出的光。
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	最小尺寸
+Mapping.strings::MAPPING_ROTATE_180	旋转 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	选择拍摄投影表面的方式。
+Mapping.strings::MAPPING_SETTINGS_TITLE	映射设置
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	多边形仅可用于蒙版模式
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	矩形蒙版
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	已摆放好
+Onboarding.strings::CONNECTION_PLACE_TITLE	摆放投影仪
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	只需 1–2 分钟
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	将两台设备连到同一个 Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	还没有，我需要投影仪
+Onboarding.strings::CONNECTION_LINK_MANUAL	手动连接
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	设置你的偏好
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	创作惊艳的视觉效果，让你的空间焕发生机。
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	已插好
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	创建你的第一个测试投影映射
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	没有投影仪？没关系。
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	在 AirPlay 列表中选择它
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	投影仪已连接
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	设置最简单
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	连接投影仪
+Onboarding.strings::ONBOARDING_INTRO_GOAL	目标
+Onboarding.strings::WELCOME_TITLE	欢迎使用\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	在此屏幕上试用
+Onboarding.strings::CONNECTION_WIRELESS_BODY	使用 Lazy Lighting Link 或 AirPlay，适合快速体验。
+Onboarding.strings::CONNECTION_DONE_BODY	投影仪已准备好。来映射你的第一个物体吧。
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	纯色
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	调暗灯光，色彩效果最佳
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	将 HDMI 一端插入投影仪
+Onboarding.strings::CONNECTION_HELP_CABLE	将线缆两端插紧
+Onboarding.strings::WELCOME_POCKET_TAGLINE	口袋里的投影映射工具
+Onboarding.strings::CONNECTION_USE_AIRPLAY	改用 AirPlay
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	自定义你的映射偏好
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	轻点“%@”添加形状。
+Onboarding.strings::ONBOARDING_INTRO_HOW	操作方法
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	一切就绪！
+Onboarding.strings::CONNECTION_HELP_LENS	打开镜头盖，并将投影仪从待机中唤醒
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	在投影仪上打开 Lazy Lighting Link
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	适用于任何投影仪
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	打开投影仪并选择 HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	正在找猫
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	暂时不需要投影仪
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	打开 Apple TV 或支持 AirPlay 的投影仪
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	试试以下方法，然后再检查一次。
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	已打开
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	已在同一个 Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	把错位的角点拖回原位。
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	现在开始创作，稍后添加投影仪
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	你的第一个投影映射完成了
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	使用 %@ 转 HDMI 线缆连接
+Onboarding.strings::CONNECTION_HARDWARE_BODY	浏览我们推荐的设备，搭建完整的投影映射系统。
+Onboarding.strings::ONBOARDING_TAGLINE	口袋里的投影映射工具。
+Onboarding.strings::CONNECTION_POWER_BODY	按下电源键，如有镜头盖请打开。
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	设计你的第一个投影映射
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	几分钟内打造你的第一场灯光秀
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	我的第一个投影映射
+Onboarding.strings::CONNECTION_CONNECTING	正在连接…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	只需一部手机，就能映射任何物体。
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	连接投影仪，展示你的投影映射
+Onboarding.strings::CONNECTION_SKIP_SETUP	跳过投影仪设置
+Onboarding.strings::CONNECTION_HELP_POWER	确认投影仪已开机
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	瓷砖
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	浏览推荐的投影仪\n和配件
+Onboarding.strings::CONNECTION_METHOD_TITLE	选择连接方式
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	不连接投影仪，直接开始
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link 可将投影仪变成无线屏幕，还能独立播放做好的视频。请在投影仪的应用商店中获取。
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	看它亮起来
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	太棒了！来播放你的新投影映射吧。
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	轻点高亮的视觉效果，让它亮起来。
+Onboarding.strings::WELCOME_SUBTITLE	让投影映射更简单
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	将 %@ 的 Lightning 接口连接到投影仪的 HDMI 接口。
+Onboarding.strings::CONNECTION_METHOD_BODY	将投影仪连接到此设备，创建你的第一个投影映射。
+Onboarding.strings::CONNECTION_DONE_TITLE	一切就绪！
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	将 %@ 的 USB 接口连接到投影仪的 HDMI 接口。
+Onboarding.strings::CONNECTION_PLACE_BODY	把它放在桌上或三脚架上，对准你想照亮的物体。
+Onboarding.strings::WELCOME_START_BUTTON	开始使用
+Onboarding.strings::ONBOARDING_SETUP_TITLE	正在准备你的项目
+Onboarding.strings::CONNECTION_CHECK_NO	没有，看不到
+Onboarding.strings::CONNECTION_TV_TITLE	没有投影仪？没关系。
+Onboarding.strings::ONBOARDING_PICK_BODY	选择一个模板开始
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	暂时找不到你的投影仪
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	投影映射完成！
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	在应用中打开 Live Cast
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	改用无线连接
+Onboarding.strings::CONNECTION_CHECK_BODY	投影仪现在应显示带有 Lazy Lighting 标志的白色网格。
+Onboarding.strings::CONNECTION_READY_BODY	如果你已有投影仪，我们会帮助你快速连接。如果没有，也可以马上开始创作。
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	将线缆插入你的 %@
+Onboarding.strings::CONNECTION_HELP_PORT	换一个 HDMI 接口或线缆试试
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	正在保存你的投影映射
+Onboarding.strings::CONNECTION_HELP_RETRY	再次检查
+Onboarding.strings::WELCOME_LEGAL_FORMAT	继续即表示你同意%1$@和%2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	没错，连压在衣柜深处的那台也行。
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	选择风格
+Onboarding.strings::CONNECTION_HELP_ADAPTER	如果转接器有充电口，请接上电源
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	无延迟
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	第一次使用？打开设置指南
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	你的 %@ 和投影仪需要连接同一个网络。
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	正对物体，大致居中
+Onboarding.strings::CONNECTION_CABLE	使用线缆连接
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	有线或无线均可
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	需要线缆？
+Onboarding.strings::CONNECTION_HDMI_INPUT	如果未自动连接，请将投影仪的输入源切换为 HDMI。
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	打开 Apple TV 或支持 AirPlay 的投影仪，然后从列表中选择它。
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	正在加载你的视觉效果
+Onboarding.strings::CONNECTION_HELP_RECONNECT	拔下线缆后重新插上
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	让画面投到墙上
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	距离约 1–3 米
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	之后可以随时更改。
+Onboarding.strings::CONNECTION_PLUG_WAITING	正在等待投影仪…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	轻点 + 选择一个视觉效果。
+Onboarding.strings::CONNECTION_POWER_TITLE	打开投影仪
+Onboarding.strings::CONNECTION_HDMI_TITLE	在投影仪上选择 HDMI
+Onboarding.strings::CONNECTION_HELP_INPUT	将投影仪的输入（信号源）切换到 HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	正在寻找你的投影仪…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	盒子
+Onboarding.strings::CONNECTION_CHECK_TITLE	你在墙上看到这个了吗？
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	微调映射
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	你的设备已连接，问题通常出在投影仪的设置上。
+Onboarding.strings::CONNECTION_DONE_CONFIRM	开始映射
+Onboarding.strings::CONNECTION_TV_BODY	直接在屏幕上播放视觉效果，有了投影仪再连接。
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	正在应用你的风格
+Onboarding.strings::WELCOME_TITLE_ALT	欢迎使用\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	离你的第一个投影映射只差一步
+Onboarding.strings::CONNECTION_VIEW_GUIDE	查看连接指南
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	任何投影仪都能用
+Onboarding.strings::CONNECTION_POWER_CONFIRM	已打开
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	连接我的投影仪
+Onboarding.strings::ONBOARDING_INTRO_TITLE	创建你的第一个投影映射
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	选择模板
+Onboarding.strings::CONNECTION_CHECK_YES	是的，看到了
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	现在就开始创作视觉效果，之后再连接投影仪。
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	投影仪会显示在下方，轻点即可连接。
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	一切都完美贴合。
+Onboarding.strings::ONBOARDING_PICK_TITLE	创建你的第一个项目
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	查看兼容线缆
+Onboarding.strings::CONNECTION_LINK_APP_BODY	如果尚未安装，请从投影仪的应用商店下载。
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	只需一台 iPad，就能映射任何物体。
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	我还没有投影仪
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	漩涡
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	闪烁
+Parameters.strings::PARAMETERS_BLOOM	泛光
+Parameters.strings::PARAMETERS_CHARGE	电荷
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	漂移
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	深度绽放
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	图层数量
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	切面倾斜
+Parameters.strings::PARAMETERS_SHATTER	碎裂
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	阴影长度
+Parameters.strings::PARAMETERS_VEL_FLOW	速度流动
+Parameters.strings::PARAMETERS_GROUP_TIME	时间
+Parameters.strings::PARAMETERS_TRAILS	拖尾
+Parameters.strings::PARAMETERS_TILE_SIZE	平铺大小
+Parameters.strings::PARAMETERS_SMOKE	烟雾
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	丝线宽度
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	瓷片色调
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	边缘对比度
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	火焰卷曲
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	灯光暖度
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	透明背景
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	颜色扩散
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	丝线数量
+Parameters.strings::PARAMETERS_NODE_COUNT	节点数量
+Parameters.strings::PARAMETERS_ROTATE_X	旋转 X
+Parameters.strings::PARAMETERS_SLICES	分片
+Parameters.strings::PARAMETERS_GROUP_RING	圆环
+Parameters.strings::PARAMETERS_GROUP_FX	效果
+Parameters.strings::PARAMETERS_PALETTE_SPEED	调色板速度
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	笔尖火花
+Parameters.strings::PARAMETERS_BRIGHTNESS	亮度
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	边缘辉光
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	平滑度
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	色散
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	线条抖动
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	网点呼吸
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	字符密度
+Parameters.strings::PARAMETERS_CHAOS	混沌
+Parameters.strings::PARAMETERS_DEPTH_SPEED	速度
+Parameters.strings::PARAMETERS_DEPTH_TEAR	撕裂
+Parameters.strings::PARAMETERS_SPREAD	扩散
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	闪电宽度
+Parameters.strings::PARAMETERS_VALUE	数值
+Parameters.strings::PARAMETERS_BORDER_COLOR	边框颜色
+Parameters.strings::PARAMETERS_SWIRL	漩涡
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	金属暖度
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	隧道速度
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	锤纹深度
+Parameters.strings::PARAMETERS_FLICKER	闪烁
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	液滴平滑
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	物理
+Parameters.strings::PARAMETERS_POST_FX	后期效果
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	漫画墨线
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	深度视差
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	瓷片漂移
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	脉络缩放
+Parameters.strings::PARAMETERS_TILES	平铺
+Parameters.strings::PARAMETERS_VIEW_Y	视角 Y
+Parameters.strings::PARAMETERS_BOUNCE	弹跳
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	颜色分离
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	光源高度
+Parameters.strings::PARAMETERS_NODES	节点
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	区域错位
+Parameters.strings::PARAMETERS_PALETTE_FREQ	调色板频率
+Parameters.strings::PARAMETERS_PHASE_B	蓝色相位
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	光纹宽度
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	液滴摆动
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	颜色循环次数
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	滴落辉光
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	回波数量
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	排线层数
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	光照角度
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	回响间距
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	瓷片尺寸
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	光晕
+Parameters.strings::PARAMETERS_GROUP_PATTERN	图案
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	层数
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	像素变化
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	余辉
+Parameters.strings::PARAMETERS_OPEN_WIDTH	开口宽度
+Parameters.strings::PARAMETERS_GROUP_BOX	盒子
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	火焰颜色
+Parameters.strings::PARAMETERS_POS_Y	位置 Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	扫描宽度
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	雨量
+Parameters.strings::PARAMETERS_DETAIL	细节
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	色相偏移
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	光幕锐度
+Parameters.strings::PARAMETERS_OBLIQUE	倾斜
+Parameters.strings::PARAMETERS_DEPTH_HOLD	阶梯起伏
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB 错位
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	笔画顺序
+Parameters.strings::PARAMETERS_ROTATE	旋转
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	浮雕深度
+Parameters.strings::PARAMETERS_WARMTH	暖度
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	拼布
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	闪电数量
+Parameters.strings::PARAMETERS_COLOR	颜色
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	雨滴光泽
+Parameters.strings::PARAMETERS_SMOOTHNESS	平滑度
+Parameters.strings::PARAMETERS_VIGNETTE	暗角
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	灯管配色
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	点大小
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	闪光扫过
+Parameters.strings::PARAMETERS_DRAW_HUE	绘制色相
+Parameters.strings::PARAMETERS_WALL_HUE	墙壁色相
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	线条吸引
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	游荡
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	光线 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	缩放速度
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	闪烁频率
+Parameters.strings::PARAMETERS_FLOW_SPEED	流动速度
+Parameters.strings::PARAMETERS_GROUP_COLOR	颜色
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	脉冲宽度
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	红光
+Parameters.strings::PARAMETERS_PHASE	相位
+Parameters.strings::PARAMETERS_REPETITIONS	重复次数
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	星光色相
+Parameters.strings::PARAMETERS_BREATHE	呼吸
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	套印偏移
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	坡度响应
+Parameters.strings::PARAMETERS_DEPTH_BEAT	碰撞
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	连锁
+Parameters.strings::PARAMETERS_HUE_SHIFT	色相偏移
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	深度拉伸
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	扫描线宽度
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	环间距
+Parameters.strings::PARAMETERS_DYE_FLOW	染料流动
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	线宽
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	填缝辉光
+Parameters.strings::PARAMETERS_MODE	模式
+Parameters.strings::PARAMETERS_RING_WIDTH	圆环宽度
+Parameters.strings::PARAMETERS_DEPTH	深度
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	笔触长度
+Parameters.strings::PARAMETERS_GROUP_OPENING	开口
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	排线对比度
+Parameters.strings::PARAMETERS_BRUSH_SIZE	画笔大小
+Parameters.strings::PARAMETERS_CENTER_LIGHT	中心光
+Parameters.strings::PARAMETERS_BLOB_RADIUS	液滴半径
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	激光宽度
+Parameters.strings::PARAMETERS_DEPTH_CURL	卷曲
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	扫描余迹
+Parameters.strings::PARAMETERS_ERUPTION	喷发
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	颜色频率
+Parameters.strings::PARAMETERS_VEL_TRAILS	速度拖尾
+Parameters.strings::PARAMETERS_GROUP_OPACITY	不透明度
+Parameters.strings::PARAMETERS_SQUARE	正方形
+Parameters.strings::PARAMETERS_DEPTH_GLINT	闪光
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	点缀饱和度
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	笔宽
+Parameters.strings::PARAMETERS_TEXTURE_WARP	纹理扭曲
+Parameters.strings::PARAMETERS_ACCENT_HUE	点缀色相
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	波动范围
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	螺旋数
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	颜色量
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	光泽
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	背景线条
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	条纹 / 暗角
+Parameters.strings::PARAMETERS_EXPONENT	指数
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	抖动速度
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	颜色循环速度
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	反射缩放
+Parameters.strings::PARAMETERS_RINGS	圆环组
+Parameters.strings::PARAMETERS_GROUP_BLOOM	泛光
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	衰减
+Parameters.strings::PARAMETERS_LAYER_ALPHA	图层 Alpha
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	雨滴大小
+Parameters.strings::PARAMETERS_NODE_ORBIT	节点轨道
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	热度
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	高光增强
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	水体亮度
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	铅条宽度
+Parameters.strings::PARAMETERS_CORE_BIAS	中心偏重
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2 强度
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	珍珠白
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	开口高度
+Parameters.strings::PARAMETERS_SEQUENCE	序列
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	细胞缩放
+Parameters.strings::PARAMETERS_PALETTE	调色板
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	颜色阶数
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	深度电荷
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	饱和度
+Parameters.strings::PARAMETERS_KALEIDO	万花筒
+Parameters.strings::PARAMETERS_SPEED	速度
+Parameters.strings::PARAMETERS_CURVE	曲线
+Parameters.strings::PARAMETERS_SHAPE_GAIN	形状增强
+Parameters.strings::PARAMETERS_NODE_SIZE	节点大小
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	拖尾辉光
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	对比度
+Parameters.strings::PARAMETERS_GRAVITY	重力
+Parameters.strings::PARAMETERS_HORIZONTAL	水平
+Parameters.strings::PARAMETERS_ITERATIONS	迭代次数
+Parameters.strings::PARAMETERS_LINE_WIDTH	线宽
+Parameters.strings::PARAMETERS_BREAKUP	破碎
+Parameters.strings::PARAMETERS_COLOR_BOOST	颜色增强
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	丝带数量
+Parameters.strings::PARAMETERS_INTENSITY	强度
+Parameters.strings::PARAMETERS_CYCLE_SPEED	循环速度
+Parameters.strings::PARAMETERS_RAINBOW	彩虹
+Parameters.strings::PARAMETERS_PULSE	脉冲
+Parameters.strings::PARAMETERS_GROUP_SHAPE	形状
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	结构
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	织物亮度
+Parameters.strings::PARAMETERS_WALL_THICKNESS	墙壁厚度
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	风吹摇曳
+Parameters.strings::PARAMETERS_BANDS	条带
+Parameters.strings::PARAMETERS_WIDTH	宽度
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	手抖
+Parameters.strings::PARAMETERS_DEPTH_FLOW	流动
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	扫描路径
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	光幕数量
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	嗡鸣
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	激光色相
+Parameters.strings::PARAMETERS_ROTATE_Y	旋转 Y
+Parameters.strings::PARAMETERS_PETALS	花瓣
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	彩虹扩散
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	色相 A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	背景亮度
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	热成像
+Parameters.strings::PARAMETERS_PAN_BASE	基础平移
+Parameters.strings::PARAMETERS_WARP_AMOUNT	扭曲量
+Parameters.strings::PARAMETERS_WAVE_SPEED	波动速度
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	扫描线
+Parameters.strings::PARAMETERS_OVERSCAN	过扫描
+Parameters.strings::PARAMETERS_WARP_SCALE	扭曲缩放
+Parameters.strings::PARAMETERS_FOV	视野
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	深度曲线
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	点亮灯管
+Parameters.strings::PARAMETERS_INK_TRAILS	墨迹拖尾
+Parameters.strings::PARAMETERS_ROUGHNESS	粗糙度
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	波峰锐度
+Parameters.strings::PARAMETERS_Z_SPEED	Z 速度
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	光束宽度
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	烟雾柔和度
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	绿 / 紫
+Parameters.strings::PARAMETERS_SCALE	缩放
+Parameters.strings::PARAMETERS_COLOR_CYCLE	颜色循环
+Parameters.strings::PARAMETERS_GAMMA	伽马
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	万花筒平滑
+Parameters.strings::PARAMETERS_GROUP_BORDER	边框
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	群体规模
+Parameters.strings::PARAMETERS_GROUP_DRAW	绘制
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	蓝光
+Parameters.strings::PARAMETERS_GROUP_TOUCH	触控
+Parameters.strings::PARAMETERS_REPEAT	重复
+Parameters.strings::PARAMETERS_ROTATE_BASE	基础旋转
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	褶皱深度
+Parameters.strings::PARAMETERS_GROUP_LIGHT	光线
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	外壳亮度
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	深度扭曲
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	材质
+Parameters.strings::PARAMETERS_LIGHT_MODE	浅色模式
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	余烬辉光
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	滑落速度
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	颗粒
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	变换
+Parameters.strings::PARAMETERS_RADIUS	半径
+Parameters.strings::PARAMETERS_TWIST	扭转
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	列数
+Parameters.strings::PARAMETERS_DEPTH_TWIST	扭转
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	火花迸发
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	合唱
+Parameters.strings::PARAMETERS_WIGGLE	抖动
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	排线间距
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	圆环宽度
+Parameters.strings::PARAMETERS_HUE_SPEED	色相速度
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	折射
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	边缘阻挡
+Parameters.strings::PARAMETERS_FILL_OPACITY	填充不透明度
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	清漆光泽
+Parameters.strings::PARAMETERS_AMPLITUDE	振幅
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	撕裂位移
+Parameters.strings::PARAMETERS_THICKNESS	厚度
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	调色板来源
+Parameters.strings::PARAMETERS_EMBERS	余烬
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	呼吸
+Parameters.strings::PARAMETERS_GROUP_LOOK	外观
+Parameters.strings::PARAMETERS_COLOR_FLOW	颜色流动
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	条纹对比度
+Parameters.strings::PARAMETERS_VIEW_X	视角 X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	分叉
+Parameters.strings::PARAMETERS_BACKGROUND	背景
+Parameters.strings::PARAMETERS_ALPHA	Alpha
+Parameters.strings::PARAMETERS_PIE_FILL	扇形填充
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	纹理流动
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	网点间距
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	墨线粗细
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	纹理对比度
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	光源高度
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	色调带宽
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	墨色
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	形状碰撞
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	表面起伏
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	抖动频率
+Parameters.strings::PARAMETERS_GROUP_POST	后期处理
+Parameters.strings::PARAMETERS_FADE	淡出
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	绿光
+Parameters.strings::PARAMETERS_MELT	熔化
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	连线距离
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	折叠平滑
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	褶皱数量
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	透镜强度
+Parameters.strings::PARAMETERS_LIGHT	光线
+Parameters.strings::PARAMETERS_SHAPE_BIAS	形状偏重
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	雷击范围
+Parameters.strings::PARAMETERS_SHARPNESS	锐度
+Parameters.strings::PARAMETERS_CORONA	光冠
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	深度弯曲
+Parameters.strings::PARAMETERS_BRANCHES	分支
+Parameters.strings::PARAMETERS_ROT_Y_BASE	基础旋转 Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	星云缩放
+Parameters.strings::PARAMETERS_STRIPES_VIG	条纹/暗角
+Parameters.strings::PARAMETERS_DEPTH_HUE	色相
+Parameters.strings::PARAMETERS_FLOW	流动
+Parameters.strings::PARAMETERS_HUE_AMOUNT	色相量
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	镜面高光
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	应用到所有视频
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	闪耀
+Parameters.strings::PARAMETERS_MOTION	运动
+Parameters.strings::PARAMETERS_SIZE	大小
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	缎带宽度
+Parameters.strings::PARAMETERS_LAYERS	图层
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	压力迭代
+Parameters.strings::PARAMETERS_SCALE_GROWTH	缩放增长
+Parameters.strings::PARAMETERS_LIQUIFY	液化
+Parameters.strings::PARAMETERS_WARP_SPEED	扭曲速度
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	墨色调
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	纹理缩放
+Parameters.strings::PARAMETERS_GROUP_MOTION	运动
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	分支扩散
+Parameters.strings::PARAMETERS_COLOR_DETAIL	颜色细节
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	故障频率
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	亮度
+Parameters.strings::PARAMETERS_DEPTH_DECAY	回响衰减
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	背景不透明度
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	星光
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	透光率
+Parameters.strings::PARAMETERS_GROUP_GLOW	辉光
+Parameters.strings::PARAMETERS_WARP_AMT	扭曲量
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	光点数量
+Parameters.strings::PARAMETERS_ROT_X_BASE	基础旋转 X
+Parameters.strings::PARAMETERS_STYLE	样式
+Parameters.strings::PARAMETERS_PALETTE_VAL	调色板明度
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	火焰高度
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	扩散范围
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	着色强度
+Parameters.strings::PARAMETERS_FOCAL	焦距
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Alpha 柔化
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	波峰颜色
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	细胞半径
+Parameters.strings::PARAMETERS_SPIN	旋转
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	闪烁
+Parameters.strings::PARAMETERS_CURL	卷曲
+Parameters.strings::PARAMETERS_ORBIT	轨道
+Parameters.strings::PARAMETERS_COVERAGE	覆盖率
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	顺着笔触
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	笔触细节
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	分形缩放
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	层间距
+Parameters.strings::PARAMETERS_SPARK	火花
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	等深线数量
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	停留
+Parameters.strings::PARAMETERS_HUE	色相
+Parameters.strings::PARAMETERS_DEPTH_GLOW	辉光
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	天空闪光
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	光点色相
+Parameters.strings::PARAMETERS_FALLOFF	衰减
+Parameters.strings::PARAMETERS_GROUP_NOISE	噪声
+Parameters.strings::PARAMETERS_BORDER	边框
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	行数
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	深度响应
+Parameters.strings::PARAMETERS_TORUS_TUBE	圆环体管径
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	萤光强度
+Parameters.strings::PARAMETERS_VIEW_Z	视角 Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin 模式
+Parameters.strings::PARAMETERS_SHAPE	形状
+Parameters.strings::PARAMETERS_TURBULENCE	湍流
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	扫描角度
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	碎裂
+Parameters.strings::PARAMETERS_WAVE_DEPTH	波浪深度
+Parameters.strings::PARAMETERS_BLOB_SPREAD	液滴扩散
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	波普对比度
+Parameters.strings::PARAMETERS_OPEN	打开
+Parameters.strings::PARAMETERS_WAVE	波浪
+Parameters.strings::PARAMETERS_CLEAR	清除
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	隧道
+Parameters.strings::PARAMETERS_ROUNDNESS	圆润度
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	颜色循环
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	雷击频率
+Parameters.strings::PARAMETERS_ROTATE_SPEED	旋转速度
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	网屏旋转
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	波动强度
+Parameters.strings::PARAMETERS_GLOW	辉光
+Parameters.strings::PARAMETERS_INK	墨水
+Parameters.strings::PARAMETERS_GROUP_BLOB	液滴
+Parameters.strings::PARAMETERS_PALETTE_SAT	调色板饱和度
+Parameters.strings::PARAMETERS_EMOJI	表情符号
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	投影
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	填缝宽度
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	圆环数量
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	水波折射
+Parameters.strings::PARAMETERS_PHASE_R	红色相位
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	旋转
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	棱镜缩放
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	纹理旋转
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	聚焦边缘
+Parameters.strings::PARAMETERS_WOBBLE	摇摆
+Parameters.strings::PARAMETERS_LINES	线条
+Parameters.strings::PARAMETERS_COMPLEXITY	复杂度
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	拖尾长度
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	锤纹缩放
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	光照强度
+Parameters.strings::PARAMETERS_FOLD_OFFSET	折叠偏移
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	照明
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	温度
+Parameters.strings::PARAMETERS_ECHO	回响
+Parameters.strings::PARAMETERS_INK_BRIGHT	墨水亮度
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	等高线密度
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	光线 1
+Parameters.strings::PARAMETERS_LIGHTNESS	明度
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	玻璃片缩放
+Parameters.strings::PARAMETERS_TORUS_RADIUS	圆环体半径
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	虹彩
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	颜料混合
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	深度折射
+Parameters.strings::PARAMETERS_DARKNESS	暗度
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	网格间距
+Parameters.strings::PARAMETERS_RATE	速率
+Parameters.strings::PARAMETERS_BEND	弯曲
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	颜色移动
+Parameters.strings::PARAMETERS_DEPTH_LINGER	余晖
+Parameters.strings::PARAMETERS_FOLD	折叠
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	闪烁
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	星云亮度
+Parameters.strings::PARAMETERS_GROUP_LIQUID	液体
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	纹理
+Parameters.strings::PARAMETERS_SMOKE_SCALE	烟雾缩放
+Parameters.strings::PARAMETERS_TINT	着色
+Parameters.strings::PARAMETERS_FILL_COLOR	填充颜色
+Parameters.strings::PARAMETERS_EVOLVE	演变
+Parameters.strings::PARAMETERS_COLOR_SPEED	颜色速度
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1 强度
+Parameters.strings::PARAMETERS_COLOR_SHIFT	颜色偏移
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	扫描线数量
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	锯齿度
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	光迹长度
+Parameters.strings::PARAMETERS_FILL_AMOUNT	填充量
+Parameters.strings::PARAMETERS_ROTATION	旋转
+Parameters.strings::PARAMETERS_ZOOM	缩放
+Parameters.strings::PARAMETERS_BACK_Z	后壁 Z
+Parameters.strings::PARAMETERS_DROP	下落
+Parameters.strings::PARAMETERS_DARK_MODE	深色模式
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	色相摆动
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	星星大小
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	灯管粗细
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	色彩增强
+Parameters.strings::PARAMETERS_POS_X	位置 X
+Parameters.strings::PARAMETERS_BLOB_SIZE	液滴大小
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	色带填充
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	滴落角度
+Parameters.strings::PARAMETERS_BLOB_COUNT	液滴数量
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	连线脉冲
+Parameters.strings::PARAMETERS_TRANSLUCENCY	半透明度
+Parameters.strings::PARAMETERS_FREQUENCY	频率
+Parameters.strings::PARAMETERS_MORPH	形态渐变
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	分形
+Parameters.strings::PARAMETERS_SHINE	光亮
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	头部光晕
+Parameters.strings::PARAMETERS_AMOEBAS	变形虫
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	融化阈值
+Parameters.strings::PARAMETERS_DEPTH_FUEL	燃料
+Parameters.strings::PARAMETERS_VERTICAL	垂直
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	切面缩放
+Parameters.strings::PARAMETERS_SATURATION	饱和度
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	深度范围
+Parameters.strings::PARAMETERS_GROUP_FILL	填充
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	列错乱
+Parameters.strings::PARAMETERS_FORCE	力度
+Parameters.strings::PARAMETERS_CELL_SIZE	单元大小
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	水纹缩放
+Parameters.strings::PARAMETERS_GROUP_FLARE	耀斑
+Parameters.strings::PARAMETERS_MOVE	移动
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	气体颜色
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	滴落长度
+Parameters.strings::PARAMETERS_GROUP_ROTATION	旋转
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	色块大小
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	涟漪
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	交叉波
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	点密度
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	流光数量
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	几何
+Parameters.strings::PARAMETERS_BREATHE_SPEED	呼吸速度
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	轨道角度
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	星星数量
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	控制
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	信号
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	萤火色相
+Parameters.strings::PARAMETERS_ANIM_SPEED	动画速度
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	轮廓辉光
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	着色色相
+Parameters.strings::PARAMETERS_GROUP_VIEW	视角
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	湍流
+Parameters.strings::PARAMETERS_DRIFT	漂移
+Parameters.strings::PARAMETERS_PHASE_G	绿色相位
+Parameters.strings::PARAMETERS_WANDER	游移
+Parameters.strings::PARAMETERS_STRANDS	串数
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	边缘辉光
+Parameters.strings::PARAMETERS_WARP	扭曲
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	输出亮度
+Parameters.strings::PARAMETERS_OPACITY	不透明度
+Parameters.strings::PARAMETERS_RIPPLE	涟漪
+Parameters.strings::PARAMETERS_AMBIENT	环境光
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	布局
+Parameters.strings::PARAMETERS_DOT_RADIUS	圆点半径
+Parameters.strings::PARAMETERS_SPACING	间距
+Parameters.strings::PARAMETERS_PIXEL_COUNT	像素数量
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	反向速度
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	输出
+Parameters.strings::PARAMETERS_GROUP_PLASMA	等离子体
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	闪电色相
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	玻璃雾气
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	鲜艳度
+Parameters.strings::PARAMETERS_OCTAVES	倍频层数
+Parameters.strings::PARAMETERS_CONTRAST	对比度
+Parameters.strings::PARAMETERS_DENSITY	密度
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	星星密度
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	拾取颜色
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	彗尾长度
+Parameters.strings::PARAMETERS_VARIATION	变化
+Parameters.strings::PARAMETERS_SCROLL	滚动
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	路径
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	脉络宽度
+Parameters.strings::PARAMETERS_DEPTH_POLISH	抛光度
+Parameters.strings::PARAMETERS_GROUP_RINGS	圆环组
+Parameters.strings::PARAMETERS_TIME_SPEED	时间速度
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	丝带宽度
+Parameters.strings::PARAMETERS_GROUP_WARP	扭曲
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	色相 B
+Parameters.strings::PARAMETERS_BAND_PUSH	条带推力
+Parameters.strings::PARAMETERS_BORDER_OPACITY	边框不透明度
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	计曲线
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	要覆盖它，还是另存为新副本？
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	从一个场景交叉淡入下一个
+Play.strings::PLAY_VIDEO_SECTION_TITLE	视频
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	未找到摄像头。请连接摄像头，然后轻点刷新。
+Play.strings::PLAY_ALL	全部
+Play.strings::TV_AIRPLAY_PICKER_HELP	选择投影仪、电视或 Apple TV 即可自动连接。找不到？请使用控制中心的“屏幕镜像”。
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	打开控制中心
+Play.strings::TV_UPLOAD_MISSING_FILE	录制文件缺失。
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	注入强度
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	如有需要，将从 iCloud 下载。请保持此页面打开，或轻点“取消”。
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	降低码率并增加发送余量，让播放更稳定。
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	用形状遮罩背景视觉内容：同一画面连续覆盖所有形状。
+Play.strings::SKETCH_ONION_SKIN_OPACITY	洋葱皮不透明度
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	连接
+Play.strings::SKETCH_ERASER	橡皮擦
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	无法连接电视。请确保两台设备连接同一 Wi-Fi，且电视 App 已打开。
+Play.strings::SKETCH_ALIGN_HELP_BODY	拖动照片四角，直到白色 16:9 矩形与投影重合。双指缩放并平移可进行更精细的调整。
+Play.strings::TV_WIRELESS_CAST_TITLE	无线连接
+Play.strings::TV_LAZY_LINK_TITLE	通过 Lazy Lighting Link 连接
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — 正在监听…
+Play.strings::TV_PAIR_REJECTED_FORMAT	电视拒绝了身份验证（%1$d）。
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d帧
+Play.strings::PLAY_DRAW_EFFECTS	绘制效果
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	选择哪些效果在输入裁剪前应用，哪些在裁剪后应用。
+Play.strings::SKETCH_DRAW_IN	绘制区域
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	绘制色相
+Play.strings::FX_NAME_ZOOM	缩放
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	奇偶规则
+Play.strings::PLAY_SHADERS	着色器
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	更新于：%@
+Play.strings::PLAY_BANK_HEADING	控制组
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	电视
+Play.strings::Add your first effect	添加首个效果
+Play.strings::SHADER_PARAM_SPEED	速度
+Play.strings::PARAM_MIDI_ALL_CHANNELS	接收所有 MIDI 通道
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	从列表中选择设备
+Play.strings::TV_NO_PROJECTORS_FOUND	未找到投影仪
+Play.strings::PARAM_INFO_SET_BPM	设置 BPM
+Play.strings::PLAY_SAVE_CANCEL	取消
+Play.strings::PLAY_FX_PRE_CROP	裁剪前
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	效果会叠加在视觉内容上。\n试试万花筒或平铺。
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	请在“设置”中允许 Lazy Lighting 访问本地网络，以便找到你的电视。
+Play.strings::PLAY_FULL_SCREEN	全屏
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	恢复
+Play.strings::PLAY_RECORD_DURATION	时长
+Play.strings::PLAY_PROJECTOR_LATER_HINT	如果想稍后设置投影仪，可以在这里进行。
+Play.strings::PLAY_RECORD_TITLE	录制
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	取消
+Play.strings::PLAY_DRAW	绘制
+Play.strings::PLAY_PREVIEW_EMPTY	添加视觉内容以开始
+Play.strings::PLAY_VISIBILITY	可见性
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	在支持 Android TV 或 Google TV 的投影仪上下载 Lazy Lighting Link App。
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	将此视觉内容的设置、裁剪和效果恢复为默认值。
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	在顶部栏的设置图标旁显示项目名称。
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	分配 MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	移动硬件控件以自动分配，或输入其 CC 编号。
+Play.strings::TV_CAST_WIFI_HINT	请确保 Lazy Lighting Link 和你的设备连接同一 Wi-Fi。
+Play.strings::PARAM_AUDIO_VOLUME	音量
+Play.strings::PLAY_SAVE_SAVE_NEW	另存为新项目
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	已连接电视
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	背光
+Play.strings::SKETCH_REGION_OUTSIDE	形状外
+Play.strings::SHADER_PARAM_DIAGONAL	对角线
+Play.strings::PLAY_VIDEO	视频
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	无法读取已保存的原始图像。
+Play.strings::PARAM_MIDI_LEARN	学习
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	视觉内容：%d
+Play.strings::SHADER_PARAM_OVERSCAN	过扫描
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	输出
+Play.strings::SHADER_PARAM_ENABLED	已启用
+Play.strings::PARAM_MIDI_MORE_INFO	更多信息
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	无法将原始图像转换为数据。
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	添加参数
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	在 Lazy Lighting Link App 中打开“Playback”，并确保两台设备连接同一 Wi-Fi。
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	在裁剪视图中显示形状轮廓
+Play.strings::PLAY_VIDEO_APPLY_ALL	应用到所有视频
+Play.strings::TV_SCANNER_MANUAL_ENTRY	输入 IP 地址
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	选择投影仪
+Play.strings::PLAY_RECORD_START	开始
+Play.strings::PLAY_BALL_DROP_CIRCLE	圆形
+Play.strings::PLAY_SAVE_OVERWRITE	覆盖
+Play.strings::TV_PLAYBACK_AVAILABLE	可以播放
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	较低数值可减轻渲染负载，有助于避免掉帧。
+Play.strings::PARAM_INFO_VALUE_BODY	滑块设置参数的基础值。分配调制源后，参数由该来源自动控制，范围滑块则设置起始值和结束值。将一个手柄拖过另一个可反转响应方向：范围越窄，变化越细微；范围越宽，变化越强烈。
+Play.strings::SHADER_PARAM_CENTER_X	中心 X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	喷笔
+Play.strings::SKETCH_STROKE_SMOOTHING	笔画平滑
+Play.strings::PLAY_DRAG_TO_DRAW	拖动绘制
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	边缘宽度
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	连接投影仪或外接显示器，即可查看实时输出统计。
+Play.strings::PLAY_MASK_NO_SHAPES	添加映射形状，即可开始使用遮罩或镂空。
+Play.strings::PLAY_FIRST_EFFECT_TITLE	添加首个效果
+Play.strings::PLAY_SAVE_OK	好
+Play.strings::SKETCH_BRUSH_SPRAY	喷笔
+Play.strings::PARAM_PREVIEW_RESIZE	调整预览大小
+Play.strings::PLAY_LIQUID_DRAW_SIZE	大小
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	不可用
+Play.strings::PLAY_EDIT_MAPPING	编辑映射
+Play.strings::TV_MANUAL_ENTRY	手动
+Play.strings::PLAY_LOAD	载入
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	效果
+Play.strings::TV_STOP_WIRELESS_CAST	停止无线投屏
+Play.strings::SKETCH_UPDATED_JUST_NOW	刚刚
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	遮罩形状重叠时，“奇偶规则”会镂空重叠区域，“合并”则保留填充。
+Play.strings::SHADER_PARAM_AMOUNT	强度
+Play.strings::PLAY_VISUAL_UNASSIGNED	未关联形状
+Play.strings::FX_NAME_FISHEYE	鱼眼
+Play.strings::TV_COULD_NOT_CONNECT	连接失败
+Play.strings::PLAY_HIDE	隐藏
+Play.strings::TV_CONNECT_MANUALLY	手动连接
+Play.strings::TV_PLAYBACK_PICKER_TITLE	发送到电视
+Play.strings::PLAY_VIDEO_PAUSE	暂停
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	余辉强度
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	黏度
+Play.strings::PLAY_RESET_VISUAL	重置视觉内容
+Play.strings::TV_MANUAL_IP_MESSAGE	输入电视上“手动连接”下方显示的 IP 地址。
+Play.strings::PLAY_UNHIDE_VISUAL	显示视觉内容
+Play.strings::TV_AIRPLAY_BODY	打开控制中心，轻点“屏幕镜像”，再选择 Apple TV 或 AirPlay 显示设备。Lazy Lighting 会自动检测屏幕，并将投影画面发送过去。
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	当前帧已保存到照片。
+Play.strings::PLAY_PRESET_DELETE	删除预设
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	已存映射
+Play.strings::PLAY_FIRST_VISUAL_TITLE	添加第一个视觉内容\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	此投影仪不支持 %@。检测到的刷新率：%@。
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	重试
+Play.strings::PLAY_SCENE_TRANSITION	转场
+Play.strings::PLAY_VISUAL_COVERED	被其他视觉内容遮挡
+Play.strings::PLAY_PERFORMANCE_MODE	性能
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	轻点添加首个视觉内容
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay 可能出现延迟和画质下降。请尽量使用 HDMI。
+Play.strings::PLAY_SCENE_COLOR	场景颜色
+Play.strings::SKETCH_SHOW_WARPED_VIEW	显示变形视图
+Play.strings::FX_NAME_KALEIDOSCOPE	万花筒
+Play.strings::PLAY_SETTINGS_TITLE	播放设置
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	滚动调整或效果面板时，仅隐藏视觉内容列表。
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	将播放头移到离片段边缘更远的位置。
+Play.strings::SKETCH_CLOSE_TITLE	关闭此草图？
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	保存
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	正在渲染 %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	下移一层
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	我们会让投影仪显示白色画面并打开相机。随后可拖动照片四角进行对齐，再逐帧绘制。
+Play.strings::SKETCH_DEVICE_PHOTO	设备照片
+Play.strings::FX_NAME_VINTAGE	复古
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	导入音频文件
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	辉光强度
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — 未分配
+Play.strings::PLAY_SCENE_TITLE_FORMAT	场景 %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	请在“设置”中允许访问照片，以存储导出的视频。
+Play.strings::TV_HAVING_ISSUES	找不到投影仪？
+Play.strings::PLAY_EXPORT_SEND_TO_TV	发送到电视
+Play.strings::PARAM_INFO_FACE_TITLE	面部跟踪
+Play.strings::PLAY_SCENES_INFO_BODY	场景会完整记录视觉内容，包括每项分配、效果和设置。为演出的各个环节创建场景，例如暖场、高潮或氛围段落，表演时轻点即可切换，投影形状的位置保持不变。更改始终保存到当前场景。
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	输入要分配的硬件控件的 CC 编号。
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	余辉消退
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	导出前请至少添加一个场景。
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	无法在此分割
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	随音乐编排场景
+Play.strings::TV_RECOMMENDED_BADGE	推荐
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	将投影区域与内侧矩形对齐。周围的留白会被保留。
+Play.strings::SKETCH_BRUSH_SIZE	画笔大小
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	本地网络访问已关闭
+Play.strings::PLAY_TRANSITION_DISSOLVE	溶解
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	伽马
+Play.strings::PLAY_INVERSE_MASK	反向遮罩
+Play.strings::TV_PROJECTORS_SECTION	可用投影仪
+Play.strings::PLAY_TIMELINE_MUSIC	音乐
+Play.strings::TV_MANUAL_SCAN_QR	扫描 QR 码
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	选择摄像头
+Play.strings::PLAY_CUTOUT	镂空
+Play.strings::PLAY_HIDE_ON_PAUSE	暂停时隐藏
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	静音导入的视频
+Play.strings::PLAY_ABOUT_MASKS	关于遮罩
+Play.strings::PLAY_FADE	淡出
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	选择时长，然后开始录制
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	重置视觉内容？
+Play.strings::TV_VIEW_CONNECTION_GUIDE	查看连接指南
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	边缘色相
+Play.strings::TV_PAIR_INVALID_RESPONSE	电视返回了无效的身份验证响应。
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	滚动时保持顶部栏和视觉内容列表可见。
+Play.strings::PLAY_NONE	清除
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	发送失败
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	上移一层
+Play.strings::TV_CAST_REJECTED	电视拒绝了连接。请重试。
+Play.strings::PLAY_CROP_UNIFORM	等比
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	现在可以关闭此 App，画面会继续在电视上播放。
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	手动输入
+Play.strings::PLAY_TUT_TAP_SHAPES	轻点形状以应用视觉内容
+Play.strings::PARAM_INFO_FACE_BODY	通过摄像头，用头部动作控制参数：X 和 Y 跟随面部位置，旋转跟随头部倾斜。请先在声音响应菜单中启用跟踪。
+Play.strings::PLAY_IMPORT_IMAGE	导入图像
+Play.strings::TV_CAST_BUFFER_SECTION	投屏缓冲
+Play.strings::PLAY_DELETE	删除
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	无法载入照片
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	请允许访问照片，以存储导出的视频。
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	滚动调整面板时，隐藏顶部栏和视觉内容列表。
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	高光锐度
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - 视觉内容：%2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	通用设置
+Play.strings::TV_PLAYBACK_SENDING	正在发送到 %@…
+Play.strings::PLAY_REMOTE_VIDEO	远程视频
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	用硬件旋钮或推子控制此参数。打开 MIDI，选择学习后移动控件，或手动输入其 CC 编号。参数分配会接收所有 MIDI 通道上的该 CC 编号。请在声音响应菜单中连接控制器。
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	无法载入该照片。已切换回圆形。
+Play.strings::PLAY_IMPORT_VIDEO	导入视频
+Play.strings::PLAY_FULLSCREEN	全屏
+Play.strings::PARAM_INFO_AUDIO_BODY	通过麦克风，让视觉内容随音乐变化。低频、中频和高频分别跟随不同频段：低频响应底鼓，高频响应踩镲；音量则跟随整体响度。轻点一个来源进行分配，再调整范围来控制反应强度。提示：将低频分配给大小或亮度参数，即可获得经典的节拍脉动效果。
+Play.strings::TV_UPLOAD_UNAVAILABLE	所选电视已不可用。
+Play.strings::PLAY_SEND_TO_BACK	移至底层
+Play.strings::PLAY_VIDEO_PLAY	播放
+Play.strings::PARAM_MIDI_ASSIGN	分配
+Play.strings::PLAY_SOLID_COLOR_MASK	纯色遮罩
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	需要访问照片
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	形状：%d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	切换到实时投屏
+Play.strings::SHADER_PARAM_SLICES	分片
+Play.strings::PARAM_BODY_NUMBER_FORMAT	身体 %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	湍流
+Play.strings::PLAY_TAP_TO_ADD_FX	轻点添加效果
+Play.strings::TV_CAST_BUSY	另一台设备正在向这台电视投屏。请先停止该投屏，然后重试。
+Play.strings::SKETCH_REGION_INSIDE	形状内
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	无法准备上传。
+Play.strings::PLAY_MASK_EDUCATION_BODY	遮罩仅在所选形状内显示视觉内容。镂空则从视觉内容中移除所选形状。
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	第 %1$d 帧
+Play.strings::PARAM_INFO_VALUE_TITLE	数值与范围
+Play.strings::PLAY_RECORD_CLOSE	关闭
+Play.strings::SKETCH_FRAME_SAVE_FAILED	无法保存当前帧。
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	循环速度
+Play.strings::PLAY_LEARN_MORE	了解更多
+Play.strings::PLAY_SAVE_UPDATED_DATE	更新于 
+Play.strings::PARAM_INFO_HAND_TITLE	手部跟踪
+Play.strings::PLAY_BALL_DROP_GRAVITY	重力
+Play.strings::PLAY_REORDER_INPUT	调整输入顺序
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	已存在
+Play.strings::PLAY_SAVE_SAVED	已保存
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	正在添加音频…
+Play.strings::PLAY_VISUAL_HIDDEN	视觉内容已隐藏
+Play.strings::SHADER_PARAM_CENTER_Y	中心 Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	无法载入视觉内容
+Play.strings::PLAY_EDIT_CROP	编辑裁剪
+Play.strings::PLAY_VISUALS_SEE_ALL	查看全部
+Play.strings::PLAY_FX_CROP_INFO_TITLE	效果与裁剪
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	音符 %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	弹跳
+Play.strings::PLAY_FIRST_EFFECT_BODY	效果会叠加在视觉内容上。\n试试万花筒或平铺。
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	将手机尽量靠近投影仪镜头。
+Play.strings::PLAY_PLAYBACK_DIRECTION	方向
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	直接切换至下一个场景
+Play.strings::TV_CONNECTING	正在连接…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	在播放顶部显示小型实时 FPS 指示器。
+Play.strings::PLAY_NEON	霓虹
+Play.strings::SKETCH_CAPTURE_STEP_AIM	将投影仪朝向你想描摹的表面。
+Play.strings::PLAY_ABOUT_EFFECTS	关于效果
+Play.strings::PLAY_SAVE_UPDATED	已更新
+Play.strings::TV_PAIR_PIN_TITLE	输入电视 PIN 码
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	旋转
+Play.strings::PARAM_INFO_MOD_BODY	LFO 以循环波形让参数值上下变化，无需输入。同步 LFO 跟随全局 BPM。包络则每次触发时完成一次上升和下降。两者各有四个，可在声音响应菜单中设置速度和形状。一个 LFO 可以同时控制多个参数。
+Play.strings::PLAY_OUTPUT_RESOLUTION	分辨率
+Play.strings::TV_AIRPLAY_NOTE	AirPlay 的延迟高于 Lazy Lighting Link。现场表演建议使用 Lazy Lighting Link。
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	轻点“屏幕镜像”
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	中等缓冲，适合本地投屏的默认选择。
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	团块强度
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	滚动时
+Play.strings::SKETCH_ALIGN_HELP_TITLE	对齐画框。
+Play.strings::PLAY_MASK_INFO_MASK_BODY	视觉内容仅显示在所选形状上。
+Play.strings::PLAY_PLAYBACK_REPEAT	重复
+Play.strings::PLAY_SAVE_FAILED	保存失败
+Play.strings::PLAY_SCENE_OPEN	打开
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	在适配中显示最近选择的非矩形形状。
+Play.strings::SKETCH_REGION_INVERSE	反向
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	小缓冲，延迟最低，但需要更稳定的 Wi-Fi。
+Play.strings::PLAY_DELETE_NAME_FORMAT	删除“%@”？
+Play.strings::SKETCH_REGION_EVERYWHERE	整个画布
+Play.strings::PLAY_PLAYBACK_ONCE	一次
+Play.strings::TV_READ_CONNECTION_GUIDE	查看连接指南
+Play.strings::PARAM_INFO_MOD_TITLE	LFO 与包络
+Play.strings::Adjust audio to new scene length	按新的场景时长调整音频
+Play.strings::PLAY_INVERTED_LAYER_ORDER	反转图层顺序
+Play.strings::SKETCH_NAME_PLACEHOLDER	草图名称
+Play.strings::PLAY_CUTOUT_APPLIED	已应用镂空
+Play.strings::TV_MANUAL_PROJECTOR_NAME	手动添加的投影仪
+Play.strings::PLAY_FX_POST_CROP	裁剪后
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	打开设置
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	关闭导入到播放中的视频声音。
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	场景之间淡出至黑屏
+Play.strings::PLAY_VIDEO_RESTART	重新开始
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	恢复全部预设？
+Play.strings::SKETCH_DELETE_MESSAGE	其中的所有帧都会被删除。此操作无法撤销。
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	尚无深度。请在映射中通过选项添加。
+Play.strings::SKETCH_SMOOTH_STROKES	平滑
+Play.strings::PLAY_LOAD_REPLACE_WARNING	这将替换当前映射。
+Play.strings::TV_SCANNER_CONNECTING	正在连接…
+Play.strings::PLAY_SCENES_INFO_TITLE	场景
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	暂无已存映射
+Play.strings::SKETCH_RENAME_TITLE	重命名草图
+Play.strings::PLAY_REPLACE_VISUAL	替换视觉内容
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	输入电视 App 中“Manual Connection”下方显示的 IP 地址。
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	控制投影仪的实时渲染。较高设置可能耗费更多电量。
+Play.strings::TV_CAST_PROFILE_SMOOTH	平滑
+Play.strings::PLAY_BALL_DROP_RESET	重置
+Play.strings::PLAY_LIQUID_DRAW_DRAW	绘制
+Play.strings::PLAY_PRESET_UPDATE	更新预设
+Play.strings::TV_CONNECT_WITH_CABLE	改用线缆连接
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	包络 %1$d
+Play.strings::PARAM_INFO_SET_UP	设置跟踪
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	平移
+Play.strings::PLAY_PLAYBACK_LOOP	循环
+Play.strings::PLAY_EDITOR_SECTION_TITLE	编辑器
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	主画面消退
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	无
+Play.strings::PLAY_VISUAL_COVERED_ACTION	被其他视觉内容遮挡 — 轻点向前移动
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	绘制 %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	均衡
+Play.strings::PLAY_HIDE_VISUAL	隐藏视觉内容
+Play.strings::PLAY_PRESETS_RESTORE_ALL	恢复全部预设
+Play.strings::TV_CAST_SEARCHING_DETAIL	请确保投影仪停留在“Live Cast”标签页，并连接同一 Wi-Fi。
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	相机不可用
+Play.strings::FX_NAME_BLUR	模糊
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	上传图像
+Play.strings::PLAY_ADD_SHAPES_HINT	添加形状
+Play.strings::PLAY_SAVE_SAVE_MAPPING	保存映射
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	统一控制播放、重新开始和旋转。
+Play.strings::SHADER_PARAM_BLUR	模糊
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — 已超时
+Play.strings::TV_PAIR_PIN_MESSAGE	输入电视上显示的四位 PIN 码。
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	“发送到电视”通过 Wi-Fi 与支持 Android TV 或 Google TV 的投影仪上的 Lazy Lighting Link App 配合使用。你也可以轻点“下载”，将视频拷贝到 U 盘，直接在投影仪上播放。
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	当前投影仪
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	正在分析音乐...
+Play.strings::PLAY_TIMELINE_SPLIT	分割
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	免费
+Play.strings::PLAY_VIDEO_MUTE	静音
+Play.strings::PARAM_MIDI_CC_PROMPT	输入 0 到 127 之间的 CC 编号。
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	拍照并对齐图像，然后在上面绘制动画帧。
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 个形状
+Play.strings::SKETCH_BRUSH_MARKER	马克笔
+Play.strings::LIVE_VIDEO_INPUT_TITLE	实时视频输入
+Play.strings::PLAY_SHOW_PROJECT_NAME	显示项目名称
+Play.strings::PLAY_LIQUID_DRAW_LOOK	外观
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	清除
+Play.strings::SKETCH_DELETE_TITLE	删除此草图？
+Play.strings::PLAY_LIVE_VIDEO_HEADING	实时视频
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	输入名称
+Play.strings::PLAY_SCENES_TIMELINE_MODE	时间线
+Play.strings::PARAM_INFO_HAND_BODY	通过摄像头，用手部动作控制参数：X 和 Y 跟随手部位置，旋转跟随手部角度，距离反映手离摄像头的远近。请先在声音响应菜单中启用跟踪。
+Play.strings::PLAY_TIMELINE_FLATTEN	设为平线
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	滚动时隐藏栏
+Play.strings::FX_NAME_COLOR_CYCLE	色彩循环
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	先进行裁剪，再只对裁剪后的部分应用效果，因此效果会完整地留在裁剪范围内。
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	流动速度
+Play.strings::PLAY_SCENES_INFO_WATCH	观看教程
+Play.strings::PLAY_VIDEO_SCOPE	作用范围
+Play.strings::TV_PAIR_BUSY	电视正忙。请返回电视的“Home”或“Live Cast”页面后重试。
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	当前 BPM：%d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	小地图缩略图
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	隐藏视觉内容列表
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	已存储到照片图库
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	视觉内容填满整个表面，所选形状被镂空并保持黑暗。
+Play.strings::SHADER_PARAM_TILES	平铺数
+Play.strings::PLAY_EXPORT_FINISHING	正在完成视频…
+Play.strings::TV_OPEN_AIRPLAY	打开 AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	无法截取时间线画面。
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	新图层显示在列表左侧或顶部，而非末尾。
+Play.strings::PLAY_SAVE_SAVE_COPY	另存为副本
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 个参数
+Play.strings::TV_PLAYBACK_PICKER_SECTION	可用的电视 App
+Play.strings::PLAY_PRESET_LETTER_FORMAT	预设 %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	无法连接到电视。请保持电视端 App 打开，将两台设备连接到同一 Wi-Fi，并在“设置”中允许 Lazy Lighting 访问本地网络。访客 Wi-Fi 或 VPN 可能会阻止连接。
+Play.strings::TV_SCANNER_INSTRUCTION	扫描电视上的 QR 码
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	钢笔画笔
+Play.strings::TV_AIRPLAY_TITLE	通过 AirPlay 连接
+Play.strings::PLAY_ENABLE	启用
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	丝带画笔
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	合并
+Play.strings::PLAY_UNHIDE	取消隐藏
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	黑白
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	覆盖现有存档“%@”？
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	马克笔画笔
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	找到屏幕镜像按钮
+Play.strings::TV_MANUAL_CONNECTION_TITLE	手动连接
+Play.strings::TV_SWITCH_TO_PLAYBACK	切换到播放模式
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d秒
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	无法下载视频。请检查网络连接。
+Play.strings::SKETCH_PNG_ENCODING_FAILED	无法生成 PNG 图像
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	“%@”已存在
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	高光强度
+Play.strings::SKETCH_CAPTURE_INTRO	拍下投影，直接在照片上绘制动画。
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	下一个视觉内容
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	删除此视觉内容的所有已存预设，并恢复到预设 A。
+Play.strings::PLAY_SHOW_FPS	显示帧率
+Play.strings::PLAY_VISUALS	视觉内容
+Play.strings::SKETCH_PHOTO_POSITION_HELP	拍照时尽量靠近投影仪。
+Play.strings::PLAY_ADD_FX	添加效果
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	无法存储
+Play.strings::PLAY_BALL_DROP_EMOJI	表情符号
+Play.strings::PLAY_FXS	效果
+Play.strings::SKETCH_BRUSH_GLOW	辉光
+Play.strings::PLAY_MASK	蒙版
+Play.strings::TV_SEARCHING	正在搜索 Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	将场景渲染为视频
+Play.strings::PLAY_VIDEO_VOLUME	音量
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	无法开始导出视频。
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	推动强度
+Play.strings::SKETCH_PROJECTOR_PHOTO	投影照片
+Play.strings::PLAY_PLAYBACK_STRAIGHT	正向
+Play.strings::SKETCH_ERASER_SIZE	橡皮擦大小
+Play.strings::PLAY_PERFORMANCE_EMPTY	添加视觉内容以开始控制
+Play.strings::PLAY_DELETE_FAILED	删除失败
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	上一个视觉内容
+Play.strings::PLAY_ADD_TO_TIMELINE	添加到时间轴
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	将全部照亮的区域纳入照片范围。
+Play.strings::PARAM_OUTPUT_RANGE	输出范围
+Play.strings::PLAY_MASK_APPLIED	已应用遮罩
+Play.strings::PLAY_FIRST_VISUAL_BODY	视觉内容会在已映射的形状内播放。先添加着色器、视频或图像。
+Play.strings::TV_CAST_PROFILE_LIVE	实时
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	投影仪未连接
+Play.strings::PLAY_REORDER	重新排序
+Play.strings::PLAY_VIDEO_UNMUTE	取消静音
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	填充画笔
+Play.strings::SKETCH_CLOSE_MESSAGE	你的作品将关闭，且不会添加到演出中。如果想先保存，请轻点完成。
+Play.strings::PLAY_CROP_ASPECT	宽高比
+Play.strings::PLAY_SELECT_INPUT	选择视觉内容
+Play.strings::PLAY_PLAYBACK_PING_PONG	往返
+Play.strings::FX_NAME_TILE	平铺
+Play.strings::PLAY_SAVE_NEXT	下一步
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	色相循环
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	参数：%1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	电视拒绝了上传（%1$d）。
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	当前视觉内容仍在播放。请再次尝试选择下一个视觉内容。
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	简易导出
+Play.strings::SKETCH_DRAFT_SAVED	草稿已保存
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	未获相册访问权限：%1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	无法载入该照片。已保留之前的图像。
+Play.strings::PLAY_FILL	背景
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	扩散
+Play.strings::TV_UPLOAD_NO_RESPONSE	电视未响应。
+Play.strings::SKETCH_BRUSH_PEN	钢笔
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 项视觉内容
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	视频导出失败。
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	检测到此投影仪的分辨率为 %@，因此无法使用 %@ 输出。
+Play.strings::PLAY_LOAD_NAME_FORMAT	载入“%@”？
+Play.strings::PARAM_INFO_AUDIO_TITLE	音频响应
+Play.strings::PLAY_SEND_TO_FRONT	移至顶层
+Play.strings::TV_PLAYBACK_SENT	已发送到电视
+Play.strings::PLAY_VIDEO_ROTATE	旋转 90°
+Play.strings::PLAY_TROUBLESHOOT	故障排查
+Play.strings::PLAY_BALL_DROP_IMAGE	图像
+Play.strings::SKETCH_ANIMATION_STYLE	动画样式
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	使用重叠形状遮罩时，视觉内容仅显示在交集区域。
+Play.strings::PLAY_VIDEO_AUDIO	音频
+Play.strings::SKETCH_ANIMATIONS_BODY	逐帧绘制动画并循环投影。使用形状，可在已映射形状的内部或外部绘制。
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	效果先作用于整个视觉内容，再裁剪出你的部分，因此效果可能会在裁剪边缘被截断。
+Play.strings::PLAY_PROJECTOR_CONNECTED	投影仪已连接
+Play.strings::PLAY_TIMELINE	时间线
+Play.strings::SKETCH_ALIGN	对齐
+Play.strings::PLAY_VIDEO_PLAYBACK	播放
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	从右上角向下轻扫
+Play.strings::TV_MANUAL_ENTER_CODE	输入 IP 地址
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	可以开始渲染 %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	未找到视觉效果
+Play.strings::PLAY_SCENES_TITLE	场景
+Play.strings::PLAY_EXPORT_TRY_AGAIN	请在导出页面重试。
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	自动分配新视觉内容
+Play.strings::About Effects	关于效果
+Play.strings::PARAM_ASSIGNED_BADGE	已分配
+Play.strings::PLAY_LIQUID_DRAW_SIM	模拟
+Play.strings::PLAY_ADD_SCENE	添加场景
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	发光画笔
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f秒
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	搜索视觉效果
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	将播放头移到离区段边缘更远的位置。
+Play.strings::PLAY_TUT_SCENES_HERE	在此访问场景
+Play.strings::FX_NAME_INVERT	反相
+Play.strings::PLAY_MASK_INFO_TITLE	遮罩与镂空
+Play.strings::PLAY_SEND_FORWARD	上移一层
+Play.strings::SKETCH_ANIMATIONS_TITLE	手绘动画
+Play.strings::SKETCH_ERROR_TITLE	草图错误
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ 已就绪
+Play.strings::PLAY_BALL_DROP_SPACE	太空
+Play.strings::PLAY_INPUT_CROP_LOCATION	输入裁剪位置
+Play.strings::SKETCH_BRUSH_RIBBON	丝带
+Play.strings::TV_LAZY_LINK_BODY	在投影仪或电视上打开 Lazy Lighting TV App，然后从下方列表中选择。两台设备需要连接同一 Wi-Fi。
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	配对尝试过多。请稍等片刻后重试。
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	你可以从绘图相机屏幕重新打开，它将从对齐步骤开始。
+Play.strings::PLAY_EXPORT_TIMELINE	导出时间轴
+Play.strings::TV_LAZY_LINK_SUBTITLE	在支持 Android TV 或 Google TV 的投影仪上下载此 App。
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	下移一层
+Settings.strings::SETTINGS_REMOTE_VIDEO	用作远程视频源
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	缓存已清除
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	留言
+Settings.strings::SETTINGS_GUIDE	使用指南
+Settings.strings::DOWNLOAD_VISUALS_ALL	全部下载
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	所示大小为视频文件的大致大小。已下载的循环视频在 App 打开期间可用；存储空间不足时，iOS 之后可能会将其清除。
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d 项视觉内容 · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	下载已停止。已完成的视觉内容可以直接使用。
+Settings.strings::SETTINGS_FAQ	常见问题
+Settings.strings::SETTINGS_VERSION_FORMAT	版本 %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	浅色
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	需要下载
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	提交反馈
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	已订阅 Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	下次使用时，这些视频会重新下载。
+Settings.strings::DOWNLOAD_VISUALS	下载视觉内容
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	已订阅 Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	视频下载缓存
+Settings.strings::SETTINGS_CONTACT_US	联系我们
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	%d 项待下载 · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	应用语言
+Settings.strings::SETTINGS_APPEARANCE	外观
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	有 %d 项视觉内容无法下载。轻点类别即可重试。
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	正在下载视觉内容…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	所选视觉内容已全部下载。
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	已下载
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	着色器、绘制和深度视觉内容均已内置。循环视频可按类别下载，也可全部下载。
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	邮箱（选填）
+Settings.strings::SETTINGS_RESTORE_PURCHASE	恢复购买
+Settings.strings::SETTINGS_TITLE	设置
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	将清除已下载的 VJ 循环视频。已保存的项目和导入的视频不会受到影响。
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	清除已下载的视频？
+Settings.strings::SETTINGS_APPEARANCE_DARK	深色
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	正在计算…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	想按月付费？
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	此视觉效果为Pro功能
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	免费试用7天
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	免费 7 天。试用结束前不会扣费。
+Subscription.strings::SPECIAL_OFFER_TITLE	解锁 30 天 Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	7天后
+Subscription.strings::SUBSCRIPTION_FEATURE_2	解锁全部视觉效果
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	开始免费体验一周
+Subscription.strings::SETUP_OFFER_START	开始30天免费体验
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	去除水印
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	之后每年以%@续订，可随时取消。
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	5天后
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	你的试用将在 2 天后结束。
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	继续
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	无水印 · 无限项目 · 全部视觉效果
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	轻点订阅
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	一次性购买
+Subscription.strings::SUBSCRIPTION_YEAR	年
+Subscription.strings::SPECIAL_OFFER_CTA	开始30天免费体验
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	改以 %@ 订阅 Lazy Lighting Pro，可随时取消。
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	视频导出为Pro功能
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	免费试用
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	取消前每年收取 %@。
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	按月计费，可随时取消
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	立即订阅
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	前7天免费，之后%1$@（每月%2$@）
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	免费30天
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	前7天免费，之后每月%@
+Subscription.strings::SURVEY_REVIEW_01	这个应用真的很好用。效果能瞬间把任何表面变成发挥想象力的空间。
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	音频响应
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	解锁全部功能、保存项目、去除水印
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	智能形状为Pro功能
+Subscription.strings::SURVEY_REVIEW_02	这个应用既有趣又直观，特别适合刚开始尝试投影映射的人。强烈推荐！
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	去除水印、保存项目，使用全部Pro功能。
+Subscription.strings::SETUP_OFFER_BODY	先免费体验30天，解锁高级视觉效果、Pro工具和不限次数的创作。
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	解锁全部功能
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	最超值
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	透明图片为Pro功能
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	音频响应为Pro功能
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	全部视觉效果、自定义映射、保存与导出。无水印。
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	开始7天试用
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	购买
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	解锁永久使用权
+Subscription.strings::SURVEY_REVIEW_03	我用它在节日期间为客厅设计灯光装饰，好玩又容易设置。我和孩子们都玩得很开心！
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	查看方案
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	订阅
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	保存项目
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	免费
+Subscription.strings::SUBSCRIPTION_FEATURE_3	创建自定义映射
+Subscription.strings::SPECIAL_OFFER_DECLINE	暂时不用
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	7天免费试用结束后，除非取消订阅，否则每月将收取%@。
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	实时相机为Pro功能
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	去除水印为Pro功能
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	升级至Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	此预设为 Pro 功能
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	免费试用
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	让任何表面成为舞台
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	以%@体验
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	将每个角点拖到立方体上 · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	使用全部Pro功能
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	7天免费试用结束后，除非取消订阅，否则每年将收取%@。
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/年
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	保存映射
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	解锁Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	节省%lld%%
+Subscription.strings::SURVEY_REVIEW_04	无论你是DJ，还是想在家用投影仪和iPad尝试新玩法，这个应用就是你要找的！
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/月
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	选择月付
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	创建投影映射
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	一次性
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	免费7天
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	映射立方体，解锁你的特惠
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	一次支付%@，永久使用。
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	调制为Pro功能
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	试用即将结束时，我们会发送提醒。
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	节省48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	试用结束前可随时取消
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	图片导入为Pro功能
+Subscription.strings::SURVEY_REVIEW_05	我一直想找一种简单的投影映射方法。能用iPad制作，再通过隔空播放投到投影仪上，真是太棒了！
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	前7天免费
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	立即加入Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	上传视频和图片
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	不用了，谢谢
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	可随时取消。
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	投影仪输出
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	开始免费试用
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	解锁Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	内置视觉效果
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	前7天免费，之后 %@，可随时取消。
+Subscription.strings::SUBSCRIPTION_FEATURE_1	去除水印
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	我很喜欢带着便携投影仪和iPad，随时随地都能制作出精彩的效果！
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	周付
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	可随时在 App Store 设置中取消。
+Subscription.strings::SUBSCRIPTION_GO_PRO	升级Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	约%@/月
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	年付
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	实时视频输入为Pro功能
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	映射背景为Pro功能
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	为你精选的 Pro 功能
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	图片形状为Pro功能
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	此效果为Pro功能
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	使用Lazy Lighting Pro保存和载入项目
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	取消前每月收取 %@。
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	开始收费，您可以在此之前随时取消。
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	映射完成！
+Subscription.strings::SUBSCRIPTION_FEATURE_4	保存与导出
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	选择订阅方案
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	导出项目
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	实时视频输入
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	无限项目为Pro功能
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	视频导入为Pro功能
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	开始免费试用
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	解锁完整功能，使用这个模板
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	查看全部方案
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	之后每月以%@续订，可随时取消。
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	永久
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	之后每月%@，可随时取消。
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	试用结束前 2 天我们会提醒你
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	开始免费体验一周
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	仅此一次的优惠
+Subscription.strings::SUBSCRIPTION_LETS_GO	开始吧
+Subscription.strings::SETUP_OFFER_SKIP	跳过此优惠
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	去除水印
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	月付
+Subscription.strings::SUBSCRIPTION_MONTH	月
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	按年计费，每月仅%@
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	今天
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	让任何表面成为创意画布。
+Survey.strings::SURVEY_CONTENT_TUTORIALS	教程
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	中级
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	它现在正显示在你的投影仪上。
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	稍微试过，只了解基础。
+Survey.strings::SURVEY_TARGET_HOUSE	我家房子的外墙
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	你可以立即开始创作。
+Survey.strings::SURVEY_WISH_LOOKING	我只是随便看看
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	准备好后随时添加投影仪
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	视频导出
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	映射背景
+Survey.strings::SURVEY_BEFORE_LABEL	使用前
+Survey.strings::SURVEY_TIME_TITLE	大多数人不到 3 分钟就能完成第一个投影映射
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	只是想试试看
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	现成项目
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	加入 %@+ 位 Lazy Lighting 用户的行列
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	保存任意数量的项目
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	你可以跳过此步骤
+Survey.strings::SURVEY_WISH_MUSIC	随音乐律动的视觉效果
+Survey.strings::SURVEY_TASTE_NEON	霓虹灯光
+Survey.strings::SURVEY_FAVORITES_TITLE	选择你喜欢的投影映射作品
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	投影实时相机画面
+Survey.strings::SURVEY_TASTE_OPTICAL	黑白错觉
+Survey.strings::SURVEY_WISH_PROJECTS	多个项目
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	这是我第一次尝试投影映射。
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	家里的物品
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	还不确定
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	将你的演出录制成视频分享
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	户外投影
+Survey.strings::SURVEY_GENDER_MALE	男
+Survey.strings::SURVEY_WISH_NO_WATERMARK	无水印
+Survey.strings::SURVEY_USE_CASE_HOME	家居与节日装饰
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	推荐码
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	是的，能看到
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	从房屋、礼物等设计开始
+Survey.strings::SURVEY_PROJECTOR_TITLE	你有投影仪吗？
+Survey.strings::SURVEY_TIME_BODY	无需任何经验。
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	投影仪上看不到？
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	专家
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	所有动画视觉内容和循环视频
+Survey.strings::SURVEY_WISH_HOLIDAY	节日主题视觉效果
+Survey.strings::SURVEY_PICKS_BODY	按你使用 Lazy Lighting 的方式挑选的 Pro 工具。
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	没有也没关系，你可以直接在 iPad 上开始。
+Survey.strings::SURVEY_PHONE_POINT_TV	通过 AirPlay 在电视上显示
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	没关系！我们可以稍后再设置。
+Survey.strings::SURVEY_TARGET_WALL	一面墙或一个房间
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	拖动形状的角，贴合任何物体
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	实时相机
+Survey.strings::SURVEY_CORNER_CANT_SEE	投影仪上看不到
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	请在设备上继续
+Survey.strings::SURVEY_CONTENT_COMMUNITY	社区
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	你对哪些内容感兴趣？
+Survey.strings::SURVEY_REFERRAL_TITLE	你是从哪里知道我们的？
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	没有经验
+Survey.strings::SURVEY_REFERRAL_OTHER	其他
+Survey.strings::SURVEY_PICKS_TITLE	为你精选
+Survey.strings::SURVEY_WISHES_TITLE	太好了！
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	为任意视觉内容添加光晕、色彩和动态
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	朋友或家人
+Survey.strings::SURVEY_PICKS_BASED_ON	适用于：
+Survey.strings::SURVEY_GENDER_TITLE	你的性别是？
+Survey.strings::SURVEY_TARGET_OBJECT	一个物体，比如盒子或雕像
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	无水印
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	初学者
+Survey.strings::SURVEY_TASTE_ORGANIC	柔和自然
+Survey.strings::SURVEY_PHONE_BODY	所有功能都能先在这块屏幕上使用。
+Survey.strings::SURVEY_CONTENT_GEAR	设备推荐
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	准备好后随时连接投影仪
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	我们会在一分钟内帮你连接
+Survey.strings::SURVEY_CORNER_DONE	完美！这就是投影映射。
+Survey.strings::SURVEY_TASTE_PATTERN	多彩图形
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	没问题！
+Survey.strings::SURVEY_ANALYZING_TITLE	正在为你定制体验
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	没错，连压在柜子深处的那台也行。
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	无限项目
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	提交
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	女
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	视觉内容随音乐律动
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI 控制
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	音频响应
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	用 Lazy Lighting 把任何空间变成灯光秀
+Survey.strings::SURVEY_AGE_RANGE_TITLE	你多大了？
+Survey.strings::SURVEY_CORNER_BODY	拖动时请留意投影画面。
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	只用手机，就能预览所有视觉效果并完成整套投影映射
+Survey.strings::SURVEY_FEATURES_TITLE	把任何东西变成灯光秀
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	App Store 评分 %@
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	社交媒体直播
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	我已经是投影映射高手了。
+Survey.strings::SURVEY_PROJECTOR_NO	还没有
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	这有助于我们开发后续更新的功能。
+Survey.strings::SURVEY_USE_CASE_PARTY	我要办派对
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	你打算在哪里做投影映射？
+Survey.strings::SURVEY_VISUALS_BODY	每面墙、每件物体、每个季节都有合适的选择。
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	你有多少投影映射经验？
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	只用 iPad，就能预览所有视觉效果并完成整套投影映射
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	用动态视觉效果、视频或你自己的照片填充
+Survey.strings::SURVEY_TASTE_PICK_TITLE	你最喜欢哪种视觉效果？
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	音乐现场 VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	智能形状
+Survey.strings::SURVEY_AGE_UNDER_18	18 岁以下
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	正在分析你的回答
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	不，看不到
+Survey.strings::SURVEY_TARGET_TITLE	你最想先点亮什么？
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	现在就在手机上开始创作
+Survey.strings::SURVEY_VISUALS_TITLE	从 100 多种视觉内容中挑选，或自己创作
+Survey.strings::SURVEY_PHONE_TITLE	还没有投影仪？先在手机上开始
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting 能把光投射到真实物体上，从礼物盒到整栋房子都可以。
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	先开始创作，稍后再连接投影仪
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	做过实际项目，还在学习。
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	任何投影仪都能用
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	正在匹配适合你空间的视觉效果
+Survey.strings::SURVEY_GENDER_OTHER	其他
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	直接在这里设计并预览你的映射
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	输入推荐码\n（可选）
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	全部效果
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	你能在投影仪上看到 Lazy Lighting 标志吗？
+Survey.strings::SURVEY_WISHES_BODY	你想使用哪些功能？
+Survey.strings::SURVEY_CORNER_TITLE	拖动角点，铺满投影画面
+Survey.strings::SURVEY_AFTER_LABEL	使用后
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	使用我自己的图片和视频
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	投影画面干净清爽
+Survey.strings::SURVEY_FAVORITES_BODY	这将帮助我们为你定制体验。
+Survey.strings::SURVEY_PICKS_MIDI_BODY	用 MIDI 控制器现场操控你的演出
+Survey.strings::SURVEY_PROJECTOR_YES	有
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	让它随你的音乐律动
+Survey.strings::SURVEY_CONTENT_TEMPLATES	现成模板
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	全部视觉内容
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	正在为你挑选创意
+Survey.strings::SURVEY_PROJECTOR_BODY	没有也没关系，你可以直接在手机上开始。
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	在你空间的照片上规划映射
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	专业装置
+Survey.strings::SURVEY_USE_CASE_SHOWS	演出、活动与装置艺术
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	拍张照片，把物体抠出来变成形状
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	生成器
+UI.strings::General	通用
+UI.strings::Static	静态
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	交叉排线
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	正在查找物体…
+UI.strings::Listening for MIDI	等待 MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	碎裂马赛克
+UI.strings::Fill Color	填充颜色
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	棱镜玻璃
+UI.strings::Color Drift	色彩漂移
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	光谱扫描照亮清晰的等深线。
+UI.strings::Settings	设置
+UI.strings::Smooth Squiggle Contours	柔和曲线轮廓
+UI.strings::Neon Grid	霓虹网格
+UI.strings::Time to fall back to zero.	回落到零所需的时间。
+UI.strings::Reveal	揭幕
+UI.strings::Abstract Crystal Soup	抽象水晶流
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	选择着色器
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	之后可以更改。
+UI.strings::Plays the whole shape on every trigger, however short the hit.	无论击打多短，每次触发都会完整播放整个形状。
+UI.strings::Done	完成
+UI.strings::Accent Color	强调色
+UI.strings::Abstract Liquid Wire	抽象液态丝线
+UI.strings::Fill	填充
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	擦除
+UI.strings::Adjust bands until the meter follows the music	调整频段，直到电平表随音乐变化
+UI.strings::Next	下一步
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	脉冲玻璃层
+UI.strings::Timing	时序
+UI.strings::Audio reactive	声音响应
+UI.strings::UI_UNDO	撤销
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	色调扫描
+UI.strings::Border and Pin Color	边框和控制点颜色
+UI.strings::Corner	角点
+UI.strings::Soft Blob	柔软团块
+UI.strings::Gift Ribbon	礼物丝带
+UI.strings::Line Drop	线条落下
+UI.strings::DEPTH_CUTOUT_TITLE	检查抠图
+UI.strings::Pom Bow	花球蝴蝶结
+UI.strings::Sketch	绘画
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	分叉的闪电沿着轮廓噼啪作响。
+UI.strings::DEPTH_FINISHING	正在准备形状…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	每次被触发时，都会在此参数上播放一次包络形状——可由音乐中的击打或 MIDI 音符触发。
+UI.strings::Draw frame-by-frame animations for your projection.	为投影逐帧绘制动画。
+UI.strings::Center	居中
+UI.strings::Signal Square Tunnel	信号方形隧道
+UI.strings::Fader (pitch bend)	推子（弯音）
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	发光的流光沿着深度表面的坡面流动。
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	旋转的光束显现出随深度变化的距离环与回波。
+UI.strings::Play music in the room	在房间里播放音乐
+UI.strings::Gift Bow	礼物蝴蝶结
+UI.strings::Adjustment	调整
+UI.strings::Last Control	最近操作的控件
+UI.strings::Looking for 4 tags	正在寻找 4 个标记
+UI.strings::Show visuals in mapping	在映射时显示视觉效果
+UI.strings::Autosave and Return Home	自动保存并返回主页
+UI.strings::Telephoto	长焦摄像头
+UI.strings::BuiltInUltraWideCamera	超广角摄像头
+UI.strings::Prismatic Reef	棱彩珊瑚礁
+UI.strings::Hand Control	手势控制
+UI.strings::Assign to Buttons	分配到按钮
+UI.strings::Amoeba Walk	游动变形虫
+UI.strings::Gain	增益
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	还没有视觉效果
+UI.strings::ENV	包络
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	彩绘玻璃
+UI.strings::DEPTH_RETAKE	重拍照片
+UI.strings::Wired MIDI	有线 MIDI
+UI.strings::4 tags locked	已锁定 4 个标记
+UI.strings::Save Draft	保存草稿
+UI.strings::Color Spread	色彩扩散
+UI.strings::Terms of Use	使用条款
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	相向的扫描在等深线上交汇碰撞。
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	星座
+UI.strings::Primary Color	主色
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	数字雨
+UI.strings::Eyes	眼睛
+UI.strings::Grid Sections	网格分区
+UI.strings::Blob Jello	果冻团
+UI.strings::Pixel Kaleido Burst	像素万花爆发
+UI.strings::Preparing camera	正在准备相机
+UI.strings::Remove	移除
+UI.strings::This resets the colors and pattern on this page to their defaults.	这会将本页的颜色和图案恢复为默认设置。
+UI.strings::Unassigned	未分配
+UI.strings::Camera	相机
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	脉冲回响
+UI.strings::UI_REDO	重做
+UI.strings::Neon Ember	霓虹余烬
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	让灯光跟随实时音频、麦克风、线路输入或系统音频变化。
+UI.strings::Full	完整分辨率
+UI.strings::Restore to Defaults	恢复默认设置
+UI.strings::Simplex	单纯形
+UI.strings::Edit	编辑
+UI.strings::0.5x Ultra Wide	0.5× 超广角
+UI.strings::PHOTO_SHAPE_UNDO	撤销
+UI.strings::Color	颜色
+UI.strings::Skip	跳过
+UI.strings::1x Wide	1× 广角
+UI.strings::Oil Swirl	油彩漩涡
+UI.strings::Configure Audio	音频设置
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	脉冲视差编织
+UI.strings::Pick an input source. You can change this any time in Settings.	选择输入源。之后可随时在设置中更改。
+UI.strings::Adjust Bass, Mid, and Treble bands	调整低音、中音和高音频段
+UI.strings::Unused	未使用
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	涟漪从每条轮廓扩散开来，像水一样折弯色彩。
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	轻点物体以保留或移除它。
+UI.strings::Bubbles	气泡
+UI.strings::Connections	连接
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	霓虹招牌
+UI.strings::Please try again.	请重试。
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	仅适用于照片线条形状。
+UI.strings::Style	样式
+UI.strings::Device	设备
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	跟随击打：声音高于这条线时保持，随后回落。
+UI.strings::Pad or key	打击垫或按键
+UI.strings::Receive wireless video from another device.	无线接收另一台设备的视频。
+UI.strings::Add Background Image	添加背景图片
+UI.strings::No controllable input selected	未选择可控制的输入
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	彩虹
+UI.strings::Enable Mask Mode	启用蒙版模式
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	撕裂且不断变色的深度线在形状上爬行。
+UI.strings::Grid Line Color	网格线颜色
+UI.strings::Shape	形状
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	画笔大小
+UI.strings::Front Camera	前置摄像头
+UI.strings::How will you drive the show?	你想如何控制演出？
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	选择用于分析声音并驱动实时效果的音源。
+UI.strings::Neon	霓虹
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	彩虹色的深度线一同移动、脉动。
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	缓缓流转的光线下，温暖的锤纹金属。
+UI.strings::PHOTO_DEPTH_LOADING	正在载入照片…
+UI.strings::Switch Scene (Backward)	切换场景（上一个）
+UI.strings::Connected: %@	已连接：%@
+UI.strings::Abstract Ink Vortex	抽象墨涡
+UI.strings::UI_IMPORT_FROM_PHOTOS	从“照片”导入
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	折射出彩虹色的玻璃，表面高光不断流转。
+UI.strings::Recommended	推荐
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	移动的光源借助高光与投影展现高低起伏。
+UI.strings::Filled	实心
+UI.strings::Text	文字
+UI.strings::Live VJ	现场 VJ
+UI.strings::Overlay Accent	重叠强调色
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	宝石般发光的玻璃片随物体的深度弯折。
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	颜色分界线沿同一方向反复扫过深度。
+UI.strings::Shader	着色器
+UI.strings::Adjust	调整
+UI.strings::Controls the local mapping editor shape design.	设置本机映射编辑器中的形状外观。
+UI.strings::DEPTH_CROP_GUIDE	拖动角点可调整大小，在内部拖动可移动位置。“矩形”会保持边缘笔直；“自由”可单独移动每个角点。
+UI.strings::Pie Shape	扇形
+UI.strings::Allow camera access in Settings to use hand and face tracking.	请在“设置”中允许访问相机，以使用手部和面部跟踪。
+UI.strings::Timeline	时间线
+UI.strings::Squiggle Contours	曲线轮廓
+UI.strings::Interference	干涉纹
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	水晶切面
+UI.strings::DEPTH_DETECTION_SUBTITLE	将照片转换为可搭配深度感知视觉内容的形状。
+UI.strings::Monthly	月付
+UI.strings::No HomeKit light bulbs found.	未找到 HomeKit 灯泡。
+UI.strings::External	外接
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	分叉的闪电沿着起伏蔓延，留下柔和的余辉。
+UI.strings::Sine Warp Thing	正弦扭曲
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	抽象等离子雾
+UI.strings::Any	任意
+UI.strings::Brush Cycle	画笔循环变色
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	脉冲点云
+UI.strings::Vhs Tape Contour	VHS 磁带纹
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	冰冷的反向扫描显现出细密的深度阶层。
+UI.strings::Abstract Pulse Veins	抽象脉动纹路
+UI.strings::Listening for Note	等待音符
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	脉冲裂隙循环
+UI.strings::No device connected	未连接设备
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	跟随按键：按住时保持，松开时回落。
+UI.strings::Recent	最近使用
+UI.strings::Get notified	接收通知
+UI.strings::Play All Visuals	播放所有视觉内容
+UI.strings::Play Once	播放一次
+UI.strings::Restore Purchases	恢复购买
+UI.strings::Synthwave Chrome Road	合成波镀铬公路
+UI.strings::Delete	删除
+UI.strings::Tags locked. Capturing...	标记已锁定，正在拍摄…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	画面碎成漂移的彩色玻璃片。
+UI.strings::PULSE_VISUALS	脉冲
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	拍摄或选择一张照片。我们会在你的设备上移除背景并计算深度。
+UI.strings::Audio Sync settings are project-wide on all visuals.	音频同步设置适用于整个项目中的所有视觉内容。
+UI.strings::Bend	弯音
+UI.strings::Kaleido2	万花筒 2
+UI.strings::Chrome Weave	镀铬编织
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	边缘火焰
+UI.strings::Psychedelic Velvet Star	迷幻丝绒星
+UI.strings::DEPTH_CROP_RESET	重置裁剪
+UI.strings::Get Started	开始使用
+UI.strings::Sky	天蓝
+UI.strings::Bend ch %d	弯音 ch %d
+UI.strings::Would you like push notifications?	允许推送通知吗？
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	脉冲坡面流光
+UI.strings::Mapping Design	映射外观
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	有问题或改进建议？欢迎告诉我们。
+UI.strings::Open Audio MIDI Setup on your Mac	在 Mac 上打开“音频 MIDI 设置”
+UI.strings::DEPTH_REVIEW_GUIDE	越亮表示越近。轻点“下一步”会在照片中的对应位置添加此形状；移动并变形即可对齐。
+UI.strings::Smart Bulb	智能灯泡
+UI.strings::Template Image Opacity	模板图片不透明度
+UI.strings::Draw	绘制
+UI.strings::Bank Controls	控制组
+UI.strings::Ambient Glow	氛围光晕
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	由明暗描绘的等高线在画面上缓缓漂移。
+UI.strings::BuiltInTrueDepthCamera	TrueDepth 摄像头
+UI.strings::Use the built-in camera or add an external feed.	使用内置相机或添加外接视频源。
+UI.strings::Laser Lattice	激光格栅
+UI.strings::Brush Speed	画笔变色速度
+UI.strings::Face Tracking adds eye circle controls here.	面部跟踪会在此添加眼部圆圈控件。
+UI.strings::Onion Skin Frames	叠影帧数
+UI.strings::Large-scale mapping	大型投影映射
+UI.strings::Accent	强调色
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	柔和的珠光色彩在表面轮廓上微微闪耀。
+UI.strings::PHOTO_LINES_SUBTITLE	把画作或照片变成带有描线视觉效果的形状。
+UI.strings::Clear	清除
+UI.strings::Window	窗户
+UI.strings::Free	自由运行
+UI.strings::DEPTH_USE_PHOTO	使用照片
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	在主设备上，选择“实时视频输入”，然后选择“搜索远程视频”。
+UI.strings::Ready	已就绪
+UI.strings::BEST SIGNAL	优质信号
+UI.strings::Privacy Policy	隐私政策
+UI.strings::Psychedelic	迷幻
+UI.strings::Saved	已保存
+UI.strings::Not assigned	未分配
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	深度阶梯如呼吸般起伏，并依次连锁亮起。
+UI.strings::Info	信息
+UI.strings::Stop Cast	停止投屏
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	螺旋状的深度线在表面上旋转。
+UI.strings::Sketch Animation	手绘动画
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	光之彗星沿着照片中的每条线疾驰。
+UI.strings::Speed	速度
+UI.strings::Special Offer	特惠
+UI.strings::React to your mapped shapes	响应已映射的形状
+UI.strings::Fade	淡出
+UI.strings::Looking for body	正在寻找身体
+UI.strings::Neon Ribbons	霓虹丝带
+UI.strings::No saved sketches yet.	还没有保存的绘画。
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	涂抹以擦除区域或重新添加。用两根手指移动和缩放。
+UI.strings::UI_ERROR_MESSAGE_FORMAT	错误：%1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	丝绒波浪
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	发光的深度环像炽热的炭火般飘移、闪烁。
+UI.strings::Density	密度
+UI.strings::Your project will be auto-saved.	项目将自动保存。
+UI.strings::Psychedelic Candy Warp	迷幻糖果扭曲
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	无法下载深度模型。请检查网络连接，然后轻点“重试”。
+UI.strings::Warp	扭曲
+UI.strings::Triangle	三角波
+UI.strings::White	白色
+UI.strings::Auto	自动
+UI.strings::Switch Scene (Forward)	切换场景（下一个）
+UI.strings::Shaders	着色器
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	脉动的发光细胞沿着拍摄的表面漂移。
+UI.strings::External Watermark	外接屏幕水印
+UI.strings::App animations can cause visuals to lag or drop frames.	应用动画可能导致画面延迟或掉帧。
+UI.strings::Border Color	边框颜色
+UI.strings::PHOTO_LINES_FEWER	更少线条
+UI.strings::Your current session will close.	当前会话将关闭。
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	炽热的波前掠过，留下层层发光的痕迹。
+UI.strings::Camera access is needed	需要相机访问权限
+UI.strings::Microphone	麦克风
+UI.strings::PHOTO_DEPTH_FAILED	无法处理此图像。请重试，或返回选择其他照片。
+UI.strings::PHOTO_DEPTH_CLOSE	关闭
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	海底光纹
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	未找到前景主体。请返回，换一张主体与背景区分更明显的照片。
+UI.strings::Line-in or System Output	线路输入或系统音频
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	在 MIDI 工作室中双击“网络”
+UI.strings::Reset	重置
+UI.strings::Oscillo Ring	振荡环
+UI.strings::Synthwave Glow Rain	合成波光雨
+UI.strings::UI_SAVE	存储
+UI.strings::Amoeba Smooth	平滑变形虫
+UI.strings::Ring	圆环
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	画面由漂移的漫画网点重新拼成。
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	开启通知，了解新功能并接收实用提醒。
+UI.strings::UI_OPEN	打开
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	脉冲寒冰（原版）
+UI.strings::Sine	正弦波
+UI.strings::Mint	薄荷绿
+UI.strings::PHOTO_LINES_TRACING	正在描线…
+UI.strings::Choose Parameter	选择参数
+UI.strings::DEPTH_CROP_FREE	自由
+UI.strings::Disable app animations	关闭应用动画
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	调整相机画面上的实时数值标签和跟踪标记。
+UI.strings::Previous Sketches	已有绘画
+UI.strings::UI_CAMERA	相机
+UI.strings::Pixel Acid Checker	迷幻像素棋盘
+UI.strings::Enable audio reactive	启用声音响应
+UI.strings::Liquid	液体
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	形状响应
+UI.strings::Square Sequence Tiles	方块序列拼砖
+UI.strings::Output	输出
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	等离子丝带
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	轻点“学习”，然后按下控制器上的按钮。设置保存在此设备上，适用于所有项目。
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	选择与你的控制器、电脑或设备相符的设置。
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	三道一组、逐渐消逝的回响穿过每个深度层。
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	侧光
+UI.strings::Redo	重做
+UI.strings::Bass	低频
+UI.strings::Keep Editing	继续编辑
+UI.strings::Show Visual	显示画面
+UI.strings::Checkerboard Sections	棋盘格分区
+UI.strings::AUD	音频
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	允许使用麦克风，让环境声音控制视觉效果。
+UI.strings::Connect the controller with USB or an adapter	通过 USB 或转接器连接控制器
+UI.strings::Time to rise to the top.	升至顶点所需的时间。
+UI.strings::Pair controller	配对控制器
+UI.strings::Got feedback?	有反馈？
+UI.strings::UI_RESET	重置
+UI.strings::Audio • Treble	音频 • 高频
+UI.strings::DEPTH_REMOVING_BACKGROUND	正在移除背景…
+UI.strings::Pixel Square Tunnel	像素方形隧道
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	脉冲浮雕光影
+UI.strings::CAMERA_FRONT_NAME_FORMAT	前置 • %@
+UI.strings::Configure	设置
+UI.strings::Return Home?	返回首页？
+UI.strings::Cloudscape Drift	流云
+UI.strings::Pick the tool that feels closest to your current workflow.	选择最符合你当前工作方式的工具。
+UI.strings::Recent Messages	最近消息
+UI.strings::Medium	中
+UI.strings::Warp Plasma	扭曲等离子
+UI.strings::Level it holds at while the trigger is on.	触发持续期间保持的电平。
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	柔和的波动抵达每个深度层时，锤纹金随之发光。
+UI.strings::What audio should it follow?	灯光要跟随什么声音？
+UI.strings::MIDI Monitor	MIDI 监视器
+UI.strings::BEST FOR COMPUTER SETUPS	适合电脑设置
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	声呐脉冲
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	颜料融化
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	萤火虫群
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	脉冲阶梯
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	使用音频接口、调音台或路由音频输出，获得更纯净的信号。
+UI.strings::Ready-made video loops	即用循环视频
+UI.strings::Tap to learn	轻点分配
+UI.strings::Off	关闭
+UI.strings::UI_SELECT_PHOTO	选择照片
+UI.strings::Time to fall back to zero once the trigger ends.	触发结束后回落到零所需的时间。
+UI.strings::Audio	音频
+UI.strings::Grid	网格
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	两组相向运动的线条碰撞出明亮的光芒。
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	柔和的彩虹色在深度范围内循环变化。
+UI.strings::Mid	中频
+UI.strings::Ready. Tags found.	已就绪，已找到标记。
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	炽热发光的熔岩脉络流过由深度塑造的表面。
+UI.strings::%@ active	%@ 已启用
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	轮廓涟漪
+UI.strings::Perfect for animating via timeline or reacting to audio	适合制作时间线动画或响应声音
+UI.strings::Neon Runner	霓虹疾行
+UI.strings::Hand Tracking	手部跟踪
+UI.strings::NO CABLES	无需线缆
+UI.strings::Targets	控制目标
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	雷达扫描
+UI.strings::LOW LATENCY	低延迟
+UI.strings::PHOTO_DEPTH_OK	好
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	转动旋钮、推动推子或按下打击垫——控制器发送的所有信息都会显示在这里。
+UI.strings::Neon Strands	霓虹丝线
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	极光脉冲
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	霓虹等深线
+UI.strings::Synthwave Wire Tunnel	合成波线框隧道
+UI.strings::Ready. Hold still.	已就绪，请保持不动。
+UI.strings::Cycle Speed	循环速度
+UI.strings::Live Performances	现场演出
+UI.strings::PHOTO_DEPTH_LIBRARY	选择照片
+UI.strings::All	全部
+UI.strings::Modulation settings are project-wide on all visuals.	调制设置适用于整个项目中的所有视觉内容。
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	画面在突发的故障中撕裂成色块和错位的颜色。
+UI.strings::UI_ADD	添加
+UI.strings::Box Grid	方块网格
+UI.strings::DEPTH_DOWNLOADING	正在下载深度模型…
+UI.strings::Live	实时
+UI.strings::UI_BACKGROUND	背景
+UI.strings::Rotation	旋转
+UI.strings::Spin	旋转
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	未找到单独的物体。使用“擦除”移除区域。
+UI.strings::Nothing received yet	尚未收到任何信号
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	碎裂的冰线在深度间滑动、闪耀。
+UI.strings::OK	好
+UI.strings::Applies to the external display output.	用于外接显示器输出。
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	接收新模板、新功能和实用提醒的通知。
+UI.strings::Power	电源
+UI.strings::Note	音符
+UI.strings::Restore	恢复
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	请在“设置”中允许 Lazy Lighting 访问相机，或在下方选择照片。
+UI.strings::Synthwave	合成波
+UI.strings::Abstract Pulse Web	抽象脉动网
+UI.strings::Microphone access denied	无法使用麦克风
+UI.strings::Geometric	几何
+UI.strings::Min	最小
+UI.strings::Open MIDI settings and confirm it appears	打开 MIDI 设置，确认设备已显示
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	明亮的颜料成串滴落，直到被边缘挡住。
+UI.strings::Press a button…	按下按钮…
+UI.strings::DEPTH_REVIEW_TITLE	检查深度
+UI.strings::Neon Boxes	霓虹方块
+UI.strings::Projection Mapping	投影映射
+UI.strings::Source	来源
+UI.strings::Flow Gradient	流动渐变
+UI.strings::Sketch Flow	绘画流程
+UI.strings::Brightness	亮度
+UI.strings::Fit	适配
+UI.strings::Turbo Lence	湍流
+UI.strings::CAMERAS	摄像头
+UI.strings::Frames Per Second	帧率
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	角点和交汇处化作闪烁的星星，连成星座。
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	宇宙尘埃
+UI.strings::Photo Library	照片图库
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	下载
+UI.strings::PHOTO_DEPTH_CAMERA	拍照
+UI.strings::Controller	控制器
+UI.strings::CC	CC
+UI.strings::Annual	年付
+UI.strings::DEPTH_RETRY	重试
+UI.strings::Incoming MIDI ready	MIDI 输入已就绪
+UI.strings::Undo	撤销
+UI.strings::Ball Drop	落球
+UI.strings::Holiday	节日
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	高频
+UI.strings::DEPTH_SETTING_UP	正在准备深度检测…
+UI.strings::Input	输入
+UI.strings::Open Settings	打开设置
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	正在连接 %@…
+UI.strings::Choose the input source	选择输入源
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	激光扫描
+UI.strings::How is MIDI connected?	MIDI 如何连接？
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton、Logic、Resolume 或其他支持网络 MIDI 的应用。
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	半色调波普
+UI.strings::Brush Size	画笔大小
+UI.strings::Visuals & Motion	视觉与动态
+UI.strings::Connect an interface or routed system output, then choose the source.	连接音频接口或系统音频输出，然后选择音源。
+UI.strings::Custom	自定义
+UI.strings::Shapes	形状
+UI.strings::FOUND	已找到
+UI.strings::Move	移动
+UI.strings::Play	播放
+UI.strings::Pop-up events	快闪活动
+UI.strings::Hue	色相
+UI.strings::UI_SEND	发送
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	宝石色调的切面在深度图上捕捉流动的光线。
+UI.strings::Psychedelic Oil	迷幻油彩
+UI.strings::BuiltInWideAngleCamera	广角摄像头
+UI.strings::Brand new to this	刚刚入门
+UI.strings::Exporting...	正在导出…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	绿色与紫色的光幕随深度弯曲、飘动。
+UI.strings::PHOTO_DEPTH_TITLE	深度检测
+UI.strings::Dot	圆点
+UI.strings::Return Rate	回退速度
+UI.strings::Solid Color	纯色
+UI.strings::Video	视频
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	整张照片
+UI.strings::Band	频段
+UI.strings::DEPTH_VISUALS_SUBTITLE	仅适用于深度形状。
+UI.strings::Neon Contour Field	霓虹等高线
+UI.strings::Pixel Plasma Tiles	像素等离子砖
+UI.strings::Random	随机
+UI.strings::Audio Bands	音频频段
+UI.strings::Abstract Matter Bloom	抽象物质绽放
+UI.strings::Mask	蒙版
+UI.strings::Resume Last Drawing	继续上次绘画
+UI.strings::Importing video	正在导入视频
+UI.strings::Save Current Frame to Photos	将当前帧存入照片
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	脉冲回响（原版）
+UI.strings::Watermark	水印
+UI.strings::Modulation	调制
+UI.strings::Tracked Parameters	跟踪参数
+UI.strings::Eye Indicators	眼部指示标记
+UI.strings::One Shot	单次触发
+UI.strings::Watermark Settings	水印设置
+UI.strings::Abstract Ribbon Storm	抽象丝带风暴
+UI.strings::Turn one control at a time.	每次只转动一个控件。
+UI.strings::Attack	起音
+UI.strings::GREAT FOR AMBIENT ROOMS	适合营造氛围
+UI.strings::PHOTO_SHAPE_TITLE	物体抠图
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	尚未关联面部参数
+UI.strings::Lavender	薰衣草紫
+UI.strings::DEPTH_DETECTION_TITLE	深度检测
+UI.strings::Treb	高频
+UI.strings::CTRL	控制
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	数道明亮的回响穿过各个深度层。
+UI.strings::Listening for CC	等待 CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	脉冲阶梯（原版）
+UI.strings::Allow microphone access when prompted	出现提示时允许使用麦克风
+UI.strings::Rot	旋转
+UI.strings::Bubble Edge	气泡边缘
+UI.strings::Opacity (All)	不透明度（全部）
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	一盏低角度的灯绕着画面旋转，把笔触雕刻成浮雕。
+UI.strings::Value Indicators	数值指示标记
+UI.strings::Abstract Square Tunnel	抽象方形隧道
+UI.strings::Sides	边数
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	脉冲裂隙（原版）
+UI.strings::Turbulence	湍流
+UI.strings::Trigger	触发
+UI.strings::PHOTO_LINES_ADD_SHAPE	添加形状
+UI.strings::ch %d	ch %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	立体的丝绒褶皱映出柔和的彩色光。
+UI.strings::Connect your audio interface or mixer	连接音频接口或调音台
+UI.strings::Overlay Indicators	叠加指示标记
+UI.strings::MIDI controller connected	MIDI 控制器已连接
+UI.strings::Missing Visual	缺少视觉效果
+UI.strings::How to set up Network MIDI in Ableton / Logic	如何在 Ableton / Logic 中设置网络 MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	脉冲彩虹
+UI.strings::Position	位置
+UI.strings::No parameters available	无可用参数
+UI.strings::PHOTO_LINES_MORE	更多线条
+UI.strings::Plasma Glow	等离子光晕
+UI.strings::Visuals	视觉内容
+UI.strings::LIVE VIDEO	实时视频
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	支持深度视觉效果
+UI.strings::Synth Tiles	合成砖块
+UI.strings::Not Now	暂不
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	熔金脉冲
+UI.strings::USB MIDI Device	USB MIDI 设备
+UI.strings::Audio • Total	音频 • 总体
+UI.strings::No active visual	没有正在使用的视觉效果
+UI.strings::Switching camera	正在切换相机
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	柔和的波动穿过每个深度层时，反光的铬面随之显现。
+UI.strings::Background Image	背景图片
+UI.strings::Neon Pulse	霓虹脉冲
+UI.strings::Wireless MIDI	无线 MIDI
+UI.strings::Try again	重试
+UI.strings::Taking photo	正在拍照
+UI.strings::Split Canvas	分割画布
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	你的抠图
+UI.strings::Professional Install	专业安装
+UI.strings::Enable this iPhone in the Directory list	在“目录”列表中启用此 iPhone
+UI.strings::Pause All Visuals	暂停所有视觉内容
+UI.strings::Customize	自定义
+UI.strings::Close Sketch	关闭绘画
+UI.strings::Dual Wide	双广角摄像头
+UI.strings::Network Session 1	网络会话 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	生物发光
+UI.strings::4 tags found	已找到 4 个标记
+UI.strings::Neon Aurora	霓虹极光
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	每个色块按各自的节奏缓缓变换色相。
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	脉冲彩虹（原版）
+UI.strings::Sine Warp	正弦扭曲
+UI.strings::Videos	视频
+UI.strings::UI_SELECT_ALL	全选
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	明亮的霓虹丝带环绕拍摄的表面卷曲舞动。
+UI.strings::PHOTO_LINE_VISUALS	照片线条
+UI.strings::Watch · 2 min	观看 · 2 分钟
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	交织的光丝在深度表面上以不同的速度移动。
+UI.strings::No Source	无来源
+UI.strings::Start	开始
+UI.strings::Turn on Bluetooth for this device	打开此设备的蓝牙
+UI.strings::Menu	菜单
+UI.strings::Crop	裁剪
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	柔和的极光烟雾在照片的深度中脉动。
+UI.strings::Visual	视觉效果
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	流动调色板
+UI.strings::Synthwave Neon Sun Bands	合成波霓虹日纹
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	数据故障
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	%@ 范围
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	脉冲干涉纹（原版）
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	线条灵敏度
+UI.strings::Channel %d	通道 %d
+UI.strings::BuiltInTripleCamera	三摄像头
+UI.strings::Ready. Looking for 4 tags.	已就绪，正在寻找 4 个标记。
+UI.strings::Tap to enable microphone	轻点启用麦克风
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	光的笔触顺着笔法重新描绘画面。
+UI.strings::Audio Reactive	声音响应
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	脉冲寒冰
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	发光的扫描从远处的表面扫向近处的表面。
+UI.strings::Time to settle from the top down to the sustain level.	从顶点回落并稳定在延音电平所需的时间。
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	深度
+UI.strings::UI_PAIR	配对
+UI.strings::Hand	手部
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	每条轮廓都变成嗡嗡作响、忽明忽暗的霓虹灯管。
+UI.strings::Pixel	像素
+UI.strings::PHOTO_SHAPE_TYPE_LINES	线条
+UI.strings::Searching for main device...	正在搜索主设备…
+UI.strings::UI_RENAME	重命名
+UI.strings::Icon	图标
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	在 Mac 上启用网络会话 1，并连接到此 iPhone。
+UI.strings::Parameter	参数
+UI.strings::VJ Loops	VJ 循环素材
+UI.strings::Music & DAWs	音乐与 DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	电光风暴
+UI.strings::Waveform	波形
+UI.strings::FASTEST SETUP	快速设置
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	脉冲轨道
+UI.strings::Large	大
+UI.strings::Connect your DAW	连接 DAW
+UI.strings::DEPTH_RETRY_GUIDE	请重试，或重新拍摄照片。
+UI.strings::Distance	距离
+UI.strings::Loading HomeKit bulbs...	正在载入 HomeKit 灯泡...
+UI.strings::Contours	轮廓
+UI.strings::Release	释音
+UI.strings::Search for Remote Video	搜索远程视频
+UI.strings::Body tracking test	身体跟踪测试
+UI.strings::Effects	效果
+UI.strings::Live Video	实时视频
+UI.strings::Connect input	连接输入
+UI.strings::Back	返回
+UI.strings::PHOTO_LINES_NONE_FOUND	未找到线条。请向“更多线条”一侧拖动。
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	雨滴在玻璃上凝聚、滑落，折弯了后面的色彩。
+UI.strings::Abstract Shape Rift	抽象形状裂隙
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	颜料沿着自身的笔触流动。
+UI.strings::Use as Remote Video	用作远程视频源
+UI.strings::Color Explosion	色彩爆发
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	一列列发光字符沿着表面起伏倾泻而下。
+UI.strings::Secondary Color	辅色
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	粼粼的池水光影在物体的深度上流动。
+UI.strings::Levels Squares	层叠方块
+UI.strings::Bands	频段
+UI.strings::Neon Polys	霓虹多边形
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	双指缩放或轻点两下即可查看边缘。棋盘格部分为透明区域。
+UI.strings::Circle Sequence Static	静态圆环序列
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	发光的等深线沿着深度相同的表面移动。
+UI.strings::Welcome to Lazy Lighting	欢迎使用 Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	抽象云隧道
+UI.strings::Wireless Cast	无线投屏
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	双摄像头
+UI.strings::DEPTH_CROP_RECTANGLE	矩形
+UI.strings::Square	方波
+UI.strings::Torch	补光灯
+UI.strings::Camera output unavailable	相机输出不可用
+UI.strings::Hardware input	设备输入
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	熔金
+UI.strings::Audio • Mid	音频 • 中频
+UI.strings::Audio Input	音频输入
+UI.strings::Close	关闭
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	抠图结果为空。请降低阈值、扩展边缘或重置调整。
+UI.strings::Decay	衰减
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	深度模式
+UI.strings::Connect Parameter	连接参数
+UI.strings::Return Home	返回主页
+UI.strings::Map	映射
+UI.strings::Take a Picture	拍照
+UI.strings::Face	面部
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	长焦摄像头
+UI.strings::Halloween	万圣节
+UI.strings::Hue Cycle	色相循环
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	彩色玻璃层在移动中分离并折射光线。
+UI.strings::Press a key on your MIDI device…	请在 MIDI 设备上按一个键…
+UI.strings::Tunnel	隧道
+UI.strings::Oil Flow	油彩流动
+UI.strings::Flow	流动
+UI.strings::Audio • Bass	音频 • 低频
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	在“适配”页中显示蒙版和镂空控件。
+UI.strings::Size	大小
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	笔触流动
+UI.strings::DEPTH_NEXT	下一步 · 添加形状
+UI.strings::Kaleido 2	万花筒 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	液态铬
+UI.strings::Controls	控制
+UI.strings::Reactive	响应式
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	虹彩珍珠
+UI.strings::Select a bulb, then adjust the controls.	选择灯泡后调整控件。
+UI.strings::Tap	点拍
+UI.strings::Neon Smoke	霓虹烟雾
+UI.strings::Onion Skin	帧叠影
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	全息影像
+UI.strings::Things at home	家中物品
+UI.strings::Draw your own flowing visuals	绘制自己的流动视觉效果
+UI.strings::Box Ray	方块光线
+UI.strings::Fairy Lights	串灯
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	支持常规视觉效果和视频
+UI.strings::Glow	辉光
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDI 键盘、打击垫、音频接口和硬件控制器。
+UI.strings::UI_RETURN_HOME_AUTOSAVED	你的项目将自动保存。
+UI.strings::Tap a lighting control and move a knob or key	轻点灯光控制项，再转动旋钮或按键
+UI.strings::Max	最大
+UI.strings::FX	效果
+UI.strings::Export	导出
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	正在向 %@ 发送视频
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	闪电线条
+UI.strings::Save Failed	保存失败
+UI.strings::TRACKING VALUE	跟踪值
+UI.strings::Liquid Bubbles	液态气泡
+UI.strings::Look	外观
+UI.strings::How do you plan to use Lazy Lighting?	你计划如何使用 Lazy Lighting？
+UI.strings::Saw	锯齿波
+UI.strings::Dist	距离
+UI.strings::Triple Camera	三摄像头
+UI.strings::iPhone Microphone	iPhone 麦克风
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	测试项目 – 更改不会保存
+UI.strings::Preview	预览
+UI.strings::Purchase Failed	购买失败
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	光之疾行
+UI.strings::DEPTH_CUTOUT_GUIDE	将使用此抠图计算深度。
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	火焰从每条轮廓升起、摇曳。
+UI.strings::Opacity	不透明度
+UI.strings::DEPTH_EDIT_CROP	编辑裁剪
+UI.strings::Show Watermark	显示水印
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	添加
+UI.strings::VHS Tape Contour	VHS 磁带纹
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	熔岩流
+UI.strings::Abstract Pulse Core	抽象脉动核心
+UI.strings::Envelope	包络
+UI.strings::Add visuals on the play screen first	请先在播放页面添加视觉效果
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	青色扫描线与发光边缘勾勒出表面起伏。
+UI.strings::Image	图像
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	形状化为按深度排布的点，在空间中旋转。
+UI.strings::ADJUSTMENT	调整
+UI.strings::UI_SHAPE	形状
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	移动的分界线切换各深度阶层的颜色。
+UI.strings::Hobby	兴趣爱好
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	脉冲干涉纹
+UI.strings::Display visual on creation	创建时显示视觉效果
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	弯曲的扫描波前绕着固定的深度线环行。
+UI.strings::RECOMMENDED FOR LIVE SETS	推荐用于现场演出
+UI.strings::Pixel Rainbow Spiral	像素彩虹螺旋
+UI.strings::Body Tracking	身体追踪
+UI.strings::Import	导入
+UI.strings::Move a knob or key to test incoming MIDI	转动旋钮或按键，测试 MIDI 输入
+UI.strings::Capturing without tags	正在进行无标记拍摄
+UI.strings::Fires each time the volume rises past the line below.	每当音量超过下方的线时触发。
+UI.strings::PHOTO_SHAPE_SUBTITLE	拍下一个物体或一幅画。
+UI.strings::Secondary	辅助色
+UI.strings::Checkerboard	棋盘格
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	脉冲余烬（原版）
+UI.strings::Wireless Controller	无线控制器
+UI.strings::Connect	连接
+UI.strings::BuiltInDualWideCamera	双广角摄像头
+UI.strings::Restore Defaults?	恢复默认设置？
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	萤火虫四处游荡、闪烁，然后停落在线条上。
+UI.strings::Indicators	指示标记
+UI.strings::Abstract	抽象
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	等高线
+UI.strings::Frame Options	帧选项
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	液态铬脉冲
+UI.strings::Pattern	图案
+UI.strings::DEPTH_VISUALS	深度视觉内容
+UI.strings::Camera unavailable	相机不可用
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	每当%@频段超过下方的线时触发。
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	光从最暗的色调攀升到最亮的高光。
+UI.strings::Mode	模式
+UI.strings::UI_DUPLICATE	创建副本
+UI.strings::UI_EDIT	编辑
+UI.strings::Gate	门控
+UI.strings::No hand-linked parameters yet	尚未关联手部参数
+UI.strings::Not sure yet	还不确定
+UI.strings::Oscillator	振荡器
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	将控制器置于配对模式，通过蓝牙 MIDI 连接。
+UI.strings::DEPTH_CALCULATING	正在计算深度…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	素描显现
+UI.strings::Connect audio input	连接音频输入
+UI.strings::PHOTO_SHAPE_TAG_LINES	线条描绘
+UI.strings::Surface Pull	表面张力
+UI.strings::Trigger Point	触发点
+UI.strings::Open Bluetooth MIDI and pair your controller	打开蓝牙 MIDI 并配对控制器
+UI.strings::Dynamics	动态
+UI.strings::Use	使用
+UI.strings::Cancel	取消
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	支持线条视觉效果
+UI.strings::VJ Loop %@	VJ 循环 %@
+UI.strings::Channel	通道
+UI.strings::Connect wired MIDI	连接有线 MIDI
+UI.strings::Outdoor mapping	户外投影
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	物体
+UI.strings::Thickness	厚度
+UI.strings::Smart Select	智能选择
+UI.strings::Sustain	延音
+UI.strings::DEPTH_SOURCE_SUBJECT	主体
+UI.strings::Audio Sync	音频同步
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	光线掠过时，带有柔和阴影的深度阶梯随之发亮。
+UI.strings::Export Failed	导出失败
+UI.strings::Tracking	追踪
+UI.strings::Sync to BPM	同步 BPM
+UI.strings::Select your first visual	选择第一个视觉效果
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	脉冲裂隙
+UI.strings::Continue	继续
+UI.strings::Something else	其他
+UI.strings::Use the device mic for room audio and ambient sound.	使用设备麦克风采集室内音频和环境声音。
+UI.strings::Parameters	参数
+UI.strings::Learn	学习
+UI.strings::Manual & Modulators	手动与调制器
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	脉冲余烬
+UI.strings::Network MIDI	网络 MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	脉冲轨道（原版）
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	与 %@ 的连接已断开，正在搜索…
+UI.strings::Saturation	饱和度
+UI.strings::New Preset	新建预设
+UI.strings::Save Drawing	保存绘画
+UI.strings::Bluetooth MIDI Controller	蓝牙 MIDI 控制器
+UI.strings::UI_SETTINGS	设置
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	线条一笔一笔自行描绘，然后渐渐淡去。
+UI.strings::New visuals appear immediately when created.	创建后立即显示新的视觉效果。
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	极光
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	抠图
+UI.strings::Pixel Solar Flare	像素太阳耀斑
+UI.strings::Let us know how we can improve Lazy Lighting.	欢迎告诉我们如何改进 Lazy Lighting。
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	闪烁的星星漂浮在由深度塑造的星云之上。
+UI.strings::Rainbow	彩虹
+UI.strings::Art gallery	艺术展览
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	请拖动滑块，直到出现你想让灯光跟随的线条。
+UI.strings::Configure Modulation	调制设置
+UI.strings::Fractal Ribbons	分形丝带
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	通过控制器、DAW 或其他设备触发场景并调制参数。
+UI.strings::Add Frame	添加帧
+UI.strings::Motion	运动
+UI.strings::What software have you used?	你用过哪些软件？
+UI.strings::Face Tracking	面部跟踪
+UI.strings::Mapping Style	映射样式
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	此设备没有可用的相机。选择照片即可体验相同流程。
+UI.strings::MIDI Learn	MIDI 学习
+UI.strings::Remote Video	远程视频
+UI.strings::CAMERA_BACK_NAME_FORMAT	后置 • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	激光扫过画面，在穿过的每条线上迸出火花。
+UI.strings::New Sketch	新建绘画
+UI.strings::Device Display	设备屏幕
+UI.strings::Liquid Draw	流体绘画
+UI.strings::Spectrum	频谱
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	流动的反射塑造出光亮的金属表面。
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	雨中玻璃
+UI.strings::Animated procedural visuals	实时生成的动态视觉效果
+UI.strings::BuiltInDualCamera	双摄像头
+UI.strings::Crop Clip	裁剪片段
+UI.strings::Tempo	速度
+UI.strings::Knob or fader	旋钮或推子
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	蓝牙 MIDI 控制器和附近的无线设备。
+UI.strings::Glow Border	发光边框
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	接入控制器或 MIDI 接口，然后在 MIDI 设置中选择它。
+UI.strings::Psychedelic Petal Tunnel	迷幻花瓣隧道
+UI.strings::Blobs	流体团
+UI.strings::Disco Texture	迪斯科纹理
+UI.strings::No MIDI controller connected	未连接 MIDI 控制器
+UI.strings::Small	小

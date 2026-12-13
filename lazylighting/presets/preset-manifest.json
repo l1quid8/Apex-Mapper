@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "holidays",
+      "name": {
+        "en": "Holidays",
+        "de": "Feiertage"
+      },
+      "art": "holidays",
+      "presets": [
+        {
+          "id": "wrapped-presents",
+          "name": {
+            "en": "Wrapped Presents",
+            "de": "Verpackte Geschenke"
+          },
+          "isPro": true,
+          "hueShift": 0.0,
+          "shapes": 6,
+          "visuals": 2,
+          "photos": [
+            "preset-wrapped-presents-1.jpg"
+          ],
+          "project": "preset-wrapped-presents.mapping",
+          "video": "preset-wrapped-presents.mp4",
+          "still": "preset-wrapped-presents-still.jpg"
+        },
+        {
+          "id": "holiday-house",
+          "name": {
+            "en": "Holiday House",
+            "de": "Weihnachtshaus"
+          },
+          "isPro": true,
+          "hueShift": 0.0,
+          "shapes": 6,
+          "visuals": 2,
+          "photos": [
+            "preset-holiday-house-1.jpg"
+          ],
+          "project": "preset-holiday-house.mapping",
+          "video": "preset-holiday-house.mp4"
+        },
+        {
+          "id": "gift-tower",
+          "name": {
+            "en": "Gift Tower",
+            "de": "Geschenkturm"
+          },
+          "isPro": true,
+          "hueShift": 0.0,
+          "shapes": 5,
+          "visuals": 1,
+          "photos": [
+            "preset-gift-tower-1.jpg"
+          ],
+          "project": "preset-gift-tower.mapping",
+          "video": "preset-gift-tower.mp4",
+          "still": "preset-gift-tower-still.jpg"
+        },
+        {
+          "id": "design-tiles",
+          "name": {
+            "en": "Tiles",
+            "ar": "بلاط",
+            "ca": "Rajoles",
+            "cs": "Obklad",
+            "da": "Fliser",
+            "de": "Fliesen",
+            "el": "Πλακάκια",
+            "es": "Azulejos",
+            "fi": "Laatat",
+            "fr": "Carrelage",
+            "he": "אריחים",
+            "hi": "टाइलें",
+            "hr": "Pločice",
+            "hu": "Csempe",
+            "id": "Ubin",
+            "it": "Piastrelle",
+            "ja": "タイル",
+            "ko": "타일",
+            "ms": "Jubin",
+            "nb": "Fliser",
+            "nl": "Tegels",
+            "pl": "Kafelki",
+            "pt": "Azulejos",
+            "ro": "Faianță",
+            "ru": "Плитка",
+            "sk": "Obklad",
+            "sl": "Ploščice",
+            "sv": "Kakel",
+            "th": "กระเบื้อง",
+            "tr": "Fayans",
+            "uk": "Плитка",
+            "vi": "Gạch ốp",
+            "zh": "瓷砖"
+          },
+          "isPro": true,
+          "hueShift": 0.0,
+          "shapes": 10,
+          "visuals": 1,
+          "photos": [
+            "preset-design-tiles-1.jpg"
+          ],
+          "project": "preset-design-tiles.mapping",
+          "video": "preset-design-tiles.mp4",
+          "still": "preset-design-tiles-still.jpg"
+        },
+        {
+          "id": "design-box",
+          "name": {
+            "en": "Box",
+            "ar": "صندوق",
+            "ca": "Caixa",
+            "cs": "Krabice",
+            "da": "Kasse",
+            "de": "Karton",
+            "el": "Κουτί",
+            "es": "Caja",
+            "fi": "Laatikko",
+            "fr": "Boîte",
+            "he": "קופסה",
+            "hi": "डिब्बा",
+            "hr": "Kutija",
+            "hu": "Doboz",
+            "id": "Kotak",
+            "it": "Scatola",
+            "ja": "箱",
+            "ko": "상자",
+            "ms": "Kotak",
+            "nb": "Eske",
+            "nl": "Doos",
+            "pl": "Pudełko",
+            "pt": "Caixa",
+            "ro": "Cutie",
+            "ru": "Коробка",
+            "sk": "Krabica",
+            "sl": "Škatla",
+            "sv": "Låda",
+            "th": "กล่อง",
+            "tr": "Kutu",
+            "uk": "Коробка",
+            "vi": "Hộp",
+            "zh": "盒子"
+          },
+          "isPro": true,
+          "hueShift": 0.0,
+          "shapes": 3,
+          "visuals": 1,
+          "photos": [
+            "preset-design-box-1.jpg"
+          ],
+          "project": "preset-design-box.mapping",
+          "video": "preset-design-box.mp4",
+          "still": "preset-design-box-still.jpg"
+        }
+      ]
+    }
+  ]
+}

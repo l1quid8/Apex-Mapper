@@ -1,0 +1,290 @@
+{
+  "createdAt": "2026-10-21T12:00:00Z",
+  "lastMode": "mapping",
+  "mapping": {
+    "canvasRect": {
+      "h": 0.2813261408492664,
+      "w": 0.4989945417983338,
+      "x": 0.2505240086394927,
+      "y": 0.3593582091140263
+    },
+    "warpViews": [
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.482495,
+            "y": 0.413299
+          },
+          {
+            "x": 0.591343,
+            "y": 0.407752
+          },
+          {
+            "x": 0.585808,
+            "y": 0.605235
+          },
+          {
+            "x": 0.48065,
+            "y": 0.618178
+          }
+        ],
+        "warpID": "D9FD0AC0-20B5-5AF2-80FE-833A1D220F2C"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.412021,
+            "y": 0.487632
+          },
+          {
+            "x": 0.481757,
+            "y": 0.509452
+          },
+          {
+            "x": 0.48065,
+            "y": 0.618178
+          },
+          {
+            "x": 0.4087,
+            "y": 0.591182
+          }
+        ],
+        "warpID": "FFA5818D-75B0-5DD2-AD4F-AC0FC591185A"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.43748,
+            "y": 0.402574
+          },
+          {
+            "x": 0.482495,
+            "y": 0.413299
+          },
+          {
+            "x": 0.481757,
+            "y": 0.509452
+          },
+          {
+            "x": 0.436742,
+            "y": 0.495399
+          }
+        ],
+        "warpID": "104CD134-1350-5E08-B469-7A85D166491B"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.45187,
+            "y": 0.381864
+          },
+          {
+            "x": 0.459988,
+            "y": 0.381864
+          },
+          {
+            "x": 0.482495,
+            "y": 0.413299
+          },
+          {
+            "x": 0.43748,
+            "y": 0.402574
+          }
+        ],
+        "warpID": "22235C42-417E-59E6-8FE0-692E3B37E0AE"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.524927,
+            "y": 0.565294
+          },
+          {
+            "x": 0.53452,
+            "y": 0.568623
+          },
+          {
+            "x": 0.53452,
+            "y": 0.601906
+          },
+          {
+            "x": 0.524927,
+            "y": 0.598578
+          }
+        ],
+        "warpID": "A3B0805C-506C-50A8-90E0-BEE6B0009944"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.53452,
+            "y": 0.568623
+          },
+          {
+            "x": 0.564407,
+            "y": 0.567513
+          },
+          {
+            "x": 0.564038,
+            "y": 0.598948
+          },
+          {
+            "x": 0.53452,
+            "y": 0.601906
+          }
+        ],
+        "warpID": "43C7AF9D-8685-54A4-9927-DAD213DA869B"
+      }
+    ]
+  },
+  "name": "Holiday House",
+  "play": {
+    "activeSlotIndex": 3,
+    "slots": [
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.3375,
+          "x": 0.33125,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-two-tone-dots-gifts-cozy-cranberry-14s-16x9"
+        },
+        "isBankActive": false,
+        "maskInverse": true,
+        "maskWarpIDs": [
+          "A3B0805C-506C-50A8-90E0-BEE6B0009944",
+          "43C7AF9D-8685-54A4-9927-DAD213DA869B"
+        ],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "D9FD0AC0-20B5-5AF2-80FE-833A1D220F2C"
+        ],
+        "slotID": "9C1E1377-74D4-5B54-91E4-BF75263C3ECB",
+        "videoCropUsesFittedCanvasCoordinates": true
+      },
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.73125,
+          "x": 0.134375,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-two-tone-dots-gifts-cozy-cranberry-14s-16x9"
+        },
+        "isBankActive": false,
+        "maskInverse": false,
+        "maskWarpIDs": [],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "FFA5818D-75B0-5DD2-AD4F-AC0FC591185A",
+          "104CD134-1350-5E08-B469-7A85D166491B"
+        ],
+        "slotID": "19735ABD-8A2C-5A55-A1DF-4758ED5A03BD",
+        "videoCropUsesFittedCanvasCoordinates": true
+      },
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 0.592593,
+          "w": 1,
+          "x": 0,
+          "y": 0.203704
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-candy-cane-stripes-6s-1080p"
+        },
+        "isBankActive": false,
+        "maskInverse": false,
+        "maskWarpIDs": [],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "22235C42-417E-59E6-8FE0-692E3B37E0AE"
+        ],
+        "slotID": "73714A6F-B8AD-50E1-8F02-17D3A0937820",
+        "videoCropUsesFittedCanvasCoordinates": true
+      },
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.5625,
+          "x": 0.21875,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-candy-cane-stripes-6s-1080p"
+        },
+        "isBankActive": false,
+        "maskInverse": false,
+        "maskWarpIDs": [],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "A3B0805C-506C-50A8-90E0-BEE6B0009944",
+          "43C7AF9D-8685-54A4-9927-DAD213DA869B"
+        ],
+        "slotID": "879B3C74-3BF5-5B66-9148-4C3A1E584B11",
+        "videoCropUsesFittedCanvasCoordinates": true
+      }
+    ]
+  },
+  "updatedAt": "2026-10-21T12:00:00Z"
+}

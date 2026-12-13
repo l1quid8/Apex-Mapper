@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	खरीदारी बहाल हुई
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	खरीदारी बहाल नहीं हुई
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	आपकी खरीदारी बहाल कर दी गई है।
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	धन्यवाद
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	आपकी खरीदारी पूरी नहीं हो सकी। फिर से कोशिश करें।
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	आपका फ़ीडबैक नहीं भेजा जा सका। इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	फ़ीडबैक नहीं भेजा गया
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	आपका फ़ीडबैक भेज दिया गया है।
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	खरीदारी पूरी नहीं हुई
+Alert.strings::ALERT_NETWORK_TITLE	नेटवर्क नहीं है
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	आपकी खरीदारी बहाल नहीं हो सकी। फिर से कोशिश करें।
+Alert.strings::ALERT_OK	ठीक है
+Alert.strings::ALERT_NETWORK_MESSAGE	नेटवर्क कनेक्शन जाँचें और फिर से कोशिश करें।
+Audio.strings::AUDIO_ROTATION	घुमाव
+Audio.strings::GENERATOR_INFO_TRIGGER	यह किससे ट्रिगर होता है। “ऑडियो” में, यह हर बार तब ट्रिगर होता है जब चुना गया बैंड — या “आवाज़” चुनने पर कुल स्तर — मीटर पर बनी रेखा से ऊपर जाता है; वह रेखा कहाँ रहे, यह तय करने के लिए स्लाइडर खींचें। MIDI में, यह किसी नोट से ट्रिगर होता है: कोई भी नोट, या वह नोट जिसे आप चुनें या अपने कंट्रोलर पर कोई कुंजी दबाकर सिखाएँ। यह ट्रिगर जनरेटर का अपना है; यह “ऑडियो” स्क्रीन की सेटिंग्स इस्तेमाल नहीं करता।
+Audio.strings::AUDIO_MIN	न्यून.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	सहेजा: चै. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • चै. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	हर ट्रिगर पूरी आकृति को शुरू से आख़िर तक चलाता है, चाहे बीट या टैप कितना भी छोटा हो। बीट के लिए सबसे स्वाभाविक विकल्प।
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	इस डिवाइस को Bluetooth पर साझा करें, ताकि आस-पास के डिवाइस इसे खोज सकें।
+Audio.strings::AUDIO_BASS	बास
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	बैंक %@ इनपुट
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	बैंक %@ पैरामीटर
+Audio.strings::AUDIO_MIDI_LEARN	MIDI लर्न
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • नोट %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	किसी बैंड की सभी सेटिंग्स एक ही “सेटिंग्स” पंक्ति में सिमटी रहती हैं, जिस पर तब तक “ऑटो” लिखा रहता है जब तक सभी सेटिंग्स बैंड के बिल्ट-इन मान इस्तेमाल करती हैं। उन्हें खोलने के लिए इस पंक्ति पर टैप करें; हर सेटिंग अपना मौजूदा मान दिखाती है और उसके पास एक ऑटो बटन होता है — सेटिंग को खुद संभालने के लिए बटन (या पंक्ति) पर टैप करें, इससे उसका स्लाइडर खुल जाएगा; उसे वापस ऑटो पर छोड़ने के लिए बटन पर फिर से टैप करें। जैसे ही आप कोई भी सेटिंग खुद संभालते हैं, पंक्ति पर “कस्टम” दिखने लगता है। गेट के लिए ऑटो लगातार संगीत पर नज़र भी रखता है और गेट को बैंड के निचले स्तर और उसके शिखरों के बीच रखता है, ताकि गाना बदलने पर भी वह बीट पर ट्रिगर होता रहे और बिना बीट वाले हिस्सों में स्थिर रहे।
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	नोट: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	ट्रैकिंग %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	ट्रिगर होने के बाद बैंड को अपने शिखर तक पहुँचने में कितना समय लगता है। कम समय रखने पर बैंड बीट पर तुरंत उछलता है; ज़्यादा समय रखने पर धीरे-धीरे उभरता है।
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	विभाजन %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	आवृत्ति %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • नोट %ld
+Audio.strings::AUDIO_DISTANCE	दूरी
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	बीट के बीच बैंड कितना ऊपर टिका रहता है। यह बैंड के अपने स्तर के साथ चलता है: लगातार चलती बासलाइन विज़ुअल को कुछ ऊपर बनाए रखती है और किक फिर भी उसके ऊपर से 100 तक जाती हैं, जबकि बिना बास वाला हिस्सा इसे शून्य तक गिरने देता है। 0 पर बैंड सिर्फ़ बीट पर प्रतिक्रिया करता है।
+Audio.strings::AUDIO_BANDS_INFO_BAND	हर बैंड की सेंटर फ़्रीक्वेंसी स्पेक्ट्रम पर उसकी रेखा के नीचे वाला हैंडल है — बैंड को खिसकाने के लिए इसे दाएँ-बाएँ खींचें। बास, मिड और ट्रेबल की अपनी-अपनी रेंज है।
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	कंट्रोल %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	बीट के बाद बैंड को वापस नीचे आने में कितना समय लगता है। कम समय रखने पर असर दमदार होता है; ज़्यादा समय रखने पर यह धीरे-धीरे फीका पड़ता है।
+Audio.strings::AUDIO_BANDS_INFO_GAIN	माइक्रोफ़ोन सिग्नल को बढ़ाता है। पूरा स्पेक्ट्रम इसके साथ घटता-बढ़ता है, जबकि गेट बिंदु अपनी जगह पर रहते हैं। ऑटो चालू होने पर (डिफ़ॉल्ट) यह खुद संगीत के साथ चलता है: आवाज़ तेज़ होने पर जल्दी घटता है, शांत हिस्सों में धीरे-धीरे बढ़ता है, और सन्नाटे में कभी नहीं बढ़ता। इसे खुद सेट करने के लिए ऑटो पर टैप करके उसे बंद करें — अगर बार मुश्किल से हिलते हैं तो इसे बढ़ाएँ, और अगर सब कुछ ऊपर ही टिका रहता है तो घटाएँ।
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	USB से MIDI कंट्रोलर जोड़ें और बिना सेटअप के तुरंत इस्तेमाल करें।
+Audio.strings::AUDIO_MAX	अधिक.
+Audio.strings::AUDIO_CLEAR	साफ़ करें
+Audio.strings::GENERATOR_INFO_GATE	आकृति ट्रिगर के साथ चलती है: यह ऊपर उठती है, स्थिर स्तर पर आकर टिकती है और तब तक वहीं रहती है जब तक आवाज़ रेखा से ऊपर रहे या कुंजी दबी रहे, फिर इसके खत्म होते ही रिलीज़ होती है।
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	MIDI डिवाइस खोजने दें
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	अपने स्थानीय MIDI नेटवर्क पर उपलब्ध डिवाइस खोजें।
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	आवाज़ के स्तर का सीधे अनुसरण करने के बजाय, यह हर बार ट्रिगर होने पर पैरामीटर पर एक तय आकृति चलाता है। हर पैरामीटर का अपना जनरेटर होता है, इसलिए एक पर धीमा निखार और दूसरे पर तेज़ झटका साथ-साथ चल सकते हैं।
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	निर्देशित असाइनमेंट — बैंक %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	हर बीट कितनी ज़ोरदार है, इसका बैंड के शिखर पर कितना असर पड़ता है। 0 पर हर बीट पूरी 100 तक जाती है। इसे बढ़ाने पर शिखर बीट के हिसाब से चलता है: बैंड की हाल की बीट जितनी ज़ोरदार बीट 100 से थोड़ा नीचे रुकती है, उससे कहीं ज़्यादा ज़ोरदार बीट — जैसे कोई एक्सेंट या ड्रॉप की शुरुआती किक — 100 तक पहुँचती है, और हल्की बीट उससे नीचे रुक जाती हैं। बैंड कुछ ही बीट में दोबारा सीख लेता है कि ज़ोरदार किसे माना जाए, इसलिए शांत हिस्से में भी थोड़ी देर बाद स्तर फिर ऊपर आ जाता है।
+Audio.strings::AUDIO_LEARN_HELP	लर्न का इस्तेमाल करें या चैनल और CC खुद दर्ज करें।
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	इनपुट %ld के लिए कंट्रोल हिलाएँ
+Audio.strings::AUDIO_SETUP_MIDI	MIDI सेटअप
+Audio.strings::GENERATOR_INFO_ATTACK	ट्रिगर से आकृति के शिखर तक का समय।
+Audio.strings::GENERATOR_INFO_RELEASE	ट्रिगर खत्म होने के बाद वापस शून्य तक आने का समय। सिर्फ़ गेट में।
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	इनपुट %ld
+Audio.strings::AUDIO_MIDDLE	मिड
+Audio.strings::AUDIO_VERTICAL	खड़ा
+Audio.strings::AUDIO_TREBLE	ट्रेबल
+Audio.strings::GENERATOR_INFO_SUSTAIN	वह स्तर जिस पर ट्रिगर चालू रहने तक आकृति बनी रहती है। सिर्फ़ गेट में।
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	चै. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	पैरामीटर %ld के लिए कंट्रोल हिलाएँ
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	ऑडियो • %@
+Audio.strings::AUDIO_HAND_TRACKING	हैंड ट्रैकिंग
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	नोट %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	सहेजा: चै. %ld • नोट %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	इस बैंड की ट्रिगर ऊँचाई — उसकी रेखा पर बना बिंदु। जब बैंड का सिग्नल बिंदु से ऊपर जाता है, तो बैंड 100 पर पहुँच जाता है; जब नीचे आता है, तो वापस 0 पर। बैंड के ट्रिगर रहने तक बिंदु भरा हुआ दिखता है।
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	शिखर से नीचे स्थिर स्तर तक आने का समय। वन शॉट में स्थिर स्तर नहीं होता, इसलिए यह पूरी तरह वापस शून्य तक गिरने का समय है।
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld मि.से.
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	चै. %ld • नोट %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f से.
+Audio.strings::AUDIO_RANGE	रेंज
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • चै. %ld नोट %ld
+Audio.strings::AUDIO_TOTAL	कुल
+Audio.strings::AUDIO_AUDIO	ऑडियो
+Audio.strings::AUDIO_ENABLE_MIC	माइक्रोफ़ोन चालू करें
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	MIDI डिवाइस खोजें
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	बैंड %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	सिग्नल की प्रतीक्षा… नॉब घुमाएँ या फ़ेडर खिसकाएँ
+Home.strings::HOME_ADVENT_REMINDER_BODY	आज का क्रिसमस विज़ुअल अनलॉक करने के लिए इसे खोलें। यह हमेशा के लिए आपका है।
+Home.strings::HOME_SORT_ALPHABETICAL	वर्णानुक्रम
+Home.strings::HOME_CATEGORY_ALL	खास
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	आप आज का तोहफ़ा खोल सकते हैं!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	मिला: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	टीवी पर “Manual Connection” में दिखाया गया IP पता दर्ज करें।
+Home.strings::HOME_NEW_MAPPING	नया प्रोजेक्ट
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	रेखाओं में बेरी
+Home.strings::HOME_CONNECT_WIRED	वायर्ड
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	यह प्रोजेक्ट वापस नहीं लाया जा सकेगा।
+Home.strings::HOME_IDEA_COZY_CABIN	आरामदेह केबिन
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	AirPlay के लिए कंट्रोल सेंटर खोलें, स्क्रीन मिररिंग पर टैप करें, फिर मिररिंग रोकें पर टैप करें। केबल कनेक्शन के लिए अडैप्टर निकालें।
+Home.strings::HOME_IDEA_RETRO_DRIVE	रेट्रो ड्राइव
+Home.strings::HOME_STEP_ONE	चरण 1
+Home.strings::CAST_STARTED_MESSAGE	अब आपके प्रोजेक्टर पर Lazy Lighting Link ऐप पर स्ट्रीम हो रहा है।
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	बर्फ़ीली घंटियाँ
+Home.strings::HOME_FULL_DOCUMENTATION	पूरी गाइड
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	वार्म-अप के बाद प्रति शेडर %d फ़्रेम %@ पर मापे गए।
+Home.strings::HOME_ADVENT_SUBSCRIBE	सभी तोहफ़े अभी खोलने के लिए Lazy Lighting Pro पाएं
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	आपके अनलॉक किए गए तोहफ़े %@ तक मुफ़्त रहेंगे, या Lazy Lighting Pro के साथ हमेशा के लिए।
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	खुलने में %@
+Home.strings::HOME_TEMPLATES	टेम्पलेट से शुरू करें
+Home.strings::CAST_PAIRING_PIN_MESSAGE	TV पर दिख रहा चार अंकों का PIN दर्ज करें।
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	आधी रात का पैटर्न
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	प्रोजेक्टर आउटपुट Lazy Lighting Link पर स्ट्रीम करें
+Home.strings::HOME_SAVED_SESSIONS	सहेजे गए सेशन
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	कद्दू की चमक
+Home.strings::HOME_ADVENT_REMINDERS	तोहफ़ों के रिमाइंडर
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	रोज़ के तोहफ़ों की सूचना पाएं
+Home.strings::HOME_THIS_SESSION	यह सेशन
+Home.strings::SHADER_AUDIT_MAX_FORMAT	अधिकतम %.2f ms
+Home.strings::HOME_MAPPING_TITLE	मैपिंग बनाएँ
+Home.strings::HOME_FREE_SLOT_REPLACE	नया प्रोजेक्ट शुरू करें
+Home.strings::HOME_PROJECTS	प्रोजेक्ट
+Home.strings::HOME_SECTION_PROJECTOR	प्रोजेक्टर
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	कनेक्ट है
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	पूरा हुआ • शेडर: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	भुतहा खिड़की
+Home.strings::HOME_PROJECT_BADGE	आकृतियाँ: %d · विज़ुअल: %d
+Home.strings::HOME_OPEN_WARNING	मौजूदा मैपिंग के बदलाव नहीं सहेजे जाएंगे। आगे बढ़ें?
+Home.strings::HOME_PROJECTOR_OUTPUT	आउटपुट
+Home.strings::HOME_OPEN_PROJECT_FORMAT	“%@” खोलें
+Home.strings::HOME_CATEGORY_HOLIDAYS	त्योहार
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	हाथ हिलाते स्नोमैन वाला स्वेटर
+Home.strings::HOME_CONNECT_NO_PROJECTOR	मेरे पास प्रोजेक्टर नहीं है
+Home.strings::EXTERNAL_DISPLAY_TITLE	बाहरी डिस्प्ले
+Home.strings::HOME_RENAME_TAKEN	इस नाम का प्रोजेक्ट पहले से मौजूद है।
+Home.strings::HOME_START_NEW_PROJECT_TITLE	नया प्रोजेक्ट
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	जल्द आ रहा है
+Home.strings::HOME_FREE_SLOT_GET_PRO	Lazy Lighting Pro पाएं
+Home.strings::HOME_OVERWRITE_WARNING	क्या आप इस सहेजी हुई फ़ाइल को बदलना चाहते हैं?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	रेखाओं में जंगल
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	मुफ़्त अकाउंट में एक प्रोजेक्ट रहता है। नया शुरू करने पर “%@” हमेशा के लिए डिलीट हो जाएगा।
+Home.strings::HOME_GALLERY_COMING_SOON	जल्द आ रहा है
+Home.strings::HOME_SHADER_AUDIT_TITLE	शेडर जाँच
+Home.strings::HOME_CREATE_BLANK_PROJECT	खाली से शुरू करें
+Home.strings::HOME_START_NEW_MAPPING	नया खाली प्रोजेक्ट
+Home.strings::HOME_TEMPLATE_CUBE	घन
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	अभी कोई नतीजा नहीं
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU प्रतीक्षा
+Home.strings::HOME_ADVENT_REVEAL_DONE	पूर्ण
+Home.strings::HOME_FREE_SLOT_GO_PRO	अनलिमिटेड प्रोजेक्ट पाएँ
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	जाँच जारी %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	चीड़-हरे तोहफ़े
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	सूचनाएँ चालू करें
+Home.strings::HOME_FREE_SLOT_START_TITLE	नया प्रोजेक्ट शुरू करें?
+Home.strings::HOME_LOAD_PROJECT	प्रोजेक्ट लोड करें
+Home.strings::HOME_ADVENT_INTRO_TITLE	हर दिन एक मुफ़्त त्योहारी विज़ुअल अनलॉक करें!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	नॉर्डिक बुनाई वाला स्वेटर
+Home.strings::HOME_IDEA_FREE	मुफ़्त
+Home.strings::HOME_IDEA_USE	इस्तेमाल करें
+Home.strings::HOME_RESTORE_SESSION	पिछला सेशन बहाल करें
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	दिन %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	बीट क्यूब
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	प्रोजेक्टर कनेक्ट है
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	इवेंट ख़त्म होने में %@
+Home.strings::HOME_CONNECT_PROJECTOR	अपना प्रोजेक्टर कनेक्ट करें
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	औसत %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	अभी नहीं
+Home.strings::HOME_QUICK_START_GUIDE	क्विक स्टार्ट गाइड
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	आपका आख़िरी तोहफ़ा इंतज़ार कर रहा है। आज का क्रिसमस विज़ुअल अनलॉक करने के लिए इसे खोलें।
+Home.strings::HOME_ADVENT_TITLE_FORMAT	तोहफ़ों के %ld दिन
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	अगले तोहफ़े तक
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link या AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	मुफ़्त अकाउंट में एक प्रोजेक्ट रहता है। नया शुरू करने पर “%@” ट्रैश में चला जाएगा।
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	बेहतरीन क्वालिटी, स्थिर और बिना देरी
+Home.strings::HOME_CATEGORY_CUTE	प्यारा
+Home.strings::HOME_PROJECTOR_LAG_TIP	अगर कोई लैग दिखे, तो इसके बजाय केबल कनेक्शन आज़माएं।
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	बेस पल्स दीवार
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	पेंगुइन पार्टी स्वेटर
+Home.strings::HOME_CONNECT_WIRELESS	वायरलेस
+Home.strings::HOME_IDEA_BUBBLE_PARTY	बबल पार्टी
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	हो हो हो स्वेटर
+Home.strings::HOME_ADVENT_REMINDER_TITLE	आपका आज का तोहफ़ा आ गया है 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	कनेक्शन
+Home.strings::HOME_DUPLICATE	कॉपी बनाएँ
+Home.strings::HOME_PROJECT_NAME_BASE	प्रोजेक्ट
+Home.strings::HOME_IDEA_NEON_HORIZON	नियॉन क्षितिज
+Home.strings::HOME_RENAME_TITLE	प्रोजेक्ट का नाम बदलें
+Home.strings::HOME_ADVENT_OPEN	खोलें
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	सभी तोहफ़े अनलॉक हो गए!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	हर शेडर का रेंडर समय मापें
+Home.strings::HOME_FILTER_ALL	सभी
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	सेज-हरी घंटियाँ और पेड़
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	क्रैनबेरी रंग के तोहफ़े
+Home.strings::HOME_SAVE_PROJECT	प्रोजेक्ट सहेजें
+Home.strings::HOME_AUTOSAVED	अपने आप सहेजा गया
+Home.strings::HOME_ADVENT_OPEN_ALL	सभी खोलें
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	स्नोमैन पैटर्न
+Home.strings::HOME_CONTINUE	आगे बढ़ें
+Home.strings::HOME_IDEAS_ZONE	एक आइडिया से शुरू करें
+Home.strings::HOME_SAVED_PROJECTS	सहेजे गए प्रोजेक्ट
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	पेपरमिंट पैटर्न
+Home.strings::SHADER_AUDIT_FAILED_ROW	असफल
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	प्रोजेक्टर कनेक्ट नहीं है
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	मुफ़्त वर्ज़न में सिर्फ़ एक सक्रिय प्रोजेक्ट रह सकता है।\n“%@” डिलीट हो जाएगा।
+Home.strings::HOME_ADVENT_REVEAL_TITLE	विज़ुअल अनलॉक हो गया!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	अपने आप सहेजा गया · %@
+Home.strings::HOME_TAB_IDEAS	आइडिया
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	सांता की स्लेज
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	खिसके हुए कोने को उसकी जगह पर खींचें।
+Home.strings::HOME_SECTION_DESIGNS	डिज़ाइन
+Home.strings::HOME_IDEA_PASTEL_DRIFT	पेस्टल प्रवाह
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	रेखाओं में चीड़
+Home.strings::HOME_SECTION_GET_STARTED	शुरू करें
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	क्रिसमस की शुभकामनाएँ! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	तोहफ़ा खोलने के लिए उस पर टैप करें
+Home.strings::HOME_SORT_LAST_EDITED	अंतिम संपादन
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Lazy Lighting Link या AirPlay डिस्कनेक्ट करें
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld विज़ुअल अनलॉक हो गए!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	घुमावदार रोशनी का पेड़
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	बनाने की तारीख
+Home.strings::CAST_STARTED_TITLE	कनेक्शन सफल हुआ
+Home.strings::HOME_DEFAULT_PROJECT_NAME	मैपिंग
+Home.strings::HOME_END_CONNECTION	कनेक्शन समाप्त करें
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	जगमगाते पेड़ों वाला स्वेटर
+Home.strings::HOME_MY_PROJECTS	मेरे प्रोजेक्ट
+Home.strings::HOME_IDEA_COMING_SOON_BODY	तैयार प्रोजेक्ट आने वाले अपडेट में मिलेंगे। यह सिर्फ़ प्रीव्यू है।
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	खिड़की की रोशनी
+Home.strings::HOME_WIRELESS_CONNECTION	वायरलेस कनेक्शन
+Home.strings::CAST_STOPPED_TITLE	वायरलेस कास्ट रुक गया
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	चीड़ के पेड़ों वाला पैटर्न
+Home.strings::HOME_ADVENT_CARD_TODAY	आज का तोहफ़ा खोलने के लिए तैयार है
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	कनेक्ट नहीं है
+Home.strings::HOME_LAST_SESSION	पिछला सेशन
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	पेड़ों वाला पैटर्न
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	रेखाओं में आधी रात
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	हल्की बर्फ़बारी
+Home.strings::CAST_FAILED_TITLE	वायरलेस कास्ट असफल
+Home.strings::HOME_TEMPLATE_CIRCLE	वृत्त
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	जिंजरब्रेड परेड
+Home.strings::HOME_TEMPLATE_SQUARE	वर्ग
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	टूर
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	तोहफ़ों वाला पैटर्न
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	सैंपल: %d • %@ समय
+Home.strings::HOME_GALLERY	Lazy Lighting गैलरी
+Home.strings::HOME_DESIGNS_EMPTY	आपका सबसे हाल का प्रोजेक्ट यहाँ दिखेगा।
+Home.strings::HOME_FREE_SLOT_TITLE	अपना प्रोजेक्ट बदलें?
+Home.strings::HOME_RESUME	जारी रखें
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	कैंडी केन स्वेटर
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	आपके अनलॉक किए गए तोहफ़े %@ तक मुफ़्त रहेंगे।
+Home.strings::HOME_CATEGORY_HALLOWEEN	हैलोवीन
+Home.strings::HOME_LAZY_LINK_SUBTITLE	वायरलेस कनेक्ट करें
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	कैंडी केन धारियाँ
+Home.strings::HOME_PRESET_LOAD_FAILED	यह प्रीसेट लोड नहीं हो सका
+Home.strings::HOME_ADVENT_INTRO_OK	ठीक है
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting चुनी गई स्मार्ट लाइट का रंग और चमक नियंत्रित करने के लिए HomeKit का इस्तेमाल करता है।
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting कैमरे का उपयोग आकृतियों का पता लगाने, लाइव कैमरा विज़ुअल दिखाने, गति ट्रैक करने और पेयरिंग कोड स्कैन करने के लिए करता है।
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting आपके डिवाइस और टीवी रिसीवर के बीच वीडियो भेजने के लिए आपके लोकल नेटवर्क का इस्तेमाल करता है।
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	MIDI डिवाइस से कनेक्ट करने के लिए Bluetooth का इस्तेमाल करता है
+InfoPlist.strings::NSUserTrackingUsageDescription	हम ट्रैकिंग का इस्तेमाल यह जानने के लिए करते हैं कि उपयोगकर्ताओं को हमारे ऐप के बारे में कैसे पता चला
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting एक्सपोर्ट की गई इमेज और वीडियो आपके कैमरा रोल में सेव करता है।
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting माइक्रोफ़ोन का उपयोग इसलिए करता है ताकि आपके विज़ुअल संगीत और आवाज़ पर प्रतिक्रिया दे सकें।
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	AprilTag ट्रैकिंग शुरू करने से पहले प्रोजेक्टर या बाहरी डिस्प्ले जोड़ें।
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	संपादित करने के लिए आकृति चुनें
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	मुख्य विषय मिल गया। पूर्ण पर टैप करें या हाथ से रूपरेखा बनाने के लिए आकृतियाँ चुनें।
+Mapping.strings::MAPPING_SHAPE_BOX	घनाभ
+Mapping.strings::MAPPING_DUPLICATE	डुप्लिकेट बनाएँ
+Mapping.strings::MAPPING_SHAPE_CIRCLE	वृत्त
+Mapping.strings::MAPPING_BACKGROUND_TITLE	मैपिंग बैकग्राउंड
+Mapping.strings::MAPPING_SHAPE_SQUARE	वर्ग
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	कैमरा रोल में सेव करें
+Mapping.strings::MAPPING_RESET	रीसेट करें
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	कई बिंदुओं वाली आकृति को मोड़ा नहीं जा सकता। जारी रखने के लिए इसे चार कोनों वाले बहुभुज में रीसेट करें।
+Mapping.strings::MAPPING_SHAPE_IMAGE	इमेज
+Mapping.strings::Allow camera access to detect shapes with the camera.	कैमरे से आकृतियाँ पहचानने के लिए उसका ऐक्सेस दें।
+Mapping.strings::MAPPING_CONTOUR_NORMAL	सामान्य
+Mapping.strings::MAPPING_HIDE	छिपाएँ
+Mapping.strings::MAPPING_SHAPE_CUBE	घन
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	इन सेटिंग के साथ कोई गहराई क्षेत्र नहीं बचता। इनसेट कम करें या सीमाएँ बदलें।
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	दूसरा एंकर बिंदु जोड़ें
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	स्पष्ट
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	इमेज का स्रोत चुनें।
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	फ़ोटो चुनें। पहचाने गए आयत काली रूपरेखा में दिखेंगे।
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	मुख्य विषय खोजा जा रहा है...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	खड़ा बायाँ
+Mapping.strings::MAPPING_TAB	मैपिंग
+Mapping.strings::MAPPING_CONTOUR_DETAIL	विवरण
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	आयत पहचान में त्रुटि: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	टेम्पलेट एक्सपोर्ट नहीं हो सका
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	बड़ी रूपरेखा बनाएँ
+Mapping.strings::MAPPING_ANCHOR_LOCKED	लॉक है
+Mapping.strings::MAPPING_CONTOUR_MODE	मोड
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	एक लगातार रूपरेखा बनाएँ
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	खड़ा दायाँ
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	पेस्ट करने के लिए इमेज नहीं है
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	दायाँ
+Mapping.strings::MAPPING_CONTOUR_CLEAN	साफ़
+Mapping.strings::MAPPING_CONTOUR_FOCUS	दायरा
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	आकृति पर टैप करें
+Mapping.strings::Import from Photos	फ़ोटो से इंपोर्ट करें
+Mapping.strings::MAPPING_TUT_4_BODY	ऑडियो, MIDI और गति को किसी भी पैरामीटर से जोड़ें, ताकि रोशनी ताल पर चले।
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	अलग करें
+Mapping.strings::MAPPING_CURVE	वक्र
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision कटआउट
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	अपारदर्शिता
+Mapping.strings::Allow camera access for April Tag Tracking.	AprilTag ट्रैकिंग के लिए कैमरे का ऐक्सेस दें।
+Mapping.strings::Camera	कैमरा
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	आड़ा पलटें
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	टेम्पलेट को दोबारा सेव या शेयर करके देखें।
+Mapping.strings::MAPPING_WIDTH	चौड़ाई
+Mapping.strings::MAPPING_RESET_TO_POLYGON	बहुभुज में रीसेट करें
+Mapping.strings::MAPPING_SPHERE	गोला
+Mapping.strings::MAPPING_TUT_COACH_PLAY	मैपिंग पूरी होने पर दृश्य जोड़ने के लिए प्लेबैक मोड में जाएँ।
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	सामान्य
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	इमेज का विश्लेषण हो रहा है…
+Mapping.strings::MAPPING_NEW_SHAPE	नई आकृति
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	स्नैप चालू
+Mapping.strings::Mini-map Thumbnails	मिनी-मैप थंबनेल
+Mapping.strings::MAPPING_EDIT	संपादित करें
+Mapping.strings::MAPPING_RADIUS	गोल कोने
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	बहुभुज में रीसेट करें?
+Mapping.strings::MAPPING_DEPTH	गहराई
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	मिली आकृतियाँ: %1$d। बटनों से चुनें, फिर पूर्ण पर टैप करें।
+Mapping.strings::MAPPING_HEIGHT	ऊँचाई
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	पारदर्शी PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	छोटा
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	चुनी हुई आकृति मिटाएँ
+Mapping.strings::MAPPING_FLIP	पलटें
+Mapping.strings::MAPPING_CUBE_SIZE	आकार
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	इस टेम्पलेट को सेव करने के लिए सेटिंग्स में फ़ोटो लाइब्रेरी का ऐक्सेस दें। आप इसे शेयर से भी एक्सपोर्ट कर सकते हैं।
+Mapping.strings::MAPPING_BEND_COACH	मोड़ जोड़ने के लिए आकृति के किनारे पर टैप करें
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	समायोजित करें
+Mapping.strings::MAPPING_EDGE_HANDLES	किनारे के हैंडल
+Mapping.strings::MAPPING_SHAPE_OUTLINE	रूपरेखा
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	अपने आप
+Mapping.strings::MAPPING_DEPTH_CURVE	गहराई वक्र
+Mapping.strings::MAPPING_DEPTH_INSET	किनारे का इनसेट
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	मैपिंग बैकग्राउंड बदलें?
+Mapping.strings::MAPPING_CUBE_TITLE	3D घन
+Mapping.strings::MAPPING_SNAP_CORNERS	कोने स्नैप करें
+Mapping.strings::MAPPING_TUT_4_TITLE	संगीत पर प्रतिक्रिया दें
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	मुड़ी हुई आकृति में बिंदु नहीं जोड़े जा सकते। जारी रखने के लिए इसे चार कोनों वाले बहुभुज में रीसेट करें।
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	दूसरी आकृति चुनें
+Mapping.strings::MAPPING_ANCHOR_COUNT	एंकर बिंदु: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	दृश्य और इफ़ेक्ट जोड़ें
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	फिर विश्लेषण करें
+Mapping.strings::April Tag Tracking	AprilTag ट्रैकिंग
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	प्रोजेक्शन मिलाने के लिए संदर्भ इमेज बनाएँ।
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	आड़ा
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	बिंदु का आकार
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	चुनी गई आकृतियाँ: %d। और जोड़ने के लिए टैप करें।
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	मुख्य विषय का मास्क नहीं बन सका।
+Mapping.strings::MAPPING_TUT_2_TITLE	आकृतियाँ बनाएँ और मिलाएँ
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	बॉर्डर दिखाएँ
+Mapping.strings::MAPPING_CONTOUR_FAST	तेज़
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	मैपिंग टेम्पलेट
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	प्रोजेक्शन की फ़ोटो लें और उसे मैपिंग बैकग्राउंड बनाएँ।
+Mapping.strings::MAPPING_GENERAL_SETTINGS	सामान्य सेटिंग्स
+Mapping.strings::MAPPING_TUT_3_BODY	प्लेबैक मोड में आकृतियों को लाइव शेडर, वीडियो और इफ़ेक्ट से भरें।
+Mapping.strings::MAPPING_CONTOUR_DETAILED	विस्तृत
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	फिर न दिखाएँ
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	दूर → पास। एक सहज मोड़ बनाने के लिए वक्र या उसका हैंडल खींचें।
+Mapping.strings::Allow camera access to capture a mapping background.	मैपिंग बैकग्राउंड की फ़ोटो लेने के लिए कैमरे का ऐक्सेस दें।
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	क्लिपबोर्ड से पेस्ट करें
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	पहली बार इस्तेमाल करने पर गहराई मॉडल डाउनलोड होगा (%@)।
+Mapping.strings::MAPPING_EDIT_VISUAL	दृश्य संपादित करें
+Mapping.strings::MAPPING_EXPORT_PREVIEW	मैपिंग टेम्पलेट का प्रीव्यू
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	बड़ा
+Mapping.strings::MAPPING_DEPTH_PHOTO	फ़ोटो
+Mapping.strings::MAPPING_RECTANGLE_NONE	कोई आयत नहीं मिला।
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	आकृति की पहचान हो रही है...
+Mapping.strings::MAPPING_TUT_1_TITLE	किसी भी चीज़ पर प्रोजेक्ट करें
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	सेटिंग्स खोलें
+Mapping.strings::MAPPING_UNHIDE	फिर दिखाएँ
+Mapping.strings::MAPPING_ANCHOR_POINT	एंकर बिंदु
+Mapping.strings::MASK	मास्क
+Mapping.strings::MAPPING_BEND	मोड़ें
+Mapping.strings::MAPPING_POINT	बिंदु जोड़ें
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	आयत पहचाने जा रहे हैं…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	पारदर्शी बैकग्राउंड वाली इमेज इंपोर्ट करें
+Mapping.strings::MAPPING_TUT_COACH_DRAG	कोनों को खींचकर सतह से मिलाएँ
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	एंकर बिंदु %d खिसकाएँ
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	स्मार्ट आकृति पहचान
+Mapping.strings::MAPPING_CONTOUR_FINE	बारीक
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	विश्लेषण का समय समाप्त हुआ। सरल इमेज आज़माएँ।
+Mapping.strings::MAPPING_DEPTH_PREVIEW	प्रीव्यू
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	एंकर बिंदु %d हटाएँ
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	आकृति जोड़ें
+Mapping.strings::MAPPING_PERSPECTIVE	परिप्रेक्ष्य
+Mapping.strings::MAPPING_ROTATE	घुमाएँ
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	फ़ोटो गैलरी खोलें
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	पारदर्शी इमेज जोड़ें
+Mapping.strings::MAPPING_ORIENTATION_TITLE	प्रोजेक्टर की दिशा
+Mapping.strings::MAPPING_DEPTH_DIVIDER	सीमा %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	फ़ोटो बैकग्राउंड
+Mapping.strings::MAPPING_TUT_COACH_ADD	पहली आकृति जोड़ने के लिए + पर टैप करें
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	मुख्य विषय
+Mapping.strings::MAPPING_EDGES	किनारे
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	शतरंज पैटर्न
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	अमान्य इमेज
+Mapping.strings::MAPPING_EXPORT_SAVED	कैमरा रोल में सेव हुआ
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	पारदर्शी बैकग्राउंड वाली PNG इमेज चुनें।
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	पहचाने गए आयत: %1$d।
+Mapping.strings::MAPPING_DEPTH_EDIT	गहराई संपादित करें
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	फ़ोटो में सेव करने की अनुमति दें
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	बदलें
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	रद्द किया गया।
+Mapping.strings::MAPPING_TUT_SKIP	ट्यूटोरियल छोड़ें
+Mapping.strings::4 (Square)	4 (वर्ग)
+Mapping.strings::MAPPING_TRANSFORM	रूप बदलें
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	फ़ोटो में किसी बारीक हिस्से पर टैप करके उसे लॉक करें। रद्द करने के लिए “एंकर बिंदु” पर फिर से टैप करें।
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	बायाँ
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	मुख्य विषय नहीं मिला।
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	खड़ा
+Mapping.strings::MAPPING_TUT_2_BODY	वर्ग, वृत्त, घन और टेक्स्ट जोड़ें, फिर कोनों को खींचकर असली वस्तु से मिलाएँ।
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	इस जगह कोई आकृति नहीं मिली। फिर टैप करें।
+Mapping.strings::MAPPING_EXPORT_SHARE	शेयर करें
+Mapping.strings::MAPPING_RETURN_HOME	होम पर लौटें
+Mapping.strings::MAPPING_TUT_CONTINUE	बनाना शुरू करें
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	उलटा
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	मध्यम
+Mapping.strings::MAPPING_EXPORT_SAVING	सेव हो रहा है…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	आकृतियों का विश्लेषण हो रहा है...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	फ़ोटो को संदर्भ बैकग्राउंड की तरह इस्तेमाल करें।
+Mapping.strings::MAPPING_SHOW_VISUAL	दृश्य दिखाएँ
+Mapping.strings::Corners	कोने
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	टेम्पलेट
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	डिफ़ॉल्ट
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	स्पष्ट आकृतियाँ नहीं मिलीं। न्यूनतम आकार घटाएँ, दायरा सभी पर रखें या मुख्य विषय चुनें।
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	जिस आकृति को अलग करना है, उस पर टैप करें।
+Mapping.strings::MAPPING_TUT_NEXT	अगला
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	कटआउट, गहराई और रेखाओं के बीच बदलता है।
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	एंकर बिंदु की जगह बदलें
+Mapping.strings::MAPPING_DELETE	मिटाएँ
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	मैपिंग में फ़ोटो इस्तेमाल करने का तरीका चुनें।
+Mapping.strings::MAPPING_SHAPE_TEXT	टेक्स्ट
+Mapping.strings::Use Template Image	टेम्पलेट इमेज इस्तेमाल करें
+Mapping.strings::MAPPING_ROUND_CORNER	कोना गोल करें
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	बहुभुज से इनपुट इमेज को विकृत नहीं किया जा सकता। दिखाने के लिए प्लेबैक पर टैप करके मास्क मोड में जाएँ।
+Mapping.strings::MAPPING_CORNER_RADIUS	कोने की त्रिज्या
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	इस्तेमाल योग्य इमेज डेटा नहीं है।
+Mapping.strings::MAPPING_FLIP_VERTICAL	खड़ा पलटें
+Mapping.strings::MAPPING_ANCHOR_REMOVE	एंकर बिंदु हटाएँ
+Mapping.strings::A camera is required to capture a mapping background.	मैपिंग बैकग्राउंड की फ़ोटो लेने के लिए कैमरा चाहिए।
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	टेम्पलेट इमेज इस्तेमाल करें
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	विकल्प
+Mapping.strings::A camera is required for April Tag Tracking.	AprilTag ट्रैकिंग के लिए कैमरा चाहिए।
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	चार AprilTag प्रोजेक्ट करें, ताकि बैकग्राउंड की फ़ोटो अपने आप ली और मिलाई जा सके।
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	केवल एक मैपिंग बैकग्राउंड रखा जा सकता है। नया जोड़ने पर मौजूदा बैकग्राउंड बदल जाएगा।
+Mapping.strings::MAPPING_CUBE_ROLL	रोल
+Mapping.strings::MAPPING_EXPORT_CONTRAST	कंट्रास्ट रंग
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	इमेज लोड हुई। आयत पहचाने जा रहे हैं…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	संवेदनशीलता
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	टेक्स्ट दर्ज करें
+Mapping.strings::MAPPING_SHAPE_POLYGON	बहुभुज
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	फ़ोटो लेकर आकृतियाँ अपने आप पहचानें
+Mapping.strings::MAPPING_REMOVE_WELD	कोनों का जोड़ हटाएँ
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	मैपिंग बैकग्राउंड जोड़ें
+Mapping.strings::MAPPING_OK	ठीक है
+Mapping.strings::Camera access needed	कैमरे की अनुमति चाहिए
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	पहले क्लिपबोर्ड पर इमेज कॉपी करें, फिर कोशिश करें।
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	मैन्युअल
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	आकृति का विवरण
+Mapping.strings::MAPPING_TUT_1_BODY	प्रोजेक्शन मैपिंग असली वस्तुओं को स्क्रीन बना देती है। यहाँ बनाई गई आकृतियाँ प्रोजेक्टर की रोशनी बनकर दिखाई देती हैं।
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	न्यूनतम आकार
+Mapping.strings::MAPPING_ROTATE_180	180° घुमाएँ
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	प्रोजेक्शन सतह की फ़ोटो लेने का तरीका चुनें।
+Mapping.strings::MAPPING_SETTINGS_TITLE	मैपिंग सेटिंग्स
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	बहुभुज केवल मास्क मोड में इस्तेमाल किए जा सकते हैं
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	आयताकार मास्क
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	यह जगह पर है
+Onboarding.strings::CONNECTION_PLACE_TITLE	प्रोजेक्टर रखें
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	1–2 मिनट लगते हैं
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	दोनों को एक ही Wi-Fi से जोड़ें
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	नहीं, मुझे प्रोजेक्टर चाहिए
+Onboarding.strings::CONNECTION_LINK_MANUAL	मैन्युअली कनेक्ट करें
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	अपनी पसंद सेट करें
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	शानदार विज़ुअल बनाएँ और अपनी जगह को जीवंत करें।
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	लग गया
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	अपनी पहली टेस्ट मैपिंग बनाएँ
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	प्रोजेक्टर नहीं है? कोई बात नहीं।
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	उसे AirPlay सूची से चुनें
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	प्रोजेक्टर कनेक्ट हो गया
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	सबसे आसान सेटअप
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	अपना प्रोजेक्टर कनेक्ट करें
+Onboarding.strings::ONBOARDING_INTRO_GOAL	लक्ष्य
+Onboarding.strings::WELCOME_TITLE	स्वागत है\nLazy Lighting में
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	इस स्क्रीन पर आज़माएँ
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link या AirPlay, आज़माने के लिए बढ़िया।
+Onboarding.strings::CONNECTION_DONE_BODY	आपका प्रोजेक्टर तैयार है। चलिए आपकी पहली चीज़ की मैपिंग करते हैं।
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	सादा
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	सबसे अच्छे रंगों के लिए रोशनी कम करें
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	HDMI वाला सिरा प्रोजेक्टर में लगाएँ
+Onboarding.strings::CONNECTION_HELP_CABLE	केबल को दोनों सिरों पर मज़बूती से लगाएँ
+Onboarding.strings::WELCOME_POCKET_TAGLINE	आपकी जेब में प्रोजेक्शन मैपिंग
+Onboarding.strings::CONNECTION_USE_AIRPLAY	इसके बजाय AirPlay इस्तेमाल करें
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	अपनी मैपिंग पसंद को कस्टमाइज़ करें
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	आकृति जोड़ने के लिए %@ पर टैप करें।
+Onboarding.strings::ONBOARDING_INTRO_HOW	यह कैसे काम करता है
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	सब तैयार है!
+Onboarding.strings::CONNECTION_HELP_LENS	लेंस कवर खोलें और प्रोजेक्टर को स्टैंडबाय से जगाएँ
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	प्रोजेक्टर पर Lazy Lighting Link खोलें
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	किसी भी प्रोजेक्टर के साथ काम करता है
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	प्रोजेक्टर चालू करें और HDMI चुनें
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	बिल्ली ढूँढी जा रही है
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	अभी प्रोजेक्टर की ज़रूरत नहीं
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	अपना Apple TV या AirPlay प्रोजेक्टर चालू करें
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	ये आज़माएँ, फिर दोबारा जाँचें।
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	खुल गया
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	दोनों एक ही Wi-Fi पर हैं
+Onboarding.strings::ONBOARDING_DESIGN_BODY	खिसके हुए कोने को उसकी जगह पर खींचें।
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	अभी बनाना शुरू करें, प्रोजेक्टर बाद में जोड़ें
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	आपकी पहली मैपिंग तैयार है
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	%@ से HDMI केबल से कनेक्ट करें
+Onboarding.strings::CONNECTION_HARDWARE_BODY	पूरे प्रोजेक्शन मैपिंग सेटअप के लिए हमारे सुझाए गए उपकरण देखें।
+Onboarding.strings::ONBOARDING_TAGLINE	आपकी जेब में प्रोजेक्शन मैपिंग।
+Onboarding.strings::CONNECTION_POWER_BODY	पावर बटन दबाएँ, और अगर लेंस कवर है तो उसे खोलें।
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	अपना पहला मैपिंग प्रोजेक्ट डिज़ाइन करें
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	मिनटों में अपना पहला शो बनाएँ
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	मेरी पहली मैपिंग
+Onboarding.strings::CONNECTION_CONNECTING	कनेक्ट हो रहा है…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	सिर्फ़ अपने फ़ोन से किसी भी चीज़ पर मैपिंग करें।
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	अपनी मैपिंग दिखाने के लिए अपना प्रोजेक्टर कनेक्ट करें
+Onboarding.strings::CONNECTION_SKIP_SETUP	प्रोजेक्टर सेटअप छोड़ें
+Onboarding.strings::CONNECTION_HELP_POWER	पक्का करें कि प्रोजेक्टर चालू है
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	टाइलें
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	सुझाए गए प्रोजेक्टर\nऔर एक्सेसरीज़ देखें
+Onboarding.strings::CONNECTION_METHOD_TITLE	कनेक्शन का तरीका चुनें
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	प्रोजेक्टर के बिना शुरू करें
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link आपके प्रोजेक्टर को वायरलेस स्क्रीन बनाता है और तैयार वीडियो खुद चला सकता है। इसे प्रोजेक्टर के ऐप स्टोर से पाएं।
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	इसे जगमगाते देखें
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	बढ़िया! चलिए आपकी नई मैपिंग चलाते हैं।
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	हाइलाइट किए गए विज़ुअल पर टैप करके उसे रोशन करें।
+Onboarding.strings::WELCOME_SUBTITLE	प्रोजेक्शन मैपिंग को आसान बनाएँ
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	अपने %@ के Lightning पोर्ट को प्रोजेक्टर के HDMI पोर्ट से कनेक्ट करें।
+Onboarding.strings::CONNECTION_METHOD_BODY	अपना पहला मैपिंग प्रोजेक्ट बनाने के लिए प्रोजेक्टर को इस डिवाइस से कनेक्ट करें।
+Onboarding.strings::CONNECTION_DONE_TITLE	सब तैयार है!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	अपने %@ के USB पोर्ट को प्रोजेक्टर के HDMI पोर्ट से कनेक्ट करें।
+Onboarding.strings::CONNECTION_PLACE_BODY	इसे टेबल या ट्राइपॉड पर रखें और उस चीज़ की ओर करें जिसे आप रोशन करना चाहते हैं।
+Onboarding.strings::WELCOME_START_BUTTON	शुरू करें
+Onboarding.strings::ONBOARDING_SETUP_TITLE	आपका प्रोजेक्ट तैयार हो रहा है
+Onboarding.strings::CONNECTION_CHECK_NO	नहीं, नहीं दिख रहा
+Onboarding.strings::CONNECTION_TV_TITLE	प्रोजेक्टर नहीं है? कोई बात नहीं।
+Onboarding.strings::ONBOARDING_PICK_BODY	शुरू करने के लिए एक टेम्पलेट चुनें
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	हमें अभी आपका प्रोजेक्टर नहीं मिल रहा
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	मैपिंग पूरी हुई!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	ऐप में Live Cast खोलें
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	वायरलेस तरीके से कनेक्ट करें
+Onboarding.strings::CONNECTION_CHECK_BODY	अब आपके प्रोजेक्टर पर Lazy Lighting लोगो के साथ एक सफ़ेद ग्रिड दिखनी चाहिए।
+Onboarding.strings::CONNECTION_READY_BODY	अगर आपके पास प्रोजेक्टर है, तो हम उसे तुरंत कनेक्ट करने में मदद करेंगे। अगर नहीं है, तब भी आप अभी बनाना शुरू कर सकते हैं।
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	केबल को अपने %@ में लगाएँ
+Onboarding.strings::CONNECTION_HELP_PORT	कोई दूसरा HDMI पोर्ट या केबल आज़माएँ
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	आपकी मैपिंग सेव हो रही है
+Onboarding.strings::CONNECTION_HELP_RETRY	दोबारा जाँचें
+Onboarding.strings::WELCOME_LEGAL_FORMAT	आगे बढ़कर आप %1$@ और %2$@ से सहमत होते हैं
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	हाँ, वो भी जो अलमारी के किसी कोने में पड़ा है।
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	लुक चुनें
+Onboarding.strings::CONNECTION_HELP_ADAPTER	अगर अडैप्टर में चार्जिंग पोर्ट है, तो उसे बिजली से जोड़ें
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	बिना देरी के
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	पहली बार? सेटअप गाइड खोलें
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	आपका %@ और प्रोजेक्टर एक ही नेटवर्क पर होने चाहिए।
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	चीज़ की ओर, लगभग बीच में
+Onboarding.strings::CONNECTION_CABLE	केबल से कनेक्ट करें
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	केबल से या वायरलेस तरीके से
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	केबल चाहिए?
+Onboarding.strings::CONNECTION_HDMI_INPUT	अपने आप कनेक्ट न हो तो प्रोजेक्टर का इनपुट HDMI पर करें।
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	अपना Apple TV या AirPlay प्रोजेक्टर चालू करें, फिर उसे सूची से चुनें।
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	आपके विज़ुअल लोड हो रहे हैं
+Onboarding.strings::CONNECTION_HELP_RECONNECT	केबल निकालें और फिर से लगाएँ
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	चलिए तस्वीर को दीवार पर लाते हैं
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	लगभग 1–3 मीटर दूर
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	आप इसे बाद में बदल सकते हैं।
+Onboarding.strings::CONNECTION_PLUG_WAITING	प्रोजेक्टर का इंतज़ार…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	विज़ुअल चुनने के लिए + पर टैप करें।
+Onboarding.strings::CONNECTION_POWER_TITLE	प्रोजेक्टर चालू करें
+Onboarding.strings::CONNECTION_HDMI_TITLE	प्रोजेक्टर पर HDMI चुनें
+Onboarding.strings::CONNECTION_HELP_INPUT	प्रोजेक्टर का इनपुट (सोर्स) HDMI पर सेट करें
+Onboarding.strings::CONNECTION_LINK_SEARCHING	आपका प्रोजेक्टर खोजा जा रहा है…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	डिब्बा
+Onboarding.strings::CONNECTION_CHECK_TITLE	क्या आपको यह दीवार पर दिख रहा है?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	मैपिंग को ठीक-ठाक करें
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	आपका डिवाइस कनेक्ट है, इसलिए आमतौर पर यह प्रोजेक्टर की कोई सेटिंग होती है।
+Onboarding.strings::CONNECTION_DONE_CONFIRM	मैपिंग शुरू करें
+Onboarding.strings::CONNECTION_TV_BODY	विज़ुअल्स यहीं अपनी स्क्रीन पर चलाएँ, और जब प्रोजेक्टर मिले तब कनेक्ट करें।
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	आपकी स्टाइल लागू हो रही है
+Onboarding.strings::WELCOME_TITLE_ALT	स्वागत है\nLazy Lighting में⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	आपके पहले मैपिंग प्रोजेक्ट से बस एक कदम दूर
+Onboarding.strings::CONNECTION_VIEW_GUIDE	कनेक्शन गाइड देखें
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	कोई भी प्रोजेक्टर इस्तेमाल करें
+Onboarding.strings::CONNECTION_POWER_CONFIRM	चालू हो गया
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	मेरा प्रोजेक्टर कनेक्ट करें
+Onboarding.strings::ONBOARDING_INTRO_TITLE	अपनी पहली मैपिंग बनाएँ
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	एक टेम्पलेट चुनें
+Onboarding.strings::CONNECTION_CHECK_YES	हाँ, दिख रहा है
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	अभी विज़ुअल बनाना शुरू करें और प्रोजेक्टर बाद में कनेक्ट करें।
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	आपका प्रोजेक्टर नीचे दिखेगा। कनेक्ट करने के लिए उस पर टैप करें।
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	सब कुछ बिल्कुल सही बैठ गया है।
+Onboarding.strings::ONBOARDING_PICK_TITLE	अपना पहला प्रोजेक्ट बनाएँ
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	काम आने वाली केबल देखें
+Onboarding.strings::CONNECTION_LINK_APP_BODY	अगर यह अभी इंस्टॉल नहीं है, तो इसे प्रोजेक्टर के ऐप स्टोर से डाउनलोड करें।
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	सिर्फ़ अपने iPad से किसी भी चीज़ पर मैपिंग करें।
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	मेरे पास अभी प्रोजेक्टर नहीं है
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	भँवर
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	टिमटिमाहट
+Parameters.strings::PARAMETERS_BLOOM	प्रकाश का फैलाव
+Parameters.strings::PARAMETERS_CHARGE	आवेश
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	बहाव
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	गहराई का निखार
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	परतों की संख्या
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	फलक झुकाव
+Parameters.strings::PARAMETERS_SHATTER	चकनाचूर
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	छाया का फैलाव
+Parameters.strings::PARAMETERS_VEL_FLOW	वेग प्रवाह
+Parameters.strings::PARAMETERS_GROUP_TIME	समय
+Parameters.strings::PARAMETERS_TRAILS	निशान
+Parameters.strings::PARAMETERS_TILE_SIZE	टाइल का आकार
+Parameters.strings::PARAMETERS_SMOKE	धुआँ
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	धागे की चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	टाइल की रंगत
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	किनारों का कंट्रास्ट
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	लपट का घुमाव
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	लैम्प की गर्माहट
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	पारदर्शी पृष्ठभूमि
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	रंग फैलाव
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	धागों की संख्या
+Parameters.strings::PARAMETERS_NODE_COUNT	नोड की संख्या
+Parameters.strings::PARAMETERS_ROTATE_X	घुमाव X
+Parameters.strings::PARAMETERS_SLICES	खंड
+Parameters.strings::PARAMETERS_GROUP_RING	वलय
+Parameters.strings::PARAMETERS_GROUP_FX	इफ़ेक्ट
+Parameters.strings::PARAMETERS_PALETTE_SPEED	पैलेट की गति
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	पेन की चिंगारी
+Parameters.strings::PARAMETERS_BRIGHTNESS	चमक
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	किनारे की दीप्ति
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	चिकनाई
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	वर्ण विक्षेपण
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	रेखाओं का कंपन
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	बिंदुओं की साँस
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	प्रतीकों का घनत्व
+Parameters.strings::PARAMETERS_CHAOS	अव्यवस्था
+Parameters.strings::PARAMETERS_DEPTH_SPEED	गति
+Parameters.strings::PARAMETERS_DEPTH_TEAR	फटाव
+Parameters.strings::PARAMETERS_SPREAD	फैलाव
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	बिजली की चौड़ाई
+Parameters.strings::PARAMETERS_VALUE	मान
+Parameters.strings::PARAMETERS_BORDER_COLOR	किनारे का रंग
+Parameters.strings::PARAMETERS_SWIRL	भँवर
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	धातु की गर्माहट
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	सुरंग की गति
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	हथौड़ा बनावट गहराई
+Parameters.strings::PARAMETERS_FLICKER	झिलमिलाहट
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	बूँदों की चिकनाई
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	भौतिकी
+Parameters.strings::PARAMETERS_POST_FX	अंतिम इफ़ेक्ट
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	कॉमिक स्याही
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	गहराई पैरालैक्स
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	टाइलों का खिसकना
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	नसों का स्केल
+Parameters.strings::PARAMETERS_TILES	टाइलें
+Parameters.strings::PARAMETERS_VIEW_Y	दृश्य Y
+Parameters.strings::PARAMETERS_BOUNCE	उछाल
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	रंग विभाजन
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	रोशनी की ऊँचाई
+Parameters.strings::PARAMETERS_NODES	नोड
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	क्षेत्र फेरबदल
+Parameters.strings::PARAMETERS_PALETTE_FREQ	पैलेट की आवृत्ति
+Parameters.strings::PARAMETERS_PHASE_B	नीला फ़ेज़
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	रोशनी की चौड़ाई
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	बूँदों का कंपन
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	रंग चक्र
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	टपकन की चमक
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	इको की संख्या
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	हैच परतें
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	रोशनी का कोण
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	इको के बीच दूरी
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	टाइल का आकार
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	प्रभामंडल
+Parameters.strings::PARAMETERS_GROUP_PATTERN	पैटर्न
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	परतों की संख्या
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	पिक्सेल बदलाव
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	आफ्टरग्लो
+Parameters.strings::PARAMETERS_OPEN_WIDTH	खुलाव की चौड़ाई
+Parameters.strings::PARAMETERS_GROUP_BOX	बॉक्स
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	लपट का रंग
+Parameters.strings::PARAMETERS_POS_Y	स्थिति Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	स्वीप की चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	बारिश की मात्रा
+Parameters.strings::PARAMETERS_DETAIL	विवरण
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	वर्ण का बदलाव
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	परदों की तीक्ष्णता
+Parameters.strings::PARAMETERS_OBLIQUE	झुकाव
+Parameters.strings::PARAMETERS_DEPTH_HOLD	प्लेटों की हलचल
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB विभाजन
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	स्ट्रोक क्रम
+Parameters.strings::PARAMETERS_ROTATE	घुमाएँ
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	उभार की गहराई
+Parameters.strings::PARAMETERS_WARMTH	गर्माहट
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	पैबंद
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	बिजलियों की संख्या
+Parameters.strings::PARAMETERS_COLOR	रंग
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	बूँदों की चमक
+Parameters.strings::PARAMETERS_SMOOTHNESS	चिकनाई
+Parameters.strings::PARAMETERS_VIGNETTE	विन्येट
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	ट्यूब मिश्रण
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	बिंदुओं का आकार
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	चमक की लहर
+Parameters.strings::PARAMETERS_DRAW_HUE	चित्र का वर्ण
+Parameters.strings::PARAMETERS_WALL_HUE	दीवार का वर्ण
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	रेखाओं का खिंचाव
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	भटकाव
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	रोशनी 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	ज़ूम की गति
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	टिमटिमाने की दर
+Parameters.strings::PARAMETERS_FLOW_SPEED	प्रवाह की गति
+Parameters.strings::PARAMETERS_GROUP_COLOR	रंग
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	स्पंदन की चौड़ाई
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	लाल रोशनी
+Parameters.strings::PARAMETERS_PHASE	फ़ेज़
+Parameters.strings::PARAMETERS_REPETITIONS	दोहराव
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	तारों का रंग
+Parameters.strings::PARAMETERS_BREATHE	श्वास
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	मिसरजिस्टर
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	ढलान प्रतिक्रिया
+Parameters.strings::PARAMETERS_DEPTH_BEAT	टकराव
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	कैस्केड
+Parameters.strings::PARAMETERS_HUE_SHIFT	वर्ण का बदलाव
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	गहराई का फैलाव
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	स्कैनलाइन की चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	रिंग अंतराल
+Parameters.strings::PARAMETERS_DYE_FLOW	रंजक का प्रवाह
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	रेखा की चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	जोड़ों की चमक
+Parameters.strings::PARAMETERS_MODE	मोड
+Parameters.strings::PARAMETERS_RING_WIDTH	वलय की चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH	गहराई
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	स्ट्रोक लंबाई
+Parameters.strings::PARAMETERS_GROUP_OPENING	खुलाव
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	हैच कंट्रास्ट
+Parameters.strings::PARAMETERS_BRUSH_SIZE	ब्रश का आकार
+Parameters.strings::PARAMETERS_CENTER_LIGHT	केंद्र की रोशनी
+Parameters.strings::PARAMETERS_BLOB_RADIUS	बूँदों की त्रिज्या
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	लेज़र की चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH_CURL	कुंडलन
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	स्कैन की छाप
+Parameters.strings::PARAMETERS_ERUPTION	विस्फोट
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	रंग की आवृत्ति
+Parameters.strings::PARAMETERS_VEL_TRAILS	वेग के निशान
+Parameters.strings::PARAMETERS_GROUP_OPACITY	अपारदर्शिता
+Parameters.strings::PARAMETERS_SQUARE	वर्ग
+Parameters.strings::PARAMETERS_DEPTH_GLINT	दमक
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	एक्सेंट संतृप्ति
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	पेन की चौड़ाई
+Parameters.strings::PARAMETERS_TEXTURE_WARP	टेक्सचर विकृति
+Parameters.strings::PARAMETERS_ACCENT_HUE	एक्सेंट वर्ण
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	लहर की पहुँच
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	सर्पिल
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	रंग की मात्रा
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	आभा
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	पृष्ठभूमि की रेखाएँ
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	धारियाँ / विन्येट
+Parameters.strings::PARAMETERS_EXPONENT	घातांक
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	कंपन की गति
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	रंग चक्र की गति
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	प्रतिबिंब स्केल
+Parameters.strings::PARAMETERS_RINGS	वलय समूह
+Parameters.strings::PARAMETERS_GROUP_BLOOM	प्रकाश का फैलाव
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	क्षय
+Parameters.strings::PARAMETERS_LAYER_ALPHA	परत का अल्फ़ा
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	बूँदों का आकार
+Parameters.strings::PARAMETERS_NODE_ORBIT	नोड की कक्षा
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	ताप
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	हाइलाइट बूस्ट
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	पानी की रोशनी
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	जोड़ की चौड़ाई
+Parameters.strings::PARAMETERS_CORE_BIAS	केंद्र का प्रभाव
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2 तीव्रता
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	मोती जैसी सफ़ेदी
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	खुलाव की ऊँचाई
+Parameters.strings::PARAMETERS_SEQUENCE	क्रम
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	कोशिका स्केल
+Parameters.strings::PARAMETERS_PALETTE	पैलेट
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	रंग स्तर
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	गहराई आवेश
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	संतृप्ति
+Parameters.strings::PARAMETERS_KALEIDO	कैलिडोस्कोप
+Parameters.strings::PARAMETERS_SPEED	गति
+Parameters.strings::PARAMETERS_CURVE	वक्र
+Parameters.strings::PARAMETERS_SHAPE_GAIN	आकृति का प्रवर्धन
+Parameters.strings::PARAMETERS_NODE_SIZE	नोड का आकार
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	निशान की दीप्ति
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	कंट्रास्ट
+Parameters.strings::PARAMETERS_GRAVITY	गुरुत्वाकर्षण
+Parameters.strings::PARAMETERS_HORIZONTAL	क्षैतिज
+Parameters.strings::PARAMETERS_ITERATIONS	पुनरावृत्तियाँ
+Parameters.strings::PARAMETERS_LINE_WIDTH	रेखा की चौड़ाई
+Parameters.strings::PARAMETERS_BREAKUP	विखंडन
+Parameters.strings::PARAMETERS_COLOR_BOOST	रंग बढ़ाएँ
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	रिबन की संख्या
+Parameters.strings::PARAMETERS_INTENSITY	तीव्रता
+Parameters.strings::PARAMETERS_CYCLE_SPEED	चक्र की गति
+Parameters.strings::PARAMETERS_RAINBOW	इंद्रधनुष
+Parameters.strings::PARAMETERS_PULSE	स्पंदन
+Parameters.strings::PARAMETERS_GROUP_SHAPE	आकृति
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	संरचना
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	कपड़े की रोशनी
+Parameters.strings::PARAMETERS_WALL_THICKNESS	दीवार की मोटाई
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	हवा का झूलना
+Parameters.strings::PARAMETERS_BANDS	पट्टियाँ
+Parameters.strings::PARAMETERS_WIDTH	चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	हाथ का कंपन
+Parameters.strings::PARAMETERS_DEPTH_FLOW	प्रवाह
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	स्वीप दिशा
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	परदों की संख्या
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	भिनभिनाहट
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	लेज़र का रंग
+Parameters.strings::PARAMETERS_ROTATE_Y	घुमाव Y
+Parameters.strings::PARAMETERS_PETALS	पंखुड़ियाँ
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	इंद्रधनुष का फैलाव
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	वर्ण A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	पृष्ठभूमि की रोशनी
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	थर्मल
+Parameters.strings::PARAMETERS_PAN_BASE	मूल विस्थापन
+Parameters.strings::PARAMETERS_WARP_AMOUNT	विकृति की मात्रा
+Parameters.strings::PARAMETERS_WAVE_SPEED	तरंग की गति
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	स्कैनलाइन
+Parameters.strings::PARAMETERS_OVERSCAN	ओवरस्कैन
+Parameters.strings::PARAMETERS_WARP_SCALE	विकृति स्केल
+Parameters.strings::PARAMETERS_FOV	दृश्य क्षेत्र
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	गहराई वक्र
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	जलती ट्यूबें
+Parameters.strings::PARAMETERS_INK_TRAILS	स्याही के निशान
+Parameters.strings::PARAMETERS_ROUGHNESS	खुरदरापन
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	शिखर तीक्ष्णता
+Parameters.strings::PARAMETERS_Z_SPEED	Z गति
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	किरण की चौड़ाई
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	धुएँ की कोमलता
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	हरा / बैंगनी
+Parameters.strings::PARAMETERS_SCALE	स्केल
+Parameters.strings::PARAMETERS_COLOR_CYCLE	रंग चक्र
+Parameters.strings::PARAMETERS_GAMMA	गामा
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	कैलिडो की चिकनाई
+Parameters.strings::PARAMETERS_GROUP_BORDER	किनारा
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	झुंड का आकार
+Parameters.strings::PARAMETERS_GROUP_DRAW	चित्रण
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	नीली रोशनी
+Parameters.strings::PARAMETERS_GROUP_TOUCH	स्पर्श
+Parameters.strings::PARAMETERS_REPEAT	दोहराएँ
+Parameters.strings::PARAMETERS_ROTATE_BASE	मूल घुमाव
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	तहों की गहराई
+Parameters.strings::PARAMETERS_GROUP_LIGHT	रोशनी
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	परत की रोशनी
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	गहराई विकृति
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	सामग्री
+Parameters.strings::PARAMETERS_LIGHT_MODE	लाइट मोड
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	अंगारों की दीप्ति
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	फिसलने की गति
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	दानेदारपन
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	रूपांतरण
+Parameters.strings::PARAMETERS_RADIUS	त्रिज्या
+Parameters.strings::PARAMETERS_TWIST	मरोड़
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	कॉलम की संख्या
+Parameters.strings::PARAMETERS_DEPTH_TWIST	मरोड़
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	चिंगारी का विस्फोट
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	कोरस
+Parameters.strings::PARAMETERS_WIGGLE	कंपन
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	हैच का अंतराल
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	वलय की चौड़ाई
+Parameters.strings::PARAMETERS_HUE_SPEED	वर्ण की गति
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	अपवर्तन
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	किनारों की पकड़
+Parameters.strings::PARAMETERS_FILL_OPACITY	भराव की अपारदर्शिता
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	वार्निश चमक
+Parameters.strings::PARAMETERS_AMPLITUDE	आयाम
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	फटन का खिसकाव
+Parameters.strings::PARAMETERS_THICKNESS	मोटाई
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	पैलेट का स्रोत
+Parameters.strings::PARAMETERS_EMBERS	अंगारे
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	साँस
+Parameters.strings::PARAMETERS_GROUP_LOOK	रूप
+Parameters.strings::PARAMETERS_COLOR_FLOW	रंग का प्रवाह
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	धारियों का कंट्रास्ट
+Parameters.strings::PARAMETERS_VIEW_X	दृश्य X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	शाखाएँ
+Parameters.strings::PARAMETERS_BACKGROUND	पृष्ठभूमि
+Parameters.strings::PARAMETERS_ALPHA	अल्फ़ा
+Parameters.strings::PARAMETERS_PIE_FILL	खंड का भराव
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	टेक्सचर प्रवाह
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	बिंदु अंतराल
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	स्याही मोटाई
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	टेक्सचर कंट्रास्ट
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	रोशनी की ऊँचाई
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	टोन बैंड
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	स्याही का रंग
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	आकृतियों की टक्कर
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	सतह का उभार
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	कंपन की आवृत्ति
+Parameters.strings::PARAMETERS_GROUP_POST	अंतिम प्रसंस्करण
+Parameters.strings::PARAMETERS_FADE	फीका पड़ना
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	हरी रोशनी
+Parameters.strings::PARAMETERS_MELT	पिघलना
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	जोड़ों की पहुँच
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	तह की चिकनाई
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	तहों की संख्या
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	लेंस की ताकत
+Parameters.strings::PARAMETERS_LIGHT	रोशनी
+Parameters.strings::PARAMETERS_SHAPE_BIAS	आकृति का झुकाव
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	प्रहार फैलाव
+Parameters.strings::PARAMETERS_SHARPNESS	तीक्ष्णता
+Parameters.strings::PARAMETERS_CORONA	प्रभामंडल
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	गहराई मोड़
+Parameters.strings::PARAMETERS_BRANCHES	शाखाएँ
+Parameters.strings::PARAMETERS_ROT_Y_BASE	मूल घुमाव Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	नीहारिका स्केल
+Parameters.strings::PARAMETERS_STRIPES_VIG	धारियाँ/विन्येट
+Parameters.strings::PARAMETERS_DEPTH_HUE	वर्ण
+Parameters.strings::PARAMETERS_FLOW	प्रवाह
+Parameters.strings::PARAMETERS_HUE_AMOUNT	वर्ण की मात्रा
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	परावर्तित चमक
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	सभी वीडियो पर लागू करें
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	चमचमाहट
+Parameters.strings::PARAMETERS_MOTION	गति
+Parameters.strings::PARAMETERS_SIZE	आकार
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	रिबन की चौड़ाई
+Parameters.strings::PARAMETERS_LAYERS	परतें
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	दबाव पुनरावृत्तियाँ
+Parameters.strings::PARAMETERS_SCALE_GROWTH	स्केल की वृद्धि
+Parameters.strings::PARAMETERS_LIQUIFY	द्रवीकरण
+Parameters.strings::PARAMETERS_WARP_SPEED	विकृति की गति
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	स्याही का टोन
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	टेक्सचर स्केल
+Parameters.strings::PARAMETERS_GROUP_MOTION	गति
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	शाखाओं का फैलाव
+Parameters.strings::PARAMETERS_COLOR_DETAIL	रंग का विवरण
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	ग्लिच दर
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	चमक
+Parameters.strings::PARAMETERS_DEPTH_DECAY	इको का क्षय
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	पृष्ठभूमि अपारदर्शिता
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	तारों की चमक
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	प्रकाश पारगमन
+Parameters.strings::PARAMETERS_GROUP_GLOW	दीप्ति
+Parameters.strings::PARAMETERS_WARP_AMT	विकृति की मात्रा
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	धावक
+Parameters.strings::PARAMETERS_ROT_X_BASE	मूल घुमाव X
+Parameters.strings::PARAMETERS_STYLE	शैली
+Parameters.strings::PARAMETERS_PALETTE_VAL	पैलेट का मान
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	लपट की ऊँचाई
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	पहुँच
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	टिंट मात्रा
+Parameters.strings::PARAMETERS_FOCAL	फ़ोकल दूरी
+Parameters.strings::PARAMETERS_ALPHA_SOFT	सॉफ्ट अल्फ़ा
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	शिखर रंग
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	कोशिका की त्रिज्या
+Parameters.strings::PARAMETERS_SPIN	चक्कर
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	झिलमिलाहट
+Parameters.strings::PARAMETERS_CURL	कुंडलन
+Parameters.strings::PARAMETERS_ORBIT	कक्षा
+Parameters.strings::PARAMETERS_COVERAGE	आवरण
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	स्ट्रोक्स का अनुसरण
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	स्ट्रोक का विवरण
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	फ़्रैक्टल स्केल
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	परतों की दूरी
+Parameters.strings::PARAMETERS_SPARK	चिंगारी
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	रूपरेखाओं की संख्या
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	ठहराव समय
+Parameters.strings::PARAMETERS_HUE	वर्ण
+Parameters.strings::PARAMETERS_DEPTH_GLOW	दीप्ति
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	आकाश की चमक
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	धावक का रंग
+Parameters.strings::PARAMETERS_FALLOFF	क्षय
+Parameters.strings::PARAMETERS_GROUP_NOISE	नॉइज़
+Parameters.strings::PARAMETERS_BORDER	किनारा
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	पंक्तियों की संख्या
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	गहराई प्रतिक्रिया
+Parameters.strings::PARAMETERS_TORUS_TUBE	टोरस की नली
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	जुगनू की चमक
+Parameters.strings::PARAMETERS_VIEW_Z	दृश्य Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin मोड
+Parameters.strings::PARAMETERS_SHAPE	आकृति
+Parameters.strings::PARAMETERS_TURBULENCE	विक्षोभ
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	स्कैन कोण
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	टूटन
+Parameters.strings::PARAMETERS_WAVE_DEPTH	तरंग की गहराई
+Parameters.strings::PARAMETERS_BLOB_SPREAD	बूँदों का फैलाव
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	पॉप कंट्रास्ट
+Parameters.strings::PARAMETERS_OPEN	खोलें
+Parameters.strings::PARAMETERS_WAVE	तरंग
+Parameters.strings::PARAMETERS_CLEAR	साफ़ करें
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	सुरंग
+Parameters.strings::PARAMETERS_ROUNDNESS	गोलाई
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	रंग चक्र
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	प्रहार दर
+Parameters.strings::PARAMETERS_ROTATE_SPEED	घुमाव की गति
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	स्क्रीन घुमाव
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	तरंग की तीव्रता
+Parameters.strings::PARAMETERS_GLOW	दीप्ति
+Parameters.strings::PARAMETERS_INK	स्याही
+Parameters.strings::PARAMETERS_GROUP_BLOB	बूँद
+Parameters.strings::PARAMETERS_PALETTE_SAT	पैलेट की संतृप्ति
+Parameters.strings::PARAMETERS_EMOJI	इमोजी
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	पड़ती छायाएँ
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	जोड़ की चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	वलयों की संख्या
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	पानी का मोड़
+Parameters.strings::PARAMETERS_PHASE_R	लाल फ़ेज़
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	घुमाव
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	प्रिज़्म स्केल
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	टेक्सचर घुमाव
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	किनारों पर ध्यान
+Parameters.strings::PARAMETERS_WOBBLE	डगमगाहट
+Parameters.strings::PARAMETERS_LINES	रेखाएँ
+Parameters.strings::PARAMETERS_COMPLEXITY	जटिलता
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	निशान की लंबाई
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	हथौड़ा बनावट स्केल
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	रोशनी की तीव्रता
+Parameters.strings::PARAMETERS_FOLD_OFFSET	तह का विस्थापन
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	प्रकाश व्यवस्था
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	तापमान
+Parameters.strings::PARAMETERS_ECHO	इको
+Parameters.strings::PARAMETERS_INK_BRIGHT	स्याही की चमक
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	कंटूर घनत्व
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	रोशनी 1
+Parameters.strings::PARAMETERS_LIGHTNESS	हल्कापन
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	शीशों का स्केल
+Parameters.strings::PARAMETERS_TORUS_RADIUS	टोरस की त्रिज्या
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	इंद्रधनुषी चमक
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	रंग मिश्रण
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	गहराई अपवर्तन
+Parameters.strings::PARAMETERS_DARKNESS	अंधकार
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	ग्रिड अंतराल
+Parameters.strings::PARAMETERS_RATE	दर
+Parameters.strings::PARAMETERS_BEND	मोड़
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	रंग का संचरण
+Parameters.strings::PARAMETERS_DEPTH_LINGER	ठहराव
+Parameters.strings::PARAMETERS_FOLD	तह
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	झिलमिलाहट
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	नीहारिका की चमक
+Parameters.strings::PARAMETERS_GROUP_LIQUID	तरल
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	टेक्सचर
+Parameters.strings::PARAMETERS_SMOKE_SCALE	धुएँ का स्केल
+Parameters.strings::PARAMETERS_TINT	रंगत
+Parameters.strings::PARAMETERS_FILL_COLOR	भराव का रंग
+Parameters.strings::PARAMETERS_EVOLVE	विकास
+Parameters.strings::PARAMETERS_COLOR_SPEED	रंग की गति
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1 तीव्रता
+Parameters.strings::PARAMETERS_COLOR_SHIFT	रंग का बदलाव
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	स्कैनलाइनों की संख्या
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	टेढ़ापन
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	लकीर की लंबाई
+Parameters.strings::PARAMETERS_FILL_AMOUNT	भराव की मात्रा
+Parameters.strings::PARAMETERS_ROTATION	घुमाव
+Parameters.strings::PARAMETERS_ZOOM	ज़ूम
+Parameters.strings::PARAMETERS_BACK_Z	पीछे की दीवार Z
+Parameters.strings::PARAMETERS_DROP	गिरना
+Parameters.strings::PARAMETERS_DARK_MODE	डार्क मोड
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	रंग झूला
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	तारों का आकार
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	ट्यूब मोटाई
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	रंग बूस्ट
+Parameters.strings::PARAMETERS_POS_X	स्थिति X
+Parameters.strings::PARAMETERS_BLOB_SIZE	बूँदों का आकार
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	बैंड भराव
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	टपकन का कोण
+Parameters.strings::PARAMETERS_BLOB_COUNT	बूँदों की संख्या
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	जोड़ों की धड़कन
+Parameters.strings::PARAMETERS_TRANSLUCENCY	अर्धपारदर्शिता
+Parameters.strings::PARAMETERS_FREQUENCY	आवृत्ति
+Parameters.strings::PARAMETERS_MORPH	आकृति परिवर्तन
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	फ़्रैक्टल
+Parameters.strings::PARAMETERS_SHINE	चमक
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	शीर्ष चमक
+Parameters.strings::PARAMETERS_AMOEBAS	अमीबा
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	पिघलने का बिंदु
+Parameters.strings::PARAMETERS_DEPTH_FUEL	ईंधन
+Parameters.strings::PARAMETERS_VERTICAL	ऊर्ध्वाधर
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	फलक स्केल
+Parameters.strings::PARAMETERS_SATURATION	संतृप्ति
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	गहराई रेंज
+Parameters.strings::PARAMETERS_GROUP_FILL	भराव
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	स्तंभों की अव्यवस्था
+Parameters.strings::PARAMETERS_FORCE	बल
+Parameters.strings::PARAMETERS_CELL_SIZE	सेल का आकार
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	पानी का स्केल
+Parameters.strings::PARAMETERS_GROUP_FLARE	प्रकाश ज्वाला
+Parameters.strings::PARAMETERS_MOVE	खिसकाना
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	गैस का रंग
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	टपकन की लंबाई
+Parameters.strings::PARAMETERS_GROUP_ROTATION	घुमाव
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	ब्लॉक का आकार
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	लहरें
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	क्रॉस लहरें
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	बिंदुओं का घनत्व
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	धाराओं की संख्या
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	ज्यामिति
+Parameters.strings::PARAMETERS_BREATHE_SPEED	श्वास की गति
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	कक्षा का कोण
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	तारों की संख्या
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	नियंत्रण
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	सिग्नल
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	जुगनू का रंग
+Parameters.strings::PARAMETERS_ANIM_SPEED	ऐनिमेशन गति
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	रूपरेखा चमक
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	टिंट रंग
+Parameters.strings::PARAMETERS_GROUP_VIEW	दृश्य
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	विक्षोभ
+Parameters.strings::PARAMETERS_DRIFT	बहाव
+Parameters.strings::PARAMETERS_PHASE_G	हरा फ़ेज़
+Parameters.strings::PARAMETERS_WANDER	भटकाव
+Parameters.strings::PARAMETERS_STRANDS	लड़ियाँ
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	किनारों की दीप्ति
+Parameters.strings::PARAMETERS_WARP	विकृति
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	आउटपुट की चमक
+Parameters.strings::PARAMETERS_OPACITY	अपारदर्शिता
+Parameters.strings::PARAMETERS_RIPPLE	लहरें
+Parameters.strings::PARAMETERS_AMBIENT	परिवेश की रोशनी
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	लेआउट
+Parameters.strings::PARAMETERS_DOT_RADIUS	बिंदु की त्रिज्या
+Parameters.strings::PARAMETERS_SPACING	अंतर
+Parameters.strings::PARAMETERS_PIXEL_COUNT	पिक्सेल की संख्या
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	विपरीत गति
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	आउटपुट
+Parameters.strings::PARAMETERS_GROUP_PLASMA	प्लाज़्मा
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	बिजली का रंग
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	काँच पर धुंध
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	जीवंतता
+Parameters.strings::PARAMETERS_OCTAVES	ऑक्टेव
+Parameters.strings::PARAMETERS_CONTRAST	कंट्रास्ट
+Parameters.strings::PARAMETERS_DENSITY	घनत्व
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	तारों का घनत्व
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	रंग उठाना
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	धूमकेतु की पूँछ
+Parameters.strings::PARAMETERS_VARIATION	विविधता
+Parameters.strings::PARAMETERS_SCROLL	स्क्रॉल
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	पथ
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	नसों की चौड़ाई
+Parameters.strings::PARAMETERS_DEPTH_POLISH	पॉलिश
+Parameters.strings::PARAMETERS_GROUP_RINGS	वलय समूह
+Parameters.strings::PARAMETERS_TIME_SPEED	समय की गति
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	रिबन की चौड़ाई
+Parameters.strings::PARAMETERS_GROUP_WARP	विकृति
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	वर्ण B
+Parameters.strings::PARAMETERS_BAND_PUSH	पट्टी का धक्का
+Parameters.strings::PARAMETERS_BORDER_OPACITY	किनारे की अपारदर्शिता
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	मुख्य रेखाएँ
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	क्या आप इसे ओवरराइट करना चाहते हैं या नई कॉपी सेव करना चाहते हैं?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	एक सीन से अगले में क्रॉसफ़ेड
+Play.strings::PLAY_VIDEO_SECTION_TITLE	वीडियो
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	कोई कैमरा नहीं मिला। कैमरा कनेक्ट करें और रीफ़्रेश पर टैप करें।
+Play.strings::PLAY_ALL	सभी
+Play.strings::TV_AIRPLAY_PICKER_HELP	प्रोजेक्टर, TV या Apple TV चुनें—कनेक्शन अपने आप हो जाएगा। नहीं दिख रहा? कंट्रोल सेंटर में स्क्रीन मिररिंग इस्तेमाल करें।
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	कंट्रोल सेंटर खोलें
+Play.strings::TV_UPLOAD_MISSING_FILE	रिकॉर्डिंग फ़ाइल मौजूद नहीं है।
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	इंजेक्शन की तीव्रता
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	ज़रूरत होने पर iCloud से डाउनलोड होगा। यह स्क्रीन खुली रखें या रद्द करें पर टैप करें।
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	कम बिटरेट और भेजने की अतिरिक्त गुंजाइश से ज़्यादा स्थिर प्लेबैक।
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	आकारों से मास्क किया गया बैकग्राउंड विज़ुअल: सभी आकारों पर एक लगातार विज़ुअल।
+Play.strings::SKETCH_ONION_SKIN_OPACITY	अनियन स्किन की अपारदर्शिता
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	जोड़ें
+Play.strings::SKETCH_ERASER	इरेज़र
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	TV से संपर्क नहीं हो सका। पक्का करें कि दोनों डिवाइस एक ही Wi-Fi पर हों और TV ऐप खुला हो।
+Play.strings::SKETCH_ALIGN_HELP_BODY	फ़ोटो के कोने खींचें जब तक सफ़ेद 16:9 बॉक्स प्रोजेक्शन से मेल न खाए। ज़्यादा सटीक एडजस्टमेंट के लिए दो उँगलियों से ज़ूम करें और तस्वीर खिसकाएँ।
+Play.strings::TV_WIRELESS_CAST_TITLE	वायरलेस कनेक्शन
+Play.strings::TV_LAZY_LINK_TITLE	Lazy Lighting Link से जोड़ें
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — सिग्नल की प्रतीक्षा…
+Play.strings::TV_PAIR_REJECTED_FORMAT	TV ने प्रमाणीकरण अस्वीकार किया (%1$d)।
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d फ़्रे
+Play.strings::PLAY_DRAW_EFFECTS	ड्रॉ इफ़ेक्ट
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	तय करें कि कौन से इफ़ेक्ट इनपुट क्रॉप करने से पहले और कौन से बाद में लागू हों।
+Play.strings::SKETCH_DRAW_IN	इसमें ड्रॉ करें
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	चित्र का वर्ण
+Play.strings::FX_NAME_ZOOM	ज़ूम
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	सम-विषम
+Play.strings::PLAY_SHADERS	शेडर
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	अपडेट किया: %@
+Play.strings::PLAY_BANK_HEADING	बैंक
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	पहला इफ़ेक्ट जोड़ें
+Play.strings::SHADER_PARAM_SPEED	गति
+Play.strings::PARAM_MIDI_ALL_CHANNELS	सभी MIDI चैनलों से इनपुट लेता है
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	सूची से डिवाइस चुनें
+Play.strings::TV_NO_PROJECTORS_FOUND	कोई प्रोजेक्टर नहीं मिला
+Play.strings::PARAM_INFO_SET_BPM	BPM सेट करें
+Play.strings::PLAY_SAVE_CANCEL	रद्द करें
+Play.strings::PLAY_FX_PRE_CROP	क्रॉप से पहले
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	इफ़ेक्ट आपके विज़ुअल के ऊपर लगते हैं।\nकैलाइडोस्कोप या टाइल आज़माएँ।
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	अपना TV ढूँढने के लिए सेटिंग्स में Lazy Lighting को लोकल नेटवर्क एक्सेस करने की अनुमति दें।
+Play.strings::PLAY_FULL_SCREEN	फ़ुल स्क्रीन
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	बहाल करें
+Play.strings::PLAY_RECORD_DURATION	अवधि
+Play.strings::PLAY_PROJECTOR_LATER_HINT	अगर आप अपना प्रोजेक्टर बाद में सेट करना चाहते हैं, तो आप इसे यहाँ कर सकते हैं।
+Play.strings::PLAY_RECORD_TITLE	रिकॉर्ड करें
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	रद्द करें
+Play.strings::PLAY_DRAW	ड्रॉ करें
+Play.strings::PLAY_PREVIEW_EMPTY	शुरू करने के लिए विज़ुअल जोड़ें
+Play.strings::PLAY_VISIBILITY	दृश्यता
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Android TV या Google TV वाले प्रोजेक्टर पर Lazy Lighting Link ऐप डाउनलोड करें।
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	विज़ुअल की सेटिंग, क्रॉप और इफ़ेक्ट डिफ़ॉल्ट पर रीसेट करता है।
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	ऊपरी बार में सेटिंग्स आइकन के बगल में प्रोजेक्ट का नाम दिखाता है।
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	MIDI असाइन करें
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	हार्डवेयर कंट्रोल को हिलाकर असाइन करें या उसका CC नंबर डालें।
+Play.strings::TV_CAST_WIFI_HINT	पक्का करें कि Lazy Lighting Link और आपका डिवाइस एक ही Wi-Fi पर हों।
+Play.strings::PARAM_AUDIO_VOLUME	आवाज़
+Play.strings::PLAY_SAVE_SAVE_NEW	नया सेव करें
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	TV से जुड़ा
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	बैकलाइट
+Play.strings::SKETCH_REGION_OUTSIDE	आकारों के बाहर
+Play.strings::SHADER_PARAM_DIAGONAL	तिरछा
+Play.strings::PLAY_VIDEO	वीडियो
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	सेव की गई मूल तस्वीर पढ़ी नहीं जा सकी।
+Play.strings::PARAM_MIDI_LEARN	सीखें
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	विज़ुअल: %d
+Play.strings::SHADER_PARAM_OVERSCAN	ओवरस्कैन
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	आउटपुट
+Play.strings::SHADER_PARAM_ENABLED	चालू
+Play.strings::PARAM_MIDI_MORE_INFO	और जानकारी
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	मूल तस्वीर को डेटा में नहीं बदला जा सका।
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	पैरामीटर जोड़ें
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Lazy Lighting Link ऐप में “Playback” खोलें और पक्का करें कि दोनों डिवाइस एक ही Wi-Fi पर हों।
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	क्रॉप में आकार की रूपरेखा दिखाएँ
+Play.strings::PLAY_VIDEO_APPLY_ALL	सभी वीडियो पर लागू करें
+Play.strings::TV_SCANNER_MANUAL_ENTRY	IP पता दर्ज करें
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	अपना प्रोजेक्टर चुनें
+Play.strings::PLAY_RECORD_START	शुरू करें
+Play.strings::PLAY_BALL_DROP_CIRCLE	वृत्त
+Play.strings::PLAY_SAVE_OVERWRITE	ओवरराइट करें
+Play.strings::TV_PLAYBACK_AVAILABLE	प्लेबैक के लिए तैयार
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	कम मान रेंडरिंग का बोझ घटाते हैं और FPS गिरने से रोक सकते हैं।
+Play.strings::PARAM_INFO_VALUE_BODY	स्लाइडर पैरामीटर का मूल मान तय करता है। मॉड्यूलेशन स्रोत असाइन होने पर वह पैरामीटर अपने-आप कंट्रोल करता है, और रेंज स्लाइडर शुरुआती व अंतिम मान तय करता है। प्रतिक्रिया उलटने के लिए एक हैंडल दूसरे के पार खींचें। छोटी रेंज से हल्की और बड़ी रेंज से तेज़ गति मिलती है।
+Play.strings::SHADER_PARAM_CENTER_X	केंद्र X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	स्प्रे ब्रश
+Play.strings::SKETCH_STROKE_SMOOTHING	स्ट्रोक स्मूदिंग
+Play.strings::PLAY_DRAG_TO_DRAW	ड्रॉ करने के लिए खींचें
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	किनारे की चौड़ाई
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	लाइव आउटपुट आँकड़े देखने के लिए प्रोजेक्टर या बाहरी डिस्प्ले कनेक्ट करें।
+Play.strings::PLAY_MASK_NO_SHAPES	मास्क या कटआउट इस्तेमाल करने के लिए मैपिंग का आकार जोड़ें।
+Play.strings::PLAY_FIRST_EFFECT_TITLE	पहला इफ़ेक्ट जोड़ें
+Play.strings::PLAY_SAVE_OK	ठीक है
+Play.strings::SKETCH_BRUSH_SPRAY	स्प्रे
+Play.strings::PARAM_PREVIEW_RESIZE	प्रीव्यू का आकार बदलें
+Play.strings::PLAY_LIQUID_DRAW_SIZE	आकार
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	उपलब्ध नहीं
+Play.strings::PLAY_EDIT_MAPPING	मैपिंग संपादित करें
+Play.strings::TV_MANUAL_ENTRY	मैन्युअल
+Play.strings::PLAY_LOAD	लोड करें
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	इफ़ेक्ट
+Play.strings::TV_STOP_WIRELESS_CAST	वायरलेस कास्ट रोकें
+Play.strings::SKETCH_UPDATED_JUST_NOW	अभी-अभी
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	जहाँ मास्क किए आकार ओवरलैप होते हैं, सम-विषम साझा हिस्सा काट देता है और जोड़ें उसे भरा रखता है।
+Play.strings::SHADER_PARAM_AMOUNT	मात्रा
+Play.strings::PLAY_VISUAL_UNASSIGNED	किसी आकार से जुड़ा नहीं
+Play.strings::FX_NAME_FISHEYE	फ़िशआई
+Play.strings::TV_COULD_NOT_CONNECT	कनेक्ट नहीं हो सका
+Play.strings::PLAY_HIDE	छिपाएँ
+Play.strings::TV_CONNECT_MANUALLY	मैन्युअल रूप से जोड़ें
+Play.strings::TV_PLAYBACK_PICKER_TITLE	TV पर भेजें
+Play.strings::PLAY_VIDEO_PAUSE	रोकें
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	आफ्टरग्लो की तीव्रता
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	चिपचिपापन
+Play.strings::PLAY_RESET_VISUAL	विज़ुअल रीसेट करें
+Play.strings::TV_MANUAL_IP_MESSAGE	मैनुअल कनेक्शन के नीचे दिख रहा TV का IP पता दर्ज करें।
+Play.strings::PLAY_UNHIDE_VISUAL	विज़ुअल दिखाएँ
+Play.strings::TV_AIRPLAY_BODY	कंट्रोल सेंटर खोलें, स्क्रीन मिररिंग पर टैप करें और अपना Apple TV या AirPlay डिस्प्ले चुनें। Lazy Lighting स्क्रीन पहचानकर प्रोजेक्शन अपने आप भेजता है।
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	मौजूदा फ़्रेम फ़ोटो में सेव हो गया।
+Play.strings::PLAY_PRESET_DELETE	प्रीसेट मिटाएँ
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	सेव की गई मैपिंग
+Play.strings::PLAY_FIRST_VISUAL_TITLE	अपना पहला विज़ुअल जोड़ें\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	यह प्रोजेक्टर %@ सपोर्ट नहीं करता। मिली रीफ़्रेश दर: %@।
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	फिर कोशिश करें
+Play.strings::PLAY_SCENE_TRANSITION	ट्रांज़िशन
+Play.strings::PLAY_VISUAL_COVERED	दूसरे विज़ुअल के पीछे छिपा
+Play.strings::PLAY_PERFORMANCE_MODE	परफ़ॉर्मेंस
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	पहला विज़ुअल जोड़ने के लिए टैप करें
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay से देरी और कम गुणवत्ता हो सकती है। संभव हो तो HDMI इस्तेमाल करें।
+Play.strings::PLAY_SCENE_COLOR	सीन का रंग
+Play.strings::SKETCH_SHOW_WARPED_VIEW	वार्प किया व्यू दिखाएँ
+Play.strings::FX_NAME_KALEIDOSCOPE	कैलाइडोस्कोप
+Play.strings::PLAY_SETTINGS_TITLE	प्लेबैक सेटिंग
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	“समायोजित करें” या इफ़ेक्ट में स्क्रोल करते समय केवल विज़ुअल सूची छिपती है।
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	प्लेहेड को क्लिप के किनारे से और दूर ले जाएँ।
+Play.strings::SKETCH_CLOSE_TITLE	यह स्केच बंद करें?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	सेव करें
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	%1$@ रेंडर हो रहा है %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	एक लेयर पीछे
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	हम प्रोजेक्टर पर सफ़ेद रोशनी दिखाएँगे, कैमरा खोलेंगे, फिर आप फ़ोटो के कोने एडजस्ट करके फ़्रेम-दर-फ़्रेम ड्रॉ कर सकेंगे।
+Play.strings::SKETCH_DEVICE_PHOTO	डिवाइस की फ़ोटो
+Play.strings::FX_NAME_VINTAGE	विंटेज
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	ऑडियो फ़ाइल इंपोर्ट करें
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	चमक की तीव्रता
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — असाइन नहीं है
+Play.strings::PLAY_SCENE_TITLE_FORMAT	सीन %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	एक्सपोर्ट किए गए वीडियो को सहेजने के लिए सेटिंग्स में फ़ोटो का ऐक्सेस दें।
+Play.strings::TV_HAVING_ISSUES	प्रोजेक्टर नहीं मिल रहा?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	TV पर भेजें
+Play.strings::PARAM_INFO_FACE_TITLE	चेहरा ट्रैकिंग
+Play.strings::PLAY_SCENES_INFO_BODY	सीन आपके विज़ुअल का पूरा स्नैपशॉट है—हर असाइनमेंट, इफ़ेक्ट और सेटिंग। शो के हर हिस्से (शुरुआत, ड्रॉप, माहौल…) के लिए एक सीन बनाएँ और परफ़ॉर्म करते समय एक टैप से बदलें; प्रोजेक्शन मैपिंग अपनी जगह रहती है। बदलाव हमेशा सक्रिय सीन में सेव होते हैं।
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	जिस हार्डवेयर कंट्रोल को असाइन करना है, उसका CC नंबर डालें।
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	आफ्टरग्लो फ़ेड
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	एक्सपोर्ट करने से पहले कम-से-कम एक सीन जोड़ें।
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	यहाँ विभाजित नहीं कर सकते
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	सीन को संगीत के साथ सजाएँ
+Play.strings::TV_RECOMMENDED_BADGE	सुझाया गया
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	प्रोजेक्ट किए हिस्से को अंदर वाले आयत से मिलाएँ। चारों ओर की खाली जगह बनी रहेगी।
+Play.strings::SKETCH_BRUSH_SIZE	ब्रश का आकार
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	लोकल नेटवर्क एक्सेस बंद है
+Play.strings::PLAY_TRANSITION_DISSOLVE	डिज़ॉल्व
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	गामा
+Play.strings::PLAY_INVERSE_MASK	उलटा मास्क
+Play.strings::TV_PROJECTORS_SECTION	उपलब्ध प्रोजेक्टर
+Play.strings::PLAY_TIMELINE_MUSIC	संगीत
+Play.strings::TV_MANUAL_SCAN_QR	QR कोड स्कैन करें
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	कैमरा चुनें
+Play.strings::PLAY_CUTOUT	कटआउट
+Play.strings::PLAY_HIDE_ON_PAUSE	रुकने पर छिपाएँ
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	इंपोर्ट किए वीडियो म्यूट करें
+Play.strings::PLAY_ABOUT_MASKS	मास्क के बारे में
+Play.strings::PLAY_FADE	फीका पड़ना
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	अवधि चुनें, फिर रिकॉर्डिंग शुरू करें
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	विज़ुअल रीसेट करें?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	कनेक्शन गाइड देखें
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	किनारे का रंग
+Play.strings::TV_PAIR_INVALID_RESPONSE	TV से अमान्य प्रमाणीकरण जवाब मिला।
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	स्क्रोल करते समय ऊपरी बार और विज़ुअल सूची दिखती रहती है।
+Play.strings::PLAY_NONE	साफ़ करें
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	भेज नहीं सके
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	एक लेयर आगे
+Play.strings::TV_CAST_REJECTED	TV ने कनेक्शन अस्वीकार कर दिया। फिर कोशिश करें।
+Play.strings::PLAY_CROP_UNIFORM	एकसमान
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	अब ऐप बंद कर सकते हैं। दृश्य TV पर चलता रहेगा।
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	मैन्युअल एंट्री
+Play.strings::PLAY_TUT_TAP_SHAPES	विज़ुअल लगाने के लिए आकृतियों पर टैप करें
+Play.strings::PARAM_INFO_FACE_BODY	कैमरे के ज़रिए सिर की गति से पैरामीटर कंट्रोल करें: X और Y चेहरे की स्थिति का, और घुमाव उसके झुकाव का अनुसरण करते हैं। पहले ऑडियो पर प्रतिक्रिया मेनू में ट्रैकिंग चालू करें।
+Play.strings::PLAY_IMPORT_IMAGE	इमेज इंपोर्ट करें
+Play.strings::TV_CAST_BUFFER_SECTION	कास्ट बफ़र
+Play.strings::PLAY_DELETE	मिटाएँ
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	फ़ोटो लोड नहीं हुई
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	एक्सपोर्ट किए गए वीडियो को सहेजने के लिए फ़ोटो का ऐक्सेस दें।
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	“समायोजित करें” में स्क्रोल करते समय ऊपरी बार और विज़ुअल सूची छिपती है।
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	हाइलाइट की तीक्ष्णता
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - विज़ुअल: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	सामान्य सेटिंग्स
+Play.strings::TV_PLAYBACK_SENDING	%@ पर भेजा जा रहा है…
+Play.strings::PLAY_REMOTE_VIDEO	रिमोट वीडियो
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	इस पैरामीटर को हार्डवेयर नॉब या फ़ेडर से कंट्रोल करें। MIDI खोलें, सीखें चुनें और कंट्रोल हिलाएँ, या उसका CC नंबर खुद डालें। पैरामीटर असाइनमेंट सभी MIDI चैनलों पर उस CC नंबर से इनपुट लेते हैं। कंट्रोलर ऑडियो पर प्रतिक्रिया मेनू में कनेक्ट करें।
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	यह फ़ोटो लोड नहीं हुई। आकार वापस वृत्त पर सेट हो गया है।
+Play.strings::PLAY_IMPORT_VIDEO	वीडियो इंपोर्ट करें
+Play.strings::PLAY_FULLSCREEN	फ़ुल स्क्रीन
+Play.strings::PARAM_INFO_AUDIO_BODY	माइक्रोफ़ोन से विज़ुअल को संगीत पर प्रतिक्रिया करने दें। बास, मिड और ट्रेबल अलग फ़्रीक्वेंसी बैंड का अनुसरण करते हैं: बास किक ड्रम पर धड़कता है और ट्रेबल हाई-हैट पर। आवाज़ कुल स्तर का अनुसरण करती है। स्रोत चुनकर असाइन करें और रेंज से प्रतिक्रिया की ताकत तय करें। सुझाव: बास को आकार या चमक से जोड़ने पर बीट जैसा पल्स मिलता है।
+Play.strings::TV_UPLOAD_UNAVAILABLE	चुना गया TV अब उपलब्ध नहीं है।
+Play.strings::PLAY_SEND_TO_BACK	सबसे पीछे भेजें
+Play.strings::PLAY_VIDEO_PLAY	चलाएँ
+Play.strings::PARAM_MIDI_ASSIGN	असाइन करें
+Play.strings::PLAY_SOLID_COLOR_MASK	एक रंग का मास्क
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	फ़ोटो का ऐक्सेस चाहिए
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	आकार: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	लाइव कास्ट पर स्विच करें
+Play.strings::SHADER_PARAM_SLICES	खंड
+Play.strings::PARAM_BODY_NUMBER_FORMAT	बॉडी %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	विक्षोभ
+Play.strings::PLAY_TAP_TO_ADD_FX	इफ़ेक्ट जोड़ने के लिए टैप करें
+Play.strings::TV_CAST_BUSY	कोई दूसरा डिवाइस पहले से इस TV पर कास्ट कर रहा है। उस कास्ट को रोकें और फिर कोशिश करें।
+Play.strings::SKETCH_REGION_INSIDE	आकारों के अंदर
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	अपलोड की तैयारी नहीं हो सकी।
+Play.strings::PLAY_MASK_EDUCATION_BODY	मास्क विज़ुअल को केवल चुने हुए आकारों के अंदर दिखाता है। कटआउट उन आकारों को विज़ुअल से हटा देता है।
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	फ़्रेम %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	मान और रेंज
+Play.strings::PLAY_RECORD_CLOSE	बंद करें
+Play.strings::SKETCH_FRAME_SAVE_FAILED	मौजूदा फ़्रेम सेव नहीं हो सका।
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	चक्र की गति
+Play.strings::PLAY_LEARN_MORE	और जानें
+Play.strings::PLAY_SAVE_UPDATED_DATE	अपडेट हुआ 
+Play.strings::PARAM_INFO_HAND_TITLE	हाथ ट्रैकिंग
+Play.strings::PLAY_BALL_DROP_GRAVITY	गुरुत्वाकर्षण
+Play.strings::PLAY_REORDER_INPUT	इनपुट क्रम बदलें
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	पहले से मौजूद
+Play.strings::PLAY_SAVE_SAVED	सेव हुआ
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	ऑडियो जोड़ा जा रहा है…
+Play.strings::PLAY_VISUAL_HIDDEN	विज़ुअल छिपा है
+Play.strings::SHADER_PARAM_CENTER_Y	केंद्र Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	विज़ुअल लोड नहीं हो सका
+Play.strings::PLAY_EDIT_CROP	क्रॉप संपादित करें
+Play.strings::PLAY_VISUALS_SEE_ALL	सभी देखें
+Play.strings::PLAY_FX_CROP_INFO_TITLE	इफ़ेक्ट और क्रॉप
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	नोट %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	उछाल
+Play.strings::PLAY_FIRST_EFFECT_BODY	इफ़ेक्ट आपके विज़ुअल के ऊपर लगते हैं।\nकैलाइडोस्कोप या टाइल आज़माएँ।
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	फ़ोन को प्रोजेक्टर के लेंस के जितना हो सके पास रखें।
+Play.strings::PLAY_PLAYBACK_DIRECTION	दिशा
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	सीधे अगले सीन पर जाएँ
+Play.strings::TV_CONNECTING	कनेक्ट हो रहा है…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	प्ले के हेडर में छोटा लाइव FPS मीटर दिखाता है।
+Play.strings::PLAY_NEON	नियॉन
+Play.strings::SKETCH_CAPTURE_STEP_AIM	प्रोजेक्टर को उस सतह की ओर करें जिसकी रूपरेखा आप बनाना चाहते हैं।
+Play.strings::PLAY_ABOUT_EFFECTS	इफ़ेक्ट के बारे में
+Play.strings::PLAY_SAVE_UPDATED	अपडेट हुआ
+Play.strings::TV_PAIR_PIN_TITLE	TV का PIN दर्ज करें
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	घुमाव
+Play.strings::PARAM_INFO_MOD_BODY	LFO बिना इनपुट के पैरामीटर को दोहराती तरंग में बढ़ाते और घटाते हैं। सिंक किए गए LFO ग्लोबल BPM का अनुसरण करते हैं। एन्वेलप हर ट्रिगर पर एक बार बढ़ते और घटते हैं। दोनों तरह के चार-चार हैं; उनकी गति और आकार ऑडियो पर प्रतिक्रिया मेनू में सेट करें। एक LFO कई पैरामीटर एक साथ कंट्रोल कर सकता है।
+Play.strings::PLAY_OUTPUT_RESOLUTION	रिज़ॉल्यूशन
+Play.strings::TV_AIRPLAY_NOTE	AirPlay में Lazy Lighting Link से ज़्यादा देरी होती है। लाइव प्रदर्शन के लिए हम Lazy Lighting Link सुझाते हैं।
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	स्क्रीन मिररिंग पर टैप करें
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	मध्यम बफ़र। स्थानीय कास्टिंग के लिए अच्छा डिफ़ॉल्ट विकल्प।
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	ब्लॉब की तीव्रता
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	स्क्रॉल करते समय
+Play.strings::SKETCH_ALIGN_HELP_TITLE	फ़्रेम मिलाएँ।
+Play.strings::PLAY_MASK_INFO_MASK_BODY	विज़ुअल केवल चुने हुए आकारों पर दिखता है।
+Play.strings::PLAY_PLAYBACK_REPEAT	दोहराएँ
+Play.strings::PLAY_SAVE_FAILED	सेव नहीं हुआ
+Play.strings::PLAY_SCENE_OPEN	खोलें
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	फ़िट में सबसे हाल में चुनी गई गैर-आयताकार आकृति दिखाता है।
+Play.strings::SKETCH_REGION_INVERSE	उलटा
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	छोटा बफ़र। सबसे कम देरी, पर स्थिर Wi-Fi चाहिए।
+Play.strings::PLAY_DELETE_NAME_FORMAT	“%@” हटाएँ?
+Play.strings::SKETCH_REGION_EVERYWHERE	हर जगह
+Play.strings::PLAY_PLAYBACK_ONCE	एक बार
+Play.strings::TV_READ_CONNECTION_GUIDE	कनेक्शन गाइड पढ़ें
+Play.strings::PARAM_INFO_MOD_TITLE	LFO और एनवेलप
+Play.strings::Adjust audio to new scene length	ऑडियो को सीन की नई अवधि के अनुसार बदलें
+Play.strings::PLAY_INVERTED_LAYER_ORDER	उलटा लेयर क्रम
+Play.strings::SKETCH_NAME_PLACEHOLDER	स्केच का नाम
+Play.strings::PLAY_CUTOUT_APPLIED	कटआउट लागू
+Play.strings::TV_MANUAL_PROJECTOR_NAME	मैन्युअल प्रोजेक्टर
+Play.strings::PLAY_FX_POST_CROP	क्रॉप के बाद
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	सेटिंग्स खोलें
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	प्ले में इंपोर्ट किए वीडियो की आवाज़ बंद करता है।
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	सीन के बीच काले रंग में फ़ेड
+Play.strings::PLAY_VIDEO_RESTART	फिर शुरू करें
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	सभी प्रीसेट बहाल करें?
+Play.strings::SKETCH_DELETE_MESSAGE	इसके सभी फ़्रेम हटा दिए जाएँगे। इसे वापस नहीं किया जा सकता।
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	अभी गहराई नहीं है। इसे मैपिंग में विकल्प से जोड़ें।
+Play.strings::SKETCH_SMOOTH_STROKES	स्मूद
+Play.strings::PLAY_LOAD_REPLACE_WARNING	इससे मौजूदा मैपिंग बदल जाएगी।
+Play.strings::TV_SCANNER_CONNECTING	कनेक्ट हो रहा है…
+Play.strings::PLAY_SCENES_INFO_TITLE	सीन
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	कोई सेव मैपिंग नहीं
+Play.strings::SKETCH_RENAME_TITLE	स्केच का नाम बदलें
+Play.strings::PLAY_REPLACE_VISUAL	विज़ुअल बदलें
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	TV ऐप में “Manual Connection” के नीचे दिख रहा IP पता दर्ज करें।
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	प्रोजेक्टर की लाइव रेंडरिंग कंट्रोल करता है। ऊँची सेटिंग ज़्यादा बैटरी इस्तेमाल कर सकती हैं।
+Play.strings::TV_CAST_PROFILE_SMOOTH	स्मूद
+Play.strings::PLAY_BALL_DROP_RESET	रीसेट करें
+Play.strings::PLAY_LIQUID_DRAW_DRAW	ड्रॉ करें
+Play.strings::PLAY_PRESET_UPDATE	प्रीसेट अपडेट करें
+Play.strings::TV_CONNECT_WITH_CABLE	इसके बजाय केबल से जोड़ें
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Env %1$d
+Play.strings::PARAM_INFO_SET_UP	ट्रैकिंग सेट करें
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	खिसकाव
+Play.strings::PLAY_PLAYBACK_LOOP	लूप
+Play.strings::PLAY_EDITOR_SECTION_TITLE	एडिटर
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	मुख्य फ़ेड
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	कोई नहीं
+Play.strings::PLAY_VISUAL_COVERED_ACTION	दूसरे विज़ुअल के पीछे छिपा है — आगे लाने के लिए टैप करें
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	ड्रॉ %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	संतुलित
+Play.strings::PLAY_HIDE_VISUAL	विज़ुअल छिपाएँ
+Play.strings::PLAY_PRESETS_RESTORE_ALL	सभी प्रीसेट बहाल करें
+Play.strings::TV_CAST_SEARCHING_DETAIL	पक्का करें कि प्रोजेक्टर पर “Live Cast” टैब खुला हो और वह उसी Wi-Fi पर हो।
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	कैमरा उपलब्ध नहीं
+Play.strings::FX_NAME_BLUR	धुंधलापन
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	इमेज अपलोड करें
+Play.strings::PLAY_ADD_SHAPES_HINT	आकार जोड़ें
+Play.strings::PLAY_SAVE_SAVE_MAPPING	मैपिंग सेव करें
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	प्ले, रीस्टार्ट और घुमाव साथ में कंट्रोल करें।
+Play.strings::SHADER_PARAM_BLUR	धुंधलापन
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — समय समाप्त
+Play.strings::TV_PAIR_PIN_MESSAGE	TV पर दिख रहा चार अंकों का PIN दर्ज करें।
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	“TV पर भेजें” Wi-Fi पर, Android TV या Google TV वाले प्रोजेक्टर पर Lazy Lighting Link ऐप के साथ काम करता है। या “डाउनलोड” पर टैप करें, वीडियो को USB ड्राइव में कॉपी करें और सीधे अपने प्रोजेक्टर से चलाएँ।
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	मौजूदा प्रोजेक्टर
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	संगीत का विश्लेषण...
+Play.strings::PLAY_TIMELINE_SPLIT	विभाजित करें
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	मुफ़्त
+Play.strings::PLAY_VIDEO_MUTE	ऑडियो म्यूट करें
+Play.strings::PARAM_MIDI_CC_PROMPT	0 से 127 तक का CC नंबर डालें।
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	फ़ोटो लें, उसे सीधा मिलाएँ, फिर उसके ऊपर ऐनिमेशन फ़्रेम ड्रॉ करें।
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 आकार
+Play.strings::SKETCH_BRUSH_MARKER	मार्कर
+Play.strings::LIVE_VIDEO_INPUT_TITLE	लाइव वीडियो इनपुट
+Play.strings::PLAY_SHOW_PROJECT_NAME	प्रोजेक्ट का नाम दिखाएँ
+Play.strings::PLAY_LIQUID_DRAW_LOOK	रूप
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	साफ़ करें
+Play.strings::SKETCH_DELETE_TITLE	यह स्केच मिटाएँ?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	लाइव वीडियो
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	नाम चुनें
+Play.strings::PLAY_SCENES_TIMELINE_MODE	टाइमलाइन
+Play.strings::PARAM_INFO_HAND_BODY	कैमरे के ज़रिए हाथ से पैरामीटर कंट्रोल करें: X और Y हाथ की स्थिति, घुमाव उसके कोण और दूरी उसकी नज़दीकी का अनुसरण करते हैं। पहले ऑडियो पर प्रतिक्रिया मेनू में ट्रैकिंग चालू करें।
+Play.strings::PLAY_TIMELINE_FLATTEN	समतल करें
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	स्क्रॉल पर बार छिपाएँ
+Play.strings::FX_NAME_COLOR_CYCLE	रंग चक्र
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	पहले क्रॉप होता है, फिर इफ़ेक्ट सिर्फ़ क्रॉप किए गए हिस्से पर लगते हैं, इसलिए इफ़ेक्ट क्रॉप के अंदर ही रहता है।
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	प्रवाह की गति
+Play.strings::PLAY_SCENES_INFO_WATCH	ट्यूटोरियल देखें
+Play.strings::PLAY_VIDEO_SCOPE	दायरा
+Play.strings::TV_PAIR_BUSY	TV व्यस्त है। उसके “Home” या “Live Cast” स्क्रीन पर लौटकर फिर कोशिश करें।
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	मौजूदा BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	मिनी-मैप थंबनेल
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	विज़ुअल सूची छिपाएँ
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	फ़ोटो में सहेजा गया
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	विज़ुअल पूरी सतह भरता है, लेकिन चुने हुए आकार काटकर हटा दिए जाते हैं और अँधेरे रहते हैं।
+Play.strings::SHADER_PARAM_TILES	टाइल संख्या
+Play.strings::PLAY_EXPORT_FINISHING	वीडियो पूरा हो रहा है…
+Play.strings::TV_OPEN_AIRPLAY	AirPlay खोलें
+Play.strings::PLAY_EXPORT_FRAME_FAILED	टाइमलाइन फ़्रेम कैप्चर नहीं हो सका।
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	नई लेयर सूची के अंत के बजाय बाईं ओर या सबसे ऊपर दिखती हैं।
+Play.strings::PLAY_SAVE_SAVE_COPY	कॉपी सेव करें
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 पैरामीटर
+Play.strings::TV_PLAYBACK_PICKER_SECTION	उपलब्ध TV ऐप्स
+Play.strings::PLAY_PRESET_LETTER_FORMAT	प्रीसेट %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	टीवी से कनेक्ट नहीं हो सका। टीवी ऐप खुला रखें, दोनों डिवाइस को एक ही Wi-Fi से जोड़ें, और सेटिंग्स में Lazy Lighting के लिए लोकल नेटवर्क ऐक्सेस दें। गेस्ट Wi-Fi या VPN कनेक्शन ब्लॉक कर सकता है।
+Play.strings::TV_SCANNER_INSTRUCTION	अपने TV पर QR कोड स्कैन करें
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	पेन ब्रश
+Play.strings::TV_AIRPLAY_TITLE	AirPlay से जोड़ें
+Play.strings::PLAY_ENABLE	चालू करें
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	रिबन ब्रश
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	जोड़ें
+Play.strings::PLAY_UNHIDE	फिर दिखाएँ
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	काला-सफ़ेद
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	मौजूदा सेव “%@” को ओवरराइट करें?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	मार्कर ब्रश
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	स्क्रीन मिररिंग बटन खोजें
+Play.strings::TV_MANUAL_CONNECTION_TITLE	मैन्युअल कनेक्शन
+Play.strings::TV_SWITCH_TO_PLAYBACK	प्लेबैक पर स्विच करें
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d से
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	एक वीडियो डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचें।
+Play.strings::SKETCH_PNG_ENCODING_FAILED	PNG इमेज नहीं बन सकी
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	“%@” पहले से मौजूद है
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	हाइलाइट की तीव्रता
+Play.strings::SKETCH_CAPTURE_INTRO	अपने प्रोजेक्शन की फ़ोटो लें और सीधे उसके ऊपर ऐनिमेशन बनाएँ।
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	अगला विज़ुअल
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	इस विज़ुअल के सभी सेव किए प्रीसेट हटा देता है और प्रीसेट A पर वापस ले जाता है।
+Play.strings::PLAY_SHOW_FPS	FPS दिखाएँ
+Play.strings::PLAY_VISUALS	विज़ुअल
+Play.strings::SKETCH_PHOTO_POSITION_HELP	प्रोजेक्टर के जितना हो सके पास से फ़ोटो लें।
+Play.strings::PLAY_ADD_FX	इफ़ेक्ट जोड़ें
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	सहेज नहीं सके
+Play.strings::PLAY_BALL_DROP_EMOJI	इमोजी
+Play.strings::PLAY_FXS	इफ़ेक्ट
+Play.strings::SKETCH_BRUSH_GLOW	दीप्ति
+Play.strings::PLAY_MASK	मास्क
+Play.strings::TV_SEARCHING	Lazy Lighting Link खोजा जा रहा है…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	सीन को वीडियो में रेंडर करें
+Play.strings::PLAY_VIDEO_VOLUME	आवाज़
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	वीडियो एक्सपोर्ट शुरू नहीं हो सका।
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	धकेलने की ताकत
+Play.strings::SKETCH_PROJECTOR_PHOTO	प्रोजेक्टर की फ़ोटो
+Play.strings::PLAY_PLAYBACK_STRAIGHT	आगे
+Play.strings::SKETCH_ERASER_SIZE	इरेज़र का आकार
+Play.strings::PLAY_PERFORMANCE_EMPTY	कंट्रोल करने के लिए विज़ुअल जोड़ें
+Play.strings::PLAY_DELETE_FAILED	मिटाया नहीं जा सका
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	पिछला विज़ुअल
+Play.strings::PLAY_ADD_TO_TIMELINE	टाइमलाइन में जोड़ें
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	पूरे रोशन हिस्से को फ़ोटो क्षेत्र के अंदर रखें।
+Play.strings::PARAM_OUTPUT_RANGE	आउटपुट रेंज
+Play.strings::PLAY_MASK_APPLIED	मास्क लागू
+Play.strings::PLAY_FIRST_VISUAL_BODY	विज़ुअल आपकी मैप की गई आकृतियों के अंदर चलते हैं। शेडर, वीडियो या तस्वीर से शुरू करें।
+Play.strings::TV_CAST_PROFILE_LIVE	लाइव
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	प्रोजेक्टर कनेक्ट नहीं है
+Play.strings::PLAY_REORDER	क्रम बदलें
+Play.strings::PLAY_VIDEO_UNMUTE	ऑडियो अनम्यूट करें
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	फ़िल ब्रश
+Play.strings::SKETCH_CLOSE_MESSAGE	आपकी रचना बंद हो जाएगी और शो में नहीं जुड़ेगी। पहले सेव करना चाहते हैं तो पूर्ण पर टैप करें।
+Play.strings::PLAY_CROP_ASPECT	अनुपात
+Play.strings::PLAY_SELECT_INPUT	विज़ुअल चुनें
+Play.strings::PLAY_PLAYBACK_PING_PONG	आगे-पीछे
+Play.strings::FX_NAME_TILE	टाइल
+Play.strings::PLAY_SAVE_NEXT	अगला
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	ह्यू चक्र
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	पैरामीटर: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	TV ने अपलोड अस्वीकार किया (%1$d)।
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	आपका मौजूदा विज़ुअल अब भी चल रहा है। अगला विज़ुअल फिर से चुनकर देखें।
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	आसान एक्सपोर्ट
+Play.strings::SKETCH_DRAFT_SAVED	ड्राफ़्ट सेव हुआ
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	फ़ोटो की अनुमति नहीं है: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	यह फ़ोटो लोड नहीं हुई। आपकी पिछली इमेज रखी गई है।
+Play.strings::PLAY_FILL	बैकग्राउंड
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	फैलाव
+Play.strings::TV_UPLOAD_NO_RESPONSE	TV ने जवाब नहीं दिया।
+Play.strings::SKETCH_BRUSH_PEN	पेन
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 विज़ुअल
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	वीडियो एक्सपोर्ट नहीं हुआ।
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	प्रोजेक्टर का रेज़ोल्यूशन %@ मिला है, इसलिए %@ आउटपुट उपलब्ध नहीं है।
+Play.strings::PLAY_LOAD_NAME_FORMAT	“%@” लोड करें?
+Play.strings::PARAM_INFO_AUDIO_TITLE	ऑडियो प्रतिक्रिया
+Play.strings::PLAY_SEND_TO_FRONT	सबसे आगे लाएँ
+Play.strings::TV_PLAYBACK_SENT	TV पर भेजा गया
+Play.strings::PLAY_VIDEO_ROTATE	90° घुमाएँ
+Play.strings::PLAY_TROUBLESHOOT	समस्या निवारण
+Play.strings::PLAY_BALL_DROP_IMAGE	इमेज
+Play.strings::SKETCH_ANIMATION_STYLE	एनिमेशन शैली
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	ओवरलैप करते आकार से मास्क करने पर विज़ुअल केवल साझा हिस्से में दिखता है।
+Play.strings::PLAY_VIDEO_AUDIO	ऑडियो
+Play.strings::SKETCH_ANIMATIONS_BODY	फ़्रेम-दर-फ़्रेम ऐनिमेशन बनाएँ और उन्हें लूप में प्रोजेक्ट करें। आकृतियाँ विकल्प से अपनी मैप की गई आकृतियों के अंदर या बाहर ड्रॉ करें।
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	इफ़ेक्ट पहले पूरे विज़ुअल पर लगते हैं, फिर क्रॉप आपका हिस्सा काटता है, इसलिए इफ़ेक्ट क्रॉप के किनारों पर कट सकता है।
+Play.strings::PLAY_PROJECTOR_CONNECTED	प्रोजेक्टर कनेक्ट है
+Play.strings::PLAY_TIMELINE	टाइमलाइन
+Play.strings::SKETCH_ALIGN	संरेखित करें
+Play.strings::PLAY_VIDEO_PLAYBACK	प्लेबैक
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	ऊपरी दाएँ कोने से नीचे स्वाइप करें
+Play.strings::TV_MANUAL_ENTER_CODE	IP पता दर्ज करें
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	%1$@ रेंडर करने को तैयार
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	कोई विज़ुअल नहीं मिला
+Play.strings::PLAY_SCENES_TITLE	सीन
+Play.strings::PLAY_EXPORT_TRY_AGAIN	एक्सपोर्ट स्क्रीन से फिर कोशिश करें।
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	नए विज़ुअल अपने-आप असाइन करें
+Play.strings::About Effects	इफ़ेक्ट के बारे में
+Play.strings::PARAM_ASSIGNED_BADGE	असाइन किया
+Play.strings::PLAY_LIQUID_DRAW_SIM	सिमुलेशन
+Play.strings::PLAY_ADD_SCENE	सीन जोड़ें
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	ग्लो ब्रश
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f से
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	विज़ुअल खोजें
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	प्लेहेड को सेगमेंट के किनारे से और दूर ले जाएँ।
+Play.strings::PLAY_TUT_SCENES_HERE	अपने सीन यहाँ खोलें
+Play.strings::FX_NAME_INVERT	रंग उलटें
+Play.strings::PLAY_MASK_INFO_TITLE	मास्क और कटआउट
+Play.strings::PLAY_SEND_FORWARD	एक लेयर आगे
+Play.strings::SKETCH_ANIMATIONS_TITLE	स्केच एनिमेशन
+Play.strings::SKETCH_ERROR_TITLE	स्केच में समस्या
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ तैयार
+Play.strings::PLAY_BALL_DROP_SPACE	अंतरिक्ष
+Play.strings::PLAY_INPUT_CROP_LOCATION	इनपुट क्रॉप की जगह
+Play.strings::SKETCH_BRUSH_RIBBON	रिबन
+Play.strings::TV_LAZY_LINK_BODY	प्रोजेक्टर या TV पर Lazy Lighting TV ऐप खोलें, फिर नीचे की सूची से उसे चुनें। दोनों डिवाइस एक ही Wi-Fi पर होने चाहिए।
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	पेयरिंग के बहुत अधिक प्रयास हुए। थोड़ी देर रुककर फिर कोशिश करें।
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	इसे स्केच कैमरा स्क्रीन से फिर खोल सकते हैं; यह अलाइन करने के चरण से शुरू होगा।
+Play.strings::PLAY_EXPORT_TIMELINE	टाइमलाइन एक्सपोर्ट करें
+Play.strings::TV_LAZY_LINK_SUBTITLE	Android TV या Google TV वाले प्रोजेक्टर पर ऐप डाउनलोड करें।
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	एक लेयर पीछे
+Settings.strings::SETTINGS_REMOTE_VIDEO	रिमोट वीडियो स्रोत के रूप में इस्तेमाल करें
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	कैश साफ़ हुआ
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	संदेश
+Settings.strings::SETTINGS_GUIDE	गाइड
+Settings.strings::DOWNLOAD_VISUALS_ALL	सभी डाउनलोड करें
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	बताया गया आकार वीडियो फ़ाइलों का अनुमानित आकार है। डाउनलोड किए गए लूप ऐप खुला रहने तक उपलब्ध रहते हैं; स्टोरेज कम होने पर iOS बाद में इन्हें हटा सकता है।
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d विज़ुअल · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	डाउनलोड रुक गया। पूरे हो चुके विज़ुअल इस्तेमाल के लिए तैयार हैं।
+Settings.strings::SETTINGS_FAQ	अक्सर पूछे जाने वाले सवाल
+Settings.strings::SETTINGS_VERSION_FORMAT	वर्शन %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	लाइट
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	डाउनलोड ज़रूरी है
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	फ़ीडबैक दें
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Lazy Lighting Pro की सदस्यता चालू है
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	अगली बार इस्तेमाल करने पर ये वीडियो फिर से डाउनलोड होंगे।
+Settings.strings::DOWNLOAD_VISUALS	विज़ुअल डाउनलोड करें
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Lazy Lighting Pro की सदस्यता चालू है
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	वीडियो डाउनलोड कैश
+Settings.strings::SETTINGS_CONTACT_US	संपर्क करें
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	%d डाउनलोड बाकी · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	ऐप की भाषा
+Settings.strings::SETTINGS_APPEARANCE	रूप
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	%d विज़ुअल डाउनलोड नहीं हो सके। फिर से कोशिश करने के लिए किसी श्रेणी पर टैप करें।
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	विज़ुअल डाउनलोड हो रहे हैं…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	चुने गए सभी विज़ुअल डाउनलोड हो गए हैं।
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	डाउनलोड हो गया
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	शेडर, ड्रॉइंग और गहराई वाले विज़ुअल पहले से शामिल हैं। वीडियो लूप श्रेणी के अनुसार या सभी एक साथ डाउनलोड करें।
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	ईमेल (वैकल्पिक)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	खरीदारी बहाल करें
+Settings.strings::SETTINGS_TITLE	सेटिंग्स
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	डाउनलोड किए गए VJ लूप हट जाएंगे। सहेजे गए प्रोजेक्ट और इंपोर्ट किए गए वीडियो पर कोई असर नहीं पड़ेगा।
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	डाउनलोड किए गए वीडियो हटाएँ?
+Settings.strings::SETTINGS_APPEARANCE_DARK	डार्क
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	गणना हो रही है…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	हर महीने भुगतान करना पसंद करेंगे?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	इस विज़ुअल के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	7 दिन मुफ़्त
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7 दिन मुफ़्त पाएं। ट्रायल खत्म होने तक कोई शुल्क नहीं लगता।
+Subscription.strings::SPECIAL_OFFER_TITLE	Lazy Lighting Pro के 30 दिन अनलॉक करें
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	7 दिन बाद
+Subscription.strings::SUBSCRIPTION_FEATURE_2	सभी विज़ुअल अनलॉक करें
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	एक हफ़्ता मुफ़्त शुरू करें
+Subscription.strings::SETUP_OFFER_START	30 दिन मुफ़्त शुरू करें
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	वॉटरमार्क हटाएँ
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	इसके बाद %@ प्रति वर्ष। कभी भी रद्द करें।
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	5 दिन बाद
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	आपका ट्रायल 2 दिन में खत्म हो जाएगा।
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	जारी रखें
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	बिना वॉटरमार्क · अनलिमिटेड प्रोजेक्ट · सभी विज़ुअल
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	सब्सक्राइब करने के लिए टैप करें
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	एक बार की खरीद
+Subscription.strings::SUBSCRIPTION_YEAR	वर्ष
+Subscription.strings::SPECIAL_OFFER_CTA	30 दिन मुफ़्त शुरू करें
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	इसके बजाय %@ में Lazy Lighting Pro पाएँ। कभी भी रद्द करें।
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	वीडियो एक्सपोर्ट के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	मुफ़्त ट्रायल
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	रद्द करने तक आपसे हर साल %@ लिया जाएगा।
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	मासिक बिलिंग, कभी भी रद्द करें
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	अभी सब्सक्राइब करें
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	पहले 7 दिन मुफ़्त, फिर %1$@ (%2$@/माह)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 दिन मुफ़्त
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	पहले 7 दिन मुफ़्त, फिर %@/माह
+Subscription.strings::SURVEY_REVIEW_01	यह ऐप बहुत अच्छा काम करता है। इसके इफ़ेक्ट किसी भी सतह को तुरंत अपनी कल्पना से खेलने की जगह बना देते हैं।
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	ऑडियो पर प्रतिक्रिया
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	पूरा ऐप अनलॉक करें, प्रोजेक्ट सेव करें और वॉटरमार्क हटाएँ
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	स्मार्ट आकृतियों के लिए Pro चाहिए
+Subscription.strings::SURVEY_REVIEW_02	यह ऐप मज़ेदार और समझने में आसान है, खासकर अगर आपने अभी प्रोजेक्शन मैपिंग शुरू की है। ज़रूर आज़माएँ!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	वॉटरमार्क हटाएँ, प्रोजेक्ट सेव करें और सभी Pro फ़ीचर पाएँ।
+Subscription.strings::SETUP_OFFER_BODY	30 दिन मुफ़्त शुरू करें और प्रीमियम विज़ुअल, Pro टूल तथा असीमित क्रिएटिव सेशन अनलॉक करें।
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	ऐप के सभी फ़ीचर अनलॉक करता है
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	सबसे किफ़ायती
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	पारदर्शी तस्वीरों के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	ऑडियो प्रतिक्रिया के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	सभी विज़ुअल, कस्टम मैपिंग, सेव और एक्सपोर्ट। कोई वॉटरमार्क नहीं।
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	7 दिन आज़माएँ
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	खरीद
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	आजीवन ऐक्सेस अनलॉक करें
+Subscription.strings::SURVEY_REVIEW_03	त्योहारों पर लिविंग रूम की लाइट सजावट के लिए इसका इस्तेमाल बहुत मज़ेदार रहा है। सेटअप आसान है और बच्चों के साथ खूब मज़ा आ रहा है!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	प्लान देखें
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	सब्सक्राइब करें
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	अपना प्रोजेक्ट सेव करें
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	मुफ़्त
+Subscription.strings::SUBSCRIPTION_FEATURE_3	अपनी मैपिंग बनाएँ
+Subscription.strings::SPECIAL_OFFER_DECLINE	नहीं, धन्यवाद
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	7 दिन के मुफ़्त ट्रायल के बाद, रद्द न करने पर हर महीने %@ का शुल्क लगेगा।
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	लाइव कैमरे के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	वॉटरमार्क हटाने के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Pro में अपग्रेड करें
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	यह प्रीसेट एक Pro फ़ीचर है
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	मुफ़्त में आज़माएँ
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	किसी भी सतह को शो में बदलें
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	%@ में आज़माएँ
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	हर कोने को घन पर खींचें · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	सभी Pro फ़ीचर पाएँ
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	7 दिन के मुफ़्त ट्रायल के बाद, रद्द न करने पर हर साल %@ का शुल्क लगेगा।
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/वर्ष
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	मैपिंग सेव करें
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Lazy Lighting Pro अनलॉक करें
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	%lld%% बचाएँ
+Subscription.strings::SURVEY_REVIEW_04	चाहे आप DJ हों या घर पर प्रोजेक्टर और iPad से मज़ेदार प्रयोग करना चाहते हों, यही वह ऐप है जिसकी आपको तलाश थी!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/माह
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	मासिक चुनें
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	मैपिंग बनाएँ
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	एक बार
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 दिन मुफ़्त
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	अपना खास ऑफ़र अनलॉक करने के लिए घन को मैप करें
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	%@ का एक बार भुगतान। हमेशा के लिए ऐक्सेस।
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	मॉड्यूलेशन के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	ट्रायल खत्म होने से पहले हम आपको याद दिलाएँगे।
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	48% बचाएँ
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	ट्रायल खत्म होने से पहले कभी भी रद्द करें
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	तस्वीर इंपोर्ट के लिए Pro चाहिए
+Subscription.strings::SURVEY_REVIEW_05	प्रोजेक्शन मैपिंग का आसान तरीका चाहिए था। iPad पर काम करके AirPlay से प्रोजेक्टर पर दिखाना कमाल का अनुभव है!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	पहले 7 दिन मुफ़्त
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	आज ही Lazy Lighting Pro लें
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	वीडियो और तस्वीरें अपलोड करें
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	नहीं, धन्यवाद
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	कभी भी रद्द करें।
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	प्रोजेक्टर आउटपुट
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	अपना मुफ़्त ट्रायल शुरू करें
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Lazy Lighting Pro अनलॉक करें
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	बिल्ट-इन विज़ुअल
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	पहले 7 दिन मुफ़्त, फिर %@। कभी भी रद्द करें।
+Subscription.strings::SUBSCRIPTION_FEATURE_1	वॉटरमार्क हटाएँ
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	पोर्टेबल प्रोजेक्टर और iPad से कहीं भी शानदार इफ़ेक्ट बना पाना मुझे बहुत पसंद है!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	साप्ताहिक
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	App Store सेटिंग्स से कभी भी रद्द करें।
+Subscription.strings::SUBSCRIPTION_GO_PRO	Pro लें
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	लगभग %@/माह
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	सालाना
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	लाइव वीडियो इनपुट के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	मैपिंग बैकग्राउंड के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	आपके लिए चुने गए Pro फ़ीचर
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	तस्वीर से बनी आकृतियों के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	इस इफ़ेक्ट के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Lazy Lighting Pro से प्रोजेक्ट सेव और लोड करें
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	रद्द करने तक आपसे हर महीने %@ लिया जाएगा।
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	शुल्क लगना शुरू होगा। उससे पहले कभी भी रद्द कर सकते हैं।
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	मैप हो गया!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	सेव और एक्सपोर्ट करें
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	अपना प्लान चुनें
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	प्रोजेक्ट एक्सपोर्ट करें
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	लाइव वीडियो इनपुट
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	अनलिमिटेड प्रोजेक्ट के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	वीडियो इंपोर्ट के लिए Pro चाहिए
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	मुफ़्त ट्रायल शुरू करें
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	पूरी ऐप एक्सेस के साथ यह टेम्पलेट इस्तेमाल करें
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	सभी प्लान देखें
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	इसके बाद %@ प्रति माह। कभी भी रद्द करें।
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	आजीवन
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	इसके बाद %@ प्रति माह। कभी भी रद्द करें।
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	ट्रायल खत्म होने से 2 दिन पहले हम आपको याद दिलाएंगे
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	एक हफ़्ता मुफ़्त शुरू करें
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	सिर्फ़ एक बार का ऑफ़र
+Subscription.strings::SUBSCRIPTION_LETS_GO	शुरू करें
+Subscription.strings::SETUP_OFFER_SKIP	यह ऑफ़र छोड़ें
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	वॉटरमार्क हटाएँ
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	मासिक
+Subscription.strings::SUBSCRIPTION_MONTH	माह
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	सालाना बिलिंग, सिर्फ़ %@/माह
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	आज
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	किसी भी सतह को क्रिएटिव कैनवास में बदलें।
+Survey.strings::SURVEY_CONTENT_TUTORIALS	ट्यूटोरियल
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	मध्यम स्तर
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	यह अभी आपके प्रोजेक्टर पर दिख रहा है।
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	थोड़ा आज़माया है। बस बुनियादी जानकारी है।
+Survey.strings::SURVEY_TARGET_HOUSE	मेरे घर का बाहरी हिस्सा
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	आप तुरंत बनाना शुरू कर सकते हैं।
+Survey.strings::SURVEY_WISH_LOOKING	अभी बस ऐसे ही देख रहे हैं
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	जब भी तैयार हों, प्रोजेक्टर जोड़ें
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	वीडियो एक्सपोर्ट
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	मैपिंग बैकग्राउंड
+Survey.strings::SURVEY_BEFORE_LABEL	पहले
+Survey.strings::SURVEY_TIME_TITLE	ज़्यादातर लोग 3 मिनट से कम में अपना पहला मैपिंग प्रोजेक्ट बना लेते हैं
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	बस आज़माकर देखना है
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	तैयार प्रोजेक्ट
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Lazy Lighting इस्तेमाल करने वाले %@+ लोगों से जुड़ें
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	जितने चाहें उतने प्रोजेक्ट सेव करें
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	आप यह चरण छोड़ सकते हैं
+Survey.strings::SURVEY_WISH_MUSIC	संगीत के साथ सिंक विज़ुअल
+Survey.strings::SURVEY_TASTE_NEON	नियॉन लाइटें
+Survey.strings::SURVEY_FAVORITES_TITLE	अपनी पसंद की मैपिंग चुनें
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	लाइव कैमरा फ़ीड प्रोजेक्ट करें
+Survey.strings::SURVEY_TASTE_OPTICAL	ब्लैक-एंड-व्हाइट ऑप्टिकल इल्यूज़न
+Survey.strings::SURVEY_WISH_PROJECTS	कई प्रोजेक्ट
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	प्रोजेक्शन मैपिंग का यह मेरा पहला अनुभव है।
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	घर की चीज़ें
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	अभी तय नहीं है
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	शेयर करने के लिए अपने शो को वीडियो में रिकॉर्ड करें
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	आउटडोर प्रोजेक्शन
+Survey.strings::SURVEY_GENDER_MALE	पुरुष
+Survey.strings::SURVEY_WISH_NO_WATERMARK	कोई वॉटरमार्क नहीं
+Survey.strings::SURVEY_USE_CASE_HOME	घर और त्योहारों की सजावट
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	रेफ़रल कोड
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	हाँ, दिख रहा है
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	घरों, तोहफ़ों और बहुत कुछ के डिज़ाइन से शुरू करें
+Survey.strings::SURVEY_PROJECTOR_TITLE	क्या आपके पास प्रोजेक्टर है?
+Survey.strings::SURVEY_TIME_BODY	किसी अनुभव की ज़रूरत नहीं।
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	प्रोजेक्टर पर नहीं दिख रहा?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	विशेषज्ञ
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	सभी एनिमेटेड विज़ुअल और वीडियो लूप
+Survey.strings::SURVEY_WISH_HOLIDAY	त्योहारों की थीम वाले विज़ुअल
+Survey.strings::SURVEY_PICKS_BODY	ऐसे Pro टूल, जो आपके Lazy Lighting इस्तेमाल करने के तरीके से मेल खाते हैं।
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	न हो तो कोई बात नहीं — आप सीधे अपने iPad पर शुरू कर सकते हैं।
+Survey.strings::SURVEY_PHONE_POINT_TV	AirPlay से इसे TV पर दिखाएँ
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	कोई बात नहीं! हम इसे बाद में सेट कर सकते हैं।
+Survey.strings::SURVEY_TARGET_WALL	कोई दीवार या कमरा
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	किसी भी चीज़ पर फ़िट करने के लिए आकार के कोने खींचें
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	लाइव कैमरा
+Survey.strings::SURVEY_CORNER_CANT_SEE	मुझे यह प्रोजेक्टर पर नहीं दिख रहा
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	जारी रखने के लिए अपना डिवाइस देखें
+Survey.strings::SURVEY_CONTENT_COMMUNITY	कम्युनिटी
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	आपको किस तरह का कॉन्टेंट पसंद आएगा?
+Survey.strings::SURVEY_REFERRAL_TITLE	आपको हमारे बारे में कैसे पता चला?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	कोई अनुभव नहीं
+Survey.strings::SURVEY_REFERRAL_OTHER	अन्य
+Survey.strings::SURVEY_PICKS_TITLE	आपके लिए चुना गया
+Survey.strings::SURVEY_WISHES_TITLE	बढ़िया!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	किसी भी विज़ुअल पर ग्लो, रंग और मोशन जोड़ें
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	दोस्त या परिवार
+Survey.strings::SURVEY_PICKS_BASED_ON	इनके लिए:
+Survey.strings::SURVEY_GENDER_TITLE	आपका जेंडर क्या है?
+Survey.strings::SURVEY_TARGET_OBJECT	कोई चीज़, जैसे डिब्बा या मूर्ति
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	बिना वॉटरमार्क
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	शुरुआती
+Survey.strings::SURVEY_TASTE_ORGANIC	कोमल और प्राकृतिक
+Survey.strings::SURVEY_PHONE_BODY	सब कुछ पहले इसी स्क्रीन पर काम करता है।
+Survey.strings::SURVEY_CONTENT_GEAR	उपकरणों के सुझाव
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	जब भी तैयार हों, प्रोजेक्टर कनेक्ट करें
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	हम एक मिनट में इसे कनेक्ट करने में मदद करेंगे
+Survey.strings::SURVEY_CORNER_DONE	बढ़िया! यही है प्रोजेक्शन मैपिंग।
+Survey.strings::SURVEY_TASTE_PATTERN	रंग-बिरंगी आकृतियाँ
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	कोई बात नहीं!
+Survey.strings::SURVEY_ANALYZING_TITLE	आपका अनुभव निजी बनाया जा रहा है
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	हाँ, वह भी जो आपकी अलमारी के किसी कोने में पड़ा है।
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	अनलिमिटेड प्रोजेक्ट
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	सबमिट करें
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	महिला
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	विज़ुअल आपके संगीत के साथ धड़कते और थिरकते हैं
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI कंट्रोल
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	ऑडियो पर प्रतिक्रिया
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Lazy Lighting के साथ किसी भी जगह को लाइट शो में बदलें
+Survey.strings::SURVEY_AGE_RANGE_TITLE	आपकी उम्र क्या है?
+Survey.strings::SURVEY_CORNER_BODY	खींचते समय अपने प्रोजेक्टर पर नज़र रखें।
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	सिर्फ़ अपने फ़ोन से सभी विज़ुअल का प्रीव्यू देखें और पूरी मैपिंग बनाएँ
+Survey.strings::SURVEY_FEATURES_TITLE	किसी भी चीज़ को लाइट शो में बदलें
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	App Store पर %@ रेटिंग
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	सोशल मीडिया लाइव इवेंट
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	मुझे प्रोजेक्शन मैपिंग का पेशेवर अनुभव है।
+Survey.strings::SURVEY_PROJECTOR_NO	अभी नहीं
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	इससे हमें आने वाले अपडेट के लिए फ़ीचर बनाने में मदद मिलती है।
+Survey.strings::SURVEY_USE_CASE_PARTY	मेरे यहाँ पार्टी है
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	आप किन चीज़ों पर प्रोजेक्ट करना चाहते हैं?
+Survey.strings::SURVEY_VISUALS_BODY	हर दीवार, हर चीज़ और हर मौसम के लिए कुछ न कुछ।
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	प्रोजेक्शन मैपिंग में आपका कितना अनुभव है?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	सिर्फ़ अपने iPad से सभी विज़ुअल का प्रीव्यू देखें और पूरी मैपिंग बनाएँ
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	इसे एनिमेटेड विज़ुअल, वीडियो या अपनी फ़ोटो से भरें
+Survey.strings::SURVEY_TASTE_PICK_TITLE	आपको कौन-सा विज़ुअल सबसे ज़्यादा पसंद है?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	संगीत के साथ VJ परफ़ॉर्मेंस
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	स्मार्ट आकृतियाँ
+Survey.strings::SURVEY_AGE_UNDER_18	18 से कम
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	आपके जवाबों का विश्लेषण हो रहा है
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	नहीं, नहीं दिख रहा
+Survey.strings::SURVEY_TARGET_TITLE	आप सबसे पहले किसे रोशन करना चाहेंगे?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	अभी अपने फ़ोन पर बनाना शुरू करें
+Survey.strings::SURVEY_VISUALS_TITLE	100+ विज़ुअल में से चुनें, या अपना खुद का बनाएँ
+Survey.strings::SURVEY_PHONE_TITLE	अभी प्रोजेक्टर नहीं है? अपने फ़ोन पर शुरू करें
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting असली चीज़ों पर रोशनी मैप करता है — गिफ़्ट बॉक्स से लेकर आपके पूरे घर तक।
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	अभी बनाना शुरू करें, प्रोजेक्टर बाद में कनेक्ट करें
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	कुछ प्रोजेक्ट पूरे किए हैं। अभी और सीखना है।
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	आप कोई भी प्रोजेक्टर इस्तेमाल कर सकते हैं
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	विज़ुअल्स को आपकी जगह से मिलाया जा रहा है
+Survey.strings::SURVEY_GENDER_OTHER	अन्य
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	अपनी मैपिंग यहीं डिज़ाइन करें और प्रीव्यू देखें
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	रेफ़रल कोड दर्ज करें\n(वैकल्पिक)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	सभी इफ़ेक्ट
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	क्या आपको अपने प्रोजेक्टर पर Lazy Lighting का लोगो दिख रहा है?
+Survey.strings::SURVEY_WISHES_BODY	आप कौन-से फ़ीचर इस्तेमाल करना चाहते हैं?
+Survey.strings::SURVEY_CORNER_TITLE	प्रोजेक्टर की पूरी स्क्रीन भरने के लिए कोने को खींचें
+Survey.strings::SURVEY_AFTER_LABEL	बाद में
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	अपनी तस्वीरें और वीडियो इस्तेमाल करें
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	प्रोजेक्टर पर साफ़ आउटपुट
+Survey.strings::SURVEY_FAVORITES_BODY	इससे हमें आपका अनुभव निजी बनाने में मदद मिलेगी।
+Survey.strings::SURVEY_PICKS_MIDI_BODY	MIDI कंट्रोलर से अपना शो लाइव चलाएँ
+Survey.strings::SURVEY_PROJECTOR_YES	हाँ, मेरे पास है
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	इसे अपने संगीत की धुन पर थिरकाएँ
+Survey.strings::SURVEY_CONTENT_TEMPLATES	तैयार टेम्पलेट
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	हर विज़ुअल
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	आपके लिए आइडिया चुने जा रहे हैं
+Survey.strings::SURVEY_PROJECTOR_BODY	न हो तो कोई बात नहीं — आप सीधे अपने फ़ोन पर शुरू कर सकते हैं।
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	अपनी जगह की फ़ोटो पर मैपिंग की योजना बनाएँ
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	पेशेवर इंस्टॉलेशन
+Survey.strings::SURVEY_USE_CASE_SHOWS	शो, इवेंट और इंस्टॉलेशन
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	फ़ोटो लें और अपनी चीज़ को आकृति के रूप में काटें
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	जनरेटर
+UI.strings::General	सामान्य
+UI.strings::Static	स्थिर
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	क्रॉसहैच
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	वस्तुएँ खोजी जा रही हैं…
+UI.strings::Listening for MIDI	MIDI की प्रतीक्षा है
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	बिखरी मोज़ेक
+UI.strings::Fill Color	भराव का रंग
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	प्रिज़्म काँच
+UI.strings::Color Drift	रंग बदलाव
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	एक स्पेक्ट्रल स्कैन गहराई की साफ़ रूपरेखाओं को रोशन करता है।
+UI.strings::Settings	सेटिंग्स
+UI.strings::Smooth Squiggle Contours	मुलायम लहरदार रूपरेखाएँ
+UI.strings::Neon Grid	नियॉन जाली
+UI.strings::Time to fall back to zero.	वापस शून्य तक आने का समय।
+UI.strings::Reveal	उजागर करें
+UI.strings::Abstract Crystal Soup	अमूर्त क्रिस्टल मिश्रण
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	शेडर चुनें
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	आप इसे बाद में बदल सकते हैं।
+UI.strings::Plays the whole shape on every trigger, however short the hit.	हर ट्रिगर पर पूरी आकृति चलाता है, बीट चाहे कितनी भी छोटी हो।
+UI.strings::Done	पूर्ण
+UI.strings::Accent Color	एक्सेंट रंग
+UI.strings::Abstract Liquid Wire	अमूर्त तरल तार
+UI.strings::Fill	भराव
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	मिटाएँ
+UI.strings::Adjust bands until the meter follows the music	बैंड ऐसे समायोजित करें कि मीटर संगीत का अनुसरण करे
+UI.strings::Next	अगला
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	काँच परत पल्स
+UI.strings::Timing	समय निर्धारण
+UI.strings::Audio reactive	ऑडियो पर प्रतिक्रिया
+UI.strings::UI_UNDO	पूर्ववत करें
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	टोन स्वीप
+UI.strings::Border and Pin Color	बॉर्डर और बिंदु का रंग
+UI.strings::Corner	कोना
+UI.strings::Soft Blob	मुलायम गोला
+UI.strings::Gift Ribbon	उपहार रिबन
+UI.strings::Line Drop	गिरती रेखाएँ
+UI.strings::DEPTH_CUTOUT_TITLE	कटआउट जाँचें
+UI.strings::Pom Bow	पॉम बो
+UI.strings::Sketch	स्केच
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	शाखाओं वाली बिजली रूपरेखाओं पर कड़कती है।
+UI.strings::DEPTH_FINISHING	आपकी आकृति तैयार हो रही है…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	हर बार ट्रिगर होने पर इस पैरामीटर पर एक आकृति चलाता है — संगीत की किसी बीट या MIDI नोट से।
+UI.strings::Draw frame-by-frame animations for your projection.	प्रोजेक्शन के लिए फ़्रेम-दर-फ़्रेम ऐनिमेशन बनाएँ।
+UI.strings::Center	केंद्र
+UI.strings::Signal Square Tunnel	चौकोर सिग्नल सुरंग
+UI.strings::Fader (pitch bend)	फ़ेडर (पिच बेंड)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	चमकती धाराएँ गहराई वाली सतह की ढलानों पर बहती हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	घूमती किरण गहराई से बने दूरी-वलय और इको दिखाती है।
+UI.strings::Play music in the room	कमरे में संगीत चलाएँ
+UI.strings::Gift Bow	उपहार बो
+UI.strings::Adjustment	समायोजन
+UI.strings::Last Control	आख़िरी कंट्रोल
+UI.strings::Looking for 4 tags	4 मार्कर ढूँढ रहे हैं
+UI.strings::Show visuals in mapping	मैपिंग में दृश्य दिखाएँ
+UI.strings::Autosave and Return Home	ऑटोसेव करें और होम पर लौटें
+UI.strings::Telephoto	टेलीफ़ोटो कैमरा
+UI.strings::BuiltInUltraWideCamera	अल्ट्रा वाइड कैमरा
+UI.strings::Prismatic Reef	प्रिज़्म प्रवाल भित्ति
+UI.strings::Hand Control	हाथ से नियंत्रण
+UI.strings::Assign to Buttons	बटनों पर असाइन करें
+UI.strings::Amoeba Walk	चलता अमीबा
+UI.strings::Gain	गेन
+UI.strings::MIDI_MONITOR_NOTE_OFF	ऑफ़
+UI.strings::No visuals yet	अभी कोई दृश्य नहीं
+UI.strings::ENV	एन्व.
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	रंगीन काँच
+UI.strings::DEPTH_RETAKE	फ़ोटो दोबारा लें
+UI.strings::Wired MIDI	वायर्ड MIDI
+UI.strings::4 tags locked	4 मार्कर लॉक हुए
+UI.strings::Save Draft	ड्राफ़्ट सहेजें
+UI.strings::Color Spread	रंग फैलाव
+UI.strings::Terms of Use	उपयोग की शर्तें
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	विपरीत दिशाओं से आते स्कैन गहराई की रूपरेखाओं पर टकराते हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	तारामंडल
+UI.strings::Primary Color	प्राथमिक रंग
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	डिजिटल बारिश
+UI.strings::Eyes	आँखें
+UI.strings::Grid Sections	ग्रिड खंड
+UI.strings::Blob Jello	जेली का गोला
+UI.strings::Pixel Kaleido Burst	पिक्सेल कैलाइडो विस्फोट
+UI.strings::Preparing camera	कैमरा तैयार हो रहा है
+UI.strings::Remove	हटाएँ
+UI.strings::This resets the colors and pattern on this page to their defaults.	इस पेज के रंग और पैटर्न डिफ़ॉल्ट पर लौट जाएँगे।
+UI.strings::Unassigned	असाइन नहीं किया गया
+UI.strings::Camera	कैमरा
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	इको पल्स
+UI.strings::UI_REDO	फिर से करें
+UI.strings::Neon Ember	नियॉन अंगारे
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	रोशनी को लाइव ऑडियो, माइक, लाइन-इन या सिस्टम आउटपुट के साथ चलने दें।
+UI.strings::Full	पूरा
+UI.strings::Restore to Defaults	डिफ़ॉल्ट बहाल करें
+UI.strings::Simplex	सिंप्लेक्स
+UI.strings::Edit	संपादित करें
+UI.strings::0.5x Ultra Wide	0.5× अल्ट्रा वाइड
+UI.strings::PHOTO_SHAPE_UNDO	पूर्ववत करें
+UI.strings::Color	रंग
+UI.strings::Skip	छोड़ें
+UI.strings::1x Wide	1× वाइड
+UI.strings::Oil Swirl	तेल का भंवर
+UI.strings::Configure Audio	ऑडियो सेटअप
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	पैरालैक्स बुनावट पल्स
+UI.strings::Pick an input source. You can change this any time in Settings.	इनपुट स्रोत चुनें। आप इसे सेटिंग्स में कभी भी बदल सकते हैं।
+UI.strings::Adjust Bass, Mid, and Treble bands	बास, मिड और ट्रेबल बैंड समायोजित करें
+UI.strings::Unused	इस्तेमाल नहीं हुआ
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	हर रूपरेखा से लहरें फैलती हैं और रंगों को पानी की तरह मोड़ती हैं।
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	किसी वस्तु को रखने या हटाने के लिए उस पर टैप करें।
+UI.strings::Bubbles	बुलबुले
+UI.strings::Connections	कनेक्शन
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	नियॉन साइन
+UI.strings::Please try again.	फिर कोशिश करें।
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	सिर्फ़ फ़ोटो रेखाएँ आकृतियों के साथ काम करते हैं।
+UI.strings::Style	शैली
+UI.strings::Device	डिवाइस
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	बीट के साथ चलता है: आवाज़ रेखा से ऊपर रहने तक बना रहता है, फिर गिरता है।
+UI.strings::Pad or key	पैड या कुंजी
+UI.strings::Receive wireless video from another device.	दूसरे डिवाइस से वायरलेस वीडियो पाएँ।
+UI.strings::Add Background Image	बैकग्राउंड इमेज जोड़ें
+UI.strings::No controllable input selected	नियंत्रित करने योग्य इनपुट नहीं चुना गया
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	इंद्रधनुष
+UI.strings::Enable Mask Mode	मास्क मोड चालू करें
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	फटी हुई, रंग बदलती गहराई रेखाएँ आकृति पर रेंगती हैं।
+UI.strings::Grid Line Color	ग्रिड रेखाओं का रंग
+UI.strings::Shape	आकृति
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	ब्रश का आकार
+UI.strings::Front Camera	फ़्रंट कैमरा
+UI.strings::How will you drive the show?	शो को कैसे नियंत्रित करेंगे?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	लाइव ऑडियो-प्रतिक्रियाशील इफ़ेक्ट के लिए विश्लेषण का स्रोत चुनें।
+UI.strings::Neon	नियॉन
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	इंद्रधनुषी गहराई रेखाएँ साथ-साथ चलती और धड़कती हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	धीरे-धीरे घूमती रोशनी में हथौड़े से गढ़ी गर्म रंगत वाली धातु।
+UI.strings::PHOTO_DEPTH_LOADING	फ़ोटो लोड हो रही है…
+UI.strings::Switch Scene (Backward)	सीन बदलें (पीछे)
+UI.strings::Connected: %@	कनेक्ट है: %@
+UI.strings::Abstract Ink Vortex	अमूर्त स्याही भंवर
+UI.strings::UI_IMPORT_FROM_PHOTOS	फ़ोटो से इंपोर्ट करें
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	सतह पर चलती चमक के साथ अपवर्तित इंद्रधनुषी काँच।
+UI.strings::Recommended	सुझाया गया
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	चलती रोशनी चमक और पड़ती परछाइयों से ऊँचाई दिखाती है।
+UI.strings::Filled	भरा हुआ
+UI.strings::Text	टेक्स्ट
+UI.strings::Live VJ	लाइव VJ
+UI.strings::Overlay Accent	ओवरलैप एक्सेंट
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	रत्नों जैसे चमकते काँच के टुकड़े वस्तु की गहराई के साथ मुड़ते हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	रंगों की विभाजन रेखा बार-बार एक ही दिशा में गहराई से होकर गुज़रती है।
+UI.strings::Shader	शेडर
+UI.strings::Adjust	समायोजित करें
+UI.strings::Controls the local mapping editor shape design.	इस डिवाइस के मैपिंग एडिटर में आकृतियों का डिज़ाइन नियंत्रित करता है।
+UI.strings::DEPTH_CROP_GUIDE	आकार बदलने के लिए कोने खींचें या खिसकाने के लिए अंदर से खींचें। “आयत” किनारों को सीधा रखता है; “मुक्त” हर कोने को अलग-अलग खिसकाता है।
+UI.strings::Pie Shape	वृत्त खंड
+UI.strings::Allow camera access in Settings to use hand and face tracking.	हाथ और चेहरे की ट्रैकिंग इस्तेमाल करने के लिए सेटिंग्स में कैमरे का ऐक्सेस दें।
+UI.strings::Timeline	टाइमलाइन
+UI.strings::Squiggle Contours	लहरदार रूपरेखाएँ
+UI.strings::Interference	व्यतिकरण
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	क्रिस्टल फलक
+UI.strings::DEPTH_DETECTION_SUBTITLE	फ़ोटो से गहराई-आधारित विज़ुअल वाली आकृति बनाएँ।
+UI.strings::Monthly	मासिक
+UI.strings::No HomeKit light bulbs found.	कोई HomeKit बल्ब नहीं मिला।
+UI.strings::External	बाहरी
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	शाखाओं वाली बिजली हल्के आफ्टरग्लो के साथ उभार का पीछा करती है।
+UI.strings::Sine Warp Thing	साइन विकृति
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	अमूर्त प्लाज़्मा धुंध
+UI.strings::Any	कोई भी
+UI.strings::Brush Cycle	ब्रश रंग चक्र
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	पॉइंट क्लाउड पल्स
+UI.strings::Vhs Tape Contour	VHS टेप रूपरेखा
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	उलटी दिशा में चलता एक ठंडा स्कैन गहराई के बारीक स्तर दिखाता है।
+UI.strings::Abstract Pulse Veins	अमूर्त धड़कती नसें
+UI.strings::Listening for Note	नोट की प्रतीक्षा है
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	दरार पल्स लूप
+UI.strings::No device connected	कोई डिवाइस कनेक्ट नहीं
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	कुंजी के साथ चलता है: दबी रहने तक बना रहता है, छोड़ने पर गिरता है।
+UI.strings::Recent	हाल के
+UI.strings::Get notified	सूचनाएँ पाएँ
+UI.strings::Play All Visuals	सभी विज़ुअल चलाएँ
+UI.strings::Play Once	एक बार चलाएँ
+UI.strings::Restore Purchases	खरीदारी बहाल करें
+UI.strings::Synthwave Chrome Road	सिंथवेव क्रोम सड़क
+UI.strings::Delete	मिटाएँ
+UI.strings::Tags locked. Capturing...	मार्कर लॉक हुए। कैप्चर हो रहा है…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	छवि खिसकती रंगीन-काँच की टाइलों में टूट जाती है।
+UI.strings::PULSE_VISUALS	पल्स
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	फ़ोटो लें या चुनें। हम आपके डिवाइस पर ही उसका बैकग्राउंड हटाकर गहराई की गणना करेंगे।
+UI.strings::Audio Sync settings are project-wide on all visuals.	ऑडियो सिंक सेटिंग्स प्रोजेक्ट के सभी विज़ुअल पर लागू होती हैं।
+UI.strings::Bend	बेंड
+UI.strings::Kaleido2	कैलाइडोस्कोप 2
+UI.strings::Chrome Weave	क्रोम बुनावट
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	किनारों की लपटें
+UI.strings::Psychedelic Velvet Star	साइकेडेलिक मखमली तारा
+UI.strings::DEPTH_CROP_RESET	क्रॉप रीसेट करें
+UI.strings::Get Started	शुरू करें
+UI.strings::Sky	आसमानी
+UI.strings::Bend ch %d	बेंड चै. %d
+UI.strings::Would you like push notifications?	क्या आप पुश सूचनाएँ चाहते हैं?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	ढलान धारा पल्स
+UI.strings::Mapping Design	मैपिंग डिज़ाइन
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	कोई सवाल पूछें या बताएँ कि हम Lazy Lighting को कैसे बेहतर बना सकते हैं।
+UI.strings::Open Audio MIDI Setup on your Mac	अपने Mac पर Audio MIDI Setup खोलें
+UI.strings::DEPTH_REVIEW_GUIDE	हल्का हिस्सा ज़्यादा पास है। “अगला” इस आकृति को फ़ोटो में उसकी जगह पर जोड़ता है; मिलाने के लिए इसे खिसकाएँ और वार्प करें।
+UI.strings::Smart Bulb	स्मार्ट बल्ब
+UI.strings::Template Image Opacity	टेम्पलेट इमेज की अपारदर्शिता
+UI.strings::Draw	ड्रॉ करें
+UI.strings::Bank Controls	बैंक कंट्रोल
+UI.strings::Ambient Glow	परिवेश की चमक
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	रोशनी और छाया से बनी कंटूर रेखाएँ छवि पर बहती हैं।
+UI.strings::BuiltInTrueDepthCamera	TrueDepth कैमरा
+UI.strings::Use the built-in camera or add an external feed.	बिल्ट-इन कैमरा इस्तेमाल करें या बाहरी फ़ीड जोड़ें।
+UI.strings::Laser Lattice	लेज़र जाली
+UI.strings::Brush Speed	ब्रश चक्र की गति
+UI.strings::Face Tracking adds eye circle controls here.	चेहरे की ट्रैकिंग से यहाँ आँखों के घेरे वाले कंट्रोल जुड़ते हैं।
+UI.strings::Onion Skin Frames	पारदर्शी संदर्भ फ़्रेम
+UI.strings::Large-scale mapping	बड़े पैमाने की मैपिंग
+UI.strings::Accent	एक्सेंट रंग
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	मोती जैसे कोमल रंग सतह की रूपरेखाओं पर झिलमिलाते हैं।
+UI.strings::PHOTO_LINES_SUBTITLE	किसी पेंटिंग या फ़ोटो को ऐसी आकृति में बदलें जिसके विज़ुअल उसकी रेखाओं पर चलें।
+UI.strings::Clear	साफ़ करें
+UI.strings::Window	खिड़की
+UI.strings::Free	बिना सिंक
+UI.strings::DEPTH_USE_PHOTO	फ़ोटो इस्तेमाल करें
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	मुख्य डिवाइस पर “लाइव वीडियो इनपुट” चुनें, फिर “रिमोट वीडियो खोजें” चुनें।
+UI.strings::Ready	तैयार
+UI.strings::BEST SIGNAL	सबसे साफ़ सिग्नल
+UI.strings::Privacy Policy	निजता नीति
+UI.strings::Psychedelic	साइकेडेलिक
+UI.strings::Saved	सेव हुआ
+UI.strings::Not assigned	असाइन नहीं है
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	गहराई की प्लेटें साँस-सी लेती हैं और एक के बाद एक जगमगा उठती हैं।
+UI.strings::Info	जानकारी
+UI.strings::Stop Cast	कास्ट रोकें
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	सर्पिल गहराई रेखाएँ सतह पर घूमती हैं।
+UI.strings::Sketch Animation	स्केच ऐनिमेशन
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	रोशनी के धूमकेतु फ़ोटो की हर रेखा पर दौड़ते हैं।
+UI.strings::Speed	गति
+UI.strings::Special Offer	खास ऑफ़र
+UI.strings::React to your mapped shapes	अपनी मैप की गई आकृतियों पर प्रतिक्रिया दें
+UI.strings::Fade	फीका पड़ना
+UI.strings::Looking for body	शरीर ढूँढ रहे हैं
+UI.strings::Neon Ribbons	नियॉन रिबन
+UI.strings::No saved sketches yet.	अभी कोई स्केच सहेजा नहीं गया है।
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	हिस्से मिटाने या वापस जोड़ने के लिए पेंट करें। हिलाने और ज़ूम करने के लिए दो उँगलियों का उपयोग करें।
+UI.strings::UI_ERROR_MESSAGE_FORMAT	गड़बड़ी: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	मखमली लहरें
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	दहकते गहराई वलय गर्म अंगारों की तरह बहते और टिमटिमाते हैं।
+UI.strings::Density	घनत्व
+UI.strings::Your project will be auto-saved.	आपका प्रोजेक्ट अपने आप सहेज दिया जाएगा।
+UI.strings::Psychedelic Candy Warp	साइकेडेलिक कैंडी विकृति
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	गहराई मॉडल डाउनलोड नहीं हो सका। अपना कनेक्शन जाँचें और “फिर से कोशिश करें” पर टैप करें।
+UI.strings::Warp	विकृति
+UI.strings::Triangle	ट्रायंगल वेव
+UI.strings::White	सफ़ेद
+UI.strings::Auto	ऑटो
+UI.strings::Switch Scene (Forward)	सीन बदलें (आगे)
+UI.strings::Shaders	शेडर
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	धड़कती चमकीली कोशिकाएँ फ़ोटो वाली सतह पर तैरती हैं।
+UI.strings::External Watermark	बाहरी डिस्प्ले वॉटरमार्क
+UI.strings::App animations can cause visuals to lag or drop frames.	ऐप ऐनिमेशन से दृश्यों में देरी हो सकती है या फ़्रेम छूट सकते हैं।
+UI.strings::Border Color	किनारे का रंग
+UI.strings::PHOTO_LINES_FEWER	कम रेखाएँ
+UI.strings::Your current session will close.	आपका मौजूदा सेशन बंद हो जाएगा।
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	एक गर्म लहर अपने पीछे दहकती परतें छोड़ जाती है।
+UI.strings::Camera access is needed	कैमरे की अनुमति चाहिए
+UI.strings::Microphone	माइक्रोफ़ोन
+UI.strings::PHOTO_DEPTH_FAILED	यह इमेज प्रोसेस नहीं हो सकी। फिर से कोशिश करें, या वापस जाकर दूसरी फ़ोटो चुनें।
+UI.strings::PHOTO_DEPTH_CLOSE	बंद करें
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	समुद्री रोशनी
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	अग्रभूमि में कोई मुख्य विषय नहीं मिला। वापस जाएँ और ऐसी फ़ोटो आज़माएँ जिसमें विषय बैकग्राउंड से साफ़ अलग दिखे।
+UI.strings::Line-in or System Output	लाइन-इन या सिस्टम आउटपुट
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	MIDI Studio में नेटवर्क पर डबल-क्लिक करें
+UI.strings::Reset	रीसेट करें
+UI.strings::Oscillo Ring	दोलता छल्ला
+UI.strings::Synthwave Glow Rain	सिंथवेव चमकती बारिश
+UI.strings::UI_SAVE	सहेजें
+UI.strings::Amoeba Smooth	मुलायम अमीबा
+UI.strings::Ring	वलय
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	छवि खिसकते कॉमिक-बुक बिंदुओं से फिर से बनती है।
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	नए फ़ीचर और उपयोगी रिमाइंडर पाने के लिए सूचनाएँ चालू करें।
+UI.strings::UI_OPEN	खोलें
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	बर्फ़ पल्स (मूल)
+UI.strings::Sine	साइन
+UI.strings::Mint	मिंट
+UI.strings::PHOTO_LINES_TRACING	रेखाएँ खोजी जा रही हैं…
+UI.strings::Choose Parameter	पैरामीटर चुनें
+UI.strings::DEPTH_CROP_FREE	मुक्त
+UI.strings::Disable app animations	ऐप ऐनिमेशन बंद करें
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	कैमरा दृश्य में लाइव मान और ट्रैकिंग संकेतकों को अपने हिसाब से सेट करें।
+UI.strings::Previous Sketches	पिछले स्केच
+UI.strings::UI_CAMERA	कैमरा
+UI.strings::Pixel Acid Checker	चटख पिक्सेल बिसात
+UI.strings::Enable audio reactive	ऑडियो प्रतिक्रिया चालू करें
+UI.strings::Liquid	तरल
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	आकृति के अनुरूप
+UI.strings::Square Sequence Tiles	चौकोर क्रम की टाइलें
+UI.strings::Output	आउटपुट
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	प्लाज़्मा रिबन
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	सीखें पर टैप करें, फिर अपने कंट्रोलर का बटन दबाएँ। यह इस डिवाइस पर हर प्रोजेक्ट के लिए सहेजा जाता है।
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	अपने कंट्रोलर, कंप्यूटर या हार्डवेयर के अनुसार सेटअप चुनें।
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	तीन-तीन धुँधले होते इको की कतारें गहराई की हर परत से गुज़रती हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	तिरछी रोशनी
+UI.strings::Redo	फिर से करें
+UI.strings::Bass	बेस
+UI.strings::Keep Editing	संपादन जारी रखें
+UI.strings::Show Visual	दृश्य दिखाएँ
+UI.strings::Checkerboard Sections	शतरंजी खंड
+UI.strings::AUD	ऑडियो
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	माइक्रोफ़ोन का ऐक्सेस दें और कमरे की आवाज़ से दृश्य कंट्रोल चलाएँ।
+UI.strings::Connect the controller with USB or an adapter	कंट्रोलर को USB या अडैप्टर से जोड़ें
+UI.strings::Time to rise to the top.	शिखर तक पहुँचने का समय।
+UI.strings::Pair controller	कंट्रोलर पेयर करें
+UI.strings::Got feedback?	कोई सुझाव है?
+UI.strings::UI_RESET	रीसेट करें
+UI.strings::Audio • Treble	ऑडियो • ट्रेबल
+UI.strings::DEPTH_REMOVING_BACKGROUND	बैकग्राउंड हटाया जा रहा है…
+UI.strings::Pixel Square Tunnel	पिक्सेल चौकोर सुरंग
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	उभार बीकन पल्स
+UI.strings::CAMERA_FRONT_NAME_FORMAT	आगे • %@
+UI.strings::Configure	कॉन्फ़िगर करें
+UI.strings::Return Home?	होम पर लौटें?
+UI.strings::Cloudscape Drift	बहते बादल
+UI.strings::Pick the tool that feels closest to your current workflow.	वह टूल चुनें जो आपके काम करने के तरीके के सबसे करीब हो।
+UI.strings::Recent Messages	हाल के संदेश
+UI.strings::Medium	मध्यम
+UI.strings::Warp Plasma	विकृत प्लाज़्मा
+UI.strings::Level it holds at while the trigger is on.	ट्रिगर चालू रहने तक यह इसी स्तर पर बना रहता है।
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	हल्की लहर के गहराई की हर परत तक पहुँचते ही हथौड़े से गढ़ा सोना चमक उठता है।
+UI.strings::What audio should it follow?	किस ऑडियो का अनुसरण करना है?
+UI.strings::MIDI Monitor	MIDI मॉनिटर
+UI.strings::BEST FOR COMPUTER SETUPS	कंप्यूटर सेटअप के लिए बेहतर
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	सोनार पल्स
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	पिघलता रंग
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	जुगनुओं का झुंड
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	सीढ़ी पल्स
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	साफ़ सिग्नल के लिए ऑडियो इंटरफ़ेस, मिक्सर या रूट किया गया आउटपुट इस्तेमाल करें।
+UI.strings::Ready-made video loops	तैयार वीडियो लूप
+UI.strings::Tap to learn	लर्न के लिए टैप करें
+UI.strings::Off	बंद
+UI.strings::UI_SELECT_PHOTO	फ़ोटो चुनें
+UI.strings::Time to fall back to zero once the trigger ends.	ट्रिगर खत्म होने के बाद वापस शून्य तक आने का समय।
+UI.strings::Audio	ऑडियो
+UI.strings::Grid	ग्रिड
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	विपरीत दिशाओं वाले रेखाओं के दो क्षेत्र चमकीले टकराव बनाते हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	इंद्रधनुष के कोमल रंग गहराई की पूरी रेंज में घूमते हैं।
+UI.strings::Mid	मध्य
+UI.strings::Ready. Tags found.	तैयार। मार्कर मिल गए।
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	चमकती पिघली हुई नसें गहराई से बनी सतह में बहती हैं।
+UI.strings::%@ active	%@ सक्रिय
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	रूपरेखा लहरें
+UI.strings::Perfect for animating via timeline or reacting to audio	टाइमलाइन पर ऐनिमेशन या ऑडियो पर प्रतिक्रिया के लिए उपयुक्त
+UI.strings::Neon Runner	नियॉन दौड़
+UI.strings::Hand Tracking	हैंड ट्रैकिंग
+UI.strings::NO CABLES	बिना केबल
+UI.strings::Targets	लक्ष्य
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	रडार स्वीप
+UI.strings::LOW LATENCY	कम विलंब
+UI.strings::PHOTO_DEPTH_OK	ठीक है
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	नॉब घुमाएँ, फ़ेडर खिसकाएँ या पैड दबाएँ — कंट्रोलर जो भी भेजता है, वह यहाँ दिखता है।
+UI.strings::Neon Strands	नियॉन धागे
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	ध्रुवीय ज्योति पल्स
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	नियॉन रूपरेखाएँ
+UI.strings::Synthwave Wire Tunnel	सिंथवेव तार सुरंग
+UI.strings::Ready. Hold still.	तैयार। स्थिर रहें।
+UI.strings::Cycle Speed	चक्र की गति
+UI.strings::Live Performances	लाइव प्रदर्शन
+UI.strings::PHOTO_DEPTH_LIBRARY	फ़ोटो चुनें
+UI.strings::All	सभी
+UI.strings::Modulation settings are project-wide on all visuals.	मॉड्यूलेशन सेटिंग्स प्रोजेक्ट के सभी विज़ुअल पर लागू होती हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	छवि अचानक झटकों में ब्लॉकों और बिखरे रंगों में फट जाती है।
+UI.strings::UI_ADD	जोड़ें
+UI.strings::Box Grid	घनों की जाली
+UI.strings::DEPTH_DOWNLOADING	गहराई मॉडल डाउनलोड हो रहा है…
+UI.strings::Live	लाइव
+UI.strings::UI_BACKGROUND	पृष्ठभूमि
+UI.strings::Rotation	घुमाव
+UI.strings::Spin	चक्कर
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	अलग वस्तुएँ नहीं मिलीं। हिस्से हटाने के लिए मिटाएँ का उपयोग करें।
+UI.strings::Nothing received yet	अभी तक कुछ नहीं मिला
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	टूटी बर्फ़ जैसी रेखाएँ गहराई में फिसलती और झिलमिलाती हैं।
+UI.strings::OK	ठीक है
+UI.strings::Applies to the external display output.	बाहरी डिस्प्ले के आउटपुट पर लागू होता है।
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	हम नए टेम्पलेट, फ़ीचर और उपयोगी रिमाइंडर की जानकारी दे सकते हैं।
+UI.strings::Power	पावर
+UI.strings::Note	नोट
+UI.strings::Restore	बहाल करें
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	सेटिंग्स में Lazy Lighting के लिए कैमरा ऐक्सेस चालू करें, या नीचे से कोई फ़ोटो चुनें।
+UI.strings::Synthwave	सिंथवेव
+UI.strings::Abstract Pulse Web	अमूर्त धड़कता जाल
+UI.strings::Microphone access denied	माइक्रोफ़ोन का ऐक्सेस नहीं मिला
+UI.strings::Geometric	ज्यामितीय
+UI.strings::Min	न्यूनतम
+UI.strings::Open MIDI settings and confirm it appears	MIDI सेटिंग्स खोलें और जाँचें कि डिवाइस दिख रहा है
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	चमकीला रंग धारियों में टपकता है जब तक कोई किनारा उसे रोक न दे।
+UI.strings::Press a button…	बटन दबाएँ…
+UI.strings::DEPTH_REVIEW_TITLE	गहराई जाँचें
+UI.strings::Neon Boxes	नियॉन घन
+UI.strings::Projection Mapping	प्रोजेक्शन मैपिंग
+UI.strings::Source	स्रोत
+UI.strings::Flow Gradient	बहती रंग ढाल
+UI.strings::Sketch Flow	बहता स्केच
+UI.strings::Brightness	चमक
+UI.strings::Fit	फ़िट
+UI.strings::Turbo Lence	विक्षोभ
+UI.strings::CAMERAS	कैमरे
+UI.strings::Frames Per Second	फ़्रेम प्रति सेकंड
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	कोने और संगम टिमटिमाते तारे बन तारामंडलों में जुड़ जाते हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	ब्रह्मांडीय धूल
+UI.strings::Photo Library	फ़ोटो लाइब्रेरी
+UI.strings::MIDI_MONITOR_NOTE_ON	ऑन
+UI.strings::UI_DOWNLOAD	डाउनलोड
+UI.strings::PHOTO_DEPTH_CAMERA	फ़ोटो लें
+UI.strings::Controller	कंट्रोलर
+UI.strings::CC	CC
+UI.strings::Annual	सालाना
+UI.strings::DEPTH_RETRY	फिर से कोशिश करें
+UI.strings::Incoming MIDI ready	MIDI इनपुट तैयार
+UI.strings::Undo	पूर्ववत करें
+UI.strings::Ball Drop	गिरती गेंद
+UI.strings::Holiday	त्योहार
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	ट्रेबल
+UI.strings::DEPTH_SETTING_UP	गहराई पहचान तैयार हो रही है…
+UI.strings::Input	इनपुट
+UI.strings::Open Settings	सेटिंग्स खोलें
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	%@ से कनेक्ट हो रहा है…
+UI.strings::Choose the input source	इनपुट स्रोत चुनें
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	लेज़र स्कैन
+UI.strings::How is MIDI connected?	MIDI कैसे जुड़ा है?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume या नेटवर्क MIDI भेजने वाला कोई अन्य ऐप।
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	हाफ़टोन पॉप
+UI.strings::Brush Size	ब्रश का आकार
+UI.strings::Visuals & Motion	दृश्य और गति
+UI.strings::Connect an interface or routed system output, then choose the source.	ऑडियो इंटरफ़ेस या रूट किया गया सिस्टम आउटपुट जोड़ें, फिर स्रोत चुनें।
+UI.strings::Custom	कस्टम
+UI.strings::Shapes	आकृतियाँ
+UI.strings::FOUND	मिला
+UI.strings::Move	खिसकाएँ
+UI.strings::Play	चलाएँ
+UI.strings::Pop-up events	अस्थायी आयोजन
+UI.strings::Hue	वर्ण
+UI.strings::UI_SEND	भेजें
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	रत्नों जैसे रंगों वाले फलक डेप्थ मैप पर चलती रोशनी पकड़ते हैं।
+UI.strings::Psychedelic Oil	साइकेडेलिक तेल
+UI.strings::BuiltInWideAngleCamera	वाइड ऐंगल कैमरा
+UI.strings::Brand new to this	बिलकुल नया हूँ
+UI.strings::Exporting...	एक्सपोर्ट हो रहा है…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	हरे और बैंगनी परदे गहराई के साथ मुड़ते और बहते हैं।
+UI.strings::PHOTO_DEPTH_TITLE	गहराई पहचान
+UI.strings::Dot	बिंदु
+UI.strings::Return Rate	वापसी की गति
+UI.strings::Solid Color	एकरंगा
+UI.strings::Video	वीडियो
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	पूरी फ़ोटो
+UI.strings::Band	बैंड
+UI.strings::DEPTH_VISUALS_SUBTITLE	सिर्फ़ गहराई वाली आकृतियों के साथ काम करते हैं।
+UI.strings::Neon Contour Field	नियॉन रूपरेखा क्षेत्र
+UI.strings::Pixel Plasma Tiles	पिक्सेल प्लाज़्मा टाइलें
+UI.strings::Random	रैंडम
+UI.strings::Audio Bands	ऑडियो बैंड
+UI.strings::Abstract Matter Bloom	अमूर्त पदार्थ का खिलना
+UI.strings::Mask	मास्क
+UI.strings::Resume Last Drawing	पिछली ड्रॉइंग जारी रखें
+UI.strings::Importing video	वीडियो इंपोर्ट हो रहा है
+UI.strings::Save Current Frame to Photos	मौजूदा फ़्रेम फ़ोटो में सहेजें
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	इको पल्स (मूल)
+UI.strings::Watermark	वॉटरमार्क
+UI.strings::Modulation	मॉड्यूलेशन
+UI.strings::Tracked Parameters	ट्रैक किए गए पैरामीटर
+UI.strings::Eye Indicators	आँखों के संकेतक
+UI.strings::One Shot	वन शॉट
+UI.strings::Watermark Settings	वॉटरमार्क सेटिंग्स
+UI.strings::Abstract Ribbon Storm	अमूर्त रिबन तूफ़ान
+UI.strings::Turn one control at a time.	एक बार में एक ही कंट्रोल घुमाएँ।
+UI.strings::Attack	अटैक
+UI.strings::GREAT FOR AMBIENT ROOMS	कमरे के माहौल के लिए बेहतर
+UI.strings::PHOTO_SHAPE_TITLE	ऑब्जेक्ट कटआउट
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	चेहरे से जुड़े पैरामीटर अभी नहीं हैं
+UI.strings::Lavender	लैवेंडर
+UI.strings::DEPTH_DETECTION_TITLE	गहराई पहचान
+UI.strings::Treb	ट्रेबल
+UI.strings::CTRL	कंट्रोल
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	कई चमकीले इको गहराई की परतों से होकर गुज़रते हैं।
+UI.strings::Listening for CC	CC की प्रतीक्षा है
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	सीढ़ी पल्स (मूल)
+UI.strings::Allow microphone access when prompted	पूछे जाने पर माइक्रोफ़ोन का ऐक्सेस दें
+UI.strings::Rot	घुमाव
+UI.strings::Bubble Edge	बुलबुलों का किनारा
+UI.strings::Opacity (All)	अपारदर्शिता (सभी)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	एक नीची रोशनी छवि के चारों ओर घूमती है और उसके स्ट्रोक्स को उभार देती है।
+UI.strings::Value Indicators	मान संकेतक
+UI.strings::Abstract Square Tunnel	अमूर्त चौकोर सुरंग
+UI.strings::Sides	भुजाएँ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	दरार पल्स (मूल)
+UI.strings::Turbulence	विक्षोभ
+UI.strings::Trigger	ट्रिगर
+UI.strings::PHOTO_LINES_ADD_SHAPE	आकृति जोड़ें
+UI.strings::ch %d	चै. %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	तराशी हुई मखमली तहें हल्की रंगीन रोशनी पकड़ती हैं।
+UI.strings::Connect your audio interface or mixer	अपना ऑडियो इंटरफ़ेस या मिक्सर जोड़ें
+UI.strings::Overlay Indicators	ओवरले संकेतक
+UI.strings::MIDI controller connected	MIDI कंट्रोलर कनेक्ट है
+UI.strings::Missing Visual	दृश्य मौजूद नहीं
+UI.strings::How to set up Network MIDI in Ableton / Logic	Ableton / Logic में नेटवर्क MIDI कैसे सेट करें
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	इंद्रधनुष पल्स
+UI.strings::Position	स्थिति
+UI.strings::No parameters available	कोई पैरामीटर उपलब्ध नहीं
+UI.strings::PHOTO_LINES_MORE	ज़्यादा रेखाएँ
+UI.strings::Plasma Glow	प्लाज़्मा चमक
+UI.strings::Visuals	विज़ुअल
+UI.strings::LIVE VIDEO	लाइव वीडियो
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	गहराई वाले विज़ुअल के साथ काम करता है
+UI.strings::Synth Tiles	सिंथ टाइलें
+UI.strings::Not Now	अभी नहीं
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	पिघला सोना पल्स
+UI.strings::USB MIDI Device	USB MIDI डिवाइस
+UI.strings::Audio • Total	ऑडियो • कुल
+UI.strings::No active visual	कोई विज़ुअल सक्रिय नहीं
+UI.strings::Switching camera	कैमरा बदला जा रहा है
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	हल्की लहर जैसे-जैसे गहराई की हर परत से गुज़रती है, चमकदार क्रोम उभरता जाता है।
+UI.strings::Background Image	बैकग्राउंड इमेज
+UI.strings::Neon Pulse	नियॉन स्पंदन
+UI.strings::Wireless MIDI	वायरलेस MIDI
+UI.strings::Try again	फिर से कोशिश करें
+UI.strings::Taking photo	फ़ोटो ली जा रही है
+UI.strings::Split Canvas	कैनवस बाँटें
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	आपका कटआउट
+UI.strings::Professional Install	पेशेवर इंस्टॉलेशन
+UI.strings::Enable this iPhone in the Directory list	डायरेक्ट्री सूची में इस iPhone को चालू करें
+UI.strings::Pause All Visuals	सभी विज़ुअल रोकें
+UI.strings::Customize	पसंद के अनुसार बदलें
+UI.strings::Close Sketch	स्केच बंद करें
+UI.strings::Dual Wide	डुअल वाइड कैमरा
+UI.strings::Network Session 1	नेटवर्क सत्र 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	जैवदीप्ति
+UI.strings::4 tags found	4 मार्कर मिले
+UI.strings::Neon Aurora	नियॉन ध्रुवीय ज्योति
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	हर रंग-क्षेत्र अपनी ही लय में धीरे-धीरे रंगत बदलता है।
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	इंद्रधनुष पल्स (मूल)
+UI.strings::Sine Warp	साइन विकृति
+UI.strings::Videos	वीडियो
+UI.strings::UI_SELECT_ALL	सभी चुनें
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	चमकीले नियॉन रिबन फ़ोटो वाली सतह के चारों ओर लिपटते हैं।
+UI.strings::PHOTO_LINE_VISUALS	फ़ोटो रेखाएँ
+UI.strings::Watch · 2 min	देखें · 2 मिनट
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	बुने हुए रोशनी के धागे गहराई वाली सतह पर अलग-अलग गति से खिसकते हैं।
+UI.strings::No Source	कोई स्रोत नहीं
+UI.strings::Start	शुरू करें
+UI.strings::Turn on Bluetooth for this device	इस डिवाइस का Bluetooth चालू करें
+UI.strings::Menu	मेनू
+UI.strings::Crop	क्रॉप
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	ध्रुवीय ज्योति का हल्का धुआँ फ़ोटो की गहराई में धड़कता है।
+UI.strings::Visual	दृश्य
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	जीवंत पैलेट
+UI.strings::Synthwave Neon Sun Bands	सिंथवेव नियॉन सूर्य पट्टियाँ
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	डेटा ग्लिच
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	रेंज: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	व्यतिकरण पल्स (मूल)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	रेखा संवेदनशीलता
+UI.strings::Channel %d	चैनल %d
+UI.strings::BuiltInTripleCamera	ट्रिपल कैमरा
+UI.strings::Ready. Looking for 4 tags.	तैयार। 4 मार्कर ढूँढ रहे हैं।
+UI.strings::Tap to enable microphone	माइक्रोफ़ोन चालू करने के लिए टैप करें
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	रोशनी के कलम-स्ट्रोक ब्रश के काम का अनुसरण कर छवि को फिर से बनाते हैं।
+UI.strings::Audio Reactive	ऑडियो पर प्रतिक्रिया
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	बर्फ़ पल्स
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	एक चमकता स्कैन दूर की सतहों से पास की सतहों तक जाता है।
+UI.strings::Time to settle from the top down to the sustain level.	शिखर से नीचे स्थिर स्तर तक आने का समय।
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	गहराई
+UI.strings::UI_PAIR	पेयर करें
+UI.strings::Hand	हाथ
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	हर रूपरेखा भिनभिनाती, टिमटिमाती नियॉन ट्यूब बन जाती है।
+UI.strings::Pixel	पिक्सेल
+UI.strings::PHOTO_SHAPE_TYPE_LINES	रेखाएँ
+UI.strings::Searching for main device...	मुख्य डिवाइस खोज रहे हैं…
+UI.strings::UI_RENAME	नाम बदलें
+UI.strings::Icon	आइकन
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	अपने Mac पर नेटवर्क सेशन 1 चालू करें और इस iPhone से जोड़ें।
+UI.strings::Parameter	पैरामीटर
+UI.strings::VJ Loops	VJ लूप
+UI.strings::Music & DAWs	संगीत और DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	विद्युत तूफ़ान
+UI.strings::Waveform	तरंग रूप
+UI.strings::FASTEST SETUP	सबसे तेज़ सेटअप
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	कक्षा पल्स
+UI.strings::Large	बड़ा
+UI.strings::Connect your DAW	अपना DAW जोड़ें
+UI.strings::DEPTH_RETRY_GUIDE	फिर से कोशिश करें या फ़ोटो दोबारा लें।
+UI.strings::Distance	दूरी
+UI.strings::Loading HomeKit bulbs...	HomeKit बल्ब लोड हो रहे हैं...
+UI.strings::Contours	रूपरेखाएँ
+UI.strings::Release	रिलीज़
+UI.strings::Search for Remote Video	रिमोट वीडियो खोजें
+UI.strings::Body tracking test	बॉडी ट्रैकिंग टेस्ट
+UI.strings::Effects	इफ़ेक्ट
+UI.strings::Live Video	लाइव वीडियो
+UI.strings::Connect input	इनपुट जोड़ें
+UI.strings::Back	वापस
+UI.strings::PHOTO_LINES_NONE_FOUND	कोई रेखा नहीं मिली। स्लाइडर को "ज़्यादा रेखाएँ" की ओर खिसकाएँ।
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	बारिश की बूँदें काँच पर जमती और बहती हैं, पीछे के रंगों को मोड़ती हुई।
+UI.strings::Abstract Shape Rift	अमूर्त आकृति दरार
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	रंग अपने ही ब्रश स्ट्रोक्स के साथ बहता है।
+UI.strings::Use as Remote Video	रिमोट वीडियो स्रोत के रूप में इस्तेमाल करें
+UI.strings::Color Explosion	रंगों का विस्फोट
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	चमकते प्रतीकों के कॉलम सतह के उभार पर गिरते हैं।
+UI.strings::Secondary Color	द्वितीयक रंग
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	पूल जैसी झिलमिलाती रोशनी आपकी वस्तु की गहराई पर बहती है।
+UI.strings::Levels Squares	परतदार चौकोर
+UI.strings::Bands	बैंड
+UI.strings::Neon Polys	नियॉन बहुभुज
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	किनारे ध्यान से देखने के लिए पिंच करें या दो बार टैप करें। शतरंजी पैटर्न वाला हिस्सा पारदर्शी है।
+UI.strings::Circle Sequence Static	स्थिर वृत्त क्रम
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	चमकती रूपरेखा रेखाएँ समान गहराई वाली सतहों पर चलती हैं।
+UI.strings::Welcome to Lazy Lighting	Lazy Lighting में स्वागत है
+UI.strings::Abstract Cloud Tunnel	अमूर्त बादल सुरंग
+UI.strings::Wireless Cast	वायरलेस कास्ट
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	डुअल कैमरा
+UI.strings::DEPTH_CROP_RECTANGLE	आयत
+UI.strings::Square	स्क्वेयर वेव
+UI.strings::Torch	टॉर्च
+UI.strings::Camera output unavailable	कैमरा आउटपुट उपलब्ध नहीं है
+UI.strings::Hardware input	हार्डवेयर इनपुट
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	पिघला सोना
+UI.strings::Audio • Mid	ऑडियो • मध्य
+UI.strings::Audio Input	ऑडियो इनपुट
+UI.strings::Close	बंद करें
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	कटआउट खाली है। थ्रेशोल्ड कम करें, किनारा बढ़ाएँ या बदलाव रीसेट करें।
+UI.strings::Decay	क्षय
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	गहराई मोड
+UI.strings::Connect Parameter	पैरामीटर जोड़ें
+UI.strings::Return Home	होम पर लौटें
+UI.strings::Map	मैपिंग
+UI.strings::Take a Picture	फ़ोटो लें
+UI.strings::Face	चेहरा
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	टेलीफ़ोटो कैमरा
+UI.strings::Halloween	हैलोवीन
+UI.strings::Hue Cycle	रंगत चक्र
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	रंगीन काँच की परतें चलते हुए अलग होती हैं और रोशनी को मोड़ती हैं।
+UI.strings::Press a key on your MIDI device…	अपने MIDI डिवाइस पर कोई कुंजी दबाएँ…
+UI.strings::Tunnel	सुरंग
+UI.strings::Oil Flow	तेल का बहाव
+UI.strings::Flow	प्रवाह
+UI.strings::Audio • Bass	ऑडियो • बेस
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	फ़िट टैब में मास्क और कटआउट कंट्रोल दिखाता है।
+UI.strings::Size	आकार
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	ब्रश प्रवाह
+UI.strings::DEPTH_NEXT	अगला · आकृति जोड़ें
+UI.strings::Kaleido 2	कैलाइडोस्कोप 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	तरल क्रोम
+UI.strings::Controls	नियंत्रण
+UI.strings::Reactive	प्रतिक्रियाशील
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	इंद्रधनुषी मोती
+UI.strings::Select a bulb, then adjust the controls.	बल्ब चुनें, फिर कंट्रोल एडजस्ट करें।
+UI.strings::Tap	ताल दें
+UI.strings::Neon Smoke	नियॉन धुआँ
+UI.strings::Onion Skin	पारदर्शी संदर्भ
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	होलोग्राम
+UI.strings::Things at home	घर की चीज़ें
+UI.strings::Draw your own flowing visuals	अपने बहते हुए दृश्य बनाएँ
+UI.strings::Box Ray	घन किरणें
+UI.strings::Fairy Lights	फेयरी लाइट्स
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	सामान्य विज़ुअल और वीडियो के साथ काम करता है
+UI.strings::Glow	दीप्ति
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDI कीबोर्ड, ड्रम पैड, इंटरफ़ेस और हार्डवेयर कंट्रोलर।
+UI.strings::UI_RETURN_HOME_AUTOSAVED	आपका प्रोजेक्ट अपने आप सहेजा जाएगा।
+UI.strings::Tap a lighting control and move a knob or key	लाइटिंग कंट्रोल पर टैप करके नॉब घुमाएँ या कुंजी दबाएँ
+UI.strings::Max	अधिकतम
+UI.strings::FX	इफ़ेक्ट
+UI.strings::Export	एक्सपोर्ट करें
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	%@ को वीडियो भेजा जा रहा है
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	बिजली रेखाएँ
+UI.strings::Save Failed	सेव नहीं हुआ
+UI.strings::TRACKING VALUE	ट्रैकिंग मान
+UI.strings::Liquid Bubbles	तरल बुलबुले
+UI.strings::Look	रूप
+UI.strings::How do you plan to use Lazy Lighting?	आप Lazy Lighting कैसे इस्तेमाल करना चाहते हैं?
+UI.strings::Saw	सॉटूथ
+UI.strings::Dist	दूरी
+UI.strings::Triple Camera	ट्रिपल कैमरा
+UI.strings::iPhone Microphone	iPhone माइक्रोफ़ोन
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	टेस्ट प्रोजेक्ट – बदलाव सेव नहीं होते
+UI.strings::Preview	प्रीव्यू
+UI.strings::Purchase Failed	खरीदारी पूरी नहीं हुई
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	प्रकाश धावक
+UI.strings::DEPTH_CUTOUT_GUIDE	गहराई की गणना के लिए इस कटआउट का इस्तेमाल करें।
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	हर रूपरेखा से लपटें उठती और फड़फड़ाती हैं।
+UI.strings::Opacity	अपारदर्शिता
+UI.strings::DEPTH_EDIT_CROP	क्रॉप संपादित करें
+UI.strings::Show Watermark	वॉटरमार्क दिखाएँ
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	जोड़ें
+UI.strings::VHS Tape Contour	VHS टेप रूपरेखा
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	लावा प्रवाह
+UI.strings::Abstract Pulse Core	अमूर्त स्पंदन केंद्र
+UI.strings::Envelope	एन्वेलप
+UI.strings::Add visuals on the play screen first	पहले प्लेबैक स्क्रीन पर दृश्य जोड़ें
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	सियान स्कैनलाइनें और चमकते किनारे सतह का उभार दिखाते हैं।
+UI.strings::Image	इमेज
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	आकृति गहराई के अनुसार रखे बिंदुओं में बदल जाती है, जो 3D में घूमते हैं।
+UI.strings::ADJUSTMENT	समायोजन
+UI.strings::UI_SHAPE	आकृति
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	एक चलती विभाजन रेखा गहराई के स्तरों के रंग बदल देती है।
+UI.strings::Hobby	शौक
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	व्यतिकरण पल्स
+UI.strings::Display visual on creation	बनाते ही दृश्य दिखाएँ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	घुमावदार स्कैन लहरें स्थिर गहराई रेखाओं के ऊपर चक्कर लगाती हैं।
+UI.strings::RECOMMENDED FOR LIVE SETS	लाइव शो के लिए सुझाया गया
+UI.strings::Pixel Rainbow Spiral	पिक्सेल इंद्रधनुष सर्पिल
+UI.strings::Body Tracking	बॉडी ट्रैकिंग
+UI.strings::Import	इंपोर्ट करें
+UI.strings::Move a knob or key to test incoming MIDI	आने वाला MIDI जाँचने के लिए नॉब घुमाएँ या कुंजी दबाएँ
+UI.strings::Capturing without tags	मार्कर के बिना कैप्चर हो रहा है
+UI.strings::Fires each time the volume rises past the line below.	जब भी आवाज़ नीचे दी गई रेखा से ऊपर जाती है, यह ट्रिगर होता है।
+UI.strings::PHOTO_SHAPE_SUBTITLE	किसी वस्तु या पेंटिंग की फ़ोटो लें।
+UI.strings::Secondary	दूसरा रंग
+UI.strings::Checkerboard	शतरंजी पैटर्न
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	अंगारा पल्स (मूल)
+UI.strings::Wireless Controller	वायरलेस कंट्रोलर
+UI.strings::Connect	जोड़ें
+UI.strings::BuiltInDualWideCamera	डुअल वाइड कैमरा
+UI.strings::Restore Defaults?	डिफ़ॉल्ट सेटिंग बहाल करें?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	जुगनू घूमते हैं, टिमटिमाते हैं और रेखाओं पर बैठ जाते हैं।
+UI.strings::Indicators	संकेतक
+UI.strings::Abstract	अमूर्त
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	टोपो रेखाएँ
+UI.strings::Frame Options	फ़्रेम विकल्प
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	तरल क्रोम पल्स
+UI.strings::Pattern	पैटर्न
+UI.strings::DEPTH_VISUALS	गहराई विज़ुअल
+UI.strings::Camera unavailable	कैमरा उपलब्ध नहीं है
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	जब भी %@ बैंड नीचे दी गई रेखा से ऊपर जाता है, यह ट्रिगर होता है।
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	रोशनी सबसे गहरे शेड्स से सबसे चमकीले हाइलाइट्स तक चढ़ती है।
+UI.strings::Mode	मोड
+UI.strings::UI_DUPLICATE	कॉपी बनाएँ
+UI.strings::UI_EDIT	संपादित करें
+UI.strings::Gate	गेट
+UI.strings::No hand-linked parameters yet	हाथ से जुड़े पैरामीटर अभी नहीं हैं
+UI.strings::Not sure yet	अभी तय नहीं
+UI.strings::Oscillator	ऑसिलेटर
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	कंट्रोलर को पेयरिंग मोड में रखें और Bluetooth MIDI से जोड़ें।
+UI.strings::DEPTH_CALCULATING	गहराई की गणना हो रही है…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	स्केच रिवील
+UI.strings::Connect audio input	ऑडियो इनपुट जोड़ें
+UI.strings::PHOTO_SHAPE_TAG_LINES	रेखा ट्रेसिंग
+UI.strings::Surface Pull	सतह का खिंचाव
+UI.strings::Trigger Point	ट्रिगर बिंदु
+UI.strings::Open Bluetooth MIDI and pair your controller	Bluetooth MIDI खोलकर कंट्रोलर पेयर करें
+UI.strings::Dynamics	डायनेमिक्स
+UI.strings::Use	इस्तेमाल करें
+UI.strings::Cancel	रद्द करें
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	रेखा वाले विज़ुअल के साथ काम करता है
+UI.strings::VJ Loop %@	VJ लूप %@
+UI.strings::Channel	चैनल
+UI.strings::Connect wired MIDI	वायर्ड MIDI जोड़ें
+UI.strings::Outdoor mapping	आउटडोर प्रोजेक्शन
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	ऑब्जेक्ट
+UI.strings::Thickness	मोटाई
+UI.strings::Smart Select	स्मार्ट चयन
+UI.strings::Sustain	स्थिर स्तर
+UI.strings::DEPTH_SOURCE_SUBJECT	विषय
+UI.strings::Audio Sync	ऑडियो सिंक
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	चिकनी, छायादार गहराई की सीढ़ियाँ रोशनी गुज़रते ही चमक उठती हैं।
+UI.strings::Export Failed	एक्सपोर्ट नहीं हुआ
+UI.strings::Tracking	ट्रैकिंग
+UI.strings::Sync to BPM	BPM से सिंक करें
+UI.strings::Select your first visual	पहला दृश्य चुनें
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	दरार पल्स
+UI.strings::Continue	जारी रखें
+UI.strings::Something else	कुछ और
+UI.strings::Use the device mic for room audio and ambient sound.	कमरे और आस-पास की आवाज़ के लिए डिवाइस का माइक इस्तेमाल करें।
+UI.strings::Parameters	पैरामीटर
+UI.strings::Learn	सीखें
+UI.strings::Manual & Modulators	मैन्युअल और मॉड्यूलेटर
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	अंगारा पल्स
+UI.strings::Network MIDI	नेटवर्क MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	कक्षा पल्स (मूल)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	%@ से कनेक्शन टूट गया। खोज जारी है…
+UI.strings::Saturation	संतृप्ति
+UI.strings::New Preset	नया प्रीसेट
+UI.strings::Save Drawing	ड्रॉइंग सहेजें
+UI.strings::Bluetooth MIDI Controller	Bluetooth MIDI कंट्रोलर
+UI.strings::UI_SETTINGS	सेटिंग्स
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	रेखाएँ एक-एक स्ट्रोक में खुद बनती हैं, फिर धुँधली हो जाती हैं।
+UI.strings::New visuals appear immediately when created.	नए दृश्य बनाते ही दिखाई देते हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	ध्रुवीय ज्योति
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	कटआउट
+UI.strings::Pixel Solar Flare	पिक्सेल सौर ज्वाला
+UI.strings::Let us know how we can improve Lazy Lighting.	हमें बताएँ कि हम Lazy Lighting को कैसे बेहतर बना सकते हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	टिमटिमाते तारे गहराई से बनी नीहारिका पर तैरते हैं।
+UI.strings::Rainbow	इंद्रधनुष
+UI.strings::Art gallery	आर्ट गैलरी
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	स्लाइडर तब तक खिसकाएँ जब तक वे रेखाएँ न दिखें जिन पर आप रोशनी चलाना चाहते हैं।
+UI.strings::Configure Modulation	मॉड्यूलेशन सेटअप
+UI.strings::Fractal Ribbons	फ्रैक्टल रिबन
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	कंट्रोलर, DAW या हार्डवेयर से सीन चलाएँ और पैरामीटर मॉड्यूलेट करें।
+UI.strings::Add Frame	फ़्रेम जोड़ें
+UI.strings::Motion	गति
+UI.strings::What software have you used?	आपने कौन-सा सॉफ़्टवेयर इस्तेमाल किया है?
+UI.strings::Face Tracking	चेहरा ट्रैकिंग
+UI.strings::Mapping Style	मैपिंग शैली
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	इस डिवाइस पर कोई कैमरा उपलब्ध नहीं है। यही प्रक्रिया आज़माने के लिए कोई फ़ोटो चुनें।
+UI.strings::MIDI Learn	MIDI लर्न
+UI.strings::Remote Video	रिमोट वीडियो
+UI.strings::CAMERA_BACK_NAME_FORMAT	पीछे • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	एक लेज़र गुज़रता है और हर रेखा पार करते समय चिंगारी छोड़ता है।
+UI.strings::New Sketch	नया स्केच
+UI.strings::Device Display	डिवाइस डिस्प्ले
+UI.strings::Liquid Draw	तरल चित्रकारी
+UI.strings::Spectrum	स्पेक्ट्रम
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	चलते प्रतिबिंब चमचमाती धातु की सतह गढ़ते हैं।
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	बारिश का काँच
+UI.strings::Animated procedural visuals	गणना से बने ऐनिमेटेड दृश्य
+UI.strings::BuiltInDualCamera	डुअल कैमरा
+UI.strings::Crop Clip	क्लिप क्रॉप करें
+UI.strings::Tempo	टेम्पो
+UI.strings::Knob or fader	नॉब या फ़ेडर
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth MIDI कंट्रोलर और आस-पास के वायरलेस हार्डवेयर।
+UI.strings::Glow Border	चमकता किनारा
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	कंट्रोलर या MIDI इंटरफ़ेस जोड़ें, फिर MIDI सेटिंग्स में उसे चुनें।
+UI.strings::Psychedelic Petal Tunnel	साइकेडेलिक पंखुड़ी सुरंग
+UI.strings::Blobs	बूँदाकार
+UI.strings::Disco Texture	डिस्को बनावट
+UI.strings::No MIDI controller connected	कोई MIDI कंट्रोलर कनेक्ट नहीं
+UI.strings::Small	छोटा

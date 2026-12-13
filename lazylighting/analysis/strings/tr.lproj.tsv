@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Geri Yüklendi
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Geri Yüklenemedi
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Satın alımlarınız geri yüklendi.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Teşekkürler
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Satın alma işleminiz tamamlanamadı. Lütfen tekrar deneyin.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Geri bildiriminiz gönderilemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Geri Bildirim Gönderilemedi
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Geri bildiriminiz gönderildi.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Satın Alma Başarısız
+Alert.strings::ALERT_NETWORK_TITLE	Bağlantı Yok
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Satın alımlarınız geri yüklenemedi. Lütfen tekrar deneyin.
+Alert.strings::ALERT_OK	Tamam
+Alert.strings::ALERT_NETWORK_MESSAGE	Ağ bağlantınızı kontrol edip tekrar deneyin.
+Audio.strings::AUDIO_ROTATION	Dönüş
+Audio.strings::GENERATOR_INFO_TRIGGER	Üreteci neyin başlattığı. Ses seçiliyken, seçilen bant — Ses Düzeyi’nde ise genel seviye — ölçerdeki çizgiyi her aştığında tetiklenir; çizginin yerini ayarlamak için kaydırıcıyı sürükleyin. MIDI seçiliyken bir notayla tetiklenir: herhangi bir nota ya da seçtiğiniz veya kontrolcünüzde bir tuşa basarak öğrettiğiniz bir nota. Bu tetikleyici üretecin kendisine aittir; Ses Senkronu ekranındaki ayarları kullanmaz.
+Audio.strings::AUDIO_MIN	Min.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Kaydedildi: Kanal %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Kanal %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Vuruş ya da tuşa basış ne kadar kısa olursa olsun, her tetikleme şeklin tamamını baştan sona oynatır. Ritimler için doğal tercih.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Yakındaki cihazların bulabilmesi için bu cihazı Bluetooth üzerinden paylaşın.
+Audio.strings::AUDIO_BASS	Bas
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	%@ bankası girişleri
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	%@ bankası parametreleri
+Audio.strings::AUDIO_MIDI_LEARN	MIDI öğrenme
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Nota %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Bir bandın ayarları tek bir Ayarlar satırının altında toplanır; tümü bandın yerleşik değerlerini kullandığı sürece bu satırda Otomatik yazar. Açmak için satıra dokunun; her ayar mevcut değerini yanında bir Otomatik düğmesiyle gösterir. Ayarı devralmak için düğmeye (veya satıra) dokunun, kaydırıcısı açılır; geri bırakmak için düğmeye yeniden dokunun. Herhangi bir ayarı kendiniz belirlediğiniz anda satırda Özel yazar. Gate için Otomatik ayrıca müziği izlemeyi sürdürür ve Gate noktasını bandın taban seviyesi ile tepe noktaları arasına yerleştirir; böylece bant, şarkı değiştikçe vuruşlarda tetiklenmeye devam eder, nokta ise ritimsiz bölümlerde yerinden oynamaz.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Nota: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Takip %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Bandın tetiklendikten sonra tepeye çıkma süresi. Kısa değer vuruşa anında oturur, uzun değer yumuşakça yükselir.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Bölüm %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Hız %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Nota %ld
+Audio.strings::AUDIO_DISTANCE	Mesafe
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Bandın vuruşlar arasında ne kadar yüksekte kaldığı. Bandın kendi seviyesini izler: düzenli bir bas hattı görseli bir miktar yukarıda tutar, bas davulu vuruşları ise bunun üstünde yine 100’e kadar çıkar; bassız bir bölümde seviye sıfıra iner. 0’da bant yalnızca vuruşlara tepki verir.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Her bandın merkez frekansı, spektrumdaki çizgisinin altındaki tutamaçtır — bandı kaydırmak için tutamacı sağa veya sola sürükleyin. Bas, Orta ve Tiz bantlarının her birinin kendi aralığı vardır.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Kontrol %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Bandın bir vuruştan sonra geri inme süresi. Kısa değer vurucu olur, uzun değer yavaşça söner.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Mikrofon sinyalini yükseltir. Gate noktaları yerinde kalırken spektrumun tamamı onunla birlikte büyüyüp küçülür. Otomatik açıkken (varsayılan) müziği kendiliğinden izler: ses yükselince hızla azalır, ses kısılınca yavaşça artar, tam sessizlikte ise hiç artmaz. Elle ayarlamak için Otomatik’e dokunarak kapatın — çubuklar zar zor kıpırdıyorsa artırın, her şey en üstte duruyorsa azaltın.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	USB üzerinden bir MIDI kontrolcüsü bağlayın ve kurulum gerekmeden hemen kullanın.
+Audio.strings::AUDIO_MAX	Maks.
+Audio.strings::AUDIO_CLEAR	Temizle
+Audio.strings::GENERATOR_INFO_GATE	Şekil tetikleyiciyi izler: yükselir, sürdürme seviyesine iner ve ses çizginin üstünde kaldıkça ya da tuş basılı kaldıkça orada kalır; bu sona erince bırakma aşamasına geçer.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	MIDI cihazını görünür yap
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Yerel MIDI ağınızdaki kullanılabilir cihazları arayın.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Ses seviyesini doğrudan izlemek yerine, her tetiklendiğinde parametrede sabit bir şekil oynatır. Her parametrenin kendi üreteci vardır; böylece bir parametrede yavaş bir kabarma, diğerinde keskin bir sıçramayla yan yana çalışabilir.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Yönlendirmeli atama — %@ bankası
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Her vuruşun şiddetinin bandın tepe değerini ne kadar etkilediği. 0’da her vuruş 100’e kadar çıkar. Değeri artırdıkça tepe değeri vuruşu izler: bandın son vuruşları kadar güçlü bir vuruş 100’ün biraz altında kalır, çok daha güçlü bir vuruş — bir vurgu ya da drop’taki ilk bas davulu vuruşları — 100’e ulaşır, daha yumuşak vuruşlar ise daha aşağıda kalır. Bant neyin güçlü sayılacağını birkaç vuruşta yeniden öğrenir; bu yüzden daha sakin bir bölümde seviye kısa süre sonra yeniden yükselir.
+Audio.strings::AUDIO_LEARN_HELP	Öğrenmeyi kullanın veya kanal ve CC'yi elle girin.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Giriş %ld için kontrolü hareket ettirin
+Audio.strings::AUDIO_SETUP_MIDI	MIDI'yi ayarla
+Audio.strings::GENERATOR_INFO_ATTACK	Tetiklemeden şeklin tepesine kadar geçen süre.
+Audio.strings::GENERATOR_INFO_RELEASE	Tetikleyici bittikten sonra sıfıra geri inme süresi. Yalnızca Gate modunda.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Giriş %ld
+Audio.strings::AUDIO_MIDDLE	Orta
+Audio.strings::AUDIO_VERTICAL	Dikey
+Audio.strings::AUDIO_TREBLE	Tiz
+Audio.strings::GENERATOR_INFO_SUSTAIN	Tetikleyici hâlâ açıkken şeklin korunduğu seviye. Yalnızca Gate modunda.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Kanal %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Parametre %ld için kontrolü hareket ettirin
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Ses • %@
+Audio.strings::AUDIO_HAND_TRACKING	El takibi
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Nota %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Kaydedildi: Kanal %ld • Nota %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Bu bandın tetik yüksekliği — çizgisi üzerindeki nokta. Bandın sinyali noktanın üstüne çıkınca bant 100’e çıkar, altına düşünce 0’a geri döner. Bant tetiklendiği sürece nokta dolu görünür.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Tepeden sürdürme seviyesine inme süresi. One Shot’ta sürdürme olmadığından, sıfıra kadar tamamen geri inme süresidir.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Kanal %ld • Nota %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f sn
+Audio.strings::AUDIO_RANGE	Aralık
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Kanal %ld Nota %ld
+Audio.strings::AUDIO_TOTAL	Toplam
+Audio.strings::AUDIO_AUDIO	Ses
+Audio.strings::AUDIO_ENABLE_MIC	Mikrofonu aç
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	MIDI cihazı bul
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Bant %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Sinyal bekleniyor… bir düğmeyi veya fader'ı hareket ettirin
+Home.strings::HOME_ADVENT_REMINDER_BODY	Bugünkü Noel görselinin kilidini açmak için hediyenizi açın. Görsel sonsuza dek sizde kalır.
+Home.strings::HOME_SORT_ALPHABETICAL	Alfabetik
+Home.strings::HOME_CATEGORY_ALL	Öne Çıkanlar
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Bugünkü hediyenizi açabilirsiniz!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Algılandı: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	TV’deki “Manual Connection” altında gösterilen IP adresini girin.
+Home.strings::HOME_NEW_MAPPING	Yeni Proje
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Çizgisel Kırmızı Meyveler
+Home.strings::HOME_CONNECT_WIRED	Kablolu
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Bu proje kurtarılamaz.
+Home.strings::HOME_IDEA_COZY_CABIN	Sıcacık Kulübe
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	AirPlay için Denetim Merkezi'ni açın, Ekran Yansıtma'ya ve ardından Yansıtmayı Durdur'a dokunun. Kablolu bağlantıda adaptörü çıkarın.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Retro Sürüş
+Home.strings::HOME_STEP_ONE	1. Adım
+Home.strings::CAST_STARTED_MESSAGE	Şimdi projektörünüzdeki Lazy Lighting Link uygulamasına yayın yapılıyor.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Buzlu Çanlar
+Home.strings::HOME_FULL_DOCUMENTATION	Tüm Belgeler
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Isınma sonrası gölgelendirici başına ölçülen kare: %d, çözünürlük: %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Tüm hediyeleri hemen açmak için Lazy Lighting Pro’yu edinin
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Kilidini açtığınız hediyeler %@ tarihine kadar ücretsiz kalır; Lazy Lighting Pro ile sonsuza dek sizde kalır.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Açılmasına %@ kaldı
+Home.strings::HOME_TEMPLATES	Bir Şablonla Başlayın
+Home.strings::CAST_PAIRING_PIN_MESSAGE	TV'de gösterilen dört haneli PIN'i girin.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Gece Yarısı Deseni
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Projektör çıkışını Lazy Lighting Link'e aktarın
+Home.strings::HOME_SAVED_SESSIONS	Kayıtlı Oturumlar
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Balkabağı Parıltısı
+Home.strings::HOME_ADVENT_REMINDERS	Hediye hatırlatıcıları
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Günlük hediyelerden haberdar olun
+Home.strings::HOME_THIS_SESSION	Bu Oturum
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Maks. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Eşleme Oluştur
+Home.strings::HOME_FREE_SLOT_REPLACE	Yeni Proje Başlat
+Home.strings::HOME_PROJECTS	Projeler
+Home.strings::HOME_SECTION_PROJECTOR	Projektör
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Bağlandı
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Tamamlandı • Gölgelendiriciler: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Perili Pencere
+Home.strings::HOME_PROJECT_BADGE	Şekiller: %d · Görseller: %d
+Home.strings::HOME_OPEN_WARNING	Geçerli eşlemenizdeki değişiklikler kaydedilmeyecek. Devam edilsin mi?
+Home.strings::HOME_PROJECTOR_OUTPUT	Çıkış
+Home.strings::HOME_OPEN_PROJECT_FORMAT	“%@” Aç
+Home.strings::HOME_CATEGORY_HOLIDAYS	Bayramlar
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	El Sallayan Kardan Adam Kazağı
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Projektörüm Yok
+Home.strings::EXTERNAL_DISPLAY_TITLE	Harici Ekran
+Home.strings::HOME_RENAME_TAKEN	Bu adda bir proje zaten var.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Yeni Proje
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Yakında
+Home.strings::HOME_FREE_SLOT_GET_PRO	Lazy Lighting Pro'yu edin
+Home.strings::HOME_OVERWRITE_WARNING	Bu kayıtlı dosyanın üzerine yazmak istediğinizden emin misiniz?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Çizgisel Orman
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Ücretsiz hesaplar tek proje tutar. Yeni bir proje başlatmak “%@” projesini kalıcı olarak siler.
+Home.strings::HOME_GALLERY_COMING_SOON	Yakında
+Home.strings::HOME_SHADER_AUDIT_TITLE	Gölgelendirici Denetimi
+Home.strings::HOME_CREATE_BLANK_PROJECT	Boş Başla
+Home.strings::HOME_START_NEW_MAPPING	Yeni Boş Proje
+Home.strings::HOME_TEMPLATE_CUBE	Küp
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Henüz sonuç yok
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU Bekleme
+Home.strings::HOME_ADVENT_REVEAL_DONE	Bitti
+Home.strings::HOME_FREE_SLOT_GO_PRO	Sınırsız Proje
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Denetleniyor %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Çam Yeşili Hediyeler
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Bildirimleri aç
+Home.strings::HOME_FREE_SLOT_START_TITLE	Yeni proje başlatılsın mı?
+Home.strings::HOME_LOAD_PROJECT	Proje Yükle
+Home.strings::HOME_ADVENT_INTRO_TITLE	Her gün ücretsiz bir bayram görselinin kilidini açın!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	İskandinav Desenli Kazak
+Home.strings::HOME_IDEA_FREE	ÜCRETSİZ
+Home.strings::HOME_IDEA_USE	Kullan
+Home.strings::HOME_RESTORE_SESSION	Önceki Oturumu Geri Yükle
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	%ld. Gün
+Home.strings::HOME_IDEA_BEAT_CUBE	Ritim Küpü
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projektör Bağlandı
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Etkinliğin bitmesine %@ kaldı
+Home.strings::HOME_CONNECT_PROJECTOR	Projektörünüzü Bağlayın
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Ort. %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Şimdi değil
+Home.strings::HOME_QUICK_START_GUIDE	Hızlı Başlangıç Kılavuzu
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Son hediyeniz sizi bekliyor. Bugünkü Noel görselinin kilidini açmak için hediyenizi açın.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	Hediye Dolu %ld Gün
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Sonraki hediyeye kalan
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link veya AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Ücretsiz hesaplar tek proje tutar. Yeni bir proje başlatmak “%@” projesini Çöp Kutusu’na taşır.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	En iyi kalite, kararlı ve gecikmesiz
+Home.strings::HOME_CATEGORY_CUTE	Sevimli
+Home.strings::HOME_PROJECTOR_LAG_TIP	Gecikme fark edersen kablolu bağlantıyı dene.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Bas Darbeli Duvar
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Penguen Partisi Kazağı
+Home.strings::HOME_CONNECT_WIRELESS	Kablosuz
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Baloncuk Partisi
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Ho Ho Ho Kazağı
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Bugünkü hediyeniz geldi 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Bağlantı
+Home.strings::HOME_DUPLICATE	Çoğalt
+Home.strings::HOME_PROJECT_NAME_BASE	Proje
+Home.strings::HOME_IDEA_NEON_HORIZON	Neon Ufuk
+Home.strings::HOME_RENAME_TITLE	Projeyi Yeniden Adlandır
+Home.strings::HOME_ADVENT_OPEN	Aç
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Tüm hediyelerin kilidi açıldı!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Her gölgelendiricinin çizim süresini ölçün
+Home.strings::HOME_FILTER_ALL	Tümü
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Adaçayı Yeşili Çanlar ve Ağaçlar
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Kızılcık Rengi Hediyeler
+Home.strings::HOME_SAVE_PROJECT	Projeyi Kaydet
+Home.strings::HOME_AUTOSAVED	Otomatik Kaydedildi
+Home.strings::HOME_ADVENT_OPEN_ALL	Tümünü Aç
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Kardan Adam Deseni
+Home.strings::HOME_CONTINUE	Devam Et
+Home.strings::HOME_IDEAS_ZONE	Bir Fikirle Başlayın
+Home.strings::HOME_SAVED_PROJECTS	Kayıtlı Projeler
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Nane Şekeri Deseni
+Home.strings::SHADER_AUDIT_FAILED_ROW	Başarısız
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projektör Bağlı Değil
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Ücretsiz sürüm tek bir etkin projeyle sınırlıdır.\n“%@” silinecek.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Görselin kilidi açıldı!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Otomatik Kaydedildi · %@
+Home.strings::HOME_TAB_IDEAS	Fikirler
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Noel Baba’nın Kızağı
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Kayan köşeyi yerine sürükleyin.
+Home.strings::HOME_SECTION_DESIGNS	Tasarımlar
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Pastel Akış
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Çizgisel Çamlar
+Home.strings::HOME_SECTION_GET_STARTED	Başla
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Mutlu Noeller! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Açmak için hediyeye dokunun
+Home.strings::HOME_SORT_LAST_EDITED	Son düzenleme
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Lazy Lighting Link veya AirPlay bağlantısını kesin
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld görselin kilidi açıldı!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Spiral Işık Ağacı
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Oluşturma tarihi
+Home.strings::CAST_STARTED_TITLE	Bağlantı başarılı
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Projeksiyon Eşleme
+Home.strings::HOME_END_CONNECTION	Bağlantıyı Kes
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Işıklı Ağaçlı Kazak
+Home.strings::HOME_MY_PROJECTS	Projelerim
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Hazır projeler gelecek bir güncellemede sunulacak. Bu bir önizlemedir.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Pencere Işıkları
+Home.strings::HOME_WIRELESS_CONNECTION	Kablosuz Bağlantı
+Home.strings::CAST_STOPPED_TITLE	Kablosuz Yayın Durduruldu
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Çam Deseni
+Home.strings::HOME_ADVENT_CARD_TODAY	Bugünkü hediye açılmaya hazır
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Bağlı Değil
+Home.strings::HOME_LAST_SESSION	Son Oturum
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Ağaç Deseni
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Çizgisel Gece Yarısı
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Hafif Kar Yağışı
+Home.strings::CAST_FAILED_TITLE	Kablosuz Yayın Başarısız
+Home.strings::HOME_TEMPLATE_CIRCLE	Daire
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Zencefilli Kurabiye Geçidi
+Home.strings::HOME_TEMPLATE_SQUARE	Kare
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Tur
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Hediye Deseni
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Örnekler: %d • %@ zamanlaması
+Home.strings::HOME_GALLERY	Lazy Lighting Galerisi
+Home.strings::HOME_DESIGNS_EMPTY	Son projeniz burada görünecek.
+Home.strings::HOME_FREE_SLOT_TITLE	Projen değiştirilsin mi?
+Home.strings::HOME_RESUME	Sürdür
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Baston Şekerli Kazak
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Kilidini açtığınız hediyeler %@ tarihine kadar ücretsiz kalır.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Cadılar Bayramı
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Kablosuz Bağlan
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Baston Şeker Çizgileri
+Home.strings::HOME_PRESET_LOAD_FAILED	Bu hazır ayar yüklenemedi
+Home.strings::HOME_ADVENT_INTRO_OK	Anladım
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting, seçtiğiniz akıllı ışığın rengini ve parlaklığını kontrol etmek için HomeKit kullanır.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting; şekilleri algılamak, canlı kamera görselleri göstermek, hareketi izlemek ve eşleştirme kodlarını taramak için kamerayı kullanır.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting, aygıtlarınız ile TV alıcınız arasında video göndermek için yerel ağınızı kullanır.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	MIDI aygıtlarına bağlanmak için Bluetooth kullanır
+InfoPlist.strings::NSUserTrackingUsageDescription	Kullanıcıların uygulamamızı nasıl keşfettiğini öğrenmek için izlemeyi kullanıyoruz
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting, dışa aktarılan görüntüleri ve videoları fotoğraf kitaplığına kaydeder.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting, görsellerinizin müziğe ve sese tepki verebilmesi için mikrofonu kullanır.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	AprilTag takibini başlatmadan önce bir projektör veya harici ekran bağlayın.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Düzenlenecek şekli seçin
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Ana nesne bulundu. Bitti'ye dokunun veya elle dış hat çizmek için Şekiller'e geçin.
+Mapping.strings::MAPPING_SHAPE_BOX	Kutu
+Mapping.strings::MAPPING_DUPLICATE	Çoğalt
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Daire
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Eşleme Arka Planı
+Mapping.strings::MAPPING_SHAPE_SQUARE	Kare
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Fotoğraflar'a Kaydet
+Mapping.strings::MAPPING_RESET	Sıfırla
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Çok noktalı bir şekle büküm eklenemez. Devam etmek için şekli dört köşeli bir çokgene sıfırlayın.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Görüntü
+Mapping.strings::Allow camera access to detect shapes with the camera.	Şekilleri kamerayla algılamak için kamera erişimine izin verin.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normal
+Mapping.strings::MAPPING_HIDE	Gizle
+Mapping.strings::MAPPING_SHAPE_CUBE	Küp
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Bu ayarlarla hiç derinlik bölgesi kalmıyor. Girintiyi azaltın veya sınırları ayarlayın.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	İkinci çapa ekle
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Belirgin
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Bir görüntü kaynağı seçin.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Bir fotoğraf seçin. Algılanan dikdörtgenler siyah çizgiyle çevrilir.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Ana nesne aranıyor...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Dikey sol
+Mapping.strings::MAPPING_TAB	Eşleme
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Ayrıntı
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Dikdörtgen algılama hatası: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Şablon Dışa Aktarılamadı
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Daha büyük bir dış hat çizin
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Sabitlendi
+Mapping.strings::MAPPING_CONTOUR_MODE	Mod
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Tek bir kesintisiz dış hat çizin
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Dikey sağ
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Yapıştırılacak görüntü yok
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Sağ
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Temiz
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Odak
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Bir şekle dokunun
+Mapping.strings::Import from Photos	Fotoğraflar'dan içe aktar
+Mapping.strings::MAPPING_TUT_4_BODY	Sesi, MIDI'yi ve hareketi istediğiniz parametreye bağlayın; ışığınız ritme ayak uydursun.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Ayıkla
+Mapping.strings::MAPPING_CURVE	Eğri
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision Kesimi
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Opaklık
+Mapping.strings::Allow camera access for April Tag Tracking.	AprilTag takibi için kamera erişimine izin verin.
+Mapping.strings::Camera	Kamera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Yatay çevir
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Şablonu tekrar kaydetmeyi veya paylaşmayı dene.
+Mapping.strings::MAPPING_WIDTH	Genişlik
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Çokgene sıfırla
+Mapping.strings::MAPPING_SPHERE	Küre
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Eşlemeyi bitirince görsel eklemek için Oynatma moduna geçin.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normal
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Görüntü analiz ediliyor…
+Mapping.strings::MAPPING_NEW_SHAPE	Yeni şekil
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Yapışma açık
+Mapping.strings::Mini-map Thumbnails	Mini harita küçük resimleri
+Mapping.strings::MAPPING_EDIT	Düzenle
+Mapping.strings::MAPPING_RADIUS	Yuvarlatılmış
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Çokgene sıfırlansın mı?
+Mapping.strings::MAPPING_DEPTH	Derinlik
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Bulunan şekiller: %1$d. Düğmelerle seçim yapıp Bitti'ye dokunun.
+Mapping.strings::MAPPING_HEIGHT	Yükseklik
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Saydam PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Küçük
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Seçili şekli sil
+Mapping.strings::MAPPING_FLIP	Çevir
+Mapping.strings::MAPPING_CUBE_SIZE	Boyut
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Bu şablonu kaydetmek için Ayarlar'dan fotoğraf kitaplığı erişimine izin ver. Paylaş ile de dışa aktarabilirsin.
+Mapping.strings::MAPPING_BEND_COACH	Büküm eklemek için şeklin kenarına dokunun
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Ayarla
+Mapping.strings::MAPPING_EDGE_HANDLES	Kenar tutamaçları
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Dış hat
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Otomatik
+Mapping.strings::MAPPING_DEPTH_CURVE	Derinlik eğrisi
+Mapping.strings::MAPPING_DEPTH_INSET	Kenar girintisi
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Eşleme arka planı değiştirilsin mi?
+Mapping.strings::MAPPING_CUBE_TITLE	3B Küp
+Mapping.strings::MAPPING_SNAP_CORNERS	Köşeleri yapıştır
+Mapping.strings::MAPPING_TUT_4_TITLE	Müziğe tepki verin
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Eğri bir şekle nokta eklenemez. Devam etmek için şekli dört köşeli bir çokgene sıfırlayın.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Başka bir şekil seç
+Mapping.strings::MAPPING_ANCHOR_COUNT	Çapalar: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Görseller ve efektler ekleyin
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Yeniden analiz et
+Mapping.strings::April Tag Tracking	AprilTag Takibi
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Projeksiyonunuzu hizalamak için bir referans görüntü oluşturun.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Yatay
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Köşe noktası boyutu
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Seçilen: %d. Daha fazla eklemek için dokunun.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Ana nesne maskesi oluşturulamadı.
+Mapping.strings::MAPPING_TUT_2_TITLE	Şekiller oluşturup hizalayın
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Kenarlığı göster
+Mapping.strings::MAPPING_CONTOUR_FAST	Hızlı
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Mapping Şablonu
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Projeksiyonun fotoğrafını çekip eşleme arka planı olarak kullanın.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Genel Ayarlar
+Mapping.strings::MAPPING_TUT_3_BODY	Oynatma modunda şekilleri canlı gölgelendiriciler, videolar ve efektlerle doldurun.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Ayrıntılı
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Bir daha gösterme
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Uzak → Yakın. Tek bir yumuşak kıvrım için eğriyi veya tutamacını sürükleyin.
+Mapping.strings::Allow camera access to capture a mapping background.	Eşleme arka planını çekmek için kamera erişimine izin verin.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Panodan yapıştır
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	İlk kullanımda derinlik modeli indirilir (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Görseli düzenle
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Mapping şablonu önizlemesi
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Büyük
+Mapping.strings::MAPPING_DEPTH_PHOTO	Fotoğraf
+Mapping.strings::MAPPING_RECTANGLE_NONE	Dikdörtgen bulunamadı.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Şekil tanımlanıyor...
+Mapping.strings::MAPPING_TUT_1_TITLE	Her yüzeye yansıtın
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Ayarlar'ı Aç
+Mapping.strings::MAPPING_UNHIDE	Göster
+Mapping.strings::MAPPING_ANCHOR_POINT	Çapa
+Mapping.strings::MASK	MASKE
+Mapping.strings::MAPPING_BEND	Bük
+Mapping.strings::MAPPING_POINT	Nokta ekle
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Dikdörtgenler algılanıyor…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Saydam arka planlı bir görüntü içe aktarın
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Köşeleri yüzeye uyacak şekilde sürükleyin
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	%d. çapayı taşı
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Akıllı Şekil Algılama
+Mapping.strings::MAPPING_CONTOUR_FINE	İnce
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analiz zaman aşımına uğradı. Daha basit bir görüntü deneyin.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Önizleme
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	%d. çapayı kaldır
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Şekil ekle
+Mapping.strings::MAPPING_PERSPECTIVE	Perspektif
+Mapping.strings::MAPPING_ROTATE	Döndür
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Fotoğraf galerisini aç
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Saydam görüntü ekle
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Projektör yönü
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Sınır %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Fotoğraf arka planı
+Mapping.strings::MAPPING_TUT_COACH_ADD	İlk şeklinizi eklemek için + düğmesine dokunun
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Ana nesne
+Mapping.strings::MAPPING_EDGES	Kenarlar
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Dama Deseni
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Geçersiz görüntü
+Mapping.strings::MAPPING_EXPORT_SAVED	Fotoğraflar'a kaydedildi
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Saydam arka planlı bir PNG görüntüsü seçin.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Algılanan dikdörtgenler: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Derinliği düzenle
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Fotoğraflar'a Kaydetmeye İzin Ver
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Değiştir
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	İptal edildi.
+Mapping.strings::MAPPING_TUT_SKIP	Öğreticiyi atla
+Mapping.strings::4 (Square)	4 (kare)
+Mapping.strings::MAPPING_TRANSFORM	Dönüştür
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Sabitlemek için fotoğraftaki bir ayrıntıya dokunun. İptal etmek için Çapa’ya tekrar dokunun.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Sol
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Ana nesne bulunamadı.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Dikey
+Mapping.strings::MAPPING_TUT_2_BODY	Kare, daire, küp ve metin ekleyin. Ardından köşeleri gerçek nesneye uyacak şekilde sürükleyin.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Bu noktada şekil bulunamadı. Tekrar dokunun.
+Mapping.strings::MAPPING_EXPORT_SHARE	Paylaş
+Mapping.strings::MAPPING_RETURN_HOME	Ana ekrana dön
+Mapping.strings::MAPPING_TUT_CONTINUE	Oluşturmaya başla
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Baş aşağı
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Orta
+Mapping.strings::MAPPING_EXPORT_SAVING	Kaydediliyor…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Şekiller analiz ediliyor...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Bir fotoğrafı referans arka planı olarak kullanın.
+Mapping.strings::MAPPING_SHOW_VISUAL	Görseli göster
+Mapping.strings::Corners	Köşeler
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Şablon
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Varsayılan
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Belirgin şekil bulunamadı. Min. boyutu azaltın, Odağı Tümü yapın veya Ana nesneyi kullanın.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Ayıklamak istediğiniz şekle dokunun.
+Mapping.strings::MAPPING_TUT_NEXT	İleri
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Kesim, Derinlik ve Çizgiler arasında geçiş yapar.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Çapayı yeniden konumlandır
+Mapping.strings::MAPPING_DELETE	Sil
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Fotoğrafı Eşleme'de nasıl kullanmak istediğinizi seçin.
+Mapping.strings::MAPPING_SHAPE_TEXT	Metin
+Mapping.strings::Use Template Image	Şablon görüntüsünü kullan
+Mapping.strings::MAPPING_ROUND_CORNER	Köşeyi yuvarla
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Çokgenler giriş görüntüsünü bükmek için kullanılamaz. Görüntülemek için Oynatma'ya dokunup maske moduna geçin.
+Mapping.strings::MAPPING_CORNER_RADIUS	Köşe yarıçapı
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Kullanılabilir görüntü verisi yok.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Dikey çevir
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Çapayı kaldır
+Mapping.strings::A camera is required to capture a mapping background.	Eşleme arka planını çekmek için kamera gereklidir.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Şablon görüntüsünü kullan
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Seçenekler
+Mapping.strings::A camera is required for April Tag Tracking.	AprilTag takibi için kamera gereklidir.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Arka planı otomatik çekip hizalamak için dört AprilTag yansıtın.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Yalnızca bir eşleme arka planı kullanabilirsiniz. Yeni arka plan mevcut olanın yerini alır.
+Mapping.strings::MAPPING_CUBE_ROLL	Yatış
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Kontrast Renkler
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Görüntü yüklendi. Dikdörtgenler algılanıyor…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Hassasiyet
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Metin girin
+Mapping.strings::MAPPING_SHAPE_POLYGON	Çokgen
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Bir fotoğraf çekip şekilleri otomatik algılayın
+Mapping.strings::MAPPING_REMOVE_WELD	Köşeleri ayır
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Eşleme arka planı ekle
+Mapping.strings::MAPPING_OK	Tamam
+Mapping.strings::Camera access needed	Kamera erişimi gerekli
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Önce panoya bir görüntü kopyalayıp tekrar deneyin.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Elle
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Şekil ayrıntısı
+Mapping.strings::MAPPING_TUT_1_BODY	Projeksiyon eşleme, gerçek nesneleri ekrana dönüştürür. Burada çizdiğiniz şekiller projektörünüzden ışık olarak yansır.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Min. boyut
+Mapping.strings::MAPPING_ROTATE_180	180° döndür
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Projeksiyon yüzeyini nasıl fotoğraflamak istediğinizi seçin.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Eşleme Ayarları
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Çokgenler yalnızca maske modunda kullanılabilir
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Dikdörtgen Maske
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Yerleştirildi
+Onboarding.strings::CONNECTION_PLACE_TITLE	Projektörünüzü yerleştirin
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	1–2 dakika sürer
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	İkisini de aynı Wi-Fi ağına bağlayın
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Hayır, Projektöre İhtiyacım Var
+Onboarding.strings::CONNECTION_LINK_MANUAL	Manuel bağlan
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Tercihlerinizi belirleyin
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Alanınıza hayat veren etkileyici görseller oluşturun.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Takıldı
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	İlk deneme eşlemenizi oluşturun
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Projektör yok mu? Sorun değil.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	AirPlay listesinden seçin
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projektör bağlandı
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	En kolay kurulum
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Projektörünüzü bağlayın
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Hedef
+Onboarding.strings::WELCOME_TITLE	Lazy Lighting'e\nhoş geldiniz
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Bu ekranda dene
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link veya AirPlay, denemek için ideal.
+Onboarding.strings::CONNECTION_DONE_BODY	Projektörünüz hazır. İlk nesnenizi mapleyelim.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Düz
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	En iyi renkler için ışıkları kısın
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	HDMI ucunu projektöre takın
+Onboarding.strings::CONNECTION_HELP_CABLE	Kabloyu iki ucundan da sıkıca takın
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Projeksiyon eşleme cebinizde
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Bunun yerine AirPlay kullan
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Eşleme tercihlerinizi özelleştirin
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Şekil eklemek için %@ öğesine dokunun.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Nasıl çalışır
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Her şey hazır!
+Onboarding.strings::CONNECTION_HELP_LENS	Lens kapağını açın ve projektörü bekleme modundan çıkarın
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Projektörde Lazy Lighting Link'i açın
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Her projektörle çalışır
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Projektörü açın ve HDMI'yı seçin
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Kedi aranıyor
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Henüz projektöre gerek yok
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Apple TV'nizi veya AirPlay projektörünüzü açın
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Bunları deneyin, sonra yeniden kontrol edin.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Açıldı
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Aynı Wi-Fi'dalar
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Kayan köşeyi yerine sürükleyin.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Şimdi oluşturmaya başla, projektörü sonra ekle
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	İlk eşlemeniz hazır
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	%@–HDMI kablosuyla bağlanın
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Eksiksiz bir projeksiyon eşleme sistemi için önerdiğimiz ekipmanlara göz atın.
+Onboarding.strings::ONBOARDING_TAGLINE	Projeksiyon eşleme cebinizde.
+Onboarding.strings::CONNECTION_POWER_BODY	Güç düğmesine basın ve varsa lens kapağını açın.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	İlk eşlemenizi tasarlayın
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	İlk gösterinizi dakikalar içinde oluşturun
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	İlk Eşlemem
+Onboarding.strings::CONNECTION_CONNECTING	Bağlanıyor…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Yalnızca telefonunuzla her şeye mapping yapın.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Eşlemenizi göstermek için projektörünüzü bağlayın
+Onboarding.strings::CONNECTION_SKIP_SETUP	Projektör Kurulumunu Atla
+Onboarding.strings::CONNECTION_HELP_POWER	Projektörün açık olduğundan emin olun
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Fayans
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Önerilen Projektörlere ve\nAksesuarlara Göz At
+Onboarding.strings::CONNECTION_METHOD_TITLE	Bağlantı yöntemini seçin
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Projektör Olmadan Başla
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link, projektörünüzü kablosuz bir ekrana dönüştürür ve bitmiş videoları kendi başına oynatabilir. Projektörünüzün uygulama mağazasından indirin.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Işıl ışıl olmasını izleyin
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Harika! Yeni eşlemenizi oynatalım.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Işıklandırmak için vurgulanan görsele dokunun.
+Onboarding.strings::WELCOME_SUBTITLE	Projeksiyon eşlemeyi kolaylaştırın
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	%@ cihazınızın Lightning portunu projektörün HDMI portuna bağlayın.
+Onboarding.strings::CONNECTION_METHOD_BODY	İlk eşlemenizi oluşturmak için projektörünüzü bu cihaza bağlayın.
+Onboarding.strings::CONNECTION_DONE_TITLE	Her şey hazır!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	%@ cihazınızın USB portunu projektörün HDMI portuna bağlayın.
+Onboarding.strings::CONNECTION_PLACE_BODY	Bir masaya veya tripoda koyun ve aydınlatmak istediğiniz şeye doğrultun.
+Onboarding.strings::WELCOME_START_BUTTON	Başla
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Projeniz hazırlanıyor
+Onboarding.strings::CONNECTION_CHECK_NO	Hayır, görmüyorum
+Onboarding.strings::CONNECTION_TV_TITLE	Projektör yok mu? Sorun değil.
+Onboarding.strings::ONBOARDING_PICK_BODY	Başlamak için bir şablon seçin
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Projektörünüzü henüz bulamıyoruz
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Eşleme tamamlandı!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Uygulamada Live Cast'i açın
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Kablosuz Bağlan
+Onboarding.strings::CONNECTION_CHECK_BODY	Projektörünüz şimdi Lazy Lighting logolu beyaz bir ızgara göstermeli.
+Onboarding.strings::CONNECTION_READY_BODY	Zaten bir projektörünüz varsa bir dakika içinde bağlamanıza yardımcı oluruz. Yoksa da hemen oluşturmaya başlayabilirsiniz.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Kabloyu %@ cihazınıza takın
+Onboarding.strings::CONNECTION_HELP_PORT	Başka bir HDMI girişi veya kablo deneyin
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Eşlemeniz kaydediliyor
+Onboarding.strings::CONNECTION_HELP_RETRY	Yeniden kontrol et
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Devam ederek şu belgeleri kabul edersiniz: %1$@ ve %2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Evet, dolabın dibindeki o eski projektörle bile.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Bir görünüm seçin
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Adaptörünüzde şarj girişi varsa ona güç bağlayın
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Gecikmesiz
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	İlk kez mi? Kurulum kılavuzunu açın
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	%@ ve projektör aynı ağda olmalı.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Nesneye dönük, kabaca ortada
+Onboarding.strings::CONNECTION_CABLE	Kabloyla Bağlan
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Kabloyla veya kablosuz
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Kabloya mı ihtiyacınız var?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Otomatik bağlanmazsa projektörün girişini HDMI olarak değiştirin.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Apple TV'nizi veya AirPlay projektörünüzü açın, ardından listeden seçin.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Görselleriniz yükleniyor
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Kabloyu çıkarıp yeniden takın
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Görüntüyü duvara taşıyalım
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Yaklaşık 1–3 m uzakta
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Bunu daha sonra değiştirebilirsiniz.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Projektör bekleniyor…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Bir görsel seçmek için + simgesine dokunun.
+Onboarding.strings::CONNECTION_POWER_TITLE	Projektörü açın
+Onboarding.strings::CONNECTION_HDMI_TITLE	Projektörde HDMI'ı seçin
+Onboarding.strings::CONNECTION_HELP_INPUT	Projektörün girişini (kaynağını) HDMI yapın
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Projektörünüz aranıyor…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Kutu
+Onboarding.strings::CONNECTION_CHECK_TITLE	Duvarınızda bunu görüyor musunuz?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Eşlemeyi ayarlayın
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Cihazınız bağlı, bu yüzden genellikle projektördeki bir ayardan kaynaklanır.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Mapping'e başla
+Onboarding.strings::CONNECTION_TV_BODY	Görselleri doğrudan bu ekranda oynat, bir projektörün olduğunda bağla.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Stiliniz uygulanıyor
+Onboarding.strings::WELCOME_TITLE_ALT	Lazy Lighting'e\nhoş geldiniz⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	İlk eşlemenize bir adım kaldı
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Bağlantı Kılavuzunu Aç
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Her projektörle çalışır
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Açıldı
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Projektörümü Bağla
+Onboarding.strings::ONBOARDING_INTRO_TITLE	İlk eşlemenizi oluşturun
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Bir şablon seçin
+Onboarding.strings::CONNECTION_CHECK_YES	Evet, görüyorum
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Görsellerinizi hemen oluşturun, projektörünüzü daha sonra bağlayın.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Projektörünüz aşağıda görünür. Bağlanmak için ona dokunun.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Her şey tam oturdu.
+Onboarding.strings::ONBOARDING_PICK_TITLE	İlk projenizi oluşturun
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Uyumlu Kabloları İncele
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Henüz yüklü değilse projektörün uygulama mağazasından indirin.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Yalnızca iPad'inizle her şeye mapping yapın.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Henüz Projektörüm Yok
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Girdap
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Pırıldama
+Parameters.strings::PARAMETERS_BLOOM	Işık yayılması
+Parameters.strings::PARAMETERS_CHARGE	Yük
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Sürüklenme
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Derinlik ışıması
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Katman sayısı
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Faset eğimi
+Parameters.strings::PARAMETERS_SHATTER	Paramparça
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Gölge uzunluğu
+Parameters.strings::PARAMETERS_VEL_FLOW	Hız akışı
+Parameters.strings::PARAMETERS_GROUP_TIME	Zaman
+Parameters.strings::PARAMETERS_TRAILS	İzler
+Parameters.strings::PARAMETERS_TILE_SIZE	Döşeme boyutu
+Parameters.strings::PARAMETERS_SMOKE	Duman
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	İplik kalınlığı
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Karo Tonu
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Kenar kontrastı
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Alev Kıvrımı
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Lamba Sıcaklığı
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Saydam arka plan
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Renk yayılımı
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	İplik sayısı
+Parameters.strings::PARAMETERS_NODE_COUNT	Düğüm sayısı
+Parameters.strings::PARAMETERS_ROTATE_X	Dönüş X
+Parameters.strings::PARAMETERS_SLICES	Dilimler
+Parameters.strings::PARAMETERS_GROUP_RING	Halka
+Parameters.strings::PARAMETERS_GROUP_FX	Efektler
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Palet hızı
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Kalem Kıvılcımı
+Parameters.strings::PARAMETERS_BRIGHTNESS	Parlaklık
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Kenar parıltısı
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Pürüzsüzlük
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Renk ayrışması
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Çizgi Titremesi
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Nokta Nefesi
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Karakter yoğunluğu
+Parameters.strings::PARAMETERS_CHAOS	Kaos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Hız
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Yırtılma
+Parameters.strings::PARAMETERS_SPREAD	Yayılım
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Şimşek kalınlığı
+Parameters.strings::PARAMETERS_VALUE	Değer
+Parameters.strings::PARAMETERS_BORDER_COLOR	Kenar rengi
+Parameters.strings::PARAMETERS_SWIRL	Girdap
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Metal sıcaklığı
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Tünel hızı
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Doku derinliği
+Parameters.strings::PARAMETERS_FLICKER	Titreşim
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Damla yumuşaklığı
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fizik
+Parameters.strings::PARAMETERS_POST_FX	Son efektler
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Çizgi Roman Mürekkebi
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Derinlik paralaksı
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Karo Kayması
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Damar ölçeği
+Parameters.strings::PARAMETERS_TILES	Döşemeler
+Parameters.strings::PARAMETERS_VIEW_Y	Görünüm Y
+Parameters.strings::PARAMETERS_BOUNCE	Sekme
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Renk ayrımı
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Işık Yüksekliği
+Parameters.strings::PARAMETERS_NODES	Düğümler
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Bölge Karıştırma
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Palet frekansı
+Parameters.strings::PARAMETERS_PHASE_B	Mavi faz
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Işık genişliği
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Damla dalgalanması
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Renk döngüleri
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Damla Parıltısı
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Yankı sayısı
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Tarama Katmanları
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Işık açısı
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Yankı aralığı
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Karo Boyutu
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Hale
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Desen
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Katman sayısı
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Piksel değişimi
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Art ışık
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Açıklık genişliği
+Parameters.strings::PARAMETERS_GROUP_BOX	Kutu
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Alev Rengi
+Parameters.strings::PARAMETERS_POS_Y	Konum Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Tarama genişliği
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Yağmur Miktarı
+Parameters.strings::PARAMETERS_DETAIL	Ayrıntı
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Ton kayması
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Perde keskinliği
+Parameters.strings::PARAMETERS_OBLIQUE	Eğiklik
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Plaka hareketi
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB Ayrışması
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Çizim Sırası
+Parameters.strings::PARAMETERS_ROTATE	Döndür
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Kabartma Derinliği
+Parameters.strings::PARAMETERS_WARMTH	Sıcaklık
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Yama deseni
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Şimşek sayısı
+Parameters.strings::PARAMETERS_COLOR	Renk
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Damla Parlaklığı
+Parameters.strings::PARAMETERS_SMOOTHNESS	Yumuşaklık
+Parameters.strings::PARAMETERS_VIGNETTE	Vinyet
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Tüp Çeşitliliği
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Nokta boyutu
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Parıltı Taraması
+Parameters.strings::PARAMETERS_DRAW_HUE	Çizim tonu
+Parameters.strings::PARAMETERS_WALL_HUE	Duvar tonu
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Çizgi Çekimi
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Gezinme
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Işık 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Yakınlaştırma hızı
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Yanıp Sönme Hızı
+Parameters.strings::PARAMETERS_FLOW_SPEED	Akış hızı
+Parameters.strings::PARAMETERS_GROUP_COLOR	Renk
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Darbe genişliği
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Kırmızı ışık
+Parameters.strings::PARAMETERS_PHASE	Faz
+Parameters.strings::PARAMETERS_REPETITIONS	Tekrarlar
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Yıldız Tonu
+Parameters.strings::PARAMETERS_BREATHE	Nefes
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Kayık Baskı
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Eğim tepkisi
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Çarpışma
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Kaskad
+Parameters.strings::PARAMETERS_HUE_SHIFT	Ton kaydırma
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Derinlik yayılımı
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Çizgi genişliği
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Halka Aralığı
+Parameters.strings::PARAMETERS_DYE_FLOW	Boya akışı
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Çizgi genişliği
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Derz Parıltısı
+Parameters.strings::PARAMETERS_MODE	Mod
+Parameters.strings::PARAMETERS_RING_WIDTH	Halka genişliği
+Parameters.strings::PARAMETERS_DEPTH	Derinlik
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Darbe Uzunluğu
+Parameters.strings::PARAMETERS_GROUP_OPENING	Açıklık
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Tarama Kontrastı
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Fırça boyutu
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Merkez ışığı
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Damla yarıçapı
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Lazer Genişliği
+Parameters.strings::PARAMETERS_DEPTH_CURL	Kıvrılma
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Tarama İzi
+Parameters.strings::PARAMETERS_ERUPTION	Püskürme
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Renk frekansı
+Parameters.strings::PARAMETERS_VEL_TRAILS	Hız izleri
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Opaklık
+Parameters.strings::PARAMETERS_SQUARE	Kare
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Parlama
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Vurgu Doygunluğu
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Kalem Kalınlığı
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Doku deformasyonu
+Parameters.strings::PARAMETERS_ACCENT_HUE	Vurgu Tonu
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Dalga Erimi
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spiraller
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Renk miktarı
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Işıltı
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Arka plan çizgileri
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Şerit / Vinyet
+Parameters.strings::PARAMETERS_EXPONENT	Üs
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Salınım hızı
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Renk döngüsü hızı
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Yansıma ölçeği
+Parameters.strings::PARAMETERS_RINGS	Halkalar
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Işık yayılması
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Sönümleme
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Katman alfası
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Damla Boyutu
+Parameters.strings::PARAMETERS_NODE_ORBIT	Düğüm yörüngesi
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Isı
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Vurgu Artırma
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Su ışığı
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Kurşun genişliği
+Parameters.strings::PARAMETERS_CORE_BIAS	Merkez ağırlığı
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2 şiddeti
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	İnci beyazı
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Açıklık yüksekliği
+Parameters.strings::PARAMETERS_SEQUENCE	Dizi
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Hücre ölçeği
+Parameters.strings::PARAMETERS_PALETTE	Palet
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Renk kademeleri
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Derinlik yükü
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Doygunluk
+Parameters.strings::PARAMETERS_KALEIDO	Kaleydoskop
+Parameters.strings::PARAMETERS_SPEED	Hız
+Parameters.strings::PARAMETERS_CURVE	Eğri
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Şekil kazancı
+Parameters.strings::PARAMETERS_NODE_SIZE	Düğüm boyutu
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	İz parıltısı
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_GRAVITY	Yerçekimi
+Parameters.strings::PARAMETERS_HORIZONTAL	Yatay
+Parameters.strings::PARAMETERS_ITERATIONS	Yinelemeler
+Parameters.strings::PARAMETERS_LINE_WIDTH	Çizgi genişliği
+Parameters.strings::PARAMETERS_BREAKUP	Parçalanma
+Parameters.strings::PARAMETERS_COLOR_BOOST	Renk artırma
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Şerit sayısı
+Parameters.strings::PARAMETERS_INTENSITY	Şiddet
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Döngü hızı
+Parameters.strings::PARAMETERS_RAINBOW	Gökkuşağı
+Parameters.strings::PARAMETERS_PULSE	Atım
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Şekil
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Yapı
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Kumaş ışığı
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Duvar kalınlığı
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Rüzgâr Salınımı
+Parameters.strings::PARAMETERS_BANDS	Bantlar
+Parameters.strings::PARAMETERS_WIDTH	Genişlik
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	El Titremesi
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Akış
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Tarama Yolu
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Perde sayısı
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Vızıltı
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Lazer Tonu
+Parameters.strings::PARAMETERS_ROTATE_Y	Dönüş Y
+Parameters.strings::PARAMETERS_PETALS	Taç yaprakları
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Gökkuşağı yayılımı
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Ton A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Arka plan ışığı
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Termal
+Parameters.strings::PARAMETERS_PAN_BASE	Temel kaydırma
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Deformasyon miktarı
+Parameters.strings::PARAMETERS_WAVE_SPEED	Dalga hızı
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Tarama Çizgileri
+Parameters.strings::PARAMETERS_OVERSCAN	Aşırı tarama
+Parameters.strings::PARAMETERS_WARP_SCALE	Deformasyon ölçeği
+Parameters.strings::PARAMETERS_FOV	Görüş alanı
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Derinlik eğrisi
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Yanan Tüpler
+Parameters.strings::PARAMETERS_INK_TRAILS	Mürekkep izleri
+Parameters.strings::PARAMETERS_ROUGHNESS	Pürüzlülük
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Tepe Keskinliği
+Parameters.strings::PARAMETERS_Z_SPEED	Z hızı
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Işın genişliği
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Duman yumuşaklığı
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Yeşil / Mor
+Parameters.strings::PARAMETERS_SCALE	Ölçek
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Renk döngüsü
+Parameters.strings::PARAMETERS_GAMMA	Gama
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Kaleydo yumuşaklığı
+Parameters.strings::PARAMETERS_GROUP_BORDER	Kenar
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Sürü Boyutu
+Parameters.strings::PARAMETERS_GROUP_DRAW	Çizim
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Mavi ışık
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Dokunma
+Parameters.strings::PARAMETERS_REPEAT	Tekrarla
+Parameters.strings::PARAMETERS_ROTATE_BASE	Temel dönüş
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Kıvrım derinliği
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Işık
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Kabuk ışığı
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Derinlik deformasyonu
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Malzeme
+Parameters.strings::PARAMETERS_LIGHT_MODE	Açık mod
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Kor parıltısı
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Kayma Hızı
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Grenlilik
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Dönüşüm
+Parameters.strings::PARAMETERS_RADIUS	Yarıçap
+Parameters.strings::PARAMETERS_TWIST	Burulma
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Sütun sayısı
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Burulma
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Kıvılcım Patlaması
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Koro
+Parameters.strings::PARAMETERS_WIGGLE	Salınım
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Tarama Aralığı
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Halka genişliği
+Parameters.strings::PARAMETERS_HUE_SPEED	Ton hızı
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Kırılma
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Kenar Tutuşu
+Parameters.strings::PARAMETERS_FILL_OPACITY	Dolgu opaklığı
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Vernik Parlaklığı
+Parameters.strings::PARAMETERS_AMPLITUDE	Genlik
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Yırtılma Kayması
+Parameters.strings::PARAMETERS_THICKNESS	Kalınlık
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Palet kaynağı
+Parameters.strings::PARAMETERS_EMBERS	Közler
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Nefes
+Parameters.strings::PARAMETERS_GROUP_LOOK	Görünüm
+Parameters.strings::PARAMETERS_COLOR_FLOW	Renk akışı
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Çizgi Kontrastı
+Parameters.strings::PARAMETERS_VIEW_X	Görünüm X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Çatallar
+Parameters.strings::PARAMETERS_BACKGROUND	Arka plan
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Dilim dolgusu
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Doku akışı
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Nokta Aralığı
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Mürekkep Kalınlığı
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Doku kontrastı
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Işık yüksekliği
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Ton Bandı
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Mürekkep Rengi
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Şekil çarpışmaları
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Yüzey kabartması
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Salınım frekansı
+Parameters.strings::PARAMETERS_GROUP_POST	Son işleme
+Parameters.strings::PARAMETERS_FADE	Solma
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Yeşil ışık
+Parameters.strings::PARAMETERS_MELT	Erime
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Bağlantı Erimi
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Katlama yumuşaklığı
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Kıvrım sayısı
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Mercek Gücü
+Parameters.strings::PARAMETERS_LIGHT	Işık
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Şekil ağırlığı
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Çakma Yayılımı
+Parameters.strings::PARAMETERS_SHARPNESS	Keskinlik
+Parameters.strings::PARAMETERS_CORONA	Işık halkası
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Derinlik bükülmesi
+Parameters.strings::PARAMETERS_BRANCHES	Dallar
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Temel dönüş Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Bulutsu ölçeği
+Parameters.strings::PARAMETERS_STRIPES_VIG	Şerit/Vinyet
+Parameters.strings::PARAMETERS_DEPTH_HUE	Ton
+Parameters.strings::PARAMETERS_FLOW	Akış
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Ton miktarı
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Speküler yansıma
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Tüm videolara uygula
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Işıldama
+Parameters.strings::PARAMETERS_MOTION	Hareket
+Parameters.strings::PARAMETERS_SIZE	Boyut
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Şerit genişliği
+Parameters.strings::PARAMETERS_LAYERS	Katmanlar
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Basınç yinelemeleri
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Ölçek artışı
+Parameters.strings::PARAMETERS_LIQUIFY	Sıvılaştır
+Parameters.strings::PARAMETERS_WARP_SPEED	Deformasyon hızı
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Mürekkep Tonu
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Doku ölçeği
+Parameters.strings::PARAMETERS_GROUP_MOTION	Hareket
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Dallanma
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Renk ayrıntısı
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Bozulma Sıklığı
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Parlaklık
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Yankı sönümü
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Arka plan opaklığı
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Yıldız Parıltısı
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Işık geçirgenliği
+Parameters.strings::PARAMETERS_GROUP_GLOW	Parıltı
+Parameters.strings::PARAMETERS_WARP_AMT	Deformasyon miktarı
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Koşucular
+Parameters.strings::PARAMETERS_ROT_X_BASE	Temel dönüş X
+Parameters.strings::PARAMETERS_STYLE	Stil
+Parameters.strings::PARAMETERS_PALETTE_VAL	Palet değeri
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Alev Yüksekliği
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Erim
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Renk Miktarı
+Parameters.strings::PARAMETERS_FOCAL	Odak uzaklığı
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Yumuşak alfa
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Tepe Rengi
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Hücre yarıçapı
+Parameters.strings::PARAMETERS_SPIN	Dönme
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Pırıltı
+Parameters.strings::PARAMETERS_CURL	Kıvrılma
+Parameters.strings::PARAMETERS_ORBIT	Yörünge
+Parameters.strings::PARAMETERS_COVERAGE	Kaplama
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Darbeleri İzle
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Darbe Ayrıntısı
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Fraktal ölçeği
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Katman aralığı
+Parameters.strings::PARAMETERS_SPARK	Kıvılcım
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Kontur sayısı
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Bekletme
+Parameters.strings::PARAMETERS_HUE	Ton
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Parıltı
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Gökyüzü Parlaması
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Koşucu Tonu
+Parameters.strings::PARAMETERS_FALLOFF	Sönümleme
+Parameters.strings::PARAMETERS_GROUP_NOISE	Gürültü
+Parameters.strings::PARAMETERS_BORDER	Kenar
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Satır sayısı
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Derinlik tepkisi
+Parameters.strings::PARAMETERS_TORUS_TUBE	Torus borusu
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Ateş Böceği Işığı
+Parameters.strings::PARAMETERS_VIEW_Z	Görünüm Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin modu
+Parameters.strings::PARAMETERS_SHAPE	Şekil
+Parameters.strings::PARAMETERS_TURBULENCE	Türbülans
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Tarama Açısı
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Çatlama
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Dalga derinliği
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Damla yayılımı
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Pop Kontrastı
+Parameters.strings::PARAMETERS_OPEN	Aç
+Parameters.strings::PARAMETERS_WAVE	Dalga
+Parameters.strings::PARAMETERS_CLEAR	Temizle
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Tünel
+Parameters.strings::PARAMETERS_ROUNDNESS	Yuvarlaklık
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Renk döngüsü
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Çakma Sıklığı
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Dönüş hızı
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Tram Dönüşü
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Dalga gücü
+Parameters.strings::PARAMETERS_GLOW	Parıltı
+Parameters.strings::PARAMETERS_INK	Mürekkep
+Parameters.strings::PARAMETERS_GROUP_BLOB	Damla
+Parameters.strings::PARAMETERS_PALETTE_SAT	Palet doygunluğu
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Düşen Gölgeler
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Derz Genişliği
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Halka sayısı
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Su Kırılması
+Parameters.strings::PARAMETERS_PHASE_R	Kırmızı faz
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Döndürme
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Prizma ölçeği
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Doku dönüşü
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Kenar Odağı
+Parameters.strings::PARAMETERS_WOBBLE	Sallanma
+Parameters.strings::PARAMETERS_LINES	Çizgiler
+Parameters.strings::PARAMETERS_COMPLEXITY	Karmaşıklık
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	İz uzunluğu
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Doku ölçeği
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Işık gücü
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Katlama kayması
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Aydınlatma
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Sıcaklık
+Parameters.strings::PARAMETERS_ECHO	Yankı
+Parameters.strings::PARAMETERS_INK_BRIGHT	Mürekkep parlaklığı
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Kontur Yoğunluğu
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Işık 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Açıklık değeri
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Cam ölçeği
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Torus yarıçapı
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Yanardönerlik
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Boya Karışımı
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Derinlik kırılması
+Parameters.strings::PARAMETERS_DARKNESS	Karanlık
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Izgara Aralığı
+Parameters.strings::PARAMETERS_RATE	Hız
+Parameters.strings::PARAMETERS_BEND	Bükülme
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Renk hareketi
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Kalıcılık
+Parameters.strings::PARAMETERS_FOLD	Katlama
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Titreşim
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Bulutsu parlaklığı
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Sıvı
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Doku
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Duman ölçeği
+Parameters.strings::PARAMETERS_TINT	Renklendirme
+Parameters.strings::PARAMETERS_FILL_COLOR	Dolgu rengi
+Parameters.strings::PARAMETERS_EVOLVE	Evrilme
+Parameters.strings::PARAMETERS_COLOR_SPEED	Renk hızı
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1 şiddeti
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Renk kaydırma
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Çizgi sayısı
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Pürüzlülük
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Çizgi uzunluğu
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Dolgu miktarı
+Parameters.strings::PARAMETERS_ROTATION	Döndürme
+Parameters.strings::PARAMETERS_ZOOM	Yakınlaştırma
+Parameters.strings::PARAMETERS_BACK_Z	Arka duvar Z
+Parameters.strings::PARAMETERS_DROP	Düşme
+Parameters.strings::PARAMETERS_DARK_MODE	Koyu mod
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Ton Salınımı
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Yıldız boyutu
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Tüp Kalınlığı
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Renk Artırma
+Parameters.strings::PARAMETERS_POS_X	Konum X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Damla boyutu
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Bant Dolgusu
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Damla Açısı
+Parameters.strings::PARAMETERS_BLOB_COUNT	Damla sayısı
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Bağlantı Nabzı
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Yarı saydamlık
+Parameters.strings::PARAMETERS_FREQUENCY	Frekans
+Parameters.strings::PARAMETERS_MORPH	Şekil geçişi
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fraktal
+Parameters.strings::PARAMETERS_SHINE	Parlaklık
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Baş Parlaması
+Parameters.strings::PARAMETERS_AMOEBAS	Amipler
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Erime Noktası
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Yakıt
+Parameters.strings::PARAMETERS_VERTICAL	Dikey
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Faset ölçeği
+Parameters.strings::PARAMETERS_SATURATION	Doygunluk
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Derinlik aralığı
+Parameters.strings::PARAMETERS_GROUP_FILL	Dolgu
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Sütun Kaosu
+Parameters.strings::PARAMETERS_FORCE	Kuvvet
+Parameters.strings::PARAMETERS_CELL_SIZE	Hücre boyutu
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Su ölçeği
+Parameters.strings::PARAMETERS_GROUP_FLARE	Işık patlaması
+Parameters.strings::PARAMETERS_MOVE	Taşıma
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Gaz Rengi
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Damla Uzunluğu
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Döndürme
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Blok Boyutu
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Dalgalanma
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Çapraz Dalgalar
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Nokta yoğunluğu
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Akıntı sayısı
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometri
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Nefes hızı
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Yörünge açısı
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Yıldız Sayısı
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Kontroller
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Sinyal
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Ateş Böceği Tonu
+Parameters.strings::PARAMETERS_ANIM_SPEED	Animasyon hızı
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Kontur Parıltısı
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Renk Tonu
+Parameters.strings::PARAMETERS_GROUP_VIEW	Görünüm
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Türbülans
+Parameters.strings::PARAMETERS_DRIFT	Sürüklenme
+Parameters.strings::PARAMETERS_PHASE_G	Yeşil faz
+Parameters.strings::PARAMETERS_WANDER	Gezinme
+Parameters.strings::PARAMETERS_STRANDS	İplikler
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Kenar parıltısı
+Parameters.strings::PARAMETERS_WARP	Deformasyon
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Çıkış parlaklığı
+Parameters.strings::PARAMETERS_OPACITY	Opaklık
+Parameters.strings::PARAMETERS_RIPPLE	Dalgalanma
+Parameters.strings::PARAMETERS_AMBIENT	Ortam ışığı
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Yerleşim
+Parameters.strings::PARAMETERS_DOT_RADIUS	Nokta yarıçapı
+Parameters.strings::PARAMETERS_SPACING	Aralık
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Piksel sayısı
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Karşı yön hızı
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Çıkış
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plazma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Şimşek Tonu
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Cam Buğusu
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Canlılık
+Parameters.strings::PARAMETERS_OCTAVES	Oktavlar
+Parameters.strings::PARAMETERS_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_DENSITY	Yoğunluk
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Yıldız yoğunluğu
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Boya Alma
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Kuyruk Uzunluğu
+Parameters.strings::PARAMETERS_VARIATION	Çeşitlilik
+Parameters.strings::PARAMETERS_SCROLL	Kaydırma
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Yollar
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Damar genişliği
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Cila
+Parameters.strings::PARAMETERS_GROUP_RINGS	Halkalar
+Parameters.strings::PARAMETERS_TIME_SPEED	Zaman hızı
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Şerit genişliği
+Parameters.strings::PARAMETERS_GROUP_WARP	Deformasyon
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Ton B
+Parameters.strings::PARAMETERS_BAND_PUSH	Bant itmesi
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Kenar opaklığı
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Ana Çizgiler
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Üzerine yazılsın mı, yeni bir kopya mı kaydedilsin?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Bir sahneden diğerine yumuşak geçiş
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Kamera bulunamadı. Bir kamera bağlayıp Yenile’ye dokunun.
+Play.strings::PLAY_ALL	Tümü
+Play.strings::TV_AIRPLAY_PICKER_HELP	Projektörünüzü, TV'nizi veya Apple TV'nizi seçin; otomatik bağlanır. Görünmüyor mu? Denetim Merkezi'ndeki Ekran Yansıtma'yı kullanın.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Denetim Merkezi'ni açın
+Play.strings::TV_UPLOAD_MISSING_FILE	Kayıt dosyası bulunamıyor.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Enjeksiyon Gücü
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Gerekirse iCloud'dan indiriliyor. Bu ekranı açık tutun veya İptal'e dokunun.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Daha kararlı oynatma için daha düşük bit hızı ve daha fazla boş gönderim kapasitesi.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Şekillerle maskelenmiş bir arka plan görseli: tüm şekiller boyunca tek bir kesintisiz görsel.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Komşu Kare Opaklığı
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Bağlan
+Play.strings::SKETCH_ERASER	Silgi
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	TV'ye ulaşılamadı. İki aygıtın aynı Wi-Fi ağında ve TV uygulamasının açık olduğundan emin olun.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Beyaz 16:9 kutu projeksiyonla eşleşene kadar fotoğraf köşelerini sürükleyin. Daha hassas ayar için iki parmakla yakınlaştırın ve görüntüyü kaydırın.
+Play.strings::TV_WIRELESS_CAST_TITLE	Kablosuz Bağlantı
+Play.strings::TV_LAZY_LINK_TITLE	Lazy Lighting Link ile bağlan
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — sinyal bekleniyor…
+Play.strings::TV_PAIR_REJECTED_FORMAT	TV kimlik doğrulamayı reddetti (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d k
+Play.strings::PLAY_DRAW_EFFECTS	Çizim Efektleri
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Giriş kırpılmadan önce ve sonra uygulanacak efektleri seçin.
+Play.strings::SKETCH_DRAW_IN	Çizim Alanı
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Çizim tonu
+Play.strings::FX_NAME_ZOOM	Yakınlaştırma
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Çift-Tek
+Play.strings::PLAY_SHADERS	Shader’lar
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Güncellendi: %@
+Play.strings::PLAY_BANK_HEADING	BANK
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	İlk efektinizi ekleyin
+Play.strings::SHADER_PARAM_SPEED	Hız
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Tüm MIDI kanallarını dinler
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Aygıtı listeden seçin
+Play.strings::TV_NO_PROJECTORS_FOUND	Projektör bulunamadı
+Play.strings::PARAM_INFO_SET_BPM	BPM Ayarla
+Play.strings::PLAY_SAVE_CANCEL	İptal
+Play.strings::PLAY_FX_PRE_CROP	Kırpma Öncesi
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Efektler görselinizin üzerine eklenir.\nKaleydoskop veya Döşeme’yi deneyin.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	TV'nizi bulmak için Ayarlar'da Lazy Lighting'in yerel ağınıza erişmesine izin verin.
+Play.strings::PLAY_FULL_SCREEN	Tam Ekran
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Geri yükle
+Play.strings::PLAY_RECORD_DURATION	Süre
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Projektörünüzü daha sonra kurmak isterseniz bunu buradan yapabilirsiniz.
+Play.strings::PLAY_RECORD_TITLE	Kaydet
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	İptal
+Play.strings::PLAY_DRAW	Çiz
+Play.strings::PLAY_PREVIEW_EMPTY	Başlamak için bir görsel ekleyin
+Play.strings::PLAY_VISIBILITY	Görünürlük
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Lazy Lighting Link uygulamasını Android TV veya Google TV bulunan projektörünüze indirin.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Görselin ayarlarını, kırpmasını ve efektlerini varsayılanlara döndürür.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Proje adını üst çubuktaki ayarlar simgesinin yanında gösterir.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	MIDI Ata
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Atamak için bir donanım kontrolünü hareket ettirin veya CC numarasını girin.
+Play.strings::TV_CAST_WIFI_HINT	Lazy Lighting Link ve aygıtınızın aynı Wi-Fi ağında olduğundan emin olun.
+Play.strings::PARAM_AUDIO_VOLUME	Ses Düzeyi
+Play.strings::PLAY_SAVE_SAVE_NEW	Yeni Kaydet
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	TV'ye bağlandı
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Arka Işık
+Play.strings::SKETCH_REGION_OUTSIDE	Şekillerin Dışında
+Play.strings::SHADER_PARAM_DIAGONAL	Çapraz
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Kaydedilen kaynak görüntü okunamadı.
+Play.strings::PARAM_MIDI_LEARN	Öğren
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Görseller: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Aşırı tarama
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Çıkış
+Play.strings::SHADER_PARAM_ENABLED	Etkin
+Play.strings::PARAM_MIDI_MORE_INFO	Daha Fazla Bilgi
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Kaynak görüntü veriye dönüştürülemedi.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Parametre Ekle
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Lazy Lighting Link uygulamasında “Playback” ekranını açın ve iki aygıtın aynı Wi-Fi ağında olduğundan emin olun.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Kırpmada şekil ana hattını göster
+Play.strings::PLAY_VIDEO_APPLY_ALL	Tüm videolara uygula
+Play.strings::TV_SCANNER_MANUAL_ENTRY	IP adresi gir
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Projektörünüzü seçin
+Play.strings::PLAY_RECORD_START	Başlat
+Play.strings::PLAY_BALL_DROP_CIRCLE	Daire
+Play.strings::PLAY_SAVE_OVERWRITE	Üzerine Yaz
+Play.strings::TV_PLAYBACK_AVAILABLE	Oynatmaya hazır
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Düşük değerler işleme yükünü azaltır ve FPS düşüşlerini önleyebilir.
+Play.strings::PARAM_INFO_VALUE_BODY	Kaydırıcı parametrenin temel değerini belirler. Modülasyon kaynağı atanınca parametreyi kaynak otomatik kontrol eder; aralık kaydırıcısı başlangıç ve bitiş değerlerini belirler. Tepkiyi ters çevirmek için bir tutamacı diğerinin ötesine sürükleyin. Dar aralık hafif, geniş aralık belirgin hareket verir.
+Play.strings::SHADER_PARAM_CENTER_X	Merkez X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Sprey Fırçası
+Play.strings::SKETCH_STROKE_SMOOTHING	Çizgi Yumuşatma
+Play.strings::PLAY_DRAG_TO_DRAW	Çizmek için sürükleyin
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Kenar Genişliği
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Canlı çıkış istatistikleri için projektör veya harici ekran bağlayın.
+Play.strings::PLAY_MASK_NO_SHAPES	Maske veya Kesim kullanmak için bir eşleme şekli ekleyin.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	İlk efektinizi ekleyin
+Play.strings::PLAY_SAVE_OK	Tamam
+Play.strings::SKETCH_BRUSH_SPRAY	Sprey
+Play.strings::PARAM_PREVIEW_RESIZE	Önizlemeyi Boyutlandır
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Boyut
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Kullanılamıyor
+Play.strings::PLAY_EDIT_MAPPING	Eşlemeyi Düzenle
+Play.strings::TV_MANUAL_ENTRY	Elle
+Play.strings::PLAY_LOAD	Yükle
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Efektler
+Play.strings::TV_STOP_WIRELESS_CAST	Kablosuz yayını durdur
+Play.strings::SKETCH_UPDATED_JUST_NOW	Az önce
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Maskeli şekillerin örtüştüğü yerde Çift-Tek ortak alanı keser, Birleştir ise dolu bırakır.
+Play.strings::SHADER_PARAM_AMOUNT	Miktar
+Play.strings::PLAY_VISUAL_UNASSIGNED	Bir şekle bağlı değil
+Play.strings::FX_NAME_FISHEYE	Balıkgözü
+Play.strings::TV_COULD_NOT_CONNECT	Bağlanılamadı
+Play.strings::PLAY_HIDE	Gizle
+Play.strings::TV_CONNECT_MANUALLY	Elle bağlan
+Play.strings::TV_PLAYBACK_PICKER_TITLE	TV'ye gönder
+Play.strings::PLAY_VIDEO_PAUSE	Duraklat
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Art Işık Gücü
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viskozite
+Play.strings::PLAY_RESET_VISUAL	Görseli Sıfırla
+Play.strings::TV_MANUAL_IP_MESSAGE	Manuel Bağlantı altında gösterilen TV IP adresini girin.
+Play.strings::PLAY_UNHIDE_VISUAL	Görseli Göster
+Play.strings::TV_AIRPLAY_BODY	Denetim Merkezi'ni açın, Ekran Yansıtma'ya dokunun ve Apple TV'nizi veya AirPlay ekranınızı seçin. Lazy Lighting ekranı otomatik algılar ve projeksiyonu ona gönderir.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Geçerli kare Fotoğraflar’a kaydedildi.
+Play.strings::PLAY_PRESET_DELETE	Ön Ayarı Sil
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Kayıtlı Eşlemeler
+Play.strings::PLAY_FIRST_VISUAL_TITLE	İlk görselinizi ekleyin\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Bu projektör %@ desteklemiyor. Algılanan yenileme hızı: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Tekrar Dene
+Play.strings::PLAY_SCENE_TRANSITION	Geçiş
+Play.strings::PLAY_VISUAL_COVERED	Başka bir görselin arkasında
+Play.strings::PLAY_PERFORMANCE_MODE	Performans
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	İlk görselinizi eklemek için dokunun
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay gecikmeye ve düşük kaliteye neden olabilir. Mümkünse HDMI kullanın.
+Play.strings::PLAY_SCENE_COLOR	Sahne Rengi
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Bükülmüş Görünümü Göster
+Play.strings::FX_NAME_KALEIDOSCOPE	Kaleydoskop
+Play.strings::PLAY_SETTINGS_TITLE	Oynatma Ayarları
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Ayarla veya Efektler’de kaydırırken yalnızca görsel listesini gizler.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Oynatma kafasını klibin kenarından daha uzağa taşıyın.
+Play.strings::SKETCH_CLOSE_TITLE	Bu çizim kapatılsın mı?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Kaydet
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	%1$@ işleniyor %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Bir Katman Geri
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Projektörü beyazla aydınlatıp kamerayı açacağız. Ardından kare kare çizmeden önce fotoğrafın köşelerini hizalayabilirsiniz.
+Play.strings::SKETCH_DEVICE_PHOTO	Cihazdaki Fotoğraf
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Ses dosyası içe aktar
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Parıltı Gücü
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — atanmadı
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Sahne %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Dışa aktarılan videoyu kaydetmek için Ayarlar'dan Fotoğraflar erişimine izin verin.
+Play.strings::TV_HAVING_ISSUES	Projektörünüzü bulamıyor musunuz?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	TV'ye gönder
+Play.strings::PARAM_INFO_FACE_TITLE	Yüz Takibi
+Play.strings::PLAY_SCENES_INFO_BODY	Sahne, görsellerinizin tüm atama, efekt ve ayarlarını içeren bir anlık görüntüdür. Gösterinin her anı için bir sahne oluşturun (giriş, drop, ambiyans…) ve performans sırasında tek dokunuşla geçiş yapın; projeksiyon eşlemesi yerinde kalır. Değişiklikler her zaman etkin sahneye kaydedilir.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Atamak istediğiniz donanım kontrolünün CC numarasını girin.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Art Işık Sönümü
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Dışa aktarmadan önce en az bir sahne ekleyin.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Buradan Bölünemez
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Sahneleri müziğe göre sıralayın
+Play.strings::TV_RECOMMENDED_BADGE	Önerilen
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Yansıtılan alanı içteki dikdörtgenle hizalayın. Çevresindeki boşluk korunur.
+Play.strings::SKETCH_BRUSH_SIZE	Fırça boyutu
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Yerel Ağ Erişimi Kapalı
+Play.strings::PLAY_TRANSITION_DISSOLVE	Çapraz Geçiş
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gama
+Play.strings::PLAY_INVERSE_MASK	Ters Maske
+Play.strings::TV_PROJECTORS_SECTION	Kullanılabilir projektörler
+Play.strings::PLAY_TIMELINE_MUSIC	Müzik
+Play.strings::TV_MANUAL_SCAN_QR	QR kodu tara
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Kamera Seç
+Play.strings::PLAY_CUTOUT	Kesim
+Play.strings::PLAY_HIDE_ON_PAUSE	Duraklatınca Gizle
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	İçe Aktarılan Videoları Sessize Al
+Play.strings::PLAY_ABOUT_MASKS	Maskeler Hakkında
+Play.strings::PLAY_FADE	Solma
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Süreyi seçin, ardından kaydı başlatın
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Görsel sıfırlansın mı?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Bağlantı Kılavuzunu Aç
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Kenar Tonu
+Play.strings::TV_PAIR_INVALID_RESPONSE	TV geçersiz bir kimlik doğrulama yanıtı döndürdü.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Kaydırırken üst çubuğu ve görsel listesini görünür tutar.
+Play.strings::PLAY_NONE	Temizle
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Gönderilemedi
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Bir Katman İleri
+Play.strings::TV_CAST_REJECTED	TV bağlantıyı reddetti. Yeniden deneyin.
+Play.strings::PLAY_CROP_UNIFORM	Eşit
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Artık uygulamayı kapatabilirsiniz. Görsel TV'nizde oynamaya devam eder.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Elle Giriş
+Play.strings::PLAY_TUT_TAP_SHAPES	Görsel uygulamak için şekillere dokunun
+Play.strings::PARAM_INFO_FACE_BODY	Parametreyi kamera üzerinden başınızla kontrol edin: X ve Y yüzün konumunu, Döndürme eğimini izler. Önce Ses Tepkili menüsünde izlemeyi açın.
+Play.strings::PLAY_IMPORT_IMAGE	Görüntü İçe Aktar
+Play.strings::TV_CAST_BUFFER_SECTION	Yayın arabelleği
+Play.strings::PLAY_DELETE	Sil
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Fotoğraf Yüklenemedi
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Dışa aktarılan videoyu kaydetmek için Fotoğraflar erişimine izin verin.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Ayarla’da kaydırırken üst çubuğu ve görsel listesini gizler.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Yansıma Keskinliği
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Görseller: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Genel Ayarlar
+Play.strings::TV_PLAYBACK_SENDING	Gönderiliyor: %@…
+Play.strings::PLAY_REMOTE_VIDEO	Uzak video
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Parametreyi bir donanım düğmesi veya fader ile kontrol edin. MIDI’yi açıp Öğren’i seçin ve bir kontrolü hareket ettirin veya CC numarasını elle girin. Parametre atamaları o CC numarasını tüm MIDI kanallarında dinler. Kontrolcüleri Ses Tepkili menüsünde bağlayın.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Fotoğraf yüklenemedi. Şekil yeniden Daire olarak ayarlandı.
+Play.strings::PLAY_IMPORT_VIDEO	Video İçe Aktar
+Play.strings::PLAY_FULLSCREEN	Tam Ekran
+Play.strings::PARAM_INFO_AUDIO_BODY	Görseli mikrofonla müziğe tepki verir hâle getirin. Bas, Orta ve Tiz ayrı frekans bantlarını izler: Bas bas davuluyla, Tiz hi-hat ile titreşir. Ses Düzeyi genel şiddeti izler. Atamak için kaynağa dokunun, ardından aralıkla tepki gücünü ayarlayın. İpucu: Bası boyuta veya parlaklığa atamak klasik ritim darbesi verir.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Seçilen TV artık kullanılamıyor.
+Play.strings::PLAY_SEND_TO_BACK	En Arkaya Gönder
+Play.strings::PLAY_VIDEO_PLAY	Oynat
+Play.strings::PARAM_MIDI_ASSIGN	Ata
+Play.strings::PLAY_SOLID_COLOR_MASK	Düz Renk Maskesi
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Fotoğraflar erişimi gerekli
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Şekiller: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Canlı yayına geç
+Play.strings::SHADER_PARAM_SLICES	Dilimler
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Gövde %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Türbülans
+Play.strings::PLAY_TAP_TO_ADD_FX	Efekt eklemek için dokunun
+Play.strings::TV_CAST_BUSY	Başka bir cihaz zaten bu TV'ye yayın yapıyor. O yayını durdurup yeniden deneyin.
+Play.strings::SKETCH_REGION_INSIDE	Şekillerin İçinde
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Yükleme hazırlanamadı.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Maske, görseli yalnızca seçili şekillerin içinde gösterir. Kesim, seçili şekilleri görselden çıkarır.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Kare %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Değer ve Aralık
+Play.strings::PLAY_RECORD_CLOSE	Kapat
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Geçerli kare kaydedilemedi.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Döngü hızı
+Play.strings::PLAY_LEARN_MORE	Daha Fazla Bilgi
+Play.strings::PLAY_SAVE_UPDATED_DATE	Güncellendi 
+Play.strings::PARAM_INFO_HAND_TITLE	El Takibi
+Play.strings::PLAY_BALL_DROP_GRAVITY	Yerçekimi
+Play.strings::PLAY_REORDER_INPUT	Girişleri Yeniden Sırala
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Zaten Var
+Play.strings::PLAY_SAVE_SAVED	Kaydedildi
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Ses ekleniyor...
+Play.strings::PLAY_VISUAL_HIDDEN	Görsel gizli
+Play.strings::SHADER_PARAM_CENTER_Y	Merkez Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Görsel yüklenemedi
+Play.strings::PLAY_EDIT_CROP	Kırpmayı Düzenle
+Play.strings::PLAY_VISUALS_SEE_ALL	Tümünü gör
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Efektler ve Kırpma
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Nota %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Sekme
+Play.strings::PLAY_FIRST_EFFECT_BODY	Efektler görselinizin üzerine eklenir.\nKaleydoskop veya Döşeme’yi deneyin.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Telefonu projektör merceğine olabildiğince yakın tutun.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Yön
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Doğrudan sonraki sahneye geç
+Play.strings::TV_CONNECTING	Bağlanıyor…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Oynat başlığında küçük bir canlı FPS sayacı gösterir.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Projektörü üzerinden çizmek istediğiniz yüzeye yöneltin.
+Play.strings::PLAY_ABOUT_EFFECTS	Efektler Hakkında
+Play.strings::PLAY_SAVE_UPDATED	Güncellendi
+Play.strings::TV_PAIR_PIN_TITLE	TV PIN'ini girin
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Döndürme
+Play.strings::PARAM_INFO_MOD_BODY	LFO’lar giriş gerektirmeden parametreyi tekrarlanan bir dalgayla artırıp azaltır. Eşzamanlı LFO’lar genel BPM’i izler. Zarflar her tetiklemede bir kez yükselip alçalır. Her türden dört tane vardır; hız ve biçimi Ses Tepkili menüsünde ayarlayın. Bir LFO birden fazla parametreyi aynı anda kontrol edebilir.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Çözünürlük
+Play.strings::TV_AIRPLAY_NOTE	AirPlay, Lazy Lighting Link'e göre daha fazla gecikmeye sahiptir. Canlı performanslar için Lazy Lighting Link'i öneririz.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Ekran Yansıtma'ya dokunun
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Orta boy arabellek. Yerel ağda yayın için uygun bir varsayılan ayar.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Damla Gücü
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Kaydırırken
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Çerçeveyi eşleştirin.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Görsel yalnızca seçili şekiller üzerinde görünür.
+Play.strings::PLAY_PLAYBACK_REPEAT	Tekrarla
+Play.strings::PLAY_SAVE_FAILED	Kaydedilemedi
+Play.strings::PLAY_SCENE_OPEN	Aç
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Sığdır’da en son seçilen dikdörtgen dışındaki şekli gösterir.
+Play.strings::SKETCH_REGION_INVERSE	Ters
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Küçük arabellek. En düşük gecikme için kararlı Wi-Fi gerekir.
+Play.strings::PLAY_DELETE_NAME_FORMAT	“%@” silinsin mi?
+Play.strings::SKETCH_REGION_EVERYWHERE	Her Yerde
+Play.strings::PLAY_PLAYBACK_ONCE	Bir Kez
+Play.strings::TV_READ_CONNECTION_GUIDE	Bağlantı rehberini oku
+Play.strings::PARAM_INFO_MOD_TITLE	LFO ve Zarf
+Play.strings::Adjust audio to new scene length	Sesi yeni sahne süresine uyarla
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Ters katman sırası
+Play.strings::SKETCH_NAME_PLACEHOLDER	Çizim Adı
+Play.strings::PLAY_CUTOUT_APPLIED	Kesim uygulandı
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Elle eklenen projektör
+Play.strings::PLAY_FX_POST_CROP	Kırpma Sonrası
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Ayarlar’ı Aç
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Oynat’a aktardığınız videoların sesini kapatır.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Sahneler arasında siyaha geçiş yap
+Play.strings::PLAY_VIDEO_RESTART	Yeniden Başlat
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Tüm ön ayarlar geri yüklensin mi?
+Play.strings::SKETCH_DELETE_MESSAGE	Tüm kareleri kaldırılacak. Bu işlem geri alınamaz.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Henüz derinlik yok. Eşleme'de Seçenekler ile ekleyin.
+Play.strings::SKETCH_SMOOTH_STROKES	Yumuşat
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Bu, geçerli eşlemenin yerini alır.
+Play.strings::TV_SCANNER_CONNECTING	Bağlanıyor…
+Play.strings::PLAY_SCENES_INFO_TITLE	Sahneler
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Kayıtlı Eşleme Yok
+Play.strings::SKETCH_RENAME_TITLE	Çizimi Yeniden Adlandır
+Play.strings::PLAY_REPLACE_VISUAL	Görseli Değiştir
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	TV uygulamasındaki “Manual Connection” altında gösterilen IP adresini girin.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Projektörün canlı işlemesini kontrol eder. Yüksek ayarlar daha fazla güç tüketebilir.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Yumuşat
+Play.strings::PLAY_BALL_DROP_RESET	Sıfırla
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Çiz
+Play.strings::PLAY_PRESET_UPDATE	Ön Ayarı Güncelle
+Play.strings::TV_CONNECT_WITH_CABLE	Kabloyla bağlan
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Zarf %1$d
+Play.strings::PARAM_INFO_SET_UP	Takibi Ayarla
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Kaydırma
+Play.strings::PLAY_PLAYBACK_LOOP	Döngü
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Düzenleyici
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Ana Sönüm
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Yok
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Başka bir görselin arkasında gizli — öne almak için dokunun
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Çizim %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Dengeli
+Play.strings::PLAY_HIDE_VISUAL	Görseli Gizle
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Tüm Ön Ayarları Geri Yükle
+Play.strings::TV_CAST_SEARCHING_DETAIL	Projektörde “Live Cast” sekmesinin açık ve aynı Wi-Fi ağına bağlı olduğundan emin olun.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Kamera kullanılamıyor
+Play.strings::FX_NAME_BLUR	Bulanıklık
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Görüntü Yükle
+Play.strings::PLAY_ADD_SHAPES_HINT	Şekil ekle
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Eşlemeyi Kaydet
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Oynatma, yeniden başlatma ve döndürmeyi birlikte kontrol edin.
+Play.strings::SHADER_PARAM_BLUR	Bulanıklık
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — süre doldu
+Play.strings::TV_PAIR_PIN_MESSAGE	TV'de gösterilen dört haneli PIN'i girin.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	“TV'ye gönder”, Android TV veya Google TV destekli bir projektördeki Lazy Lighting Link uygulamasıyla Wi-Fi üzerinden çalışır. Ya da “İndir”e dokunun, videoyu bir USB belleğe kopyalayın ve doğrudan projektörünüzden oynatın.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	geçerli projektör
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Müzik analiz ediliyor...
+Play.strings::PLAY_TIMELINE_SPLIT	Böl
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Ücretsiz
+Play.strings::PLAY_VIDEO_MUTE	Sesi Kapat
+Play.strings::PARAM_MIDI_CC_PROMPT	0 ile 127 arasında bir CC numarası girin.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Fotoğrafı çekin, görüntüyü hizalayın ve üzerine animasyon kareleri çizin.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 şekil
+Play.strings::SKETCH_BRUSH_MARKER	Keçeli Kalem
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Canlı Video Girişi
+Play.strings::PLAY_SHOW_PROJECT_NAME	Proje adını göster
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Görünüm
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Temizle
+Play.strings::SKETCH_DELETE_TITLE	Bu çizim silinsin mi?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	CANLI VİDEO
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Bir Ad Seçin
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Zaman çizelgesi
+Play.strings::PARAM_INFO_HAND_BODY	Parametreyi kamera üzerinden elinizle kontrol edin: X ve Y elin konumunu, Döndürme açısını, Mesafe ne kadar yakın olduğunu izler. Önce Ses Tepkili menüsünde izlemeyi açın.
+Play.strings::PLAY_TIMELINE_FLATTEN	Düzleştir
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Kaydırırken Çubukları Gizle
+Play.strings::FX_NAME_COLOR_CYCLE	Renk Döngüsü
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Önce kırpma yapılır, ardından efektler yalnızca kırpılan bölüme uygulanır; bu yüzden efekt kırpmanın içinde kalır.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Akış hızı
+Play.strings::PLAY_SCENES_INFO_WATCH	Eğitimi İzle
+Play.strings::PLAY_VIDEO_SCOPE	Kapsam
+Play.strings::TV_PAIR_BUSY	TV meşgul. TV'deki “Home” veya “Live Cast” ekranına dönüp yeniden deneyin.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Geçerli BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Mini harita küçük resimleri
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Görsel Listesini Gizle
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Fotoğraflar'a kaydedildi
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Görsel yüzeyi doldurur; seçili şekiller kesilip çıkarılır ve karanlık kalır.
+Play.strings::SHADER_PARAM_TILES	Döşeme Sayısı
+Play.strings::PLAY_EXPORT_FINISHING	Video tamamlanıyor...
+Play.strings::TV_OPEN_AIRPLAY	AirPlay'i aç
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Zaman çizelgesi karesi yakalanamadı.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Yeni katmanlar listelerin sonu yerine solunda veya üstünde görünür.
+Play.strings::PLAY_SAVE_SAVE_COPY	Kopya Olarak Kaydet
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 parametre
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Kullanılabilir TV uygulamaları
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Ön Ayar %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	TV'ye ulaşılamadı. TV uygulamasını açık tut, her iki cihazı da aynı Wi-Fi ağına bağla ve Ayarlar'dan Lazy Lighting için Yerel Ağ erişimine izin ver. Misafir Wi-Fi ağı veya VPN bağlantıyı engelleyebilir.
+Play.strings::TV_SCANNER_INSTRUCTION	TV'nizdeki QR kodunu tarayın
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Kalem Fırçası
+Play.strings::TV_AIRPLAY_TITLE	AirPlay ile bağlan
+Play.strings::PLAY_ENABLE	Etkinleştir
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Şerit Fırçası
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Birleştir
+Play.strings::PLAY_UNHIDE	Göster
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Siyah Beyaz
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Mevcut “%@” kaydının üzerine yazılsın mı?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Keçeli Kalem Fırçası
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Ekran yansıtma düğmesini bulun
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Elle bağlantı
+Play.strings::TV_SWITCH_TO_PLAYBACK	Oynatma moduna geç
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d sn
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Bir video indirilemedi. Bağlantınızı kontrol edin.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	PNG görüntüsü oluşturulamadı
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	“%@” zaten var
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Yansıma Gücü
+Play.strings::SKETCH_CAPTURE_INTRO	Projeksiyonun fotoğrafını çekip doğrudan üzerine animasyon çizin.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Sonraki görsel
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Bu görsele ait tüm kayıtlı ön ayarları kaldırır ve Ön Ayar A’ya döner.
+Play.strings::PLAY_SHOW_FPS	FPS Göster
+Play.strings::PLAY_VISUALS	Görseller
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Fotoğrafı projektöre olabildiğince yakın bir noktadan çekin.
+Play.strings::PLAY_ADD_FX	Efekt Ekle
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Kaydedilemedi
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Efektler
+Play.strings::SKETCH_BRUSH_GLOW	Parıltı
+Play.strings::PLAY_MASK	Maske
+Play.strings::TV_SEARCHING	Lazy Lighting Link aranıyor…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Sahnelerinizi videoya dönüştürün
+Play.strings::PLAY_VIDEO_VOLUME	Ses Düzeyi
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Video dışa aktarma başlatılamadı.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	İtme Gücü
+Play.strings::SKETCH_PROJECTOR_PHOTO	Projektördeki Fotoğraf
+Play.strings::PLAY_PLAYBACK_STRAIGHT	İleri
+Play.strings::SKETCH_ERASER_SIZE	Silgi Boyutu
+Play.strings::PLAY_PERFORMANCE_EMPTY	Kontrol için bir görsel ekleyin
+Play.strings::PLAY_DELETE_FAILED	Silinemedi
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Önceki görsel
+Play.strings::PLAY_ADD_TO_TIMELINE	Zaman Çizelgesine Ekle
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Aydınlanan alanın tamamını fotoğraf alanına dahil edin.
+Play.strings::PARAM_OUTPUT_RANGE	Çıkış Aralığı
+Play.strings::PLAY_MASK_APPLIED	Maske uygulandı
+Play.strings::PLAY_FIRST_VISUAL_BODY	Görseller eşlenen şekillerin içinde oynar. Bir shader, video veya görüntüyle başlayın.
+Play.strings::TV_CAST_PROFILE_LIVE	Canlı
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projektör Bağlı Değil
+Play.strings::PLAY_REORDER	Yeniden Sırala
+Play.strings::PLAY_VIDEO_UNMUTE	Sesi Aç
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Dolgu Fırçası
+Play.strings::SKETCH_CLOSE_MESSAGE	Çalışmanız kapanacak ve gösteriye eklenmeyecek. Önce kaydetmek istiyorsanız Bitti’ye dokunun.
+Play.strings::PLAY_CROP_ASPECT	Oran
+Play.strings::PLAY_SELECT_INPUT	Görsel Seç
+Play.strings::PLAY_PLAYBACK_PING_PONG	İleri-Geri
+Play.strings::FX_NAME_TILE	Döşeme
+Play.strings::PLAY_SAVE_NEXT	İleri
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Ton döngüsü
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Parametreler: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	TV yüklemeyi reddetti (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Mevcut görseliniz oynamaya devam ediyor. Sonraki görseli yeniden seçmeyi deneyin.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Basit Dışa Aktarma
+Play.strings::SKETCH_DRAFT_SAVED	Taslak Kaydedildi
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Fotoğraflar erişimi izinsiz: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Fotoğraf yüklenemedi. Önceki görüntünüz korundu.
+Play.strings::PLAY_FILL	Arka Plan
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Yayılma
+Play.strings::TV_UPLOAD_NO_RESPONSE	TV yanıt vermedi.
+Play.strings::SKETCH_BRUSH_PEN	Kalem
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 görsel
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Video dışa aktarma başarısız oldu.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Projektör %@ olarak algılandı, bu nedenle %@ çıkışı kullanılamıyor.
+Play.strings::PLAY_LOAD_NAME_FORMAT	“%@” yüklensin mi?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Sese Tepki
+Play.strings::PLAY_SEND_TO_FRONT	En Öne Getir
+Play.strings::TV_PLAYBACK_SENT	TV'ye gönderildi
+Play.strings::PLAY_VIDEO_ROTATE	90° Döndür
+Play.strings::PLAY_TROUBLESHOOT	Sorun Giderme
+Play.strings::PLAY_BALL_DROP_IMAGE	Görüntü
+Play.strings::SKETCH_ANIMATION_STYLE	Animasyon Stili
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Üst üste gelen şekille maskelendiğinde görsel yalnızca kesişimde görünür.
+Play.strings::PLAY_VIDEO_AUDIO	Ses
+Play.strings::SKETCH_ANIMATIONS_BODY	Kare kare animasyon oluşturup döngü hâlinde yansıtın. Eşlenen şekillerin içine veya dışına çizmek için Şekiller’i kullanın.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Efektler önce görselin tamamına uygulanır, ardından kırpma sizin bölümünüzü keser; bu yüzden efekt kırpma kenarlarında kesilebilir.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projektör Bağlandı
+Play.strings::PLAY_TIMELINE	Zaman çizelgesi
+Play.strings::SKETCH_ALIGN	Hizala
+Play.strings::PLAY_VIDEO_PLAYBACK	Oynatma
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Sağ üst köşeden aşağı kaydırın
+Play.strings::TV_MANUAL_ENTER_CODE	IP adresi gir
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	%1$@ işlemeye hazır
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Görsel bulunamadı
+Play.strings::PLAY_SCENES_TITLE	Sahneler
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Dışa aktarma ekranından yeniden deneyin.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Yeni Görselleri Otomatik Ata
+Play.strings::About Effects	Efektler Hakkında
+Play.strings::PARAM_ASSIGNED_BADGE	Atandı
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simülasyon
+Play.strings::PLAY_ADD_SCENE	Sahne Ekle
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Parıltı Fırçası
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f sn
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Görsel ara
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Oynatma kafasını bölümün kenarından daha uzağa taşıyın.
+Play.strings::PLAY_TUT_SCENES_HERE	Sahnelerinize buradan erişin
+Play.strings::FX_NAME_INVERT	Renkleri Ters Çevir
+Play.strings::PLAY_MASK_INFO_TITLE	Maskeler ve Kesimler
+Play.strings::PLAY_SEND_FORWARD	Bir Katman İleri
+Play.strings::SKETCH_ANIMATIONS_TITLE	Çizim Animasyonları
+Play.strings::SKETCH_ERROR_TITLE	Çizim Hatası
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ hazır
+Play.strings::PLAY_BALL_DROP_SPACE	Uzay
+Play.strings::PLAY_INPUT_CROP_LOCATION	Giriş Kırpma Konumu
+Play.strings::SKETCH_BRUSH_RIBBON	Şerit
+Play.strings::TV_LAZY_LINK_BODY	Projektörünüzde veya TV'nizde Lazy Lighting TV uygulamasını açın, ardından aygıtı aşağıdaki listeden seçin. İki aygıt da aynı Wi-Fi ağında olmalıdır.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Çok fazla eşleştirme denemesi yapıldı. Biraz bekleyip yeniden deneyin.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Eskiz kamerası ekranından yeniden açabilirsiniz; hizalama adımından başlar.
+Play.strings::PLAY_EXPORT_TIMELINE	Zaman Çizelgesini Dışa Aktar
+Play.strings::TV_LAZY_LINK_SUBTITLE	Uygulamayı Android TV veya Google TV destekli projektörünüze indirin.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Bir Katman Geri
+Settings.strings::SETTINGS_REMOTE_VIDEO	Uzak Video Kaynağı Olarak Kullan
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Önbellek Temizlendi
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Mesaj
+Settings.strings::SETTINGS_GUIDE	Kılavuz
+Settings.strings::DOWNLOAD_VISUALS_ALL	Tümünü İndir
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Boyutlar yaklaşık video dosyası boyutlarıdır. İndirilen döngüler uygulama açıkken kullanılabilir kalır; depolama alanı azaldığında iOS bunları daha sonra kaldırabilir.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d görsel · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	İndirme durduruldu. Tamamlanan görseller kullanıma hazır.
+Settings.strings::SETTINGS_FAQ	Sık Sorulan Sorular
+Settings.strings::SETTINGS_VERSION_FORMAT	Sürüm %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Açık
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	İndirme gerekli
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Geri Bildirim Gönder
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Lazy Lighting Pro aboneliği etkin
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Bu videolar, bir sonraki kullanımınızda yeniden indirilir.
+Settings.strings::DOWNLOAD_VISUALS	Görselleri İndir
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Lazy Lighting Pro aboneliği etkin
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Video İndirme Önbelleği
+Settings.strings::SETTINGS_CONTACT_US	Bize Ulaşın
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	İndirilecek: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Uygulama dili
+Settings.strings::SETTINGS_APPEARANCE	Görünüm
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	%d görsel indirilemedi. Yeniden denemek için bir kategoriye dokunun.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Görseller indiriliyor…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Seçilen tüm görseller indirildi.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	İndirildi
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Shader, çizim ve derinlik görselleri zaten dahil. Video döngülerini kategoriye göre ya da hepsini birden indirin.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	E-posta (isteğe bağlı)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Satın Alımları Geri Yükle
+Settings.strings::SETTINGS_TITLE	Ayarlar
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	İndirilen VJ döngüleri silinir. Kayıtlı projeler ve içe aktarılan videolar etkilenmez.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	İndirilen Videolar Silinsin mi?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Koyu
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Hesaplanıyor…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Aylık ödemeyi mi tercih edersin?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Bu görsel için Pro gerekir
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	7 Gün Ücretsiz
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7 gün ücretsiz. Deneme bitene kadar ücret alınmaz.
+Subscription.strings::SPECIAL_OFFER_TITLE	30 günlük Lazy Lighting Pro’nun kilidini aç
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	7 gün sonra
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Tüm Görselleri Aç
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	1 hafta ücretsiz başla
+Subscription.strings::SETUP_OFFER_START	30 gün ücretsiz başla
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Filigranı kaldır
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Yıllık %@ olarak yenilenir. İstediğin zaman iptal et.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	5 gün sonra
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Deneme süren 2 gün içinde bitecek.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Devam Et
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Filigran yok · Sınırsız proje · Tüm görseller
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Abone olmak için dokunun
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Tek seferlik satın alma
+Subscription.strings::SUBSCRIPTION_YEAR	Yıl
+Subscription.strings::SPECIAL_OFFER_CTA	Ücretsiz 30 günümü başlat
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Bunun yerine Lazy Lighting Pro’yu %@ karşılığında al. İstediğin zaman iptal et.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Video dışa aktarmak için Pro gerekir
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Ücretsiz Deneme
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	İptal edene kadar her yıl %@ tahsil edilir.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Aylık faturalandırılır, istediğin zaman iptal et
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Şimdi abone ol
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	İlk 7 gün ücretsiz, sonrasında %1$@ (%2$@/ay)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 gün ücretsiz
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	İlk 7 gün ücretsiz, sonra %@/ay
+Subscription.strings::SURVEY_REVIEW_01	Bu uygulama harika çalışıyor. FX, her yüzeyi hayal gücünüz için anında bir oyun alanına dönüştürüyor.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Sese tepki
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Tam erişimin kilidini aç, projeleri kaydet, filigranı kaldır
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Akıllı şekiller için Pro gerekir
+Subscription.strings::SURVEY_REVIEW_02	Bu uygulama çok eğlenceli ve kolay kullanılıyor, özellikle projeksiyon eşlemeye yeni başlıyorsanız. Kesinlikle öneririm!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Filigranı kaldırın, projenizi kaydedin ve tüm Pro özelliklerine erişin.
+Subscription.strings::SETUP_OFFER_BODY	30 gün ücretsiz başlayın; premium görsellere, Pro araçlarına ve sınırsız yaratıcı oturumlara erişin.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Tam uygulama erişiminin kilidini açar
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	En avantajlı
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Saydam görüntüler için Pro gerekir
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Sese tepki için Pro gerekir
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Tüm görseller, özel mapping’ler, kaydetme ve dışa aktarma. Filigran yok.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	7 gün dene
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Satın Alma
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Ömür boyu erişimi aç
+Subscription.strings::SURVEY_REVIEW_03	Tatil/özel gün süslemeleri için oturma odamda ışık tasarlamakta kullanıyorum. Kurulumu kolay ve kullanması çok eğlenceli. Çocuklarım ve ben bayıldık!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Planları Gör
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Abone Ol
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Projeni kaydet
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Ücretsiz
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Özel projeksiyon eşlemeleri oluştur
+Subscription.strings::SPECIAL_OFFER_DECLINE	Hayır, teşekkürler
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	7 günlük ücretsiz denemenin ardından iptal etmediğin sürece her ay %@ tahsil edilir.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Canlı kamera için Pro gerekir
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Filigranı kaldırmak için Pro gerekir
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Pro'ya yükselt
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Bu hazır ayar bir Pro özelliğidir
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Ücretsiz Dene
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Her yüzeyi bir gösteriye dönüştür
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	%@ karşılığında dene
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Her köşeyi küpün üzerine sürükle · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Tüm Pro özelliklerine erişin
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	7 günlük ücretsiz denemenin ardından iptal etmediğin sürece her yıl %@ tahsil edilir.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/yıl
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Eşlemeleri kaydet
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Lazy Lighting Pro’yu aç
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	%%%lld tasarruf
+Subscription.strings::SURVEY_REVIEW_04	DJ’seniz ya da evde projektör ve iPad’inizle eğlenip denemeler yapmak istiyorsanız, aradığınız şey bu!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/ay
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Aylık planı seç
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Projeksiyon eşlemeleri oluştur
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Tek Sefer
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 gün ücretsiz
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Özel teklifinin kilidini açmak için küpü eşle
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	%@ tutarında tek ödeme — sonsuza dek senin.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modülasyon için Pro gerekir
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Deneme sürenin bitmek üzere olduğunu sana hatırlatacağız.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	%48 tasarruf
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Deneme bitmeden istediğin zaman iptal et
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Görüntü içe aktarmak için Pro gerekir
+Subscription.strings::SURVEY_REVIEW_05	Projeksiyon eşleme için kolay bir yol arıyordum. iPad’den çalışıp AirPlay ile projektöre aktarabilmek harika!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	İlk 7 gün ücretsiz
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Bugün Lazy Lighting Pro’ya katılın
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Video ve görsel yükle
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Hayır, teşekkürler
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	İstediğin zaman iptal et.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Projektör çıkışı
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Ücretsiz denemeni başlat
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Lazy Lighting Pro’yu aç
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Yerleşik görseller
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	İlk 7 gün ücretsiz, ardından %@. İstediğin zaman iptal et.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Filigranları Kaldır
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Taşınabilir projektörüm ve iPad’imle dışarıdayken bile harika efektler yapabilmeyi seviyorum!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Haftalık
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	App Store ayarlarından istediğin zaman iptal edebilirsin.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Pro'ya geç
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/ay
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Yıllık
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Canlı video girişi için Pro gerekir
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Eşleme arka planı için Pro gerekir
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Senin için seçilen Pro özellikleri
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Görüntü şekilleri için Pro gerekir
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Bu efekt için Pro gerekir
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Projeleri Lazy Lighting Pro ile kaydet ve yükle
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	İptal edene kadar her ay %@ tahsil edilir.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Ücret alınır; öncesinde istediğin zaman iptal edebilirsin.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Eşlendi!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Kaydet ve Dışa Aktar
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Planınızı seçin
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Projeyi dışa aktar
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Canlı video girişi
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Sınırsız proje için Pro gerekir
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Video içe aktarmak için Pro gerekir
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Ücretsiz denemeyi başlat
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Bu şablonu uygulamaya tam erişimle kullanın
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Tüm planları gör
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Aylık %@ olarak yenilenir. İstediğin zaman iptal et.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Ömür Boyu
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Ardından ayda %@ olarak devam eder. İstediğiniz zaman iptal edin.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Deneme süren bitmeden 2 gün önce sana hatırlatırız
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	1 hafta ücretsiz başla
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Tek seferlik teklif
+Subscription.strings::SUBSCRIPTION_LETS_GO	Hadi başlayalım
+Subscription.strings::SETUP_OFFER_SKIP	Bu teklifi atla
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Filigranı kaldır
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Aylık
+Subscription.strings::SUBSCRIPTION_MONTH	Ay
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Yıllık faturalandırılır, sadece %@/ay
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Bugün
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Her yüzeyi yaratıcı bir tuvale dönüştür.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Eğitimler
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Orta Düzey
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Şu anda projektöründe gösteriliyor.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Biraz denedim. Yalnızca temelleri biliyorum.
+Survey.strings::SURVEY_TARGET_HOUSE	Evimin dış cephesi
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Hemen oluşturmaya başlayabilirsin.
+Survey.strings::SURVEY_WISH_LOOKING	Sadece göz atıyorum
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Hazır olduğunda bir projektör ekle
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Video dışa aktarma
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Eşleme arka planı
+Survey.strings::SURVEY_BEFORE_LABEL	Önce
+Survey.strings::SURVEY_TIME_TITLE	Çoğu kişi ilk projeksiyon eşlemesini 3 dakikadan kısa sürede oluşturuyor
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Sadece denemek istiyorum
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Hazır projeler
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Lazy Lighting kullanan %@+ kişiye katıl
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	İstediğin kadar proje kaydet
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Bu adımı atlayabilirsiniz
+Survey.strings::SURVEY_WISH_MUSIC	Müzikle senkronize görseller
+Survey.strings::SURVEY_TASTE_NEON	Neon ışıklar
+Survey.strings::SURVEY_FAVORITES_TITLE	Beğendiğin mapping'leri seç
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Canlı kamera görüntüsü yansıt
+Survey.strings::SURVEY_TASTE_OPTICAL	Siyah beyaz illüzyon
+Survey.strings::SURVEY_WISH_PROJECTS	Birden fazla proje
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Projeksiyon eşlemeyi ilk kez deniyorum.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Evdeki Nesneler
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Henüz Emin Değilim
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Şovunu paylaşmak için video olarak kaydet
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Dış Mekân Yüzeyleri
+Survey.strings::SURVEY_GENDER_MALE	Erkek
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Filigran yok
+Survey.strings::SURVEY_USE_CASE_HOME	Ev ve özel gün dekorasyonu
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Referans kodu
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Evet, görüyorum
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Evler, hediyeler ve daha fazlası için tasarımlarla başla
+Survey.strings::SURVEY_PROJECTOR_TITLE	Projektörün var mı?
+Survey.strings::SURVEY_TIME_BODY	Deneyim gerekmez.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Projektöründe göremiyor musun?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Uzman
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Tüm animasyonlu görseller ve video döngüleri
+Survey.strings::SURVEY_WISH_HOLIDAY	Özel gün temalı görseller
+Survey.strings::SURVEY_PICKS_BODY	Lazy Lighting’i nasıl kullanmak istediğine uygun Pro araçları.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Yoksa sorun değil; doğrudan iPad'inde başlayabilirsin.
+Survey.strings::SURVEY_PHONE_POINT_TV	AirPlay ile TV’de göster
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Sorun değil! Daha sonra kurabiliriz.
+Survey.strings::SURVEY_TARGET_WALL	Bir duvar ya da oda
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Bir şeklin köşelerini sürükleyerek her nesneye uydur
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Canlı kamera
+Survey.strings::SURVEY_CORNER_CANT_SEE	Projektörümde göremiyorum
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Devam etmek için cihazına bak
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Topluluk
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Ne tür içerikler ilginizi çeker?
+Survey.strings::SURVEY_REFERRAL_TITLE	Bizi nereden duydunuz?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Deneyimim Yok
+Survey.strings::SURVEY_REFERRAL_OTHER	Diğer
+Survey.strings::SURVEY_PICKS_TITLE	Sana özel seçtik
+Survey.strings::SURVEY_WISHES_TITLE	Harika!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Her görselin üzerine parıltı, renk ve hareket ekle
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Arkadaşlar veya Aile
+Survey.strings::SURVEY_PICKS_BASED_ON	Şunlar için:
+Survey.strings::SURVEY_GENDER_TITLE	Cinsiyetiniz nedir?
+Survey.strings::SURVEY_TARGET_OBJECT	Kutu ya da heykel gibi bir nesne
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Filigran yok
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Başlangıç
+Survey.strings::SURVEY_TASTE_ORGANIC	Yumuşak ve organik
+Survey.strings::SURVEY_PHONE_BODY	Her şey önce bu ekranda çalışır.
+Survey.strings::SURVEY_CONTENT_GEAR	Ekipman Önerileri
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Hazır olduğunda bir projektör bağla
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Bir dakikada bağlamana yardım edeceğiz
+Survey.strings::SURVEY_CORNER_DONE	Mükemmel! İşte projeksiyon eşleme bu.
+Survey.strings::SURVEY_TASTE_PATTERN	Renkli şekiller
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Sorun değil!
+Survey.strings::SURVEY_ANALYZING_TITLE	Deneyimin kişiselleştiriliyor
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Evet, dolabın en arkasında duran o eski projektör bile.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Sınırsız proje
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Gönder
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Kadın
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Görseller müziğinin ritmiyle titreşir ve hareket eder
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI kontrolü
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Sese tepki
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Lazy Lighting ile her alanı bir ışık şovuna dönüştür
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Kaç yaşındasınız?
+Survey.strings::SURVEY_CORNER_BODY	Sürüklerken projektöre bak.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Tüm görselleri önizle ve yalnızca telefonunla eksiksiz eşlemeler oluştur
+Survey.strings::SURVEY_FEATURES_TITLE	Her şeyi bir ışık şovuna dönüştür
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	App Store'da %@ puan
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Sosyal Medya Canlı Yayınları
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Projeksiyon eşlemede zaten profesyonelim.
+Survey.strings::SURVEY_PROJECTOR_NO	Henüz yok
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Bu, gelecek güncellemeler için özellik geliştirmemize yardımcı olur.
+Survey.strings::SURVEY_USE_CASE_PARTY	Parti veriyorum
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Nelerin üzerine yansıtmayı planlıyorsunuz?
+Survey.strings::SURVEY_VISUALS_BODY	Her duvar, her nesne ve her mevsim için bir şey var.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Projeksiyon eşleme deneyiminiz ne düzeyde?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Tüm görselleri önizle ve yalnızca iPad'inle eksiksiz eşlemeler oluştur
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	İçini animasyonlu görsellerle, videolarla ya da kendi fotoğraflarınla doldur
+Survey.strings::SURVEY_TASTE_PICK_TITLE	En çok hangi görseli beğendin?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Müzikli VJ Performansları
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Akıllı şekiller
+Survey.strings::SURVEY_AGE_UNDER_18	18 yaş altı
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Yanıtların analiz ediliyor
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Hayır, görmüyorum
+Survey.strings::SURVEY_TARGET_TITLE	İlk olarak neyi aydınlatırdın?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Şimdi telefonunda oluşturmaya başla
+Survey.strings::SURVEY_VISUALS_TITLE	100'den fazla görsel arasından seç ya da kendininkini oluştur
+Survey.strings::SURVEY_PHONE_TITLE	Henüz projektörün yok mu? Telefonunda başla
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting ışığı gerçek nesnelere yansıtır; bir hediye kutusundan tüm evine kadar.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Hemen üretmeye başla, projektörünü sonra bağla
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Gerçek projeler yaptım ama hâlâ öğreniyorum.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Herhangi bir projektörü kullanabilirsin
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Görseller alanına göre eşleştiriliyor
+Survey.strings::SURVEY_GENDER_OTHER	Diğer
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Eşlemeni burada tasarla ve önizle
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Referans kodunu girin\n(isteğe bağlı)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Tüm efektler
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Projektöründe Lazy Lighting logosunu görüyor musun?
+Survey.strings::SURVEY_WISHES_BODY	Hangi özellikleri kullanmak istersin?
+Survey.strings::SURVEY_CORNER_TITLE	Projektör görüntüsünü doldurmak için köşeyi sürükle
+Survey.strings::SURVEY_AFTER_LABEL	Sonra
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Kendi görsellerimi ve videolarımı kullanmak
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Projektörde temiz görüntü
+Survey.strings::SURVEY_FAVORITES_BODY	Bu, deneyimini kişiselleştirmemize yardımcı olacak.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Şovunu bir MIDI kontrolcüsüyle canlı yönet
+Survey.strings::SURVEY_PROJECTOR_YES	Evet, var
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Müziğinin ritmiyle hareket etmesini sağla
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Hazır Şablonlar
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Tüm görseller
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Senin için fikirler seçiliyor
+Survey.strings::SURVEY_PROJECTOR_BODY	Yoksa sorun değil; doğrudan telefonunda başlayabilirsin.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Eşlemeni mekânının fotoğrafı üzerinde planla
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Profesyonel Enstalasyonlar
+Survey.strings::SURVEY_USE_CASE_SHOWS	Gösteriler, etkinlikler ve enstalasyonlar
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Fotoğraf çek ve nesneni şekil olarak kes
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Üreteç
+UI.strings::General	Genel
+UI.strings::Static	Sabit
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Çapraz Tarama
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Nesneler aranıyor…
+UI.strings::Listening for MIDI	MIDI bekleniyor
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Kırık Mozaik
+UI.strings::Fill Color	Dolgu rengi
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Prizma cam
+UI.strings::Color Drift	Renk kayması
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Spektral bir tarama, keskin derinlik konturlarını aydınlatır.
+UI.strings::Settings	Ayarlar
+UI.strings::Smooth Squiggle Contours	Yumuşak kıvrımlı konturlar
+UI.strings::Neon Grid	Neon ızgara
+UI.strings::Time to fall back to zero.	Sıfıra geri inme süresi.
+UI.strings::Reveal	Ortaya çıkar
+UI.strings::Abstract Crystal Soup	Soyut kristal çorbası
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Shader seç
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Bunu daha sonra değiştirebilirsiniz.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Vuruş ne kadar kısa olursa olsun, her tetiklemede şeklin tamamını oynatır.
+UI.strings::Done	Bitti
+UI.strings::Accent Color	Vurgu rengi
+UI.strings::Abstract Liquid Wire	Soyut sıvı tel
+UI.strings::Fill	Dolgu
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Sil
+UI.strings::Adjust bands until the meter follows the music	Ölçer müziği takip edene kadar bantları ayarlayın
+UI.strings::Next	İleri
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Cam katman nabzı
+UI.strings::Timing	Zamanlama
+UI.strings::Audio reactive	Sese duyarlı
+UI.strings::UI_UNDO	Geri al
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Ton Taraması
+UI.strings::Border and Pin Color	Kenarlık ve kontrol noktası rengi
+UI.strings::Corner	Köşe
+UI.strings::Soft Blob	Yumuşak kütle
+UI.strings::Gift Ribbon	Hediye Kurdelesi
+UI.strings::Line Drop	Düşen çizgiler
+UI.strings::DEPTH_CUTOUT_TITLE	Kesimi incele
+UI.strings::Pom Bow	Ponpon Fiyonk
+UI.strings::Sketch	Eskiz
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Çatallı şimşekler konturlar boyunca çatırdar.
+UI.strings::DEPTH_FINISHING	Şekliniz hazırlanıyor…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Her tetiklendiğinde bu parametrede bir şekil oynatır — müzikteki bir vuruşla veya bir MIDI notasıyla.
+UI.strings::Draw frame-by-frame animations for your projection.	Projeksiyonunuz için kare kare animasyon çizin.
+UI.strings::Center	Orta
+UI.strings::Signal Square Tunnel	Kare sinyal tüneli
+UI.strings::Fader (pitch bend)	Fader (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Parlak akıntılar derinlik yüzeyinin yamaçları boyunca akar.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Dönen bir ışın, derinliğe göre şekillenen mesafe halkalarını ve yankıları ortaya çıkarır.
+UI.strings::Play music in the room	Odada müzik çalın
+UI.strings::Gift Bow	Hediye Fiyongu
+UI.strings::Adjustment	Ayarlama
+UI.strings::Last Control	Son Kontrol
+UI.strings::Looking for 4 tags	4 işaret aranıyor
+UI.strings::Show visuals in mapping	Eşleme sırasında görselleri göster
+UI.strings::Autosave and Return Home	Otomatik kaydet ve ana ekrana dön
+UI.strings::Telephoto	Telefoto Kamera
+UI.strings::BuiltInUltraWideCamera	Ultra Geniş Açılı Kamera
+UI.strings::Prismatic Reef	Prizmatik resif
+UI.strings::Hand Control	El Kontrolü
+UI.strings::Assign to Buttons	Tuşlara Ata
+UI.strings::Amoeba Walk	Gezinen amip
+UI.strings::Gain	Kazanç
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Henüz görsel yok
+UI.strings::ENV	ZARF
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Vitray
+UI.strings::DEPTH_RETAKE	Fotoğrafı yeniden çek
+UI.strings::Wired MIDI	Kablolu MIDI
+UI.strings::4 tags locked	4 işaret sabitlendi
+UI.strings::Save Draft	Taslağı kaydet
+UI.strings::Color Spread	Renk yayılımı
+UI.strings::Terms of Use	Kullanım Koşulları
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Karşıt yönlü taramalar derinlik konturları üzerinde çarpışır.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Takımyıldızlar
+UI.strings::Primary Color	Birincil renk
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Dijital yağmur
+UI.strings::Eyes	Gözler
+UI.strings::Grid Sections	Izgara bölümleri
+UI.strings::Blob Jello	Jöle kütlesi
+UI.strings::Pixel Kaleido Burst	Piksel kaleydo patlaması
+UI.strings::Preparing camera	Kamera hazırlanıyor
+UI.strings::Remove	Kaldır
+UI.strings::This resets the colors and pattern on this page to their defaults.	Bu sayfadaki renkler ve desen varsayılan değerlerine döner.
+UI.strings::Unassigned	Atanmamış
+UI.strings::Camera	Kamera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Yankı nabzı
+UI.strings::UI_REDO	Yinele
+UI.strings::Neon Ember	Neon kor
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Işıkların canlı ses, mikrofon, line-in veya sistem çıkışını takip etmesini sağlayın.
+UI.strings::Full	Tam çözünürlük
+UI.strings::Restore to Defaults	Varsayılanlara dön
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Düzenle
+UI.strings::0.5x Ultra Wide	0,5× Ultra Geniş
+UI.strings::PHOTO_SHAPE_UNDO	Geri Al
+UI.strings::Color	Renk
+UI.strings::Skip	Atla
+UI.strings::1x Wide	1× Geniş
+UI.strings::Oil Swirl	Yağ girdabı
+UI.strings::Configure Audio	Sesi Yapılandır
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Paralaks örgü nabzı
+UI.strings::Pick an input source. You can change this any time in Settings.	Bir giriş kaynağı seçin. Bunu Ayarlar’dan istediğiniz zaman değiştirebilirsiniz.
+UI.strings::Adjust Bass, Mid, and Treble bands	Bas, orta ve tiz bantlarını ayarlayın
+UI.strings::Unused	Kullanılmayan
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Dalgalar her konturdan yayılır ve renkleri su gibi büker.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Tutmak veya kaldırmak için bir nesneye dokunun.
+UI.strings::Bubbles	Kabarcıklar
+UI.strings::Connections	Bağlantılar
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Neon Tabela
+UI.strings::Please try again.	Lütfen tekrar dene.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Yalnızca Fotoğraf Çizgileri şekilleriyle çalışır.
+UI.strings::Style	Stil
+UI.strings::Device	Cihaz
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Vuruşu izler: ses çizginin üstünde kaldıkça sürer, sonra düşer.
+UI.strings::Pad or key	Pad veya tuş
+UI.strings::Receive wireless video from another device.	Başka bir cihazdan kablosuz video alın.
+UI.strings::Add Background Image	Arka plan görüntüsü ekle
+UI.strings::No controllable input selected	Kontrol edilebilir giriş seçilmedi
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Gökkuşağı
+UI.strings::Enable Mask Mode	Maske modunu aç
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Yırtık, renk değiştiren derinlik çizgileri şeklin üzerinde sürünür.
+UI.strings::Grid Line Color	Izgara çizgisi rengi
+UI.strings::Shape	Şekil
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Fırça boyutu
+UI.strings::Front Camera	Ön Kamera
+UI.strings::How will you drive the show?	Gösteriyi nasıl yöneteceksiniz?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Canlı ses tepkili efektler için analiz edilecek kaynağı seçin.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Gökkuşağı renkli derinlik çizgileri birlikte ilerler ve nabız gibi atar.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Yavaşça gezinen ışık altında sıcak, dövülmüş metal.
+UI.strings::PHOTO_DEPTH_LOADING	Fotoğraf yükleniyor…
+UI.strings::Switch Scene (Backward)	Sahne Değiştir (Geri)
+UI.strings::Connected: %@	Bağlı: %@
+UI.strings::Abstract Ink Vortex	Soyut mürekkep girdabı
+UI.strings::UI_IMPORT_FROM_PHOTOS	Fotoğraflar'dan içe aktar
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Yüzeyinde hareketli parlamalar olan, ışığı kıran gökkuşağı camı.
+UI.strings::Recommended	Önerilen
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Hareket eden bir ışık, parlak noktalar ve düşen gölgelerle yüksekliği ortaya çıkarır.
+UI.strings::Filled	Dolu
+UI.strings::Text	Metin
+UI.strings::Live VJ	Canlı VJ
+UI.strings::Overlay Accent	Örtüşme vurgusu
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Mücevher renkli, parlayan cam paneller nesnenin derinliği boyunca bükülür.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Renk sınırı derinlik boyunca tek yönde tekrar tekrar ilerler.
+UI.strings::Shader	Gölgelendirici
+UI.strings::Adjust	Ayarla
+UI.strings::Controls the local mapping editor shape design.	Yerel eşleme düzenleyicisindeki şekil tasarımını kontrol eder.
+UI.strings::DEPTH_CROP_GUIDE	Boyutlandırmak için köşeleri, taşımak için içini sürükleyin. Dikdörtgen kenarları düz tutar; Serbest her köşeyi ayrı ayrı hareket ettirir.
+UI.strings::Pie Shape	Daire dilimi
+UI.strings::Allow camera access in Settings to use hand and face tracking.	El ve yüz takibini kullanmak için Ayarlar’dan kamera erişimine izin verin.
+UI.strings::Timeline	Zaman çizelgesi
+UI.strings::Squiggle Contours	Kıvrımlı konturlar
+UI.strings::Interference	Girişim
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Kristal fasetler
+UI.strings::DEPTH_DETECTION_SUBTITLE	Bir fotoğrafı derinliğe duyarlı görseller için bir şekle dönüştürün.
+UI.strings::Monthly	Aylık
+UI.strings::No HomeKit light bulbs found.	HomeKit ampulü bulunamadı.
+UI.strings::External	Harici
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Dallanan şimşekler, yumuşak bir art ışık bırakarak kabartmayı izler.
+UI.strings::Sine Warp Thing	Sinüs bükülmesi
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Soyut plazma sisi
+UI.strings::Any	Tümü
+UI.strings::Brush Cycle	Fırça döngüsü
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Nokta bulutu nabzı
+UI.strings::Vhs Tape Contour	VHS bant konturu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Soğuk, ters yönlü bir tarama ince derinlik basamaklarını ortaya çıkarır.
+UI.strings::Abstract Pulse Veins	Soyut atan damarlar
+UI.strings::Listening for Note	Nota bekleniyor
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Döngülü yarık nabzı
+UI.strings::No device connected	Bağlı aygıt yok
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Tuşu izler: basılı kaldıkça sürer, bırakılınca düşer.
+UI.strings::Recent	Son kullanılanlar
+UI.strings::Get notified	Bildirim al
+UI.strings::Play All Visuals	Tüm Görselleri Oynat
+UI.strings::Play Once	Bir kez oynat
+UI.strings::Restore Purchases	Satın alımları geri yükle
+UI.strings::Synthwave Chrome Road	Synthwave krom yol
+UI.strings::Delete	Sil
+UI.strings::Tags locked. Capturing...	İşaretler sabitlendi. Çekiliyor…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Görüntü, kayan vitray parçalarına bölünür.
+UI.strings::PULSE_VISUALS	Nabız
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Bir fotoğraf çekin veya seçin. Arka planını kaldırıp derinliği cihazınızda hesaplayacağız.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Ses Senkronu ayarları projenin tamamında, tüm görsellerde geçerlidir.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Kaleydoskop 2
+UI.strings::Chrome Weave	Krom örgü
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Kenar Alevleri
+UI.strings::Psychedelic Velvet Star	Psikedelik kadife yıldız
+UI.strings::DEPTH_CROP_RESET	Kırpmayı sıfırla
+UI.strings::Get Started	Başla
+UI.strings::Sky	Gök mavisi
+UI.strings::Bend ch %d	Bend kanal %d
+UI.strings::Would you like push notifications?	Anlık bildirim ister misin?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Yamaç akıntısı nabzı
+UI.strings::Mapping Design	Eşleme tasarımı
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Bize soru sor veya Lazy Lighting’i nasıl geliştirebileceğimizi söyle.
+UI.strings::Open Audio MIDI Setup on your Mac	Mac’te Audio MIDI Setup’ı açın
+UI.strings::DEPTH_REVIEW_GUIDE	Açık tonlar daha yakındır. İleri, şekli fotoğraftaki konumuna ekler; hizalamak için taşıyıp bükün.
+UI.strings::Smart Bulb	Akıllı ampul
+UI.strings::Template Image Opacity	Şablon görüntüsü opaklığı
+UI.strings::Draw	Çiz
+UI.strings::Bank Controls	Banka kontrolleri
+UI.strings::Ambient Glow	Ortam parıltısı
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Işık ve gölgeden çizilen kontur çizgileri görüntü boyunca kayar.
+UI.strings::BuiltInTrueDepthCamera	TrueDepth Kamera
+UI.strings::Use the built-in camera or add an external feed.	Yerleşik kamerayı kullanın veya harici bir kaynak ekleyin.
+UI.strings::Laser Lattice	Lazer kafesi
+UI.strings::Brush Speed	Fırça hızı
+UI.strings::Face Tracking adds eye circle controls here.	Yüz Takibi, göz çemberi kontrollerini buraya ekler.
+UI.strings::Onion Skin Frames	Referans kareler
+UI.strings::Large-scale mapping	Büyük ölçekli eşleme
+UI.strings::Accent	Vurgu rengi
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Yumuşak sedef renkleri yüzey hatlarının üzerinde ışıldar.
+UI.strings::PHOTO_LINES_SUBTITLE	Bir tabloyu veya fotoğrafı, çizgilerini izleyen görsellere sahip bir şekle dönüştürün.
+UI.strings::Clear	Temizle
+UI.strings::Window	Pencere
+UI.strings::Free	Serbest
+UI.strings::DEPTH_USE_PHOTO	Fotoğrafı kullan
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Ana aygıtta “Canlı Video Girişi”, ardından “Uzak Video Ara” seçeneğini seçin.
+UI.strings::Ready	Hazır
+UI.strings::BEST SIGNAL	EN İYİ SİNYAL
+UI.strings::Privacy Policy	Gizlilik Politikası
+UI.strings::Psychedelic	Psikedelik
+UI.strings::Saved	Kaydedildi
+UI.strings::Not assigned	Atanmadı
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Derinlik plakaları nefes alır ve art arda yanar.
+UI.strings::Info	Bilgi
+UI.strings::Stop Cast	Yayını durdur
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Sarmal derinlik çizgileri yüzey boyunca döner.
+UI.strings::Sketch Animation	Eskiz animasyonu
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Işık kuyruklu yıldızları fotoğraftaki her çizgi boyunca koşar.
+UI.strings::Speed	Hız
+UI.strings::Special Offer	Özel teklif
+UI.strings::React to your mapped shapes	Eşlediğiniz şekillere tepki verir
+UI.strings::Fade	Solma
+UI.strings::Looking for body	Vücut aranıyor
+UI.strings::Neon Ribbons	Neon şeritler
+UI.strings::No saved sketches yet.	Henüz kayıtlı eskiz yok.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Alanları silmek veya geri eklemek için boyayın. Taşımak ve yakınlaştırmak için iki parmak kullanın.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Hata: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Kadife dalgalar
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Parlayan derinlik halkaları sıcak korlar gibi süzülür ve titrer.
+UI.strings::Density	Yoğunluk
+UI.strings::Your project will be auto-saved.	Projeniz otomatik kaydedilir.
+UI.strings::Psychedelic Candy Warp	Psikedelik şeker bükülmesi
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Derinlik modeli indirilemedi. Bağlantınızı kontrol edin ve Tekrar Dene’ye dokunun.
+UI.strings::Warp	Deformasyon
+UI.strings::Triangle	Üçgen dalga
+UI.strings::White	Beyaz
+UI.strings::Auto	Otomatik
+UI.strings::Switch Scene (Forward)	Sahne Değiştir (İleri)
+UI.strings::Shaders	Shader’lar
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Titreşen ışıltılı hücreler fotoğraflanan yüzey boyunca süzülür.
+UI.strings::External Watermark	Harici filigran
+UI.strings::App animations can cause visuals to lag or drop frames.	Uygulama animasyonları görsellerde gecikmeye veya kare atlamaya neden olabilir.
+UI.strings::Border Color	Kenar rengi
+UI.strings::PHOTO_LINES_FEWER	Daha az çizgi
+UI.strings::Your current session will close.	Geçerli oturumunuz kapanacak.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Sıcak bir dalga ardında kızgın katmanlar bırakır.
+UI.strings::Camera access is needed	Kamera erişimi gerekli
+UI.strings::Microphone	Mikrofon
+UI.strings::PHOTO_DEPTH_FAILED	Bu görüntü işlenemedi. Tekrar deneyin veya geri dönüp başka bir fotoğraf seçin.
+UI.strings::PHOTO_DEPTH_CLOSE	Kapat
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Okyanus ışıltısı
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Ön planda bir özne bulunamadı. Geri dönüp öznenin arka plandan daha net ayrıldığı bir fotoğraf deneyin.
+UI.strings::Line-in or System Output	Line-in veya Sistem Çıkışı
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	MIDI Studio’da Network’e çift tıklayın
+UI.strings::Reset	Sıfırla
+UI.strings::Oscillo Ring	Salınan halka
+UI.strings::Synthwave Glow Rain	Synthwave ışıklı yağmur
+UI.strings::UI_SAVE	Kaydet
+UI.strings::Amoeba Smooth	Yumuşak amip
+UI.strings::Ring	Halka
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Görüntü, kayan çizgi roman noktalarıyla yeniden oluşturulur.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Yeni özellikler ve hatırlatmalar için bildirimleri aç.
+UI.strings::UI_OPEN	Aç
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Buz nabzı (orijinal)
+UI.strings::Sine	Sinüs dalgası
+UI.strings::Mint	Nane yeşili
+UI.strings::PHOTO_LINES_TRACING	Çizgiler izleniyor…
+UI.strings::Choose Parameter	Parametre Seç
+UI.strings::DEPTH_CROP_FREE	Serbest
+UI.strings::Disable app animations	Uygulama animasyonlarını kapat
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Kamera görüntüsündeki canlı değerleri ve takip işaretlerini ayarlayın.
+UI.strings::Previous Sketches	Önceki eskizler
+UI.strings::UI_CAMERA	Kamera
+UI.strings::Pixel Acid Checker	Canlı piksel dama
+UI.strings::Enable audio reactive	Ses tepkisini etkinleştir
+UI.strings::Liquid	Sıvı
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Şekle duyarlı
+UI.strings::Square Sequence Tiles	Kare dizili karolar
+UI.strings::Output	Çıkış
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Plazma şeritleri
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Öğren’e dokunun, ardından kontrolcünüzdeki tuşa basın. Bu cihazda tüm projeler için kaydedilir.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Kontrolcünüze, bilgisayarınıza veya donanımınıza uyan kurulumu seçin.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Üçlü, sönümlenen yankı dizileri her derinlik katmanından geçer.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Sıyırma Işık
+UI.strings::Redo	Yinele
+UI.strings::Bass	Bas
+UI.strings::Keep Editing	Düzenlemeye devam et
+UI.strings::Show Visual	Görseli göster
+UI.strings::Checkerboard Sections	Dama tahtası bölümleri
+UI.strings::AUD	SES
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Mikrofon erişimine izin verin ve görselleri oda sesiyle kontrol edin.
+UI.strings::Connect the controller with USB or an adapter	Kontrolcüyü USB veya adaptörle bağlayın
+UI.strings::Time to rise to the top.	Tepeye çıkma süresi.
+UI.strings::Pair controller	Kontrolcüyü Eşleştir
+UI.strings::Got feedback?	Geri bildirimin var mı?
+UI.strings::UI_RESET	Sıfırla
+UI.strings::Audio • Treble	Ses • Tiz
+UI.strings::DEPTH_REMOVING_BACKGROUND	Arka plan kaldırılıyor…
+UI.strings::Pixel Square Tunnel	Piksel kare tünel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Kabartma ışığı nabzı
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Ön • %@
+UI.strings::Configure	Yapılandır
+UI.strings::Return Home?	Ana ekrana dönülsün mü?
+UI.strings::Cloudscape Drift	Sürüklenen bulutlar
+UI.strings::Pick the tool that feels closest to your current workflow.	Mevcut iş akışına en yakın aracı seç.
+UI.strings::Recent Messages	Son Mesajlar
+UI.strings::Medium	Orta
+UI.strings::Warp Plasma	Bükülmüş plazma
+UI.strings::Level it holds at while the trigger is on.	Tetikleyici açıkken korunan seviye.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Yumuşak bir dalga her derinlik katmanına ulaştıkça dövme altın parlar.
+UI.strings::What audio should it follow?	Hangi sesi takip etsin?
+UI.strings::MIDI Monitor	MIDI Monitörü
+UI.strings::BEST FOR COMPUTER SETUPS	BİLGİSAYAR KURULUMLARI İÇİN EN İYİ
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Sonar darbesi
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Eriyen Boya
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Ateş Böceği Sürüsü
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Basamak nabzı
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Daha temiz sinyal için ses arayüzü, mikser veya yönlendirilmiş çıkış kullanın.
+UI.strings::Ready-made video loops	Hazır video döngüleri
+UI.strings::Tap to learn	Atamak için dokun
+UI.strings::Off	Kapalı
+UI.strings::UI_SELECT_PHOTO	Fotoğraf seç
+UI.strings::Time to fall back to zero once the trigger ends.	Tetikleyici bittikten sonra sıfıra geri inme süresi.
+UI.strings::Audio	Ses
+UI.strings::Grid	Izgara
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Karşıt yönlü iki çizgi alanı parlak çarpışmalar oluşturur.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Yumuşak gökkuşağı renkleri derinlik aralığı boyunca döngüyle değişir.
+UI.strings::Mid	Orta
+UI.strings::Ready. Tags found.	Hazır. İşaretler bulundu.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Parlayan erimiş lav damarları, derinliğin biçimlendirdiği yüzeyde akar.
+UI.strings::%@ active	%@ etkin
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Kontur Dalgaları
+UI.strings::Perfect for animating via timeline or reacting to audio	Zaman çizelgesi animasyonları veya sese tepki için ideal
+UI.strings::Neon Runner	Neon koşu
+UI.strings::Hand Tracking	El takibi
+UI.strings::NO CABLES	KABLO YOK
+UI.strings::Targets	Hedefler
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Radar taraması
+UI.strings::LOW LATENCY	DÜŞÜK GECİKME
+UI.strings::PHOTO_DEPTH_OK	Tamam
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Bir düğmeyi çevirin, fader’ı kaydırın veya pad’e basın — kontrolcünün gönderdiği her şey burada görünür.
+UI.strings::Neon Strands	Neon iplikler
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Kutup ışığı nabzı
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Neon konturlar
+UI.strings::Synthwave Wire Tunnel	Synthwave tel tünel
+UI.strings::Ready. Hold still.	Hazır. Sabit durun.
+UI.strings::Cycle Speed	Döngü hızı
+UI.strings::Live Performances	Canlı performanslar
+UI.strings::PHOTO_DEPTH_LIBRARY	Fotoğraf seç
+UI.strings::All	Tümü
+UI.strings::Modulation settings are project-wide on all visuals.	Modülasyon ayarları projenin tamamında, tüm görsellerde geçerlidir.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Görüntü ani patlamalarla bloklara ve ayrışmış renklere yırtılır.
+UI.strings::UI_ADD	Ekle
+UI.strings::Box Grid	Küp ızgarası
+UI.strings::DEPTH_DOWNLOADING	Derinlik modeli indiriliyor…
+UI.strings::Live	Canlı
+UI.strings::UI_BACKGROUND	Arka plan
+UI.strings::Rotation	Döndürme
+UI.strings::Spin	Dönme
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Ayrı nesne bulunamadı. Alanları kaldırmak için Sil'i kullanın.
+UI.strings::Nothing received yet	Henüz bir şey alınmadı
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Çatlak buz çizgileri derinlik boyunca kayar ve ışıldar.
+UI.strings::OK	Tamam
+UI.strings::Applies to the external display output.	Harici ekran çıkışına uygulanır.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Yeni şablonları, özellikleri ve yararlı hatırlatmaları bildirebiliriz.
+UI.strings::Power	Güç
+UI.strings::Note	Nota
+UI.strings::Restore	Geri yükle
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Ayarlar’dan Lazy Lighting için kamera erişimine izin verin veya aşağıdan bir fotoğraf seçin.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Soyut atan ağ
+UI.strings::Microphone access denied	Mikrofon erişimi reddedildi
+UI.strings::Geometric	Geometrik
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	MIDI ayarlarını açıp göründüğünü doğrulayın
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Parlak boya, bir kenar durdurana kadar şeritler halinde akar.
+UI.strings::Press a button…	Tuşa basın…
+UI.strings::DEPTH_REVIEW_TITLE	Derinliği incele
+UI.strings::Neon Boxes	Neon küpler
+UI.strings::Projection Mapping	Projeksiyon eşleme
+UI.strings::Source	Kaynak
+UI.strings::Flow Gradient	Akışkan gradyan
+UI.strings::Sketch Flow	Eskiz akışı
+UI.strings::Brightness	Parlaklık
+UI.strings::Fit	Sığdır
+UI.strings::Turbo Lence	Türbülans
+UI.strings::CAMERAS	Kameralar
+UI.strings::Frames Per Second	Saniyedeki kare
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Köşeler ve kesişimler, takımyıldızlara bağlanan parıldayan yıldızlara dönüşür.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Kozmik toz
+UI.strings::Photo Library	Fotoğraf arşivi
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	İndir
+UI.strings::PHOTO_DEPTH_CAMERA	Fotoğraf çek
+UI.strings::Controller	Kontrolcü
+UI.strings::CC	CC
+UI.strings::Annual	Yıllık
+UI.strings::DEPTH_RETRY	Tekrar Dene
+UI.strings::Incoming MIDI ready	MIDI girişi hazır
+UI.strings::Undo	Geri Al
+UI.strings::Ball Drop	Top düşüşü
+UI.strings::Holiday	Bayramlar
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Tiz
+UI.strings::DEPTH_SETTING_UP	Derinlik algılama hazırlanıyor…
+UI.strings::Input	Giriş
+UI.strings::Open Settings	Ayarlar’ı Aç
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	%@ cihazına bağlanılıyor…
+UI.strings::Choose the input source	Giriş kaynağını seçin
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Lazer Taraması
+UI.strings::How is MIDI connected?	MIDI nasıl bağlı?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume veya Network MIDI gönderen başka bir uygulama.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Yarım Ton Pop
+UI.strings::Brush Size	Fırça boyutu
+UI.strings::Visuals & Motion	Görseller ve hareket
+UI.strings::Connect an interface or routed system output, then choose the source.	Bir arayüz veya yönlendirilmiş sistem çıkışı bağlayın, ardından kaynağı seçin.
+UI.strings::Custom	Özel
+UI.strings::Shapes	Şekiller
+UI.strings::FOUND	BULUNDU
+UI.strings::Move	Taşı
+UI.strings::Play	Oynat
+UI.strings::Pop-up events	Pop-up etkinlikler
+UI.strings::Hue	Ton
+UI.strings::UI_SEND	Gönder
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Mücevher tonlarındaki fasetler, derinlik haritası boyunca hareket eden ışığı yakalar.
+UI.strings::Psychedelic Oil	Psikedelik yağ
+UI.strings::BuiltInWideAngleCamera	Geniş Açılı Kamera
+UI.strings::Brand new to this	Buna tamamen yeniyim
+UI.strings::Exporting...	Dışa aktarılıyor...
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Yeşil ve mor ışık perdeleri derinlikle birlikte bükülüp süzülür.
+UI.strings::PHOTO_DEPTH_TITLE	Derinlik Algılama
+UI.strings::Dot	Nokta
+UI.strings::Return Rate	Dönüş hızı
+UI.strings::Solid Color	Düz renk
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Tüm Fotoğraf
+UI.strings::Band	Bant
+UI.strings::DEPTH_VISUALS_SUBTITLE	Yalnızca derinlik şekilleriyle çalışır.
+UI.strings::Neon Contour Field	Neon kontur alanı
+UI.strings::Pixel Plasma Tiles	Piksel plazma karoları
+UI.strings::Random	Rastgele
+UI.strings::Audio Bands	Ses Bantları
+UI.strings::Abstract Matter Bloom	Soyut madde çiçeği
+UI.strings::Mask	Maske
+UI.strings::Resume Last Drawing	Son çizime devam et
+UI.strings::Importing video	Video içe aktarılıyor
+UI.strings::Save Current Frame to Photos	Geçerli kareyi Fotoğraflar’a kaydet
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Yankı nabzı (orijinal)
+UI.strings::Watermark	Filigran
+UI.strings::Modulation	Modülasyon
+UI.strings::Tracked Parameters	Takip edilen parametreler
+UI.strings::Eye Indicators	Göz göstergeleri
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Filigran ayarları
+UI.strings::Abstract Ribbon Storm	Soyut şerit fırtınası
+UI.strings::Turn one control at a time.	Her seferinde tek bir kontrolü çevirin.
+UI.strings::Attack	Atak
+UI.strings::GREAT FOR AMBIENT ROOMS	Ortam aydınlatması için ideal
+UI.strings::PHOTO_SHAPE_TITLE	Nesne Kesme
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Henüz yüze bağlı parametre yok
+UI.strings::Lavender	Lavanta
+UI.strings::DEPTH_DETECTION_TITLE	Derinlik Algılama
+UI.strings::Treb	Tiz
+UI.strings::CTRL	KONT.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Birkaç parlak yankı derinlik katmanları boyunca ilerler.
+UI.strings::Listening for CC	CC bekleniyor
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Basamak nabzı (orijinal)
+UI.strings::Allow microphone access when prompted	İstendiğinde mikrofon erişimine izin verin
+UI.strings::Rot	Dönüş
+UI.strings::Bubble Edge	Kabarcık kenarı
+UI.strings::Opacity (All)	Opaklık (tümü)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Alçak bir lamba görüntünün etrafında dolaşır ve fırça darbelerini kabartmaya dönüştürür.
+UI.strings::Value Indicators	Değer göstergeleri
+UI.strings::Abstract Square Tunnel	Soyut kare tünel
+UI.strings::Sides	Kenar sayısı
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Yarık nabzı (orijinal)
+UI.strings::Turbulence	Türbülans
+UI.strings::Trigger	Tetikleyici
+UI.strings::PHOTO_LINES_ADD_SHAPE	Şekil ekle
+UI.strings::ch %d	kanal %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Şekillendirilmiş kadife kıvrımlar yumuşak, renkli ışığı yakalar.
+UI.strings::Connect your audio interface or mixer	Ses arayüzünüzü veya mikserinizi bağlayın
+UI.strings::Overlay Indicators	Görüntü üstü göstergeler
+UI.strings::MIDI controller connected	MIDI kontrolcüsü bağlı
+UI.strings::Missing Visual	Eksik görsel
+UI.strings::How to set up Network MIDI in Ableton / Logic	Ableton / Logic’te Network MIDI kurulumu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Gökkuşağı nabzı
+UI.strings::Position	Konum
+UI.strings::No parameters available	Kullanılabilir parametre yok
+UI.strings::PHOTO_LINES_MORE	Daha fazla çizgi
+UI.strings::Plasma Glow	Plazma parıltısı
+UI.strings::Visuals	Görseller
+UI.strings::LIVE VIDEO	Canlı Video
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Derinlik görsellerini destekler
+UI.strings::Synth Tiles	Synth karolar
+UI.strings::Not Now	Şimdi değil
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Erimiş altın nabzı
+UI.strings::USB MIDI Device	USB MIDI Cihazı
+UI.strings::Audio • Total	Ses • Toplam
+UI.strings::No active visual	Etkin görsel yok
+UI.strings::Switching camera	Kamera değiştiriliyor
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Yumuşak bir dalga her derinlik katmanından geçerken yansıtıcı krom belirir.
+UI.strings::Background Image	Arka plan görüntüsü
+UI.strings::Neon Pulse	Neon nabız
+UI.strings::Wireless MIDI	Kablosuz MIDI
+UI.strings::Try again	Tekrar Dene
+UI.strings::Taking photo	Fotoğraf çekiliyor
+UI.strings::Split Canvas	Tuvali böl
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Kesiminiz
+UI.strings::Professional Install	Profesyonel kurulum
+UI.strings::Enable this iPhone in the Directory list	Directory listesinde bu iPhone’u etkinleştirin
+UI.strings::Pause All Visuals	Tüm Görselleri Duraklat
+UI.strings::Customize	Özelleştir
+UI.strings::Close Sketch	Eskizi kapat
+UI.strings::Dual Wide	Çift Geniş Açılı Kamera
+UI.strings::Network Session 1	Ağ Oturumu 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Biyolüminesans
+UI.strings::4 tags found	4 işaret bulundu
+UI.strings::Neon Aurora	Neon kutup ışığı
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Her renk alanı kendi ritminde yavaşça ton değiştirir.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Gökkuşağı nabzı (orijinal)
+UI.strings::Sine Warp	Sinüs bükülmesi
+UI.strings::Videos	Videolar
+UI.strings::UI_SELECT_ALL	Tümünü seç
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Parlak neon şeritler fotoğraflanan yüzeyin etrafında kıvrılır.
+UI.strings::PHOTO_LINE_VISUALS	Fotoğraf Çizgileri
+UI.strings::Watch · 2 min	İzle · 2 dk
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Örülmüş ışık iplikleri derinlik yüzeyinde farklı hızlarda kayar.
+UI.strings::No Source	Kaynak Yok
+UI.strings::Start	Başlat
+UI.strings::Turn on Bluetooth for this device	Bu cihazda Bluetooth’u açın
+UI.strings::Menu	Menü
+UI.strings::Crop	Kırp
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Yumuşak kutup ışığı dumanı fotoğrafın derinliğinde nabız gibi atar.
+UI.strings::Visual	Görsel
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Canlı Palet
+UI.strings::Synthwave Neon Sun Bands	Synthwave şeritli neon güneş
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Veri Bozulması
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Aralık: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Girişim nabzı (orijinal)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Çizgi hassasiyeti
+UI.strings::Channel %d	Kanal %d
+UI.strings::BuiltInTripleCamera	Üçlü Kamera
+UI.strings::Ready. Looking for 4 tags.	Hazır. 4 işaret aranıyor.
+UI.strings::Tap to enable microphone	Mikrofonu etkinleştirmek için dokunun
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Işıktan kalem darbeleri fırça izlerini takip ederek görüntüyü yeniden çizer.
+UI.strings::Audio Reactive	Ses Tepkili
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Buz nabzı
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Işıklı bir tarama uzak yüzeylerden yakın olanlara doğru ilerler.
+UI.strings::Time to settle from the top down to the sustain level.	Tepeden sürdürme seviyesine inme süresi.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Derinlik
+UI.strings::UI_PAIR	Eşleştir
+UI.strings::Hand	El
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Her kontur vızıldayan, titreyen bir neon tüpe dönüşür.
+UI.strings::Pixel	Piksel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Çizgiler
+UI.strings::Searching for main device...	Ana cihaz aranıyor…
+UI.strings::UI_RENAME	Adını değiştir
+UI.strings::Icon	Simge
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Mac’inizde Network Session 1’i etkinleştirip bu iPhone’a yönlendirin.
+UI.strings::Parameter	Parametre
+UI.strings::VJ Loops	VJ Döngüleri
+UI.strings::Music & DAWs	Müzik ve DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Elektrik fırtınası
+UI.strings::Waveform	Dalga biçimi
+UI.strings::FASTEST SETUP	EN HIZLI KURULUM
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Yörünge nabzı
+UI.strings::Large	Büyük
+UI.strings::Connect your DAW	DAW’nizi Bağlayın
+UI.strings::DEPTH_RETRY_GUIDE	Tekrar deneyin veya fotoğrafı yeniden çekin.
+UI.strings::Distance	Mesafe
+UI.strings::Loading HomeKit bulbs...	HomeKit ampulleri yükleniyor...
+UI.strings::Contours	Konturlar
+UI.strings::Release	Bırakma
+UI.strings::Search for Remote Video	Uzak Video Ara
+UI.strings::Body tracking test	Vücut Takibi Testi
+UI.strings::Effects	Efektler
+UI.strings::Live Video	Canlı Video
+UI.strings::Connect input	Girişi bağla
+UI.strings::Back	Geri
+UI.strings::PHOTO_LINES_NONE_FOUND	Çizgi bulunamadı. "Daha fazla çizgi" yönüne kaydırın.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Yağmur damlaları cama tutunup akar, arkasındaki renkleri büker.
+UI.strings::Abstract Shape Rift	Soyut şekil yarığı
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Boya kendi fırça darbeleri boyunca akar.
+UI.strings::Use as Remote Video	Uzak Video Kaynağı Olarak Kullan
+UI.strings::Color Explosion	Renk patlaması
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Parlayan karakter sütunları yüzey kabartmasının üzerine yağar.
+UI.strings::Secondary Color	İkincil renk
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Işıldayan havuz ışığı nesnenizin derinliği üzerinde akar.
+UI.strings::Levels Squares	Katmanlı kareler
+UI.strings::Bands	Bantlar
+UI.strings::Neon Polys	Neon çokgenler
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Kenarları incelemek için iki parmakla yakınlaştırın veya iki kez dokunun. Dama deseni saydam alanları gösterir.
+UI.strings::Circle Sequence Static	Sabit daire dizisi
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Parlayan kontur çizgileri eşit derinlikteki yüzeylerde ilerler.
+UI.strings::Welcome to Lazy Lighting	Lazy Lighting’e hoş geldin
+UI.strings::Abstract Cloud Tunnel	Soyut bulut tüneli
+UI.strings::Wireless Cast	Kablosuz yayın
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Çift Kamera
+UI.strings::DEPTH_CROP_RECTANGLE	Dikdörtgen
+UI.strings::Square	Kare dalga
+UI.strings::Torch	Fener
+UI.strings::Camera output unavailable	Kamera çıkışı kullanılamıyor
+UI.strings::Hardware input	Donanım girişi
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Erimiş altın
+UI.strings::Audio • Mid	Ses • Orta
+UI.strings::Audio Input	Ses Girişi
+UI.strings::Close	Kapat
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Kesim boş. Eşiği düşürün, kenarı genişletin veya ayarları sıfırlayın.
+UI.strings::Decay	Sönüm
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Derinlik Modu
+UI.strings::Connect Parameter	Parametre Bağla
+UI.strings::Return Home	Ana ekrana dön
+UI.strings::Map	Eşleme
+UI.strings::Take a Picture	Fotoğraf çek
+UI.strings::Face	Yüz
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Telefoto Kamera
+UI.strings::Halloween	Cadılar Bayramı
+UI.strings::Hue Cycle	Ton döngüsü
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Renkli cam katmanlar hareket ettikçe ayrılır ve ışığı kırar.
+UI.strings::Press a key on your MIDI device…	MIDI cihazınızda bir tuşa basın…
+UI.strings::Tunnel	Tünel
+UI.strings::Oil Flow	Yağ akışı
+UI.strings::Flow	Akış
+UI.strings::Audio • Bass	Ses • Bas
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Sığdır sekmesinde Maske ve Kesim kontrollerini gösterir.
+UI.strings::Size	Boyut
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Fırça Akışı
+UI.strings::DEPTH_NEXT	İleri · Şekil ekle
+UI.strings::Kaleido 2	Kaleydoskop 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Sıvı krom
+UI.strings::Controls	Kontroller
+UI.strings::Reactive	Reaktif
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Yanardöner inci
+UI.strings::Select a bulb, then adjust the controls.	Bir ampul seçin, ardından kontrolleri ayarlayın.
+UI.strings::Tap	Tempo vur
+UI.strings::Neon Smoke	Neon duman
+UI.strings::Onion Skin	Referans kareler
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Evdeki nesneler
+UI.strings::Draw your own flowing visuals	Kendi akışkan görsellerinizi çizin
+UI.strings::Box Ray	Küp ışınları
+UI.strings::Fairy Lights	Peri Işıkları
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Normal görselleri ve videoları destekler
+UI.strings::Glow	Parıltı
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDI klavyeler, davul pad’leri, arayüzler ve donanım kontrolcüleri.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Projeniz otomatik olarak kaydedilecek.
+UI.strings::Tap a lighting control and move a knob or key	Bir ışık kontrolüne dokunun, ardından düğmeyi çevirin veya tuşa basın
+UI.strings::Max	Maks.
+UI.strings::FX	Efektler
+UI.strings::Export	Dışa aktar
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	%@ cihazına video gönderiliyor
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Şimşek Çizgileri
+UI.strings::Save Failed	Kaydedilemedi
+UI.strings::TRACKING VALUE	Takip değeri
+UI.strings::Liquid Bubbles	Sıvı kabarcıklar
+UI.strings::Look	Görünüm
+UI.strings::How do you plan to use Lazy Lighting?	Lazy Lighting’i nasıl kullanmayı planlıyorsun?
+UI.strings::Saw	Testere dişi
+UI.strings::Dist	Mesafe
+UI.strings::Triple Camera	Üçlü Kamera
+UI.strings::iPhone Microphone	iPhone Mikrofonu
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Test Projesi – Değişiklikler kaydedilmez
+UI.strings::Preview	Önizleme
+UI.strings::Purchase Failed	Satın Alma Başarısız
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Işık Koşucuları
+UI.strings::DEPTH_CUTOUT_GUIDE	Derinliği hesaplamak için bu kesimi kullanın.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Her konturdan alevler yükselir ve titreşir.
+UI.strings::Opacity	Opaklık
+UI.strings::DEPTH_EDIT_CROP	Kırpmayı düzenle
+UI.strings::Show Watermark	Filigranı göster
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Ekle
+UI.strings::VHS Tape Contour	VHS bant konturu
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Lav akıntısı
+UI.strings::Abstract Pulse Core	Soyut atan çekirdek
+UI.strings::Envelope	Modülasyon zarfı
+UI.strings::Add visuals on the play screen first	Önce oynatma ekranından görsel ekle
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Camgöbeği tarama çizgileri ve parlayan kenarlar yüzey kabartmasını ortaya çıkarır.
+UI.strings::Image	Görüntü
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Şekil, derinliğe göre konumlanan ve uzayda dönen noktalara dönüşür.
+UI.strings::ADJUSTMENT	Ayarlama
+UI.strings::UI_SHAPE	Şekil
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Hareket eden bir sınır, derinlik basamaklarının renklerini değiştirir.
+UI.strings::Hobby	Hobi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Girişim nabzı
+UI.strings::Display visual on creation	Oluşturunca görseli göster
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Kavisli tarama dalgaları sabit derinlik çizgileri üzerinde döner.
+UI.strings::RECOMMENDED FOR LIVE SETS	CANLI SETLER İÇİN ÖNERİLİR
+UI.strings::Pixel Rainbow Spiral	Piksel gökkuşağı spirali
+UI.strings::Body Tracking	Vücut takibi
+UI.strings::Import	İçe aktar
+UI.strings::Move a knob or key to test incoming MIDI	Gelen MIDI’yi test etmek için bir düğmeyi çevirin veya tuşa basın
+UI.strings::Capturing without tags	İşaret olmadan çekiliyor
+UI.strings::Fires each time the volume rises past the line below.	Ses düzeyi aşağıdaki çizgiyi her aştığında tetiklenir.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Bir nesnenin veya tablonun fotoğrafını çekin.
+UI.strings::Secondary	İkincil renk
+UI.strings::Checkerboard	Dama tahtası
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Kor nabzı (orijinal)
+UI.strings::Wireless Controller	Kablosuz Kontrolcü
+UI.strings::Connect	Bağlan
+UI.strings::BuiltInDualWideCamera	Çift Geniş Açılı Kamera
+UI.strings::Restore Defaults?	Varsayılanlara dönülsün mü?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Ateş böcekleri dolaşır, yanıp söner ve çizgilere konar.
+UI.strings::Indicators	Göstergeler
+UI.strings::Abstract	Soyut
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Eş Yükselti Çizgileri
+UI.strings::Frame Options	Kare seçenekleri
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Sıvı krom nabzı
+UI.strings::Pattern	Desen
+UI.strings::DEPTH_VISUALS	Derinlik görselleri
+UI.strings::Camera unavailable	Kamera kullanılamıyor
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	%@ bandı aşağıdaki çizgiyi her aştığında tetiklenir.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Işık en koyu tonlardan en parlak vurgulara doğru tırmanır.
+UI.strings::Mode	Mod
+UI.strings::UI_DUPLICATE	Çoğalt
+UI.strings::UI_EDIT	Düzenle
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Henüz ele bağlı parametre yok
+UI.strings::Not sure yet	Henüz emin değilim
+UI.strings::Oscillator	Osilatör
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Kontrolcünüzü eşleştirme moduna alın ve Bluetooth MIDI ile bağlayın.
+UI.strings::DEPTH_CALCULATING	Derinlik hesaplanıyor…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Eskiz Açılışı
+UI.strings::Connect audio input	Ses girişini bağla
+UI.strings::PHOTO_SHAPE_TAG_LINES	Çizgi İzleme
+UI.strings::Surface Pull	Yüzey gerilimi
+UI.strings::Trigger Point	Tetik Noktası
+UI.strings::Open Bluetooth MIDI and pair your controller	Bluetooth MIDI’yi açıp kontrolcünüzü eşleştirin
+UI.strings::Dynamics	Dinamik
+UI.strings::Use	Kullan
+UI.strings::Cancel	İptal
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Çizgi görsellerini destekler
+UI.strings::VJ Loop %@	VJ Döngüsü %@
+UI.strings::Channel	Kanal
+UI.strings::Connect wired MIDI	Kablolu MIDI Bağla
+UI.strings::Outdoor mapping	Dış Mekân Yüzeyleri
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Nesneler
+UI.strings::Thickness	Kalınlık
+UI.strings::Smart Select	Akıllı seçim
+UI.strings::Sustain	Sürdürme
+UI.strings::DEPTH_SOURCE_SUBJECT	Özne
+UI.strings::Audio Sync	Ses Senkronu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Yumuşak, gölgeli derinlik terasları üzerlerinden ışık geçtikçe parlar.
+UI.strings::Export Failed	Dışa aktarma başarısız
+UI.strings::Tracking	Takip
+UI.strings::Sync to BPM	BPM’ye Senkronla
+UI.strings::Select your first visual	İlk görselini seç
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Yarık nabzı
+UI.strings::Continue	Devam Et
+UI.strings::Something else	Başka bir şey
+UI.strings::Use the device mic for room audio and ambient sound.	Oda sesi ve ortam sesi için cihaz mikrofonunu kullanın.
+UI.strings::Parameters	Parametreler
+UI.strings::Learn	Öğren
+UI.strings::Manual & Modulators	Manuel ve Modülatörler
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Kor nabzı
+UI.strings::Network MIDI	Ağ MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Yörünge nabzı (orijinal)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	%@ bağlantısı kesildi. Aranıyor…
+UI.strings::Saturation	Doygunluk
+UI.strings::New Preset	Yeni ön ayar
+UI.strings::Save Drawing	Çizimi kaydet
+UI.strings::Bluetooth MIDI Controller	Bluetooth MIDI Kontrolcüsü
+UI.strings::UI_SETTINGS	Ayarlar
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Çizgiler kendilerini darbe darbe çizer, sonra kaybolur.
+UI.strings::New visuals appear immediately when created.	Yeni görseller oluşturulunca hemen görünür.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Kutup ışığı
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Kesim
+UI.strings::Pixel Solar Flare	Piksel güneş patlaması
+UI.strings::Let us know how we can improve Lazy Lighting.	Lazy Lighting’i nasıl geliştirebileceğimizi bize söyle.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Parıldayan yıldızlar, derinliğin şekillendirdiği bir bulutsunun üzerinde süzülür.
+UI.strings::Rainbow	Gökkuşağı
+UI.strings::Art gallery	Sanat galerisi
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Işığın izlemesini istediğiniz çizgiler görünene kadar kaydırın.
+UI.strings::Configure Modulation	Modülasyonu yapılandır
+UI.strings::Fractal Ribbons	Fraktal şeritler
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Bir kontrolcü, DAW veya donanımdan sahneleri tetikleyip parametreleri modüle edin.
+UI.strings::Add Frame	Kare ekle
+UI.strings::Motion	Hareket
+UI.strings::What software have you used?	Hangi yazılımları kullandın?
+UI.strings::Face Tracking	Yüz Takibi
+UI.strings::Mapping Style	Eşleme stili
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Bu cihazda kullanılabilir bir kamera yok. Aynı akışı denemek için bir fotoğraf seçin.
+UI.strings::MIDI Learn	MIDI öğrenme
+UI.strings::Remote Video	Uzak Video
+UI.strings::CAMERA_BACK_NAME_FORMAT	Arka • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Bir lazer boydan boya geçer ve kestiği her çizgide kıvılcım saçar.
+UI.strings::New Sketch	Yeni eskiz
+UI.strings::Device Display	Cihaz ekranı
+UI.strings::Liquid Draw	Sıvı çizim
+UI.strings::Spectrum	Spektrum
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Hareketli yansımalar cilalı bir metal yüzeyi şekillendirir.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Yağmurlu Cam
+UI.strings::Animated procedural visuals	Animasyonlu prosedürel görseller
+UI.strings::BuiltInDualCamera	Çift Kamera
+UI.strings::Crop Clip	Klibi kırp
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Düğme veya fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth MIDI kontrolcüleri ve yakındaki kablosuz donanımlar.
+UI.strings::Glow Border	Parlayan kenar
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Kontrolcünüzü veya MIDI arayüzünü takın, ardından MIDI ayarlarından seçin.
+UI.strings::Psychedelic Petal Tunnel	Psikedelik taç yaprak tüneli
+UI.strings::Blobs	Akışkan şekiller
+UI.strings::Disco Texture	Disko dokusu
+UI.strings::No MIDI controller connected	Bağlı MIDI kontrolcüsü yok
+UI.strings::Small	Küçük

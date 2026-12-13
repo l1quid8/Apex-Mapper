@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	復元しました
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	復元できませんでした
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	購入を復元しました。
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	ありがとうございます
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	購入を完了できませんでした。もう一度お試しください。
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	フィードバックを送信できませんでした。インターネット接続を確認して、もう一度お試しください。
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	送信できませんでした
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	フィードバックを送信しました。
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	購入できませんでした
+Alert.strings::ALERT_NETWORK_TITLE	ネットワークに未接続
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	購入を復元できませんでした。もう一度お試しください。
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	ネットワーク接続を確認して、もう一度お試しください。
+Audio.strings::AUDIO_ROTATION	回転
+Audio.strings::GENERATOR_INFO_TRIGGER	何によって発動するかを決めます。「音声」では、選んだ帯域（「音量」の場合は全体のレベル）がメーター上のラインを超えるたびに発動します。スライダーをドラッグしてラインの位置を設定してください。「MIDI」では、ノートで発動します。任意のノートのほか、選んだノートや、コントローラーのキーを押して学習させたノートを使えます。このトリガーはジェネレーター専用で、「音声」画面の設定は使いません。
+Audio.strings::AUDIO_MIN	最小
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	保存済み Ch %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Ch %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	ヒットやタップがどれだけ短くても、トリガーのたびに形状全体を最初から最後まで再生します。ビートには最適な選択です。
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	このデバイスをBluetoothで公開し、近くのデバイスから見つけられるようにします。
+Audio.strings::AUDIO_BASS	低域
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	バンク %@ 入力
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	バンク %@ パラメータ
+Audio.strings::AUDIO_MIDI_LEARN	MIDIラーン
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • ノート %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	帯域の設定は1つの「設定」行にまとめて折りたたまれ、すべてが帯域の既定値を使っている間は「自動」と表示されます。タップして開くと、各設定の現在の値と、その横に「自動」ボタンが表示されます。ボタン（または行）をタップするとその設定を手動で調整でき、スライダーが表示されます。もう一度ボタンをタップすると「自動」に戻ります。いずれかの設定を手動にすると、行の表示は「カスタム」になります。ゲートについては、「自動」が音楽を監視し続け、帯域の最低レベルとピークの間にゲートを置きます。そのため曲が変化してもビートに合わせてトリガーし続け、ビートのない部分では位置を保ちます。
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	ノート：%ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	トラッキング %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	トリガーしてから帯域がピークに達するまでの時間です。短いとビートに合わせて鋭く立ち上がり、長いとゆっくり立ち上がります。
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	分割 %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	周波数 %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • ノート %ld
+Audio.strings::AUDIO_DISTANCE	距離
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	ヒットとヒットの間に、帯域がどれだけレベルを保つかを決めます。帯域自身のレベルに追従するため、安定したベースラインでは映像がある程度上がった状態を保ち、その上でキックが100まで突き抜けます。ベースのないセクションではゼロまで下がります。0では、ヒットだけに反応します。
+Audio.strings::AUDIO_BANDS_INFO_BAND	各帯域の中心周波数は、スペクトラム上のラインの下にあるハンドルです。左右にドラッグすると帯域を移動できます。低域・中域・高域には、それぞれ独自の範囲があります。
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	コントロール %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	ヒットの後、帯域が元のレベルに戻るまでの時間です。短いとパンチが効き、長いと余韻を残して消えていきます。
+Audio.strings::AUDIO_BANDS_INFO_GAIN	マイクの信号を増幅します。スペクトラム全体がゲインに合わせて拡大・縮小しますが、ゲートのドットは動きません。「自動」がオン（デフォルト）の間は、ゲインが音楽に合わせて自ら調整されます。音が大きくなるとすばやく下がり、静かなときはゆっくり上がり、無音のときは上がりません。手動で設定するには「自動」をタップしてオフにします。バーがほとんど動かない場合は上げ、すべてが上端に張り付いている場合は下げてください。
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	MIDIコントローラーをUSBで接続すれば、設定なしですぐに使えます。
+Audio.strings::AUDIO_MAX	最大
+Audio.strings::AUDIO_CLEAR	クリア
+Audio.strings::GENERATOR_INFO_GATE	形状がトリガーに追従します。立ち上がった後サステインレベルまで下がり、音がラインを上回っている間、またはキーが押されている間はそのレベルを保ち、それが終わるとリリースに入ります。
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	MIDIデバイスを公開
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	ローカルMIDIネットワーク上のデバイスを検索します。
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	音のレベルに直接追従するのではなく、トリガーされるたびにパラメータで決まった形状を再生します。ジェネレーターはパラメータごとに独立しているため、あるパラメータではゆっくり広がり、別のパラメータでは鋭く弾くといった組み合わせができます。
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	かんたん割り当て — バンク %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	各ヒットの音量が帯域のピークにどれだけ影響するかを決めます。0では、すべてのヒットが100まで届きます。上げるとピークがヒットに追従します。帯域の最近のヒットと同程度の音量なら100の少し手前、はるかに大きいヒット（アクセントやドロップ直後のキックなど）なら100に達し、それより弱いヒットは低い位置で止まります。帯域は数回のヒットで「大きい音」の基準を学び直すため、静かなパートでも少しすると再び高く上がるようになります。
+Audio.strings::AUDIO_LEARN_HELP	ラーンを使うか、チャンネルとCCを手動で入力してください。
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	入力 %ld に割り当てるコントロールを動かす
+Audio.strings::AUDIO_SETUP_MIDI	MIDI設定
+Audio.strings::GENERATOR_INFO_ATTACK	トリガーから形状のピークまでの時間です。
+Audio.strings::GENERATOR_INFO_RELEASE	トリガーが終わってからゼロに戻るまでの時間です。「ゲート」のみ。
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	入力 %ld
+Audio.strings::AUDIO_MIDDLE	中域
+Audio.strings::AUDIO_VERTICAL	縦
+Audio.strings::AUDIO_TREBLE	高域
+Audio.strings::GENERATOR_INFO_SUSTAIN	トリガーがオンの間、形状が保持されるレベルです。「ゲート」のみ。
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Ch %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	パラメータ %ld に割り当てるコントロールを動かす
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	音声 • %@
+Audio.strings::AUDIO_HAND_TRACKING	ハンドトラッキング
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	ノート %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	保存済み Ch %ld • ノート %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	この帯域のトリガーの高さで、ライン上のドットで示されます。帯域の信号がドットを上回ると帯域は100になり、下回ると0に戻ります。トリガー中はドットが塗りつぶされます。
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	ピークからサステインレベルまで下がって落ち着くまでの時間です。「ワンショット」ではサステインがないため、ゼロまで下がりきるまでの時間になります。
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC：%ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Ch %ld • ノート %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f 秒
+Audio.strings::AUDIO_RANGE	範囲
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Ch %ld ノート %ld
+Audio.strings::AUDIO_TOTAL	全帯域
+Audio.strings::AUDIO_AUDIO	音声
+Audio.strings::AUDIO_ENABLE_MIC	マイクを有効にする
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	MIDIデバイスを検索
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	帯域 %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	信号待機中…ノブやフェーダーを動かしてください
+Home.strings::HOME_ADVENT_REMINDER_BODY	開けて、今日のクリスマスビジュアルを解放しましょう。ずっとあなたのものです。
+Home.strings::HOME_SORT_ALPHABETICAL	名前順
+Home.strings::HOME_CATEGORY_ALL	おすすめ
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	今日のプレゼントを開けられます！
+Home.strings::EXTERNAL_DISPLAY_DETAILS	検出：%@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	テレビの「Manual Connection」に表示されているIPアドレスを入力してください。
+Home.strings::HOME_NEW_MAPPING	新規プロジェクト
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	ベリーのラインアート
+Home.strings::HOME_CONNECT_WIRED	有線
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	このプロジェクトは復元できません。
+Home.strings::HOME_IDEA_COZY_CABIN	くつろぎの小屋
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	AirPlay の場合はコントロールセンターを開き、「画面ミラーリング」→「ミラーリングを停止」をタップします。ケーブル接続の場合はアダプタを取り外します。
+Home.strings::HOME_IDEA_RETRO_DRIVE	レトロドライブ
+Home.strings::HOME_STEP_ONE	ステップ1
+Home.strings::CAST_STARTED_MESSAGE	プロジェクターのLazy Lighting Linkアプリに配信中です。
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	霜をまとったベル
+Home.strings::HOME_FULL_DOCUMENTATION	詳しいドキュメント
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	ウォームアップ後、シェーダーごとに %d フレームを %@ で測定します。
+Home.strings::HOME_ADVENT_SUBSCRIBE	Lazy Lighting Proを入手して、すべてのプレゼントを今すぐ開けましょう
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	解放したプレゼントは%@まで無料で使えます。Lazy Lighting Proならずっと使えます。
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	あと%@で開封
+Home.strings::HOME_TEMPLATES	テンプレートから始める
+Home.strings::CAST_PAIRING_PIN_MESSAGE	テレビに表示された4桁の PIN を入力してください。
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	真夜中のパターン
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	投影映像を Lazy Lighting Link に配信
+Home.strings::HOME_SAVED_SESSIONS	保存済みセッション
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	かぼちゃの灯り
+Home.strings::HOME_ADVENT_REMINDERS	プレゼントのリマインダー
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	毎日のプレゼントを通知でお知らせ
+Home.strings::HOME_THIS_SESSION	今回のセッション
+Home.strings::SHADER_AUDIT_MAX_FORMAT	最大 %.2f ms
+Home.strings::HOME_MAPPING_TITLE	マッピングを作成
+Home.strings::HOME_FREE_SLOT_REPLACE	新しいプロジェクトを開始
+Home.strings::HOME_PROJECTS	プロジェクト
+Home.strings::HOME_SECTION_PROJECTOR	プロジェクター
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	接続済み
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	完了 • シェーダー数：%d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	お化けの窓
+Home.strings::HOME_PROJECT_BADGE	シェイプ：%d · 映像：%d
+Home.strings::HOME_OPEN_WARNING	現在のマッピングへの変更は保存されません。続けますか？
+Home.strings::HOME_PROJECTOR_OUTPUT	出力
+Home.strings::HOME_OPEN_PROJECT_FORMAT	「%@」を開く
+Home.strings::HOME_CATEGORY_HOLIDAYS	季節のイベント
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	手を振る雪だるまのセーター
+Home.strings::HOME_CONNECT_NO_PROJECTOR	プロジェクターを持っていない
+Home.strings::EXTERNAL_DISPLAY_TITLE	外部ディスプレイ
+Home.strings::HOME_RENAME_TAKEN	この名前のプロジェクトはすでにあります。
+Home.strings::HOME_START_NEW_PROJECT_TITLE	新規プロジェクト
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	近日公開
+Home.strings::HOME_FREE_SLOT_GET_PRO	Lazy Lighting Proを入手
+Home.strings::HOME_OVERWRITE_WARNING	この保存ファイルを上書きしますか？
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	森のラインアート
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	無料アカウントで保存できるプロジェクトは1つです。新しく始めると「%@」は完全に削除されます。
+Home.strings::HOME_GALLERY_COMING_SOON	近日公開
+Home.strings::HOME_SHADER_AUDIT_TITLE	シェーダー性能測定
+Home.strings::HOME_CREATE_BLANK_PROJECT	空白から始める
+Home.strings::HOME_START_NEW_MAPPING	新規の空白プロジェクト
+Home.strings::HOME_TEMPLATE_CUBE	立方体
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	まだ結果がありません
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU 待機
+Home.strings::HOME_ADVENT_REVEAL_DONE	完了
+Home.strings::HOME_FREE_SLOT_GO_PRO	プロジェクト無制限
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	測定中 %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	松葉色のプレゼント
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	通知をオンにする
+Home.strings::HOME_FREE_SLOT_START_TITLE	新しいプロジェクトを始めますか？
+Home.strings::HOME_LOAD_PROJECT	プロジェクトを読み込む
+Home.strings::HOME_ADVENT_INTRO_TITLE	毎日、無料のホリデービジュアルを解放しましょう！
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	北欧フェアアイルのセーター
+Home.strings::HOME_IDEA_FREE	無料
+Home.strings::HOME_IDEA_USE	使う
+Home.strings::HOME_RESTORE_SESSION	前回のセッションを復元
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	%ld日目
+Home.strings::HOME_IDEA_BEAT_CUBE	ビートキューブ
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	プロジェクターに接続済み
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	イベント終了まであと%@
+Home.strings::HOME_CONNECT_PROJECTOR	プロジェクターを接続
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	平均 %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	後で
+Home.strings::HOME_QUICK_START_GUIDE	クイックスタートガイド
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	最後のアドベントプレゼントが待っています。開けて、今日のクリスマスビジュアルを解放しましょう。
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld日間のプレゼント
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	次のプレゼントまで
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link または AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	無料アカウントで保存できるプロジェクトは1つです。新しく始めると「%@」はゴミ箱に移動します。
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	高画質・安定・遅延なし
+Home.strings::HOME_CATEGORY_CUTE	かわいい
+Home.strings::HOME_PROJECTOR_LAG_TIP	遅延を感じたら、有線接続を試してください。
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	ベースパルスウォール
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	ペンギンパーティーのセーター
+Home.strings::HOME_CONNECT_WIRELESS	ワイヤレス
+Home.strings::HOME_IDEA_BUBBLE_PARTY	バブルパーティー
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	ホッホッホーのセーター
+Home.strings::HOME_ADVENT_REMINDER_TITLE	アドベントのプレゼントが届きました 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	接続
+Home.strings::HOME_DUPLICATE	複製
+Home.strings::HOME_PROJECT_NAME_BASE	プロジェクト
+Home.strings::HOME_IDEA_NEON_HORIZON	ネオンの地平線
+Home.strings::HOME_RENAME_TITLE	プロジェクト名を変更
+Home.strings::HOME_ADVENT_OPEN	開く
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	すべてのプレゼントを解放しました！
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	各シェーダーの描画時間を測定
+Home.strings::HOME_FILTER_ALL	すべて
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	セージ色のベルとツリー
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	クランベリー色のプレゼント
+Home.strings::HOME_SAVE_PROJECT	プロジェクトを保存
+Home.strings::HOME_AUTOSAVED	自動保存済み
+Home.strings::HOME_ADVENT_OPEN_ALL	すべて開く
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	雪だるまのパターン
+Home.strings::HOME_CONTINUE	続ける
+Home.strings::HOME_IDEAS_ZONE	アイデアから始める
+Home.strings::HOME_SAVED_PROJECTS	保存済みプロジェクト
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	ペパーミントのパターン
+Home.strings::SHADER_AUDIT_FAILED_ROW	失敗
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	プロジェクター未接続
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	無料版で使えるプロジェクトは1つだけです。\n「%@」は削除されます。
+Home.strings::HOME_ADVENT_REVEAL_TITLE	ビジュアルを解放しました！
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	自動保存済み · %@
+Home.strings::HOME_TAB_IDEAS	アイデア
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	サンタのそり
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	ずれた角を正しい位置にドラッグしてください。
+Home.strings::HOME_SECTION_DESIGNS	デザイン
+Home.strings::HOME_IDEA_PASTEL_DRIFT	パステルの流れ
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	松のラインアート
+Home.strings::HOME_SECTION_GET_STARTED	はじめる
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	メリークリスマス！ 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	プレゼントをタップして開けましょう
+Home.strings::HOME_SORT_LAST_EDITED	最終編集日
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Lazy Lighting Link または AirPlay を切断
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld個のビジュアルを解放しました！
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	らせんに光るツリー
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	作成日
+Home.strings::CAST_STARTED_TITLE	接続に成功しました
+Home.strings::HOME_DEFAULT_PROJECT_NAME	マッピング
+Home.strings::HOME_END_CONNECTION	接続を解除
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	光るツリーのセーター
+Home.strings::HOME_MY_PROJECTS	マイプロジェクト
+Home.strings::HOME_IDEA_COMING_SOON_BODY	完成済みのプロジェクトは今後のアップデートで追加予定です。これはプレビューです。
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	窓辺のライト
+Home.strings::HOME_WIRELESS_CONNECTION	ワイヤレス接続
+Home.strings::CAST_STOPPED_TITLE	ワイヤレス配信を停止しました
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	松のパターン
+Home.strings::HOME_ADVENT_CARD_TODAY	今日のプレゼントを開けられます
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	未接続
+Home.strings::HOME_LAST_SESSION	前回のセッション
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	ツリーのパターン
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	真夜中のラインアート
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	しんしんと降る雪
+Home.strings::CAST_FAILED_TITLE	ワイヤレス配信に失敗しました
+Home.strings::HOME_TEMPLATE_CIRCLE	円
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	ジンジャーブレッドのパレード
+Home.strings::HOME_TEMPLATE_SQUARE	正方形
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	ツアー
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	プレゼントのパターン
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	サンプル数：%d • %@ 計測
+Home.strings::HOME_GALLERY	Lazy Lighting ギャラリー
+Home.strings::HOME_DESIGNS_EMPTY	最近のプロジェクトがここに表示されます。
+Home.strings::HOME_FREE_SLOT_TITLE	プロジェクトを置き換えますか？
+Home.strings::HOME_RESUME	再開
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	キャンディケイン通りのセーター
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	解放したプレゼントは%@まで無料で使えます。
+Home.strings::HOME_CATEGORY_HALLOWEEN	ハロウィン
+Home.strings::HOME_LAZY_LINK_SUBTITLE	ワイヤレスで接続
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	キャンディケインのストライプ
+Home.strings::HOME_PRESET_LOAD_FAILED	このプリセットを読み込めませんでした
+Home.strings::HOME_ADVENT_INTRO_OK	OK
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lightingは、選択したスマートライトの色と明るさを調整するためにHomeKitを使用します。
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lightingは、形状の検出、ライブカメラ映像の表示、モーションのトラッキング、ペアリングコードのスキャンにカメラを使用します。
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lightingは、デバイスとテレビ受信機の間で映像を送信するためにローカルネットワークを使用します。
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	MIDIデバイスへの接続にBluetoothを使用します
+InfoPlist.strings::NSUserTrackingUsageDescription	ユーザーがこのアプリを見つけた経路を知るためにトラッキングを使用します
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lightingは、書き出した画像と動画を写真ライブラリに保存します。
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lightingは、映像を音楽や音に反応させるためにマイクを使用します。
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	AprilTagトラッキングを始める前に、プロジェクターまたは外部ディスプレイを接続してください。
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	編集するシェイプを選択
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	主な被写体が見つかりました。「完了」をタップするか、「シェイプ」に切り替えて輪郭を手動で設定できます。
+Mapping.strings::MAPPING_SHAPE_BOX	直方体
+Mapping.strings::MAPPING_DUPLICATE	複製
+Mapping.strings::MAPPING_SHAPE_CIRCLE	円
+Mapping.strings::MAPPING_BACKGROUND_TITLE	マッピング背景
+Mapping.strings::MAPPING_SHAPE_SQUARE	四角
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	カメラロールに保存
+Mapping.strings::MAPPING_RESET	リセット
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	ポイントが複数あるシェイプには曲げを追加できません。続けるには、四角形にリセットしてください。
+Mapping.strings::MAPPING_SHAPE_IMAGE	画像
+Mapping.strings::Allow camera access to detect shapes with the camera.	カメラでシェイプを検出するには、カメラへのアクセスを許可してください。
+Mapping.strings::MAPPING_CONTOUR_NORMAL	標準
+Mapping.strings::MAPPING_HIDE	非表示
+Mapping.strings::MAPPING_SHAPE_CUBE	キューブ
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	この設定では奥行きの領域が残りません。内側余白を小さくするか、境界を調整してください。
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	2つ目のアンカーを追加
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	はっきり
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	画像の取り込み元を選択してください。
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	写真を選択してください。検出した長方形を黒い枠で表示します。
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	主な被写体を検出中...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	縦向き・左
+Mapping.strings::MAPPING_TAB	マッピング
+Mapping.strings::MAPPING_CONTOUR_DETAIL	精度
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	長方形の検出エラー：%1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	テンプレートを書き出せませんでした
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	もっと大きく輪郭を描いてください
+Mapping.strings::MAPPING_ANCHOR_LOCKED	固定済み
+Mapping.strings::MAPPING_CONTOUR_MODE	モード
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	ひと続きの輪郭を描いてください
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	縦向き・右
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	ペーストする画像がありません
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	右
+Mapping.strings::MAPPING_CONTOUR_CLEAN	なめらか
+Mapping.strings::MAPPING_CONTOUR_FOCUS	対象
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	シェイプをタップ
+Mapping.strings::Import from Photos	写真から読み込む
+Mapping.strings::MAPPING_TUT_4_BODY	音声、MIDI、動きを好きなパラメータに割り当てると、光がビートに反応します。
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	抽出
+Mapping.strings::MAPPING_CURVE	カーブ
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision切り抜き
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	不透明度
+Mapping.strings::Allow camera access for April Tag Tracking.	AprilTagトラッキングを使うには、カメラへのアクセスを許可してください。
+Mapping.strings::Camera	カメラ
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	左右反転
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	もう一度テンプレートの保存または共有をお試しください。
+Mapping.strings::MAPPING_WIDTH	幅
+Mapping.strings::MAPPING_RESET_TO_POLYGON	多角形にリセット
+Mapping.strings::MAPPING_SPHERE	球体
+Mapping.strings::MAPPING_TUT_COACH_PLAY	マッピングができたら、再生モードで映像を追加しましょう。
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	標準
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	画像を解析中…
+Mapping.strings::MAPPING_NEW_SHAPE	新規シェイプ
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	スナップを有効にする
+Mapping.strings::Mini-map Thumbnails	ミニマップのサムネイル
+Mapping.strings::MAPPING_EDIT	編集
+Mapping.strings::MAPPING_RADIUS	角丸
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	多角形にリセットしますか？
+Mapping.strings::MAPPING_DEPTH	奥行き
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	%1$d個のシェイプが見つかりました。ボタンで選択し、「完了」をタップしてください。
+Mapping.strings::MAPPING_HEIGHT	高さ
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	透過PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	小
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	選択したシェイプを削除
+Mapping.strings::MAPPING_FLIP	反転
+Mapping.strings::MAPPING_CUBE_SIZE	サイズ
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	テンプレートを保存するには、設定で写真ライブラリへのアクセスを許可してください。共有から書き出すこともできます。
+Mapping.strings::MAPPING_BEND_COACH	シェイプの辺をタップして曲げる
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	調整
+Mapping.strings::MAPPING_EDGE_HANDLES	辺のハンドル
+Mapping.strings::MAPPING_SHAPE_OUTLINE	輪郭
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	自動
+Mapping.strings::MAPPING_DEPTH_CURVE	奥行きのカーブ
+Mapping.strings::MAPPING_DEPTH_INSET	縁の内側余白
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	マッピング背景を置き換えますか？
+Mapping.strings::MAPPING_CUBE_TITLE	3Dキューブ
+Mapping.strings::MAPPING_SNAP_CORNERS	角をスナップ
+Mapping.strings::MAPPING_TUT_4_TITLE	音楽に合わせて動かす
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	曲線のあるシェイプにはポイントを追加できません。続けるには、四角形にリセットしてください。
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	別のシェイプを選択
+Mapping.strings::MAPPING_ANCHOR_COUNT	アンカー：%d
+Mapping.strings::MAPPING_TUT_3_TITLE	映像とエフェクトを追加
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	再解析
+Mapping.strings::April Tag Tracking	AprilTagトラッキング
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	投影位置を合わせるための参照画像を作成します。
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	横
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	ポイントサイズ
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	%d個を選択中。タップして追加できます。
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	主な被写体のマスクを作成できませんでした。
+Mapping.strings::MAPPING_TUT_2_TITLE	シェイプを作って合わせる
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	枠線を表示
+Mapping.strings::MAPPING_CONTOUR_FAST	高速
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	マッピングテンプレート
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	投影面を撮影して、マッピング背景に使用します。
+Mapping.strings::MAPPING_GENERAL_SETTINGS	一般設定
+Mapping.strings::MAPPING_TUT_3_BODY	再生モードでは、リアルタイムのシェーダーや動画、エフェクトをシェイプに表示できます。
+Mapping.strings::MAPPING_CONTOUR_DETAILED	詳細
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	今後表示しない
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	奥 → 手前。カーブまたはハンドルをドラッグして、なめらかに曲げます。
+Mapping.strings::Allow camera access to capture a mapping background.	マッピング背景を撮影するには、カメラへのアクセスを許可してください。
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	クリップボードからペースト
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	初回のみ奥行き推定モデルをダウンロードします（%@）。
+Mapping.strings::MAPPING_EDIT_VISUAL	映像を編集
+Mapping.strings::MAPPING_EXPORT_PREVIEW	マッピングテンプレートのプレビュー
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	大
+Mapping.strings::MAPPING_DEPTH_PHOTO	写真
+Mapping.strings::MAPPING_RECTANGLE_NONE	長方形が見つかりませんでした。
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	シェイプを識別中...
+Mapping.strings::MAPPING_TUT_1_TITLE	あらゆるものに映像を投影
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	設定を開く
+Mapping.strings::MAPPING_UNHIDE	再表示
+Mapping.strings::MAPPING_ANCHOR_POINT	アンカー
+Mapping.strings::MASK	マスク
+Mapping.strings::MAPPING_BEND	曲げる
+Mapping.strings::MAPPING_POINT	ポイントを追加
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	長方形を検出中…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	背景が透明な画像を読み込みます
+Mapping.strings::MAPPING_TUT_COACH_DRAG	角をドラッグして投影面に合わせます
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	アンカー%dを移動
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	スマートシェイプ検出
+Mapping.strings::MAPPING_CONTOUR_FINE	細かい
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	解析がタイムアウトしました。もっとシンプルな画像をお試しください。
+Mapping.strings::MAPPING_DEPTH_PREVIEW	プレビュー
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	アンカー%dを削除
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	シェイプを追加
+Mapping.strings::MAPPING_PERSPECTIVE	遠近法
+Mapping.strings::MAPPING_ROTATE	回転
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	フォトライブラリを開く
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	透過画像を追加
+Mapping.strings::MAPPING_ORIENTATION_TITLE	プロジェクターの向き
+Mapping.strings::MAPPING_DEPTH_DIVIDER	境界 %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	写真の背景
+Mapping.strings::MAPPING_TUT_COACH_ADD	＋をタップして最初のシェイプを追加
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	主な被写体
+Mapping.strings::MAPPING_EDGES	辺
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	市松模様
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	無効な画像
+Mapping.strings::MAPPING_EXPORT_SAVED	カメラロールに保存しました
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	背景が透明なPNG画像を選択してください。
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	%1$d個の長方形を検出しました。
+Mapping.strings::MAPPING_DEPTH_EDIT	奥行きを編集
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	写真への保存を許可
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	置き換える
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	キャンセルしました。
+Mapping.strings::MAPPING_TUT_SKIP	チュートリアルをスキップ
+Mapping.strings::4 (Square)	4（四角）
+Mapping.strings::MAPPING_TRANSFORM	変形
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	写真内の目印になる部分をタップして固定します。キャンセルするには、もう一度「アンカー」をタップしてください。
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	左
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	主な被写体が見つかりませんでした。
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	縦
+Mapping.strings::MAPPING_TUT_2_BODY	四角、円、キューブ、テキストを追加し、角をドラッグして実物に合わせましょう。
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	ここにはシェイプが見つかりませんでした。別の場所をタップしてください。
+Mapping.strings::MAPPING_EXPORT_SHARE	共有
+Mapping.strings::MAPPING_RETURN_HOME	ホームに戻る
+Mapping.strings::MAPPING_TUT_CONTINUE	作成を始める
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	上下逆
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	中
+Mapping.strings::MAPPING_EXPORT_SAVING	保存中…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	シェイプを解析中...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	写真を位置合わせ用の背景に使います。
+Mapping.strings::MAPPING_SHOW_VISUAL	映像を表示
+Mapping.strings::Corners	角
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	テンプレート
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	デフォルト
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	はっきりしたシェイプが見つかりませんでした。「最小サイズ」を下げるか、「対象」を「すべて」にするか、「主な被写体」をお試しください。
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	抽出したいシェイプをタップしてください。
+Mapping.strings::MAPPING_TUT_NEXT	次へ
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	切り抜き・奥行き・ラインを切り替えます。
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	アンカーを置き直す
+Mapping.strings::MAPPING_DELETE	削除
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	マッピングで写真を使う方法を選択してください。
+Mapping.strings::MAPPING_SHAPE_TEXT	テキスト
+Mapping.strings::Use Template Image	テンプレート画像を使用
+Mapping.strings::MAPPING_ROUND_CORNER	角を丸める
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	多角形では入力映像を変形できません。再生をタップしてマスクモードに切り替えると表示できます。
+Mapping.strings::MAPPING_CORNER_RADIUS	角の丸み
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	使用できる画像データがありません。
+Mapping.strings::MAPPING_FLIP_VERTICAL	上下反転
+Mapping.strings::MAPPING_ANCHOR_REMOVE	アンカーを削除
+Mapping.strings::A camera is required to capture a mapping background.	マッピング背景の撮影にはカメラが必要です。
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	テンプレート画像を使用
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	オプション
+Mapping.strings::A camera is required for April Tag Tracking.	AprilTagトラッキングにはカメラが必要です。
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	4つのAprilTagを投影し、背景を自動撮影して位置を合わせます。
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	マッピング背景は1つだけ設定できます。新しく追加すると、現在の背景が置き換わります。
+Mapping.strings::MAPPING_CUBE_ROLL	ロール
+Mapping.strings::MAPPING_EXPORT_CONTRAST	コントラストカラー
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	画像を読み込みました。長方形を検出中…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	感度
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	テキストを入力
+Mapping.strings::MAPPING_SHAPE_POLYGON	多角形
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	写真を撮ってシェイプを自動検出
+Mapping.strings::MAPPING_REMOVE_WELD	角の連結を解除
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	マッピング背景を追加
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	カメラへのアクセスが必要です
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	画像をクリップボードにコピーしてから、もう一度お試しください。
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	手動
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	シェイプの精度
+Mapping.strings::MAPPING_TUT_1_BODY	マッピングで、身の回りのものがスクリーンに。ここで描いたシェイプが、プロジェクターの光になります。
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	最小サイズ
+Mapping.strings::MAPPING_ROTATE_180	180°回転
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	投影面の撮影方法を選択してください。
+Mapping.strings::MAPPING_SETTINGS_TITLE	マッピング設定
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	多角形はマスクモード専用です
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	長方形マスク
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	設置できた
+Onboarding.strings::CONNECTION_PLACE_TITLE	プロジェクターを設置しよう
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	所要時間は1〜2分
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	両方を同じ Wi-Fi につなぐ
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	まだ持っていない
+Onboarding.strings::CONNECTION_LINK_MANUAL	手動で接続
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	好みを設定する
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	空間に命を吹き込む、美しい映像を作りましょう。
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	差し込んだ
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	最初のテストマッピングを作ろう
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	プロジェクターがなくても大丈夫。
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	AirPlay のリストから選ぶ
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	プロジェクター接続済み
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	いちばん簡単に設定できる
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	プロジェクターを接続
+Onboarding.strings::ONBOARDING_INTRO_GOAL	ゴール
+Onboarding.strings::WELCOME_TITLE	Lazy Lighting へ\nようこそ
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	この画面で試す
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link または AirPlay で、気軽にお試し。
+Onboarding.strings::CONNECTION_DONE_BODY	プロジェクターの準備ができました。最初のマッピングを始めましょう。
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	単色
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	照明を落とすと色がきれいに見えます
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	HDMI 側をプロジェクターに差し込む
+Onboarding.strings::CONNECTION_HELP_CABLE	ケーブルの両端をしっかり差し込む
+Onboarding.strings::WELCOME_POCKET_TAGLINE	ポケットサイズのプロジェクションマッピング
+Onboarding.strings::CONNECTION_USE_AIRPLAY	AirPlay を使う
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	マッピングの好みをカスタマイズ
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	「%@」をタップしてシェイプを追加します。
+Onboarding.strings::ONBOARDING_INTRO_HOW	使い方
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	準備完了！
+Onboarding.strings::CONNECTION_HELP_LENS	レンズカバーを開け、プロジェクターをスタンバイから復帰させる
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	プロジェクターで Lazy Lighting Link を開く
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	どんなプロジェクターにも対応
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	プロジェクターの電源を入れて HDMI を選ぶ
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	猫を探しています
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	まだプロジェクターは不要です
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Apple TV または AirPlay 対応プロジェクターの電源を入れる
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	次の項目を試してから、もう一度確認してください。
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	開いた
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	同じ Wi-Fi につないだ
+Onboarding.strings::ONBOARDING_DESIGN_BODY	ずれた角を正しい位置にドラッグしてください。
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	今すぐ制作を開始、プロジェクターは後から追加
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	初めてのマッピングが完成しました
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	%@ - HDMI ケーブルで接続
+Onboarding.strings::CONNECTION_HARDWARE_BODY	プロジェクションマッピングに必要なおすすめ機材をご覧ください。
+Onboarding.strings::ONBOARDING_TAGLINE	ポケットサイズのプロジェクションマッピング。
+Onboarding.strings::CONNECTION_POWER_BODY	電源ボタンを押し、レンズカバーがあれば外してください。
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	初めてのマッピングをデザインしよう
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	最初のショーを数分で作りましょう
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	はじめてのマッピング
+Onboarding.strings::CONNECTION_CONNECTING	接続中…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	スマホひとつで、何にでもマッピング。
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	プロジェクターを接続して、マッピングを映しましょう
+Onboarding.strings::CONNECTION_SKIP_SETUP	プロジェクターの設定をスキップ
+Onboarding.strings::CONNECTION_HELP_POWER	プロジェクターの電源が入っているか確認
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	タイル
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	おすすめのプロジェクターと\nアクセサリを見る
+Onboarding.strings::CONNECTION_METHOD_TITLE	接続方法を選択
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	プロジェクターなしで始める
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link はプロジェクターをワイヤレス画面にし、完成した動画を単独で再生することもできます。プロジェクターのアプリストアから入手してください。
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	光るところを見る
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	いいですね！新しいマッピングを再生しよう。
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	ハイライトされたビジュアルをタップして光らせましょう。
+Onboarding.strings::WELCOME_SUBTITLE	プロジェクションマッピングを手軽に
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	%@ の Lightning ポートとプロジェクターの HDMI ポートを接続してください。
+Onboarding.strings::CONNECTION_METHOD_BODY	このデバイスにプロジェクターを接続して、初めてのマッピングを作りましょう。
+Onboarding.strings::CONNECTION_DONE_TITLE	準備完了！
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	%@ の USB ポートとプロジェクターの HDMI ポートを接続してください。
+Onboarding.strings::CONNECTION_PLACE_BODY	テーブルや三脚に置いて、照らしたいものに向けてください。
+Onboarding.strings::WELCOME_START_BUTTON	はじめる
+Onboarding.strings::ONBOARDING_SETUP_TITLE	プロジェクトを準備しています
+Onboarding.strings::CONNECTION_CHECK_NO	いいえ、見えません
+Onboarding.strings::CONNECTION_TV_TITLE	プロジェクターがなくても大丈夫。
+Onboarding.strings::ONBOARDING_PICK_BODY	テンプレートを選んで始めましょう
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	プロジェクターがまだ見つかりません
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	マッピング完成！
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	アプリで Live Cast を開く
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	ワイヤレス接続に切り替え
+Onboarding.strings::CONNECTION_CHECK_BODY	プロジェクターに Lazy Lighting のロゴ入りの白いグリッドが表示されているはずです。
+Onboarding.strings::CONNECTION_READY_BODY	お持ちのプロジェクターをすぐに接続できるようご案内します。なくても、今すぐ作品づくりを始められます。
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	ケーブルを %@ に差し込む
+Onboarding.strings::CONNECTION_HELP_PORT	別の HDMI ポートやケーブルを試す
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	マッピングを保存しています
+Onboarding.strings::CONNECTION_HELP_RETRY	もう一度確認
+Onboarding.strings::WELCOME_LEGAL_FORMAT	続行すると、%1$@と%2$@に同意したものとみなされます
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	そう、クローゼットの奥で眠っているあの一台でも。
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	ルックを選ぶ
+Onboarding.strings::CONNECTION_HELP_ADAPTER	アダプタに充電ポートがあれば電源を接続する
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	遅延なし
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	初めてですか？設定ガイドを見る
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	%@ とプロジェクターを同じネットワークにつないでください。
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	対象に向けて、だいたい中央に
+Onboarding.strings::CONNECTION_CABLE	ケーブルで接続
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	ケーブルでもワイヤレスでも
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	ケーブルが必要ですか？
+Onboarding.strings::CONNECTION_HDMI_INPUT	自動で接続されない場合は、プロジェクターの入力を HDMI に切り替えてください。
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Apple TV または AirPlay 対応プロジェクターの電源を入れ、リストから選んでください。
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	ビジュアルを読み込んでいます
+Onboarding.strings::CONNECTION_HELP_RECONNECT	ケーブルを抜いて差し直す
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	壁に映像を出しましょう
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	約1〜3m離す
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	あとから変更できます。
+Onboarding.strings::CONNECTION_PLUG_WAITING	プロジェクターを待っています…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	+ をタップしてビジュアルを選びましょう。
+Onboarding.strings::CONNECTION_POWER_TITLE	プロジェクターの電源を入れる
+Onboarding.strings::CONNECTION_HDMI_TITLE	プロジェクターで HDMI を選ぶ
+Onboarding.strings::CONNECTION_HELP_INPUT	プロジェクターの入力（ソース）を HDMI に切り替える
+Onboarding.strings::CONNECTION_LINK_SEARCHING	プロジェクターを探しています…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	箱
+Onboarding.strings::CONNECTION_CHECK_TITLE	壁にこれが映っていますか？
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	マッピングを微調整する
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	デバイスは接続されているので、多くの場合プロジェクター側の設定が原因です。
+Onboarding.strings::CONNECTION_DONE_CONFIRM	マッピングを始める
+Onboarding.strings::CONNECTION_TV_BODY	この画面でビジュアルを再生し、プロジェクターを手に入れたら接続しましょう。
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	スタイルを適用しています
+Onboarding.strings::WELCOME_TITLE_ALT	Lazy Lighting へ\nようこそ⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	初めてのマッピングまで、あと一歩
+Onboarding.strings::CONNECTION_VIEW_GUIDE	接続ガイドを見る
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	どんなプロジェクターでもOK
+Onboarding.strings::CONNECTION_POWER_CONFIRM	電源が入った
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	プロジェクターを接続
+Onboarding.strings::ONBOARDING_INTRO_TITLE	はじめてのマッピングを作成
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	テンプレートを選ぶ
+Onboarding.strings::CONNECTION_CHECK_YES	はい、見えます
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	今すぐ映像づくりを始めて、プロジェクターは後から接続できます。
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	プロジェクターが下に表示されます。タップして接続します。
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	すべてぴったり合いました。
+Onboarding.strings::ONBOARDING_PICK_TITLE	最初のプロジェクトを作ろう
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	対応ケーブルを見る
+Onboarding.strings::CONNECTION_LINK_APP_BODY	まだ入っていない場合は、プロジェクターのアプリストアから入手してください。
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	iPadひとつで、何にでもマッピング。
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	プロジェクターをまだ持っていない
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	渦巻き
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	またたき
+Parameters.strings::PARAMETERS_BLOOM	ブルーム
+Parameters.strings::PARAMETERS_CHARGE	電荷
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	漂い
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	奥行きのブルーム
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	レイヤー数
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	ファセットの傾き
+Parameters.strings::PARAMETERS_SHATTER	粉砕
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	影の長さ
+Parameters.strings::PARAMETERS_VEL_FLOW	速度場の流れ
+Parameters.strings::PARAMETERS_GROUP_TIME	時間
+Parameters.strings::PARAMETERS_TRAILS	軌跡
+Parameters.strings::PARAMETERS_TILE_SIZE	タイルサイズ
+Parameters.strings::PARAMETERS_SMOKE	煙
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	糸の幅
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	タイルの色ゆらぎ
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	エッジのコントラスト
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	炎のうねり
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	ランプの暖かさ
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	透明な背景
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	色の広がり
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	糸の数
+Parameters.strings::PARAMETERS_NODE_COUNT	ノード数
+Parameters.strings::PARAMETERS_ROTATE_X	回転 X
+Parameters.strings::PARAMETERS_SLICES	分割数
+Parameters.strings::PARAMETERS_GROUP_RING	リング
+Parameters.strings::PARAMETERS_GROUP_FX	エフェクト
+Parameters.strings::PARAMETERS_PALETTE_SPEED	配色の速度
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	ペン先の火花
+Parameters.strings::PARAMETERS_BRIGHTNESS	明るさ
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	縁の発光
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	なめらかさ
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	色分散
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	線の揺らぎ
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	ドットの呼吸
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	文字の密度
+Parameters.strings::PARAMETERS_CHAOS	カオス
+Parameters.strings::PARAMETERS_DEPTH_SPEED	速度
+Parameters.strings::PARAMETERS_DEPTH_TEAR	裂け目
+Parameters.strings::PARAMETERS_SPREAD	広がり
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	稲妻の幅
+Parameters.strings::PARAMETERS_VALUE	値
+Parameters.strings::PARAMETERS_BORDER_COLOR	枠線の色
+Parameters.strings::PARAMETERS_SWIRL	渦
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	金属の暖かみ
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	トンネル速度
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	槌目の深さ
+Parameters.strings::PARAMETERS_FLICKER	ちらつき
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	ブロブの滑らかさ
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	物理
+Parameters.strings::PARAMETERS_POST_FX	後処理エフェクト
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	コミックインク
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	奥行きの視差
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	タイルの漂い
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	筋の拡大率
+Parameters.strings::PARAMETERS_TILES	タイル
+Parameters.strings::PARAMETERS_VIEW_Y	視点 Y
+Parameters.strings::PARAMETERS_BOUNCE	跳ね返り
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	色の分離
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	光の高さ
+Parameters.strings::PARAMETERS_NODES	ノード
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	領域のばらつき
+Parameters.strings::PARAMETERS_PALETTE_FREQ	配色の周波数
+Parameters.strings::PARAMETERS_PHASE_B	青の位相
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	光の幅
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	ブロブの揺れ
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	色の循環数
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	垂れの輝き
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	エコー数
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	線の重なり
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	光の角度
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	エコーの間隔
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	タイルの大きさ
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	ハロー
+Parameters.strings::PARAMETERS_GROUP_PATTERN	パターン
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	層の数
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	ピクセルの変化
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	残光
+Parameters.strings::PARAMETERS_OPEN_WIDTH	開口部の幅
+Parameters.strings::PARAMETERS_GROUP_BOX	ボックス
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	炎の色
+Parameters.strings::PARAMETERS_POS_Y	位置 Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	スイープ幅
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	雨の量
+Parameters.strings::PARAMETERS_DETAIL	細かさ
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	色相のずれ
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	カーテンのシャープさ
+Parameters.strings::PARAMETERS_OBLIQUE	傾斜
+Parameters.strings::PARAMETERS_DEPTH_HOLD	段の動き
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGBずれ
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	書き順
+Parameters.strings::PARAMETERS_ROTATE	回転
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	レリーフの深さ
+Parameters.strings::PARAMETERS_WARMTH	暖かさ
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	パッチワーク
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	稲妻の数
+Parameters.strings::PARAMETERS_COLOR	色
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	しずくの光沢
+Parameters.strings::PARAMETERS_SMOOTHNESS	滑らかさ
+Parameters.strings::PARAMETERS_VIGNETTE	ビネット
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	管の色ばらつき
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	点のサイズ
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	きらめきの帯
+Parameters.strings::PARAMETERS_DRAW_HUE	描画の色相
+Parameters.strings::PARAMETERS_WALL_HUE	壁の色相
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	線への引き寄せ
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	さまよい
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	光 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	ズーム速度
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	点滅の速さ
+Parameters.strings::PARAMETERS_FLOW_SPEED	流れの速さ
+Parameters.strings::PARAMETERS_GROUP_COLOR	色
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	パルス幅
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	光の赤
+Parameters.strings::PARAMETERS_PHASE	位相
+Parameters.strings::PARAMETERS_REPETITIONS	繰り返し回数
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	星の色相
+Parameters.strings::PARAMETERS_BREATHE	呼吸
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	版ずれ
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	傾斜の反応
+Parameters.strings::PARAMETERS_DEPTH_BEAT	衝突
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	連鎖
+Parameters.strings::PARAMETERS_HUE_SHIFT	色相シフト
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	奥行きの広がり
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	走査線の幅
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	リングの間隔
+Parameters.strings::PARAMETERS_DYE_FLOW	染料の流れ
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	線の幅
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	目地の輝き
+Parameters.strings::PARAMETERS_MODE	モード
+Parameters.strings::PARAMETERS_RING_WIDTH	リング幅
+Parameters.strings::PARAMETERS_DEPTH	奥行き
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	ストロークの長さ
+Parameters.strings::PARAMETERS_GROUP_OPENING	開口部
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	線のコントラスト
+Parameters.strings::PARAMETERS_BRUSH_SIZE	ブラシサイズ
+Parameters.strings::PARAMETERS_CENTER_LIGHT	中心の光
+Parameters.strings::PARAMETERS_BLOB_RADIUS	ブロブ半径
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	レーザーの太さ
+Parameters.strings::PARAMETERS_DEPTH_CURL	うねり
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	スキャンの残像
+Parameters.strings::PARAMETERS_ERUPTION	噴出
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	色の周波数
+Parameters.strings::PARAMETERS_VEL_TRAILS	速度の軌跡
+Parameters.strings::PARAMETERS_GROUP_OPACITY	不透明度
+Parameters.strings::PARAMETERS_SQUARE	正方形
+Parameters.strings::PARAMETERS_DEPTH_GLINT	きらめき
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	アクセントの彩度
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	ペンの太さ
+Parameters.strings::PARAMETERS_TEXTURE_WARP	テクスチャの歪み
+Parameters.strings::PARAMETERS_ACCENT_HUE	アクセントの色相
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	波の広がり
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	らせんの数
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	色の量
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	光沢
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	背景の線
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	縞 / ビネット
+Parameters.strings::PARAMETERS_EXPONENT	指数
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	揺れの速さ
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	色の循環速度
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	反射の拡大率
+Parameters.strings::PARAMETERS_RINGS	リング群
+Parameters.strings::PARAMETERS_GROUP_BLOOM	ブルーム
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	減衰
+Parameters.strings::PARAMETERS_LAYER_ALPHA	レイヤーのアルファ
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	しずくの大きさ
+Parameters.strings::PARAMETERS_NODE_ORBIT	ノードの軌道
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	熱さ
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	ハイライト強調
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	水の明るさ
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	鉛線の幅
+Parameters.strings::PARAMETERS_CORE_BIAS	中心への偏り
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2 強度
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	パールホワイト
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	開口部の高さ
+Parameters.strings::PARAMETERS_SEQUENCE	シーケンス
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	細胞の拡大率
+Parameters.strings::PARAMETERS_PALETTE	配色
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	色の段階数
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	奥行きの電荷
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	彩度
+Parameters.strings::PARAMETERS_KALEIDO	万華鏡
+Parameters.strings::PARAMETERS_SPEED	速度
+Parameters.strings::PARAMETERS_CURVE	カーブ
+Parameters.strings::PARAMETERS_SHAPE_GAIN	形状の強調
+Parameters.strings::PARAMETERS_NODE_SIZE	ノードサイズ
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	軌跡の発光
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	コントラスト
+Parameters.strings::PARAMETERS_GRAVITY	重力
+Parameters.strings::PARAMETERS_HORIZONTAL	水平
+Parameters.strings::PARAMETERS_ITERATIONS	反復回数
+Parameters.strings::PARAMETERS_LINE_WIDTH	線の幅
+Parameters.strings::PARAMETERS_BREAKUP	分解
+Parameters.strings::PARAMETERS_COLOR_BOOST	色の強調
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	リボン数
+Parameters.strings::PARAMETERS_INTENSITY	強度
+Parameters.strings::PARAMETERS_CYCLE_SPEED	循環速度
+Parameters.strings::PARAMETERS_RAINBOW	虹
+Parameters.strings::PARAMETERS_PULSE	脈動
+Parameters.strings::PARAMETERS_GROUP_SHAPE	形状
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	構造
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	布の明るさ
+Parameters.strings::PARAMETERS_WALL_THICKNESS	壁の厚さ
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	風の揺れ
+Parameters.strings::PARAMETERS_BANDS	帯
+Parameters.strings::PARAMETERS_WIDTH	幅
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	手ぶれ
+Parameters.strings::PARAMETERS_DEPTH_FLOW	流れ
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	スイープの方向
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	カーテンの数
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	ジジッ音
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	レーザーの色相
+Parameters.strings::PARAMETERS_ROTATE_Y	回転 Y
+Parameters.strings::PARAMETERS_PETALS	花びら
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	虹の広がり
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	色相 A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	背景の明るさ
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	サーモ
+Parameters.strings::PARAMETERS_PAN_BASE	基準の移動量
+Parameters.strings::PARAMETERS_WARP_AMOUNT	歪みの量
+Parameters.strings::PARAMETERS_WAVE_SPEED	波の速さ
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	走査線
+Parameters.strings::PARAMETERS_OVERSCAN	オーバースキャン
+Parameters.strings::PARAMETERS_WARP_SCALE	歪みの拡大率
+Parameters.strings::PARAMETERS_FOV	視野角
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	奥行きのカーブ
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	点灯する管
+Parameters.strings::PARAMETERS_INK_TRAILS	インクの軌跡
+Parameters.strings::PARAMETERS_ROUGHNESS	粗さ
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	波頭の鋭さ
+Parameters.strings::PARAMETERS_Z_SPEED	Z 速度
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	ビーム幅
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	煙のやわらかさ
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	緑 / 紫
+Parameters.strings::PARAMETERS_SCALE	拡大率
+Parameters.strings::PARAMETERS_COLOR_CYCLE	色の循環
+Parameters.strings::PARAMETERS_GAMMA	ガンマ
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	万華鏡の滑らかさ
+Parameters.strings::PARAMETERS_GROUP_BORDER	枠線
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	群れの大きさ
+Parameters.strings::PARAMETERS_GROUP_DRAW	描画
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	光の青
+Parameters.strings::PARAMETERS_GROUP_TOUCH	タッチ
+Parameters.strings::PARAMETERS_REPEAT	繰り返し
+Parameters.strings::PARAMETERS_ROTATE_BASE	基準の回転
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	ひだの深さ
+Parameters.strings::PARAMETERS_GROUP_LIGHT	光
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	岩肌の明るさ
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	奥行きの歪み
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	材質
+Parameters.strings::PARAMETERS_LIGHT_MODE	ライトモード
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	残り火の輝き
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	流れる速さ
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	粒状感
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	変形
+Parameters.strings::PARAMETERS_RADIUS	半径
+Parameters.strings::PARAMETERS_TWIST	ねじれ
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	列数
+Parameters.strings::PARAMETERS_DEPTH_TWIST	ねじれ
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	火花の強さ
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	コーラス
+Parameters.strings::PARAMETERS_WIGGLE	細かな揺れ
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	線の間隔
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	リング幅
+Parameters.strings::PARAMETERS_HUE_SPEED	色相の変化速度
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	屈折
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	輪郭の引っかかり
+Parameters.strings::PARAMETERS_FILL_OPACITY	塗りの不透明度
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	ニスのつや
+Parameters.strings::PARAMETERS_AMPLITUDE	振幅
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	裂けのずれ
+Parameters.strings::PARAMETERS_THICKNESS	太さ
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	配色ソース
+Parameters.strings::PARAMETERS_EMBERS	残り火
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	呼吸
+Parameters.strings::PARAMETERS_GROUP_LOOK	見た目
+Parameters.strings::PARAMETERS_COLOR_FLOW	色の流れ
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	筋のコントラスト
+Parameters.strings::PARAMETERS_VIEW_X	視点 X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	枝分かれ
+Parameters.strings::PARAMETERS_BACKGROUND	背景
+Parameters.strings::PARAMETERS_ALPHA	アルファ
+Parameters.strings::PARAMETERS_PIE_FILL	扇形の塗り
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	テクスチャの流れ
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	ドットの間隔
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	線の太さ
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	テクスチャのコントラスト
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	光源の高さ
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	トーンの幅
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	インクの色
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	形状の衝突
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	表面の凹凸
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	揺れの周波数
+Parameters.strings::PARAMETERS_GROUP_POST	後処理
+Parameters.strings::PARAMETERS_FADE	フェード
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	光の緑
+Parameters.strings::PARAMETERS_MELT	融解
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	線のつながる距離
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	折り目の滑らかさ
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	ひだの数
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	レンズの強さ
+Parameters.strings::PARAMETERS_LIGHT	光
+Parameters.strings::PARAMETERS_SHAPE_BIAS	形状の偏り
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	落雷の広がり
+Parameters.strings::PARAMETERS_SHARPNESS	シャープさ
+Parameters.strings::PARAMETERS_CORONA	光冠
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	奥行きの曲げ
+Parameters.strings::PARAMETERS_BRANCHES	枝分かれ
+Parameters.strings::PARAMETERS_ROT_Y_BASE	基準回転 Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	星雲の拡大率
+Parameters.strings::PARAMETERS_STRIPES_VIG	縞/ビネット
+Parameters.strings::PARAMETERS_DEPTH_HUE	色相
+Parameters.strings::PARAMETERS_FLOW	流れ
+Parameters.strings::PARAMETERS_HUE_AMOUNT	色相の量
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	鏡面反射
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	すべての動画に適用
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	ゆらめき
+Parameters.strings::PARAMETERS_MOTION	動き
+Parameters.strings::PARAMETERS_SIZE	サイズ
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	リボン幅
+Parameters.strings::PARAMETERS_LAYERS	レイヤー
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	圧力の反復回数
+Parameters.strings::PARAMETERS_SCALE_GROWTH	拡大率の増加
+Parameters.strings::PARAMETERS_LIQUIFY	液状化
+Parameters.strings::PARAMETERS_WARP_SPEED	歪みの速度
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	インクの色味
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	テクスチャの拡大率
+Parameters.strings::PARAMETERS_GROUP_MOTION	動き
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	分岐の広がり
+Parameters.strings::PARAMETERS_COLOR_DETAIL	色の細かさ
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	グリッチの頻度
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	明るさ
+Parameters.strings::PARAMETERS_DEPTH_DECAY	エコーの減衰
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	背景の不透明度
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	星の輝き
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	透過率
+Parameters.strings::PARAMETERS_GROUP_GLOW	発光
+Parameters.strings::PARAMETERS_WARP_AMT	歪みの量
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	ランナー数
+Parameters.strings::PARAMETERS_ROT_X_BASE	基準回転 X
+Parameters.strings::PARAMETERS_STYLE	スタイル
+Parameters.strings::PARAMETERS_PALETTE_VAL	配色の明度
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	炎の高さ
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	到達距離
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	色かぶりの量
+Parameters.strings::PARAMETERS_FOCAL	焦点距離
+Parameters.strings::PARAMETERS_ALPHA_SOFT	アルファぼかし
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	波頭の色
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	細胞の半径
+Parameters.strings::PARAMETERS_SPIN	スピン
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	きらめき
+Parameters.strings::PARAMETERS_CURL	巻き込み
+Parameters.strings::PARAMETERS_ORBIT	軌道
+Parameters.strings::PARAMETERS_COVERAGE	被覆率
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	筆跡に沿う
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	筆致の細かさ
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	フラクタルの拡大率
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	層の間隔
+Parameters.strings::PARAMETERS_SPARK	火花
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	等深線の数
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	保持
+Parameters.strings::PARAMETERS_HUE	色相
+Parameters.strings::PARAMETERS_DEPTH_GLOW	発光
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	空の閃光
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	ランナーの色相
+Parameters.strings::PARAMETERS_FALLOFF	減衰
+Parameters.strings::PARAMETERS_GROUP_NOISE	ノイズ
+Parameters.strings::PARAMETERS_BORDER	枠線
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	行数
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	奥行きの反応
+Parameters.strings::PARAMETERS_TORUS_TUBE	トーラスの管
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	ホタルの光
+Parameters.strings::PARAMETERS_VIEW_Z	視点 Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin モード
+Parameters.strings::PARAMETERS_SHAPE	形状
+Parameters.strings::PARAMETERS_TURBULENCE	乱流
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	スキャン角度
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	ひび割れ
+Parameters.strings::PARAMETERS_WAVE_DEPTH	波の深さ
+Parameters.strings::PARAMETERS_BLOB_SPREAD	ブロブの広がり
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	ポップなコントラスト
+Parameters.strings::PARAMETERS_OPEN	開く
+Parameters.strings::PARAMETERS_WAVE	波
+Parameters.strings::PARAMETERS_CLEAR	消去
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	トンネル
+Parameters.strings::PARAMETERS_ROUNDNESS	丸み
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	色の循環
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	落雷の頻度
+Parameters.strings::PARAMETERS_ROTATE_SPEED	回転速度
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	網の回転
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	波の強さ
+Parameters.strings::PARAMETERS_GLOW	発光
+Parameters.strings::PARAMETERS_INK	インク
+Parameters.strings::PARAMETERS_GROUP_BLOB	ブロブ
+Parameters.strings::PARAMETERS_PALETTE_SAT	配色の彩度
+Parameters.strings::PARAMETERS_EMOJI	絵文字
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	落ち影
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	目地の幅
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	リング数
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	水のゆがみ
+Parameters.strings::PARAMETERS_PHASE_R	赤の位相
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	回転
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	プリズムの拡大率
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	テクスチャの回転
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	輪郭への集中
+Parameters.strings::PARAMETERS_WOBBLE	揺らぎ
+Parameters.strings::PARAMETERS_LINES	線
+Parameters.strings::PARAMETERS_COMPLEXITY	複雑さ
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	軌跡の長さ
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	槌目の拡大率
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	光の強さ
+Parameters.strings::PARAMETERS_FOLD_OFFSET	折り目のずれ
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	ライティング
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	温度
+Parameters.strings::PARAMETERS_ECHO	エコー
+Parameters.strings::PARAMETERS_INK_BRIGHT	インクの明るさ
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	等高線の密度
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	光 1
+Parameters.strings::PARAMETERS_LIGHTNESS	明度
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	ガラス片の拡大率
+Parameters.strings::PARAMETERS_TORUS_RADIUS	トーラス半径
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	玉虫色
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	絵の具の混ざり
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	奥行きの屈折
+Parameters.strings::PARAMETERS_DARKNESS	暗さ
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	グリッドの間隔
+Parameters.strings::PARAMETERS_RATE	レート
+Parameters.strings::PARAMETERS_BEND	曲げ
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	色の移動
+Parameters.strings::PARAMETERS_DEPTH_LINGER	余韻
+Parameters.strings::PARAMETERS_FOLD	折り目
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	ちらつき
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	星雲の明るさ
+Parameters.strings::PARAMETERS_GROUP_LIQUID	液体
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	テクスチャ
+Parameters.strings::PARAMETERS_SMOKE_SCALE	煙の拡大率
+Parameters.strings::PARAMETERS_TINT	着色
+Parameters.strings::PARAMETERS_FILL_COLOR	塗りつぶし色
+Parameters.strings::PARAMETERS_EVOLVE	変化
+Parameters.strings::PARAMETERS_COLOR_SPEED	色の変化速度
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1 強度
+Parameters.strings::PARAMETERS_COLOR_SHIFT	色のシフト
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	走査線の数
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	ギザギザ
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	光跡の長さ
+Parameters.strings::PARAMETERS_FILL_AMOUNT	塗りつぶし量
+Parameters.strings::PARAMETERS_ROTATION	回転
+Parameters.strings::PARAMETERS_ZOOM	ズーム
+Parameters.strings::PARAMETERS_BACK_Z	背面 Z
+Parameters.strings::PARAMETERS_DROP	落下
+Parameters.strings::PARAMETERS_DARK_MODE	ダークモード
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	色相のゆれ
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	星のサイズ
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	管の太さ
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	色の強調
+Parameters.strings::PARAMETERS_POS_X	位置 X
+Parameters.strings::PARAMETERS_BLOB_SIZE	ブロブサイズ
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	帯の塗り
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	垂れる向き
+Parameters.strings::PARAMETERS_BLOB_COUNT	ブロブ数
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	線を走る光
+Parameters.strings::PARAMETERS_TRANSLUCENCY	半透明度
+Parameters.strings::PARAMETERS_FREQUENCY	周波数
+Parameters.strings::PARAMETERS_MORPH	モーフィング
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	フラクタル
+Parameters.strings::PARAMETERS_SHINE	輝き
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	先端の輝き
+Parameters.strings::PARAMETERS_AMOEBAS	アメーバ
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	とける明るさ
+Parameters.strings::PARAMETERS_DEPTH_FUEL	燃料
+Parameters.strings::PARAMETERS_VERTICAL	垂直
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	ファセットの拡大率
+Parameters.strings::PARAMETERS_SATURATION	彩度
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	奥行きの範囲
+Parameters.strings::PARAMETERS_GROUP_FILL	塗りつぶし
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	列のばらつき
+Parameters.strings::PARAMETERS_FORCE	力
+Parameters.strings::PARAMETERS_CELL_SIZE	セルサイズ
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	水紋の拡大率
+Parameters.strings::PARAMETERS_GROUP_FLARE	フレア
+Parameters.strings::PARAMETERS_MOVE	移動
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	ガスの色
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	垂れの長さ
+Parameters.strings::PARAMETERS_GROUP_ROTATION	回転
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	ブロックの大きさ
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	波紋
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	交差する波
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	点の密度
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	流れの数
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	ジオメトリ
+Parameters.strings::PARAMETERS_BREATHE_SPEED	呼吸の速さ
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	軌道の角度
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	星の数
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	コントロール
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	信号
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	ホタルの色相
+Parameters.strings::PARAMETERS_ANIM_SPEED	アニメ速度
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	輪郭の輝き
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	色かぶりの色相
+Parameters.strings::PARAMETERS_GROUP_VIEW	視点
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	乱流
+Parameters.strings::PARAMETERS_DRIFT	漂い
+Parameters.strings::PARAMETERS_PHASE_G	緑の位相
+Parameters.strings::PARAMETERS_WANDER	さまよい
+Parameters.strings::PARAMETERS_STRANDS	ストランド
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	エッジの発光
+Parameters.strings::PARAMETERS_WARP	歪み
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	出力の明るさ
+Parameters.strings::PARAMETERS_OPACITY	不透明度
+Parameters.strings::PARAMETERS_RIPPLE	波紋
+Parameters.strings::PARAMETERS_AMBIENT	環境光
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	配置
+Parameters.strings::PARAMETERS_DOT_RADIUS	点の半径
+Parameters.strings::PARAMETERS_SPACING	間隔
+Parameters.strings::PARAMETERS_PIXEL_COUNT	ピクセル数
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	逆方向の速度
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	出力
+Parameters.strings::PARAMETERS_GROUP_PLASMA	プラズマ
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	稲妻の色相
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	ガラスのくもり
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	自然な彩度
+Parameters.strings::PARAMETERS_OCTAVES	オクターブ
+Parameters.strings::PARAMETERS_CONTRAST	コントラスト
+Parameters.strings::PARAMETERS_DENSITY	密度
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	星の密度
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	色の取り込み
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	彗星の尾
+Parameters.strings::PARAMETERS_VARIATION	変化量
+Parameters.strings::PARAMETERS_SCROLL	スクロール
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	経路
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	筋の幅
+Parameters.strings::PARAMETERS_DEPTH_POLISH	磨き具合
+Parameters.strings::PARAMETERS_GROUP_RINGS	リング群
+Parameters.strings::PARAMETERS_TIME_SPEED	時間の速さ
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	リボン幅
+Parameters.strings::PARAMETERS_GROUP_WARP	歪み
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	色相 B
+Parameters.strings::PARAMETERS_BAND_PUSH	帯の押し出し
+Parameters.strings::PARAMETERS_BORDER_OPACITY	枠線の不透明度
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	主曲線
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	上書きしますか？新しいコピーを保存しますか？
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	次のシーンへクロスフェード
+Play.strings::PLAY_VIDEO_SECTION_TITLE	動画
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	カメラが見つかりません。カメラを接続して「更新」をタップしてください。
+Play.strings::PLAY_ALL	すべて
+Play.strings::TV_AIRPLAY_PICKER_HELP	プロジェクター、テレビ、Apple TVのいずれかを選ぶと自動で接続します。見つからない場合は、コントロールセンターの「画面ミラーリング」を使ってください。
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	コントロールセンターを開く
+Play.strings::TV_UPLOAD_MISSING_FILE	録画ファイルが見つかりません。
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	注入の強さ
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	必要に応じてiCloudからダウンロードします。この画面を開いたままにするか、「キャンセル」をタップしてください。
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	ビットレートを下げ、通信に余裕を持たせて再生を安定させます。
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	形状でマスクした背景映像：すべての形状に1つの連続した映像が表示されます。
+Play.strings::SKETCH_ONION_SKIN_OPACITY	オニオンスキンの不透明度
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	接続
+Play.strings::SKETCH_ERASER	消しゴム
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	テレビに接続できませんでした。両方のデバイスが同じWi-Fiに接続され、テレビのアプリが開いていることを確認してください。
+Play.strings::SKETCH_ALIGN_HELP_BODY	白い16:9の枠が投影と重なるまで写真の四隅をドラッグします。ピンチで拡大・縮小し、画像を移動すると細かく調整できます。
+Play.strings::TV_WIRELESS_CAST_TITLE	ワイヤレス接続
+Play.strings::TV_LAZY_LINK_TITLE	Lazy Lighting Linkで接続
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — 信号を待機中…
+Play.strings::TV_PAIR_REJECTED_FORMAT	テレビが認証を拒否しました（%1$d）。
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$dF
+Play.strings::PLAY_DRAW_EFFECTS	描画エフェクト
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	入力の切り抜き前と後に適用するエフェクトを選びます。
+Play.strings::SKETCH_DRAW_IN	描画範囲
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	描画の色相
+Play.strings::FX_NAME_ZOOM	ズーム
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	偶奇規則
+Play.strings::PLAY_SHADERS	シェーダー
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	更新：%@
+Play.strings::PLAY_BANK_HEADING	バンク
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	テレビ
+Play.strings::Add your first effect	最初のエフェクトを追加
+Play.strings::SHADER_PARAM_SPEED	速度
+Play.strings::PARAM_MIDI_ALL_CHANNELS	すべてのMIDIチャンネルで受信
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	一覧からデバイスを選びます
+Play.strings::TV_NO_PROJECTORS_FOUND	プロジェクターが見つかりません
+Play.strings::PARAM_INFO_SET_BPM	BPMを設定
+Play.strings::PLAY_SAVE_CANCEL	キャンセル
+Play.strings::PLAY_FX_PRE_CROP	クロップ前
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	エフェクトは映像の上に重ねて適用されます。\n万華鏡やタイルを試してみましょう。
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	テレビを見つけるには、設定でLazy Lightingにローカルネットワークへのアクセスを許可してください。
+Play.strings::PLAY_FULL_SCREEN	フルスクリーン
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	復元
+Play.strings::PLAY_RECORD_DURATION	長さ
+Play.strings::PLAY_PROJECTOR_LATER_HINT	プロジェクターはあとからここで設定できます。
+Play.strings::PLAY_RECORD_TITLE	録画
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	キャンセル
+Play.strings::PLAY_DRAW	描く
+Play.strings::PLAY_PREVIEW_EMPTY	映像を追加して開始
+Play.strings::PLAY_VISIBILITY	表示
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Android TVまたはGoogle TV対応のプロジェクターにLazy Lighting Linkアプリをダウンロードしてください。
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	この映像の設定、切り抜き、エフェクトを初期値に戻します。
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	上部バーの設定アイコンの横にプロジェクト名を表示します。
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	MIDIを割り当て
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	ハードウェアのコントロールを動かして割り当てるか、CC番号を入力します。
+Play.strings::TV_CAST_WIFI_HINT	Lazy Lighting Linkとお使いのデバイスを同じWi-Fiに接続してください。
+Play.strings::PARAM_AUDIO_VOLUME	音量
+Play.strings::PLAY_SAVE_SAVE_NEW	新規保存
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	テレビに接続済み
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	バックライト
+Play.strings::SKETCH_REGION_OUTSIDE	形状の外側
+Play.strings::SHADER_PARAM_DIAGONAL	対角線
+Play.strings::PLAY_VIDEO	動画
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	保存済みの元画像を読み取れませんでした。
+Play.strings::PARAM_MIDI_LEARN	学習
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	映像：%d
+Play.strings::SHADER_PARAM_OVERSCAN	オーバースキャン
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	出力
+Play.strings::SHADER_PARAM_ENABLED	有効
+Play.strings::PARAM_MIDI_MORE_INFO	詳しい情報
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	元画像をデータに変換できませんでした。
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	パラメータを追加
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Lazy Lighting Linkアプリで「Playback」を開き、両方のデバイスが同じWi-Fiに接続されていることを確認してください。
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	クロップに形状の輪郭を表示
+Play.strings::PLAY_VIDEO_APPLY_ALL	すべての動画に適用
+Play.strings::TV_SCANNER_MANUAL_ENTRY	IPアドレスを入力
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	プロジェクターを選択
+Play.strings::PLAY_RECORD_START	開始
+Play.strings::PLAY_BALL_DROP_CIRCLE	円
+Play.strings::PLAY_SAVE_OVERWRITE	上書き
+Play.strings::TV_PLAYBACK_AVAILABLE	再生準備完了
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	値を下げると描画負荷が軽くなり、フレーム落ちを防げる場合があります。
+Play.strings::PARAM_INFO_VALUE_BODY	スライダーでパラメータの基本値を設定します。モジュレーションソースを割り当てると、ソースが自動で値を制御し、範囲スライダーで開始値と終了値を設定できます。ハンドルをもう一方の先までドラッグすると反応が反転します。範囲が狭いほど控えめに、広いほど大きく動きます。
+Play.strings::SHADER_PARAM_CENTER_X	中心 X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	スプレーブラシ
+Play.strings::SKETCH_STROKE_SMOOTHING	線の補正
+Play.strings::PLAY_DRAG_TO_DRAW	ドラッグして描く
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	輪郭の幅
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	プロジェクターまたは外部ディスプレイを接続すると、リアルタイムの出力統計を確認できます。
+Play.strings::PLAY_MASK_NO_SHAPES	マッピングの形状を追加すると、マスクや切り抜きを使えます。
+Play.strings::PLAY_FIRST_EFFECT_TITLE	最初のエフェクトを追加
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	スプレー
+Play.strings::PARAM_PREVIEW_RESIZE	プレビューサイズを変更
+Play.strings::PLAY_LIQUID_DRAW_SIZE	サイズ
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	利用できません
+Play.strings::PLAY_EDIT_MAPPING	マッピングを編集
+Play.strings::TV_MANUAL_ENTRY	手動
+Play.strings::PLAY_LOAD	読み込む
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	エフェクト
+Play.strings::TV_STOP_WIRELESS_CAST	ワイヤレス送信を停止
+Play.strings::SKETCH_UPDATED_JUST_NOW	たった今
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	マスク形状の重なりは、偶奇規則では切り抜かれ、結合では塗りつぶされたままになります。
+Play.strings::SHADER_PARAM_AMOUNT	量
+Play.strings::PLAY_VISUAL_UNASSIGNED	形状が割り当てられていません
+Play.strings::FX_NAME_FISHEYE	魚眼
+Play.strings::TV_COULD_NOT_CONNECT	接続できませんでした
+Play.strings::PLAY_HIDE	非表示
+Play.strings::TV_CONNECT_MANUALLY	手動で接続
+Play.strings::TV_PLAYBACK_PICKER_TITLE	テレビに送信
+Play.strings::PLAY_VIDEO_PAUSE	一時停止
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	残光の強さ
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	粘度
+Play.strings::PLAY_RESET_VISUAL	映像をリセット
+Play.strings::TV_MANUAL_IP_MESSAGE	テレビの「手動接続」に表示された IP アドレスを入力してください。
+Play.strings::PLAY_UNHIDE_VISUAL	映像を表示
+Play.strings::TV_AIRPLAY_BODY	コントロールセンターを開き、「画面ミラーリング」をタップしてApple TVまたはAirPlay対応ディスプレイを選びます。Lazy Lightingが画面を自動で検出し、投影映像を送信します。
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	現在のフレームを「写真」に保存しました。
+Play.strings::PLAY_PRESET_DELETE	プリセットを削除
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	保存済みマッピング
+Play.strings::PLAY_FIRST_VISUAL_TITLE	最初の映像を追加\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	このプロジェクターは%@に対応していません。検出されたリフレッシュレート：%@。
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	もう一度試す
+Play.strings::PLAY_SCENE_TRANSITION	トランジション
+Play.strings::PLAY_VISUAL_COVERED	別の映像に隠れています
+Play.strings::PLAY_PERFORMANCE_MODE	パフォーマンス
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	タップして最初の映像を追加
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlayでは遅延や画質低下が起こる場合があります。可能であればHDMIを使ってください。
+Play.strings::PLAY_SCENE_COLOR	シーンの色
+Play.strings::SKETCH_SHOW_WARPED_VIEW	変形後の表示
+Play.strings::FX_NAME_KALEIDOSCOPE	万華鏡
+Play.strings::PLAY_SETTINGS_TITLE	再生設定
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	「調整」や「エフェクト」をスクロールすると、映像リストのみを隠します。
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	再生ヘッドをクリップの端からもっと離してください。
+Play.strings::SKETCH_CLOSE_TITLE	このスケッチを閉じますか？
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	保存
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	%1$@をレンダリング中 %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	1つ背面へ
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	プロジェクターを白く点灯させ、カメラを開きます。写真の四隅を合わせてから、1フレームずつ描けます。
+Play.strings::SKETCH_DEVICE_PHOTO	端末の写真
+Play.strings::FX_NAME_VINTAGE	ビンテージ
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	音声ファイルを読み込む
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	光彩の強さ
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — 未割り当て
+Play.strings::PLAY_SCENE_TITLE_FORMAT	シーン %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	書き出したビデオを保存するには、「設定」で写真へのアクセスを許可してください。
+Play.strings::TV_HAVING_ISSUES	プロジェクターが見つかりませんか？
+Play.strings::PLAY_EXPORT_SEND_TO_TV	テレビに送信
+Play.strings::PARAM_INFO_FACE_TITLE	顔のトラッキング
+Play.strings::PLAY_SCENES_INFO_BODY	シーンは、映像の割り当て、エフェクト、設定を丸ごと保存したものです。ショーの各場面（導入、ドロップ、アンビエントなど）ごとに作成し、演奏中もワンタップで切り替えられます。マッピングの位置は変わりません。変更は常に現在のシーンに保存されます。
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	割り当てるハードウェアコントロールのCC番号を入力してください。
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	残光の減衰
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	書き出す前にシーンを1つ以上追加してください。
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	ここでは分割できません
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	音楽に合わせてシーンを配置
+Play.strings::TV_RECOMMENDED_BADGE	おすすめ
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	投影範囲を内側の長方形に合わせてください。周囲の余白は保持されます。
+Play.strings::SKETCH_BRUSH_SIZE	ブラシサイズ
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	ローカルネットワークへのアクセスがオフです
+Play.strings::PLAY_TRANSITION_DISSOLVE	ディゾルブ
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	ガンマ
+Play.strings::PLAY_INVERSE_MASK	反転マスク
+Play.strings::TV_PROJECTORS_SECTION	利用可能なプロジェクター
+Play.strings::PLAY_TIMELINE_MUSIC	音楽
+Play.strings::TV_MANUAL_SCAN_QR	QRコードをスキャン
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	カメラを選択
+Play.strings::PLAY_CUTOUT	切り抜き
+Play.strings::PLAY_HIDE_ON_PAUSE	一時停止時に隠す
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	読み込んだ動画を消音
+Play.strings::PLAY_ABOUT_MASKS	マスクについて
+Play.strings::PLAY_FADE	フェード
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	長さを選んで録画を開始
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	映像をリセットしますか？
+Play.strings::TV_VIEW_CONNECTION_GUIDE	接続ガイドを見る
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	輪郭の色相
+Play.strings::TV_PAIR_INVALID_RESPONSE	テレビからの認証応答が無効です。
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	スクロール中も上部バーと映像リストを表示します。
+Play.strings::PLAY_NONE	消去
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	送信できませんでした
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	1つ前面へ
+Play.strings::TV_CAST_REJECTED	テレビが接続を拒否しました。もう一度お試しください。
+Play.strings::PLAY_CROP_UNIFORM	均等
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	アプリを閉じても大丈夫です。テレビではビジュアルの再生が続きます。
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	手動入力
+Play.strings::PLAY_TUT_TAP_SHAPES	図形をタップして映像を適用
+Play.strings::PARAM_INFO_FACE_BODY	カメラで頭の動きを読み取り、パラメータを制御します。XとYは顔の位置、回転は顔の傾きに連動します。まず「音声連動」メニューでトラッキングを有効にしてください。
+Play.strings::PLAY_IMPORT_IMAGE	画像を読み込む
+Play.strings::TV_CAST_BUFFER_SECTION	送信バッファ
+Play.strings::PLAY_DELETE	削除
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	写真を読み込めませんでした
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	書き出したビデオを保存するには、写真へのアクセスを許可してください。
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	「調整」をスクロールすると、上部バーと映像リストを隠します。
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	光沢の鋭さ
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - 映像：%2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	一般設定
+Play.strings::TV_PLAYBACK_SENDING	%@に送信中…
+Play.strings::PLAY_REMOTE_VIDEO	リモート映像
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	ハードウェアのノブやフェーダーでこのパラメータを制御します。MIDIを開いて「学習」を選び、コントロールを動かすか、CC番号を直接入力してください。パラメータへの割り当ては、そのCC番号をすべてのMIDIチャンネルで受信します。コントローラは「音声連動」メニューで接続できます。
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	写真を読み込めませんでした。形状を円に戻しました。
+Play.strings::PLAY_IMPORT_VIDEO	動画を読み込む
+Play.strings::PLAY_FULLSCREEN	フルスクリーン
+Play.strings::PARAM_INFO_AUDIO_BODY	マイクで音楽を取り込み、映像を反応させます。低音・中音・高音は各周波数帯に反応し、低音はキック、高音はハイハットに合わせて動きます。音量は全体の音の大きさに反応します。ソースをタップして割り当て、範囲で反応の強さを調整してください。サイズや明るさに低音を割り当てると、ビートに合わせた定番の脈動を作れます。
+Play.strings::TV_UPLOAD_UNAVAILABLE	選択したテレビは利用できなくなりました。
+Play.strings::PLAY_SEND_TO_BACK	最背面へ
+Play.strings::PLAY_VIDEO_PLAY	再生
+Play.strings::PARAM_MIDI_ASSIGN	割り当て
+Play.strings::PLAY_SOLID_COLOR_MASK	単色マスク
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	写真へのアクセスが必要です
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	形状：%d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	ライブ配信に切り替える
+Play.strings::SHADER_PARAM_SLICES	分割数
+Play.strings::PARAM_BODY_NUMBER_FORMAT	ボディ %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	乱流
+Play.strings::PLAY_TAP_TO_ADD_FX	タップしてエフェクトを追加
+Play.strings::TV_CAST_BUSY	別のデバイスがすでにこのテレビに送信しています。その送信を停止してから、もう一度お試しください。
+Play.strings::SKETCH_REGION_INSIDE	形状の内側
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	アップロードを準備できませんでした。
+Play.strings::PLAY_MASK_EDUCATION_BODY	マスクは選択した形状の内側だけに映像を表示します。切り抜きは選択した形状を映像から取り除きます。
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	フレーム %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	値と範囲
+Play.strings::PLAY_RECORD_CLOSE	閉じる
+Play.strings::SKETCH_FRAME_SAVE_FAILED	現在のフレームを保存できませんでした。
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	循環速度
+Play.strings::PLAY_LEARN_MORE	詳しく見る
+Play.strings::PLAY_SAVE_UPDATED_DATE	更新日 
+Play.strings::PARAM_INFO_HAND_TITLE	手のトラッキング
+Play.strings::PLAY_BALL_DROP_GRAVITY	重力
+Play.strings::PLAY_REORDER_INPUT	入力を並べ替え
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	すでに存在します
+Play.strings::PLAY_SAVE_SAVED	保存しました
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	音声を追加中...
+Play.strings::PLAY_VISUAL_HIDDEN	映像は非表示です
+Play.strings::SHADER_PARAM_CENTER_Y	中心 Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	映像を読み込めませんでした
+Play.strings::PLAY_EDIT_CROP	クロップを編集
+Play.strings::PLAY_VISUALS_SEE_ALL	すべて表示
+Play.strings::PLAY_FX_CROP_INFO_TITLE	エフェクトとクロップ
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	ノート %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	跳ね返り
+Play.strings::PLAY_FIRST_EFFECT_BODY	エフェクトは映像の上に重ねて適用されます。\n万華鏡やタイルを試してみましょう。
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	スマートフォンをプロジェクターのレンズにできるだけ近づけてください。
+Play.strings::PLAY_PLAYBACK_DIRECTION	方向
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	次のシーンにすぐ切り替える
+Play.strings::TV_CONNECTING	接続中…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	「再生」のヘッダーに小さなリアルタイムFPSメーターを表示します。
+Play.strings::PLAY_NEON	ネオン
+Play.strings::SKETCH_CAPTURE_STEP_AIM	なぞり描きしたい面にプロジェクターを向けてください。
+Play.strings::PLAY_ABOUT_EFFECTS	エフェクトについて
+Play.strings::PLAY_SAVE_UPDATED	更新済み
+Play.strings::TV_PAIR_PIN_TITLE	テレビのPINを入力
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	回転
+Play.strings::PARAM_INFO_MOD_BODY	LFOは入力がなくても、繰り返す波形でパラメータを上下させます。同期したLFOは全体のBPMに連動します。エンベロープはトリガーされるたびに一度だけ上昇・下降します。それぞれ4つあり、速度と形状は「音声連動」メニューで設定できます。1つのLFOで複数のパラメータを同時に制御できます。
+Play.strings::PLAY_OUTPUT_RESOLUTION	解像度
+Play.strings::TV_AIRPLAY_NOTE	AirPlayはLazy Lighting Linkより遅延が大きくなります。ライブパフォーマンスにはLazy Lighting Linkをおすすめします。
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	「画面ミラーリング」をタップ
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	中程度のバッファ。同じネットワーク内での送信に適した標準設定です。
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	塊の強さ
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	スクロール時
+Play.strings::SKETCH_ALIGN_HELP_TITLE	フレームを合わせます。
+Play.strings::PLAY_MASK_INFO_MASK_BODY	選択した形状の上だけに映像を表示します。
+Play.strings::PLAY_PLAYBACK_REPEAT	繰り返し
+Play.strings::PLAY_SAVE_FAILED	保存できませんでした
+Play.strings::PLAY_SCENE_OPEN	開く
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	「フィット」に、最後に選択した長方形以外の図形を表示します。
+Play.strings::SKETCH_REGION_INVERSE	反転
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	バッファを小さくして遅延を最小限にします。安定したWi-Fiが必要です。
+Play.strings::PLAY_DELETE_NAME_FORMAT	「%@」を削除しますか？
+Play.strings::SKETCH_REGION_EVERYWHERE	全体
+Play.strings::PLAY_PLAYBACK_ONCE	1回
+Play.strings::TV_READ_CONNECTION_GUIDE	接続ガイドを見る
+Play.strings::PARAM_INFO_MOD_TITLE	LFOとエンベロープ
+Play.strings::Adjust audio to new scene length	音声を新しいシーンの長さに合わせる
+Play.strings::PLAY_INVERTED_LAYER_ORDER	レイヤー順を反転
+Play.strings::SKETCH_NAME_PLACEHOLDER	スケッチ名
+Play.strings::PLAY_CUTOUT_APPLIED	切り抜き適用済み
+Play.strings::TV_MANUAL_PROJECTOR_NAME	手動追加のプロジェクター
+Play.strings::PLAY_FX_POST_CROP	クロップ後
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	設定を開く
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	「再生」に読み込んだ動画の音声をオフにします。
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	シーン間で黒にフェード
+Play.strings::PLAY_VIDEO_RESTART	最初から再生
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	すべてのプリセットを復元しますか？
+Play.strings::SKETCH_DELETE_MESSAGE	すべてのフレームが削除されます。この操作は取り消せません。
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	まだ奥行きがありません。マッピングのオプションから追加してください。
+Play.strings::SKETCH_SMOOTH_STROKES	滑らかに
+Play.strings::PLAY_LOAD_REPLACE_WARNING	現在のマッピングを置き換えます。
+Play.strings::TV_SCANNER_CONNECTING	接続中…
+Play.strings::PLAY_SCENES_INFO_TITLE	シーン
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	保存済みのマッピングがありません
+Play.strings::SKETCH_RENAME_TITLE	スケッチの名前を変更
+Play.strings::PLAY_REPLACE_VISUAL	映像を置き換え
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	テレビアプリの「Manual Connection」に表示されているIPアドレスを入力してください。
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	プロジェクターのリアルタイム描画を制御します。設定を上げると消費電力が増える場合があります。
+Play.strings::TV_CAST_PROFILE_SMOOTH	滑らかに
+Play.strings::PLAY_BALL_DROP_RESET	リセット
+Play.strings::PLAY_LIQUID_DRAW_DRAW	描く
+Play.strings::PLAY_PRESET_UPDATE	プリセットを更新
+Play.strings::TV_CONNECT_WITH_CABLE	ケーブルで接続する
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Env %1$d
+Play.strings::PARAM_INFO_SET_UP	トラッキングを設定
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	スライド
+Play.strings::PLAY_PLAYBACK_LOOP	ループ
+Play.strings::PLAY_EDITOR_SECTION_TITLE	エディタ
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	メインの減衰
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	なし
+Play.strings::PLAY_VISUAL_COVERED_ACTION	別の映像の後ろに隠れています — タップして前へ移動
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	描画 %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	バランス
+Play.strings::PLAY_HIDE_VISUAL	映像を隠す
+Play.strings::PLAY_PRESETS_RESTORE_ALL	すべてのプリセットを復元
+Play.strings::TV_CAST_SEARCHING_DETAIL	プロジェクターで「Live Cast」タブを開き、同じWi-Fiに接続されていることを確認してください。
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	カメラを利用できません
+Play.strings::FX_NAME_BLUR	ぼかし
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	画像をアップロード
+Play.strings::PLAY_ADD_SHAPES_HINT	形状を追加
+Play.strings::PLAY_SAVE_SAVE_MAPPING	マッピングを保存
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	再生、再スタート、回転をまとめて操作します。
+Play.strings::SHADER_PARAM_BLUR	ぼかし
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — タイムアウト
+Play.strings::TV_PAIR_PIN_MESSAGE	テレビに表示された4桁の PIN を入力してください。
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	「テレビに送信」は、Android TVまたはGoogle TV対応プロジェクターのLazy Lighting LinkアプリとWi-Fi経由で使えます。または「ダウンロード」をタップし、ビデオをUSBドライブにコピーしてプロジェクターで直接再生してください。
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	現在のプロジェクター
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	音楽を解析中...
+Play.strings::PLAY_TIMELINE_SPLIT	分割
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	無料
+Play.strings::PLAY_VIDEO_MUTE	音声を消音
+Play.strings::PARAM_MIDI_CC_PROMPT	0〜127のCC番号を入力してください。
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	写真を撮り、画像を合わせてから、その上にアニメーションのフレームを描きます。
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	形状：1
+Play.strings::SKETCH_BRUSH_MARKER	マーカー
+Play.strings::LIVE_VIDEO_INPUT_TITLE	ライブ映像入力
+Play.strings::PLAY_SHOW_PROJECT_NAME	プロジェクト名を表示
+Play.strings::PLAY_LIQUID_DRAW_LOOK	見た目
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	消去
+Play.strings::SKETCH_DELETE_TITLE	このスケッチを削除しますか？
+Play.strings::PLAY_LIVE_VIDEO_HEADING	ライブ映像
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	名前を入力
+Play.strings::PLAY_SCENES_TIMELINE_MODE	タイムライン
+Play.strings::PARAM_INFO_HAND_BODY	カメラで手の動きを読み取り、パラメータを制御します。XとYは手の位置、回転は角度、距離は近さに連動します。まず「音声連動」メニューでトラッキングを有効にしてください。
+Play.strings::PLAY_TIMELINE_FLATTEN	平坦化
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	スクロール時にバーを隠す
+Play.strings::FX_NAME_COLOR_CYCLE	カラーサイクル
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	先に切り抜いてから、切り抜いた部分だけにエフェクトがかかります。そのため、エフェクトは切り抜きの内側に収まります。
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	流れの速さ
+Play.strings::PLAY_SCENES_INFO_WATCH	チュートリアルを見る
+Play.strings::PLAY_VIDEO_SCOPE	適用範囲
+Play.strings::TV_PAIR_BUSY	テレビは使用中です。「Home」または「Live Cast」の画面に戻り、もう一度お試しください。
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	現在のBPM：%d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	ミニマップのサムネイル
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	映像リストを隠す
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	写真に保存しました
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	映像が面全体を満たし、選択した形状の部分は切り抜かれて暗くなります。
+Play.strings::SHADER_PARAM_TILES	タイル数
+Play.strings::PLAY_EXPORT_FINISHING	ビデオを仕上げ中...
+Play.strings::TV_OPEN_AIRPLAY	AirPlayを開く
+Play.strings::PLAY_EXPORT_FRAME_FAILED	タイムラインのフレームを取得できませんでした。
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	新しいレイヤーをリストの末尾ではなく、左または上に表示します。
+Play.strings::PLAY_SAVE_SAVE_COPY	コピーを保存
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	パラメータ：1
+Play.strings::TV_PLAYBACK_PICKER_SECTION	利用可能なテレビアプリ
+Play.strings::PLAY_PRESET_LETTER_FORMAT	プリセット %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	テレビに接続できませんでした。テレビ側のアプリを開いたままにし、両方のデバイスを同じWi-Fiに接続して、設定でLazy Lightingのローカルネットワークアクセスを許可してください。ゲストWi-FiやVPNが接続を妨げることがあります。
+Play.strings::TV_SCANNER_INSTRUCTION	テレビのQRコードをスキャンしてください
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	ペンブラシ
+Play.strings::TV_AIRPLAY_TITLE	AirPlayで接続
+Play.strings::PLAY_ENABLE	有効にする
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	リボンブラシ
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	結合
+Play.strings::PLAY_UNHIDE	再表示
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	白黒
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	保存済みの「%@」を上書きしますか？
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	マーカーブラシ
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	ミラーリングのボタンを探します
+Play.strings::TV_MANUAL_CONNECTION_TITLE	手動接続
+Play.strings::TV_SWITCH_TO_PLAYBACK	再生モードに切り替える
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d秒
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	動画をダウンロードできませんでした。接続を確認してください。
+Play.strings::SKETCH_PNG_ENCODING_FAILED	PNG画像を作成できませんでした
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	「%@」はすでに存在します
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	光沢の強さ
+Play.strings::SKETCH_CAPTURE_INTRO	投影を撮影して、その上に直接アニメーションを描きましょう。
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	次の映像
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	この映像の保存済みプリセットをすべて削除し、プリセットAに戻します。
+Play.strings::PLAY_SHOW_FPS	FPSを表示
+Play.strings::PLAY_VISUALS	映像
+Play.strings::SKETCH_PHOTO_POSITION_HELP	プロジェクターのできるだけ近くから撮影してください。
+Play.strings::PLAY_ADD_FX	エフェクトを追加
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	保存できませんでした
+Play.strings::PLAY_BALL_DROP_EMOJI	絵文字
+Play.strings::PLAY_FXS	エフェクト
+Play.strings::SKETCH_BRUSH_GLOW	発光
+Play.strings::PLAY_MASK	マスク
+Play.strings::TV_SEARCHING	Lazy Lighting Linkを検索中…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	シーンを動画に書き出す
+Play.strings::PLAY_VIDEO_VOLUME	音量
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	ビデオの書き出しを開始できませんでした。
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	押す強さ
+Play.strings::SKETCH_PROJECTOR_PHOTO	投影する写真
+Play.strings::PLAY_PLAYBACK_STRAIGHT	順方向
+Play.strings::SKETCH_ERASER_SIZE	消しゴムのサイズ
+Play.strings::PLAY_PERFORMANCE_EMPTY	映像を追加して操作を開始
+Play.strings::PLAY_DELETE_FAILED	削除できませんでした
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	前の映像
+Play.strings::PLAY_ADD_TO_TIMELINE	タイムラインに追加
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	照らされている範囲全体を写真の範囲内に収めてください。
+Play.strings::PARAM_OUTPUT_RANGE	出力範囲
+Play.strings::PLAY_MASK_APPLIED	マスク適用済み
+Play.strings::PLAY_FIRST_VISUAL_BODY	映像はマッピングした図形の中で再生されます。シェーダー、動画、画像から始めましょう。
+Play.strings::TV_CAST_PROFILE_LIVE	ライブ
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	プロジェクター未接続
+Play.strings::PLAY_REORDER	並べ替え
+Play.strings::PLAY_VIDEO_UNMUTE	消音を解除
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	塗りつぶしブラシ
+Play.strings::SKETCH_CLOSE_MESSAGE	作品を閉じ、ショーには追加しません。先に保存する場合は「完了」をタップしてください。
+Play.strings::PLAY_CROP_ASPECT	縦横比
+Play.strings::PLAY_SELECT_INPUT	映像を選択
+Play.strings::PLAY_PLAYBACK_PING_PONG	往復
+Play.strings::FX_NAME_TILE	タイル
+Play.strings::PLAY_SAVE_NEXT	次へ
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	色相サイクル
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	パラメータ：%1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	テレビがアップロードを拒否しました（%1$d）。
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	現在の映像はそのまま再生されています。もう一度、次の映像を選択してみてください。
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	簡単書き出し
+Play.strings::SKETCH_DRAFT_SAVED	下書きを保存しました
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	写真へのアクセスが許可されていません：%1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	写真を読み込めませんでした。以前の画像は保持されています。
+Play.strings::PLAY_FILL	背景
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	拡散
+Play.strings::TV_UPLOAD_NO_RESPONSE	テレビから応答がありません。
+Play.strings::SKETCH_BRUSH_PEN	ペン
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	映像：1
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	ビデオの書き出しに失敗しました。
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	検出されたプロジェクターの解像度は%@のため、%@での出力はできません。
+Play.strings::PLAY_LOAD_NAME_FORMAT	「%@」を読み込みますか？
+Play.strings::PARAM_INFO_AUDIO_TITLE	音声への反応
+Play.strings::PLAY_SEND_TO_FRONT	最前面へ
+Play.strings::TV_PLAYBACK_SENT	テレビに送信済み
+Play.strings::PLAY_VIDEO_ROTATE	90°回転
+Play.strings::PLAY_TROUBLESHOOT	トラブルシューティング
+Play.strings::PLAY_BALL_DROP_IMAGE	画像
+Play.strings::SKETCH_ANIMATION_STYLE	アニメーション方式
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	重なり合う形状でマスクすると、映像は交差部分だけに表示されます。
+Play.strings::PLAY_VIDEO_AUDIO	音声
+Play.strings::SKETCH_ANIMATIONS_BODY	1フレームずつアニメーションを描き、ループで投影できます。「図形」を使うと、マッピングした図形の内側や外側に描けます。
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	まずビジュアル全体にエフェクトがかかり、その後で切り抜きます。そのため、エフェクトが切り抜きの端で途切れることがあります。
+Play.strings::PLAY_PROJECTOR_CONNECTED	プロジェクターに接続済み
+Play.strings::PLAY_TIMELINE	タイムライン
+Play.strings::SKETCH_ALIGN	位置合わせ
+Play.strings::PLAY_VIDEO_PLAYBACK	再生
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	画面の右上から下にスワイプ
+Play.strings::TV_MANUAL_ENTER_CODE	IPアドレスを入力
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	%1$@のレンダリング準備完了
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	ビジュアルが見つかりません
+Play.strings::PLAY_SCENES_TITLE	シーン
+Play.strings::PLAY_EXPORT_TRY_AGAIN	書き出し画面からもう一度お試しください。
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	新しい映像を自動で割り当て
+Play.strings::About Effects	エフェクトについて
+Play.strings::PARAM_ASSIGNED_BADGE	割り当て済み
+Play.strings::PLAY_LIQUID_DRAW_SIM	シミュレーション
+Play.strings::PLAY_ADD_SCENE	シーンを追加
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	発光ブラシ
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f秒
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	ビジュアルを検索
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	再生ヘッドをセグメントの端からもっと離してください。
+Play.strings::PLAY_TUT_SCENES_HERE	ここからシーンにアクセス
+Play.strings::FX_NAME_INVERT	色反転
+Play.strings::PLAY_MASK_INFO_TITLE	マスクと切り抜き
+Play.strings::PLAY_SEND_FORWARD	1つ前面へ
+Play.strings::SKETCH_ANIMATIONS_TITLE	スケッチアニメーション
+Play.strings::SKETCH_ERROR_TITLE	スケッチのエラー
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@の準備完了
+Play.strings::PLAY_BALL_DROP_SPACE	宇宙
+Play.strings::PLAY_INPUT_CROP_LOCATION	入力のクロップ位置
+Play.strings::SKETCH_BRUSH_RIBBON	リボン
+Play.strings::TV_LAZY_LINK_BODY	プロジェクターまたはテレビでLazy Lighting TVアプリを開き、下の一覧から選んでください。両方のデバイスを同じWi-Fiに接続する必要があります。
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	ペアリングの試行回数が多すぎます。少し待ってから、もう一度お試しください。
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	スケッチカメラの画面から再度開くと、位置合わせの手順から始まります。
+Play.strings::PLAY_EXPORT_TIMELINE	タイムラインを書き出す
+Play.strings::TV_LAZY_LINK_SUBTITLE	Android TVまたはGoogle TV対応のプロジェクターにアプリをダウンロードしてください。
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	1つ背面へ
+Settings.strings::SETTINGS_REMOTE_VIDEO	リモート映像ソースとして使う
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	キャッシュを削除しました
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	メッセージ
+Settings.strings::SETTINGS_GUIDE	ガイド
+Settings.strings::DOWNLOAD_VISUALS_ALL	すべてダウンロード
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	サイズは動画ファイルのおおよその容量です。ダウンロードしたループはアプリを開いている間は使用できますが、ストレージが不足すると、後でiOSによって削除される場合があります。
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	映像：%d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	ダウンロードを停止しました。ダウンロードが完了した映像はすぐに使えます。
+Settings.strings::SETTINGS_FAQ	よくある質問
+Settings.strings::SETTINGS_VERSION_FORMAT	バージョン %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	ライト
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	ダウンロードが必要
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	フィードバックを送る
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Lazy Lighting Pro に登録済み
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	これらの動画は、次回使用時に再ダウンロードされます。
+Settings.strings::DOWNLOAD_VISUALS	映像をダウンロード
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Lazy Lighting Pro に登録済み
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	動画のダウンロードキャッシュ
+Settings.strings::SETTINGS_CONTACT_US	お問い合わせ
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	未ダウンロード：%d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	アプリの言語
+Settings.strings::SETTINGS_APPEARANCE	外観モード
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	%d件の映像をダウンロードできませんでした。カテゴリをタップして再試行してください。
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	映像をダウンロード中…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	選択したすべての映像のダウンロードが完了しました。
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	ダウンロード済み
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	シェーダー、描画、奥行きの映像はすでに含まれています。ループ動画はカテゴリ別、またはまとめてダウンロードできます。
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	メールアドレス（任意）
+Settings.strings::SETTINGS_RESTORE_PURCHASE	購入を復元
+Settings.strings::SETTINGS_TITLE	設定
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	ダウンロード済みの VJ ループを削除します。保存済みのプロジェクトや読み込んだ動画には影響しません。
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	ダウンロード済み動画を削除しますか？
+Settings.strings::SETTINGS_APPEARANCE_DARK	ダーク
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	計算中…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	月払いのほうがいいですか？
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	このビジュアルはPro限定です
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	7日間無料
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7日間無料。トライアル終了まで請求は発生しません。
+Subscription.strings::SPECIAL_OFFER_TITLE	Lazy Lighting Proを30日間アンロック
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	7日後
+Subscription.strings::SUBSCRIPTION_FEATURE_2	全ビジュアルを解放
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	1週間無料で始める
+Subscription.strings::SETUP_OFFER_START	30日間無料で始める
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	透かしを削除
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	その後は年額%@で自動更新。いつでも解約できます。
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	5日後
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	トライアルはあと2日で終了します。
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	続ける
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	透かしなし · プロジェクト無制限 · 全ビジュアル
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	タップして登録
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	買い切り
+Subscription.strings::SUBSCRIPTION_YEAR	年
+Subscription.strings::SPECIAL_OFFER_CTA	30日間無料で始める
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	代わりに%@でLazy Lighting Proを始めましょう。いつでも解約できます。
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	動画の書き出しはPro限定です
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	無料体験
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	キャンセルするまで毎年%@が請求されます。
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	月払い、いつでも解約可能
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	今すぐ登録
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	最初の7日間無料、その後%1$@（月あたり%2$@）
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30日間無料
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	最初の7日間無料、その後は月額%@
+Subscription.strings::SURVEY_REVIEW_01	このアプリは本当によくできています。エフェクトを使えば、どんな場所もあっという間に想像力を生かせる遊び場になります。
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	音声連動
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	全機能の利用、プロジェクト保存、透かしの削除
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	スマートシェイプはPro限定です
+Subscription.strings::SURVEY_REVIEW_02	とても楽しく直感的に使えるアプリです。特にプロジェクションマッピングを始めたばかりの人におすすめです！
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	透かしを削除し、プロジェクトを保存して、すべてのPro機能を利用できます。
+Subscription.strings::SETUP_OFFER_BODY	30日間無料で始めて、プレミアムビジュアル、Proツール、回数無制限の制作セッションを利用しましょう。
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	アプリの全機能を利用可能
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	最もお得
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	透明画像はPro限定です
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	音声連動はPro限定です
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	すべてのビジュアル、カスタムマッピング、保存と書き出し。透かしなし。
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	7日間体験する
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	購入
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	無期限アクセスを購入
+Subscription.strings::SURVEY_REVIEW_03	季節のイベントに合わせて、リビングの光の飾り付けに使っています。設定も簡単で楽しく、子どもたちと夢中になっています！
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	プランを見る
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	登録する
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	プロジェクトを保存
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	無料
+Subscription.strings::SUBSCRIPTION_FEATURE_3	独自のマッピングを作成
+Subscription.strings::SPECIAL_OFFER_DECLINE	今はしない
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	7日間の無料体験後は、解約しない限り毎月%@が請求されます。
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	ライブカメラはPro限定です
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	透かしの削除はPro限定です
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Proにアップグレード
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	このプリセットはPro機能です
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	無料で試す
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	あらゆる表面をショーの舞台に
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	%@で試す
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	各角をキューブにドラッグ · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	すべてのPro機能を利用
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	7日間の無料体験後は、解約しない限り毎年%@が請求されます。
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/年
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	マッピングを保存
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Lazy Lighting Proを利用する
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	%lld%%お得
+Subscription.strings::SURVEY_REVIEW_04	DJの方にも、自宅でプロジェクターとiPadを使って遊んでみたい方にも、ぴったりのアプリです！
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/月
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	月額プランを選ぶ
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	マッピング作成
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	1回限り
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7日間無料
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	キューブをマッピングして特別オファーをアンロック
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	%@の一括払いで、無期限に利用できます。
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	モジュレーションはPro限定です
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	無料体験の終了が近づいたらお知らせします。
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	48%お得
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	体験期間終了前ならいつでも解約可能
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	画像の読み込みはPro限定です
+Subscription.strings::SURVEY_REVIEW_05	簡単にプロジェクションマッピングをする方法を探していました。iPadで作ってAirPlayでプロジェクターに映せるなんて最高です！
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	最初の7日間無料
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	今すぐLazy Lighting Proに登録
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	動画・画像のアップロード
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	いいえ、結構です
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	いつでもキャンセルできます。
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	プロジェクター出力
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	無料体験を始めよう
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Lazy Lighting Proを利用する
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	内蔵ビジュアル
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	最初の7日間は無料、その後は%@。いつでも解約できます。
+Subscription.strings::SUBSCRIPTION_FEATURE_1	透かしを削除
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	ポータブルプロジェクターとiPadがあれば、出先でも素敵なエフェクトを作れるのが気に入っています！
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	週額
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	App Storeの設定からいつでもキャンセルできます。
+Subscription.strings::SUBSCRIPTION_GO_PRO	Proを利用する
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	約%@/月
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	年額
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	ライブ映像入力はPro限定です
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	マッピング背景はPro限定です
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	あなたのために選んだPro機能
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	画像シェイプはPro限定です
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	このエフェクトはPro限定です
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Lazy Lighting Proでプロジェクトを保存・読み込み
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	キャンセルするまで毎月%@が請求されます。
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	料金が発生します。それまでいつでも解約できます。
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	マッピング完了！
+Subscription.strings::SUBSCRIPTION_FEATURE_4	保存と書き出し
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	プランを選択
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	プロジェクトを書き出す
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	ライブ映像入力
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	プロジェクト無制限はPro限定です
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	動画の読み込みはPro限定です
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	無料体験を始める
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	アプリのすべての機能でこのテンプレートを使えます
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	すべてのプランを見る
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	その後は月額%@で自動更新。いつでも解約できます。
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	買い切り
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	その後は月額%@で継続。いつでも解約できます。
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	トライアル終了の2日前にお知らせします
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	1週間無料で始める
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	今回限りのオファー
+Subscription.strings::SUBSCRIPTION_LETS_GO	始めよう
+Subscription.strings::SETUP_OFFER_SKIP	このオファーをスキップ
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	透かしを削除
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	月額
+Subscription.strings::SUBSCRIPTION_MONTH	月
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	年払いで月あたりわずか%@
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	今日
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	あらゆる表面をクリエイティブなキャンバスに。
+Survey.strings::SURVEY_CONTENT_TUTORIALS	チュートリアル
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	中級者
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	いまプロジェクターに表示されています。
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	少し試したことがあり、基本だけ知っています。
+Survey.strings::SURVEY_TARGET_HOUSE	家の外観
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	すぐに制作を始められます。
+Survey.strings::SURVEY_WISH_LOOKING	ちょっと見ているだけ
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	準備ができたらプロジェクターを追加
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	動画の書き出し
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	マッピング背景
+Survey.strings::SURVEY_BEFORE_LABEL	ビフォー
+Survey.strings::SURVEY_TIME_TITLE	ほとんどの人が3分以内に初めてのマッピングを完成させています
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	とりあえず試してみたい
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	すぐ使えるプロジェクト
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	%@人以上が使っているLazy Lightingを始めよう
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	プロジェクトをいくつでも保存
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	このステップはスキップできます
+Survey.strings::SURVEY_WISH_MUSIC	音楽に連動するビジュアル
+Survey.strings::SURVEY_TASTE_NEON	ネオンライト
+Survey.strings::SURVEY_FAVORITES_TITLE	気に入ったマッピングを選んでください
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	カメラのライブ映像を投影
+Survey.strings::SURVEY_TASTE_OPTICAL	白黒の錯視
+Survey.strings::SURVEY_WISH_PROJECTS	複数のプロジェクト
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	プロジェクションマッピングは初めてです。
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	家にあるもの
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	まだ決めていない
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	ショーを動画に録画してシェア
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	屋外
+Survey.strings::SURVEY_GENDER_MALE	男性
+Survey.strings::SURVEY_WISH_NO_WATERMARK	透かしなし
+Survey.strings::SURVEY_USE_CASE_HOME	家やホリデーの飾りつけ
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	紹介コード
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	はい、見えます
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	家やギフトなどのデザインから始められます
+Survey.strings::SURVEY_PROJECTOR_TITLE	プロジェクターをお持ちですか？
+Survey.strings::SURVEY_TIME_BODY	経験は必要ありません。
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	プロジェクターに表示されませんか？
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	上級者
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	すべてのアニメーションビジュアルとループ動画
+Survey.strings::SURVEY_WISH_HOLIDAY	季節イベントのビジュアル
+Survey.strings::SURVEY_PICKS_BODY	あなたのLazy Lightingの使い方にぴったりのProツール。
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	なくても大丈夫。iPadですぐに始められます。
+Survey.strings::SURVEY_PHONE_POINT_TV	AirPlayでテレビに映す
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	大丈夫です！あとで設定できます。
+Survey.strings::SURVEY_TARGET_WALL	壁や部屋
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	シェイプの角をドラッグして、どんな物にもぴったり合わせる
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	ライブカメラ
+Survey.strings::SURVEY_CORNER_CANT_SEE	プロジェクターに表示されません
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	続けるにはデバイスをご覧ください
+Survey.strings::SURVEY_CONTENT_COMMUNITY	コミュニティ
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	どのようなコンテンツに興味がありますか？
+Survey.strings::SURVEY_REFERRAL_TITLE	このアプリをどこで知りましたか？
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	未経験
+Survey.strings::SURVEY_REFERRAL_OTHER	その他
+Survey.strings::SURVEY_PICKS_TITLE	あなたへのおすすめ
+Survey.strings::SURVEY_WISHES_TITLE	いいですね！
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	どのビジュアルにもグロー、色、動きを追加
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	友人・家族
+Survey.strings::SURVEY_PICKS_BASED_ON	用途：
+Survey.strings::SURVEY_GENDER_TITLE	性別を教えてください
+Survey.strings::SURVEY_TARGET_OBJECT	箱や像などのオブジェ
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	透かしなし
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	初心者
+Survey.strings::SURVEY_TASTE_ORGANIC	やわらかくオーガニック
+Survey.strings::SURVEY_PHONE_BODY	まずはこの画面ですべて使えます。
+Survey.strings::SURVEY_CONTENT_GEAR	おすすめ機材
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	準備ができたらプロジェクターを接続
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	接続は1分でお手伝いします
+Survey.strings::SURVEY_CORNER_DONE	完璧！これがプロジェクションマッピングです。
+Survey.strings::SURVEY_TASTE_PATTERN	カラフルな図形
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	問題ありません！
+Survey.strings::SURVEY_ANALYZING_TITLE	あなた向けにカスタマイズ中
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	そう、クローゼットの奥で眠っているものでも。
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	プロジェクト無制限
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	送信
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	女性
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	ビジュアルが音楽に合わせて脈打ち、動きます
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDIコントロール
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	音声連動
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Lazy Lightingで、どんな空間もライトショーに
+Survey.strings::SURVEY_AGE_RANGE_TITLE	年齢を教えてください
+Survey.strings::SURVEY_CORNER_BODY	ドラッグしながらプロジェクターを見てください。
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	スマホだけで、すべてのビジュアルをプレビューして本格的なマッピングを作れます
+Survey.strings::SURVEY_FEATURES_TITLE	なんでもライトショーに
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	App Store評価 %@
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	SNSのライブ配信
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	プロジェクションマッピングのプロです。
+Survey.strings::SURVEY_PROJECTOR_NO	まだです
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	今後のアップデートの参考にします。
+Survey.strings::SURVEY_USE_CASE_PARTY	パーティーを開く予定です
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	どこに映像を投影しますか？
+Survey.strings::SURVEY_VISUALS_BODY	どんな壁にも、オブジェにも、季節にもぴったりの映像があります。
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	プロジェクションマッピングの経験は？
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	iPadだけで、すべてのビジュアルをプレビューして本格的なマッピングを作れます
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	アニメーション映像や動画、自分の写真で彩る
+Survey.strings::SURVEY_TASTE_PICK_TITLE	どの映像がいちばん好きですか？
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	音楽ライブのVJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	スマートシェイプ
+Survey.strings::SURVEY_AGE_UNDER_18	18歳未満
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	回答を分析中
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	いいえ、見えません
+Survey.strings::SURVEY_TARGET_TITLE	最初に何を照らしてみたいですか？
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	今すぐスマートフォンで制作を始める
+Survey.strings::SURVEY_VISUALS_TITLE	100種類以上の映像から選ぶか、自分で作成
+Survey.strings::SURVEY_PHONE_TITLE	まだプロジェクターがない？スマートフォンから始めましょう
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lightingなら、ギフトボックスから家全体まで、実物に光をマッピングできます。
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	まずは作ってみて、プロジェクターは後で接続しましょう
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	実際に作品を作ったことがありますが、まだ勉強中です。
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	どんなプロジェクターでも使えます
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	空間に合うビジュアルを選定中
+Survey.strings::SURVEY_GENDER_OTHER	その他
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	ここでマッピングをデザインしてプレビュー
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	紹介コードを入力\n（任意）
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	すべてのエフェクト
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	プロジェクターにLazy Lightingのロゴが表示されていますか？
+Survey.strings::SURVEY_WISHES_BODY	どんな機能を使ってみたいですか？
+Survey.strings::SURVEY_CORNER_TITLE	角をドラッグして、プロジェクターの画面いっぱいに広げましょう
+Survey.strings::SURVEY_AFTER_LABEL	アフター
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	自分の画像や動画を使う
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	プロジェクターにクリーンな映像を出力
+Survey.strings::SURVEY_FAVORITES_BODY	あなたに合わせた体験づくりに役立てます。
+Survey.strings::SURVEY_PICKS_MIDI_BODY	MIDIコントローラーでショーをライブ操作
+Survey.strings::SURVEY_PROJECTOR_YES	はい、持っています
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	音楽に合わせて動かす
+Survey.strings::SURVEY_CONTENT_TEMPLATES	すぐ使えるテンプレート
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	すべてのビジュアル
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	おすすめのアイデアを選択中
+Survey.strings::SURVEY_PROJECTOR_BODY	なくても大丈夫。スマートフォンですぐに始められます。
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	空間の写真の上でマッピングを計画
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	プロの展示・設備
+Survey.strings::SURVEY_USE_CASE_SHOWS	ショー・イベント・インスタレーション
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	写真を撮って、被写体をシェイプとして切り抜けます
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	ジェネレーター
+UI.strings::General	一般
+UI.strings::Static	静止
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	クロスハッチ
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	オブジェクトを検出中…
+UI.strings::Listening for MIDI	MIDIを待機中
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	砕けたモザイク
+UI.strings::Fill Color	塗りつぶし色
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	プリズムガラス
+UI.strings::Color Drift	色の移ろい
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	スペクトルのスキャンが、くっきりとした等深線を照らし出します。
+UI.strings::Settings	設定
+UI.strings::Smooth Squiggle Contours	なめらかな曲線の輪郭
+UI.strings::Neon Grid	ネオングリッド
+UI.strings::Time to fall back to zero.	ゼロに戻るまでの時間。
+UI.strings::Reveal	浮かび上がる描画
+UI.strings::Abstract Crystal Soup	抽象・結晶スープ
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	シェーダーを選択
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	あとで変更できます。
+UI.strings::Plays the whole shape on every trigger, however short the hit.	ヒットがどれだけ短くても、トリガーのたびに形状全体を再生します。
+UI.strings::Done	完了
+UI.strings::Accent Color	アクセントカラー
+UI.strings::Abstract Liquid Wire	抽象・液体ワイヤー
+UI.strings::Fill	塗りつぶし
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	消去
+UI.strings::Adjust bands until the meter follows the music	メーターが音楽に追従するまで帯域を調整
+UI.strings::Next	次へ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	パルス・ガラスの層
+UI.strings::Timing	タイミング
+UI.strings::Audio reactive	音声連動
+UI.strings::UI_UNDO	取り消す
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	トーンスイープ
+UI.strings::Border and Pin Color	枠線とピンの色
+UI.strings::Corner	隅
+UI.strings::Soft Blob	やわらかい塊
+UI.strings::Gift Ribbon	ギフトリボン
+UI.strings::Line Drop	落下するライン
+UI.strings::DEPTH_CUTOUT_TITLE	切り抜きを確認
+UI.strings::Pom Bow	ポンポンリボン
+UI.strings::Sketch	スケッチ
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	枝分かれした稲妻が輪郭に沿ってはじけます。
+UI.strings::DEPTH_FINISHING	シェイプを準備中…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	トリガーされるたびに、このパラメータでエンベロープの形状を再生します — 音楽のヒットまたはMIDIノートで発動します。
+UI.strings::Draw frame-by-frame animations for your projection.	投影用のコマ送りアニメーションを描きます。
+UI.strings::Center	中央
+UI.strings::Signal Square Tunnel	四角いシグナルトンネル
+UI.strings::Fader (pitch bend)	フェーダー（ピッチベンド）
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	光る流れが、奥行きの面の斜面に沿って流れます。
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	回転するビームが、奥行きに合わせて形を変える距離リングとエコーを映し出します。
+UI.strings::Play music in the room	部屋で音楽を再生
+UI.strings::Gift Bow	リボン結び
+UI.strings::Adjustment	調整
+UI.strings::Last Control	最後のコントロール
+UI.strings::Looking for 4 tags	4個のマーカーを探しています
+UI.strings::Show visuals in mapping	マッピング中にビジュアルを表示
+UI.strings::Autosave and Return Home	自動保存してホームに戻る
+UI.strings::Telephoto	望遠カメラ
+UI.strings::BuiltInUltraWideCamera	超広角カメラ
+UI.strings::Prismatic Reef	プリズムリーフ
+UI.strings::Hand Control	ハンドコントロール
+UI.strings::Assign to Buttons	ボタンに割り当て
+UI.strings::Amoeba Walk	動くアメーバ
+UI.strings::Gain	ゲイン
+UI.strings::MIDI_MONITOR_NOTE_OFF	オフ
+UI.strings::No visuals yet	ビジュアルはまだありません
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	ステンドグラス
+UI.strings::DEPTH_RETAKE	写真を撮り直す
+UI.strings::Wired MIDI	有線MIDI
+UI.strings::4 tags locked	4個のマーカーを固定
+UI.strings::Save Draft	下書きを保存
+UI.strings::Color Spread	色の広がり
+UI.strings::Terms of Use	利用規約
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	逆向きのスキャンが、奥行きの等深線上でぶつかり合います。
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	星座
+UI.strings::Primary Color	メインカラー
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	デジタルレイン
+UI.strings::Eyes	目
+UI.strings::Grid Sections	グリッド分割数
+UI.strings::Blob Jello	ゼリーの塊
+UI.strings::Pixel Kaleido Burst	ピクセル万華鏡バースト
+UI.strings::Preparing camera	カメラを準備中
+UI.strings::Remove	削除
+UI.strings::This resets the colors and pattern on this page to their defaults.	このページの色とパターンを初期設定に戻します。
+UI.strings::Unassigned	未割り当て
+UI.strings::Camera	カメラ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	パルス・エコー
+UI.strings::UI_REDO	やり直す
+UI.strings::Neon Ember	ネオンの残り火
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	ライブ音声、マイク、ライン入力、システム出力にライトを反応させます。
+UI.strings::Full	フル解像度
+UI.strings::Restore to Defaults	初期設定に戻す
+UI.strings::Simplex	シンプレックス
+UI.strings::Edit	編集
+UI.strings::0.5x Ultra Wide	0.5× 超広角
+UI.strings::PHOTO_SHAPE_UNDO	取り消す
+UI.strings::Color	色
+UI.strings::Skip	スキップ
+UI.strings::1x Wide	1× 広角
+UI.strings::Oil Swirl	オイルの渦
+UI.strings::Configure Audio	オーディオを設定
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	パルス・視差の織物
+UI.strings::Pick an input source. You can change this any time in Settings.	入力ソースを選択してください。設定でいつでも変更できます。
+UI.strings::Adjust Bass, Mid, and Treble bands	低音・中音・高音の帯域を調整
+UI.strings::Unused	未使用
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	すべての輪郭から波紋が広がり、水のように色をゆがめます。
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	オブジェクトをタップして残すか削除します。
+UI.strings::Bubbles	泡
+UI.strings::Connections	接続
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	ネオンサイン
+UI.strings::Please try again.	もう一度お試しください。
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	写真ラインのシェイプでのみ使用できます。
+UI.strings::Style	スタイル
+UI.strings::Device	デバイス
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	ヒットに追従：音がラインを上回っている間は保持し、その後下がります。
+UI.strings::Pad or key	パッドまたはキー
+UI.strings::Receive wireless video from another device.	別のデバイスからワイヤレスで映像を受信します。
+UI.strings::Add Background Image	背景画像を追加
+UI.strings::No controllable input selected	操作できる入力が未選択です
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	虹
+UI.strings::Enable Mask Mode	マスクモードを有効にする
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	裂けて色を変える奥行きの線が、シェイプの上をはうように進みます。
+UI.strings::Grid Line Color	グリッド線の色
+UI.strings::Shape	形状
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	ブラシのサイズ
+UI.strings::Front Camera	フロントカメラ
+UI.strings::How will you drive the show?	ショーをどう操作しますか？
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	ライブのオーディオリアクティブ効果に使う解析ソースを選びます。
+UI.strings::Neon	ネオン
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	虹色の奥行きの線が、一緒に動きながら脈打ちます。
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	ゆっくりと巡る光に照らされた、温かみのある槌目の金属。
+UI.strings::PHOTO_DEPTH_LOADING	写真を読み込み中…
+UI.strings::Switch Scene (Backward)	シーン切り替え（前へ）
+UI.strings::Connected: %@	接続済み：%@
+UI.strings::Abstract Ink Vortex	抽象・インクの渦
+UI.strings::UI_IMPORT_FROM_PHOTOS	写真から読み込む
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	表面のハイライトが移ろう、虹色に屈折するガラス。
+UI.strings::Recommended	おすすめ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	動く光が、ハイライトと落ち影で高さを浮かび上がらせます。
+UI.strings::Filled	塗りつぶし
+UI.strings::Text	テキスト
+UI.strings::Live VJ	ライブVJ
+UI.strings::Overlay Accent	重なりのアクセント
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	宝石のように輝くガラス片が、被写体の奥行きに沿って曲がります。
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	色の境目が、奥行きを一方向に繰り返し横切ります。
+UI.strings::Shader	シェーダー
+UI.strings::Adjust	調整
+UI.strings::Controls the local mapping editor shape design.	ローカルのマッピング編集画面での図形デザインを調整します。
+UI.strings::DEPTH_CROP_GUIDE	角をドラッグするとサイズを変更、内側をドラッグすると移動できます。「長方形」は辺をまっすぐに保ち、「自由」は角を1つずつ動かせます。
+UI.strings::Pie Shape	扇形
+UI.strings::Allow camera access in Settings to use hand and face tracking.	手と顔のトラッキングを使うには、設定でカメラへのアクセスを許可してください。
+UI.strings::Timeline	タイムライン
+UI.strings::Squiggle Contours	曲線の輪郭
+UI.strings::Interference	干渉模様
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	クリスタルファセット
+UI.strings::DEPTH_DETECTION_SUBTITLE	写真から、奥行きに反応する映像を使えるシェイプを作成します。
+UI.strings::Monthly	月額
+UI.strings::No HomeKit light bulbs found.	HomeKit電球が見つかりません。
+UI.strings::External	外部
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	枝分かれする稲妻が凹凸をなぞり、やわらかな残光を残します。
+UI.strings::Sine Warp Thing	サイン波変形
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	抽象・プラズマの霧
+UI.strings::Any	すべて
+UI.strings::Brush Cycle	ブラシの色循環
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	パルス・点群
+UI.strings::Vhs Tape Contour	VHSテープの輪郭
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	冷たい逆向きのスキャンが、奥行きの細かな段を浮かび上がらせます。
+UI.strings::Abstract Pulse Veins	抽象・脈動する血管
+UI.strings::Listening for Note	ノートを待機中
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	パルス・裂け目ループ
+UI.strings::No device connected	デバイスが接続されていません
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	キーに追従：押している間は保持し、離すと下がります。
+UI.strings::Recent	最近使用
+UI.strings::Get notified	通知を受け取る
+UI.strings::Play All Visuals	すべての映像を再生
+UI.strings::Play Once	1回だけ再生
+UI.strings::Restore Purchases	購入を復元
+UI.strings::Synthwave Chrome Road	シンセウェーブ・クロム道路
+UI.strings::Delete	削除
+UI.strings::Tags locked. Capturing...	マーカーを固定しました。撮影中…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	画像が、漂うステンドグラスのかけらに砕けます。
+UI.strings::PULSE_VISUALS	パルス
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	写真を撮影するか選択してください。背景の削除と奥行きの計算は、お使いのデバイス上で行われます。
+UI.strings::Audio Sync settings are project-wide on all visuals.	音声同期の設定は、プロジェクト内のすべての映像に適用されます。
+UI.strings::Bend	ベンド
+UI.strings::Kaleido2	万華鏡 2
+UI.strings::Chrome Weave	クロムの織物
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	輪郭の炎
+UI.strings::Psychedelic Velvet Star	サイケなベルベットスター
+UI.strings::DEPTH_CROP_RESET	クロップをリセット
+UI.strings::Get Started	はじめる
+UI.strings::Sky	スカイブルー
+UI.strings::Bend ch %d	ベンド ch %d
+UI.strings::Would you like push notifications?	プッシュ通知を受け取りますか？
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	パルス・斜面の流れ
+UI.strings::Mapping Design	マッピングデザイン
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	質問やLazy Lighting改善のご意見をお送りください。
+UI.strings::Open Audio MIDI Setup on your Mac	MacでAudio MIDI設定を開く
+UI.strings::DEPTH_REVIEW_GUIDE	明るい部分ほど手前にあります。「次へ」をタップすると、写真と同じ位置にこのシェイプが追加されます。移動・変形して位置を合わせてください。
+UI.strings::Smart Bulb	スマート電球
+UI.strings::Template Image Opacity	テンプレート画像の不透明度
+UI.strings::Draw	描く
+UI.strings::Bank Controls	バンクのコントロール
+UI.strings::Ambient Glow	アンビエントグロー
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	光と影からたどった等高線が、画像の上をゆっくり流れます。
+UI.strings::BuiltInTrueDepthCamera	TrueDepth カメラ
+UI.strings::Use the built-in camera or add an external feed.	内蔵カメラを使うか、外部入力を追加します。
+UI.strings::Laser Lattice	レーザー格子
+UI.strings::Brush Speed	ブラシの色変化速度
+UI.strings::Face Tracking adds eye circle controls here.	顔トラッキングを使うと、目の円の設定がここに追加されます。
+UI.strings::Onion Skin Frames	オニオンスキンのフレーム数
+UI.strings::Large-scale mapping	大規模マッピング
+UI.strings::Accent	アクセントカラー
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	やわらかな真珠光沢の色が、表面の起伏に沿ってきらめきます。
+UI.strings::PHOTO_LINES_SUBTITLE	絵画や写真を、その線をなぞるビジュアル付きのシェイプにします。
+UI.strings::Clear	消去
+UI.strings::Window	窓
+UI.strings::Free	同期なし
+UI.strings::DEPTH_USE_PHOTO	写真を使用
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	メインデバイスで「ライブ映像入力」を選び、次に「リモート映像を検索」を選んでください。
+UI.strings::Ready	準備完了
+UI.strings::BEST SIGNAL	高品質な信号
+UI.strings::Privacy Policy	プライバシーポリシー
+UI.strings::Psychedelic	サイケデリック
+UI.strings::Saved	保存しました
+UI.strings::Not assigned	未割り当て
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	奥行きの段が呼吸するように動き、連鎖して光ります。
+UI.strings::Info	情報
+UI.strings::Stop Cast	キャストを停止
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	らせんを描く奥行きの線が、表面の上を回転します。
+UI.strings::Sketch Animation	スケッチアニメーション
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	光の彗星が、写真のすべての線に沿って駆け抜けます。
+UI.strings::Speed	速度
+UI.strings::Special Offer	特別オファー
+UI.strings::React to your mapped shapes	マッピングした図形に反応
+UI.strings::Fade	フェード
+UI.strings::Looking for body	人物を探しています
+UI.strings::Neon Ribbons	ネオンリボン
+UI.strings::No saved sketches yet.	保存されたスケッチはまだありません。
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	なぞって範囲を消去、または元に戻して追加します。2本指で移動・拡大できます。
+UI.strings::UI_ERROR_MESSAGE_FORMAT	エラー：%1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	ベルベットの波
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	輝く奥行きのリングが、燃える炭のように漂い、ちらつきます。
+UI.strings::Density	密度
+UI.strings::Your project will be auto-saved.	プロジェクトは自動保存されます。
+UI.strings::Psychedelic Candy Warp	サイケなキャンディ変形
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	奥行き推定モデルをダウンロードできませんでした。接続を確認し、「もう一度試す」をタップしてください。
+UI.strings::Warp	歪み
+UI.strings::Triangle	三角波
+UI.strings::White	白
+UI.strings::Auto	自動
+UI.strings::Switch Scene (Forward)	シーン切り替え（次へ）
+UI.strings::Shaders	シェーダー
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	脈打つように光る細胞が、撮影した表面に沿って漂います。
+UI.strings::External Watermark	外部画面の透かし
+UI.strings::App animations can cause visuals to lag or drop frames.	アプリのアニメーションにより、映像が遅延したりコマ落ちしたりする場合があります。
+UI.strings::Border Color	枠線の色
+UI.strings::PHOTO_LINES_FEWER	線を少なく
+UI.strings::Your current session will close.	現在のセッションが閉じます。
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	熱い波面が通り過ぎたあとに、輝く層を残していきます。
+UI.strings::Camera access is needed	カメラへのアクセスが必要です
+UI.strings::Microphone	マイク
+UI.strings::PHOTO_DEPTH_FAILED	この画像を処理できませんでした。もう一度試すか、前の画面に戻って別の写真を選択してください。
+UI.strings::PHOTO_DEPTH_CLOSE	閉じる
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	海のゆらめき
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	前景の被写体が見つかりませんでした。前の画面に戻り、被写体と背景の区別がはっきりした写真でお試しください。
+UI.strings::Line-in or System Output	ライン入力またはシステム出力
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	MIDI Studioでネットワークをダブルクリック
+UI.strings::Reset	リセット
+UI.strings::Oscillo Ring	振動リング
+UI.strings::Synthwave Glow Rain	シンセウェーブ・光の雨
+UI.strings::UI_SAVE	保存
+UI.strings::Amoeba Smooth	なめらかなアメーバ
+UI.strings::Ring	リング
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	画像が、漂うコミック風のドットで描き直されます。
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	新機能や便利なリマインダーを受け取るには通知をオンにしてください。
+UI.strings::UI_OPEN	開く
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	パルス・氷（オリジナル）
+UI.strings::Sine	サイン波
+UI.strings::Mint	ミント
+UI.strings::PHOTO_LINES_TRACING	線をなぞっています…
+UI.strings::Choose Parameter	パラメータを選択
+UI.strings::DEPTH_CROP_FREE	自由
+UI.strings::Disable app animations	アプリのアニメーションを無効化
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	カメラ映像に表示されるリアルタイムの値やトラッキングマーカーを調整します。
+UI.strings::Previous Sketches	以前のスケッチ
+UI.strings::UI_CAMERA	カメラ
+UI.strings::Pixel Acid Checker	極彩色ピクセルチェッカー
+UI.strings::Enable audio reactive	音声連動を有効にする
+UI.strings::Liquid	液体
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	形状に反応
+UI.strings::Square Sequence Tiles	連続スクエアタイル
+UI.strings::Output	出力
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	プラズマリボン
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	「学習」をタップしてから、コントローラーのボタンを押してください。このデバイスに保存され、すべてのプロジェクトで使用されます。
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	コントローラー、コンピュータ、ハードウェアに合う設定を選びます。
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	3つ1組の消えゆくエコーが、奥行きのすべての層を伝わっていきます。
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	斜光
+UI.strings::Redo	やり直す
+UI.strings::Bass	低音
+UI.strings::Keep Editing	編集を続ける
+UI.strings::Show Visual	映像を表示
+UI.strings::Checkerboard Sections	チェッカー分割数
+UI.strings::AUD	音声
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	マイクアクセスを許可し、部屋の音でビジュアルを操作します。
+UI.strings::Connect the controller with USB or an adapter	USBまたはアダプタでコントローラーを接続
+UI.strings::Time to rise to the top.	ピークに達するまでの時間。
+UI.strings::Pair controller	コントローラーをペアリング
+UI.strings::Got feedback?	フィードバックがありますか？
+UI.strings::UI_RESET	リセット
+UI.strings::Audio • Treble	音声 • 高音
+UI.strings::DEPTH_REMOVING_BACKGROUND	背景を削除中…
+UI.strings::Pixel Square Tunnel	ピクセル四角トンネル
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	パルス・レリーフビーコン
+UI.strings::CAMERA_FRONT_NAME_FORMAT	前面 • %@
+UI.strings::Configure	設定
+UI.strings::Return Home?	ホームに戻りますか？
+UI.strings::Cloudscape Drift	流れる雲
+UI.strings::Pick the tool that feels closest to your current workflow.	今のワークフローに一番近いツールを選んでください。
+UI.strings::Recent Messages	最近のメッセージ
+UI.strings::Medium	中
+UI.strings::Warp Plasma	変形プラズマ
+UI.strings::Level it holds at while the trigger is on.	トリガーがオンの間、保持されるレベル。
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	やわらかな波が奥行きの各層に届くと、槌目の黄金が輝きます。
+UI.strings::What audio should it follow?	どの音声に反応させますか？
+UI.strings::MIDI Monitor	MIDIモニター
+UI.strings::BEST FOR COMPUTER SETUPS	コンピュータ構成に最適
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	ソナーパルス
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	とけるペイント
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	ホタルの群れ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	パルス・階段
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	よりクリーンな信号には、オーディオインターフェイス、ミキサー、ルーティング出力を使います。
+UI.strings::Ready-made video loops	すぐに使えるループ動画
+UI.strings::Tap to learn	タップして割り当て
+UI.strings::Off	オフ
+UI.strings::UI_SELECT_PHOTO	写真を選択
+UI.strings::Time to fall back to zero once the trigger ends.	トリガーが終わってからゼロに戻るまでの時間。
+UI.strings::Audio	音声
+UI.strings::Grid	グリッド
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	逆向きに動く2つの線の群れがぶつかり、明るく輝きます。
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	なめらかな虹色が、奥行きの範囲全体を巡ります。
+UI.strings::Mid	中音
+UI.strings::Ready. Tags found.	準備完了。マーカーを検出しました。
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	赤く輝く溶岩の筋が、奥行きがかたちづくる表面を流れます。
+UI.strings::%@ active	%@が有効
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	輪郭の波紋
+UI.strings::Perfect for animating via timeline or reacting to audio	タイムラインでのアニメーションや音声連動に最適
+UI.strings::Neon Runner	ネオンランナー
+UI.strings::Hand Tracking	ハンドトラッキング
+UI.strings::NO CABLES	ケーブル不要
+UI.strings::Targets	割り当て先
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	レーダースイープ
+UI.strings::LOW LATENCY	低レイテンシ
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	ノブやフェーダーを動かすか、パッドを押してください — コントローラーが送信したものはすべてここに表示されます。
+UI.strings::Neon Strands	ネオンの糸
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	オーロラ・パルス
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	ネオン等深線
+UI.strings::Synthwave Wire Tunnel	シンセウェーブ・ワイヤートンネル
+UI.strings::Ready. Hold still.	準備完了。動かないでください。
+UI.strings::Cycle Speed	循環速度
+UI.strings::Live Performances	ライブパフォーマンス
+UI.strings::PHOTO_DEPTH_LIBRARY	写真を選択
+UI.strings::All	すべて
+UI.strings::Modulation settings are project-wide on all visuals.	モジュレーションの設定は、プロジェクト内のすべての映像に適用されます。
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	画像が突然、ブロックとずれた色に引き裂かれます。
+UI.strings::UI_ADD	追加
+UI.strings::Box Grid	キューブグリッド
+UI.strings::DEPTH_DOWNLOADING	奥行き推定モデルをダウンロード中…
+UI.strings::Live	ライブ
+UI.strings::UI_BACKGROUND	背景
+UI.strings::Rotation	回転
+UI.strings::Spin	スピン
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	個別のオブジェクトが見つかりません。消去で範囲を取り除いてください。
+UI.strings::Nothing received yet	まだ何も受信していません
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	ひび割れた氷の線が、奥行きの上をすべりながらきらめきます。
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	外部ディスプレイ出力に適用されます。
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	新しいテンプレート、機能追加、便利なリマインダーをお知らせできます。
+UI.strings::Power	電源
+UI.strings::Note	ノート
+UI.strings::Restore	復元
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	設定でLazy Lightingのカメラへのアクセスを許可するか、下から写真を選択してください。
+UI.strings::Synthwave	シンセウェーブ
+UI.strings::Abstract Pulse Web	抽象・脈動する網
+UI.strings::Microphone access denied	マイクへのアクセス不可
+UI.strings::Geometric	幾何学
+UI.strings::Min	最小
+UI.strings::Open MIDI settings and confirm it appears	MIDI設定を開き、表示されることを確認
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	明るい絵の具が筋になって垂れ、輪郭で止まります。
+UI.strings::Press a button…	ボタンを押す…
+UI.strings::DEPTH_REVIEW_TITLE	奥行きを確認
+UI.strings::Neon Boxes	ネオンキューブ
+UI.strings::Projection Mapping	プロジェクションマッピング
+UI.strings::Source	ソース
+UI.strings::Flow Gradient	流れるグラデーション
+UI.strings::Sketch Flow	スケッチフロー
+UI.strings::Brightness	明るさ
+UI.strings::Fit	フィット
+UI.strings::Turbo Lence	乱流
+UI.strings::CAMERAS	カメラ
+UI.strings::Frames Per Second	フレーム/秒
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	角や交点がきらめく星になり、星座のようにつながります。
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	宇宙の塵
+UI.strings::Photo Library	写真ライブラリ
+UI.strings::MIDI_MONITOR_NOTE_ON	オン
+UI.strings::UI_DOWNLOAD	ダウンロード
+UI.strings::PHOTO_DEPTH_CAMERA	写真を撮る
+UI.strings::Controller	コントローラー
+UI.strings::CC	CC
+UI.strings::Annual	年額
+UI.strings::DEPTH_RETRY	もう一度試す
+UI.strings::Incoming MIDI ready	MIDI入力の準備完了
+UI.strings::Undo	取り消す
+UI.strings::Ball Drop	ボールドロップ
+UI.strings::Holiday	季節・イベント
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	高音
+UI.strings::DEPTH_SETTING_UP	奥行き検出を準備中…
+UI.strings::Input	入力
+UI.strings::Open Settings	設定を開く
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	%@ に接続中…
+UI.strings::Choose the input source	入力ソースを選択
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	レーザースキャン
+UI.strings::How is MIDI connected?	MIDIはどのように接続しますか？
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton、Logic、ResolumeなどNetwork MIDIを送信するアプリ。
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	ハーフトーンポップ
+UI.strings::Brush Size	ブラシサイズ
+UI.strings::Visuals & Motion	ビジュアルとモーション
+UI.strings::Connect an interface or routed system output, then choose the source.	インターフェイスまたはルーティング済みシステム出力を接続し、ソースを選びます。
+UI.strings::Custom	カスタム
+UI.strings::Shapes	図形
+UI.strings::FOUND	検出済み
+UI.strings::Move	移動
+UI.strings::Play	再生
+UI.strings::Pop-up events	ポップアップイベント
+UI.strings::Hue	色相
+UI.strings::UI_SEND	送信
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	宝石色のファセットが、奥行きマップの上を移ろう光をとらえます。
+UI.strings::Psychedelic Oil	サイケデリックオイル
+UI.strings::BuiltInWideAngleCamera	広角カメラ
+UI.strings::Brand new to this	まったく初めて
+UI.strings::Exporting...	書き出し中...
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	緑と紫の光のカーテンが、奥行きに沿って曲がりながら漂います。
+UI.strings::PHOTO_DEPTH_TITLE	奥行き検出
+UI.strings::Dot	ドット
+UI.strings::Return Rate	戻る速さ
+UI.strings::Solid Color	単色
+UI.strings::Video	動画
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	写真全体
+UI.strings::Band	帯域
+UI.strings::DEPTH_VISUALS_SUBTITLE	奥行きシェイプでのみ使用できます。
+UI.strings::Neon Contour Field	ネオン等高線
+UI.strings::Pixel Plasma Tiles	ピクセルプラズマタイル
+UI.strings::Random	ランダム
+UI.strings::Audio Bands	オーディオ帯域
+UI.strings::Abstract Matter Bloom	抽象・物質の開花
+UI.strings::Mask	マスク
+UI.strings::Resume Last Drawing	前回の描画を再開
+UI.strings::Importing video	動画を読み込み中
+UI.strings::Save Current Frame to Photos	現在のフレームを写真に保存
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	パルス・エコー（オリジナル）
+UI.strings::Watermark	透かし
+UI.strings::Modulation	モジュレーション
+UI.strings::Tracked Parameters	トラッキングパラメータ
+UI.strings::Eye Indicators	目のインジケーター
+UI.strings::One Shot	ワンショット
+UI.strings::Watermark Settings	透かし設定
+UI.strings::Abstract Ribbon Storm	抽象・リボンの嵐
+UI.strings::Turn one control at a time.	コントロールを1つずつ回してください。
+UI.strings::Attack	アタック
+UI.strings::GREAT FOR AMBIENT ROOMS	アンビエント空間に最適
+UI.strings::PHOTO_SHAPE_TITLE	オブジェクト切り抜き
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	顔に連動するパラメータはありません
+UI.strings::Lavender	ラベンダー
+UI.strings::DEPTH_DETECTION_TITLE	奥行き検出
+UI.strings::Treb	高音
+UI.strings::CTRL	操作
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	いくつもの明るいエコーが、奥行きの層を伝わっていきます。
+UI.strings::Listening for CC	CCを待機中
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	パルス・階段（オリジナル）
+UI.strings::Allow microphone access when prompted	求められたらマイクアクセスを許可
+UI.strings::Rot	回転
+UI.strings::Bubble Edge	泡の輪郭
+UI.strings::Opacity (All)	不透明度（すべて）
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	低い位置の光が画像の周りを巡り、筆致を浮き彫りにします。
+UI.strings::Value Indicators	値のインジケーター
+UI.strings::Abstract Square Tunnel	抽象・四角いトンネル
+UI.strings::Sides	辺の数
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	パルス・裂け目（オリジナル）
+UI.strings::Turbulence	乱流
+UI.strings::Trigger	トリガー
+UI.strings::PHOTO_LINES_ADD_SHAPE	シェイプを追加
+UI.strings::ch %d	ch %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	立体的なベルベットのひだが、やわらかな色の光をとらえます。
+UI.strings::Connect your audio interface or mixer	オーディオインターフェイスまたはミキサーを接続
+UI.strings::Overlay Indicators	重ねて表示するインジケーター
+UI.strings::MIDI controller connected	MIDIコントローラーに接続済み
+UI.strings::Missing Visual	ビジュアルが見つかりません
+UI.strings::How to set up Network MIDI in Ableton / Logic	Ableton / LogicでNetwork MIDIを設定する方法
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	パルス・虹
+UI.strings::Position	位置
+UI.strings::No parameters available	利用できるパラメータがありません
+UI.strings::PHOTO_LINES_MORE	線を多く
+UI.strings::Plasma Glow	プラズマグロー
+UI.strings::Visuals	映像
+UI.strings::LIVE VIDEO	ライブ映像
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	奥行きビジュアルに対応
+UI.strings::Synth Tiles	シンセタイル
+UI.strings::Not Now	後で
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	溶けた黄金・パルス
+UI.strings::USB MIDI Device	USB MIDIデバイス
+UI.strings::Audio • Total	音声 • 全体
+UI.strings::No active visual	使用中のビジュアルはありません
+UI.strings::Switching camera	カメラを切り替え中
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	やわらかな波が奥行きの各層を通り抜けると、光を映すクロームが現れます。
+UI.strings::Background Image	背景画像
+UI.strings::Neon Pulse	ネオンパルス
+UI.strings::Wireless MIDI	ワイヤレスMIDI
+UI.strings::Try again	もう一度試す
+UI.strings::Taking photo	撮影中
+UI.strings::Split Canvas	キャンバスを分割
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	切り抜き
+UI.strings::Professional Install	プロ向け設置
+UI.strings::Enable this iPhone in the Directory list	DirectoryリストでこのiPhoneを有効にする
+UI.strings::Pause All Visuals	すべての映像を一時停止
+UI.strings::Customize	カスタマイズ
+UI.strings::Close Sketch	スケッチを閉じる
+UI.strings::Dual Wide	デュアル広角カメラ
+UI.strings::Network Session 1	ネットワークセッション1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	生物発光
+UI.strings::4 tags found	4個のマーカーを検出
+UI.strings::Neon Aurora	ネオンオーロラ
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	色の領域がそれぞれのリズムで、ゆっくりと色相を変えていきます。
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	パルス・虹（オリジナル）
+UI.strings::Sine Warp	サイン波変形
+UI.strings::Videos	動画
+UI.strings::UI_SELECT_ALL	すべて選択
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	明るいネオンのリボンが、撮影した表面をうねるように取り巻きます。
+UI.strings::PHOTO_LINE_VISUALS	写真ライン
+UI.strings::Watch · 2 min	視聴 · 2分
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	織り込まれた光の糸が、奥行きの面の上をそれぞれ異なる速さでずれていきます。
+UI.strings::No Source	ソースなし
+UI.strings::Start	開始
+UI.strings::Turn on Bluetooth for this device	このデバイスのBluetoothをオンにする
+UI.strings::Menu	メニュー
+UI.strings::Crop	トリミング
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	やわらかなオーロラの煙が、写真の奥行きを脈打つように流れます。
+UI.strings::Visual	ビジュアル
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	生きたパレット
+UI.strings::Synthwave Neon Sun Bands	シンセウェーブ・縞ネオン太陽
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	データグリッチ
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	%@の範囲
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	パルス・干渉模様（オリジナル）
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	線の感度
+UI.strings::Channel %d	チャンネル %d
+UI.strings::BuiltInTripleCamera	トリプルカメラ
+UI.strings::Ready. Looking for 4 tags.	準備完了。4個のマーカーを探しています。
+UI.strings::Tap to enable microphone	タップしてマイクを有効にする
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	光のペンストロークが筆づかいをなぞり、画像を描き直します。
+UI.strings::Audio Reactive	音声連動
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	パルス・氷
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	光るスキャンが、遠くの面から手前の面へと走ります。
+UI.strings::Time to settle from the top down to the sustain level.	ピークからサステインレベルまで下がって落ち着くまでの時間。
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	奥行き
+UI.strings::UI_PAIR	ペアリング
+UI.strings::Hand	手
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	すべての輪郭が、ジジッと鳴ってちらつくネオン管になります。
+UI.strings::Pixel	ピクセル
+UI.strings::PHOTO_SHAPE_TYPE_LINES	ライン
+UI.strings::Searching for main device...	メインデバイスを検索中…
+UI.strings::UI_RENAME	名前を変更
+UI.strings::Icon	アイコン
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Macでネットワークセッション1を有効にし、このiPhoneに接続します。
+UI.strings::Parameter	パラメータ
+UI.strings::VJ Loops	VJループ
+UI.strings::Music & DAWs	音楽とDAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	稲妻の嵐
+UI.strings::Waveform	波形
+UI.strings::FASTEST SETUP	最速セットアップ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	パルス・軌道
+UI.strings::Large	大
+UI.strings::Connect your DAW	DAWを接続
+UI.strings::DEPTH_RETRY_GUIDE	もう一度試すか、写真を撮り直してください。
+UI.strings::Distance	距離
+UI.strings::Loading HomeKit bulbs...	HomeKit電球を読み込み中...
+UI.strings::Contours	輪郭
+UI.strings::Release	リリース
+UI.strings::Search for Remote Video	リモート映像を検索
+UI.strings::Body tracking test	ボディトラッキングのテスト
+UI.strings::Effects	エフェクト
+UI.strings::Live Video	ライブビデオ
+UI.strings::Connect input	入力を接続
+UI.strings::Back	戻る
+UI.strings::PHOTO_LINES_NONE_FOUND	線が見つかりません。「線を多く」の方へスライドしてください。
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	雨粒がガラスに玉になって流れ、向こうの色をゆがめます。
+UI.strings::Abstract Shape Rift	抽象・形の裂け目
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	絵の具が、自らの筆跡に沿って流れます。
+UI.strings::Use as Remote Video	リモート映像ソースとして使う
+UI.strings::Color Explosion	色の爆発
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	光る文字の列が、表面の凹凸に沿って降り注ぎます。
+UI.strings::Secondary Color	サブカラー
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	プールの水底のようにゆらめく光が、被写体の奥行きに沿って流れます。
+UI.strings::Levels Squares	階層スクエア
+UI.strings::Bands	帯域
+UI.strings::Neon Polys	ネオンポリゴン
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	ピンチまたはダブルタップで拡大して、輪郭を確認できます。市松模様の部分は透明です。
+UI.strings::Circle Sequence Static	静的な円の連続
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	光る等深線が、同じ奥行きの面をなぞって流れます。
+UI.strings::Welcome to Lazy Lighting	Lazy Lightingへようこそ
+UI.strings::Abstract Cloud Tunnel	抽象・雲のトンネル
+UI.strings::Wireless Cast	ワイヤレスキャスト
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	デュアルカメラ
+UI.strings::DEPTH_CROP_RECTANGLE	長方形
+UI.strings::Square	矩形波
+UI.strings::Torch	ライト
+UI.strings::Camera output unavailable	カメラ出力を利用できません
+UI.strings::Hardware input	ハードウェア入力
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	溶けた黄金
+UI.strings::Audio • Mid	音声 • 中音
+UI.strings::Audio Input	オーディオ入力
+UI.strings::Close	閉じる
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	切り抜き結果が空です。しきい値を下げるか、境界を広げるか、調整をリセットしてください。
+UI.strings::Decay	ディケイ
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	奥行きモード
+UI.strings::Connect Parameter	パラメータを接続
+UI.strings::Return Home	ホームに戻る
+UI.strings::Map	マッピング
+UI.strings::Take a Picture	写真を撮る
+UI.strings::Face	顔
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	望遠カメラ
+UI.strings::Halloween	ハロウィン
+UI.strings::Hue Cycle	色相の循環
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	色付きのガラスの層が、動きながら離れて光を屈折させます。
+UI.strings::Press a key on your MIDI device…	MIDIデバイスのキーを押してください…
+UI.strings::Tunnel	トンネル
+UI.strings::Oil Flow	オイルの流れ
+UI.strings::Flow	流れ
+UI.strings::Audio • Bass	音声 • 低音
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	「フィット」タブにマスクと切り抜きの操作を表示します。
+UI.strings::Size	サイズ
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	筆のながれ
+UI.strings::DEPTH_NEXT	次へ · シェイプを追加
+UI.strings::Kaleido 2	万華鏡 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	リキッドクローム
+UI.strings::Controls	コントロール
+UI.strings::Reactive	リアクティブ
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	玉虫色のパール
+UI.strings::Select a bulb, then adjust the controls.	電球を選んで、各項目を調整してください。
+UI.strings::Tap	タップ
+UI.strings::Neon Smoke	ネオンスモーク
+UI.strings::Onion Skin	オニオンスキン
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	ホログラム
+UI.strings::Things at home	家にあるもの
+UI.strings::Draw your own flowing visuals	流れるようなビジュアルを描こう
+UI.strings::Box Ray	キューブ光線
+UI.strings::Fairy Lights	フェアリーライト
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	通常のビジュアルと動画に対応
+UI.strings::Glow	発光
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDIキーボード、ドラムパッド、インターフェイス、ハードウェアコントローラー。
+UI.strings::UI_RETURN_HOME_AUTOSAVED	プロジェクトは自動保存されます。
+UI.strings::Tap a lighting control and move a knob or key	照明の操作項目をタップし、ノブを回すかキーを押します
+UI.strings::Max	最大
+UI.strings::FX	エフェクト
+UI.strings::Export	書き出し
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	%@ に映像を送信中
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	稲妻ライン
+UI.strings::Save Failed	保存できませんでした
+UI.strings::TRACKING VALUE	トラッキング値
+UI.strings::Liquid Bubbles	液体バブル
+UI.strings::Look	見た目
+UI.strings::How do you plan to use Lazy Lighting?	Lazy Lightingをどのように使う予定ですか？
+UI.strings::Saw	ノコギリ波
+UI.strings::Dist	距離
+UI.strings::Triple Camera	トリプルカメラ
+UI.strings::iPhone Microphone	iPhone のマイク
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	テストプロジェクト – 変更は保存されません
+UI.strings::Preview	プレビュー
+UI.strings::Purchase Failed	購入できませんでした
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	ライトランナー
+UI.strings::DEPTH_CUTOUT_GUIDE	この切り抜きを使って奥行きを計算します。
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	すべての輪郭から炎が立ち上り、揺らめきます。
+UI.strings::Opacity	不透明度
+UI.strings::DEPTH_EDIT_CROP	クロップを編集
+UI.strings::Show Watermark	透かしを表示
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	追加
+UI.strings::VHS Tape Contour	VHSテープの輪郭
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	溶岩流
+UI.strings::Abstract Pulse Core	抽象・脈動コア
+UI.strings::Envelope	エンベロープ
+UI.strings::Add visuals on the play screen first	先に再生画面でビジュアルを追加してください
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	シアンの走査線と光る輪郭が、表面の凹凸を浮かび上がらせます。
+UI.strings::Image	画像
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	シェイプが奥行きに沿って並ぶ点になり、空間で回転します。
+UI.strings::ADJUSTMENT	調整
+UI.strings::UI_SHAPE	形状
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	移動する境目が、奥行きの段の色を切り替えます。
+UI.strings::Hobby	趣味
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	パルス・干渉模様
+UI.strings::Display visual on creation	作成時にビジュアルを表示
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	カーブしたスキャンの波面が、固定された奥行きの線の上を周回します。
+UI.strings::RECOMMENDED FOR LIVE SETS	ライブセットにおすすめ
+UI.strings::Pixel Rainbow Spiral	ピクセル虹スパイラル
+UI.strings::Body Tracking	ボディトラッキング
+UI.strings::Import	読み込み
+UI.strings::Move a knob or key to test incoming MIDI	ノブを回すかキーを押してMIDI入力を確認
+UI.strings::Capturing without tags	マーカーなしで撮影中
+UI.strings::Fires each time the volume rises past the line below.	音量が下のラインを超えるたびにトリガーされます。
+UI.strings::PHOTO_SHAPE_SUBTITLE	物や絵画を撮影します。
+UI.strings::Secondary	セカンダリカラー
+UI.strings::Checkerboard	チェッカーボード
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	パルス・残り火（オリジナル）
+UI.strings::Wireless Controller	ワイヤレスコントローラー
+UI.strings::Connect	接続
+UI.strings::BuiltInDualWideCamera	デュアル広角カメラ
+UI.strings::Restore Defaults?	初期設定に戻しますか？
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	ホタルがさまよい、明滅しながら線の上にとまります。
+UI.strings::Indicators	インジケーター
+UI.strings::Abstract	抽象
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	等高線
+UI.strings::Frame Options	フレームオプション
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	リキッドクローム・パルス
+UI.strings::Pattern	パターン
+UI.strings::DEPTH_VISUALS	奥行き映像
+UI.strings::Camera unavailable	カメラを利用できません
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	%@が下のラインを超えるたびにトリガーされます。
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	光が、最も暗い色調から最も明るいハイライトへと上っていきます。
+UI.strings::Mode	モード
+UI.strings::UI_DUPLICATE	複製
+UI.strings::UI_EDIT	編集
+UI.strings::Gate	ゲート
+UI.strings::No hand-linked parameters yet	手に連動するパラメータはありません
+UI.strings::Not sure yet	まだ決めていない
+UI.strings::Oscillator	オシレーター
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	コントローラーをペアリングモードにしてBluetooth MIDIで接続します。
+UI.strings::DEPTH_CALCULATING	奥行きを計算中…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	スケッチリビール
+UI.strings::Connect audio input	オーディオ入力を接続
+UI.strings::PHOTO_SHAPE_TAG_LINES	ライントレース
+UI.strings::Surface Pull	表面張力
+UI.strings::Trigger Point	トリガーポイント
+UI.strings::Open Bluetooth MIDI and pair your controller	Bluetooth MIDIを開きコントローラーをペアリング
+UI.strings::Dynamics	ダイナミクス
+UI.strings::Use	使う
+UI.strings::Cancel	キャンセル
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	ラインビジュアルに対応
+UI.strings::VJ Loop %@	VJループ %@
+UI.strings::Channel	チャンネル
+UI.strings::Connect wired MIDI	有線MIDIを接続
+UI.strings::Outdoor mapping	屋外
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	オブジェクト
+UI.strings::Thickness	太さ
+UI.strings::Smart Select	スマート選択
+UI.strings::Sustain	サステイン
+UI.strings::DEPTH_SOURCE_SUBJECT	被写体
+UI.strings::Audio Sync	音声同期
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	なめらかに陰影のついた奥行きの段が、光が通るたびに輝きます。
+UI.strings::Export Failed	書き出しに失敗しました
+UI.strings::Tracking	トラッキング
+UI.strings::Sync to BPM	BPMに同期
+UI.strings::Select your first visual	最初のビジュアルを選択
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	パルス・裂け目
+UI.strings::Continue	続ける
+UI.strings::Something else	その他
+UI.strings::Use the device mic for room audio and ambient sound.	デバイスのマイクで部屋の音や環境音を使います。
+UI.strings::Parameters	パラメータ
+UI.strings::Learn	学習
+UI.strings::Manual & Modulators	手動とモジュレーター
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	パルス・残り火
+UI.strings::Network MIDI	ネットワークMIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	パルス・軌道（オリジナル）
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	%@ との接続が切れました。検索中…
+UI.strings::Saturation	彩度
+UI.strings::New Preset	新規プリセット
+UI.strings::Save Drawing	描画を保存
+UI.strings::Bluetooth MIDI Controller	Bluetooth MIDIコントローラー
+UI.strings::UI_SETTINGS	設定
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	線が一筆ずつ描かれ、やがて消えていきます。
+UI.strings::New visuals appear immediately when created.	新しいビジュアルは作成後すぐに表示されます。
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	オーロラ
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	切り抜き
+UI.strings::Pixel Solar Flare	ピクセル太陽フレア
+UI.strings::Let us know how we can improve Lazy Lighting.	Lazy Lightingをより良くするためのご意見をお聞かせください。
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	またたく星々が、奥行きがかたちづくる星雲の上に浮かびます。
+UI.strings::Rainbow	虹
+UI.strings::Art gallery	アートギャラリー
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	光に沿わせたい線が表示されるまでスライダーを動かしてください。
+UI.strings::Configure Modulation	モジュレーションを設定
+UI.strings::Fractal Ribbons	フラクタルリボン
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	コントローラー、DAW、ハードウェアからシーンをトリガーし、パラメータを変調します。
+UI.strings::Add Frame	フレームを追加
+UI.strings::Motion	動き
+UI.strings::What software have you used?	使ったことのあるソフトは？
+UI.strings::Face Tracking	顔のトラッキング
+UI.strings::Mapping Style	マッピングスタイル
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	このデバイスには使用できるカメラがありません。写真を選択すると、同じ手順を試せます。
+UI.strings::MIDI Learn	MIDIラーン
+UI.strings::Remote Video	リモート映像
+UI.strings::CAMERA_BACK_NAME_FORMAT	背面 • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	レーザーが横切り、交差する線ごとに火花を散らします。
+UI.strings::New Sketch	新規スケッチ
+UI.strings::Device Display	デバイス表示
+UI.strings::Liquid Draw	流れる描画
+UI.strings::Spectrum	スペクトラム
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	動く映り込みが、磨き上げた金属の表面をかたちづくります。
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	雨のガラス
+UI.strings::Animated procedural visuals	動きのある生成ビジュアル
+UI.strings::BuiltInDualCamera	デュアルカメラ
+UI.strings::Crop Clip	クリップをトリミング
+UI.strings::Tempo	テンポ
+UI.strings::Knob or fader	ノブまたはフェーダー
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth MIDIコントローラーや近くのワイヤレス機器。
+UI.strings::Glow Border	光る縁取り
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	コントローラーまたはMIDIインターフェイスを接続し、MIDI設定で選択します。
+UI.strings::Psychedelic Petal Tunnel	サイケな花びらトンネル
+UI.strings::Blobs	ブロブ
+UI.strings::Disco Texture	ディスコ模様
+UI.strings::No MIDI controller connected	MIDIコントローラーが接続されていません
+UI.strings::Small	小

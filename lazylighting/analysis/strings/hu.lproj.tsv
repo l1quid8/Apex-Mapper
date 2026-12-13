@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Visszaállítva
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Sikertelen visszaállítás
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	A vásárlásaidat visszaállítottuk.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Köszönjük
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	A vásárlást nem sikerült befejezni. Próbáld újra.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Nem sikerült elküldeni a visszajelzésedet. Ellenőrizd az internetkapcsolatot, és próbáld újra.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	A visszajelzés nem ment el
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	A visszajelzésedet elküldtük.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Sikertelen vásárlás
+Alert.strings::ALERT_NETWORK_TITLE	Nincs kapcsolat
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Nem sikerült visszaállítani a vásárlásaidat. Próbáld újra.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Ellenőrizd a hálózati kapcsolatot, és próbáld újra.
+Audio.strings::AUDIO_ROTATION	Forgatás
+Audio.strings::GENERATOR_INFO_TRIGGER	Mi indítja. Hang módban minden alkalommal elindul, amikor a kiválasztott sáv — vagy Hangerő esetén az összszint — a mérő vonala fölé emelkedik; a csúszka húzásával állíthatod be, hol legyen ez a vonal. MIDI módban egy hangjegy indítja: bármelyik hangjegy, vagy egy általad kiválasztott, illetve a vezérlőd egy billentyűjének lenyomásával megtanított hangjegy. Ez az indítójel a generátor sajátja; nem használja a Hang képernyő beállításait.
+Audio.strings::AUDIO_MIN	Min.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Mentve: csat. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Csat. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Minden indítás a teljes görbét lejátssza az elejétől a végéig, bármilyen rövid is az ütés vagy a billentyűnyomás. Ütemekhez ez a kézenfekvő választás.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Tedd ezt az eszközt Bluetoothon keresztül felfedezhetővé a közelben lévő eszközök számára.
+Audio.strings::AUDIO_BASS	Mély
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	%@ bank bemenetei
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	%@ bank paraméterei
+Audio.strings::AUDIO_MIDI_LEARN	MIDI-tanulás
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Hangjegy %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Egy sáv beállításai egyetlen Beállítások sor alá vannak összecsukva, amelyen „Auto” áll, amíg mindegyik a sáv beépített értékeit használja. Koppints rá a kinyitásukhoz: mindegyik mutatja az aktuális értékét, mellette egy Auto gombbal. Koppints a gombra (vagy a sorra), hogy átvedd a beállítást — ekkor kinyílik a csúszkája —, majd koppints újra a gombra, és visszakerül Auto módba. A soron „Egyéni” áll, amint bármelyik beállítást átvetted. A Gate esetében az Auto a zenét is folyamatosan figyeli, és a pontot a sáv alapszintje és csúcsai közé állítja, így akkor is ütemre indul, amikor a dal változik, az ütem nélküli részeken pedig nem mozdul.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Hangjegy: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Követés %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Mennyi idő alatt éri el a sáv a csúcsát, miután elindult. Rövid értéknél pontosan az ütemre csattan, hosszabbnál fokozatosan úszik be.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Osztás %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Frekv. %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Hangjegy %ld
+Audio.strings::AUDIO_DISTANCE	Távolság
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Mennyire marad fent a sáv az ütések között. A sáv saját szintjét követi: egy egyenletes basszusmenet valamennyire fent tartja a vizuált, miközben a lábdobok továbbra is 100-ig ütnek fölötte, egy basszus nélküli rész viszont hagyja nullára esni. 0-nál a sáv csak az ütésekre reagál.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Minden sáv középfrekvenciája a spektrumon a sáv vonala alatti fogantyú — húzd oldalra a sáv áthelyezéséhez. A Mély, a Közép és a Magas sáv mindegyikének saját tartománya van.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Vezérlő %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth-MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Mennyi idő alatt esik vissza a sáv egy ütés után. Rövid értéknél ütős, hosszabbnál lassan elhal.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Felerősíti a mikrofon jelét. Vele együtt az egész spektrum skálázódik, a Gate-pontok viszont a helyükön maradnak. Ha az Auto be van kapcsolva (ez az alapértelmezés), magától követi a zenét: gyorsan visszavesz, ha felhangosodik a zene, lassan emelkedik, ha elhalkul, csendben pedig sosem emelkedik. Kézi beállításhoz koppints az Auto gombra, hogy kikapcsold — növeld, ha az oszlopok alig mozdulnak, és csökkentsd, ha minden a tetején ragad.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Csatlakoztass egy MIDI-vezérlőt USB-n, és használd azonnal, beállítás nélkül.
+Audio.strings::AUDIO_MAX	Max.
+Audio.strings::AUDIO_CLEAR	Törlés
+Audio.strings::GENERATOR_INFO_GATE	A görbe az indítójelet követi: felfut, beáll a kitartási szintre, és ott marad, amíg a hang a vonal fölött van, vagy le van nyomva a billentyű, majd amikor ez véget ér, lecseng.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	MIDI-eszköz láthatóvá tétele
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Keress elérhető eszközöket a helyi MIDI-hálózaton.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Minden indításkor egy rögzített görbét játszik le a paraméteren, ahelyett hogy közvetlenül a hangszintet követné. Minden paraméternek saját generátora van, így az egyik paraméter lassú kibomlása megfér egy másik éles rándulása mellett.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Vezetett hozzárendelés — %@ bank
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Mennyire alakítja az egyes ütések erőssége a sáv csúcsát. 0-nál minden ütés egészen 100-ig megy. Ha feljebb veszed, a csúcs követi az ütést: a sáv legutóbbi ütéseivel azonos erejű ütés kicsivel 100 alatt áll meg, egy sokkal erősebb — egy hangsúly vagy egy drop első lábdobütései — eléri a 100-at, a gyengébb ütések pedig lejjebb állnak meg. A sáv néhány ütés alatt újratanulja, mi számít erősnek, így egy halkabb rész egy kis idő múlva ismét feljebb kerül.
+Audio.strings::AUDIO_LEARN_HELP	Használd a tanulást, vagy add meg kézzel a csatornát és a CC-t.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Mozgasd a(z) %ld. bemenet vezérlőjét
+Audio.strings::AUDIO_SETUP_MIDI	MIDI beállítása
+Audio.strings::GENERATOR_INFO_ATTACK	Az indítástól a görbe csúcsáig tartó idő.
+Audio.strings::GENERATOR_INFO_RELEASE	Ennyi idő alatt esik vissza nullára, miután az indítójel véget ér. Csak Gate módban.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Bemenet %ld
+Audio.strings::AUDIO_MIDDLE	Közép
+Audio.strings::AUDIO_VERTICAL	Függőleges
+Audio.strings::AUDIO_TREBLE	Magas
+Audio.strings::GENERATOR_INFO_SUSTAIN	Az a szint, amelyen a görbe marad, amíg az indítójel még tart. Csak Gate módban.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Csat. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Mozgasd a(z) %ld. paraméter vezérlőjét
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Hang • %@
+Audio.strings::AUDIO_HAND_TRACKING	Kézkövetés
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Hangjegy %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Mentve: csat. %ld • hangjegy %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Ennek a sávnak az indítási szintje — a vonalán lévő pont. Ha a sáv jele a pont fölé emelkedik, a sáv 100-ra ugrik, ha alá esik, visszaáll 0-ra. Amíg a sáv aktív, a pont kitöltve látszik.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Ennyi idő alatt süllyed a csúcsról a kitartási szintre. One Shot módban nincs kitartás, így ez az az idő, amely alatt egészen nulláig visszaesik.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Csat. %ld • Hangjegy %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Tartomány
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Csat. %ld Hangjegy %ld
+Audio.strings::AUDIO_TOTAL	Összes
+Audio.strings::AUDIO_AUDIO	Hang
+Audio.strings::AUDIO_ENABLE_MIC	Mikrofon bekapcsolása
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	MIDI-eszköz keresése
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Sáv %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Jelre vár… mozgass egy tekerőt vagy tolópotmétert
+Home.strings::HOME_ADVENT_REMINDER_BODY	Bontsd ki, hogy feloldd a mai karácsonyi látványelemet. Örökre a tiéd marad.
+Home.strings::HOME_SORT_ALPHABETICAL	Betűrendben
+Home.strings::HOME_CATEGORY_ALL	Kiemelt
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Kibonthatod a mai ajándékot!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Észlelve: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Add meg a tévé „Manual Connection” pontjában látható IP-címét.
+Home.strings::HOME_NEW_MAPPING	Új projekt
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Bogyós vonalrajz
+Home.strings::HOME_CONNECT_WIRED	Vezetékes
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Ezt a projektet nem lehet visszaállítani.
+Home.strings::HOME_IDEA_COZY_CABIN	Meghitt kunyhó
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	AirPlay esetén nyisd meg a Vezérlőközpontot, koppints a Képernyőtükrözés, majd a Tükrözés leállítása elemre. Kábeles kapcsolatnál húzd ki az adaptert.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Retró utazás
+Home.strings::HOME_STEP_ONE	1. lépés
+Home.strings::CAST_STARTED_MESSAGE	A közvetítés most a projektoron futó Lazy Lighting Link alkalmazásba tart.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Deres csengők
+Home.strings::HOME_FULL_DOCUMENTATION	Teljes dokumentáció
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Mért képkockák shaderenként bemelegítés után: %d, felbontás: %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Szerezd meg a Lazy Lighting Prót, és bontsd ki azonnal az összes ajándékot
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	A feloldott ajándékok eddig ingyenesek: %@ – vagy örökre, ha megvan a Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	%@ múlva nyílik
+Home.strings::HOME_TEMPLATES	Kezdj egy sablonnal
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Add meg a tévén látható négyjegyű PIN-kódot.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Éjféli minta
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Projektorkép közvetítése a Lazy Lighting Linkre
+Home.strings::HOME_SAVED_SESSIONS	Mentett munkamenetek
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Tökragyogás
+Home.strings::HOME_ADVENT_REMINDERS	Ajándékemlékeztetők
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Kapj értesítést a napi ajándékokról
+Home.strings::HOME_THIS_SESSION	Ez a munkamenet
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Max. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Vetítési terv készítése
+Home.strings::HOME_FREE_SLOT_REPLACE	Új projekt indítása
+Home.strings::HOME_PROJECTS	Projektek
+Home.strings::HOME_SECTION_PROJECTOR	Projektor
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Csatlakoztatva
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Kész • Shaderek: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Kísértetablak
+Home.strings::HOME_PROJECT_BADGE	Alakzatok: %d · Vizuálok: %d
+Home.strings::HOME_OPEN_WARNING	A jelenlegi vetítési terv módosításai nem lesznek mentve. Folytatod?
+Home.strings::HOME_PROJECTOR_OUTPUT	Kimenet
+Home.strings::HOME_OPEN_PROJECT_FORMAT	„%@” megnyitása
+Home.strings::HOME_CATEGORY_HOLIDAYS	Ünnepek
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Integető hóemberes pulóver
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Nincs projektorom
+Home.strings::EXTERNAL_DISPLAY_TITLE	Külső kijelző
+Home.strings::HOME_RENAME_TAKEN	Már van ilyen nevű projekt.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Új projekt
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Hamarosan
+Home.strings::HOME_FREE_SLOT_GET_PRO	Lazy Lighting Pro beszerzése
+Home.strings::HOME_OVERWRITE_WARNING	Biztosan felülírod ezt a mentett fájlt?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Erdei vonalrajz
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Az ingyenes fiók egy projektet tárol. Új projekt indításakor a(z) „%@” véglegesen törlődik.
+Home.strings::HOME_GALLERY_COMING_SOON	Hamarosan
+Home.strings::HOME_SHADER_AUDIT_TITLE	Shader-ellenőrzés
+Home.strings::HOME_CREATE_BLANK_PROJECT	Üres projekt indítása
+Home.strings::HOME_START_NEW_MAPPING	Új üres projekt
+Home.strings::HOME_TEMPLATE_CUBE	Kocka
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Még nincs eredmény
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU-várakozás
+Home.strings::HOME_ADVENT_REVEAL_DONE	Kész
+Home.strings::HOME_FREE_SLOT_GO_PRO	Korlátlan projekt
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Ellenőrzés %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Fenyőzöld ajándékok
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Értesítések bekapcsolása
+Home.strings::HOME_FREE_SLOT_START_TITLE	Új projektet kezdesz?
+Home.strings::HOME_LOAD_PROJECT	Projekt betöltése
+Home.strings::HOME_ADVENT_INTRO_TITLE	Oldj fel minden nap egy ingyenes ünnepi látványelemet!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Skandináv mintás pulóver
+Home.strings::HOME_IDEA_FREE	INGYENES
+Home.strings::HOME_IDEA_USE	Használat
+Home.strings::HOME_RESTORE_SESSION	Előző munkamenet visszaállítása
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	%ld. nap
+Home.strings::HOME_IDEA_BEAT_CUBE	Ritmuskocka
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projektor csatlakoztatva
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Az esemény %@ múlva véget ér
+Home.strings::HOME_CONNECT_PROJECTOR	Projektor csatlakoztatása
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Átlag %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Most nem
+Home.strings::HOME_QUICK_START_GUIDE	Gyorsútmutató
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Vár az utolsó adventi ajándékod. Bontsd ki, hogy feloldd a mai karácsonyi látványelemet.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld ajándékos nap
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	A következő ajándékig
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link vagy AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Az ingyenes fiók egy projektet tárol. Új projekt indításakor a(z) „%@” a Kukába kerül.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Legjobb minőség, stabil és késésmentes
+Home.strings::HOME_CATEGORY_CUTE	Aranyos
+Home.strings::HOME_PROJECTOR_LAG_TIP	Ha késést tapasztalsz, próbáld inkább kábellel.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Basszuspulzus-fal
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Pingvinbulis pulóver
+Home.strings::HOME_CONNECT_WIRELESS	Vezeték nélküli
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Buborékparti
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Ho-ho-hó pulóver
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Megérkezett az adventi ajándékod 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Kapcsolat
+Home.strings::HOME_DUPLICATE	Másolat készítése
+Home.strings::HOME_PROJECT_NAME_BASE	Projekt
+Home.strings::HOME_IDEA_NEON_HORIZON	Neonhorizont
+Home.strings::HOME_RENAME_TITLE	Projekt átnevezése
+Home.strings::HOME_ADVENT_OPEN	Megnyitás
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Minden ajándék feloldva!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Az összes shader renderelési idejének mérése
+Home.strings::HOME_FILTER_ALL	Összes
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Zsályazöld csengők és fák
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Áfonyapiros ajándékok
+Home.strings::HOME_SAVE_PROJECT	Projekt mentése
+Home.strings::HOME_AUTOSAVED	Automatikusan mentve
+Home.strings::HOME_ADVENT_OPEN_ALL	Összes megnyitása
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Hóemberes minta
+Home.strings::HOME_CONTINUE	Tovább
+Home.strings::HOME_IDEAS_ZONE	Kezdj egy ötlettel
+Home.strings::HOME_SAVED_PROJECTS	Mentett projektek
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Mentacukros minta
+Home.strings::SHADER_AUDIT_FAILED_ROW	Sikertelen
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Nincs csatlakoztatott projektor
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Az ingyenes verzió egy aktív projektre korlátozódik.\nA(z) „%@” törlődik.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Látványelem feloldva!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Automatikusan mentve · %@
+Home.strings::HOME_TAB_IDEAS	Ötletek
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	A Télapó szánja
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Húzd a helyére a kilógó sarkot.
+Home.strings::HOME_SECTION_DESIGNS	Tervek
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Pasztelláramlás
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Fenyős vonalrajz
+Home.strings::HOME_SECTION_GET_STARTED	Kezdés
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Boldog karácsonyt! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Koppints az ajándékra a kibontáshoz
+Home.strings::HOME_SORT_LAST_EDITED	Utoljára szerkesztve
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Lazy Lighting Link vagy AirPlay leválasztása
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld látványelem feloldva!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Spirális fényfa
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Létrehozás dátuma
+Home.strings::CAST_STARTED_TITLE	Sikeres csatlakozás
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Vetítési terv
+Home.strings::HOME_END_CONNECTION	Kapcsolat bontása
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Világító fenyőfás pulóver
+Home.strings::HOME_MY_PROJECTS	Projektjeim
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Kész projektek egy későbbi frissítésben érkeznek. Ez egy előnézet.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Ablakfények
+Home.strings::HOME_WIRELESS_CONNECTION	Vezeték nélküli kapcsolat
+Home.strings::CAST_STOPPED_TITLE	Vezeték nélküli közvetítés leállt
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Fenyőminta
+Home.strings::HOME_ADVENT_CARD_TODAY	A mai ajándék kibontásra vár
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Nincs csatlakoztatva
+Home.strings::HOME_LAST_SESSION	Legutóbbi munkamenet
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Karácsonyfás minta
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Éjféli vonalrajz
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Csendes hóesés
+Home.strings::CAST_FAILED_TITLE	Vezeték nélküli közvetítés sikertelen
+Home.strings::HOME_TEMPLATE_CIRCLE	Kör
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Mézeskalács-parádé
+Home.strings::HOME_TEMPLATE_SQUARE	Négyzet
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Bemutató
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Ajándékos minta
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Minták: %d • Időmérés: %@
+Home.strings::HOME_GALLERY	Lazy Lighting-galéria
+Home.strings::HOME_DESIGNS_EMPTY	A legutóbbi projekted itt jelenik meg.
+Home.strings::HOME_FREE_SLOT_TITLE	Lecseréled a projektet?
+Home.strings::HOME_RESUME	Folytatás
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Cukorpálcás pulóver
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	A feloldott ajándékok eddig ingyenesek: %@
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Vezeték nélküli csatlakozás
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Cukorpálca-csíkok
+Home.strings::HOME_PRESET_LOAD_FAILED	Nem sikerült betölteni ezt a sablont
+Home.strings::HOME_ADVENT_INTRO_OK	Értem
+InfoPlist.strings::NSHomeKitUsageDescription	A Lazy Lighting a HomeKit segítségével vezérli a kiválasztott okoslámpa színét és fényerejét.
+InfoPlist.strings::NSCameraUsageDescription	A Lazy Lighting a kamerát formák felismerésére, élő kameravizuálok megjelenítésére, mozgáskövetésre és párosítási kódok beolvasására használja.
+InfoPlist.strings::NSLocalNetworkUsageDescription	A Lazy Lighting a helyi hálózaton továbbít videót az eszközei és a tévés vevőegység között.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Bluetooth segítségével csatlakozik a MIDI-eszközökhöz
+InfoPlist.strings::NSUserTrackingUsageDescription	A követés segítségével tudjuk meg, hogyan találtak ránk a felhasználók
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	A Lazy Lighting az exportált képeket és videókat a fotókönyvtáradba menti.
+InfoPlist.strings::NSMicrophoneUsageDescription	A Lazy Lighting a mikrofont arra használja, hogy a vizuálok reagálni tudjanak a zenére és a hangokra.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Az AprilTag-követés indítása előtt csatlakoztass projektort vagy külső kijelzőt.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Válaszd ki a szerkesztendő alakzatot
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	A fő téma megvan. Koppints a Kész gombra, vagy válts az Alakzatokra a kézi körvonalakhoz.
+Mapping.strings::MAPPING_SHAPE_BOX	Téglatest
+Mapping.strings::MAPPING_DUPLICATE	Megkettőzés
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Kör
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Illesztési háttér
+Mapping.strings::MAPPING_SHAPE_SQUARE	Négyzet
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Mentés a Fotókba
+Mapping.strings::MAPPING_RESET	Visszaállítás
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Többpontos alakzathoz nem adhatsz hajlítást. A folytatáshoz állítsd vissza négyszögre.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Kép
+Mapping.strings::Allow camera access to detect shapes with the camera.	Engedélyezd a kamerahozzáférést, hogy a kamerával felismerhesd az alakzatokat.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normál
+Mapping.strings::MAPPING_HIDE	Elrejtés
+Mapping.strings::MAPPING_SHAPE_CUBE	Kocka
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Ezekkel a beállításokkal nem marad mélységi terület. Csökkentsd a behúzást, vagy módosítsd a határokat.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Második horgony hozzáadása
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Jól látható
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Válassz képforrást.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Válassz fotót. A felismert téglalapokat fekete körvonal jelöli.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Fő téma keresése...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Függőlegesen balra
+Mapping.strings::MAPPING_TAB	Illesztés
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Részletesség
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Téglalap-felismerési hiba: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	A sablon exportálása nem sikerült
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Rajzolj nagyobb körvonalat
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Rögzítve
+Mapping.strings::MAPPING_CONTOUR_MODE	Mód
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Rajzolj egy összefüggő körvonalat
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Függőlegesen jobbra
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Nincs beilleszthető kép
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Jobbra
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Tiszta
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Fókusz
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Koppints egy alakzatra
+Mapping.strings::Import from Photos	Importálás a Fotókból
+Mapping.strings::MAPPING_TUT_4_BODY	Rendelj hangot, MIDI-t és mozgást bármely paraméterhez, hogy a fény kövesse a ritmust.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Kiemelés
+Mapping.strings::MAPPING_CURVE	Görbe
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision-kivágás
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Fedettség
+Mapping.strings::Allow camera access for April Tag Tracking.	Engedélyezd a kamerahozzáférést az AprilTag-követéshez.
+Mapping.strings::Camera	Kamera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Vízszintes tükrözés
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Próbáld meg újra menteni vagy megosztani a sablont.
+Mapping.strings::MAPPING_WIDTH	Szélesség
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Visszaállítás sokszögre
+Mapping.strings::MAPPING_SPHERE	Gömb
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Az illesztés után lépj a Lejátszás módba, és adj hozzá vizuális tartalmat.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normál
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Kép elemzése…
+Mapping.strings::MAPPING_NEW_SHAPE	Új alakzat
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Igazítás bekapcsolva
+Mapping.strings::Mini-map Thumbnails	Mini nézet bélyegképei
+Mapping.strings::MAPPING_EDIT	Szerkesztés
+Mapping.strings::MAPPING_RADIUS	Lekerekített
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Visszaállítod sokszögre?
+Mapping.strings::MAPPING_DEPTH	Mélység
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Talált alakzatok: %1$d. Jelöld ki őket a gombokkal, majd koppints a Kész gombra.
+Mapping.strings::MAPPING_HEIGHT	Magasság
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Átlátszó PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Kicsi
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Kijelölt alakzat törlése
+Mapping.strings::MAPPING_FLIP	Tükrözés
+Mapping.strings::MAPPING_CUBE_SIZE	Méret
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Engedélyezd a fotókönyvtár elérését a Beállításokban a sablon mentéséhez. A Megosztással is exportálhatod.
+Mapping.strings::MAPPING_BEND_COACH	Koppints az alakzat szélére egy hajlítás hozzáadásához
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Igazítás
+Mapping.strings::MAPPING_EDGE_HANDLES	Élfogantyúk
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Körvonal
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automatikus
+Mapping.strings::MAPPING_DEPTH_CURVE	Mélységgörbe
+Mapping.strings::MAPPING_DEPTH_INSET	Szegélybehúzás
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Lecseréled az illesztési hátteret?
+Mapping.strings::MAPPING_CUBE_TITLE	3D-kocka
+Mapping.strings::MAPPING_SNAP_CORNERS	Sarkok igazítása
+Mapping.strings::MAPPING_TUT_4_TITLE	Kövesd a zenét
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Ívelt alakzathoz nem adhatsz pontokat. A folytatáshoz állítsd vissza négyszögre.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Másik alakzat választása
+Mapping.strings::MAPPING_ANCHOR_COUNT	Horgonyok: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Adj hozzá képeket és effekteket
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Új elemzés
+Mapping.strings::April Tag Tracking	AprilTag-követés
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Készíts referenciaképet a vetítés igazításához.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Vízszintes
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Pontméret
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Kijelölve: %d. Koppintással adj hozzá többet.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Nem sikerült létrehozni a fő téma maszkját.
+Mapping.strings::MAPPING_TUT_2_TITLE	Készíts és illessz alakzatokat
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Szegély megjelenítése
+Mapping.strings::MAPPING_CONTOUR_FAST	Gyors
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Mapping sablon
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Fotózd le a vetítést, és használd illesztési háttérként.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Általános beállítások
+Mapping.strings::MAPPING_TUT_3_BODY	A Lejátszás módban töltsd ki alakzataidat élő shaderekkel, videókkal és effektekkel.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Részletes
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Ne jelenjen meg újra
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Távol → Közel. Húzd a görbét vagy a fogantyúját, hogy egyetlen lágy ívet kapj.
+Mapping.strings::Allow camera access to capture a mapping background.	Engedélyezd a kamerahozzáférést az illesztési háttér lefotózásához.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Beillesztés a vágólapról
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Az első használatkor letöltődik a mélységmodell (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Vizuál szerkesztése
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Mapping sablon előnézete
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Nagy
+Mapping.strings::MAPPING_DEPTH_PHOTO	Fotó
+Mapping.strings::MAPPING_RECTANGLE_NONE	Nem találhatók téglalapok.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Alakzat felismerése...
+Mapping.strings::MAPPING_TUT_1_TITLE	Vetíts bármire
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Beállítások megnyitása
+Mapping.strings::MAPPING_UNHIDE	Megjelenítés
+Mapping.strings::MAPPING_ANCHOR_POINT	Horgonypont
+Mapping.strings::MASK	MASZK
+Mapping.strings::MAPPING_BEND	Hajlítás
+Mapping.strings::MAPPING_POINT	Pont hozzáadása
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Téglalapok felismerése…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Importálj átlátszó hátterű képet
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Húzd a sarkokat a felület széleihez
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	%d. horgony áthelyezése
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Intelligens alakzatfelismerés
+Mapping.strings::MAPPING_CONTOUR_FINE	Finom
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Az elemzés túl sokáig tartott. Próbálj egyszerűbb képet.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Előnézet
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	%d. horgony eltávolítása
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Alakzat hozzáadása
+Mapping.strings::MAPPING_PERSPECTIVE	Perspektíva
+Mapping.strings::MAPPING_ROTATE	Forgatás
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Fotógaléria megnyitása
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Átlátszó kép hozzáadása
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Projektor tájolása
+Mapping.strings::MAPPING_DEPTH_DIVIDER	%d. határ
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Fotóháttér
+Mapping.strings::MAPPING_TUT_COACH_ADD	Koppints a + gombra az első alakzat hozzáadásához
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Fő téma
+Mapping.strings::MAPPING_EDGES	Élek
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Sakktábla
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Érvénytelen kép
+Mapping.strings::MAPPING_EXPORT_SAVED	Mentve a Fotókba
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Válassz átlátszó hátterű PNG-képet.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Felismert téglalapok: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Mélység szerkesztése
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Mentés engedélyezése a Fotókba
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Csere
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Megszakítva.
+Mapping.strings::MAPPING_TUT_SKIP	Útmutató kihagyása
+Mapping.strings::4 (Square)	4 (négyzet)
+Mapping.strings::MAPPING_TRANSFORM	Átalakítás
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Koppints egy részletre a fotón a rögzítéséhez. A megszakításhoz koppints újra a Horgonypont gombra.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Balra
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Nem található fő téma.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Függőleges
+Mapping.strings::MAPPING_TUT_2_BODY	Adj hozzá négyzeteket, köröket, kockákat és szöveget, majd húzd a sarkokat a tárgy széleihez.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Itt nem található alakzat. Koppints újra.
+Mapping.strings::MAPPING_EXPORT_SHARE	Megosztás
+Mapping.strings::MAPPING_RETURN_HOME	Vissza a főoldalra
+Mapping.strings::MAPPING_TUT_CONTINUE	Alkotás indítása
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Fejjel lefelé
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Közepes
+Mapping.strings::MAPPING_EXPORT_SAVING	Mentés…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Alakzatok elemzése...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Használj fotót háttérreferenciaként.
+Mapping.strings::MAPPING_SHOW_VISUAL	Vizuál megjelenítése
+Mapping.strings::Corners	Sarkok
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Sablon
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Alapértelmezett
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Nem találhatók jól látható alakzatok. Csökkentsd a Min. méretet, állítsd a Fókuszt Mind értékre, vagy használd a Fő témát.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Koppints a kiemelni kívánt alakzatra.
+Mapping.strings::MAPPING_TUT_NEXT	Tovább
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Vált a Kivágás, a Mélység és a Vonalak között.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Horgony áthelyezése
+Mapping.strings::MAPPING_DELETE	Törlés
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Válaszd ki, hogyan szeretnéd használni a fotót az Illesztésben.
+Mapping.strings::MAPPING_SHAPE_TEXT	Szöveg
+Mapping.strings::Use Template Image	Sablonkép használata
+Mapping.strings::MAPPING_ROUND_CORNER	Sarok lekerekítése
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	A sokszögek nem használhatók a bemenet torzítására. Koppints a Lejátszásra, majd válts maszk módba a megjelenítéshez.
+Mapping.strings::MAPPING_CORNER_RADIUS	Saroksugár
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Nincsenek használható képadatok.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Függőleges tükrözés
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Horgony eltávolítása
+Mapping.strings::A camera is required to capture a mapping background.	Az illesztési háttér lefotózásához kamera szükséges.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Sablonkép használata
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Beállítások
+Mapping.strings::A camera is required for April Tag Tracking.	Az AprilTag-követéshez kamera szükséges.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Vetíts ki négy AprilTag jelölőt a háttér automatikus lefotózásához és igazításához.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Csak egy illesztési háttered lehet. Az új hozzáadása lecseréli a jelenlegit.
+Mapping.strings::MAPPING_CUBE_ROLL	Billentés
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Kontrasztos színek
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Kép betöltve. Téglalapok felismerése…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Érzékenység
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Írj be szöveget
+Mapping.strings::MAPPING_SHAPE_POLYGON	Sokszög
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Készíts fotót az alakzatok automatikus felismeréséhez
+Mapping.strings::MAPPING_REMOVE_WELD	Sarkok szétválasztása
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Illesztési háttér hozzáadása
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Kamera-hozzáférés szükséges
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Először másolj egy képet a vágólapra, majd próbáld újra.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Kézi
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Alakzat részletessége
+Mapping.strings::MAPPING_TUT_1_BODY	A vetítésillesztés valódi tárgyakat alakít képernyővé. Az itt rajzolt alakzatok a projektor fényeként jelennek meg.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Min. méret
+Mapping.strings::MAPPING_ROTATE_180	Forgatás 180°-kal
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Válaszd ki, hogyan szeretnéd lefotózni a vetítési felületet.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Illesztési beállítások
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	A sokszögek csak maszk módban használhatók
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Téglalapmaszk
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	A helyén van
+Onboarding.strings::CONNECTION_PLACE_TITLE	Helyezd el a projektort
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	1–2 percet vesz igénybe
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Csatlakoztasd mindkettőt ugyanahhoz a Wi-Fi-hez
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Nem, projektorra van szükségem
+Onboarding.strings::CONNECTION_LINK_MANUAL	Kézi csatlakozás
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Állítsd be a beállításaidat
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Készíts lenyűgöző vizuálokat, amelyek életre keltik a teredet.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Be van dugva
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Készítsd el az első próba vetítési tervedet
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Nincs projektorod? Semmi gond.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Válaszd ki az AirPlay-listából
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projektor csatlakoztatva
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	A legegyszerűbb beállítás
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Csatlakoztasd a projektorod
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Cél
+Onboarding.strings::WELCOME_TITLE	Üdvözöl a\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Próbáld ki ezen a képernyőn
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link vagy AirPlay, ideális kipróbáláshoz.
+Onboarding.strings::CONNECTION_DONE_BODY	A projektor készen áll. Térképezzük fel az első tárgyadat.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Egyszínű
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Tompítsd a fényeket a legszebb színekért
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Dugd a HDMI-véget a projektorba
+Onboarding.strings::CONNECTION_HELP_CABLE	Nyomd be stabilan a kábelt mindkét végén
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Vetítési mapping a zsebedben
+Onboarding.strings::CONNECTION_USE_AIRPLAY	AirPlay használata helyette
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Szabd személyre a vetítési beállításaidat
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Koppints a „%@” gombra egy alakzat hozzáadásához.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Hogyan működik
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Minden kész!
+Onboarding.strings::CONNECTION_HELP_LENS	Nyisd ki az objektívsapkát, és ébreszd fel a projektort készenléti módból
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Nyisd meg a Lazy Lighting Link appot a projektoron
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Bármilyen projektorral működik
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Kapcsold be a projektort, és válaszd a HDMI-t
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	A macska keresése
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Projektor még nem kell
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Kapcsold be az Apple TV-t vagy az AirPlay-projektort
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Próbáld ki ezeket, majd ellenőrizd újra.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Meg van nyitva
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Ugyanazon a Wi-Fi-n vannak
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Húzd a helyére az elcsúszott sarkot.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Kezdj el alkotni most, a projektort később add hozzá
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Elkészült az első vetítési terved
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Csatlakozás %@–HDMI-kábellel
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Nézd meg az ajánlott eszközöket egy teljes vetítési mapping rendszerhez.
+Onboarding.strings::ONBOARDING_TAGLINE	Vetítési mapping a zsebedben.
+Onboarding.strings::CONNECTION_POWER_BODY	Nyomd meg a bekapcsológombot, és vedd le az objektív védőkupakját, ha van.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Tervezd meg az első vetítési tervedet
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Készítsd el az első show-dat percek alatt
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Az első vetítésem
+Onboarding.strings::CONNECTION_CONNECTING	Csatlakozás…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Vetíts bármire, csak a telefonoddal.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Csatlakoztasd a projektorod, és vetítsd ki a terved
+Onboarding.strings::CONNECTION_SKIP_SETUP	Projektor beállításának kihagyása
+Onboarding.strings::CONNECTION_HELP_POWER	Győződj meg róla, hogy a projektor be van kapcsolva
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Csempe
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Ajánlott projektorok\nés kiegészítők
+Onboarding.strings::CONNECTION_METHOD_TITLE	Válassz csatlakozási módot
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Kezdés projektor nélkül
+Onboarding.strings::CONNECTION_LINK_TIP_APP	A Lazy Lighting Link vezeték nélküli kijelzővé teszi a projektort, és a kész videókat önállóan is lejátssza. Töltsd le a projektor alkalmazásboltjából.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Nézd, ahogy felragyog
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Szuper! Játsszuk le az új vetítési tervedet.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Koppints a kiemelt vizuálra, hogy felvillanjon.
+Onboarding.strings::WELCOME_SUBTITLE	Vetítési mapping egyszerűen
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Csatlakoztasd az %@ Lightning-portját a projektor HDMI-portjához.
+Onboarding.strings::CONNECTION_METHOD_BODY	Csatlakoztasd a projektort ehhez az eszközhöz az első vetítési terved elkészítéséhez.
+Onboarding.strings::CONNECTION_DONE_TITLE	Minden kész!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Csatlakoztasd az %@ USB-portját a projektor HDMI-portjához.
+Onboarding.strings::CONNECTION_PLACE_BODY	Tedd egy asztalra vagy állványra, és irányítsd arra, amit meg szeretnél világítani.
+Onboarding.strings::WELCOME_START_BUTTON	Kezdés
+Onboarding.strings::ONBOARDING_SETUP_TITLE	A projekted előkészítése
+Onboarding.strings::CONNECTION_CHECK_NO	Nem, nem látom
+Onboarding.strings::CONNECTION_TV_TITLE	Nincs projektorod? Semmi gond.
+Onboarding.strings::ONBOARDING_PICK_BODY	Válassz egy sablont a kezdéshez
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Még nem találjuk a projektorodat
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Kész a vetítési terv!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Nyisd meg az appban a Live Castot
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Inkább vezeték nélkül
+Onboarding.strings::CONNECTION_CHECK_BODY	A projektornak most egy fehér rácsot kell mutatnia a Lazy Lighting logóval.
+Onboarding.strings::CONNECTION_READY_BODY	Ha már van projektorod, egy perc alatt segítünk csatlakoztatni. Ha nincs, akkor is azonnal elkezdhetsz alkotni.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Dugd a kábelt a(z) %@ készülékedbe
+Onboarding.strings::CONNECTION_HELP_PORT	Próbálj ki egy másik HDMI-portot vagy kábelt
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	A vetítési terved mentése
+Onboarding.strings::CONNECTION_HELP_RETRY	Ellenőrzés újra
+Onboarding.strings::WELCOME_LEGAL_FORMAT	A folytatással elfogadod ezeket: %1$@ és %2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Igen, még azt is, ami a szekrény mélyén porosodik.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Válassz stílust
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Ha az adapteren van töltőport, csatlakoztasd az áramhoz
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Késés nélkül
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Először használod? Nyisd meg az útmutatót
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	Az %@ és a projektor legyen ugyanazon a hálózaton.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	A tárgy felé fordítva, nagyjából középre
+Onboarding.strings::CONNECTION_CABLE	Csatlakozás kábellel
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Kábellel vagy vezeték nélkül
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Kell egy kábel?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Ha nem csatlakozik automatikusan, állítsd a projektor bemenetét HDMI-re.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Kapcsold be az Apple TV-t vagy az AirPlay-projektort, majd válaszd ki a listából.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	A vizuáljaid betöltése
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Húzd ki a kábelt, majd dugd vissza
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Vigyük a képet a falra
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Kb. 1–3 m távolságra
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Ezt később is módosíthatod.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Várakozás a projektorra…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Koppints a + gombra, és válassz egy vizuált.
+Onboarding.strings::CONNECTION_POWER_TITLE	Kapcsold be a projektort
+Onboarding.strings::CONNECTION_HDMI_TITLE	Válaszd a HDMI-t a projektoron
+Onboarding.strings::CONNECTION_HELP_INPUT	Állítsd a projektor bemenetét (forrását) HDMI-re
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Keressük a projektorodat…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Doboz
+Onboarding.strings::CONNECTION_CHECK_TITLE	Látod ezt a falon?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Finomhangold a vetítést
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Az eszközöd csatlakozik, így általában a projektor egyik beállításáról van szó.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Mapping indítása
+Onboarding.strings::CONNECTION_TV_BODY	Játssz le vizuálokat itt a képernyődön, és csatlakoztass projektort, amint lesz.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	A stílusod alkalmazása
+Onboarding.strings::WELCOME_TITLE_ALT	Üdvözöl a\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Még egy lépés az első vetítési tervedig
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Csatlakozási útmutató
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Használj bármilyen projektort
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Be van kapcsolva
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Projektorom csatlakoztatása
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Készítsd el az első vetítésed
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Válassz sablont
+Onboarding.strings::CONNECTION_CHECK_YES	Igen, látom
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Kezdj el most vizuálokat készíteni, és csatlakoztasd a projektort később.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	A projektor lent jelenik meg. Koppints rá a csatlakozáshoz.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Minden tökéletesen illeszkedik.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Hozd létre az első projektedet
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Kompatibilis kábelek
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Ha még nincs telepítve, töltsd le a projektor alkalmazásboltjából.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Vetíts bármire, csak az iPadeddel.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Még nincs projektorom
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Örvény
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Pislákolás
+Parameters.strings::PARAMETERS_BLOOM	Fényszóródás
+Parameters.strings::PARAMETERS_CHARGE	Töltés
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Sodródás
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Mélységragyogás
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Rétegek száma
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Fazetták dőlése
+Parameters.strings::PARAMETERS_SHATTER	Szilánkosodás
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Árnyék hossza
+Parameters.strings::PARAMETERS_VEL_FLOW	Sebességáramlás
+Parameters.strings::PARAMETERS_GROUP_TIME	Idő
+Parameters.strings::PARAMETERS_TRAILS	Nyomok
+Parameters.strings::PARAMETERS_TILE_SIZE	Csempeméret
+Parameters.strings::PARAMETERS_SMOKE	Füst
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Szálvastagság
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Lapkák árnyalata
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Élkontraszt
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Lángkunkorodás
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Lámpa melegsége
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Átlátszó háttér
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Színszórás
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Szálak száma
+Parameters.strings::PARAMETERS_NODE_COUNT	Csomópontok száma
+Parameters.strings::PARAMETERS_ROTATE_X	X forgatás
+Parameters.strings::PARAMETERS_SLICES	Szeletek
+Parameters.strings::PARAMETERS_GROUP_RING	Gyűrű
+Parameters.strings::PARAMETERS_GROUP_FX	Effektek
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Paletta sebessége
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Tollszikra
+Parameters.strings::PARAMETERS_BRIGHTNESS	Fényerő
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Peremragyogás
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Simaság
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Diszperzió
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Vonalremegés
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Pöttyök lélegzése
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Karaktersűrűség
+Parameters.strings::PARAMETERS_CHAOS	Káosz
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Sebesség
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Szakadás
+Parameters.strings::PARAMETERS_SPREAD	Szórás
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Villámvastagság
+Parameters.strings::PARAMETERS_VALUE	Érték
+Parameters.strings::PARAMETERS_BORDER_COLOR	Szegélyszín
+Parameters.strings::PARAMETERS_SWIRL	Örvény
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Fém melegsége
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Alagútsebesség
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Kalapálás mélysége
+Parameters.strings::PARAMETERS_FLICKER	Villódzás
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Foltok simítása
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fizika
+Parameters.strings::PARAMETERS_POST_FX	Utóeffektek
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Képregénytinta
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Mélységparallaxis
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Lapkák sodródása
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Erek mérete
+Parameters.strings::PARAMETERS_TILES	Csempék
+Parameters.strings::PARAMETERS_VIEW_Y	Y nézet
+Parameters.strings::PARAMETERS_BOUNCE	Pattanás
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Színszétválás
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Fény magassága
+Parameters.strings::PARAMETERS_NODES	Csomópontok
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Területkeverés
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Paletta frekvenciája
+Parameters.strings::PARAMETERS_PHASE_B	Kék fázis
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Fény szélessége
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Foltok hullámzása
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Színciklusok
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Csorgás fénye
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Visszhangok száma
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Sraffozási rétegek
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Fényszög
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Visszhangtávolság
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Lapkaméret
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Fényudvar
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Minta
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Rétegek száma
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Pixelváltás
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Utófény
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Nyílás szélessége
+Parameters.strings::PARAMETERS_GROUP_BOX	Doboz
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Láng színe
+Parameters.strings::PARAMETERS_POS_Y	Y pozíció
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Nyalábszélesség
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Eső mennyisége
+Parameters.strings::PARAMETERS_DETAIL	Részletesség
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Árnyalateltolás
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Függönyök élessége
+Parameters.strings::PARAMETERS_OBLIQUE	Ferdeség
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Lapok mozgása
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB-szétválás
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Vonássorrend
+Parameters.strings::PARAMETERS_ROTATE	Forgatás
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Domborzat mélysége
+Parameters.strings::PARAMETERS_WARMTH	Melegség
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Mozaik
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Villámok száma
+Parameters.strings::PARAMETERS_COLOR	Szín
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Cseppek csillogása
+Parameters.strings::PARAMETERS_SMOOTHNESS	Simaság
+Parameters.strings::PARAMETERS_VIGNETTE	Vignetta
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Csőkeverék
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Pontméret
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Csillanási söprés
+Parameters.strings::PARAMETERS_DRAW_HUE	Rajz színárnyalata
+Parameters.strings::PARAMETERS_WALL_HUE	Fal árnyalata
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Vonalak vonzása
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Kóborlás
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Fény 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Nagyítás sebessége
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Villogás üteme
+Parameters.strings::PARAMETERS_FLOW_SPEED	Áramlási sebesség
+Parameters.strings::PARAMETERS_GROUP_COLOR	Szín
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Impulzusszélesség
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Piros fény
+Parameters.strings::PARAMETERS_PHASE	Fázis
+Parameters.strings::PARAMETERS_REPETITIONS	Ismétlések
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Csillagok színárnyalata
+Parameters.strings::PARAMETERS_BREATHE	Légzés
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Illesztési hiba
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Lejtőérzékenység
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Ütközés
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Kaszkád
+Parameters.strings::PARAMETERS_HUE_SHIFT	Árnyalateltolás
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Mélységszórás
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Vonalvastagság
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Gyűrűtávolság
+Parameters.strings::PARAMETERS_DYE_FLOW	Festékáramlás
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Vonalvastagság
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Fugák fénye
+Parameters.strings::PARAMETERS_MODE	Mód
+Parameters.strings::PARAMETERS_RING_WIDTH	Gyűrű szélessége
+Parameters.strings::PARAMETERS_DEPTH	Mélység
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Vonáshossz
+Parameters.strings::PARAMETERS_GROUP_OPENING	Nyílás
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Sraffozás kontrasztja
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Ecsetméret
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Központi fény
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Foltok sugara
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Lézer szélessége
+Parameters.strings::PARAMETERS_DEPTH_CURL	Kanyargás
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Pásztázás nyoma
+Parameters.strings::PARAMETERS_ERUPTION	Kitörés
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Színfrekvencia
+Parameters.strings::PARAMETERS_VEL_TRAILS	Sebességnyomok
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Fedettség
+Parameters.strings::PARAMETERS_SQUARE	Négyzet
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Csillanás
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Kiemelés telítettsége
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Tollvastagság
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Textúra torzítása
+Parameters.strings::PARAMETERS_ACCENT_HUE	Kiemelés színárnyalata
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Hullám hatótávja
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spirálok
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Színmennyiség
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Csillogás
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Háttérvonalak
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Csíkok / Vignetta
+Parameters.strings::PARAMETERS_EXPONENT	Kitevő
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Rezgéssebesség
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Színciklus sebessége
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Tükröződés mérete
+Parameters.strings::PARAMETERS_RINGS	Gyűrűk
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Fényszóródás
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Csillapítás
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Réteg alfája
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Cseppméret
+Parameters.strings::PARAMETERS_NODE_ORBIT	Csomópontok pályája
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Hőség
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Csúcsfény-erősítés
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Víz fényereje
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Ólom szélessége
+Parameters.strings::PARAMETERS_CORE_BIAS	Közép súlyozása
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2 intenzitása
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Gyöngyházfehér
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Nyílás magassága
+Parameters.strings::PARAMETERS_SEQUENCE	Sorozat
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Sejtek mérete
+Parameters.strings::PARAMETERS_PALETTE	Paletta
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Színfokozatok
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Mélységi töltés
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Telítettség
+Parameters.strings::PARAMETERS_KALEIDO	Kaleidoszkóp
+Parameters.strings::PARAMETERS_SPEED	Sebesség
+Parameters.strings::PARAMETERS_CURVE	Görbe
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Alakzat erősítése
+Parameters.strings::PARAMETERS_NODE_SIZE	Csomópontméret
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Nyom ragyogása
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Kontraszt
+Parameters.strings::PARAMETERS_GRAVITY	Gravitáció
+Parameters.strings::PARAMETERS_HORIZONTAL	Vízszintes
+Parameters.strings::PARAMETERS_ITERATIONS	Iterációk
+Parameters.strings::PARAMETERS_LINE_WIDTH	Vonalvastagság
+Parameters.strings::PARAMETERS_BREAKUP	Szétesés
+Parameters.strings::PARAMETERS_COLOR_BOOST	Színerősítés
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Szalagok száma
+Parameters.strings::PARAMETERS_INTENSITY	Intenzitás
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Ciklussebesség
+Parameters.strings::PARAMETERS_RAINBOW	Szivárvány
+Parameters.strings::PARAMETERS_PULSE	Pulzálás
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Alakzat
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Szerkezet
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Szövet fényereje
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Falvastagság
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Szél lengetése
+Parameters.strings::PARAMETERS_BANDS	Sávok
+Parameters.strings::PARAMETERS_WIDTH	Szélesség
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Kézremegés
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Áramlás
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Pásztázás iránya
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Függönyök száma
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Zümmögés
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Lézer színárnyalata
+Parameters.strings::PARAMETERS_ROTATE_Y	Y forgatás
+Parameters.strings::PARAMETERS_PETALS	Szirmok
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Szivárványszórás
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Színárnyalat A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Háttér fényereje
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Hőkamera
+Parameters.strings::PARAMETERS_PAN_BASE	Alapeltolás
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Torzítás mértéke
+Parameters.strings::PARAMETERS_WAVE_SPEED	Hullámsebesség
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Pásztázó sorok
+Parameters.strings::PARAMETERS_OVERSCAN	Túlpásztázás
+Parameters.strings::PARAMETERS_WARP_SCALE	Torzítás mérete
+Parameters.strings::PARAMETERS_FOV	Látómező
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Mélységgörbe
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Égő csövek
+Parameters.strings::PARAMETERS_INK_TRAILS	Tintanyomok
+Parameters.strings::PARAMETERS_ROUGHNESS	Érdesség
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Hullámhegy élessége
+Parameters.strings::PARAMETERS_Z_SPEED	Z sebesség
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Nyalábszélesség
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Füst lágysága
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Zöld / ibolya
+Parameters.strings::PARAMETERS_SCALE	Méretarány
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Színciklus
+Parameters.strings::PARAMETERS_GAMMA	Gamma
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Kaleidoszkóp simítása
+Parameters.strings::PARAMETERS_GROUP_BORDER	Szegély
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Raj mérete
+Parameters.strings::PARAMETERS_GROUP_DRAW	Rajzolás
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Kék fény
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Érintés
+Parameters.strings::PARAMETERS_REPEAT	Ismétlés
+Parameters.strings::PARAMETERS_ROTATE_BASE	Alapforgatás
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Redők mélysége
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Fény
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Kéreg fényereje
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Mélységtorzítás
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Anyag
+Parameters.strings::PARAMETERS_LIGHT_MODE	Világos mód
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Parázsizzás
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Csúszás sebessége
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Szemcsézettség
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Átalakítás
+Parameters.strings::PARAMETERS_RADIUS	Sugár
+Parameters.strings::PARAMETERS_TWIST	Csavarás
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Oszlopok száma
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Csavarás
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Szikrazápor
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Kórus
+Parameters.strings::PARAMETERS_WIGGLE	Rezgés
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Sraffozás sűrűsége
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Gyűrű szélessége
+Parameters.strings::PARAMETERS_HUE_SPEED	Árnyalatsebesség
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Fénytörés
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Élek tartása
+Parameters.strings::PARAMETERS_FILL_OPACITY	Kitöltés fedettsége
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Lakkfény
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplitúdó
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Szakadás eltolása
+Parameters.strings::PARAMETERS_THICKNESS	Vastagság
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Paletta forrása
+Parameters.strings::PARAMETERS_EMBERS	Parázs
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Lélegzés
+Parameters.strings::PARAMETERS_GROUP_LOOK	Megjelenés
+Parameters.strings::PARAMETERS_COLOR_FLOW	Színáramlás
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Csíkkontraszt
+Parameters.strings::PARAMETERS_VIEW_X	X nézet
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Elágazások
+Parameters.strings::PARAMETERS_BACKGROUND	Háttér
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Körcikk kitöltése
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Textúra áramlása
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Pontosztás
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Tintavastagság
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Textúra kontrasztja
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Fény magassága
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Tónussáv
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Tintaszín
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Alakzatütközések
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Felületdomborzat
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Rezgésfrekvencia
+Parameters.strings::PARAMETERS_GROUP_POST	Utófeldolgozás
+Parameters.strings::PARAMETERS_FADE	Elhalványulás
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Zöld fény
+Parameters.strings::PARAMETERS_MELT	Olvadás
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Kapcsolatok hatótávja
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Hajtás simítása
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Redők száma
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Lencse ereje
+Parameters.strings::PARAMETERS_LIGHT	Fény
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Alakzat súlyozása
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Becsapódások kiterjedése
+Parameters.strings::PARAMETERS_SHARPNESS	Élesség
+Parameters.strings::PARAMETERS_CORONA	Fénykoszorú
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Mélységhajlítás
+Parameters.strings::PARAMETERS_BRANCHES	Ágak
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Y alapforgatás
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Köd mérete
+Parameters.strings::PARAMETERS_STRIPES_VIG	Csíkok/Vign.
+Parameters.strings::PARAMETERS_DEPTH_HUE	Színárnyalat
+Parameters.strings::PARAMETERS_FLOW	Áramlás
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Árnyalat mértéke
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Csúcsfény
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Alkalmazás minden videóra
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Csillámlás
+Parameters.strings::PARAMETERS_MOTION	Mozgás
+Parameters.strings::PARAMETERS_SIZE	Méret
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Szalag szélessége
+Parameters.strings::PARAMETERS_LAYERS	Rétegek
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Nyomásiterációk
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Méret növekedése
+Parameters.strings::PARAMETERS_LIQUIFY	Folyósítás
+Parameters.strings::PARAMETERS_WARP_SPEED	Torzítás sebessége
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Tinta tónusa
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Textúra mérete
+Parameters.strings::PARAMETERS_GROUP_MOTION	Mozgás
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Elágazás
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Színrészletesség
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Hibagyakoriság
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Fényerő
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Visszhang lecsengése
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Háttér fedettsége
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Csillagok fénye
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Fényáteresztés
+Parameters.strings::PARAMETERS_GROUP_GLOW	Ragyogás
+Parameters.strings::PARAMETERS_WARP_AMT	Torzítás mértéke
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Futók
+Parameters.strings::PARAMETERS_ROT_X_BASE	X alapforgatás
+Parameters.strings::PARAMETERS_STYLE	Stílus
+Parameters.strings::PARAMETERS_PALETTE_VAL	Paletta fényereje
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Lánghossz
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Hatótáv
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Tónus mértéke
+Parameters.strings::PARAMETERS_FOCAL	Gyújtótávolság
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Lágy alfa
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Hullámhegy színe
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Sejtek sugara
+Parameters.strings::PARAMETERS_SPIN	Pörgés
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Csillogás
+Parameters.strings::PARAMETERS_CURL	Kunkorodás
+Parameters.strings::PARAMETERS_ORBIT	Pálya
+Parameters.strings::PARAMETERS_COVERAGE	Lefedettség
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Vonások követése
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Vonásrészletek
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Fraktálméret
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Rétegtávolság
+Parameters.strings::PARAMETERS_SPARK	Szikra
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Kontúrok száma
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Kitartás
+Parameters.strings::PARAMETERS_HUE	Színárnyalat
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Ragyogás
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Égi villanás
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Futó színárnyalata
+Parameters.strings::PARAMETERS_FALLOFF	Csillapítás
+Parameters.strings::PARAMETERS_GROUP_NOISE	Zaj
+Parameters.strings::PARAMETERS_BORDER	Szegély
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Sorok száma
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Mélységérzékenység
+Parameters.strings::PARAMETERS_TORUS_TUBE	Tórusz csöve
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Szentjánosbogár-fény
+Parameters.strings::PARAMETERS_VIEW_Z	Z nézet
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin-mód
+Parameters.strings::PARAMETERS_SHAPE	Alakzat
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulencia
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Pásztázás szöge
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Töredezés
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Hullámmélység
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Foltok szórása
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Popkontraszt
+Parameters.strings::PARAMETERS_OPEN	Nyitás
+Parameters.strings::PARAMETERS_WAVE	Hullám
+Parameters.strings::PARAMETERS_CLEAR	Törlés
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Alagút
+Parameters.strings::PARAMETERS_ROUNDNESS	Kerekítettség
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Színciklus
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Becsapódások gyakorisága
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Forgási sebesség
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Raszterforgás
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Hullámerősség
+Parameters.strings::PARAMETERS_GLOW	Ragyogás
+Parameters.strings::PARAMETERS_INK	Tinta
+Parameters.strings::PARAMETERS_GROUP_BLOB	Folt
+Parameters.strings::PARAMETERS_PALETTE_SAT	Paletta telítettsége
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Vetett árnyékok
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Fugaszélesség
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Gyűrűk száma
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Vízfénytörés
+Parameters.strings::PARAMETERS_PHASE_R	Piros fázis
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Forgatás
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Prizma mérete
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Textúra forgása
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Élekre fókusz
+Parameters.strings::PARAMETERS_WOBBLE	Imbolygás
+Parameters.strings::PARAMETERS_LINES	Vonalak
+Parameters.strings::PARAMETERS_COMPLEXITY	Összetettség
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Nyom hossza
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Kalapálás mérete
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Fényerősség
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Hajtás eltolása
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Megvilágítás
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Hőmérséklet
+Parameters.strings::PARAMETERS_ECHO	Visszhang
+Parameters.strings::PARAMETERS_INK_BRIGHT	Tinta fényereje
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Szintvonal-sűrűség
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Fény 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Világosság
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Üveglapok mérete
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Tórusz sugara
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Irizálás
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Festékkeverés
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Mélységi fénytörés
+Parameters.strings::PARAMETERS_DARKNESS	Sötétség
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Rácsosztás
+Parameters.strings::PARAMETERS_RATE	Ütem
+Parameters.strings::PARAMETERS_BEND	Hajlítás
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Színvándorlás
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Utóizzás
+Parameters.strings::PARAMETERS_FOLD	Hajtás
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Villódzás
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Köd fényereje
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Folyadék
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Textúra
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Füst mérete
+Parameters.strings::PARAMETERS_TINT	Színezés
+Parameters.strings::PARAMETERS_FILL_COLOR	Kitöltőszín
+Parameters.strings::PARAMETERS_EVOLVE	Alakulás
+Parameters.strings::PARAMETERS_COLOR_SPEED	Színsebesség
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1 intenzitása
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Színeltolás
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Vonalak száma
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Csipkézettség
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Csíkhossz
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Kitöltés mértéke
+Parameters.strings::PARAMETERS_ROTATION	Forgatás
+Parameters.strings::PARAMETERS_ZOOM	Nagyítás
+Parameters.strings::PARAMETERS_BACK_Z	Hátsó fal Z
+Parameters.strings::PARAMETERS_DROP	Esés
+Parameters.strings::PARAMETERS_DARK_MODE	Sötét mód
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Árnyalatlengés
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Csillagméret
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Csővastagság
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Színerősítés
+Parameters.strings::PARAMETERS_POS_X	X pozíció
+Parameters.strings::PARAMETERS_BLOB_SIZE	Foltok mérete
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Sávkitöltés
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Csorgás szöge
+Parameters.strings::PARAMETERS_BLOB_COUNT	Foltok száma
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Kapcsolatok lüktetése
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Áttetszőség
+Parameters.strings::PARAMETERS_FREQUENCY	Frekvencia
+Parameters.strings::PARAMETERS_MORPH	Alakváltás
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fraktál
+Parameters.strings::PARAMETERS_SHINE	Fényesség
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Fej fénye
+Parameters.strings::PARAMETERS_AMOEBAS	Amőbák
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Olvadáspont
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Üzemanyag
+Parameters.strings::PARAMETERS_VERTICAL	Függőleges
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Fazetták mérete
+Parameters.strings::PARAMETERS_SATURATION	Telítettség
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Mélységtartomány
+Parameters.strings::PARAMETERS_GROUP_FILL	Kitöltés
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Oszlopkáosz
+Parameters.strings::PARAMETERS_FORCE	Erő
+Parameters.strings::PARAMETERS_CELL_SIZE	Cellaméret
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Hullámok mérete
+Parameters.strings::PARAMETERS_GROUP_FLARE	Felvillanás
+Parameters.strings::PARAMETERS_MOVE	Mozgatás
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Gázszín
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Csorgás hossza
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Forgatás
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Blokkméret
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Fodrozódás
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Keresztező hullámok
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Pontsűrűség
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Áramlatok száma
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometria
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Légzés üteme
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Pálya szöge
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Csillagok száma
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Vezérlők
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Jel
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Szentjánosbogár színe
+Parameters.strings::PARAMETERS_ANIM_SPEED	Animációsebesség
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Körvonalragyogás
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Tónus színárnyalata
+Parameters.strings::PARAMETERS_GROUP_VIEW	Nézet
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulencia
+Parameters.strings::PARAMETERS_DRIFT	Sodródás
+Parameters.strings::PARAMETERS_PHASE_G	Zöld fázis
+Parameters.strings::PARAMETERS_WANDER	Vándorlás
+Parameters.strings::PARAMETERS_STRANDS	Szálak
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Élragyogás
+Parameters.strings::PARAMETERS_WARP	Torzítás
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Kimeneti fényerő
+Parameters.strings::PARAMETERS_OPACITY	Fedettség
+Parameters.strings::PARAMETERS_RIPPLE	Fodrozódás
+Parameters.strings::PARAMETERS_AMBIENT	Környezeti fény
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Elrendezés
+Parameters.strings::PARAMETERS_DOT_RADIUS	Pont sugara
+Parameters.strings::PARAMETERS_SPACING	Távolság
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Pixelek száma
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Ellentétes sebesség
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Kimenet
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plazma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Villám színárnyalata
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Párás üveg
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Élénkség
+Parameters.strings::PARAMETERS_OCTAVES	Oktávok
+Parameters.strings::PARAMETERS_CONTRAST	Kontraszt
+Parameters.strings::PARAMETERS_DENSITY	Sűrűség
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Csillagsűrűség
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Festékfelvétel
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Üstökös csóvája
+Parameters.strings::PARAMETERS_VARIATION	Változatosság
+Parameters.strings::PARAMETERS_SCROLL	Görgetés
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Pályák
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Erek szélessége
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Polírozottság
+Parameters.strings::PARAMETERS_GROUP_RINGS	Gyűrűk
+Parameters.strings::PARAMETERS_TIME_SPEED	Idő sebessége
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Szalag szélessége
+Parameters.strings::PARAMETERS_GROUP_WARP	Torzítás
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Színárnyalat B
+Parameters.strings::PARAMETERS_BAND_PUSH	Sávok eltolása
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Szegély fedettsége
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Főszintvonalak
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Felülírja, vagy új másolatot ment?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Áttűnés egyik jelenetből a másikba
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Videó
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Nem található kamera. Csatlakoztasson egyet, majd koppintson a Frissítésre.
+Play.strings::PLAY_ALL	Összes
+Play.strings::TV_AIRPLAY_PICKER_HELP	Válaszd ki a projektort, tévét vagy Apple TV-t: automatikusan csatlakozik. Nem látod? Használd a Képernyő tükrözése funkciót a Vezérlőközpontban.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Nyisd meg a Vezérlőközpontot
+Play.strings::TV_UPLOAD_MISSING_FILE	Hiányzik a felvételfájl.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Befecskendezés ereje
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Szükség esetén letöltés az iCloudból. Hagyd nyitva ezt a képernyőt, vagy koppints a Mégse gombra.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Alacsonyabb bitráta és nagyobb átviteli tartalék a stabilabb lejátszásért.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Alakzatokra maszkolt háttérvizuál: egy összefüggő kép az összes alakzaton.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Szomszédos képkockák fedettsége
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Csatlakozás
+Play.strings::SKETCH_ERASER	Radír
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	A tévé nem érhető el. Ellenőrizd, hogy mindkét eszköz ugyanazon a Wi-Fi-hálózaton van-e, és a tévés app nyitva van-e.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Húzza a fotó sarkait, amíg a fehér 16:9-es keret illeszkedik a vetítéshez. Két ujjal nagyíthat és mozgathat a pontosabb igazításhoz.
+Play.strings::TV_WIRELESS_CAST_TITLE	Vezeték nélküli kapcsolat
+Play.strings::TV_LAZY_LINK_TITLE	Csatlakozás a Lazy Lighting Linkkel
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — jelre vár…
+Play.strings::TV_PAIR_REJECTED_FORMAT	A tévé elutasította a hitelesítést (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d k
+Play.strings::PLAY_DRAW_EFFECTS	Rajzeffektek
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Válassza ki, mely effektek kerüljenek a bemenet körbevágása elé vagy mögé.
+Play.strings::SKETCH_DRAW_IN	Rajzolás ide
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Rajz színárnyalata
+Play.strings::FX_NAME_ZOOM	Nagyítás
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Páros–páratlan
+Play.strings::PLAY_SHADERS	Shaderek
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Frissítve: %@
+Play.strings::PLAY_BANK_HEADING	BANK
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Adja hozzá az első effektet
+Play.strings::SHADER_PARAM_SPEED	Sebesség
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Minden MIDI-csatornán figyel
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Válaszd ki az eszközt a listából
+Play.strings::TV_NO_PROJECTORS_FOUND	Nem található projektor
+Play.strings::PARAM_INFO_SET_BPM	BPM beállítása
+Play.strings::PLAY_SAVE_CANCEL	Mégse
+Play.strings::PLAY_FX_PRE_CROP	Vágás előtt
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Az effektek a vizuál fölé rétegződnek.\nPróbálja a Kaleidoszkópot vagy a Mozaikot.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Engedélyezd a Beállításokban, hogy a Lazy Lighting hozzáférjen a helyi hálózathoz, és megtalálja a tévédet.
+Play.strings::PLAY_FULL_SCREEN	Teljes képernyő
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Visszaállítás
+Play.strings::PLAY_RECORD_DURATION	Időtartam
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Ha később szeretnéd beállítani a projektort, itt megteheted.
+Play.strings::PLAY_RECORD_TITLE	Felvétel
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Mégse
+Play.strings::PLAY_DRAW	Rajzolás
+Play.strings::PLAY_PREVIEW_EMPTY	Kezdésként adjon hozzá egy vizuált
+Play.strings::PLAY_VISIBILITY	Láthatóság
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Töltsd le a Lazy Lighting Link appot az Android TV-vel vagy Google TV-vel rendelkező projektorodra.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Visszaállítja a vizuál beállításait, kivágását és effektjeit az alapértékekre.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Megjeleníti a projekt nevét a felső sávban, a beállítások ikonja mellett.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	MIDI hozzárendelése
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Mozdítson meg egy fizikai vezérlőt a hozzárendeléshez, vagy adja meg a CC-számát.
+Play.strings::TV_CAST_WIFI_HINT	A Lazy Lighting Linknek és az eszközödnek ugyanazon a Wi-Fi-hálózaton kell lennie.
+Play.strings::PARAM_AUDIO_VOLUME	Hangerő
+Play.strings::PLAY_SAVE_SAVE_NEW	Mentés újként
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Csatlakoztatva a tévéhez
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Háttérfény
+Play.strings::SKETCH_REGION_OUTSIDE	Alakzatokon kívül
+Play.strings::SHADER_PARAM_DIAGONAL	Átlós
+Play.strings::PLAY_VIDEO	Videó
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	A mentett forrásképet nem sikerült beolvasni.
+Play.strings::PARAM_MIDI_LEARN	Tanulás
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Vizuálok: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Túlpásztázás
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Kimenet
+Play.strings::SHADER_PARAM_ENABLED	Engedélyezve
+Play.strings::PARAM_MIDI_MORE_INFO	További infó
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	A forrásképet nem sikerült adatokká alakítani.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Paraméter hozzáadása
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Nyisd meg a „Playback” lapot a Lazy Lighting Link appban, és ellenőrizd, hogy mindkét eszköz ugyanazon a Wi-Fi-hálózaton van-e.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Alakkörvonal a vágásnál
+Play.strings::PLAY_VIDEO_APPLY_ALL	Alkalmazás minden videóra
+Play.strings::TV_SCANNER_MANUAL_ENTRY	IP-cím megadása
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Válaszd ki a projektort
+Play.strings::PLAY_RECORD_START	Indítás
+Play.strings::PLAY_BALL_DROP_CIRCLE	Kör
+Play.strings::PLAY_SAVE_OVERWRITE	Felülírás
+Play.strings::TV_PLAYBACK_AVAILABLE	Lejátszásra kész
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Az alacsonyabb értékek csökkentik a renderelési terhelést, és megelőzhetik az FPS-esést.
+Play.strings::PARAM_INFO_VALUE_BODY	A csúszka a paraméter alapértékét adja meg. Hozzárendelt modulációs forrás esetén az automatikusan vezérli a paramétert, a tartománycsúszka pedig a kezdő- és végértéket állítja. Húzza az egyik fogantyút a másikon túl a reakció megfordításához. Szűk tartomány finom, széles tartomány erős mozgást ad.
+Play.strings::SHADER_PARAM_CENTER_X	Közép X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Festékszóró ecset
+Play.strings::SKETCH_STROKE_SMOOTHING	Vonalsimítás
+Play.strings::PLAY_DRAG_TO_DRAW	Húzza a rajzoláshoz
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Szél szélessége
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Csatlakoztasson projektort vagy külső kijelzőt az élő kimeneti statisztikákhoz.
+Play.strings::PLAY_MASK_NO_SHAPES	Adjon hozzá egy vetítési alakzatot a Maszk vagy Kivágás használatához.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Adja hozzá az első effektet
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Festékszóró
+Play.strings::PARAM_PREVIEW_RESIZE	Előnézet átméretezése
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Méret
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Nem érhető el
+Play.strings::PLAY_EDIT_MAPPING	Vetítési térkép szerkesztése
+Play.strings::TV_MANUAL_ENTRY	Kézi
+Play.strings::PLAY_LOAD	Betöltés
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Effektek
+Play.strings::TV_STOP_WIRELESS_CAST	Vezeték nélküli közvetítés leállítása
+Play.strings::SKETCH_UPDATED_JUST_NOW	Most
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	A maszkolt alakzatok átfedésénél a Páros–páratlan kivágja a közös részt, az Egyesítés kitöltve hagyja.
+Play.strings::SHADER_PARAM_AMOUNT	Mérték
+Play.strings::PLAY_VISUAL_UNASSIGNED	Nincs alakzathoz rendelve
+Play.strings::FX_NAME_FISHEYE	Halszem
+Play.strings::TV_COULD_NOT_CONNECT	Nem sikerült csatlakozni
+Play.strings::PLAY_HIDE	Elrejtés
+Play.strings::TV_CONNECT_MANUALLY	Kézi csatlakozás
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Küldés tévére
+Play.strings::PLAY_VIDEO_PAUSE	Szünet
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Utófény erőssége
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viszkozitás
+Play.strings::PLAY_RESET_VISUAL	Vizuál visszaállítása
+Play.strings::TV_MANUAL_IP_MESSAGE	Add meg a tévé IP-címét, amely a Kézi csatlakozás alatt látható.
+Play.strings::PLAY_UNHIDE_VISUAL	Vizuál megjelenítése
+Play.strings::TV_AIRPLAY_BODY	Nyisd meg a Vezérlőközpontot, koppints a Képernyő tükrözése gombra, és válaszd ki az Apple TV-t vagy AirPlay-kijelzőt. A Lazy Lighting felismeri a képernyőt, és automatikusan odaküldi a vetítést.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Az aktuális képkocka a Fotókba mentve.
+Play.strings::PLAY_PRESET_DELETE	Előbeállítás törlése
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Mentett vetítési térképek
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Adja hozzá az első vizuált\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	A projektor nem támogatja ezt: %@. Észlelt frissítési gyakoriság: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Újrapróbálkozás
+Play.strings::PLAY_SCENE_TRANSITION	Átmenet
+Play.strings::PLAY_VISUAL_COVERED	Másik vizuál mögött rejtve
+Play.strings::PLAY_PERFORMANCE_MODE	Teljesítmény
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Koppintson az első vizuál hozzáadásához
+Play.strings::TV_AIRPLAY_LAG_WARNING	Az AirPlay késést és gyengébb minőséget okozhat. Ha lehet, használjon HDMI-t.
+Play.strings::PLAY_SCENE_COLOR	Jelenet színe
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Torzított nézet megjelenítése
+Play.strings::FX_NAME_KALEIDOSCOPE	Kaleidoszkóp
+Play.strings::PLAY_SETTINGS_TITLE	Lejátszási beállítások
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	A Igazítás vagy Effektek görgetésekor csak a vizuállistát rejti el.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Vigye a lejátszófejet távolabb a klip szélétől.
+Play.strings::SKETCH_CLOSE_TITLE	Bezárja ezt a vázlatot?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Mentés
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	%1$@ renderelése: %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Egy réteggel hátrébb
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Fehérre világítjuk a projektort, megnyitjuk a kamerát, majd a fotó sarkainak igazítása után képkockánként rajzolhat.
+Play.strings::SKETCH_DEVICE_PHOTO	Fotó az eszközön
+Play.strings::FX_NAME_VINTAGE	Retró
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Hangfájl importálása
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Ragyogás erőssége
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — nincs hozzárendelve
+Play.strings::PLAY_SCENE_TITLE_FORMAT	%d. jelenet
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	A Beállításokban engedélyezd a Fotók elérését az exportált videó mentéséhez.
+Play.strings::TV_HAVING_ISSUES	Nem találod a projektort?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Küldés tévére
+Play.strings::PARAM_INFO_FACE_TITLE	Arckövetés
+Play.strings::PLAY_SCENES_INFO_BODY	A jelenet a vizuálok teljes pillanatképe: minden hozzárendelés, effekt és beállítás. Készítsen jelenetet a műsor minden részéhez (bevezetés, drop, hangulat…) és váltson köztük egy koppintással előadás közben; a vetítési illesztés a helyén marad. A módosítások mindig az aktív jelenetbe mentődnek.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Adja meg a hozzárendelni kívánt fizikai vezérlő CC-számát.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Utófény halványulása
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Exportálás előtt adj hozzá legalább egy jelenetet.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Itt nem vágható ketté
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Jelenetek sorba rendezése zenére
+Play.strings::TV_RECOMMENDED_BADGE	AJÁNLOTT
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Igazítsa a vetített területet a belső téglalaphoz. A körülötte lévő margó megmarad.
+Play.strings::SKETCH_BRUSH_SIZE	Ecsetméret
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	A helyi hálózati hozzáférés ki van kapcsolva
+Play.strings::PLAY_TRANSITION_DISSOLVE	Áttűnés
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gamma
+Play.strings::PLAY_INVERSE_MASK	Fordított maszk
+Play.strings::TV_PROJECTORS_SECTION	Elérhető projektorok
+Play.strings::PLAY_TIMELINE_MUSIC	Zene
+Play.strings::TV_MANUAL_SCAN_QR	QR-kód beolvasása
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Kamera kiválasztása
+Play.strings::PLAY_CUTOUT	Kivágás
+Play.strings::PLAY_HIDE_ON_PAUSE	Elrejtés szünetkor
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Importált videók némítása
+Play.strings::PLAY_ABOUT_MASKS	A maszkokról
+Play.strings::PLAY_FADE	Elhalványulás
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Válasszon időtartamot, majd indítsa a felvételt
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Visszaállítja a vizuált?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Csatlakozási útmutató
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Szél árnyalata
+Play.strings::TV_PAIR_INVALID_RESPONSE	A tévé érvénytelen hitelesítési választ küldött.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Görgetés közben is látható marad a felső sáv és a vizuállista.
+Play.strings::PLAY_NONE	Törlés
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Nem sikerült elküldeni
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Egy réteggel előrébb
+Play.strings::TV_CAST_REJECTED	A tévé elutasította a kapcsolatot. Próbáld újra.
+Play.strings::PLAY_CROP_UNIFORM	Egyenletes
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Most már bezárhatod az appot. A vizuális tartalom tovább játszódik a tévén.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Kézi megadás
+Play.strings::PLAY_TUT_TAP_SHAPES	Koppintson az alakzatokra a vizuálok alkalmazásához
+Play.strings::PARAM_INFO_FACE_BODY	Vezérelje a paramétert fejmozgással a kamerán keresztül: az X és Y az arc helyzetét, az Elforgatás a dőlését követi. Előbb kapcsolja be a követést a Hangreaktív menüben.
+Play.strings::PLAY_IMPORT_IMAGE	Kép importálása
+Play.strings::TV_CAST_BUFFER_SECTION	Átviteli puffer
+Play.strings::PLAY_DELETE	Törlés
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	A fotó nem tölthető be
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Engedélyezd a Fotók elérését az exportált videó mentéséhez.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	A Igazítás görgetésekor elrejti a felső sávot és a vizuállistát.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Csillanás élessége
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Vizuálok: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Általános beállítások
+Play.strings::TV_PLAYBACK_SENDING	Küldés ide: %@…
+Play.strings::PLAY_REMOTE_VIDEO	Távoli videó
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Vezérelje a paramétert fizikai forgatógombbal vagy faderrel. Nyissa meg a MIDI-t, válassza a Tanulást és mozdítsa meg a vezérlőt, vagy adja meg a CC-számát. A paraméter-hozzárendelések minden MIDI-csatornán fogadják ezt a CC-t. A vezérlőket a Hangreaktív menüben csatlakoztathatja.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	A fotó nem tölthető be. Visszaállt a Kör alakzat.
+Play.strings::PLAY_IMPORT_VIDEO	Videó importálása
+Play.strings::PLAY_FULLSCREEN	Teljes képernyő
+Play.strings::PARAM_INFO_AUDIO_BODY	A vizuál reagálhat a mikrofonon érkező zenére. A Basszus, Közép és Magas külön frekvenciasávot követ: a basszus a lábdobot, a magas a lábcint. A Hangerő az összszintet követi. Koppintson a forrásra a hozzárendeléshez, majd a tartománnyal állítsa az erősséget. Tipp: basszust mérethez vagy fényerőhöz rendelve ritmusos pulzálást kap.
+Play.strings::TV_UPLOAD_UNAVAILABLE	A kiválasztott tévé már nem érhető el.
+Play.strings::PLAY_SEND_TO_BACK	Leghátra küldés
+Play.strings::PLAY_VIDEO_PLAY	Lejátszás
+Play.strings::PARAM_MIDI_ASSIGN	Hozzárendelés
+Play.strings::PLAY_SOLID_COLOR_MASK	Egyszínű maszk
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Hozzáférés szükséges a Fotókhoz
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Alakzatok: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Váltás élő közvetítésre
+Play.strings::SHADER_PARAM_SLICES	Szeletek
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Test %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulencia
+Play.strings::PLAY_TAP_TO_ADD_FX	Koppintson effekt hozzáadásához
+Play.strings::TV_CAST_BUSY	Egy másik eszköz már erre a tévére közvetít. Állítsd le azt a közvetítést, és próbáld újra.
+Play.strings::SKETCH_REGION_INSIDE	Alakzatokon belül
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Nem sikerült előkészíteni a feltöltést.
+Play.strings::PLAY_MASK_EDUCATION_BODY	A Maszk csak a kijelölt alakzatokon belül mutatja a vizuált. A Kivágás eltávolítja a kijelölt alakzatokat a vizuálból.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	%1$d. képkocka
+Play.strings::PARAM_INFO_VALUE_TITLE	Érték és tartomány
+Play.strings::PLAY_RECORD_CLOSE	Bezárás
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Az aktuális képkockát nem sikerült menteni.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Ciklussebesség
+Play.strings::PLAY_LEARN_MORE	További információ
+Play.strings::PLAY_SAVE_UPDATED_DATE	Frissítve 
+Play.strings::PARAM_INFO_HAND_TITLE	Kézkövetés
+Play.strings::PLAY_BALL_DROP_GRAVITY	Gravitáció
+Play.strings::PLAY_REORDER_INPUT	Bemenetek átrendezése
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Már létezik
+Play.strings::PLAY_SAVE_SAVED	Mentve
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Hang hozzáadása…
+Play.strings::PLAY_VISUAL_HIDDEN	Vizuál elrejtve
+Play.strings::SHADER_PARAM_CENTER_Y	Közép Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Nem sikerült betölteni a vizuált
+Play.strings::PLAY_EDIT_CROP	Vágás szerkesztése
+Play.strings::PLAY_VISUALS_SEE_ALL	Összes
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Effektek és vágás
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Hangjegy %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Pattanás
+Play.strings::PLAY_FIRST_EFFECT_BODY	Az effektek a vizuál fölé rétegződnek.\nPróbálja a Kaleidoszkópot vagy a Mozaikot.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Tartsa a telefont a projektor lencséjéhez a lehető legközelebb.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Irány
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Azonnali vágás a következő jelenetre
+Play.strings::TV_CONNECTING	Csatlakozás…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Kis élő FPS-mérőt mutat a Lejátszás fejlécében.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Fordítsa a projektort a körberajzolni kívánt felület felé.
+Play.strings::PLAY_ABOUT_EFFECTS	Az effektekről
+Play.strings::PLAY_SAVE_UPDATED	Frissítve
+Play.strings::TV_PAIR_PIN_TITLE	A tévé PIN-kódjának megadása
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Forgatás
+Play.strings::PARAM_INFO_MOD_BODY	Az LFO-k bemenet nélkül, ismétlődő hullámban növelik és csökkentik a paramétert. A szinkronizált LFO-k a globális BPM-et követik. A burkológörbék indításonként egyszer emelkednek és esnek. Mindkettőből négy van; sebességüket és alakjukat a Hangreaktív menüben állíthatja. Egy LFO több paramétert is vezérelhet egyszerre.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Felbontás
+Play.strings::TV_AIRPLAY_NOTE	Az AirPlay késleltetése nagyobb, mint a Lazy Lighting Linké. Élő előadásokhoz a Lazy Lighting Linket ajánljuk.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Koppints a Képernyő tükrözése gombra
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Közepes puffer. Jó alapbeállítás helyi közvetítéshez.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Foltok erőssége
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Görgetéskor
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Igazítsa a keretet.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	A vizuál csak a kijelölt alakzatokon látható.
+Play.strings::PLAY_PLAYBACK_REPEAT	Ismétlés
+Play.strings::PLAY_SAVE_FAILED	Sikertelen mentés
+Play.strings::PLAY_SCENE_OPEN	Nyitás
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Az Illesztésben megjeleníti a legutóbb kiválasztott nem téglalap alakzatot.
+Play.strings::SKETCH_REGION_INVERSE	Fordított
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Kis puffer. Minimális késleltetés, de stabil Wi-Fi-t igényel.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Törli ezt: „%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Mindenhol
+Play.strings::PLAY_PLAYBACK_ONCE	Egyszer
+Play.strings::TV_READ_CONNECTION_GUIDE	Kapcsolódási útmutató
+Play.strings::PARAM_INFO_MOD_TITLE	LFO és burkológörbe
+Play.strings::Adjust audio to new scene length	Hang igazítása az új jelenethosszhoz
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Fordított rétegsorrend
+Play.strings::SKETCH_NAME_PLACEHOLDER	Vázlat neve
+Play.strings::PLAY_CUTOUT_APPLIED	Kivágás alkalmazva
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Kézzel megadott projektor
+Play.strings::PLAY_FX_POST_CROP	Vágás után
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Beállítások megnyitása
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Némítja a Lejátszásba importált videókat.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Átmenet feketébe a jelenetek között
+Play.strings::PLAY_VIDEO_RESTART	Újraindítás
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Visszaállítja az összes előbeállítást?
+Play.strings::SKETCH_DELETE_MESSAGE	Az összes képkockája törlődik. Ez nem vonható vissza.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Még nincs mélység. Add hozzá az Illesztés Beállítások gombjával.
+Play.strings::SKETCH_SMOOTH_STROKES	Simítás
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Ez lecseréli a jelenlegi vetítési térképet.
+Play.strings::TV_SCANNER_CONNECTING	Csatlakozás…
+Play.strings::PLAY_SCENES_INFO_TITLE	Jelenetek
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Nincsenek mentett vetítési térképek
+Play.strings::SKETCH_RENAME_TITLE	Vázlat átnevezése
+Play.strings::PLAY_REPLACE_VISUAL	Vizuál cseréje
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Add meg a tévés app „Manual Connection” részében látható IP-címet.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	A projektor élő renderelését vezérli. A magasabb beállítások több energiát igényelhetnek.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Simítás
+Play.strings::PLAY_BALL_DROP_RESET	Visszaállítás
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Rajzolás
+Play.strings::PLAY_PRESET_UPDATE	Előbeállítás frissítése
+Play.strings::TV_CONNECT_WITH_CABLE	Csatlakozás inkább kábellel
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Burkoló %1$d
+Play.strings::PARAM_INFO_SET_UP	Követés beállítása
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Eltolás
+Play.strings::PLAY_PLAYBACK_LOOP	Ismétlés
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Szerkesztő
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Fő halványulás
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Nincs
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Másik vizuál mögött rejtve — koppintson az előrehozáshoz
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	%1$d. rajz
+Play.strings::TV_CAST_PROFILE_BALANCED	Kiegyensúlyozott
+Play.strings::PLAY_HIDE_VISUAL	Vizuál elrejtése
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Összes előbeállítás visszaállítása
+Play.strings::TV_CAST_SEARCHING_DETAIL	A projektoron legyen nyitva a „Live Cast” lap, és ugyanahhoz a Wi-Fi-hálózathoz csatlakozzon.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	A kamera nem érhető el
+Play.strings::FX_NAME_BLUR	Elmosás
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Kép feltöltése
+Play.strings::PLAY_ADD_SHAPES_HINT	Alakzatok hozzáadása
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Vetítési térkép mentése
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Lejátszás, újraindítás és forgatás együttes vezérlése.
+Play.strings::SHADER_PARAM_BLUR	Elmosás
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — időtúllépés
+Play.strings::TV_PAIR_PIN_MESSAGE	Add meg a tévén látható négyjegyű PIN-kódot.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	A „Küldés tévére” Wi-Fi-n keresztül működik a Lazy Lighting Link appal egy Android TV-vel vagy Google TV-vel rendelkező projektoron. Vagy koppints a „Letöltés” gombra, másold a videót egy USB-meghajtóra, és játszd le közvetlenül a projektorodról.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	a jelenlegi projektor
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Zene elemzése...
+Play.strings::PLAY_TIMELINE_SPLIT	Kettévágás
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Ingyenes
+Play.strings::PLAY_VIDEO_MUTE	Hang némítása
+Play.strings::PARAM_MIDI_CC_PROMPT	Adjon meg egy CC-számot 0 és 127 között.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Készítsen fotót, igazítsa be, majd rajzolja rá az animáció képkockáit.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 alakzat
+Play.strings::SKETCH_BRUSH_MARKER	Filc
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Élő videobemenet
+Play.strings::PLAY_SHOW_PROJECT_NAME	Projektnév megjelenítése
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Megjelenés
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Törlés
+Play.strings::SKETCH_DELETE_TITLE	Törli ezt a vázlatot?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	ÉLŐ VIDEÓ
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Válasszon nevet
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Idővonal
+Play.strings::PARAM_INFO_HAND_BODY	Vezérelje a paramétert kézmozgással a kamerán keresztül: az X és Y a kéz helyzetét, az Elforgatás a szögét, a Távolság a közelségét követi. Előbb kapcsolja be a követést a Hangreaktív menüben.
+Play.strings::PLAY_TIMELINE_FLATTEN	Kiegyenesítés
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Sávok elrejtése görgetéskor
+Play.strings::FX_NAME_COLOR_CYCLE	Színciklus
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Először a körbevágás történik meg, majd az effektek csak a kivágott részre hatnak, így az effekt a vágáson belül marad.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Áramlási sebesség
+Play.strings::PLAY_SCENES_INFO_WATCH	Útmutató megtekintése
+Play.strings::PLAY_VIDEO_SCOPE	Hatókör
+Play.strings::TV_PAIR_BUSY	A tévé foglalt. Lépj vissza rajta a „Home” vagy „Live Cast” képernyőre, és próbáld újra.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Jelenlegi BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Mini nézet bélyegképei
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Vizuállista elrejtése
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Mentve a Fotókba
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	A vizuál kitölti a felületet, a kijelölt alakzatok helye viszont kivágódik és sötét marad.
+Play.strings::SHADER_PARAM_TILES	Csempék
+Play.strings::PLAY_EXPORT_FINISHING	Videó befejezése…
+Play.strings::TV_OPEN_AIRPLAY	AirPlay megnyitása
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Nem sikerült rögzíteni az idővonal képkockáját.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Az új rétegek a listák bal oldalán vagy tetején jelennek meg a végük helyett.
+Play.strings::PLAY_SAVE_SAVE_COPY	Másolat mentése
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 paraméter
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Elérhető tévés appok
+Play.strings::PLAY_PRESET_LETTER_FORMAT	%@ előbeállítás
+Play.strings::TV_PAIR_CONNECTION_FAILED	Nem sikerült elérni a tévét. Hagyd nyitva a tévés appot, csatlakoztasd mindkét eszközt ugyanarra a Wi-Fi-re, és engedélyezd a Lazy Lighting helyi hálózati hozzáférését a Beállításokban. A vendég Wi-Fi vagy egy VPN blokkolhatja a kapcsolatot.
+Play.strings::TV_SCANNER_INSTRUCTION	Olvasd be a tévén látható QR-kódot
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Tollecset
+Play.strings::TV_AIRPLAY_TITLE	Csatlakozás AirPlayjel
+Play.strings::PLAY_ENABLE	Engedélyezés
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Szalagecset
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Egyesítés
+Play.strings::PLAY_UNHIDE	Megjelenítés
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Fekete-fehér
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Felülírja a meglévő „%@” mentést?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Filcecset
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Keresd meg a képernyőtükrözés gombját
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Kézi csatlakozás
+Play.strings::TV_SWITCH_TO_PLAYBACK	Váltás lejátszásra
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d mp
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Nem sikerült letölteni egy videót. Ellenőrizd a kapcsolatot.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	A PNG-kép nem hozható létre
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	„%@” már létezik
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Csillanás erőssége
+Play.strings::SKETCH_CAPTURE_INTRO	Fényképezze le a vetítést, és készítsen animációt közvetlenül rá.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Következő vizuál
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Törli a vizuál összes mentett előbeállítását, és visszatér az A előbeállításhoz.
+Play.strings::PLAY_SHOW_FPS	FPS megjelenítése
+Play.strings::PLAY_VISUALS	Vizuálok
+Play.strings::SKETCH_PHOTO_POSITION_HELP	A fotót a projektorhoz a lehető legközelebbről készítse.
+Play.strings::PLAY_ADD_FX	Effekt hozzáadása
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Nem sikerült menteni
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Effektek
+Play.strings::SKETCH_BRUSH_GLOW	Ragyogás
+Play.strings::PLAY_MASK	Maszk
+Play.strings::TV_SEARCHING	Lazy Lighting Link keresése…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Renderelje jeleneteit videóvá
+Play.strings::PLAY_VIDEO_VOLUME	Hangerő
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	A videóexportálás nem indítható el.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Tolóerő
+Play.strings::SKETCH_PROJECTOR_PHOTO	Fotó a projektoron
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Előre
+Play.strings::SKETCH_ERASER_SIZE	Radír mérete
+Play.strings::PLAY_PERFORMANCE_EMPTY	Adjon hozzá egy vizuált a vezérléshez
+Play.strings::PLAY_DELETE_FAILED	Sikertelen törlés
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Előző vizuál
+Play.strings::PLAY_ADD_TO_TIMELINE	Hozzáadás az idővonalhoz
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	A teljes megvilágított rész kerüljön a fotóterületre.
+Play.strings::PARAM_OUTPUT_RANGE	Kimeneti tartomány
+Play.strings::PLAY_MASK_APPLIED	Maszk alkalmazva
+Play.strings::PLAY_FIRST_VISUAL_BODY	A vizuálok az illesztett alakzatokon belül játszódnak le. Kezdjen shaderrel, videóval vagy képpel.
+Play.strings::TV_CAST_PROFILE_LIVE	Élő
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Nincs csatlakoztatott projektor
+Play.strings::PLAY_REORDER	Átrendezés
+Play.strings::PLAY_VIDEO_UNMUTE	Némítás feloldása
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Kitöltőecset
+Play.strings::SKETCH_CLOSE_MESSAGE	Az alkotás bezárul, és nem kerül a műsorba. Ha előbb menteni szeretné, koppintson a Készre.
+Play.strings::PLAY_CROP_ASPECT	Képarány
+Play.strings::PLAY_SELECT_INPUT	Vizuál kiválasztása
+Play.strings::PLAY_PLAYBACK_PING_PONG	Oda-vissza
+Play.strings::FX_NAME_TILE	Mozaik
+Play.strings::PLAY_SAVE_NEXT	Tovább
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Színárnyalat-ciklus
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Paraméterek: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	A tévé elutasította a feltöltést (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	A jelenlegi vizuál továbbra is fut. Próbáld újra kiválasztani a következő vizuált.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Egyszerű export
+Play.strings::SKETCH_DRAFT_SAVED	Piszkozat mentve
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Nincs hozzáférés a Fotókhoz: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	A fotó nem tölthető be. A korábbi kép megmaradt.
+Play.strings::PLAY_FILL	Háttér
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Diffúzió
+Play.strings::TV_UPLOAD_NO_RESPONSE	A tévé nem válaszolt.
+Play.strings::SKETCH_BRUSH_PEN	Toll
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 vizuál
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	A videóexportálás sikertelen.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	A projektor észlelt felbontása %@, ezért a(z) %@ kimenet nem érhető el.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Betölti ezt: „%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Hangreakció
+Play.strings::PLAY_SEND_TO_FRONT	Legelőre hozás
+Play.strings::TV_PLAYBACK_SENT	Elküldve a tévére
+Play.strings::PLAY_VIDEO_ROTATE	Forgatás 90°-kal
+Play.strings::PLAY_TROUBLESHOOT	Hibaelhárítás
+Play.strings::PLAY_BALL_DROP_IMAGE	Kép
+Play.strings::SKETCH_ANIMATION_STYLE	Animáció stílusa
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Átfedő alakzat maszkolásakor a vizuál csak a metszetben látható.
+Play.strings::PLAY_VIDEO_AUDIO	Hang
+Play.strings::SKETCH_ANIMATIONS_BODY	Készítsen képkockánként animációt, és vetítse ismétlődő lejátszással. Az Alakzatok segítségével rajzolhat az illesztett alakzatokon belül vagy kívül.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Az effektek először a teljes vizuálra hatnak, majd a körbevágás kivágja a te részedet, így az effekt a vágás szélein levágódhat.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projektor csatlakoztatva
+Play.strings::PLAY_TIMELINE	Idővonal
+Play.strings::SKETCH_ALIGN	Igazítás
+Play.strings::PLAY_VIDEO_PLAYBACK	Lejátszás
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Húzd lefelé az ujjad a jobb felső sarokból
+Play.strings::TV_MANUAL_ENTER_CODE	IP-cím megadása
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Renderelésre kész: %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Nincs találat
+Play.strings::PLAY_SCENES_TITLE	Jelenetek
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Próbáld újra az exportálási képernyőről.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Új vizuálok automatikus hozzárendelése
+Play.strings::About Effects	Az effektekről
+Play.strings::PARAM_ASSIGNED_BADGE	Hozzárendelve
+Play.strings::PLAY_LIQUID_DRAW_SIM	Szimuláció
+Play.strings::PLAY_ADD_SCENE	Jelenet hozzáadása
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Ragyogó ecset
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f mp
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Vizuálok keresése
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Vigye a lejátszófejet távolabb a szegmens szélétől.
+Play.strings::PLAY_TUT_SCENES_HERE	Itt érheti el a jeleneteit
+Play.strings::FX_NAME_INVERT	Invertálás
+Play.strings::PLAY_MASK_INFO_TITLE	Maszkok és kivágások
+Play.strings::PLAY_SEND_FORWARD	Egy réteggel előrébb
+Play.strings::SKETCH_ANIMATIONS_TITLE	Rajzanimációk
+Play.strings::SKETCH_ERROR_TITLE	Vázlathiba
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ kész
+Play.strings::PLAY_BALL_DROP_SPACE	Űr
+Play.strings::PLAY_INPUT_CROP_LOCATION	Bemeneti vágás helye
+Play.strings::SKETCH_BRUSH_RIBBON	Szalag
+Play.strings::TV_LAZY_LINK_BODY	Nyisd meg a Lazy Lighting TV appot a projektoron vagy tévén, majd válaszd ki az alábbi listából. Mindkét eszköznek ugyanazon a Wi-Fi-hálózaton kell lennie.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Túl sok párosítási kísérlet. Várj egy kicsit, és próbáld újra.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Újra megnyithatja a rajzkamera képernyőjéről; az igazításnál indul.
+Play.strings::PLAY_EXPORT_TIMELINE	Idővonal exportálása
+Play.strings::TV_LAZY_LINK_SUBTITLE	Töltsd le az appot az Android TV-vel vagy Google TV-vel rendelkező projektorodra.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Egy réteggel hátrébb
+Settings.strings::SETTINGS_REMOTE_VIDEO	Használat távoli videóforrásként
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Gyorsítótár törölve
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Üzenet
+Settings.strings::SETTINGS_GUIDE	Útmutató
+Settings.strings::DOWNLOAD_VISUALS_ALL	Összes letöltése
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	A feltüntetett videófájlméretek hozzávetőlegesek. A letöltött loopok elérhetők maradnak, amíg az app nyitva van; kevés tárhely esetén az iOS később törölheti őket.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d vizuál · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	A letöltés leállt. A már letöltött vizuálok használatra készek.
+Settings.strings::SETTINGS_FAQ	Gyakori kérdések
+Settings.strings::SETTINGS_VERSION_FORMAT	Verzió: %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Világos
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Letöltés szükséges
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Visszajelzés küldése
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Aktív Lazy Lighting Pro-előfizetés
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Ezek a videók a következő használatkor újra letöltődnek.
+Settings.strings::DOWNLOAD_VISUALS	Vizuálok letöltése
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Aktív Lazy Lighting Pro-előfizetés
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Videók gyorsítótára
+Settings.strings::SETTINGS_CONTACT_US	Kapcsolat
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	%d letöltendő · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Az app nyelve
+Settings.strings::SETTINGS_APPEARANCE	Megjelenés
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	%d vizuált nem sikerült letölteni. Az újrapróbáláshoz koppints egy kategóriára.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Vizuálok letöltése…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Az összes kiválasztott vizuál letöltődött.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Letöltve
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	A shaderek, rajzok és mélységvizuálok már az appban vannak. Töltsd le a videóloopokat kategóriánként, vagy mindet egyszerre.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	E-mail (nem kötelező)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Vásárlások visszaállítása
+Settings.strings::SETTINGS_TITLE	Beállítások
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	A letöltött VJ-loopok törlődnek. A mentett projektek és az importált videók megmaradnak.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Törlöd a letöltött videókat?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Sötét
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Számítás…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Inkább havonta fizetnél?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Ehhez a látványhoz Pro kell
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	7 napig ingyen
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7 nap ingyen. A próbaidőszak végéig nem vonunk le semmit.
+Subscription.strings::SPECIAL_OFFER_TITLE	30 nap Lazy Lighting Pro feloldása
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	7 nap múlva
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Összes látvány feloldása
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Ingyenes hét indítása
+Subscription.strings::SETUP_OFFER_START	30 ingyenes nap indítása
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Vízjel eltávolítása
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Utána %@ évente. Bármikor lemondható.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	5 nap múlva
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	A próbaidőszakod 2 nap múlva lejár.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Folytatás
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Vízjel nélkül · Korlátlan projekt · Összes látvány
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Koppintson az előfizetéshez
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Egyszeri vásárlás
+Subscription.strings::SUBSCRIPTION_YEAR	Év
+Subscription.strings::SPECIAL_OFFER_CTA	30 ingyenes nap indítása
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Vagy legyen tiéd a Lazy Lighting Pro %@ áron. Bármikor lemondható.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	A videoexportáláshoz Pro kell
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Ingyenes próba
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Évente %@ kerül levonásra, amíg le nem mondod.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Havi számlázás, bármikor lemondható
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Előfizetés most
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	Az első 7 nap ingyen, utána %1$@ (%2$@/hó)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 nap ingyen
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	Az első 7 nap ingyen, utána %@/hó
+Subscription.strings::SURVEY_REVIEW_01	Ez az alkalmazás remekül működik. Az effektek bármilyen felületet azonnal a képzelet játszóterévé alakítanak.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Hangreaktivitás
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Teljes hozzáférés, projektek mentése, vízjel eltávolítása
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Az intelligens alakzatokhoz Pro kell
+Subscription.strings::SURVEY_REVIEW_02	Az alkalmazás szórakoztató és könnyen használható, különösen, ha most kezd ismerkedni a vetítési leképezéssel. Szívből ajánlom!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Távolítsa el a vízjelet, mentse a projektet, és használja az összes Pro funkciót.
+Subscription.strings::SETUP_OFFER_BODY	Kezdjen 30 ingyenes nappal, és oldja fel a prémium látványokat, Pro eszközöket és korlátlan kreatív munkameneteket.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Feloldja a teljes alkalmazást
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Legjobb ár
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Az átlátszó képekhez Pro kell
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	A hangreaktivitáshoz Pro kell
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Minden vizuál, egyéni mappingek, mentés és exportálás. Vízjel nélkül.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	7 napos próba indítása
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Vásárlás
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Örökös hozzáférés feloldása
+Subscription.strings::SURVEY_REVIEW_03	Ünnepi fénydekorációkat tervezek vele a nappaliba. Szórakoztató és könnyen beállítható. A gyerekeimmel együtt imádjuk!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Csomagok megtekintése
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Előfizetés
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Projekt mentése
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Ingyenes
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Egyéni leképezések készítése
+Subscription.strings::SPECIAL_OFFER_DECLINE	Nem, köszönöm
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	A 7 napos ingyenes próba után havonta %@ kerül felszámításra, ha nem mondja le az előfizetést.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Az élő kamerához Pro kell
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	A vízjel eltávolításához Pro kell
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Váltás Próra
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Ez a sablon Pro funkció
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Próbáld ki ingyen
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Varázsolj show-t bármilyen felületre
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Kipróbálás %@ áron
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Húzza mindegyik sarkot a kockára · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Az összes Pro funkció
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	A 7 napos ingyenes próba után évente %@ kerül felszámításra, ha nem mondja le az előfizetést.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/év
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Leképezések mentése
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Lazy Lighting Pro feloldása
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	%lld%% megtakarítás
+Subscription.strings::SURVEY_REVIEW_04	Akár DJ, akár csak otthon szeretne kísérletezni egy projektorral és az iPadjével, ez az alkalmazás Önnek való!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/hó
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Havi csomag választása
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Vetítési leképezések készítése
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Egyszeri
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 nap ingyen
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Képezze le a kockát, és oldja fel különleges ajánlatát
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Egyszeri %@ fizetés, örökös hozzáférés.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	A modulációhoz Pro kell
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Emlékeztetjük, hogy hamarosan véget ér a próba.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	48% megtakarítás
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	A próba vége előtt bármikor lemondható
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	A képimportáláshoz Pro kell
+Subscription.strings::SURVEY_REVIEW_05	Régóta kerestem egyszerű megoldást a vetítési leképezésre. Csodás, hogy iPadről dolgozhatok, és AirPlayen küldhetem a képet a projektorra!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	Az első 7 nap ingyen
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Váltson ma Lazy Lighting Próra
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Videók és képek feltöltése
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Nem, köszönöm
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Bármikor lemondható.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Projektorkimenet
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Indítsa el az ingyenes próbát
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Lazy Lighting Pro feloldása
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Beépített látványok
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	Az első 7 nap ingyenes, utána %@. Bármikor lemondható.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Vízjelek eltávolítása
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Imádom, hogy a hordozható projektorommal és az iPademmel útközben is remek effekteket készíthetek!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Heti
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Bármikor lemondhatod az App Store beállításaiban.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Pro beszerzése
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/hó
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Éves
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Az élő videobemenethez Pro kell
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	A leképezés hátteréhez Pro kell
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Neked válogatott Pro funkciók
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	A képalakzatokhoz Pro kell
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Ehhez az effekthez Pro kell
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Mentse és töltse be projektjeit a Lazy Lighting Próval
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Havonta %@ kerül levonásra, amíg le nem mondod.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Megkezdődik a díjfizetés. Előtte bármikor lemondhatja.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Leképezve!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Mentés és exportálás
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Válasszon csomagot
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Projekt exportálása
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Élő videobemenet
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	A korlátlan projekthez Pro kell
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	A videoimportáláshoz Pro kell
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Ingyenes próba indítása
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Használd ezt a sablont teljes alkalmazás-hozzáféréssel
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Összes csomag
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Utána %@ havonta. Bármikor lemondható.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Örökös
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Utána %@ havonta. Bármikor lemondható.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	2 nappal a próbaidőszak lejárta előtt emlékeztetünk
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Ingyenes hét indítása
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Egyszeri ajánlat
+Subscription.strings::SUBSCRIPTION_LETS_GO	Kezdjük
+Subscription.strings::SETUP_OFFER_SKIP	Ajánlat kihagyása
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Vízjel eltávolítása
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Havi
+Subscription.strings::SUBSCRIPTION_MONTH	Hónap
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Éves számlázás, csak %@/hó
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Ma
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Varázsolj kreatív vásznat bármilyen felületre.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Útmutatók
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Középhaladó
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Most éppen a projektorodon jelenik meg.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Kicsit már próbáltam. Csak az alapokat ismerem.
+Survey.strings::SURVEY_TARGET_HOUSE	A házam homlokzata
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Azonnal elkezdhetsz alkotni.
+Survey.strings::SURVEY_WISH_LOOKING	Csak nézelődöm
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Adj hozzá projektort, amikor készen állsz
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Videóexportálás
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Illesztési háttér
+Survey.strings::SURVEY_BEFORE_LABEL	Előtte
+Survey.strings::SURVEY_TIME_TITLE	A legtöbben 3 percen belül elkészítik az első vetítési tervüket
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Csak ki akarom próbálni
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Kész projektek
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Csatlakozz a Lazy Lighting több mint %@ felhasználójához
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Ments annyi projektet, amennyit csak szeretnél
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Ezt a lépést kihagyhatod
+Survey.strings::SURVEY_WISH_MUSIC	Zenére szinkronizált látványok
+Survey.strings::SURVEY_TASTE_NEON	Neonfények
+Survey.strings::SURVEY_FAVORITES_TITLE	Válaszd ki a tetsző mappingeket
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Vetíts ki élő kameraképet
+Survey.strings::SURVEY_TASTE_OPTICAL	Fekete-fehér illúzió
+Survey.strings::SURVEY_WISH_PROJECTS	Több projekt
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Most próbálom ki először a vetítési mappinget.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Otthoni tárgyakra
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Még nem tudom
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Rögzítsd a show-t videóként, hogy megoszthasd
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Kültéri felületekre
+Survey.strings::SURVEY_GENDER_MALE	Férfi
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Vízjel nélkül
+Survey.strings::SURVEY_USE_CASE_HOME	Otthoni és ünnepi dekoráció
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Ajánlókód
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Igen, látom
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Kezdd házakhoz, ajándékokhoz és máshoz készült dizájnokkal
+Survey.strings::SURVEY_PROJECTOR_TITLE	Van projektorod?
+Survey.strings::SURVEY_TIME_BODY	Nincs szükség tapasztalatra.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Nem látod a projektoron?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Szakértő
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Az összes animált látvány és videóhurok
+Survey.strings::SURVEY_WISH_HOLIDAY	Ünnepi látványok
+Survey.strings::SURVEY_PICKS_BODY	Pro eszközök, amelyek illenek ahhoz, ahogyan a Lazy Lighting appot használni szeretnéd.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Nem baj, ha nincs – közvetlenül az iPadeden is elkezdheted.
+Survey.strings::SURVEY_PHONE_POINT_TV	Jelenítsd meg tévén AirPlay segítségével
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Semmi gond! Később is beállíthatjuk.
+Survey.strings::SURVEY_TARGET_WALL	Egy fal vagy egy szoba
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Húzd egy alakzat sarkait, hogy bármilyen tárgyra illeszkedjen
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Élő kamera
+Survey.strings::SURVEY_CORNER_CANT_SEE	Nem látom a projektoron
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	A folytatáshoz nézz a készülékedre
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Közösség
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Milyen tartalmak érdekelnek?
+Survey.strings::SURVEY_REFERRAL_TITLE	Honnan hallottál rólunk?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Nincs tapasztalatom
+Survey.strings::SURVEY_REFERRAL_OTHER	Egyéb
+Survey.strings::SURVEY_PICKS_TITLE	Neked válogatva
+Survey.strings::SURVEY_WISHES_TITLE	Szuper!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Adj ragyogást, színt és mozgást bármely látványhoz
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Barátoktól vagy családtól
+Survey.strings::SURVEY_PICKS_BASED_ON	Ezekhez:
+Survey.strings::SURVEY_GENDER_TITLE	Mi a nemed?
+Survey.strings::SURVEY_TARGET_OBJECT	Egy tárgy, például egy doboz vagy egy szobor
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Vízjel nélkül
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Kezdő
+Survey.strings::SURVEY_TASTE_ORGANIC	Lágy és organikus
+Survey.strings::SURVEY_PHONE_BODY	Először minden ezen a képernyőn működik.
+Survey.strings::SURVEY_CONTENT_GEAR	Eszközajánlók
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Csatlakoztass projektort, amikor készen állsz
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Segítünk egy perc alatt csatlakoztatni
+Survey.strings::SURVEY_CORNER_DONE	Tökéletes! Ez a vetítési mapping.
+Survey.strings::SURVEY_TASTE_PATTERN	Színes formák
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Semmi gond!
+Survey.strings::SURVEY_ANALYZING_TITLE	Személyre szabjuk az élményt
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Igen, még azt is, ami a szekrényed mélyén lapul.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Korlátlan projekt
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Beküldés
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Nő
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	A látványok a zenéd ritmusára lüktetnek és mozognak
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI-vezérlés
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Hangreaktivitás
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Varázsolj bármilyen teret fényshow-vá a Lazy Lighting segítségével
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Hány éves vagy?
+Survey.strings::SURVEY_CORNER_BODY	Húzás közben figyeld a projektort.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Nézd meg az összes látványt, és készíts teljes vetítéseket csak a telefonoddal
+Survey.strings::SURVEY_FEATURES_TITLE	Varázsolj bármiből fényshow-t
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	%@ értékelés az App Store-ban
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Élő közvetítések a közösségi médiában
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Már profi vagyok a vetítési mappingben.
+Survey.strings::SURVEY_PROJECTOR_NO	Még nincs
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Ez segít a jövőbeli frissítések funkcióinak fejlesztésében.
+Survey.strings::SURVEY_USE_CASE_PARTY	Bulit szervezek
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Mire szeretnél vetíteni?
+Survey.strings::SURVEY_VISUALS_BODY	Minden falra, tárgyra és évszakra van valami.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Mennyi tapasztalatod van a vetítési mappinggel?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Nézd meg az összes látványt, és készíts teljes vetítéseket csak az iPadeddel
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Töltsd meg animált látványokkal, videókkal vagy saját fotóiddal
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Melyik vizuál tetszik a legjobban?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Zenei VJ-előadásokhoz
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Intelligens alakzatok
+Survey.strings::SURVEY_AGE_UNDER_18	18 év alatt
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Elemezzük a válaszaidat
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Nem, nem látom
+Survey.strings::SURVEY_TARGET_TITLE	Mit világítanál meg először?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Kezdj el alkotni a telefonodon most
+Survey.strings::SURVEY_VISUALS_TITLE	Válassz több mint 100 vizuál közül, vagy készítsd el a sajátodat
+Survey.strings::SURVEY_PHONE_TITLE	Még nincs projektorod? Kezdd a telefonodon
+Survey.strings::SURVEY_FEATURES_BODY	A Lazy Lighting valódi tárgyakra vetít fényt, egy ajándékdoboztól az egész házadig.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Kezdj alkotni, a projektort ráérsz később csatlakoztatni
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Már készítettem valódi projekteket, de még tanulok.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Bármilyen projektort használhatsz
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	A látványt a teredhez igazítjuk
+Survey.strings::SURVEY_GENDER_OTHER	Egyéb
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Tervezd meg és nézd meg előre a mappinget itt helyben
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Add meg az ajánlókódot\n(nem kötelező)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Minden effekt
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Látod a Lazy Lighting logóját a projektoron?
+Survey.strings::SURVEY_WISHES_BODY	Milyen funkciókat szeretnél használni?
+Survey.strings::SURVEY_CORNER_TITLE	Húzd a sarkot, hogy kitöltse a vetített képet
+Survey.strings::SURVEY_AFTER_LABEL	Utána
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Saját képek és videók használata
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Tiszta kép a projektoron
+Survey.strings::SURVEY_FAVORITES_BODY	Ez segít személyre szabni az élményedet.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Irányítsd a show-t élőben egy MIDI-vezérlőről
+Survey.strings::SURVEY_PROJECTOR_YES	Igen, van
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Mozgasd a zenéd ritmusára
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Kész sablonok
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Minden látvány
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Ötleteket válogatunk neked
+Survey.strings::SURVEY_PROJECTOR_BODY	Nem baj, ha nincs – közvetlenül a telefonodon is elkezdheted.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Tervezd meg az illesztést egy fotón a helyszínedről
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Professzionális installációkra
+Survey.strings::SURVEY_USE_CASE_SHOWS	Show-k, rendezvények és installációk
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Fotózd le a tárgyat, és vágd ki alakzatként
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generátor
+UI.strings::General	Általános
+UI.strings::Static	Statikus
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Keresztsraffozás
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Objektumok keresése…
+UI.strings::Listening for MIDI	Várakozás MIDI-re
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Széttört mozaik
+UI.strings::Fill Color	Kitöltőszín
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Prizmaüveg
+UI.strings::Color Drift	Színsodródás
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Spektrális pásztázás világítja meg az éles mélységkontúrokat.
+UI.strings::Settings	Beállítások
+UI.strings::Smooth Squiggle Contours	Sima hullámos kontúrok
+UI.strings::Neon Grid	Neonrács
+UI.strings::Time to fall back to zero.	Ennyi idő alatt esik vissza nullára.
+UI.strings::Reveal	Felfedés
+UI.strings::Abstract Crystal Soup	Absztrakt kristályleves
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Shader kiválasztása
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Ezt később módosíthatod.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Minden indításkor a teljes görbét lejátssza, bármilyen rövid is az ütés.
+UI.strings::Done	Kész
+UI.strings::Accent Color	Kiemelőszín
+UI.strings::Abstract Liquid Wire	Absztrakt folyékony huzal
+UI.strings::Fill	Kitöltés
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Radír
+UI.strings::Adjust bands until the meter follows the music	Állítsd a sávokat, amíg a mérő követi a zenét
+UI.strings::Next	Tovább
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Üvegrétegek pulzusa
+UI.strings::Timing	Időzítés
+UI.strings::Audio reactive	Hangreaktív
+UI.strings::UI_UNDO	Visszavonás
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Tónuspásztázás
+UI.strings::Border and Pin Color	Szegély és sarokpontok színe
+UI.strings::Corner	Sarokpont
+UI.strings::Soft Blob	Puha massza
+UI.strings::Gift Ribbon	Ajándékszalag
+UI.strings::Line Drop	Hulló vonalak
+UI.strings::DEPTH_CUTOUT_TITLE	Kivágás ellenőrzése
+UI.strings::Pom Bow	Pompon masni
+UI.strings::Sketch	Rajz
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Elágazó villámok sercegnek a körvonalak mentén.
+UI.strings::DEPTH_FINISHING	Alakzat előkészítése…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Minden indításkor lejátszik egy görbét ezen a paraméteren — indíthatja egy ütés a zenében vagy egy MIDI-hangjegy.
+UI.strings::Draw frame-by-frame animations for your projection.	Rajzolj képkockánként animációt a vetítéshez.
+UI.strings::Center	Közép
+UI.strings::Signal Square Tunnel	Négyzetes jelalagút
+UI.strings::Fader (pitch bend)	Fader (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Fénylő áramlatok folynak végig a mélységfelület lejtőin.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Forgó nyaláb tárja fel a mélység formálta távolsággyűrűket és visszhangokat.
+UI.strings::Play music in the room	Játssz le zenét a helyiségben
+UI.strings::Gift Bow	Ajándékmasni
+UI.strings::Adjustment	Beállítás
+UI.strings::Last Control	Utolsó vezérlőelem
+UI.strings::Looking for 4 tags	4 jelölő keresése
+UI.strings::Show visuals in mapping	Látványelemek mutatása leképezéskor
+UI.strings::Autosave and Return Home	Automatikus mentés és vissza a főoldalra
+UI.strings::Telephoto	Telekamera
+UI.strings::BuiltInUltraWideCamera	Ultraszéles látószögű kamera
+UI.strings::Prismatic Reef	Prizmás zátony
+UI.strings::Hand Control	Kézmozdulatos vezérlés
+UI.strings::Assign to Buttons	Hozzárendelés gombokhoz
+UI.strings::Amoeba Walk	Vándorló amőba
+UI.strings::Gain	Erősítés
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Még nincs látványelem
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Ólomüveg
+UI.strings::DEPTH_RETAKE	Új fotó készítése
+UI.strings::Wired MIDI	Vezetékes MIDI
+UI.strings::4 tags locked	4 jelölő rögzítve
+UI.strings::Save Draft	Piszkozat mentése
+UI.strings::Color Spread	Színszórás
+UI.strings::Terms of Use	Használati feltételek
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Ellentétes irányú pásztázások ütköznek a mélységkontúrokon.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Csillagképek
+UI.strings::Primary Color	Elsődleges szín
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Digitális eső
+UI.strings::Eyes	Szemek
+UI.strings::Grid Sections	Rácsfelosztás
+UI.strings::Blob Jello	Zselémassza
+UI.strings::Pixel Kaleido Burst	Pixelkaleidoszkóp-kitörés
+UI.strings::Preparing camera	Kamera előkészítése
+UI.strings::Remove	Eltávolítás
+UI.strings::This resets the colors and pattern on this page to their defaults.	Ez visszaállítja az oldal színeit és mintáját az alapértékekre.
+UI.strings::Unassigned	Nincs hozzárendelve
+UI.strings::Camera	Kamera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Visszhang pulzusa
+UI.strings::UI_REDO	Újra
+UI.strings::Neon Ember	Neonparázs
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	A fények kövessék az élő hangot, mikrofont, vonalbemenetet vagy rendszerhangot.
+UI.strings::Full	Teljes felbontás
+UI.strings::Restore to Defaults	Alapértékek visszaállítása
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Szerkesztés
+UI.strings::0.5x Ultra Wide	Ultraszéles 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Visszavonás
+UI.strings::Color	Szín
+UI.strings::Skip	Kihagyás
+UI.strings::1x Wide	Széles 1×
+UI.strings::Oil Swirl	Olajörvény
+UI.strings::Configure Audio	Hang beállítása
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Parallaxisfonat pulzusa
+UI.strings::Pick an input source. You can change this any time in Settings.	Válassz bemeneti forrást. Később bármikor módosíthatod a Beállításokban.
+UI.strings::Adjust Bass, Mid, and Treble bands	Állítsd a mély, közép és magas sávokat
+UI.strings::Unused	Nem használt
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Minden körvonalból hullámok terjednek, és vízként hajlítják a színeket.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Koppints egy objektumra a megtartásához vagy eltávolításához.
+UI.strings::Bubbles	Buborékok
+UI.strings::Connections	Kapcsolatok
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Neonfelirat
+UI.strings::Please try again.	Próbáld újra.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Csak Fotóvonalak alakzatokkal működnek.
+UI.strings::Style	Stílus
+UI.strings::Device	Eszköz
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Az ütést követi: kitart, amíg a hang a vonal fölött marad, aztán leesik.
+UI.strings::Pad or key	Pad vagy billentyű
+UI.strings::Receive wireless video from another device.	Vezeték nélküli videó fogadása másik eszközről.
+UI.strings::Add Background Image	Háttérkép hozzáadása
+UI.strings::No controllable input selected	Nincs vezérelhető bemenet kiválasztva
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Szivárvány
+UI.strings::Enable Mask Mode	Maszkmód bekapcsolása
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Szakadozott, színváltó mélységvonalak kúsznak végig az alakzaton.
+UI.strings::Grid Line Color	Rácsvonal színe
+UI.strings::Shape	Alakzat
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Ecsetméret
+UI.strings::Front Camera	Előlapi kamera
+UI.strings::How will you drive the show?	Hogyan vezérelnéd a műsort?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Válaszd ki az élő hangreaktív effektekhez elemzendő hangforrást.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Szivárványszínű mélységvonalak vándorolnak és pulzálnak együtt.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Meleg tónusú kalapált fém lassan vándorló fényben.
+UI.strings::PHOTO_DEPTH_LOADING	Fotó betöltése…
+UI.strings::Switch Scene (Backward)	Jelenetváltás (vissza)
+UI.strings::Connected: %@	Csatlakoztatva: %@
+UI.strings::Abstract Ink Vortex	Absztrakt tintaörvény
+UI.strings::UI_IMPORT_FROM_PHOTOS	Importálás a Fotókból
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Fénytörő szivárványüveg mozgó felületi csillanásokkal.
+UI.strings::Recommended	Ajánlott
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Egy mozgó fény csúcsfényekkel és vetett árnyékokkal tárja fel a magasságot.
+UI.strings::Filled	Kitöltött
+UI.strings::Text	Szöveg
+UI.strings::Live VJ	Élő VJ
+UI.strings::Overlay Accent	Átfedés kiemelése
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Izzó, drágakőszínű üveglapok hajlanak a tárgy mélysége mentén.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	A színhatár újra és újra végigsöpör a mélységen, mindig egy irányban.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Igazítás
+UI.strings::Controls the local mapping editor shape design.	A készülék leképezésszerkesztőjében látható alakzatok megjelenését állítja.
+UI.strings::DEPTH_CROP_GUIDE	Húzd a sarkokat az átméretezéshez, vagy húzd a belsejét az áthelyezéshez. A Téglalap mód egyenesen tartja az éleket, a Szabad mód pedig minden sarkot külön mozgat.
+UI.strings::Pie Shape	Körcikk
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Engedélyezd a kamerahozzáférést a Beállításokban a kéz- és arckövetés használatához.
+UI.strings::Timeline	Idővonal
+UI.strings::Squiggle Contours	Hullámos kontúrok
+UI.strings::Interference	Interferencia
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Kristályfazetták
+UI.strings::DEPTH_DETECTION_SUBTITLE	Készíts fotóból alakzatot mélységfüggő vizuálokhoz.
+UI.strings::Monthly	Havi
+UI.strings::No HomeKit light bulbs found.	Nem találhatók HomeKit-izzók.
+UI.strings::External	Külső
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Elágazó villámok követik a domborzatot lágy utófénnyel.
+UI.strings::Sine Warp Thing	Szinuszos torzítás
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Absztrakt plazmaköd
+UI.strings::Any	Bármelyik
+UI.strings::Brush Cycle	Ecsetciklus
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Pontfelhő pulzusa
+UI.strings::Vhs Tape Contour	VHS-szalagkontúrok
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Hideg, visszafelé futó pásztázás tárja fel a finom mélységlépcsőket.
+UI.strings::Abstract Pulse Veins	Absztrakt pulzáló erek
+UI.strings::Listening for Note	Várakozás hangjegyre
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Repedés pulzusa – hurok
+UI.strings::No device connected	Nincs csatlakoztatott eszköz
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	A billentyűt követi: kitart, amíg le van nyomva, és leesik, amikor felengeded.
+UI.strings::Recent	Legutóbbiak
+UI.strings::Get notified	Értesítések kérése
+UI.strings::Play All Visuals	Összes vizuál lejátszása
+UI.strings::Play Once	Lejátszás egyszer
+UI.strings::Restore Purchases	Vásárlások visszaállítása
+UI.strings::Synthwave Chrome Road	Synthwave krómút
+UI.strings::Delete	Törlés
+UI.strings::Tags locked. Capturing...	Jelölők rögzítve. Felvétel…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	A kép vándorló ólomüveg-darabokra törik.
+UI.strings::PULSE_VISUALS	Pulzus
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Készíts vagy válassz egy fotót. Eltávolítjuk a hátterét, és kiszámítjuk a mélységet az eszközödön.
+UI.strings::Audio Sync settings are project-wide on all visuals.	A Hangszinkron beállításai az egész projektre, minden vizuálra érvényesek.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Kaleidoszkóp 2
+UI.strings::Chrome Weave	Krómfonat
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Lángoló élek
+UI.strings::Psychedelic Velvet Star	Pszichedelikus bársonycsillag
+UI.strings::DEPTH_CROP_RESET	Vágás visszaállítása
+UI.strings::Get Started	Kezdés
+UI.strings::Sky	Égkék
+UI.strings::Bend ch %d	Bend csat. %d
+UI.strings::Would you like push notifications?	Szeretnél értesítéseket?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Lejtőáramlat pulzusa
+UI.strings::Mapping Design	Leképezés megjelenése
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Kérdezz tőlünk, vagy mondd el, hogyan javíthatunk a Lazy Lightingon.
+UI.strings::Open Audio MIDI Setup on your Mac	Nyisd meg a Mac Audio MIDI beállítóját
+UI.strings::DEPTH_REVIEW_GUIDE	A világosabb részek közelebb vannak. A Tovább gomb a fotón elfoglalt helyére teszi az alakzatot; az igazításhoz mozgasd és torzítsd.
+UI.strings::Smart Bulb	Okosizzó
+UI.strings::Template Image Opacity	Sablonkép fedettsége
+UI.strings::Draw	Rajzolás
+UI.strings::Bank Controls	Bank vezérlői
+UI.strings::Ambient Glow	Környezeti ragyogás
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	A fényből és árnyékból rajzolt szintvonalak vándorolnak a képen.
+UI.strings::BuiltInTrueDepthCamera	TrueDepth kamera
+UI.strings::Use the built-in camera or add an external feed.	Használd a beépített kamerát, vagy adj hozzá külső videóforrást.
+UI.strings::Laser Lattice	Lézerrács
+UI.strings::Brush Speed	Ecsetsebesség
+UI.strings::Face Tracking adds eye circle controls here.	Az arckövetés itt adja hozzá a szemkörök vezérlőit.
+UI.strings::Onion Skin Frames	Referenciaképkockák
+UI.strings::Large-scale mapping	Nagyléptékű vetítési leképezés
+UI.strings::Accent	Kiemelőszín
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Lágy gyöngyházszínek csillognak a felület kontúrjain.
+UI.strings::PHOTO_LINES_SUBTITLE	Alakíts egy festményt vagy fotót olyan alakzattá, amelynek látványai követik a vonalait.
+UI.strings::Clear	Törlés
+UI.strings::Window	Ablak
+UI.strings::Free	Szabad
+UI.strings::DEPTH_USE_PHOTO	Fotó használata
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	A fő eszközön válaszd az „Élő videobemenet”, majd a „Távoli videó keresése” lehetőséget.
+UI.strings::Ready	Kész
+UI.strings::BEST SIGNAL	Legjobb jel
+UI.strings::Privacy Policy	Adatvédelmi szabályzat
+UI.strings::Psychedelic	Pszichedelikus
+UI.strings::Saved	Mentve
+UI.strings::Not assigned	Nincs hozzárendelve
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	A mélységlapok lélegeznek, és kaszkádszerűen felvillannak.
+UI.strings::Info	Információ
+UI.strings::Stop Cast	Közvetítés leállítása
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Spirálisan csavarodó mélységvonalak forognak a felületen.
+UI.strings::Sketch Animation	Rajzolt animáció
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Fénylő üstökösök száguldanak a fotó minden vonalán.
+UI.strings::Speed	Sebesség
+UI.strings::Special Offer	Különleges ajánlat
+UI.strings::React to your mapped shapes	Reagálnak a leképezett alakzatokra
+UI.strings::Fade	Elhalványulás
+UI.strings::Looking for body	Test keresése
+UI.strings::Neon Ribbons	Neonszalagok
+UI.strings::No saved sketches yet.	Még nincs mentett rajz.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Fess a területek törléséhez vagy visszaadásához. Két ujjal mozgathatsz és nagyíthatsz.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Hiba: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Bársonyhullámok
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Izzó mélységgyűrűk sodródnak és pislákolnak, mint a forró parázs.
+UI.strings::Density	Sűrűség
+UI.strings::Your project will be auto-saved.	A projekt automatikusan mentésre kerül.
+UI.strings::Psychedelic Candy Warp	Pszichedelikus cukorkatorzítás
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Nem sikerült letölteni a mélységmodellt. Ellenőrizd a kapcsolatot, és koppints a Próbáld újra gombra.
+UI.strings::Warp	Torzítás
+UI.strings::Triangle	Háromszögjel
+UI.strings::White	Fehér
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Jelenetváltás (előre)
+UI.strings::Shaders	Shaderek
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Pulzáló, világító sejtek sodródnak a lefényképezett felületen.
+UI.strings::External Watermark	Külső vízjel
+UI.strings::App animations can cause visuals to lag or drop frames.	Az app animációi késést vagy képkockakiesést okozhatnak.
+UI.strings::Border Color	Szegélyszín
+UI.strings::PHOTO_LINES_FEWER	Kevesebb vonal
+UI.strings::Your current session will close.	A jelenlegi munkamenet bezárul.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Forró front halad végig, és izzó rétegeket hagy maga után.
+UI.strings::Camera access is needed	Kamera-hozzáférés szükséges
+UI.strings::Microphone	Mikrofon
+UI.strings::PHOTO_DEPTH_FAILED	Ezt a képet nem sikerült feldolgozni. Próbáld újra, vagy lépj vissza, és válassz másik fotót.
+UI.strings::PHOTO_DEPTH_CLOSE	Bezárás
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Óceáni fényjáték
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Nem található előtérben lévő téma. Lépj vissza, és próbálj ki egy olyan fotót, amelyen a téma jobban elválik a háttértől.
+UI.strings::Line-in or System Output	Vonalbemenet vagy rendszerhang
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	A MIDI-stúdióban kattints duplán a Hálózat elemre
+UI.strings::Reset	Visszaállítás
+UI.strings::Oscillo Ring	Rezgő gyűrű
+UI.strings::Synthwave Glow Rain	Synthwave fényeső
+UI.strings::UI_SAVE	Mentés
+UI.strings::Amoeba Smooth	Sima amőba
+UI.strings::Ring	Gyűrű
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	A kép vándorló képregénypöttyökből épül újra.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Kapcsold be az értesítéseket az új funkciókhoz és hasznos emlékeztetőkhöz.
+UI.strings::UI_OPEN	Nyitás
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Jég pulzusa (eredeti)
+UI.strings::Sine	Szinuszjel
+UI.strings::Mint	Menta
+UI.strings::PHOTO_LINES_TRACING	Vonalak keresése…
+UI.strings::Choose Parameter	Paraméter kiválasztása
+UI.strings::DEPTH_CROP_FREE	Szabad
+UI.strings::Disable app animations	Appanimációk kikapcsolása
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Állítsd be a kameraképen látható élő értékeket és követési jelölőket.
+UI.strings::Previous Sketches	Korábbi rajzok
+UI.strings::UI_CAMERA	Kamera
+UI.strings::Pixel Acid Checker	Rikító pixelsakktábla
+UI.strings::Enable audio reactive	Hangreakció bekapcsolása
+UI.strings::Liquid	Folyadék
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Alakzatokra reagáló
+UI.strings::Square Sequence Tiles	Négyzetsoros csempék
+UI.strings::Output	Kimenet
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Plazmaszalagok
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Koppints a Tanulás gombra, majd nyomd meg a gombot a vezérlőn. A hozzárendelés ezen az eszközön mentésre kerül, és minden projektben érvényes.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Válaszd a vezérlődhöz, számítógépedhez vagy eszközödhöz illő beállítást.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Háromtagú, halványuló visszhangsorok haladnak át minden mélységrétegen.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Súroló fény
+UI.strings::Redo	Ismét
+UI.strings::Bass	Basszus
+UI.strings::Keep Editing	Szerkesztés folytatása
+UI.strings::Show Visual	Vizuál megjelenítése
+UI.strings::Checkerboard Sections	Sakktáblamezők
+UI.strings::AUD	HANG
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Engedélyezd a mikrofont, hogy a környezeti hang vezérelje a látványt.
+UI.strings::Connect the controller with USB or an adapter	Csatlakoztasd a vezérlőt USB-vel vagy adapterrel
+UI.strings::Time to rise to the top.	Ennyi idő alatt emelkedik a csúcsra.
+UI.strings::Pair controller	Vezérlő párosítása
+UI.strings::Got feedback?	Van visszajelzésed?
+UI.strings::UI_RESET	Visszaállítás
+UI.strings::Audio • Treble	Hang • Magasak
+UI.strings::DEPTH_REMOVING_BACKGROUND	Háttér eltávolítása…
+UI.strings::Pixel Square Tunnel	Pixelnégyzet-alagút
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Domborzati fény pulzusa
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Előlapi • %@
+UI.strings::Configure	Beállítás
+UI.strings::Return Home?	Vissza a kezdőlapra?
+UI.strings::Cloudscape Drift	Sodródó felhők
+UI.strings::Pick the tool that feels closest to your current workflow.	Válaszd a jelenlegi munkamódszeredhez leginkább illő eszközt.
+UI.strings::Recent Messages	Legutóbbi üzenetek
+UI.strings::Medium	Közepes
+UI.strings::Warp Plasma	Torzított plazma
+UI.strings::Level it holds at while the trigger is on.	Ezen a szinten marad, amíg az indítójel tart.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Kalapált arany izzik fel, ahogy egy lágy hullám eléri az egyes mélységrétegeket.
+UI.strings::What audio should it follow?	Milyen hangot kövessen?
+UI.strings::MIDI Monitor	MIDI-monitor
+UI.strings::BEST FOR COMPUTER SETUPS	Számítógéphez ideális
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Szonárimpulzus
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Olvadó festék
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Szentjánosbogár-raj
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Lépcsők pulzusa
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Használj hangkártyát, keverőt vagy átirányított hangkimenetet a tisztább jelhez.
+UI.strings::Ready-made video loops	Kész videóhurkok
+UI.strings::Tap to learn	Koppints a hozzárendeléshez
+UI.strings::Off	Ki
+UI.strings::UI_SELECT_PHOTO	Fotó kiválasztása
+UI.strings::Time to fall back to zero once the trigger ends.	Ennyi idő alatt esik vissza nullára, miután az indítójel véget ér.
+UI.strings::Audio	Hang
+UI.strings::Grid	Rács
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Két ellentétes irányú vonalmező fényes ütközéseket hoz létre.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Lágy szivárványszínek váltakoznak a teljes mélységtartományban.
+UI.strings::Mid	Közepek
+UI.strings::Ready. Tags found.	Kész. Jelölők megtalálva.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Izzó, olvadt erek folynak át a mélység formálta felületen.
+UI.strings::%@ active	%@ aktív
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Körvonal-hullámok
+UI.strings::Perfect for animating via timeline or reacting to audio	Idővonalas animációhoz vagy hangreakcióhoz ideális
+UI.strings::Neon Runner	Neonfutam
+UI.strings::Hand Tracking	Kézkövetés
+UI.strings::NO CABLES	Kábel nélkül
+UI.strings::Targets	Célok
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Radarpásztázás
+UI.strings::LOW LATENCY	Alacsony késleltetés
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Mozdíts meg egy forgatógombot, fadert vagy padot — minden, amit a vezérlő küld, itt jelenik meg.
+UI.strings::Neon Strands	Neonszálak
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Sarki fény pulzusa
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Neonkontúrok
+UI.strings::Synthwave Wire Tunnel	Synthwave huzalalagút
+UI.strings::Ready. Hold still.	Kész. Maradj mozdulatlan.
+UI.strings::Cycle Speed	Ciklussebesség
+UI.strings::Live Performances	Élő előadások
+UI.strings::PHOTO_DEPTH_LIBRARY	Fotó kiválasztása
+UI.strings::All	Összes
+UI.strings::Modulation settings are project-wide on all visuals.	A modulációs beállítások az egész projektre, minden vizuálra érvényesek.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	A kép hirtelen kitörésekben blokkokra és szétcsúszott színekre szakad.
+UI.strings::UI_ADD	Hozzáadás
+UI.strings::Box Grid	Kockarács
+UI.strings::DEPTH_DOWNLOADING	Mélységmodell letöltése…
+UI.strings::Live	Élő
+UI.strings::UI_BACKGROUND	Háttér
+UI.strings::Rotation	Forgatás
+UI.strings::Spin	Pörgés
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Nem található külön objektum. A Radírral távolíthatsz el területeket.
+UI.strings::Nothing received yet	Még nem érkezett semmi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Töredezett jégvonalak csúsznak és szikráznak a mélységen át.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	A külső kijelző kimenetére vonatkozik.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Értesíthetünk az új sablonokról, funkciókról és hasznos emlékeztetőkről.
+UI.strings::Power	Tápellátás
+UI.strings::Note	Hangjegy
+UI.strings::Restore	Visszaállítás
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Engedélyezd a Lazy Lighting számára a kamerahozzáférést a Beállításokban, vagy válassz lent egy fotót.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Absztrakt pulzáló háló
+UI.strings::Microphone access denied	Nincs mikrofonhozzáférés
+UI.strings::Geometric	Geometrikus
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	Nyisd meg a MIDI-beállításokat, és ellenőrizd, hogy látható-e az eszköz
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	A világos festék csíkokban csorog le, amíg egy él meg nem állítja.
+UI.strings::Press a button…	Jelre vár…
+UI.strings::DEPTH_REVIEW_TITLE	Mélység ellenőrzése
+UI.strings::Neon Boxes	Neonkockák
+UI.strings::Projection Mapping	Vetítési leképezés
+UI.strings::Source	Forrás
+UI.strings::Flow Gradient	Áramló színátmenet
+UI.strings::Sketch Flow	Rajzolás menete
+UI.strings::Brightness	Fényerő
+UI.strings::Fit	Illesztés
+UI.strings::Turbo Lence	Turbulencia
+UI.strings::CAMERAS	Kamerák
+UI.strings::Frames Per Second	Képkocka/másodperc
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	A sarkok és csomópontok csillagképekké kapcsolódó, pislákoló csillagokká válnak.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Kozmikus por
+UI.strings::Photo Library	Fotókönyvtár
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Letöltés
+UI.strings::PHOTO_DEPTH_CAMERA	Fotó készítése
+UI.strings::Controller	Vezérlő
+UI.strings::CC	CC
+UI.strings::Annual	Éves
+UI.strings::DEPTH_RETRY	Próbáld újra
+UI.strings::Incoming MIDI ready	MIDI-bemenet kész
+UI.strings::Undo	Visszavonás
+UI.strings::Ball Drop	Hulló golyók
+UI.strings::Holiday	Ünnepek
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Magasak
+UI.strings::DEPTH_SETTING_UP	Mélységérzékelés előkészítése…
+UI.strings::Input	Bemenet
+UI.strings::Open Settings	Beállítások megnyitása
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Csatlakozás ehhez: %@…
+UI.strings::Choose the input source	Bemeneti forrás kiválasztása
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Lézeres pásztázás
+UI.strings::How is MIDI connected?	Hogyan csatlakozik a MIDI?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume vagy más, hálózati MIDI-t küldő app.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Raszterpop
+UI.strings::Brush Size	Ecsetméret
+UI.strings::Visuals & Motion	Látvány és mozgás
+UI.strings::Connect an interface or routed system output, then choose the source.	Csatlakoztass hangkártyát vagy átirányított rendszerhangot, majd válassz forrást.
+UI.strings::Custom	Egyéni
+UI.strings::Shapes	Alakzatok
+UI.strings::FOUND	Megtalálva
+UI.strings::Move	Mozgás
+UI.strings::Play	Lejátszás
+UI.strings::Pop-up events	Alkalmi rendezvények
+UI.strings::Hue	Színárnyalat
+UI.strings::UI_SEND	Küldés
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Drágakőszínű fazetták csillannak meg a mélységtérképen vándorló fényben.
+UI.strings::Psychedelic Oil	Pszichedelikus olaj
+UI.strings::BuiltInWideAngleCamera	Nagylátószögű kamera
+UI.strings::Brand new to this	Most kezdem
+UI.strings::Exporting...	Exportálás…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Zöld és ibolya fényfüggönyök hajlanak és sodródnak a mélységgel.
+UI.strings::PHOTO_DEPTH_TITLE	Mélységérzékelés
+UI.strings::Dot	Pont
+UI.strings::Return Rate	Visszatérési sebesség
+UI.strings::Solid Color	Egyszínű
+UI.strings::Video	Videó
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Teljes fotó
+UI.strings::Band	Sáv
+UI.strings::DEPTH_VISUALS_SUBTITLE	Csak mélységalakzatokkal működnek.
+UI.strings::Neon Contour Field	Neonkontúrmező
+UI.strings::Pixel Plasma Tiles	Pixelplazmacsempék
+UI.strings::Random	Véletlen
+UI.strings::Audio Bands	Frekvenciasávok
+UI.strings::Abstract Matter Bloom	Absztrakt anyagvirágzás
+UI.strings::Mask	Maszk
+UI.strings::Resume Last Drawing	Legutóbbi rajz folytatása
+UI.strings::Importing video	Videó importálása
+UI.strings::Save Current Frame to Photos	Aktuális képkocka mentése a Fotókba
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Visszhang pulzusa (eredeti)
+UI.strings::Watermark	Vízjel
+UI.strings::Modulation	Moduláció
+UI.strings::Tracked Parameters	Követett paraméterek
+UI.strings::Eye Indicators	Szemjelzések
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Vízjel beállításai
+UI.strings::Abstract Ribbon Storm	Absztrakt szalagvihar
+UI.strings::Turn one control at a time.	Egyszerre csak egy vezérlőt forgass.
+UI.strings::Attack	Felfutás
+UI.strings::GREAT FOR AMBIENT ROOMS	Hangulatvilágításhoz ideális
+UI.strings::PHOTO_SHAPE_TITLE	Objektum kivágása
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Még nincs archoz kapcsolt paraméter
+UI.strings::Lavender	Levendula
+UI.strings::DEPTH_DETECTION_TITLE	Mélységérzékelés
+UI.strings::Treb	Magasak
+UI.strings::CTRL	VEZ.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Több fényes visszhang vándorol végig a mélységrétegeken.
+UI.strings::Listening for CC	Várakozás CC-re
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Lépcsők pulzusa (eredeti)
+UI.strings::Allow microphone access when prompted	Amikor az app kéri, engedélyezd a mikrofont
+UI.strings::Rot	Forg.
+UI.strings::Bubble Edge	Buborékszél
+UI.strings::Opacity (All)	Átlátszatlanság (összes)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Egy alacsony lámpa köröz a kép körül, és domborművé faragja a vonásait.
+UI.strings::Value Indicators	Értékjelzések
+UI.strings::Abstract Square Tunnel	Absztrakt négyzetalagút
+UI.strings::Sides	Oldalak
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Repedés pulzusa (eredeti)
+UI.strings::Turbulence	Turbulencia
+UI.strings::Trigger	Indítójel
+UI.strings::PHOTO_LINES_ADD_SHAPE	Alakzat hozzáadása
+UI.strings::ch %d	csat. %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Formázott bársonyredők fogják fel a lágy, színes fényt.
+UI.strings::Connect your audio interface or mixer	Csatlakoztasd a hangkártyát vagy keverőt
+UI.strings::Overlay Indicators	Képre helyezett jelzések
+UI.strings::MIDI controller connected	MIDI-vezérlő csatlakoztatva
+UI.strings::Missing Visual	Hiányzó látványelem
+UI.strings::How to set up Network MIDI in Ableton / Logic	Hálózati MIDI beállítása Ableton / Logic alatt
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Szivárvány pulzusa
+UI.strings::Position	Pozíció
+UI.strings::No parameters available	Nincs elérhető paraméter
+UI.strings::PHOTO_LINES_MORE	Több vonal
+UI.strings::Plasma Glow	Plazmaragyogás
+UI.strings::Visuals	Vizuálok
+UI.strings::LIVE VIDEO	Élő videó
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Mélységvizuálokat támogat
+UI.strings::Synth Tiles	Synth-csempék
+UI.strings::Not Now	Most nem
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Olvadt arany pulzusa
+UI.strings::USB MIDI Device	USB MIDI-eszköz
+UI.strings::Audio • Total	Hang • Összes
+UI.strings::No active visual	Nincs aktív vizuál
+UI.strings::Switching camera	Kameraváltás
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Tükröző króm tűnik elő, ahogy egy lágy hullám áthalad az egyes mélységrétegeken.
+UI.strings::Background Image	Háttérkép
+UI.strings::Neon Pulse	Neonpulzus
+UI.strings::Wireless MIDI	Vezeték nélküli MIDI
+UI.strings::Try again	Próbáld újra
+UI.strings::Taking photo	Fotó készítése
+UI.strings::Split Canvas	Vászon felosztása
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	A kivágásod
+UI.strings::Professional Install	Professzionális telepítés
+UI.strings::Enable this iPhone in the Directory list	Engedélyezd ezt az iPhone-t a Címtár listában
+UI.strings::Pause All Visuals	Összes vizuál szüneteltetése
+UI.strings::Customize	Testreszabás
+UI.strings::Close Sketch	Rajz bezárása
+UI.strings::Dual Wide	Duál nagylátószögű kamera
+UI.strings::Network Session 1	1. hálózati munkamenet
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Biolumineszcencia
+UI.strings::4 tags found	4 jelölő megtalálva
+UI.strings::Neon Aurora	Neon sarki fény
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Minden színfolt a saját ritmusában, lassan vált árnyalatot.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Szivárvány pulzusa (eredeti)
+UI.strings::Sine Warp	Szinuszos torzítás
+UI.strings::Videos	Videók
+UI.strings::UI_SELECT_ALL	Összes kijelölése
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Élénk neonszalagok kanyarognak a lefényképezett felület körül.
+UI.strings::PHOTO_LINE_VISUALS	Fotóvonalak
+UI.strings::Watch · 2 min	Megnézem · 2 perc
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Szőtt fényszálak mozdulnak el eltérő sebességgel a mélységfelületen.
+UI.strings::No Source	Nincs forrás
+UI.strings::Start	Indítás
+UI.strings::Turn on Bluetooth for this device	Kapcsold be az eszköz Bluetooth-funkcióját
+UI.strings::Menu	Menü
+UI.strings::Crop	Körbevágás
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Lágy sarkifény-füst pulzál végig a fotó mélységén.
+UI.strings::Visual	Látványelem
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Élő paletta
+UI.strings::Synthwave Neon Sun Bands	Synthwave csíkos neonnap
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Adathiba
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Tartomány: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Interferencia pulzusa (eredeti)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Vonalérzékenység
+UI.strings::Channel %d	%d. csatorna
+UI.strings::BuiltInTripleCamera	Tripla kamera
+UI.strings::Ready. Looking for 4 tags.	Kész. 4 jelölő keresése.
+UI.strings::Tap to enable microphone	Koppints a mikrofon bekapcsolásához
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Fényből húzott tollvonások követik az ecsetkezelést, és újrarajzolják a képet.
+UI.strings::Audio Reactive	Hangreaktív
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Jég pulzusa
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Világító pásztázás halad a távoli felületektől a közeliek felé.
+UI.strings::Time to settle from the top down to the sustain level.	Ennyi idő alatt süllyed a csúcsról a kitartási szintre.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Mélység
+UI.strings::UI_PAIR	Párosítás
+UI.strings::Hand	Kéz
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Minden körvonal zümmögő, villódzó neoncsővé válik.
+UI.strings::Pixel	Pixel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Vonalak
+UI.strings::Searching for main device...	Fő eszköz keresése…
+UI.strings::UI_RENAME	Átnevezés
+UI.strings::Icon	Ikon
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Kapcsold be az 1. hálózati munkamenetet a Macen, és csatlakoztasd ehhez az iPhone-hoz.
+UI.strings::Parameter	Paraméter
+UI.strings::VJ Loops	VJ-hurkok
+UI.strings::Music & DAWs	Zene és DAW-k
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Elektromos vihar
+UI.strings::Waveform	Hullámforma
+UI.strings::FASTEST SETUP	Gyors beállítás
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Pálya pulzusa
+UI.strings::Large	Nagy
+UI.strings::Connect your DAW	DAW csatlakoztatása
+UI.strings::DEPTH_RETRY_GUIDE	Próbáld újra, vagy készíts új fotót.
+UI.strings::Distance	Távolság
+UI.strings::Loading HomeKit bulbs...	HomeKit-izzók betöltése...
+UI.strings::Contours	Kontúrok
+UI.strings::Release	Elengedés
+UI.strings::Search for Remote Video	Távoli videó keresése
+UI.strings::Body tracking test	Testkövetés tesztelése
+UI.strings::Effects	Effektek
+UI.strings::Live Video	Élő videó
+UI.strings::Connect input	Bemenet csatlakoztatása
+UI.strings::Back	Vissza
+UI.strings::PHOTO_LINES_NONE_FOUND	Nem található vonal. Húzd a csúszkát a „Több vonal” felé.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Esőcseppek gyöngyöznek és csorognak le az üvegen, megtörve a mögötte lévő színeket.
+UI.strings::Abstract Shape Rift	Absztrakt formarepedés
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	A festék a saját ecsetvonásai mentén áramlik.
+UI.strings::Use as Remote Video	Használat távoli videóforrásként
+UI.strings::Color Explosion	Színrobbanás
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Izzó karakterek oszlopai hullanak alá a felület domborzatán.
+UI.strings::Secondary Color	Másodlagos szín
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Csillámló, medencét idéző fény áramlik végig a tárgyad mélységén.
+UI.strings::Levels Squares	Réteges négyzetek
+UI.strings::Bands	Sávok
+UI.strings::Neon Polys	Neonsokszögek
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Csippentéssel vagy dupla koppintással nagyíthatod a széleket. A sakktábla az átlátszó részeket jelzi.
+UI.strings::Circle Sequence Static	Statikus körsorozat
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Izzó szintvonalak vándorolnak az azonos mélységű felületeken.
+UI.strings::Welcome to Lazy Lighting	Üdvözöl a Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Absztrakt felhőalagút
+UI.strings::Wireless Cast	Vezeték nélküli közvetítés
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Duál kamera
+UI.strings::DEPTH_CROP_RECTANGLE	Téglalap
+UI.strings::Square	Négyszögjel
+UI.strings::Torch	Zseblámpa
+UI.strings::Camera output unavailable	A kamerakimenet nem érhető el
+UI.strings::Hardware input	Hardverbemenet
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Olvadt arany
+UI.strings::Audio • Mid	Hang • Közepek
+UI.strings::Audio Input	Hangbemenet
+UI.strings::Close	Bezárás
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	A kivágás üres. Csökkentsd a küszöböt, bővítsd a szegélyt, vagy állítsd vissza a módosításokat.
+UI.strings::Decay	Lecsengés
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Mélység mód
+UI.strings::Connect Parameter	Paraméter hozzárendelése
+UI.strings::Return Home	Vissza a főoldalra
+UI.strings::Map	Leképezés
+UI.strings::Take a Picture	Fényképezés
+UI.strings::Face	Arc
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Telekamera
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Színárnyalat-ciklus
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Színes üvegrétegek válnak szét, és mozgás közben megtörik a fényt.
+UI.strings::Press a key on your MIDI device…	Nyomj le egy MIDI-billentyűt…
+UI.strings::Tunnel	Alagút
+UI.strings::Oil Flow	Olajáramlás
+UI.strings::Flow	Áramlás
+UI.strings::Audio • Bass	Hang • Basszus
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Megjeleníti a maszk és kivágás vezérlőit az Illesztés lapon.
+UI.strings::Size	Méret
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Ecsetfolyam
+UI.strings::DEPTH_NEXT	Tovább · Alakzat hozzáadása
+UI.strings::Kaleido 2	Kaleidoszkóp 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Folyékony króm
+UI.strings::Controls	Vezérlők
+UI.strings::Reactive	Reaktív
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Irizáló gyöngy
+UI.strings::Select a bulb, then adjust the controls.	Válassz izzót, majd állítsd be a vezérlőket.
+UI.strings::Tap	Tempó ütése
+UI.strings::Neon Smoke	Neonfüst
+UI.strings::Onion Skin	Képkockák áttűnése
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Otthoni tárgyak
+UI.strings::Draw your own flowing visuals	Rajzolj saját áramló látványt
+UI.strings::Box Ray	Kockasugarak
+UI.strings::Fairy Lights	Fényfüzér
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Normál vizuálokat és videókat támogat
+UI.strings::Glow	Ragyogás
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDI-billentyűzetek, dobpadok, interfészek és hardveres vezérlők.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	A projektedet automatikusan mentjük.
+UI.strings::Tap a lighting control and move a knob or key	Koppints egy fényvezérlőre, majd forgass el egy gombot vagy nyomj le egy billentyűt
+UI.strings::Max	Max.
+UI.strings::FX	Effektek
+UI.strings::Export	Exportálás
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Videó küldése ide: %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Villámvonalak
+UI.strings::Save Failed	Sikertelen mentés
+UI.strings::TRACKING VALUE	Követési érték
+UI.strings::Liquid Bubbles	Folyékony buborékok
+UI.strings::Look	Megjelenés
+UI.strings::How do you plan to use Lazy Lighting?	Mire használnád a Lazy Lightingot?
+UI.strings::Saw	Fűrészjel
+UI.strings::Dist	Táv.
+UI.strings::Triple Camera	Tripla kamera
+UI.strings::iPhone Microphone	iPhone-mikrofon
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Tesztprojekt – A módosítások nem mentődnek
+UI.strings::Preview	Előnézet
+UI.strings::Purchase Failed	Sikertelen vásárlás
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Fényfutók
+UI.strings::DEPTH_CUTOUT_GUIDE	Használd ezt a kivágást a mélység kiszámításához.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Lángok csapnak fel és lobognak minden körvonalról.
+UI.strings::Opacity	Fedettség
+UI.strings::DEPTH_EDIT_CROP	Vágás szerkesztése
+UI.strings::Show Watermark	Vízjel mutatása
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Hozzáadás
+UI.strings::VHS Tape Contour	VHS-szalagkontúrok
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Lávafolyam
+UI.strings::Abstract Pulse Core	Absztrakt pulzáló mag
+UI.strings::Envelope	Burkológörbe
+UI.strings::Add visuals on the play screen first	Először adj hozzá látványelemeket a lejátszás képernyőjén
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Türkiz pásztázó vonalak és izzó élek rajzolják ki a felület domborzatát.
+UI.strings::Image	Kép
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Az alakzat mélység szerint elhelyezett pontokká válik, amelyek forognak a térben.
+UI.strings::ADJUSTMENT	Beállítás
+UI.strings::UI_SHAPE	Alakzat
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Egy vándorló határvonal váltogatja a mélységlépcsők színeit.
+UI.strings::Hobby	Hobbi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Interferencia pulzusa
+UI.strings::Display visual on creation	Látványelemek azonnali megjelenítése
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Íves pásztázó frontok keringenek a rögzített mélységvonalak felett.
+UI.strings::RECOMMENDED FOR LIVE SETS	Élő műsorokhoz ajánlott
+UI.strings::Pixel Rainbow Spiral	Pixelszivárvány-spirál
+UI.strings::Body Tracking	Testkövetés
+UI.strings::Import	Importálás
+UI.strings::Move a knob or key to test incoming MIDI	Forgass el egy gombot vagy nyomj le egy billentyűt a MIDI-bemenet teszteléséhez
+UI.strings::Capturing without tags	Rögzítés jelölők nélkül
+UI.strings::Fires each time the volume rises past the line below.	Minden alkalommal elindul, amikor a hangerő az alábbi vonal fölé emelkedik.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Fényképezz le egy tárgyat vagy festményt.
+UI.strings::Secondary	Másodlagos szín
+UI.strings::Checkerboard	Sakktábla
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Parázs pulzusa (eredeti)
+UI.strings::Wireless Controller	Vezeték nélküli vezérlő
+UI.strings::Connect	Csatlakozás
+UI.strings::BuiltInDualWideCamera	Duál nagylátószögű kamera
+UI.strings::Restore Defaults?	Visszaállítod az alapértékeket?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Szentjánosbogarak bolyonganak, villognak, és a vonalakra telepednek.
+UI.strings::Indicators	Jelzések
+UI.strings::Abstract	Absztrakt
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Szintvonalak
+UI.strings::Frame Options	Képkocka beállításai
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Folyékony króm pulzusa
+UI.strings::Pattern	Minta
+UI.strings::DEPTH_VISUALS	Mélységvizuálok
+UI.strings::Camera unavailable	A kamera nem érhető el
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Minden alkalommal elindul, amikor a %@ sáv az alábbi vonal fölé emelkedik.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	A fény a legsötétebb árnyalatoktól a legvilágosabb fényekig emelkedik.
+UI.strings::Mode	Mód
+UI.strings::UI_DUPLICATE	Másolat készítése
+UI.strings::UI_EDIT	Szerkesztés
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Még nincs kézhez kapcsolt paraméter
+UI.strings::Not sure yet	Még nem tudom
+UI.strings::Oscillator	Oszcillátor
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Állítsd párosítási módba a vezérlőt, és csatlakoztasd Bluetooth MIDI-vel.
+UI.strings::DEPTH_CALCULATING	Mélység kiszámítása…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Kibomló vázlat
+UI.strings::Connect audio input	Hangbemenet csatlakoztatása
+UI.strings::PHOTO_SHAPE_TAG_LINES	Vonalkövetés
+UI.strings::Surface Pull	Felületi feszültség
+UI.strings::Trigger Point	Indítási pont
+UI.strings::Open Bluetooth MIDI and pair your controller	Nyisd meg a Bluetooth MIDI-t, és párosítsd a vezérlőt
+UI.strings::Dynamics	Dinamika
+UI.strings::Use	Használat
+UI.strings::Cancel	Mégse
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Vonalvizuálokat támogat
+UI.strings::VJ Loop %@	VJ-hurok %@
+UI.strings::Channel	Csatorna
+UI.strings::Connect wired MIDI	Vezetékes MIDI csatlakoztatása
+UI.strings::Outdoor mapping	Kültéri felületekre
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Objektumok
+UI.strings::Thickness	Vastagság
+UI.strings::Smart Select	Intelligens kijelölés
+UI.strings::Sustain	Kitartás
+UI.strings::DEPTH_SOURCE_SUBJECT	Téma
+UI.strings::Audio Sync	Hangszinkron
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Lágyan árnyalt mélységteraszok izzanak fel, ahogy a fény átsuhan rajtuk.
+UI.strings::Export Failed	Sikertelen exportálás
+UI.strings::Tracking	Követés
+UI.strings::Sync to BPM	Szinkronizálás BPM-hez
+UI.strings::Select your first visual	Válaszd ki az első látványelemet
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Repedés pulzusa
+UI.strings::Continue	Folytatás
+UI.strings::Something else	Valami más
+UI.strings::Use the device mic for room audio and ambient sound.	Használd az eszköz mikrofonját a helyiség hangjaihoz és a környezeti hangokhoz.
+UI.strings::Parameters	Paraméterek
+UI.strings::Learn	Tanulás
+UI.strings::Manual & Modulators	Kézi vezérlés és modulátorok
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Parázs pulzusa
+UI.strings::Network MIDI	Hálózati MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Pálya pulzusa (eredeti)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Megszakadt a kapcsolat: %@. Keresés…
+UI.strings::Saturation	Telítettség
+UI.strings::New Preset	Új előbeállítás
+UI.strings::Save Drawing	Rajz mentése
+UI.strings::Bluetooth MIDI Controller	Bluetooth MIDI-vezérlő
+UI.strings::UI_SETTINGS	Beállítások
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	A vonalak vonásról vonásra megrajzolják magukat, majd elhalványulnak.
+UI.strings::New visuals appear immediately when created.	Az új látványelemek létrehozáskor azonnal megjelennek.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Sarki fény
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Kivágás
+UI.strings::Pixel Solar Flare	Pixelnapkitörés
+UI.strings::Let us know how we can improve Lazy Lighting.	Mondd el, hogyan javíthatunk a Lazy Lightingon.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Pislákoló csillagok lebegnek a mélység formálta csillagköd felett.
+UI.strings::Rainbow	Szivárvány
+UI.strings::Art gallery	Művészeti galéria
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Húzd a csúszkát, amíg meg nem jelennek a vonalak, amelyeket a fénynek követnie kell.
+UI.strings::Configure Modulation	Moduláció beállítása
+UI.strings::Fractal Ribbons	Fraktálszalagok
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Indíts jeleneteket és modulálj paramétereket vezérlővel, DAW-val vagy más eszközzel.
+UI.strings::Add Frame	Képkocka hozzáadása
+UI.strings::Motion	Mozgás
+UI.strings::What software have you used?	Milyen szoftvert használtál?
+UI.strings::Face Tracking	Arckövetés
+UI.strings::Mapping Style	Leképezés stílusa
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Ezen az eszközön nincs elérhető kamera. Válassz egy fotót, és próbáld ki ugyanazt a folyamatot.
+UI.strings::MIDI Learn	MIDI-tanulás
+UI.strings::Remote Video	Távoli videó
+UI.strings::CAMERA_BACK_NAME_FORMAT	Hátlapi • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Egy lézer söpör végig, és szikrázik minden vonalon, amit keresztez.
+UI.strings::New Sketch	Új rajz
+UI.strings::Device Display	Eszköz kijelzője
+UI.strings::Liquid Draw	Folyékony rajz
+UI.strings::Spectrum	Spektrum
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Mozgó tükröződések formálnak polírozott fémfelületet.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Esős üveg
+UI.strings::Animated procedural visuals	Eljárásalapú, animált látványelemek
+UI.strings::BuiltInDualCamera	Duál kamera
+UI.strings::Crop Clip	Klip körbevágása
+UI.strings::Tempo	Tempó
+UI.strings::Knob or fader	Forgatógomb vagy fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth MIDI-vezérlők és közeli vezeték nélküli eszközök.
+UI.strings::Glow Border	Fénylő szegély
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Csatlakoztasd a vezérlőt vagy MIDI-interfészt, és válaszd ki a MIDI-beállításokban.
+UI.strings::Psychedelic Petal Tunnel	Pszichedelikus sziromalagút
+UI.strings::Blobs	Foltok
+UI.strings::Disco Texture	Diszkótextúra
+UI.strings::No MIDI controller connected	Nincs csatlakoztatott MIDI-vezérlő
+UI.strings::Small	Kicsi

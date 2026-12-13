@@ -1,0 +1,208 @@
+{
+  "createdAt": "2026-10-21T12:00:00Z",
+  "lastMode": "mapping",
+  "mapping": {
+    "canvasRect": {
+      "h": 0.2813261408492664,
+      "w": 0.4989945417983338,
+      "x": 0.2505240086394927,
+      "y": 0.3593582091140263
+    },
+    "warpViews": [
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.502817,
+            "y": 0.381864
+          },
+          {
+            "x": 0.572245,
+            "y": 0.399144
+          },
+          {
+            "x": 0.499555,
+            "y": 0.417825
+          },
+          {
+            "x": 0.427798,
+            "y": 0.39821
+          }
+        ],
+        "warpID": "61501377-1AC1-55CB-927F-C2DC5B9BF066"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.427798,
+            "y": 0.39821
+          },
+          {
+            "x": 0.499555,
+            "y": 0.417825
+          },
+          {
+            "x": 0.499089,
+            "y": 0.525241
+          },
+          {
+            "x": 0.431059,
+            "y": 0.494417
+          }
+        ],
+        "warpID": "7B4DE1B0-9270-52F0-A254-99074B5C9D6D"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.499555,
+            "y": 0.417825
+          },
+          {
+            "x": 0.572245,
+            "y": 0.399144
+          },
+          {
+            "x": 0.566653,
+            "y": 0.494884
+          },
+          {
+            "x": 0.499089,
+            "y": 0.525241
+          }
+        ],
+        "warpID": "3EDB3F51-DC22-5104-A522-24FBBE6CBE2F"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.431059,
+            "y": 0.494417
+          },
+          {
+            "x": 0.499089,
+            "y": 0.525241
+          },
+          {
+            "x": 0.498623,
+            "y": 0.618178
+          },
+          {
+            "x": 0.435719,
+            "y": 0.578481
+          }
+        ],
+        "warpID": "389465A7-F859-599F-89E1-40FB7C519359"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.499089,
+            "y": 0.525241
+          },
+          {
+            "x": 0.566653,
+            "y": 0.494884
+          },
+          {
+            "x": 0.562926,
+            "y": 0.578014
+          },
+          {
+            "x": 0.498623,
+            "y": 0.618178
+          }
+        ],
+        "warpID": "D33B974A-0F5C-57DD-BCB3-6EB2BECEBA4C"
+      }
+    ]
+  },
+  "name": "Gift Tower",
+  "play": {
+    "activeSlotIndex": 1,
+    "slots": [
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.5625,
+          "x": 0.21875,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-illustrated-pattern-forest-down-12s-16x91"
+        },
+        "isBankActive": false,
+        "maskInverse": false,
+        "maskWarpIDs": [],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "389465A7-F859-599F-89E1-40FB7C519359",
+          "D33B974A-0F5C-57DD-BCB3-6EB2BECEBA4C"
+        ],
+        "slotID": "102EC736-8816-5977-9A4A-3635FCF8060E",
+        "videoCropUsesFittedCanvasCoordinates": true
+      },
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.5625,
+          "x": 0.21875,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-illustrated-pattern-forest-down-12s-16x91"
+        },
+        "isBankActive": false,
+        "maskInverse": false,
+        "maskWarpIDs": [],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "61501377-1AC1-55CB-927F-C2DC5B9BF066",
+          "7B4DE1B0-9270-52F0-A254-99074B5C9D6D",
+          "3EDB3F51-DC22-5104-A522-24FBBE6CBE2F"
+        ],
+        "slotID": "0F6BB6ED-0C4D-52E2-8E04-C06B28F74A65",
+        "videoCropUsesFittedCanvasCoordinates": true
+      }
+    ]
+  },
+  "updatedAt": "2026-10-21T12:00:00Z"
+}

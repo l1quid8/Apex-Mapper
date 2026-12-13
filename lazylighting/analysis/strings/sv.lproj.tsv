@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Återställt
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Kunde inte återställa
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Dina köp har återställts.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Tack
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Ditt köp kunde inte slutföras. Försök igen.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Din feedback kunde inte skickas. Kontrollera internetanslutningen och försök igen.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Feedback skickades inte
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Din feedback har skickats.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Köpet misslyckades
+Alert.strings::ALERT_NETWORK_TITLE	Ingen anslutning
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Dina köp kunde inte återställas. Försök igen.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Kontrollera nätverksanslutningen och försök igen.
+Audio.strings::AUDIO_ROTATION	Rotation
+Audio.strings::GENERATOR_INFO_TRIGGER	Vad som sätter i gång generatorn. Med Ljud utlöses den varje gång det valda bandet – eller den totala nivån, för Volym – stiger över linjen på mätaren; dra reglaget för att ställa in var linjen ligger. Med MIDI utlöses den av en not: vilken not som helst, eller en som du väljer eller lär in genom att trycka på en tangent på kontrollern. Den här triggern är generatorns egen och använder inte inställningarna på skärmen Ljudsynkronisering.
+Audio.strings::AUDIO_MIN	Min
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Sparat: kan. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Kan. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Varje trigger spelar upp hela formen från början till slut, hur kort slaget eller tangenttrycket än är. Det naturliga valet för beats.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Gör den här enheten synlig via Bluetooth så att andra enheter i närheten kan hitta den.
+Audio.strings::AUDIO_BASS	Bas
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Bank %@ ingångar
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Bank %@ parametrar
+Audio.strings::AUDIO_MIDI_LEARN	MIDI-inlärning
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Not %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Ett bands inställningar ligger hopfällda under en enda rad, Inställningar, som visar Auto så länge alla använder bandets inbyggda värden. Tryck på raden för att öppna dem. Varje inställning visar sitt aktuella värde med en Auto-knapp bredvid – tryck på knappen (eller raden) för att ta över inställningen, så fälls reglaget ut, och tryck på knappen igen för att lämna tillbaka den. Raden visar Anpassad så fort någon inställning är din egen. För Gate fortsätter Auto dessutom att lyssna på musiken och placerar Gate-punkten mellan bandets grundnivå och dess toppar, så att bandet fortsätter att utlösas i takt när låten ändras, medan punkten ligger still under partier utan beat.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Not: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Spårning %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Hur lång tid det tar för bandet att nå toppen när det utlöses. Kort ger ett skarpt slag i takt, längre glider in mjukt.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Delning %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Frekv. %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Not %ld
+Audio.strings::AUDIO_DISTANCE	Avstånd
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Hur mycket bandet håller sig uppe mellan slagen. Det följer bandets egen nivå: en jämn basgång håller visualiseringen en bit upp medan bastrumman fortfarande slår till 100 ovanpå, och ett parti utan bas låter den falla till noll. Vid 0 består bandet bara av slag.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Varje bands mittfrekvens är handtaget under bandets linje i spektrumet – dra det i sidled för att flytta bandet. Bas, Mellanregister och Diskant har var sitt frekvensområde.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Reglage %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth-MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Hur lång tid det tar för bandet att falla tillbaka efter ett slag. Kort blir slagkraftigt, längre klingar ut.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Förstärker mikrofonsignalen. Hela spektrumet växer och krymper med den, medan Gate-punkterna står still. Med Auto på (standard) följer förstärkningen musiken av sig själv: den drar snabbt ner när det blir högt, kryper långsamt upp när det är tyst och kryper aldrig upp i total tystnad. Tryck på Auto för att slå av automatiken och ställa in förstärkningen för hand – höj den om staplarna knappt rör sig, sänk den om allt ligger i taket.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Anslut en MIDI-kontroller via USB och använd den direkt, utan inställningar.
+Audio.strings::AUDIO_MAX	Max
+Audio.strings::AUDIO_CLEAR	Rensa
+Audio.strings::GENERATOR_INFO_GATE	Formen följer triggern: den stiger, sjunker till sustainnivån och ligger kvar där så länge ljudet är över linjen eller tangenten hålls nere, och släpper sedan när det tar slut.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Gör MIDI-enheten synlig
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Sök efter tillgängliga enheter i ditt lokala MIDI-nätverk.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Spelar upp en fast form på parametern varje gång den utlöses, i stället för att följa ljudnivån direkt. Varje parameter har sin egen generator, så en långsam svällning på en parameter kan samsas med en snabb snärt på en annan.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Guidad tilldelning — Bank %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Hur mycket ljudstyrkan i varje slag påverkar bandets topp. Vid 0 går varje slag hela vägen till 100. Höj värdet så följer toppen slaget: ett slag som är lika starkt som bandets senaste slag landar strax under 100, ett mycket starkare – en accent eller de första bastrumslagen i en drop – når 100, och svagare slag stannar lägre. Bandet lär om vad som räknas som starkt under några slag, så i ett lugnare parti stiger topparna tillbaka efter en stund.
+Audio.strings::AUDIO_LEARN_HELP	Använd inlärning eller ange kanal och CC manuellt.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Rör reglaget för ingång %ld
+Audio.strings::AUDIO_SETUP_MIDI	Ställ in MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Tiden från triggern till formens topp.
+Audio.strings::GENERATOR_INFO_RELEASE	Tid det tar att falla tillbaka till noll när triggern slutar. Gäller bara Gate.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Ingång %ld
+Audio.strings::AUDIO_MIDDLE	Mellanregister
+Audio.strings::AUDIO_VERTICAL	Lodrätt
+Audio.strings::AUDIO_TREBLE	Diskant
+Audio.strings::GENERATOR_INFO_SUSTAIN	Nivån som formen håller medan triggern fortfarande är aktiv. Gäller bara Gate.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Kan. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Rör reglaget för parameter %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Ljud • %@
+Audio.strings::AUDIO_HAND_TRACKING	Handspårning
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Not %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Sparat: kan. %ld • not %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Bandets triggernivå – punkten på bandets linje. När bandets signal stiger över punkten går bandet till 100, och när den sjunker under går det tillbaka till 0. Punkten fylls i så länge bandet är utlöst.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Tid det tar att sjunka från toppen ned till sustainnivån. I One Shot finns ingen sustain, så det är tiden det tar att falla hela vägen tillbaka till noll.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Kan. %ld • Not %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Intervall
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Kan. %ld Not %ld
+Audio.strings::AUDIO_TOTAL	Totalt
+Audio.strings::AUDIO_AUDIO	Ljud
+Audio.strings::AUDIO_ENABLE_MIC	Aktivera mikrofon
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Hitta MIDI-enhet
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Band %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Väntar på signal… rör ett vred eller en fader
+Home.strings::HOME_ADVENT_REMINDER_BODY	Öppna den för att låsa upp dagens julvisual. Den får du behålla.
+Home.strings::HOME_SORT_ALPHABETICAL	Alfabetisk
+Home.strings::HOME_CATEGORY_ALL	Utvalda
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Du kan öppna dagens present!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Upptäckt: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Ange TV:ns IP-adress som visas under ”Manual Connection”.
+Home.strings::HOME_NEW_MAPPING	Nytt projekt
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Bär i linjer
+Home.strings::HOME_CONNECT_WIRED	Kabel
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Det här projektet kan inte återställas.
+Home.strings::HOME_IDEA_COZY_CABIN	Mysig stuga
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	För AirPlay: öppna Kontrollcenter, tryck på Skärmdubblering och sedan på Avbryt dubblering. För kabelanslutning kopplar du ur adaptern.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Retroresa
+Home.strings::HOME_STEP_ONE	Steg 1
+Home.strings::CAST_STARTED_MESSAGE	Strömmar nu till Lazy Lighting Link-appen på din projektor.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Frostiga klockor
+Home.strings::HOME_FULL_DOCUMENTATION	Fullständig dokumentation
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Uppmätta bildrutor per shader efter uppvärmning: %d vid %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Skaffa Lazy Lighting Pro och öppna alla presenter direkt
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Presenter du låser upp är gratis till och med %@, eller för alltid med Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Öppnas om %@
+Home.strings::HOME_TEMPLATES	Börja med en mall
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Ange den fyrsiffriga PIN-koden som visas på TV:n.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Midnattsmönster
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Strömma projektorns utdata till Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Sparade sessioner
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Pumpaglöd
+Home.strings::HOME_ADVENT_REMINDERS	Presentpåminnelser
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Få en notis om dagens present
+Home.strings::HOME_THIS_SESSION	Den här sessionen
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Max %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Skapa mappning
+Home.strings::HOME_FREE_SLOT_REPLACE	Starta nytt projekt
+Home.strings::HOME_PROJECTS	Projekt
+Home.strings::HOME_SECTION_PROJECTOR	Projektor
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Ansluten
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Klart • Shaders: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Spökfönster
+Home.strings::HOME_PROJECT_BADGE	Former: %d · Effekter: %d
+Home.strings::HOME_OPEN_WARNING	Ändringarna i din nuvarande mappning sparas inte. Fortsätta?
+Home.strings::HOME_PROJECTOR_OUTPUT	Utgång
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Öppna ”%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	Högtider
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Tröja med vinkande snögubbe
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Jag har ingen projektor
+Home.strings::EXTERNAL_DISPLAY_TITLE	Extern skärm
+Home.strings::HOME_RENAME_TAKEN	Det finns redan ett projekt med det namnet.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Nytt projekt
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Kommer snart
+Home.strings::HOME_FREE_SLOT_GET_PRO	Skaffa Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Vill du verkligen skriva över den här sparade filen?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Skog i linjer
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Gratiskonton har ett projekt. Om du startar ett nytt raderas ”%@” för gott.
+Home.strings::HOME_GALLERY_COMING_SOON	Kommer snart
+Home.strings::HOME_SHADER_AUDIT_TITLE	Shaderanalys
+Home.strings::HOME_CREATE_BLANK_PROJECT	Börja från noll
+Home.strings::HOME_START_NEW_MAPPING	Nytt tomt projekt
+Home.strings::HOME_TEMPLATE_CUBE	Kub
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Inga resultat än
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU-väntetid
+Home.strings::HOME_ADVENT_REVEAL_DONE	Klart
+Home.strings::HOME_FREE_SLOT_GO_PRO	Obegränsade projekt
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Analyserar %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Paket med granris
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Slå på notiser
+Home.strings::HOME_FREE_SLOT_START_TITLE	Starta nytt projekt?
+Home.strings::HOME_LOAD_PROJECT	Läs in projekt
+Home.strings::HOME_ADVENT_INTRO_TITLE	Lås upp en gratis julvisual varje dag!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Nordisk Fair Isle-tröja
+Home.strings::HOME_IDEA_FREE	GRATIS
+Home.strings::HOME_IDEA_USE	Använd
+Home.strings::HOME_RESTORE_SESSION	Återställ föregående session
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Dag %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Rytmkub
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projektor ansluten
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Evenemanget slutar om %@
+Home.strings::HOME_CONNECT_PROJECTOR	Anslut din projektor
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Snitt %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Inte nu
+Home.strings::HOME_QUICK_START_GUIDE	Snabbstartsguide
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Din sista adventspresent väntar. Öppna den för att låsa upp dagens julvisual.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld dagar med presenter
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Nästa present om
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link eller AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Gratiskonton har ett projekt. Om du startar ett nytt flyttas ”%@” till papperskorgen.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Bäst kvalitet, stabilt och utan fördröjning
+Home.strings::HOME_CATEGORY_CUTE	Gulligt
+Home.strings::HOME_PROJECTOR_LAG_TIP	Om du märker fördröjning kan du prova en kabelanslutning i stället.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Baspulsvägg
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Tröja med pingvinfest
+Home.strings::HOME_CONNECT_WIRELESS	Trådlöst
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Bubbelfest
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Ho ho ho-tröja
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Din adventspresent är här 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Anslutning
+Home.strings::HOME_DUPLICATE	Duplicera
+Home.strings::HOME_PROJECT_NAME_BASE	Projekt
+Home.strings::HOME_IDEA_NEON_HORIZON	Neonhorisont
+Home.strings::HOME_RENAME_TITLE	Byt namn på projekt
+Home.strings::HOME_ADVENT_OPEN	Öppna
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Alla presenter upplåsta!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Mät renderingstiden för varje shader
+Home.strings::HOME_FILTER_ALL	Alla
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Salviagröna klockor & träd
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Tranbärsklappar
+Home.strings::HOME_SAVE_PROJECT	Spara projekt
+Home.strings::HOME_AUTOSAVED	Sparat automatiskt
+Home.strings::HOME_ADVENT_OPEN_ALL	Öppna alla
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Snögubbsmönster
+Home.strings::HOME_CONTINUE	Fortsätt
+Home.strings::HOME_IDEAS_ZONE	Börja med en idé
+Home.strings::HOME_SAVED_PROJECTS	Sparade projekt
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Pepparmintsmönster
+Home.strings::SHADER_AUDIT_FAILED_ROW	Misslyckades
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projektor inte ansluten
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Gratisversionen är begränsad till ett aktivt projekt.\n”%@” raderas.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Visual upplåst!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Sparat automatiskt · %@
+Home.strings::HOME_TAB_IDEAS	Idéer
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Tomtens släde
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Dra det lösa hörnet på plats.
+Home.strings::HOME_SECTION_DESIGNS	Design
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Pastellflöde
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Gran i linjer
+Home.strings::HOME_SECTION_GET_STARTED	Kom igång
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	God jul! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Tryck på presenten för att öppna den
+Home.strings::HOME_SORT_LAST_EDITED	Senast redigerad
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Koppla från Lazy Lighting Link eller AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld visualiseringar upplåsta!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Spiralträd av ljus
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Datum skapat
+Home.strings::CAST_STARTED_TITLE	Anslutningen lyckades
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Mappning
+Home.strings::HOME_END_CONNECTION	Koppla från
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Tröja med lysande granar
+Home.strings::HOME_MY_PROJECTS	Mina projekt
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Färdiga projekt kommer i en framtida uppdatering. Det här är en förhandsvisning.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Fönsterljus
+Home.strings::HOME_WIRELESS_CONNECTION	Trådlös anslutning
+Home.strings::CAST_STOPPED_TITLE	Trådlös sändning stoppad
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Granmönster
+Home.strings::HOME_ADVENT_CARD_TODAY	Dagens present väntar på att öppnas
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Inte ansluten
+Home.strings::HOME_LAST_SESSION	Senaste sessionen
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Trädmönster
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Midnatt i linjer
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Stilla snöfall
+Home.strings::CAST_FAILED_TITLE	Trådlös sändning misslyckades
+Home.strings::HOME_TEMPLATE_CIRCLE	Cirkel
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Pepparkaksparad
+Home.strings::HOME_TEMPLATE_SQUARE	Kvadrat
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Rundtur
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Paketmönster
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Mätningar: %d • Tidsmätning: %@
+Home.strings::HOME_GALLERY	Lazy Lighting-galleri
+Home.strings::HOME_DESIGNS_EMPTY	Ditt senaste projekt visas här.
+Home.strings::HOME_FREE_SLOT_TITLE	Ersätta ditt projekt?
+Home.strings::HOME_RESUME	Återuppta
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Tröja med polkagrisallé
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Presenter du låser upp är gratis till och med %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Anslut trådlöst
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Polkagrisränder
+Home.strings::HOME_PRESET_LOAD_FAILED	Det gick inte att läsa in den här mallen
+Home.strings::HOME_ADVENT_INTRO_OK	Uppfattat
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting använder HomeKit för att styra färg och ljusstyrka på den valda smartlampan.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting använder kameran för att identifiera former, visa live-kameravisuals, spåra rörelse och skanna parkopplingskoder.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting använder ditt lokala nätverk för att skicka video mellan dina enheter och din tv-mottagare.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Använder Bluetooth för att ansluta till MIDI-enheter
+InfoPlist.strings::NSUserTrackingUsageDescription	Vi använder spårning för att ta reda på hur användare hittade vår app
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting sparar exporterade bilder och videor i ditt bildbibliotek.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting använder mikrofonen så att dina visualiseringar kan reagera på musik och ljud.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Anslut en projektor eller extern skärm innan du startar AprilTag-spårning.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Välj en form att redigera
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Huvudmotivet hittades. Tryck på Klar eller byt till Former för manuella konturer.
+Mapping.strings::MAPPING_SHAPE_BOX	Låda
+Mapping.strings::MAPPING_DUPLICATE	Duplicera
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Cirkel
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Mappingbakgrund
+Mapping.strings::MAPPING_SHAPE_SQUARE	Fyrkant
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Spara i Bilder
+Mapping.strings::MAPPING_RESET	Nollställ
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Du kan inte böja en form med flera punkter. Nollställ formen till en fyrhörning för att fortsätta.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Bild
+Mapping.strings::Allow camera access to detect shapes with the camera.	Ge åtkomst till kameran för att identifiera former.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normal
+Mapping.strings::MAPPING_HIDE	Dölj
+Mapping.strings::MAPPING_SHAPE_CUBE	Kub
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Med de här inställningarna finns inget djupområde kvar. Minska indraget eller justera gränserna.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Lägg till ett andra ankare
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Tydlig
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Välj en bildkälla.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Välj ett foto. Identifierade rektanglar får en svart kontur.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Söker huvudmotiv...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Lodrätt vänster
+Mapping.strings::MAPPING_TAB	Mapping
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Detalj
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Fel vid rektangelidentifiering: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Det gick inte att exportera mallen
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Rita en större kontur
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Låst
+Mapping.strings::MAPPING_CONTOUR_MODE	Läge
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Rita en sammanhängande kontur
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Lodrätt höger
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Ingen bild att klistra in
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Höger
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Ren
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Fokus
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Tryck på en form
+Mapping.strings::Import from Photos	Importera från Bilder
+Mapping.strings::MAPPING_TUT_4_BODY	Koppla ljud, MIDI och rörelse till valfri parameter så att ljuset följer takten.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Extrahera
+Mapping.strings::MAPPING_CURVE	Kurva
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision-friläggning
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Opacitet
+Mapping.strings::Allow camera access for April Tag Tracking.	Ge åtkomst till kameran för att använda AprilTag-spårning.
+Mapping.strings::Camera	Kamera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Spegelvänd vågrätt
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Försök spara eller dela mallen igen.
+Mapping.strings::MAPPING_WIDTH	Bredd
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Nollställ till polygon
+Mapping.strings::MAPPING_SPHERE	Klot
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Gå till Uppspelning när du är klar med mapping för att lägga till visuellt innehåll.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normal
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Analyserar bild…
+Mapping.strings::MAPPING_NEW_SHAPE	Ny form
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Fästning aktiverad
+Mapping.strings::Mini-map Thumbnails	Miniatyrer i minikarta
+Mapping.strings::MAPPING_EDIT	Redigera
+Mapping.strings::MAPPING_RADIUS	Rundad
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Nollställ till polygon?
+Mapping.strings::MAPPING_DEPTH	Djup
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Hittade former: %1$d. Välj med knapparna och tryck på Klar.
+Mapping.strings::MAPPING_HEIGHT	Höjd
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Genomskinlig PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Liten
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Radera vald form
+Mapping.strings::MAPPING_FLIP	Spegelvänd
+Mapping.strings::MAPPING_CUBE_SIZE	Storlek
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Ge åtkomst till bildbiblioteket i Inställningar för att spara mallen. Du kan även exportera den via Dela.
+Mapping.strings::MAPPING_BEND_COACH	Tryck på en formkant för att lägga till en böjning
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Justera
+Mapping.strings::MAPPING_EDGE_HANDLES	Kanthandtag
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Kontur
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automatiskt
+Mapping.strings::MAPPING_DEPTH_CURVE	Djupkurva
+Mapping.strings::MAPPING_DEPTH_INSET	Kantindrag
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Ersätta mappingbakgrunden?
+Mapping.strings::MAPPING_CUBE_TITLE	3D-kub
+Mapping.strings::MAPPING_SNAP_CORNERS	Fäst hörn
+Mapping.strings::MAPPING_TUT_4_TITLE	Reagera på musik
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Du kan inte lägga till punkter på en böjd form. Nollställ formen till en fyrhörning för att fortsätta.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Välj en annan form
+Mapping.strings::MAPPING_ANCHOR_COUNT	Ankare: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Lägg till bilder och effekter
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Analysera igen
+Mapping.strings::April Tag Tracking	AprilTag-spårning
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Skapa en referensbild för att justera projektionen.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Vågrätt
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Hörnpunktsstorlek
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Valda: %d. Tryck för att lägga till fler.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Det gick inte att skapa huvudmotivets mask.
+Mapping.strings::MAPPING_TUT_2_TITLE	Skapa och anpassa former
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Visa kant
+Mapping.strings::MAPPING_CONTOUR_FAST	Snabb
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Mapping-mall
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Fotografera projektionen och använd fotot som mappingbakgrund.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Allmänna inställningar
+Mapping.strings::MAPPING_TUT_3_BODY	Fyll dina former med realtidsshaders, videor och effekter i Uppspelning.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Detaljerad
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Visa inte igen
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Långt bort → Nära. Dra i kurvan eller dess handtag för att skapa en enda mjuk böj.
+Mapping.strings::Allow camera access to capture a mapping background.	Ge åtkomst till kameran för att fotografera en mappingbakgrund.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Klistra in från urklipp
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Första gången hämtas djupmodellen (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Redigera innehåll
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Förhandsvisning av mapping-mall
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Stor
+Mapping.strings::MAPPING_DEPTH_PHOTO	Foto
+Mapping.strings::MAPPING_RECTANGLE_NONE	Inga rektanglar hittades.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Identifierar form...
+Mapping.strings::MAPPING_TUT_1_TITLE	Projicera på vad som helst
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Öppna Inställningar
+Mapping.strings::MAPPING_UNHIDE	Visa
+Mapping.strings::MAPPING_ANCHOR_POINT	Ankarpunkt
+Mapping.strings::MASK	MASK
+Mapping.strings::MAPPING_BEND	Böj
+Mapping.strings::MAPPING_POINT	Lägg till punkt
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Identifierar rektanglar…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Importera en bild med genomskinlig bakgrund
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Dra hörnen så att de passar ytan
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Flytta ankare %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Smart formigenkänning
+Mapping.strings::MAPPING_CONTOUR_FINE	Fin
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analysen tog för lång tid. Prova en enklare bild.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Förhandsvisning
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Ta bort ankare %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Lägg till form
+Mapping.strings::MAPPING_PERSPECTIVE	Perspektiv
+Mapping.strings::MAPPING_ROTATE	Rotera
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Öppna bildgalleri
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Lägg till genomskinlig bild
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Projektorriktning
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Gräns %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Fotobakgrund
+Mapping.strings::MAPPING_TUT_COACH_ADD	Tryck på + för att lägga till din första form
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Huvudmotiv
+Mapping.strings::MAPPING_EDGES	Kanter
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Schackrutor
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Ogiltig bild
+Mapping.strings::MAPPING_EXPORT_SAVED	Sparad i Bilder
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Välj en PNG-bild med genomskinlig bakgrund.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Identifierade rektanglar: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Redigera djup
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Tillåt sparande i Bilder
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Ersätt
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Avbrutet.
+Mapping.strings::MAPPING_TUT_SKIP	Hoppa över guiden
+Mapping.strings::4 (Square)	4 (fyrkant)
+Mapping.strings::MAPPING_TRANSFORM	Transformera
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Tryck på en detalj i fotot för att låsa den. Tryck på Ankarpunkt igen för att avbryta.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Vänster
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Inget huvudmotiv hittades.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Lodrätt
+Mapping.strings::MAPPING_TUT_2_BODY	Lägg till fyrkanter, cirklar, kuber och text. Dra sedan i hörnen tills de passar föremålet.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Ingen form hittades där. Tryck igen.
+Mapping.strings::MAPPING_EXPORT_SHARE	Dela
+Mapping.strings::MAPPING_RETURN_HOME	Till hemskärmen
+Mapping.strings::MAPPING_TUT_CONTINUE	Börja skapa
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Upp och ned
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Mellan
+Mapping.strings::MAPPING_EXPORT_SAVING	Sparar…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Analyserar former...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Använd ett foto som bakgrundsreferens.
+Mapping.strings::MAPPING_SHOW_VISUAL	Visa innehåll
+Mapping.strings::Corners	Hörn
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Mall
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Standard
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Inga tydliga former hittades. Minska Minsta storlek, sätt Fokus till Alla eller använd Huvudmotiv.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Tryck på formen du vill extrahera.
+Mapping.strings::MAPPING_TUT_NEXT	Nästa
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Växlar mellan Utklipp, Djup och Linjer.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Flytta ankare
+Mapping.strings::MAPPING_DELETE	Radera
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Välj hur du vill använda fotot i Mapping.
+Mapping.strings::MAPPING_SHAPE_TEXT	Text
+Mapping.strings::Use Template Image	Använd mallbild
+Mapping.strings::MAPPING_ROUND_CORNER	Runda hörn
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Polygoner kan inte förvränga indata. Tryck på Uppspelning och byt till maskläge för att visa dem.
+Mapping.strings::MAPPING_CORNER_RADIUS	Hörnradie
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Inga användbara bilddata.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Spegelvänd lodrätt
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Ta bort ankare
+Mapping.strings::A camera is required to capture a mapping background.	En kamera behövs för att fotografera en mappingbakgrund.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Använd mallbild
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Alternativ
+Mapping.strings::A camera is required for April Tag Tracking.	AprilTag-spårning kräver en kamera.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Projicera fyra AprilTags för att fotografera och justera bakgrunden automatiskt.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Du kan bara ha en mappingbakgrund. En ny bakgrund ersätter den nuvarande.
+Mapping.strings::MAPPING_CUBE_ROLL	Rollvinkel
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Kontrastfärger
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Bilden har lästs in. Identifierar rektanglar…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Känslighet
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Ange text
+Mapping.strings::MAPPING_SHAPE_POLYGON	Polygon
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Ta ett foto och identifiera former automatiskt
+Mapping.strings::MAPPING_REMOVE_WELD	Lossa hörn
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Lägg till mappingbakgrund
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Kameraåtkomst krävs
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Kopiera först en bild till urklipp och försök igen.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Manuellt
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Formdetaljer
+Mapping.strings::MAPPING_TUT_1_BODY	Mapping gör verkliga föremål till skärmar. Former du ritar här blir till ljus från projektorn.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Minsta storlek
+Mapping.strings::MAPPING_ROTATE_180	Rotera 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Välj hur du vill fotografera projektionsytan.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Mappinginställningar
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Polygoner kan bara användas i maskläge
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Rektangelmask
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Den står på plats
+Onboarding.strings::CONNECTION_PLACE_TITLE	Placera din projektor
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Tar 1–2 minuter
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Anslut båda till samma wifi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Nej, jag behöver en projektor
+Onboarding.strings::CONNECTION_LINK_MANUAL	Anslut manuellt
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Ställ in dina preferenser
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Skapa imponerande visuella effekter som ger ditt rum liv.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Den är isatt
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Skapa din första testmappning
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Ingen projektor? Inga problem.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Välj den i AirPlay-listan
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projektor ansluten
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Enklast att ställa in
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Anslut din projektor
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Mål
+Onboarding.strings::WELCOME_TITLE	Välkommen till\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Prova på den här skärmen
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link eller AirPlay, perfekt för att prova.
+Onboarding.strings::CONNECTION_DONE_BODY	Projektorn är redo. Nu mappar vi ditt första objekt.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Enfärgad
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Dämpa ljuset för bästa färger
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Sätt i HDMI-änden i projektorn
+Onboarding.strings::CONNECTION_HELP_CABLE	Tryck in kabeln ordentligt i båda ändar
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Projektionsmappning i fickan
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Använd AirPlay i stället
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Anpassa dina mappningsinställningar
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Tryck på %@ för att lägga till en form.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Så fungerar det
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Allt är klart!
+Onboarding.strings::CONNECTION_HELP_LENS	Öppna linsskyddet och väck projektorn ur viloläget
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Öppna Lazy Lighting Link på projektorn
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Fungerar med alla projektorer
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Slå på projektorn och välj HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Letar efter katten
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Ingen projektor behövs än
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Slå på din Apple TV eller AirPlay-projektor
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Testa det här och kontrollera sedan igen.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Den är öppen
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	De är på samma wifi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Dra det lösa hörnet på plats.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Börja skapa nu, lägg till en projektor senare
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Din första mappning är klar
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Anslut med en %@-till-HDMI-kabel
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Se vår rekommenderade utrustning för en komplett uppsättning för projektionsmappning.
+Onboarding.strings::ONBOARDING_TAGLINE	Projektionsmappning i fickan.
+Onboarding.strings::CONNECTION_POWER_BODY	Tryck på strömknappen och ta av linsskyddet om det finns ett.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Designa din första mappning
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Skapa din första show på några minuter
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Min första mappning
+Onboarding.strings::CONNECTION_CONNECTING	Ansluter…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Mappa vad som helst – med bara din telefon.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Anslut din projektor för att visa din mappning
+Onboarding.strings::CONNECTION_SKIP_SETUP	Hoppa över projektorinställning
+Onboarding.strings::CONNECTION_HELP_POWER	Se till att projektorn är påslagen
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Kakel
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Se rekommenderade\nprojektorer och tillbehör
+Onboarding.strings::CONNECTION_METHOD_TITLE	Välj anslutningsmetod
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Kom igång utan projektor
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link gör din projektor till en trådlös skärm och kan spela upp färdiga videor på egen hand. Hämta den i projektorns appbutik.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Se det lysa upp
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Snyggt! Nu spelar vi upp din nya mappning.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Tryck på den markerade visualen för att tända den.
+Onboarding.strings::WELCOME_SUBTITLE	Projektionsmappning på ett enkelt sätt
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Anslut Lightning-porten på din %@ till projektorns HDMI-port.
+Onboarding.strings::CONNECTION_METHOD_BODY	Anslut projektorn till den här enheten för att skapa din första mappning.
+Onboarding.strings::CONNECTION_DONE_TITLE	Allt är klart!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Anslut USB-porten på din %@ till projektorns HDMI-port.
+Onboarding.strings::CONNECTION_PLACE_BODY	Ställ den på ett bord eller stativ och rikta den mot det du vill lysa upp.
+Onboarding.strings::WELCOME_START_BUTTON	Kom igång
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Gör i ordning ditt projekt
+Onboarding.strings::CONNECTION_CHECK_NO	Nej, jag ser det inte
+Onboarding.strings::CONNECTION_TV_TITLE	Ingen projektor? Inga problem.
+Onboarding.strings::ONBOARDING_PICK_BODY	Välj en mall för att komma igång
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Vi hittar inte din projektor än
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Mappningen är klar!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Öppna Live Cast i appen
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Anslut trådlöst i stället
+Onboarding.strings::CONNECTION_CHECK_BODY	Projektorn bör nu visa ett vitt rutnät med Lazy Lightings logga.
+Onboarding.strings::CONNECTION_READY_BODY	Om du redan har en hjälper vi dig att ansluta den på en minut. Annars kan du ändå börja skapa direkt.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Sätt i kabeln i din %@
+Onboarding.strings::CONNECTION_HELP_PORT	Testa en annan HDMI-port eller kabel
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Sparar din mappning
+Onboarding.strings::CONNECTION_HELP_RETRY	Kontrollera igen
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Genom att fortsätta godkänner du %1$@ och %2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Ja, även den som ligger längst in i garderoben.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Välj en stil
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Om adaptern har en laddningsport, anslut ström till den
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Utan fördröjning
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Första gången? Öppna guiden
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	Din %@ och projektorn måste vara på samma nätverk.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Riktad mot ditt objekt, ungefär centrerad
+Onboarding.strings::CONNECTION_CABLE	Anslut med kabel
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Med kabel eller trådlöst
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Behöver du en kabel?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Byt projektorns ingång till HDMI om den inte ansluts automatiskt.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Slå på din Apple TV eller AirPlay-projektor och välj den i listan.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Laddar dina visuals
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Dra ur kabeln och sätt i den igen
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Nu får vi upp bilden på väggen
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Cirka 1–3 m bort
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Du kan ändra det senare.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Väntar på projektorn…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Tryck på + för att välja en visual.
+Onboarding.strings::CONNECTION_POWER_TITLE	Slå på projektorn
+Onboarding.strings::CONNECTION_HDMI_TITLE	Välj HDMI på projektorn
+Onboarding.strings::CONNECTION_HELP_INPUT	Ställ in projektorns ingång (källa) på HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Letar efter din projektor…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Låda
+Onboarding.strings::CONNECTION_CHECK_TITLE	Ser du det här på väggen?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Finjustera mappningen
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Enheten är ansluten, så det är oftast en inställning på projektorn.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Börja mappa
+Onboarding.strings::CONNECTION_TV_BODY	Spela upp visuals direkt här på skärmen och anslut en projektor när du skaffar en.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Lägger på din stil
+Onboarding.strings::WELCOME_TITLE_ALT	Välkommen till\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Ett steg kvar till din första mappning
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Visa anslutningsguide
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Använd vilken projektor som helst
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Den är på
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Anslut min projektor
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Skapa din första mappning
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Välj en mall
+Onboarding.strings::CONNECTION_CHECK_YES	Ja, jag ser det
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Börja skapa visuella effekter direkt och anslut projektorn senare.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Projektorn visas nedan. Tryck på den för att ansluta.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Allt passar perfekt.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Skapa ditt första projekt
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Se kompatibla kablar
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Hämta den i projektorns appbutik om den inte är installerad än.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Mappa vad som helst – med bara din iPad.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Jag har ingen projektor än
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Virvel
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Tindring
+Parameters.strings::PARAMETERS_BLOOM	Ljusblödning
+Parameters.strings::PARAMETERS_CHARGE	Laddning
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Drift
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Djupglöd
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Antal lager
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Fasettlutning
+Parameters.strings::PARAMETERS_SHATTER	Splittring
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Skugglängd
+Parameters.strings::PARAMETERS_VEL_FLOW	Hastighetsflöde
+Parameters.strings::PARAMETERS_GROUP_TIME	Tid
+Parameters.strings::PARAMETERS_TRAILS	Spår
+Parameters.strings::PARAMETERS_TILE_SIZE	Plattstorlek
+Parameters.strings::PARAMETERS_SMOKE	Rök
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Trådbredd
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Platt-ton
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Kantkontrast
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Flamvirvel
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Lampvärme
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Genomskinlig bakgrund
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Färgspridning
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Antal trådar
+Parameters.strings::PARAMETERS_NODE_COUNT	Antal noder
+Parameters.strings::PARAMETERS_ROTATE_X	Rotation X
+Parameters.strings::PARAMETERS_SLICES	Segment
+Parameters.strings::PARAMETERS_GROUP_RING	Ring
+Parameters.strings::PARAMETERS_GROUP_FX	Effekter
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Paletthastighet
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Pennglöd
+Parameters.strings::PARAMETERS_BRIGHTNESS	Ljusstyrka
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Kantglöd
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Mjukhet
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Dispersion
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Linjedarr
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Punktandning
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Teckentäthet
+Parameters.strings::PARAMETERS_CHAOS	Kaos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Hastighet
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Reva
+Parameters.strings::PARAMETERS_SPREAD	Spridning
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Blixtbredd
+Parameters.strings::PARAMETERS_VALUE	Värde
+Parameters.strings::PARAMETERS_BORDER_COLOR	Kantfärg
+Parameters.strings::PARAMETERS_SWIRL	Virvel
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Metallvärme
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Tunnelhastighet
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Hamringsdjup
+Parameters.strings::PARAMETERS_FLICKER	Flimmer
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Blobbutjämning
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fysik
+Parameters.strings::PARAMETERS_POST_FX	Eftereffekter
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Seriebläck
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Djupparallax
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Plattdrift
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Åderskala
+Parameters.strings::PARAMETERS_TILES	Plattor
+Parameters.strings::PARAMETERS_VIEW_Y	Vy Y
+Parameters.strings::PARAMETERS_BOUNCE	Studs
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Färgdelning
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Ljushöjd
+Parameters.strings::PARAMETERS_NODES	Noder
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Områdesblandning
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Palettfrekvens
+Parameters.strings::PARAMETERS_PHASE_B	Fas blå
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Ljusbredd
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Blobbsvaj
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Färgcykler
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Droppglöd
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Antal ekon
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Skrafferingslager
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Ljusvinkel
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Ekoavstånd
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Plattstorlek
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Halo
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Mönster
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Antal lager
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Pixeländring
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Efterglöd
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Öppningsbredd
+Parameters.strings::PARAMETERS_GROUP_BOX	Låda
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Flamfärg
+Parameters.strings::PARAMETERS_POS_Y	Position Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Svepbredd
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Regnmängd
+Parameters.strings::PARAMETERS_DETAIL	Detalj
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Nyansförskjutning
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Ridåskärpa
+Parameters.strings::PARAMETERS_OBLIQUE	Sned
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Plattrörelse
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB-delning
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Dragordning
+Parameters.strings::PARAMETERS_ROTATE	Rotera
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Reliefdjup
+Parameters.strings::PARAMETERS_WARMTH	Värme
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Lapptäcke
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Antal blixtar
+Parameters.strings::PARAMETERS_COLOR	Färg
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Droppglans
+Parameters.strings::PARAMETERS_SMOOTHNESS	Utjämning
+Parameters.strings::PARAMETERS_VIGNETTE	Vinjett
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Rörmix
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Punktstorlek
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Glimtsvep
+Parameters.strings::PARAMETERS_DRAW_HUE	Ritnyans
+Parameters.strings::PARAMETERS_WALL_HUE	Väggnyans
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Linjedragning
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Vandring
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Ljus 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Zoomhastighet
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Blinkhastighet
+Parameters.strings::PARAMETERS_FLOW_SPEED	Flödeshastighet
+Parameters.strings::PARAMETERS_GROUP_COLOR	Färg
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Pulsbredd
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Ljus röd
+Parameters.strings::PARAMETERS_PHASE	Fas
+Parameters.strings::PARAMETERS_REPETITIONS	Upprepningar
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Stjärnnyans
+Parameters.strings::PARAMETERS_BREATHE	Andning
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Passningsfel
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Sluttningsrespons
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Kollision
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Kaskad
+Parameters.strings::PARAMETERS_HUE_SHIFT	Nyansförskjutning
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Djupspridning
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Linjebredd
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Ringavstånd
+Parameters.strings::PARAMETERS_DYE_FLOW	Färgflöde
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Linjebredd
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Fogglöd
+Parameters.strings::PARAMETERS_MODE	Läge
+Parameters.strings::PARAMETERS_RING_WIDTH	Ringbredd
+Parameters.strings::PARAMETERS_DEPTH	Djup
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Draglängd
+Parameters.strings::PARAMETERS_GROUP_OPENING	Öppning
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Skrafferingskontrast
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Penselstorlek
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Centralt ljus
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Blobbradie
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Laserbredd
+Parameters.strings::PARAMETERS_DEPTH_CURL	Krökning
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Skanningsspår
+Parameters.strings::PARAMETERS_ERUPTION	Utbrott
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Färgfrekvens
+Parameters.strings::PARAMETERS_VEL_TRAILS	Hastighetsspår
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Opacitet
+Parameters.strings::PARAMETERS_SQUARE	Kvadrat
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Glimt
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Accentmättnad
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Pennbredd
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Texturförvrängning
+Parameters.strings::PARAMETERS_ACCENT_HUE	Accentnyans
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Vågräckvidd
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spiraler
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Färgmängd
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Glans
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Bakgrundslinjer
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Ränder / Vinjett
+Parameters.strings::PARAMETERS_EXPONENT	Exponent
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Svänghastighet
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Färgcykelhastighet
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Reflexskala
+Parameters.strings::PARAMETERS_RINGS	Ringar
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Ljusblödning
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Avtoning
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Lageralfa
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Droppstorlek
+Parameters.strings::PARAMETERS_NODE_ORBIT	Nodbana
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Hetta
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Högdagerförstärkning
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Vattenljus
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Blybredd
+Parameters.strings::PARAMETERS_CORE_BIAS	Kärnviktning
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2-intensitet
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Pärlvitt
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Öppningshöjd
+Parameters.strings::PARAMETERS_SEQUENCE	Sekvens
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Cellskala
+Parameters.strings::PARAMETERS_PALETTE	Palett
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Färgsteg
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Djupladdning
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Mättnad
+Parameters.strings::PARAMETERS_KALEIDO	Kalejdoskop
+Parameters.strings::PARAMETERS_SPEED	Hastighet
+Parameters.strings::PARAMETERS_CURVE	Kurva
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Formförstärkning
+Parameters.strings::PARAMETERS_NODE_SIZE	Nodstorlek
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Spårglöd
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_GRAVITY	Gravitation
+Parameters.strings::PARAMETERS_HORIZONTAL	Horisontell
+Parameters.strings::PARAMETERS_ITERATIONS	Iterationer
+Parameters.strings::PARAMETERS_LINE_WIDTH	Linjebredd
+Parameters.strings::PARAMETERS_BREAKUP	Uppbrytning
+Parameters.strings::PARAMETERS_COLOR_BOOST	Färgförstärkning
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Antal band
+Parameters.strings::PARAMETERS_INTENSITY	Intensitet
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Cykelhastighet
+Parameters.strings::PARAMETERS_RAINBOW	Regnbåge
+Parameters.strings::PARAMETERS_PULSE	Puls
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Form
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Struktur
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Tygljus
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Väggtjocklek
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Vindgungning
+Parameters.strings::PARAMETERS_BANDS	Band
+Parameters.strings::PARAMETERS_WIDTH	Bredd
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Handdarr
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Flöde
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Svepriktning
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Antal ridåer
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Surr
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Lasernyans
+Parameters.strings::PARAMETERS_ROTATE_Y	Rotation Y
+Parameters.strings::PARAMETERS_PETALS	Kronblad
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Regnbågsspridning
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Nyans A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Bakgrundsljus
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Termisk
+Parameters.strings::PARAMETERS_PAN_BASE	Grundförskjutning
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Förvrängningsgrad
+Parameters.strings::PARAMETERS_WAVE_SPEED	Våghastighet
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Svepningslinjer
+Parameters.strings::PARAMETERS_OVERSCAN	Överskanning
+Parameters.strings::PARAMETERS_WARP_SCALE	Förvrängningsskala
+Parameters.strings::PARAMETERS_FOV	Synfält
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Djupkurva
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Tända rör
+Parameters.strings::PARAMETERS_INK_TRAILS	Bläckspår
+Parameters.strings::PARAMETERS_ROUGHNESS	Grovhet
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Kamskärpa
+Parameters.strings::PARAMETERS_Z_SPEED	Z-hastighet
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Strålbredd
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Rökmjukhet
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Grön / Violett
+Parameters.strings::PARAMETERS_SCALE	Skala
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Färgcykel
+Parameters.strings::PARAMETERS_GAMMA	Gamma
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Kalejdoutjämning
+Parameters.strings::PARAMETERS_GROUP_BORDER	Kant
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Svärmstorlek
+Parameters.strings::PARAMETERS_GROUP_DRAW	Ritning
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Ljus blå
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Beröring
+Parameters.strings::PARAMETERS_REPEAT	Upprepa
+Parameters.strings::PARAMETERS_ROTATE_BASE	Grundrotation
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Veckdjup
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Ljus
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Skorpljus
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Djupförvrängning
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Material
+Parameters.strings::PARAMETERS_LIGHT_MODE	Ljust läge
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Glödsken
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Glidhastighet
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Korn
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Transformation
+Parameters.strings::PARAMETERS_RADIUS	Radie
+Parameters.strings::PARAMETERS_TWIST	Vridning
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Antal kolumner
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Vridning
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Gnistregn
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Kör
+Parameters.strings::PARAMETERS_WIGGLE	Svängning
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Skrafferingsavstånd
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Ringbredd
+Parameters.strings::PARAMETERS_HUE_SPEED	Nyanshastighet
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Ljusbrytning
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Kantgrepp
+Parameters.strings::PARAMETERS_FILL_OPACITY	Fyllnadsopacitet
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Fernissglans
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplitud
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Rivförskjutning
+Parameters.strings::PARAMETERS_THICKNESS	Tjocklek
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Palettkälla
+Parameters.strings::PARAMETERS_EMBERS	Glödrester
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Andning
+Parameters.strings::PARAMETERS_GROUP_LOOK	Utseende
+Parameters.strings::PARAMETERS_COLOR_FLOW	Färgflöde
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Strimkontrast
+Parameters.strings::PARAMETERS_VIEW_X	Vy X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Förgreningar
+Parameters.strings::PARAMETERS_BACKGROUND	Bakgrund
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Sektorfyllning
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Texturflöde
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Punktavstånd
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Bläcktjocklek
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Texturkontrast
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Ljushöjd
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Tonband
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Bläckfärg
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Formkollisioner
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Ytrelief
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Svängfrekvens
+Parameters.strings::PARAMETERS_GROUP_POST	Efterbehandling
+Parameters.strings::PARAMETERS_FADE	Uttoning
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Ljus grön
+Parameters.strings::PARAMETERS_MELT	Smältning
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Länkräckvidd
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Vikutjämning
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Antal veck
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Linsstyrka
+Parameters.strings::PARAMETERS_LIGHT	Ljus
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Formviktning
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Nedslagsspridning
+Parameters.strings::PARAMETERS_SHARPNESS	Skärpa
+Parameters.strings::PARAMETERS_CORONA	Ljuskrans
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Djupböjning
+Parameters.strings::PARAMETERS_BRANCHES	Förgreningar
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Grundrotation Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Nebulosaskala
+Parameters.strings::PARAMETERS_STRIPES_VIG	Ränder/Vinj.
+Parameters.strings::PARAMETERS_DEPTH_HUE	Nyans
+Parameters.strings::PARAMETERS_FLOW	Flöde
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Nyansmängd
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Högdager
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Använd på alla videor
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Skimmer
+Parameters.strings::PARAMETERS_MOTION	Rörelse
+Parameters.strings::PARAMETERS_SIZE	Storlek
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Bandbredd
+Parameters.strings::PARAMETERS_LAYERS	Lager
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Tryckiterationer
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Skaltillväxt
+Parameters.strings::PARAMETERS_LIQUIFY	Gör flytande
+Parameters.strings::PARAMETERS_WARP_SPEED	Förvrängningshast.
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Bläckton
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Texturskala
+Parameters.strings::PARAMETERS_GROUP_MOTION	Rörelse
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Förgrening
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Färgdetaljer
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Glitchfrekvens
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Ljusstyrka
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Ekoavklingning
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Bakgrundsopacitet
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Stjärnglöd
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Ljusgenomsläpp
+Parameters.strings::PARAMETERS_GROUP_GLOW	Glöd
+Parameters.strings::PARAMETERS_WARP_AMT	Förvrängningsgrad
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Löpare
+Parameters.strings::PARAMETERS_ROT_X_BASE	Grundrotation X
+Parameters.strings::PARAMETERS_STYLE	Stil
+Parameters.strings::PARAMETERS_PALETTE_VAL	Palettvärde
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Flamhöjd
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Räckvidd
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Toningsmängd
+Parameters.strings::PARAMETERS_FOCAL	Brännvidd
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Mjuk alfa
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Kamfärg
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Cellradie
+Parameters.strings::PARAMETERS_SPIN	Snurr
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Gnistrande
+Parameters.strings::PARAMETERS_CURL	Krökning
+Parameters.strings::PARAMETERS_ORBIT	Omlopp
+Parameters.strings::PARAMETERS_COVERAGE	Täckning
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Följ dragen
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Dragdetaljer
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Fraktalskala
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Lageravstånd
+Parameters.strings::PARAMETERS_SPARK	Gnista
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Antal konturer
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Paus
+Parameters.strings::PARAMETERS_HUE	Nyans
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Glöd
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Himmelsblixt
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Löparnyans
+Parameters.strings::PARAMETERS_FALLOFF	Avtoning
+Parameters.strings::PARAMETERS_GROUP_NOISE	Brus
+Parameters.strings::PARAMETERS_BORDER	Kant
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Antal rader
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Djuprespons
+Parameters.strings::PARAMETERS_TORUS_TUBE	Torusrör
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Eldflugeglöd
+Parameters.strings::PARAMETERS_VIEW_Z	Vy Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin-läge
+Parameters.strings::PARAMETERS_SHAPE	Form
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulens
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Skanningsvinkel
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Sprickor
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Vågdjup
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Blobbspridning
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Popkontrast
+Parameters.strings::PARAMETERS_OPEN	Öppna
+Parameters.strings::PARAMETERS_WAVE	Våg
+Parameters.strings::PARAMETERS_CLEAR	Rensa
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Tunnel
+Parameters.strings::PARAMETERS_ROUNDNESS	Rundhet
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Färgcykel
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Nedslagsfrekvens
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Rotationshastighet
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Rasterrotation
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Vågstyrka
+Parameters.strings::PARAMETERS_GLOW	Glöd
+Parameters.strings::PARAMETERS_INK	Bläck
+Parameters.strings::PARAMETERS_GROUP_BLOB	Blobb
+Parameters.strings::PARAMETERS_PALETTE_SAT	Palettmättnad
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Slagskuggor
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Fogbredd
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Antal ringar
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Vattenbrytning
+Parameters.strings::PARAMETERS_PHASE_R	Fas röd
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Rotation
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Prismaskala
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Texturrotation
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Kantfokus
+Parameters.strings::PARAMETERS_WOBBLE	Svaj
+Parameters.strings::PARAMETERS_LINES	Linjer
+Parameters.strings::PARAMETERS_COMPLEXITY	Komplexitet
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Spårlängd
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Hamringsskala
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Ljusintensitet
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Vikförskjutning
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Belysning
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Temperatur
+Parameters.strings::PARAMETERS_ECHO	Eko
+Parameters.strings::PARAMETERS_INK_BRIGHT	Bläckljusstyrka
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Kurvtäthet
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Ljus 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Ljushet
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Rutskala
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Torusradie
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Irisering
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Färgblandning
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Djupbrytning
+Parameters.strings::PARAMETERS_DARKNESS	Mörker
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Rutnätsavstånd
+Parameters.strings::PARAMETERS_RATE	Takt
+Parameters.strings::PARAMETERS_BEND	Böjning
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Färgvandring
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Efterglöd
+Parameters.strings::PARAMETERS_FOLD	Vikning
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Flimmer
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Nebulosaljus
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Vätska
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Textur
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Rökskala
+Parameters.strings::PARAMETERS_TINT	Färgtoning
+Parameters.strings::PARAMETERS_FILL_COLOR	Fyllnadsfärg
+Parameters.strings::PARAMETERS_EVOLVE	Utveckling
+Parameters.strings::PARAMETERS_COLOR_SPEED	Färghastighet
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1-intensitet
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Färgskiftning
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Antal linjer
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Taggighet
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Strimlängd
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Fyllnadsmängd
+Parameters.strings::PARAMETERS_ROTATION	Rotation
+Parameters.strings::PARAMETERS_ZOOM	Zoom
+Parameters.strings::PARAMETERS_BACK_Z	Bakvägg Z
+Parameters.strings::PARAMETERS_DROP	Fall
+Parameters.strings::PARAMETERS_DARK_MODE	Mörkt läge
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Nyanssving
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Stjärnstorlek
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Rörtjocklek
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Färgförstärkning
+Parameters.strings::PARAMETERS_POS_X	Position X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Blobbstorlek
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Bandfyllning
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Droppvinkel
+Parameters.strings::PARAMETERS_BLOB_COUNT	Antal blobbar
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Länkpuls
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Genomlysning
+Parameters.strings::PARAMETERS_FREQUENCY	Frekvens
+Parameters.strings::PARAMETERS_MORPH	Formväxling
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fraktal
+Parameters.strings::PARAMETERS_SHINE	Glans
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Huvudglöd
+Parameters.strings::PARAMETERS_AMOEBAS	Amöbor
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Smältpunkt
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Bränsle
+Parameters.strings::PARAMETERS_VERTICAL	Vertikal
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Fasettskala
+Parameters.strings::PARAMETERS_SATURATION	Mättnad
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Djupomfång
+Parameters.strings::PARAMETERS_GROUP_FILL	Fyllning
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Kolumnkaos
+Parameters.strings::PARAMETERS_FORCE	Kraft
+Parameters.strings::PARAMETERS_CELL_SIZE	Cellstorlek
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Vattenskala
+Parameters.strings::PARAMETERS_GROUP_FLARE	Ljussken
+Parameters.strings::PARAMETERS_MOVE	Förflyttning
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Gasfärg
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Dropplängd
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Rotation
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Blockstorlek
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Krusning
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Korsvågor
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Punkttäthet
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Antal strömmar
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometri
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Andningstempo
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Omloppsvinkel
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Antal stjärnor
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Reglage
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Signal
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Eldflugenyans
+Parameters.strings::PARAMETERS_ANIM_SPEED	Animationshast.
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Konturglöd
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Toningsnyans
+Parameters.strings::PARAMETERS_GROUP_VIEW	Vy
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulens
+Parameters.strings::PARAMETERS_DRIFT	Drift
+Parameters.strings::PARAMETERS_PHASE_G	Fas grön
+Parameters.strings::PARAMETERS_WANDER	Vandring
+Parameters.strings::PARAMETERS_STRANDS	Trådar
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Kantglöd
+Parameters.strings::PARAMETERS_WARP	Förvrängning
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Utmatningsljus
+Parameters.strings::PARAMETERS_OPACITY	Opacitet
+Parameters.strings::PARAMETERS_RIPPLE	Krusning
+Parameters.strings::PARAMETERS_AMBIENT	Omgivningsljus
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Layout
+Parameters.strings::PARAMETERS_DOT_RADIUS	Punktradie
+Parameters.strings::PARAMETERS_SPACING	Avstånd
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Antal pixlar
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Mothastighet
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Utdata
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plasma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Blixtnyans
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Imma på glaset
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Lyster
+Parameters.strings::PARAMETERS_OCTAVES	Oktaver
+Parameters.strings::PARAMETERS_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_DENSITY	Täthet
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Stjärntäthet
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Färgupptag
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Kometsvans
+Parameters.strings::PARAMETERS_VARIATION	Variation
+Parameters.strings::PARAMETERS_SCROLL	Rullning
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Banor
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Åderbredd
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Polering
+Parameters.strings::PARAMETERS_GROUP_RINGS	Ringar
+Parameters.strings::PARAMETERS_TIME_SPEED	Tidshastighet
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Bandbredd
+Parameters.strings::PARAMETERS_GROUP_WARP	Förvrängning
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Nyans B
+Parameters.strings::PARAMETERS_BAND_PUSH	Bandförskjutning
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Kantopacitet
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Stödkurvor
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Vill du skriva över den eller spara en ny kopia?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Tona från en scen till nästa
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Inga kameror hittades. Anslut en kamera och tryck på Uppdatera.
+Play.strings::PLAY_ALL	Alla
+Play.strings::TV_AIRPLAY_PICKER_HELP	Välj projektor, TV eller Apple TV för att ansluta automatiskt. Hittar du inte enheten? Använd Skärmdubblering i Kontrollcenter.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Öppna Kontrollcenter
+Play.strings::TV_UPLOAD_MISSING_FILE	Inspelningsfilen saknas.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Inmatningsstyrka
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Hämtar från iCloud vid behov. Låt den här skärmen vara öppen eller tryck på Avbryt.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Lägre bithastighet och mer ledig sändningskapacitet ger jämnare uppspelning.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	En bakgrundsvisualisering maskerad med former: en sammanhängande bild över alla former.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Grannbilders opacitet
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Anslut
+Play.strings::SKETCH_ERASER	Suddgummi
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Kunde inte nå TV:n. Se till att båda enheterna är på samma Wi-Fi och att TV-appen är öppen.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Dra bildens hörn tills den vita 16:9-rutan stämmer med projektionen. Nyp för att zooma och flytta bilden för mer exakt justering.
+Play.strings::TV_WIRELESS_CAST_TITLE	Trådlös anslutning
+Play.strings::TV_LAZY_LINK_TITLE	Anslut med Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — lyssnar…
+Play.strings::TV_PAIR_REJECTED_FORMAT	TV:n avvisade autentiseringen (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d b
+Play.strings::PLAY_DRAW_EFFECTS	Riteffekter
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Välj vilka effekter som ska användas före och efter beskärning av indata.
+Play.strings::SKETCH_DRAW_IN	Rita i
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Ritnyans
+Play.strings::FX_NAME_ZOOM	Zoom
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Jämn-udda
+Play.strings::PLAY_SHADERS	Shaders
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Uppdaterad: %@
+Play.strings::PLAY_BANK_HEADING	BANK
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Lägg till din första effekt
+Play.strings::SHADER_PARAM_SPEED	Hastighet
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Lyssnar på alla MIDI-kanaler
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Välj enheten i listan
+Play.strings::TV_NO_PROJECTORS_FOUND	Inga projektorer hittades
+Play.strings::PARAM_INFO_SET_BPM	Ställ in BPM
+Play.strings::PLAY_SAVE_CANCEL	Avbryt
+Play.strings::PLAY_FX_PRE_CROP	Före beskärning
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Effekter läggs ovanpå din visualisering.\nProva Kalejdoskop eller Plattor.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Ge Lazy Lighting åtkomst till ditt lokala nätverk i Inställningar för att hitta din TV.
+Play.strings::PLAY_FULL_SCREEN	Helskärm
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Återställ
+Play.strings::PLAY_RECORD_DURATION	Längd
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Om du vill konfigurera projektorn senare kan du göra det här.
+Play.strings::PLAY_RECORD_TITLE	Spela in
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Avbryt
+Play.strings::PLAY_DRAW	Rita
+Play.strings::PLAY_PREVIEW_EMPTY	Lägg till en visualisering för att börja
+Play.strings::PLAY_VISIBILITY	Synlighet
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Hämta appen Lazy Lighting Link på projektorn med Android TV eller Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Återställer visualiseringens inställningar, beskärning och effekter till standard.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Visar projektnamnet bredvid inställningssymbolen i översta raden.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Tilldela MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Rör ett fysiskt reglage för att tilldela det, eller ange dess CC-nummer.
+Play.strings::TV_CAST_WIFI_HINT	Se till att Lazy Lighting Link och din enhet är på samma Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Volym
+Play.strings::PLAY_SAVE_SAVE_NEW	Spara som ny
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Ansluten till TV
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Bakljus
+Play.strings::SKETCH_REGION_OUTSIDE	Utanför former
+Play.strings::SHADER_PARAM_DIAGONAL	Diagonal
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Kunde inte läsa den sparade källbilden.
+Play.strings::PARAM_MIDI_LEARN	Lär in
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Visualiseringar: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Överskanning
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Utdata
+Play.strings::SHADER_PARAM_ENABLED	Aktiverad
+Play.strings::PARAM_MIDI_MORE_INFO	Mer info
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Kunde inte omvandla källbilden till data.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Lägg till parameter
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Öppna ”Playback” i appen Lazy Lighting Link och se till att båda enheterna är på samma Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Visa formkontur i beskärning
+Play.strings::PLAY_VIDEO_APPLY_ALL	Använd på alla videor
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Ange IP-adress
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Välj projektor
+Play.strings::PLAY_RECORD_START	Starta
+Play.strings::PLAY_BALL_DROP_CIRCLE	Cirkel
+Play.strings::PLAY_SAVE_OVERWRITE	Skriv över
+Play.strings::TV_PLAYBACK_AVAILABLE	Redo för uppspelning
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Lägre värden minskar renderingsbelastningen och kan förhindra FPS-fall.
+Play.strings::PARAM_INFO_VALUE_BODY	Reglaget ställer in parameterns grundvärde. När en modulationskälla har tilldelats styr den parametern automatiskt, och områdesreglaget anger start- och slutvärde. Dra ett handtag förbi det andra för att vända responsen. Ett smalt område ger diskret rörelse, ett brett ger kraftig.
+Play.strings::SHADER_PARAM_CENTER_X	Mittpunkt X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Spraypensel
+Play.strings::SKETCH_STROKE_SMOOTHING	Utjämning av streck
+Play.strings::PLAY_DRAG_TO_DRAW	Dra för att rita
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Kantbredd
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Anslut en projektor eller extern skärm för att se live-utmatningsstatistik.
+Play.strings::PLAY_MASK_NO_SHAPES	Lägg till en mappningsform för att använda Mask eller Utskärning.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Lägg till din första effekt
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Spray
+Play.strings::PARAM_PREVIEW_RESIZE	Ändra förhandsvisningsstorlek
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Storlek
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Inte tillgänglig
+Play.strings::PLAY_EDIT_MAPPING	Redigera mappning
+Play.strings::TV_MANUAL_ENTRY	Manuellt
+Play.strings::PLAY_LOAD	Läs in
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Effekter
+Play.strings::TV_STOP_WIRELESS_CAST	Stoppa trådlös sändning
+Play.strings::SKETCH_UPDATED_JUST_NOW	Just nu
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Där maskerade former överlappar skär Jämn-udda bort överlappningen, medan Kombinera behåller den fylld.
+Play.strings::SHADER_PARAM_AMOUNT	Mängd
+Play.strings::PLAY_VISUAL_UNASSIGNED	Inte kopplad till en form
+Play.strings::FX_NAME_FISHEYE	Fisköga
+Play.strings::TV_COULD_NOT_CONNECT	Kunde inte ansluta
+Play.strings::PLAY_HIDE	Dölj
+Play.strings::TV_CONNECT_MANUALLY	Anslut manuellt
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Skicka till TV
+Play.strings::PLAY_VIDEO_PAUSE	Pausa
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Efterglödens styrka
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viskositet
+Play.strings::PLAY_RESET_VISUAL	Återställ visualisering
+Play.strings::TV_MANUAL_IP_MESSAGE	Ange TV:ns IP-adress som visas under Manuell anslutning.
+Play.strings::PLAY_UNHIDE_VISUAL	Visa visualisering
+Play.strings::TV_AIRPLAY_BODY	Öppna Kontrollcenter, tryck på Skärmdubblering och välj din Apple TV eller AirPlay-skärm. Lazy Lighting hittar skärmen automatiskt och skickar projektionen dit.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Aktuell bildruta sparad i Bilder.
+Play.strings::PLAY_PRESET_DELETE	Radera förinställning
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Sparade mappningar
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Lägg till din första visualisering\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Den här projektorn stöder inte %@. Identifierad uppdateringsfrekvens: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Försök igen
+Play.strings::PLAY_SCENE_TRANSITION	Övergång
+Play.strings::PLAY_VISUAL_COVERED	Dold bakom en annan visualisering
+Play.strings::PLAY_PERFORMANCE_MODE	Prestanda
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Tryck för att lägga till första visualiseringen
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay kan ge fördröjning och låg kvalitet. Använd HDMI när det går.
+Play.strings::PLAY_SCENE_COLOR	Scenfärg
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Visa förvrängd vy
+Play.strings::FX_NAME_KALEIDOSCOPE	Kalejdoskop
+Play.strings::PLAY_SETTINGS_TITLE	Uppspelningsinställningar
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Döljer bara listan med visualiseringar när du rullar i Justera eller Effekter.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Flytta spelhuvudet längre från klippets kant.
+Play.strings::SKETCH_CLOSE_TITLE	Stänga den här skissen?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Spara
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Renderar %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Flytta bakåt
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Vi lyser projektorn vit och öppnar kameran. Sedan kan du justera bildens hörn innan du ritar bildruta för bildruta.
+Play.strings::SKETCH_DEVICE_PHOTO	Foto på enheten
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Importera en ljudfil
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Glödstyrka
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — inte tilldelat
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Scen %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Tillåt åtkomst till Bilder i Inställningar för att spara den exporterade videon.
+Play.strings::TV_HAVING_ISSUES	Hittar du inte projektorn?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Skicka till TV
+Play.strings::PARAM_INFO_FACE_TITLE	Ansiktsspårning
+Play.strings::PLAY_SCENES_INFO_BODY	En scen är en komplett ögonblicksbild av dina visualiseringar: varje tilldelning, effekt och inställning. Skapa en scen för varje ögonblick i showen (intro, drop, ambient…) och byt med ett tryck under framträdandet; mappningen ligger kvar. Ändringar sparas alltid i den aktiva scenen.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Ange CC-numret för det fysiska reglage du vill tilldela.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Efterglödens toning
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Lägg till minst en scen innan du exporterar.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Kan inte dela här
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Ordna scener till musik
+Play.strings::TV_RECOMMENDED_BADGE	Rekommenderas
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Justera det projicerade området mot den inre rektangeln. Kanten runtom bevaras.
+Play.strings::SKETCH_BRUSH_SIZE	Penselstorlek
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Åtkomst till lokalt nätverk är av
+Play.strings::PLAY_TRANSITION_DISSOLVE	Övertoning
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gamma
+Play.strings::PLAY_INVERSE_MASK	Omvänd mask
+Play.strings::TV_PROJECTORS_SECTION	Tillgängliga projektorer
+Play.strings::PLAY_TIMELINE_MUSIC	Musik
+Play.strings::TV_MANUAL_SCAN_QR	Skanna QR-kod
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Välj kamera
+Play.strings::PLAY_CUTOUT	Utskärning
+Play.strings::PLAY_HIDE_ON_PAUSE	Dölj vid paus
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Tysta importerade videor
+Play.strings::PLAY_ABOUT_MASKS	Om masker
+Play.strings::PLAY_FADE	Uttoning
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Välj längd och starta inspelningen
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Återställa visualisering?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Visa anslutningsguide
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Kantnyans
+Play.strings::TV_PAIR_INVALID_RESPONSE	TV:n returnerade ett ogiltigt autentiseringssvar.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Håller översta raden och listan med visualiseringar synliga när du rullar.
+Play.strings::PLAY_NONE	Rensa
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Kunde inte skicka
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Flytta framåt
+Play.strings::TV_CAST_REJECTED	TV:n avvisade anslutningen. Försök igen.
+Play.strings::PLAY_CROP_UNIFORM	Jämn
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Du kan nu stänga appen. Det visuella innehållet fortsätter att spelas upp på TV:n.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Manuell inmatning
+Play.strings::PLAY_TUT_TAP_SHAPES	Tryck på former för att använda visualiseringar
+Play.strings::PARAM_INFO_FACE_BODY	Styr parametern med huvudet via kameran: X och Y följer ansiktets position, Rotation följer lutningen. Slå först på spårning i menyn Ljudreaktiv.
+Play.strings::PLAY_IMPORT_IMAGE	Importera bild
+Play.strings::TV_CAST_BUFFER_SECTION	Sändningsbuffert
+Play.strings::PLAY_DELETE	Radera
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Kunde inte läsa in fotot
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Tillåt åtkomst till Bilder för att spara den exporterade videon.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Döljer översta raden och listan med visualiseringar när du rullar i Justera.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Reflexskärpa
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Visualiseringar: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Allmänna inställningar
+Play.strings::TV_PLAYBACK_SENDING	Skickar till %@…
+Play.strings::PLAY_REMOTE_VIDEO	Fjärrvideo
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Styr parametern med ett fysiskt vred eller en fader. Öppna MIDI, välj Lär in och rör ett reglage, eller ange dess CC-nummer manuellt. Parametertilldelningar tar emot detta CC-nummer på alla MIDI-kanaler. Anslut styrenheter i menyn Ljudreaktiv.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Fotot kunde inte läsas in. Formen har återställts till Cirkel.
+Play.strings::PLAY_IMPORT_VIDEO	Importera video
+Play.strings::PLAY_FULLSCREEN	Helskärm
+Play.strings::PARAM_INFO_AUDIO_BODY	Låt visualiseringen reagera på musik via mikrofonen. Bas, Mellanregister och Diskant följer varsitt frekvensband: Bas pulserar med bastrumman, Diskant med hi-haten. Volym följer den totala ljudnivån. Tryck på en källa för att tilldela den och ställ in styrkan med området. Tips: Bas på storlek eller ljusstyrka ger en klassisk rytmpuls.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Den valda TV:n är inte längre tillgänglig.
+Play.strings::PLAY_SEND_TO_BACK	Flytta längst bak
+Play.strings::PLAY_VIDEO_PLAY	Spela
+Play.strings::PARAM_MIDI_ASSIGN	Tilldela
+Play.strings::PLAY_SOLID_COLOR_MASK	Enfärgad mask
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Åtkomst till Bilder krävs
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Former: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Växla till livesändning
+Play.strings::SHADER_PARAM_SLICES	Segment
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Kropp %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulens
+Play.strings::PLAY_TAP_TO_ADD_FX	Tryck för att lägga till effekt
+Play.strings::TV_CAST_BUSY	En annan enhet sänder redan till den här TV:n. Stoppa den sändningen och försök igen.
+Play.strings::SKETCH_REGION_INSIDE	Inuti former
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Kunde inte förbereda uppladdningen.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Mask visar visualiseringen bara inuti valda former. Utskärning tar bort formerna från visualiseringen.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Bildruta %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Värde och område
+Play.strings::PLAY_RECORD_CLOSE	Stäng
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Kunde inte spara aktuell bildruta.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Cykelhastighet
+Play.strings::PLAY_LEARN_MORE	Läs mer
+Play.strings::PLAY_SAVE_UPDATED_DATE	Uppdaterad 
+Play.strings::PARAM_INFO_HAND_TITLE	Handspårning
+Play.strings::PLAY_BALL_DROP_GRAVITY	Gravitation
+Play.strings::PLAY_REORDER_INPUT	Ordna om indata
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Finns redan
+Play.strings::PLAY_SAVE_SAVED	Sparat
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Lägger till ljud...
+Play.strings::PLAY_VISUAL_HIDDEN	Visualisering dold
+Play.strings::SHADER_PARAM_CENTER_Y	Mittpunkt Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Det gick inte att läsa in visualiseringen
+Play.strings::PLAY_EDIT_CROP	Redigera beskärning
+Play.strings::PLAY_VISUALS_SEE_ALL	Visa alla
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Effekter och beskärning
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Not %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Studs
+Play.strings::PLAY_FIRST_EFFECT_BODY	Effekter läggs ovanpå din visualisering.\nProva Kalejdoskop eller Plattor.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Håll telefonen så nära projektorns lins som möjligt.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Riktning
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Klipp direkt till nästa scen
+Play.strings::TV_CONNECTING	Ansluter…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Visar en liten live-FPS-mätare i rubriken för Spela.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Rikta projektorn mot ytan du vill rita av.
+Play.strings::PLAY_ABOUT_EFFECTS	Om effekter
+Play.strings::PLAY_SAVE_UPDATED	Uppdaterad
+Play.strings::TV_PAIR_PIN_TITLE	Ange TV:ns PIN-kod
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Rotation
+Play.strings::PARAM_INFO_MOD_BODY	LFO:er för parametern upp och ned i en upprepad våg utan indata. Synkroniserade LFO:er följer global BPM. Envelopper stiger och faller en gång per utlösning. Det finns fyra av varje; ställ in fart och form i menyn Ljudreaktiv. En LFO kan styra flera parametrar samtidigt.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Upplösning
+Play.strings::TV_AIRPLAY_NOTE	AirPlay har mer fördröjning än Lazy Lighting Link. För liveframträdanden rekommenderar vi Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Tryck på Skärmdubblering
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Medelstor buffert. Ett bra standardval för sändning i det lokala nätverket.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Fläckstyrka
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Vid rullning
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Passa in ramen.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Visualiseringen visas bara på valda former.
+Play.strings::PLAY_PLAYBACK_REPEAT	Upprepa
+Play.strings::PLAY_SAVE_FAILED	Kunde inte spara
+Play.strings::PLAY_SCENE_OPEN	Öppna
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Visar den senast valda formen som inte är en rektangel i Anpassa.
+Play.strings::SKETCH_REGION_INVERSE	Omvänt
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Liten buffert. Minst fördröjning, men kräver stabilt Wi-Fi.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Radera ”%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Överallt
+Play.strings::PLAY_PLAYBACK_ONCE	En gång
+Play.strings::TV_READ_CONNECTION_GUIDE	Läs anslutningsguiden
+Play.strings::PARAM_INFO_MOD_TITLE	LFO och envelop
+Play.strings::Adjust audio to new scene length	Anpassa ljudet till scenens nya längd
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Omvänd lagerordning
+Play.strings::SKETCH_NAME_PLACEHOLDER	Skissnamn
+Play.strings::PLAY_CUTOUT_APPLIED	Utskärning tillämpad
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Manuellt tillagd projektor
+Play.strings::PLAY_FX_POST_CROP	Efter beskärning
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Öppna Inställningar
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Stänger av ljudet i videor du importerar till Spela.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Tona via svart mellan scener
+Play.strings::PLAY_VIDEO_RESTART	Starta om
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Återställa alla förinställningar?
+Play.strings::SKETCH_DELETE_MESSAGE	Alla dess bildrutor tas bort. Detta kan inte ångras.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Inget djup än. Lägg till det med Alternativ i Mapping.
+Play.strings::SKETCH_SMOOTH_STROKES	Jämna ut
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Detta ersätter den aktuella mappningen.
+Play.strings::TV_SCANNER_CONNECTING	Ansluter…
+Play.strings::PLAY_SCENES_INFO_TITLE	Scener
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Inga sparade mappningar
+Play.strings::SKETCH_RENAME_TITLE	Byt namn på skiss
+Play.strings::PLAY_REPLACE_VISUAL	Ersätt visualisering
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Ange IP-adressen som visas under ”Manual Connection” i TV-appen.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Styr projektorns liverendering. Högre inställningar kan använda mer ström.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Jämna ut
+Play.strings::PLAY_BALL_DROP_RESET	Nollställ
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Rita
+Play.strings::PLAY_PRESET_UPDATE	Uppdatera förinställning
+Play.strings::TV_CONNECT_WITH_CABLE	Anslut med kabel i stället
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Env. %1$d
+Play.strings::PARAM_INFO_SET_UP	Ställ in spårning
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Förskjutning
+Play.strings::PLAY_PLAYBACK_LOOP	Loopa
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Redigerare
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Huvudtoning
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Ingen
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Dold bakom en annan visualisering — tryck för att flytta fram
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Teckning %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Balanserad
+Play.strings::PLAY_HIDE_VISUAL	Dölj visualisering
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Återställ alla förinställningar
+Play.strings::TV_CAST_SEARCHING_DETAIL	Se till att projektorn visar fliken ”Live Cast” och är på samma Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Kameran är inte tillgänglig
+Play.strings::FX_NAME_BLUR	Oskärpa
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Ladda upp bild
+Play.strings::PLAY_ADD_SHAPES_HINT	Lägg till former
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Spara mappning
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Styr uppspelning, omstart och rotation tillsammans.
+Play.strings::SHADER_PARAM_BLUR	Oskärpa
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — tiden gick ut
+Play.strings::TV_PAIR_PIN_MESSAGE	Ange den fyrsiffriga PIN-koden som visas på TV:n.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	”Skicka till TV” fungerar via Wi-Fi med appen Lazy Lighting Link på en projektor med Android TV eller Google TV. Du kan också trycka på ”Hämta”, kopiera videon till ett USB-minne och spela upp den direkt från projektorn.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	den aktuella projektorn
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Analyserar musik...
+Play.strings::PLAY_TIMELINE_SPLIT	Dela
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Gratis
+Play.strings::PLAY_VIDEO_MUTE	Stäng av ljud
+Play.strings::PARAM_MIDI_CC_PROMPT	Ange ett CC-nummer från 0 till 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Ta bilden, justera den och rita animationsbilder ovanpå.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 form
+Play.strings::SKETCH_BRUSH_MARKER	Tusch
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Livevideoingång
+Play.strings::PLAY_SHOW_PROJECT_NAME	Visa projektnamn
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Utseende
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Rensa
+Play.strings::SKETCH_DELETE_TITLE	Radera den här skissen?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	LIVEVIDEO
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Välj ett namn
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Tidslinje
+Play.strings::PARAM_INFO_HAND_BODY	Styr parametern med handen via kameran: X och Y följer handens position, Rotation dess vinkel och Avstånd hur nära den är. Slå först på spårning i menyn Ljudreaktiv.
+Play.strings::PLAY_TIMELINE_FLATTEN	Platta ut
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Dölj fält vid rullning
+Play.strings::FX_NAME_COLOR_CYCLE	Färgcykel
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Beskärningen sker först, sedan läggs effekterna bara på den beskurna delen, så effekten håller sig inom beskärningen.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Flödeshastighet
+Play.strings::PLAY_SCENES_INFO_WATCH	Se handledning
+Play.strings::PLAY_VIDEO_SCOPE	Omfattning
+Play.strings::TV_PAIR_BUSY	TV:n är upptagen. Gå tillbaka till ”Home” eller ”Live Cast” på TV:n och försök igen.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Aktuell BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Miniatyrer i minikarta
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Dölj visuallistan
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Sparat i Bilder
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Visualiseringen fyller ytan, medan valda former skärs ut och förblir mörka.
+Play.strings::SHADER_PARAM_TILES	Antal plattor
+Play.strings::PLAY_EXPORT_FINISHING	Slutför video...
+Play.strings::TV_OPEN_AIRPLAY	Öppna AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Kunde inte fånga bildrutan från tidslinjen.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Nya lager visas till vänster eller överst i listorna i stället för sist.
+Play.strings::PLAY_SAVE_SAVE_COPY	Spara kopia
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 parameter
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Tillgängliga TV-appar
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Förinställning %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Det gick inte att nå TV:n. Ha TV-appen öppen, anslut båda enheterna till samma Wi-Fi och tillåt åtkomst till lokalt nätverk för Lazy Lighting i Inställningar. Gäst-Wi-Fi eller ett VPN kan blockera anslutningen.
+Play.strings::TV_SCANNER_INSTRUCTION	Skanna QR-koden på TV:n
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Pennpensel
+Play.strings::TV_AIRPLAY_TITLE	Anslut med AirPlay
+Play.strings::PLAY_ENABLE	Aktivera
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Bandpensel
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Kombinera
+Play.strings::PLAY_UNHIDE	Visa
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Svartvitt
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Skriva över din sparade ”%@”?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Tuschpensel
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Hitta knappen för skärmdubblering
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Manuell anslutning
+Play.strings::TV_SWITCH_TO_PLAYBACK	Växla till uppspelning
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d s
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	En video kunde inte hämtas. Kontrollera anslutningen.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Kunde inte skapa PNG-bild
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	”%@” finns redan
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Reflexstyrka
+Play.strings::SKETCH_CAPTURE_INTRO	Fotografera projektionen och animera direkt ovanpå.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Nästa visualisering
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Tar bort alla sparade förinställningar för denna visualisering och återgår till Förinställning A.
+Play.strings::PLAY_SHOW_FPS	Visa FPS
+Play.strings::PLAY_VISUALS	Visualiseringar
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Ta bilden så nära projektorn som möjligt.
+Play.strings::PLAY_ADD_FX	Lägg till effekt
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Kunde inte spara
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Effekter
+Play.strings::SKETCH_BRUSH_GLOW	Glöd
+Play.strings::PLAY_MASK	Mask
+Play.strings::TV_SEARCHING	Söker efter Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Rendera scenerna till en video
+Play.strings::PLAY_VIDEO_VOLUME	Volym
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Kunde inte starta videoexporten.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Tryckkraft
+Play.strings::SKETCH_PROJECTOR_PHOTO	Foto på projektorn
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Framåt
+Play.strings::SKETCH_ERASER_SIZE	Suddgummistorlek
+Play.strings::PLAY_PERFORMANCE_EMPTY	Lägg till en visualisering att styra
+Play.strings::PLAY_DELETE_FAILED	Kunde inte radera
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Föregående visualisering
+Play.strings::PLAY_ADD_TO_TIMELINE	Lägg till på tidslinjen
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Få med hela det upplysta området inom bildområdet.
+Play.strings::PARAM_OUTPUT_RANGE	Utdataområde
+Play.strings::PLAY_MASK_APPLIED	Mask tillämpad
+Play.strings::PLAY_FIRST_VISUAL_BODY	Visualiseringar spelas inuti dina mappade former. Börja med en shader, video eller bild.
+Play.strings::TV_CAST_PROFILE_LIVE	Live
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projektor inte ansluten
+Play.strings::PLAY_REORDER	Ändra ordning
+Play.strings::PLAY_VIDEO_UNMUTE	Slå på ljud
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Fyllpensel
+Play.strings::SKETCH_CLOSE_MESSAGE	Ditt verk stängs och läggs inte till i showen. Tryck på Klart om du vill spara det först.
+Play.strings::PLAY_CROP_ASPECT	Proportioner
+Play.strings::PLAY_SELECT_INPUT	Välj visualisering
+Play.strings::PLAY_PLAYBACK_PING_PONG	Fram och tillbaka
+Play.strings::FX_NAME_TILE	Plattor
+Play.strings::PLAY_SAVE_NEXT	Nästa
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Nyanscykel
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Parametrar: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	TV:n avvisade uppladdningen (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Den aktuella visualiseringen spelas fortfarande upp. Försök välja nästa visualisering igen.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Enkel export
+Play.strings::SKETCH_DRAFT_SAVED	Utkast sparat
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Ingen åtkomst till Bilder: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Fotot kunde inte läsas in. Din tidigare bild behölls.
+Play.strings::PLAY_FILL	Bakgrund
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Spridning
+Play.strings::TV_UPLOAD_NO_RESPONSE	TV:n svarade inte.
+Play.strings::SKETCH_BRUSH_PEN	Penna
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 visualisering
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Videoexporten misslyckades.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Projektorns identifierade upplösning är %@, så utmatning i %@ är inte tillgänglig.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Läsa in ”%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Ljudreaktion
+Play.strings::PLAY_SEND_TO_FRONT	Flytta längst fram
+Play.strings::TV_PLAYBACK_SENT	Skickat till TV
+Play.strings::PLAY_VIDEO_ROTATE	Rotera 90°
+Play.strings::PLAY_TROUBLESHOOT	Felsökning
+Play.strings::PLAY_BALL_DROP_IMAGE	Bild
+Play.strings::SKETCH_ANIMATION_STYLE	Animationsstil
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Vid maskering med en överlappande form syns visualiseringen bara i snittet.
+Play.strings::PLAY_VIDEO_AUDIO	Ljud
+Play.strings::SKETCH_ANIMATIONS_BODY	Skapa animationer bildruta för bildruta och projicera dem i slinga. Använd Former för att rita inuti eller utanför dina mappade former.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Effekterna läggs först på hela visualen, sedan skär beskärningen ut din del, så effekten kan klippas av vid beskärningens kanter.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projektor ansluten
+Play.strings::PLAY_TIMELINE	Tidslinje
+Play.strings::SKETCH_ALIGN	Justera
+Play.strings::PLAY_VIDEO_PLAYBACK	Uppspelning
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Svep nedåt från övre högra hörnet
+Play.strings::TV_MANUAL_ENTER_CODE	Ange IP-adress
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Redo att rendera %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Inga visuals hittades
+Play.strings::PLAY_SCENES_TITLE	Scener
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Försök igen från exportskärmen.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Tilldela nya visualiseringar automatiskt
+Play.strings::About Effects	Om effekter
+Play.strings::PARAM_ASSIGNED_BADGE	Tilldelad
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simulering
+Play.strings::PLAY_ADD_SCENE	Lägg till scen
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Glödpensel
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f s
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Sök visuals
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Flytta spelhuvudet längre från segmentets kant.
+Play.strings::PLAY_TUT_SCENES_HERE	Öppna dina scener här
+Play.strings::FX_NAME_INVERT	Invertering
+Play.strings::PLAY_MASK_INFO_TITLE	Masker och utskärningar
+Play.strings::PLAY_SEND_FORWARD	Flytta framåt
+Play.strings::SKETCH_ANIMATIONS_TITLE	Ritade animationer
+Play.strings::SKETCH_ERROR_TITLE	Skissfel
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ är klart
+Play.strings::PLAY_BALL_DROP_SPACE	Rymden
+Play.strings::PLAY_INPUT_CROP_LOCATION	Placering av indatabeskärning
+Play.strings::SKETCH_BRUSH_RIBBON	Band
+Play.strings::TV_LAZY_LINK_BODY	Öppna appen Lazy Lighting TV på projektorn eller TV:n och välj enheten i listan nedan. Båda enheterna måste vara på samma Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	För många parkopplingsförsök. Vänta en stund och försök igen.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Du kan öppna det igen från skisskameran; det börjar vid justeringen.
+Play.strings::PLAY_EXPORT_TIMELINE	Exportera tidslinje
+Play.strings::TV_LAZY_LINK_SUBTITLE	Hämta appen på projektorn med Android TV eller Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Flytta bakåt
+Settings.strings::SETTINGS_REMOTE_VIDEO	Använd som fjärrvideokälla
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Cache rensad
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Meddelande
+Settings.strings::SETTINGS_GUIDE	Guide
+Settings.strings::DOWNLOAD_VISUALS_ALL	Hämta alla
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Storlekarna är ungefärliga videofilstorlekar. Hämtade loopar förblir tillgängliga medan appen är öppen; iOS kan ta bort dem senare om lagringsutrymmet börjar ta slut.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	Visualiseringar: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Hämtningen stoppades. Färdiga visualiseringar är klara att använda.
+Settings.strings::SETTINGS_FAQ	Vanliga frågor
+Settings.strings::SETTINGS_VERSION_FORMAT	Version %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Ljust
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Måste hämtas
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Skicka feedback
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Prenumererar på Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Dessa videor hämtas igen nästa gång du använder dem.
+Settings.strings::DOWNLOAD_VISUALS	Hämta visualiseringar
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Prenumererar på Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Videocache
+Settings.strings::SETTINGS_CONTACT_US	Kontakta oss
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	Att hämta: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Appens språk
+Settings.strings::SETTINGS_APPEARANCE	Utseende
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Visualiseringar som inte kunde hämtas: %d. Tryck på en kategori för att försöka igen.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Hämtar visualiseringar…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Alla valda visualiseringar har hämtats.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Hämtad
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Shader-, rit- och djupvisualiseringar ingår redan. Hämta videoloopar per kategori eller hämta alla.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	E-post (valfritt)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Återställ köp
+Settings.strings::SETTINGS_TITLE	Inställningar
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Hämtade VJ-loopar raderas. Sparade projekt och importerade videor påverkas inte.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Radera hämtade videor?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Mörkt
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Beräknar…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Vill du hellre betala per månad?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Den här visualiseringen kräver Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Gratis i 7 dagar
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	Få 7 dagar gratis. Inget dras förrän provperioden är över.
+Subscription.strings::SPECIAL_OFFER_TITLE	Lås upp 30 dagar med Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Om 7 dagar
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Lås upp alla visualiseringar
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Starta min gratisvecka
+Subscription.strings::SETUP_OFFER_START	Starta mina 30 gratisdagar
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Ta bort vattenstämpel
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Sedan %@ per år. Avsluta när som helst.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Om 5 dagar
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Din provperiod slutar om 2 dagar.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Fortsätt
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Ingen vattenstämpel · Obegränsade projekt · Alla visualiseringar
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Tryck för att prenumerera
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Engångsköp
+Subscription.strings::SUBSCRIPTION_YEAR	År
+Subscription.strings::SPECIAL_OFFER_CTA	Starta mina 30 gratisdagar
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Skaffa Lazy Lighting Pro för %@ i stället. Avsluta när som helst.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Videoexport kräver Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Gratis provperiod
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Du debiteras %@ varje år tills du avslutar.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Betalas månadsvis, avsluta när som helst
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Prenumerera nu
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	Först 7 dagar gratis, sedan %1$@ (%2$@/månad)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 dagar gratis
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	Först 7 dagar gratis, sedan %@/månad
+Subscription.strings::SURVEY_REVIEW_01	Den här appen fungerar så bra. Effekterna gör direkt varje yta till en lekplats för fantasin.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Reagerar på ljud
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Få hela appen, spara projekt och ta bort vattenstämpeln
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Smarta former kräver Pro
+Subscription.strings::SURVEY_REVIEW_02	Appen är rolig och intuitiv, särskilt om du precis har börjat med projektionsmappning. Rekommenderas varmt!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Ta bort vattenstämpeln, spara projektet och få alla Pro-funktioner.
+Subscription.strings::SETUP_OFFER_BODY	Börja med 30 gratisdagar och få premiumvisualiseringar, Pro-verktyg och obegränsade kreativa sessioner.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Låser upp hela appen
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Bästa pris
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Genomskinliga bilder kräver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Ljudreaktioner kräver Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Alla visuals, egna mappningar, spara och export. Ingen vattenstämpel.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Prova i 7 dagar
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Köp
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Lås upp livstidstillgång
+Subscription.strings::SURVEY_REVIEW_03	Jag använder den för att skapa ljusdekorationer i vardagsrummet inför högtider. Den är rolig och lätt att ställa in. Mina barn och jag har jättekul!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Se abonnemang
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Prenumerera
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Spara ditt projekt
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Gratis
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Skapa egna mappningar
+Subscription.strings::SPECIAL_OFFER_DECLINE	Nej tack
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	Efter din gratis provperiod på 7 dagar debiteras du %@ per månad om du inte avslutar abonnemanget.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Livekamera kräver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Att ta bort vattenstämpeln kräver Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Uppgradera till Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Den här mallen är en Pro-funktion
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Prova gratis
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Gör vilken yta som helst till en show
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Prova för %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Dra varje hörn till kuben · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Få alla Pro-funktioner
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	Efter din gratis provperiod på 7 dagar debiteras du %@ per år om du inte avslutar abonnemanget.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/år
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Spara mappningar
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Lås upp Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Spara %lld %%
+Subscription.strings::SURVEY_REVIEW_04	Oavsett om du är DJ eller bara vill ha kul med en projektor och din iPad hemma är det här appen för dig!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/månad
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Välj månadsvis
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Skapa mappningar
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Engångs
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 dagar gratis
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Mappa kuben för att låsa upp ditt specialerbjudande
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Betala %@ en gång och få tillgång för alltid.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modulering kräver Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Vi påminner dig om att provperioden snart är slut.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Spara 48 %
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Avsluta när som helst innan provperioden är slut
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Bildimport kräver Pro
+Subscription.strings::SURVEY_REVIEW_05	Jag har letat efter ett enkelt sätt att göra projektionsmappning. Att kunna göra det från min iPad och skicka till projektorn med AirPlay är fantastiskt!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	De första 7 dagarna gratis
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Skaffa Lazy Lighting Pro idag
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Ladda upp videor och bilder
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Nej tack
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Avsluta när som helst.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Projektorutgång
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Starta din gratis provperiod
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Lås upp Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Inbyggda visualiseringar
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	De första 7 dagarna gratis, sedan %@. Avsluta när som helst.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Ta bort vattenstämplar
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Jag älskar att kunna skapa fina effekter på resande fot med min bärbara projektor och iPad!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Veckovis
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Avsluta när som helst i dina App Store-inställningar.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Skaffa Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/månad
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Årsvis
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Livevideoingång kräver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Mappningsbakgrund kräver Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Pro-funktioner utvalda för dig
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Bildformer kräver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Den här effekten kräver Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Spara och läs in projekt med Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Du debiteras %@ varje månad tills du avslutar.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Debiteringen börjar. Du kan avsluta när som helst innan dess.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Mappad!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Spara och exportera
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Välj abonnemang
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Exportera projekt
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Livevideoingång
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Obegränsade projekt kräver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Videoimport kräver Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Starta gratis provperiod
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Använd den här mallen med full tillgång till appen
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Se alla abonnemang
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Sedan %@ per månad. Avsluta när som helst.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Livstid
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Sedan %@ per månad. Avsluta när som helst.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Vi påminner dig 2 dagar innan din provperiod tar slut
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Starta min gratisvecka
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Engångserbjudande
+Subscription.strings::SUBSCRIPTION_LETS_GO	Nu kör vi
+Subscription.strings::SETUP_OFFER_SKIP	Hoppa över erbjudandet
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Ta bort vattenstämpel
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Månadsvis
+Subscription.strings::SUBSCRIPTION_MONTH	Månad
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Betalas årsvis, bara %@/månad
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Idag
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Gör vilken yta som helst till en kreativ duk.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Guider
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Medel
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Den visas på din projektor just nu.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Jag har provat lite. Jag kan bara grunderna.
+Survey.strings::SURVEY_TARGET_HOUSE	Utsidan av mitt hus
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Du kan börja skapa direkt.
+Survey.strings::SURVEY_WISH_LOOKING	Jag tittar bara runt
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Lägg till en projektor när du är redo
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Videoexport
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Mappingbakgrund
+Survey.strings::SURVEY_BEFORE_LABEL	Före
+Survey.strings::SURVEY_TIME_TITLE	De flesta skapar sin första mappning på under 3 minuter
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Jag vill bara testa
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Färdiga projekt
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Anslut dig till över %@ personer som använder Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Spara så många projekt du vill
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Du kan hoppa över det här steget
+Survey.strings::SURVEY_WISH_MUSIC	Visuals synkade till musik
+Survey.strings::SURVEY_TASTE_NEON	Neonljus
+Survey.strings::SURVEY_FAVORITES_TITLE	Välj de mappningar du gillar
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Projicera en livebild från kameran
+Survey.strings::SURVEY_TASTE_OPTICAL	Svartvit illusion
+Survey.strings::SURVEY_WISH_PROJECTS	Flera projekt
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Det här är min första gång med projektionsmappning.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Saker hemma
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Vet inte än
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Spela in din show som video att dela
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Utomhusytor
+Survey.strings::SURVEY_GENDER_MALE	Man
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Ingen vattenstämpel
+Survey.strings::SURVEY_USE_CASE_HOME	Dekor för hemmet & högtider
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Värvningskod
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Ja, jag ser den
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Börja med designer för hus, presenter och mer
+Survey.strings::SURVEY_PROJECTOR_TITLE	Har du en projektor?
+Survey.strings::SURVEY_TIME_BODY	Ingen erfarenhet behövs.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Ser du det inte på projektorn?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Expert
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Alla animerade visualiseringar och videoloopar
+Survey.strings::SURVEY_WISH_HOLIDAY	Visuals med högtidstema
+Survey.strings::SURVEY_PICKS_BODY	Pro-verktyg som passar hur du vill använda Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Ingen fara om inte – du kan börja direkt på din iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	Visa den på en tv med AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Det är okej! Vi kan ställa in den senare.
+Survey.strings::SURVEY_TARGET_WALL	En vägg eller ett rum
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Dra i en forms hörn så att den passar alla föremål
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Livekamera
+Survey.strings::SURVEY_CORNER_CANT_SEE	Jag ser det inte på projektorn
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Titta på din enhet för att fortsätta
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Gemenskap
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Vilket innehåll är du intresserad av?
+Survey.strings::SURVEY_REFERRAL_TITLE	Var hörde du talas om oss?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Ingen erfarenhet
+Survey.strings::SURVEY_REFERRAL_OTHER	Annat
+Survey.strings::SURVEY_PICKS_TITLE	Utvalt för dig
+Survey.strings::SURVEY_WISHES_TITLE	Toppen!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Lägg till glöd, färg och rörelse på valfri visualisering
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Vänner eller familj
+Survey.strings::SURVEY_PICKS_BASED_ON	För:
+Survey.strings::SURVEY_GENDER_TITLE	Vilket är ditt kön?
+Survey.strings::SURVEY_TARGET_OBJECT	Ett föremål, som en låda eller en staty
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Ingen vattenstämpel
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Nybörjare
+Survey.strings::SURVEY_TASTE_ORGANIC	Mjukt och organiskt
+Survey.strings::SURVEY_PHONE_BODY	Allt fungerar på den här skärmen först.
+Survey.strings::SURVEY_CONTENT_GEAR	Utrustningstips
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Anslut en projektor när du är redo
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Vi hjälper dig att ansluta den på en minut
+Survey.strings::SURVEY_CORNER_DONE	Perfekt! Det är projektionsmappning.
+Survey.strings::SURVEY_TASTE_PATTERN	Färgglada former
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Inga problem!
+Survey.strings::SURVEY_ANALYZING_TITLE	Anpassar din upplevelse
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Ja, även den som ligger längst in i garderoben.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Obegränsade projekt
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Skicka
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Kvinna
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Visualiseringar som pulserar och rör sig till din musik
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI-styrning
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Reagerar på ljud
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Förvandla vilket utrymme som helst till en ljusshow med Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Hur gammal är du?
+Survey.strings::SURVEY_CORNER_BODY	Titta på projektorn medan du drar.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Förhandsgranska alla visuals och skapa kompletta mappningar med bara din telefon
+Survey.strings::SURVEY_FEATURES_TITLE	Gör vad som helst till en ljusshow
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Betyg %@ i App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Livesändningar på sociala medier
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Jag jobbar redan professionellt med projektionsmappning.
+Survey.strings::SURVEY_PROJECTOR_NO	Inte än
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Det hjälper oss att utveckla funktioner till kommande uppdateringar.
+Survey.strings::SURVEY_USE_CASE_PARTY	Jag ska ha fest
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Vad vill du projicera på?
+Survey.strings::SURVEY_VISUALS_BODY	Något för varje vägg, föremål och säsong.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Hur mycket erfarenhet har du av projektionsmappning?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Förhandsgranska alla visuals och skapa kompletta mappningar med bara din iPad
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Fyll den med animerade visuella effekter, videor eller dina egna bilder
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Vilken visualisering gillar du mest?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Musikframträdanden med VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Smarta former
+Survey.strings::SURVEY_AGE_UNDER_18	Under 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Analyserar dina svar
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Nej, jag ser den inte
+Survey.strings::SURVEY_TARGET_TITLE	Vad vill du lysa upp först?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Börja skapa på din telefon nu
+Survey.strings::SURVEY_VISUALS_TITLE	Välj bland 100+ visualiseringar eller skapa dina egna
+Survey.strings::SURVEY_PHONE_TITLE	Ingen projektor än? Börja på telefonen
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting projicerar ljus på riktiga föremål, från en presentask till hela ditt hus.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Börja skapa nu och anslut projektorn senare
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Jag har gjort riktiga projekt, men lär mig fortfarande.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Du kan använda vilken projektor som helst
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Matchar visuals med ditt rum
+Survey.strings::SURVEY_GENDER_OTHER	Annat
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Designa och förhandsgranska din mappning direkt här
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Ange värvningskod\n(valfritt)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Alla effekter
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Ser du Lazy Lighting-logotypen på projektorn?
+Survey.strings::SURVEY_WISHES_BODY	Vilka funktioner vill du använda?
+Survey.strings::SURVEY_CORNER_TITLE	Dra hörnet så att det fyller projektorbilden
+Survey.strings::SURVEY_AFTER_LABEL	Efter
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Använda egna bilder och videor
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Ren bild på projektorn
+Survey.strings::SURVEY_FAVORITES_BODY	Det hjälper oss att anpassa din upplevelse.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Styr din show live från en MIDI-kontroller
+Survey.strings::SURVEY_PROJECTOR_YES	Ja, jag har en
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Låt den röra sig i takt med din musik
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Färdiga mallar
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Alla visualiseringar
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Väljer idéer åt dig
+Survey.strings::SURVEY_PROJECTOR_BODY	Ingen fara om inte – du kan börja direkt på din telefon.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Planera mappingen på ett foto av ditt rum
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Professionella installationer
+Survey.strings::SURVEY_USE_CASE_SHOWS	Shower, evenemang och installationer
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Ta ett foto och klipp ut föremålet som en form
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generator
+UI.strings::General	Allmänt
+UI.strings::Static	Statisk
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Korsskraffering
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Letar efter objekt…
+UI.strings::Listening for MIDI	Väntar på MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Splittrad mosaik
+UI.strings::Fill Color	Fyllnadsfärg
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Prismaglas
+UI.strings::Color Drift	Färgdrift
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	En spektral skanning lyser upp skarpa djupkonturer.
+UI.strings::Settings	Inställningar
+UI.strings::Smooth Squiggle Contours	Mjuka vågkonturer
+UI.strings::Neon Grid	Neonrutnät
+UI.strings::Time to fall back to zero.	Tid det tar att falla tillbaka till noll.
+UI.strings::Reveal	Framträdande
+UI.strings::Abstract Crystal Soup	Abstrakt kristallsoppa
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Välj shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Du kan ändra det senare.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Spelar upp hela formen vid varje trigger, hur kort slaget än är.
+UI.strings::Done	Klart
+UI.strings::Accent Color	Accentfärg
+UI.strings::Abstract Liquid Wire	Abstrakt flytande tråd
+UI.strings::Fill	Fyllning
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Sudda
+UI.strings::Adjust bands until the meter follows the music	Justera banden tills mätaren följer musiken
+UI.strings::Next	Nästa
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Glasskiktspuls
+UI.strings::Timing	Tidsinställning
+UI.strings::Audio reactive	Ljudreaktiv
+UI.strings::UI_UNDO	Ångra
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Tonsvep
+UI.strings::Border and Pin Color	Färg på kant och hörnpunkter
+UI.strings::Corner	Hörn
+UI.strings::Soft Blob	Mjuk klump
+UI.strings::Gift Ribbon	Presentband
+UI.strings::Line Drop	Fallande linjer
+UI.strings::DEPTH_CUTOUT_TITLE	Granska friläggningen
+UI.strings::Pom Bow	Pompomrosett
+UI.strings::Sketch	Teckning
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Förgrenade blixtar sprakar längs konturerna.
+UI.strings::DEPTH_FINISHING	Förbereder formen…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Spelar upp en form på den här parametern varje gång den utlöses — av ett slag i musiken eller en MIDI-not.
+UI.strings::Draw frame-by-frame animations for your projection.	Rita animeringar bildruta för bildruta för din projektion.
+UI.strings::Center	Mittpunkt
+UI.strings::Signal Square Tunnel	Kvadratisk signaltunnel
+UI.strings::Fader (pitch bend)	Fader (pitchbend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Lysande strömmar flyter längs sluttningarna på djupytan.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	En roterande stråle avslöjar avståndsringar och ekon formade av djupet.
+UI.strings::Play music in the room	Spela musik i rummet
+UI.strings::Gift Bow	Presentrosett
+UI.strings::Adjustment	Justering
+UI.strings::Last Control	Senaste reglage
+UI.strings::Looking for 4 tags	Söker efter 4 markörer
+UI.strings::Show visuals in mapping	Visa visualer vid mappning
+UI.strings::Autosave and Return Home	Spara automatiskt och gå till hemskärmen
+UI.strings::Telephoto	Telekamera
+UI.strings::BuiltInUltraWideCamera	Ultravidvinkelkamera
+UI.strings::Prismatic Reef	Prismatiskt rev
+UI.strings::Hand Control	Geststyrning
+UI.strings::Assign to Buttons	Tilldela till knappar
+UI.strings::Amoeba Walk	Vandrande amöba
+UI.strings::Gain	Förstärkning
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Inga visualer ännu
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Glasmålning
+UI.strings::DEPTH_RETAKE	Ta ett nytt foto
+UI.strings::Wired MIDI	Kabelansluten MIDI
+UI.strings::4 tags locked	4 markörer låsta
+UI.strings::Save Draft	Spara utkast
+UI.strings::Color Spread	Färgspridning
+UI.strings::Terms of Use	Användarvillkor
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Motriktade skanningar krockar över djupkonturerna.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Stjärnbilder
+UI.strings::Primary Color	Primärfärg
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Digitalt regn
+UI.strings::Eyes	Ögon
+UI.strings::Grid Sections	Rutnätsindelning
+UI.strings::Blob Jello	Geléklump
+UI.strings::Pixel Kaleido Burst	Pixelkalejdoskoputbrott
+UI.strings::Preparing camera	Förbereder kamera
+UI.strings::Remove	Ta bort
+UI.strings::This resets the colors and pattern on this page to their defaults.	Detta återställer sidans färger och mönster till standardvärdena.
+UI.strings::Unassigned	Ej tilldelad
+UI.strings::Camera	Kamera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Ekopuls
+UI.strings::UI_REDO	Gör om
+UI.strings::Neon Ember	Neonglöd
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Låt ljuset följa liveljud, mikrofon, linjeingång eller systemljud.
+UI.strings::Full	Full upplösning
+UI.strings::Restore to Defaults	Återställ standardvärden
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Redigera
+UI.strings::0.5x Ultra Wide	Ultravidvinkel 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Ångra
+UI.strings::Color	Färg
+UI.strings::Skip	Hoppa över
+UI.strings::1x Wide	Vidvinkel 1×
+UI.strings::Oil Swirl	Oljevirvel
+UI.strings::Configure Audio	Konfigurera ljud
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Parallaxvävpuls
+UI.strings::Pick an input source. You can change this any time in Settings.	Välj en ingångskälla. Du kan ändra den när som helst i Inställningar.
+UI.strings::Adjust Bass, Mid, and Treble bands	Justera bas, mellanregister och diskant
+UI.strings::Unused	Oanvänd
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Krusningar sprider sig från varje kontur och böjer färgerna som vatten.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Tryck på ett objekt för att behålla eller ta bort det.
+UI.strings::Bubbles	Bubblor
+UI.strings::Connections	Anslutningar
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Neonskylt
+UI.strings::Please try again.	Försök igen.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Fungerar bara med Fotolinjer-former.
+UI.strings::Style	Stil
+UI.strings::Device	Enhet
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Följer slaget: håller i så länge ljudet ligger över linjen och faller sedan.
+UI.strings::Pad or key	Pad eller tangent
+UI.strings::Receive wireless video from another device.	Ta emot trådlös video från en annan enhet.
+UI.strings::Add Background Image	Lägg till bakgrundsbild
+UI.strings::No controllable input selected	Ingen styrbar ingång vald
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Regnbåge
+UI.strings::Enable Mask Mode	Aktivera maskläge
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Trasiga, färgskiftande djuplinjer kryper över formen.
+UI.strings::Grid Line Color	Rutnätsfärg
+UI.strings::Shape	Form
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Penselstorlek
+UI.strings::Front Camera	Främre kamera
+UI.strings::How will you drive the show?	Hur vill du styra showen?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Välj ljudkällan som ska analyseras för ljudreaktiva effekter i realtid.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Regnbågsfärgade djuplinjer vandrar och pulserar tillsammans.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Varm hamrad metall under långsamt rullande ljus.
+UI.strings::PHOTO_DEPTH_LOADING	Läser in foto…
+UI.strings::Switch Scene (Backward)	Byt scen (bakåt)
+UI.strings::Connected: %@	Ansluten: %@
+UI.strings::Abstract Ink Vortex	Abstrakt bläckvirvel
+UI.strings::UI_IMPORT_FROM_PHOTOS	Importera från Bilder
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Regnbågsglas med ljusbrytning och rörliga högdagrar på ytan.
+UI.strings::Recommended	Rekommenderas
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Ett rörligt ljus avslöjar höjden genom högdagrar och slagskuggor.
+UI.strings::Filled	Fylld
+UI.strings::Text	Text
+UI.strings::Live VJ	Live-VJ
+UI.strings::Overlay Accent	Överlappningsaccent
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Glödande rutor i ädelstensfärger böjer sig efter motivets djup.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Färggränsen sveper om och om igen genom djupet i samma riktning.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Justera
+UI.strings::Controls the local mapping editor shape design.	Styr formernas utseende i enhetens mappningsredigerare.
+UI.strings::DEPTH_CROP_GUIDE	Dra i hörnen för att ändra storlek eller dra inuti för att flytta. ”Rektangel” håller kanterna raka; ”Fri” flyttar varje hörn för sig.
+UI.strings::Pie Shape	Cirkelsektor
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Ge åtkomst till kameran i Inställningar för att använda hand- och ansiktsspårning.
+UI.strings::Timeline	Tidslinje
+UI.strings::Squiggle Contours	Vågkonturer
+UI.strings::Interference	Interferens
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Kristallfasetter
+UI.strings::DEPTH_DETECTION_SUBTITLE	Gör om ett foto till en form med djupkänsliga visualiseringar.
+UI.strings::Monthly	Månadsvis
+UI.strings::No HomeKit light bulbs found.	Inga HomeKit-lampor hittades.
+UI.strings::External	Extern
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Förgrenade blixtar följer reliefen med en mjuk efterglöd.
+UI.strings::Sine Warp Thing	Sinusförvrängning
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Abstrakt plasmadimma
+UI.strings::Any	Alla
+UI.strings::Brush Cycle	Penselcykel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Punktmolnspuls
+UI.strings::Vhs Tape Contour	VHS-bandkonturer
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	En kall skanning i motsatt riktning avslöjar fina djupsteg.
+UI.strings::Abstract Pulse Veins	Abstrakta pulsådror
+UI.strings::Listening for Note	Väntar på not
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Klyftpuls i loop
+UI.strings::No device connected	Ingen enhet ansluten
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Följer tangenten: håller i medan den är nedtryckt och faller när den släpps.
+UI.strings::Recent	Senaste
+UI.strings::Get notified	Få notiser
+UI.strings::Play All Visuals	Spela upp alla visualiseringar
+UI.strings::Play Once	Spela en gång
+UI.strings::Restore Purchases	Återskapa köp
+UI.strings::Synthwave Chrome Road	Synthwave-kromväg
+UI.strings::Delete	Radera
+UI.strings::Tags locked. Capturing...	Markörer låsta. Tar bild…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Bilden bryts upp i drivande blyglasbitar.
+UI.strings::PULSE_VISUALS	Puls
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Ta eller välj ett foto. Vi tar bort bakgrunden och beräknar djupet på din enhet.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Inställningar för Ljudsynkronisering gäller för alla visualiseringar i projektet.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Kalejdoskop 2
+UI.strings::Chrome Weave	Kromväv
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Kantlågor
+UI.strings::Psychedelic Velvet Star	Psykedelisk sammetsstjärna
+UI.strings::DEPTH_CROP_RESET	Återställ beskärning
+UI.strings::Get Started	Kom igång
+UI.strings::Sky	Himmelsblå
+UI.strings::Bend ch %d	Bend kan. %d
+UI.strings::Would you like push notifications?	Vill du ha pushnotiser?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Sluttningsströmpuls
+UI.strings::Mapping Design	Mappningsdesign
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Ställ en fråga eller berätta hur vi kan förbättra Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Öppna Ljud-/MIDI-inställningar på din Mac
+UI.strings::DEPTH_REVIEW_GUIDE	Ljusare är närmare. Nästa lägger till formen på dess plats i fotot; flytta och förvräng den så att den passar.
+UI.strings::Smart Bulb	Smartlampa
+UI.strings::Template Image Opacity	Mallbildens opacitet
+UI.strings::Draw	Rita
+UI.strings::Bank Controls	Bankkontroller
+UI.strings::Ambient Glow	Stämningsglöd
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Höjdkurvor ritade av ljus och skugga glider över bilden.
+UI.strings::BuiltInTrueDepthCamera	TrueDepth-kamera
+UI.strings::Use the built-in camera or add an external feed.	Använd den inbyggda kameran eller lägg till en extern videokälla.
+UI.strings::Laser Lattice	Lasergitter
+UI.strings::Brush Speed	Penselhastighet
+UI.strings::Face Tracking adds eye circle controls here.	Ansiktsspårning lägger till kontroller för ögoncirklar här.
+UI.strings::Onion Skin Frames	Referensbildrutor
+UI.strings::Large-scale mapping	Storskalig mappning
+UI.strings::Accent	Accentfärg
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Mjuka pärlemorfärger skimrar över ytans konturer.
+UI.strings::PHOTO_LINES_SUBTITLE	Gör en målning eller ett foto till en form med visuals som följer dess linjer.
+UI.strings::Clear	Rensa
+UI.strings::Window	Fönster
+UI.strings::Free	Fritt tempo
+UI.strings::DEPTH_USE_PHOTO	Använd foto
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Välj ”Livevideoingång” på huvudenheten och sedan ”Sök efter fjärrvideo”.
+UI.strings::Ready	Redo
+UI.strings::BEST SIGNAL	Bästa signal
+UI.strings::Privacy Policy	Integritetspolicy
+UI.strings::Psychedelic	Psykedelisk
+UI.strings::Saved	Sparat
+UI.strings::Not assigned	Ej tilldelad
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Djupplattor andas och tänds i en kaskad.
+UI.strings::Info	Info
+UI.strings::Stop Cast	Stoppa casting
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Spiralformade djuplinjer roterar över ytan.
+UI.strings::Sketch Animation	Ritad animering
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Ljuskometer rusar längs varje linje i fotot.
+UI.strings::Speed	Hastighet
+UI.strings::Special Offer	Specialerbjudande
+UI.strings::React to your mapped shapes	Reagerar på dina mappade former
+UI.strings::Fade	Uttoning
+UI.strings::Looking for body	Söker efter en kropp
+UI.strings::Neon Ribbons	Neonband
+UI.strings::No saved sketches yet.	Inga sparade teckningar ännu.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Måla för att sudda områden eller lägga till dem igen. Använd två fingrar för att flytta och zooma.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Fel: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Sammetsvågor
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Glödande djupringar driver och flimrar som heta kol.
+UI.strings::Density	Täthet
+UI.strings::Your project will be auto-saved.	Projektet sparas automatiskt.
+UI.strings::Psychedelic Candy Warp	Psykedelisk godisförvrängning
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Djupmodellen kunde inte hämtas. Kontrollera anslutningen och tryck på Försök igen.
+UI.strings::Warp	Förvrängning
+UI.strings::Triangle	Triangelvåg
+UI.strings::White	Vit
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Byt scen (framåt)
+UI.strings::Shaders	Shaders
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Pulserande, självlysande celler driver längs den fotograferade ytan.
+UI.strings::External Watermark	Extern vattenstämpel
+UI.strings::App animations can cause visuals to lag or drop frames.	Appanimeringar kan orsaka fördröjningar eller tappade bildrutor.
+UI.strings::Border Color	Kantfärg
+UI.strings::PHOTO_LINES_FEWER	Färre linjer
+UI.strings::Your current session will close.	Din aktuella session stängs.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	En het front lämnar glödande lager i sitt kölvatten.
+UI.strings::Camera access is needed	Kameraåtkomst krävs
+UI.strings::Microphone	Mikrofon
+UI.strings::PHOTO_DEPTH_FAILED	Bilden kunde inte bearbetas. Försök igen eller gå tillbaka och välj ett annat foto.
+UI.strings::PHOTO_DEPTH_CLOSE	Stäng
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Havsljus
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Inget motiv hittades i förgrunden. Gå tillbaka och prova ett foto där motivet skiljer sig tydligare från bakgrunden.
+UI.strings::Line-in or System Output	Linjeingång eller systemljud
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Dubbelklicka på Nätverk i MIDI-studion
+UI.strings::Reset	Nollställ
+UI.strings::Oscillo Ring	Svängande ring
+UI.strings::Synthwave Glow Rain	Synthwave-ljusregn
+UI.strings::UI_SAVE	Spara
+UI.strings::Amoeba Smooth	Mjuk amöba
+UI.strings::Ring	Ring
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Bilden byggs upp av drivande serietidningsprickar.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Slå på notiser för nya funktioner och användbara påminnelser.
+UI.strings::UI_OPEN	Öppna
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Ispuls (original)
+UI.strings::Sine	Sinusvåg
+UI.strings::Mint	Mint
+UI.strings::PHOTO_LINES_TRACING	Spårar linjer…
+UI.strings::Choose Parameter	Välj parameter
+UI.strings::DEPTH_CROP_FREE	Fri
+UI.strings::Disable app animations	Stäng av appanimeringar
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Anpassa livevärdena och spårningsmarkörerna på kamerabilden.
+UI.strings::Previous Sketches	Tidigare teckningar
+UI.strings::UI_CAMERA	Kamera
+UI.strings::Pixel Acid Checker	Skarpfärgat pixelschack
+UI.strings::Enable audio reactive	Aktivera ljudreaktion
+UI.strings::Liquid	Vätska
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Reagerar på former
+UI.strings::Square Sequence Tiles	Plattor med kvadratsekvenser
+UI.strings::Output	Utdata
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Plasmaband
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Tryck på Lär in och tryck sedan på knappen på din kontroller. Sparas på den här enheten för alla projekt.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Välj den uppsättning som passar din kontroller, dator eller enhet.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Följder av tre avklingande ekon rör sig genom varje djuplager.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Släpljus
+UI.strings::Redo	Gör om
+UI.strings::Bass	Bas
+UI.strings::Keep Editing	Fortsätt redigera
+UI.strings::Show Visual	Visa innehåll
+UI.strings::Checkerboard Sections	Schackrutor
+UI.strings::AUD	LJUD
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Tillåt mikrofonåtkomst för att styra visualerna med ljudet i rummet.
+UI.strings::Connect the controller with USB or an adapter	Anslut kontrollern via USB eller en adapter
+UI.strings::Time to rise to the top.	Tid det tar att stiga till toppen.
+UI.strings::Pair controller	Parkoppla kontroller
+UI.strings::Got feedback?	Har du synpunkter?
+UI.strings::UI_RESET	Nollställ
+UI.strings::Audio • Treble	Ljud • Diskant
+UI.strings::DEPTH_REMOVING_BACKGROUND	Tar bort bakgrunden…
+UI.strings::Pixel Square Tunnel	Pixelkvadrattunnel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Reliefljuspuls
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Fram • %@
+UI.strings::Configure	Konfigurera
+UI.strings::Return Home?	Tillbaka till startsidan?
+UI.strings::Cloudscape Drift	Drivande moln
+UI.strings::Pick the tool that feels closest to your current workflow.	Välj verktyget som passar bäst med ditt nuvarande arbetssätt.
+UI.strings::Recent Messages	Senaste meddelanden
+UI.strings::Medium	Mellan
+UI.strings::Warp Plasma	Förvrängd plasma
+UI.strings::Level it holds at while the trigger is on.	Nivån som hålls medan triggern är aktiv.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Hamrat guld glöder när en mjuk våg når varje djuplager.
+UI.strings::What audio should it follow?	Vilket ljud ska det följa?
+UI.strings::MIDI Monitor	MIDI-monitor
+UI.strings::BEST FOR COMPUTER SETUPS	Passar med dator
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Sonarpuls
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Smältande färg
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Eldflugesvärm
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Stegpuls
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Använd ett ljudkort, en mixer eller omdirigerat ljud för en renare signal.
+UI.strings::Ready-made video loops	Färdiga videoloopar
+UI.strings::Tap to learn	Tryck för att tilldela
+UI.strings::Off	Av
+UI.strings::UI_SELECT_PHOTO	Välj foto
+UI.strings::Time to fall back to zero once the trigger ends.	Tid det tar att falla tillbaka till noll när triggern slutar.
+UI.strings::Audio	Ljud
+UI.strings::Grid	Rutnät
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Två motriktade linjefält skapar ljusa kollisioner.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Mjuka regnbågsfärger skiftar genom hela djupomfånget.
+UI.strings::Mid	Mellanregister
+UI.strings::Ready. Tags found.	Redo. Markörer hittade.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Glödande lavaådror flyter genom den djupformade ytan.
+UI.strings::%@ active	Aktiv källa: %@
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Konturkrusningar
+UI.strings::Perfect for animating via timeline or reacting to audio	Passar för animering på tidslinjen eller reaktion på ljud
+UI.strings::Neon Runner	Neonlopp
+UI.strings::Hand Tracking	Handspårning
+UI.strings::NO CABLES	Inga kablar
+UI.strings::Targets	Mål
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Radarsvep
+UI.strings::LOW LATENCY	Låg fördröjning
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Rör en ratt, fader eller pad — allt som kontrollern skickar visas här.
+UI.strings::Neon Strands	Neontrådar
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Norrskenspuls
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Neonkonturer
+UI.strings::Synthwave Wire Tunnel	Synthwave-trådtunnel
+UI.strings::Ready. Hold still.	Redo. Håll stilla.
+UI.strings::Cycle Speed	Cykelhastighet
+UI.strings::Live Performances	Liveframträdanden
+UI.strings::PHOTO_DEPTH_LIBRARY	Välj ett foto
+UI.strings::All	Alla
+UI.strings::Modulation settings are project-wide on all visuals.	Modulationsinställningar gäller för alla visualiseringar i projektet.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Bilden slits upp i block och delade färger i plötsliga utbrott.
+UI.strings::UI_ADD	Lägg till
+UI.strings::Box Grid	Kubrutnät
+UI.strings::DEPTH_DOWNLOADING	Hämtar djupmodell…
+UI.strings::Live	Direkt
+UI.strings::UI_BACKGROUND	Bakgrund
+UI.strings::Rotation	Rotation
+UI.strings::Spin	Snurr
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Inga separata objekt hittades. Använd Sudda för att ta bort områden.
+UI.strings::Nothing received yet	Inget mottaget ännu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Spruckna islinjer glider och gnistrar genom djupet.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Gäller utmatningen på den externa skärmen.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Vi kan meddela dig om nya mallar, funktioner och användbara påminnelser.
+UI.strings::Power	Ström
+UI.strings::Note	Not
+UI.strings::Restore	Återställ
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Ge Lazy Lighting åtkomst till kameran i Inställningar eller välj ett foto nedan.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Abstrakt pulsnät
+UI.strings::Microphone access denied	Ingen mikrofonåtkomst
+UI.strings::Geometric	Geometrisk
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	Öppna MIDI-inställningarna och kontrollera att enheten visas
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Ljus färg droppar ner i strimmor tills en kant stoppar den.
+UI.strings::Press a button…	Väntar…
+UI.strings::DEPTH_REVIEW_TITLE	Granska djupet
+UI.strings::Neon Boxes	Neonkuber
+UI.strings::Projection Mapping	Projektionsmappning
+UI.strings::Source	Källa
+UI.strings::Flow Gradient	Flytande färgövergång
+UI.strings::Sketch Flow	Ritflöde
+UI.strings::Brightness	Ljusstyrka
+UI.strings::Fit	Anpassa
+UI.strings::Turbo Lence	Turbulens
+UI.strings::CAMERAS	Kameror
+UI.strings::Frames Per Second	Bildrutor per sekund
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Hörn och korsningar blir tindrande stjärnor sammanlänkade i stjärnbilder.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Kosmiskt stoft
+UI.strings::Photo Library	Bildbibliotek
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Hämta
+UI.strings::PHOTO_DEPTH_CAMERA	Ta ett foto
+UI.strings::Controller	Kontroller
+UI.strings::CC	CC
+UI.strings::Annual	Årsvis
+UI.strings::DEPTH_RETRY	Försök igen
+UI.strings::Incoming MIDI ready	MIDI-ingång redo
+UI.strings::Undo	Ångra
+UI.strings::Ball Drop	Fallande bollar
+UI.strings::Holiday	Högtider
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Diskant
+UI.strings::DEPTH_SETTING_UP	Förbereder djupigenkänning…
+UI.strings::Input	Ingång
+UI.strings::Open Settings	Öppna Inställningar
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Ansluter till %@…
+UI.strings::Choose the input source	Välj ingångskälla
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Laserskanning
+UI.strings::How is MIDI connected?	Hur är MIDI anslutet?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume eller en annan app som skickar nätverks-MIDI.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Rasterpop
+UI.strings::Brush Size	Penselstorlek
+UI.strings::Visuals & Motion	Visualer och rörelse
+UI.strings::Connect an interface or routed system output, then choose the source.	Anslut ett ljudkort eller en omdirigerad systemutgång och välj källa.
+UI.strings::Custom	Anpassad
+UI.strings::Shapes	Former
+UI.strings::FOUND	Hittad
+UI.strings::Move	Rörelse
+UI.strings::Play	Spela
+UI.strings::Pop-up events	Popup-evenemang
+UI.strings::Hue	Nyans
+UI.strings::UI_SEND	Skicka
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Fasetter i ädelstensfärger fångar rörligt ljus över djupkartan.
+UI.strings::Psychedelic Oil	Psykedelisk olja
+UI.strings::BuiltInWideAngleCamera	Vidvinkelkamera
+UI.strings::Brand new to this	Helt ny på det här
+UI.strings::Exporting...	Exporterar…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Gröna och violetta ljusridåer böjer sig och driver med djupet.
+UI.strings::PHOTO_DEPTH_TITLE	Djupigenkänning
+UI.strings::Dot	Punkt
+UI.strings::Return Rate	Återgångshastighet
+UI.strings::Solid Color	Enfärgat
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Hela fotot
+UI.strings::Band	Band
+UI.strings::DEPTH_VISUALS_SUBTITLE	Fungerar bara med djupformer.
+UI.strings::Neon Contour Field	Neonkonturfält
+UI.strings::Pixel Plasma Tiles	Pixelplasmaplattor
+UI.strings::Random	Slumpmässig
+UI.strings::Audio Bands	Frekvensband
+UI.strings::Abstract Matter Bloom	Abstrakt materieblomning
+UI.strings::Mask	Mask
+UI.strings::Resume Last Drawing	Fortsätt senaste teckningen
+UI.strings::Importing video	Importerar video
+UI.strings::Save Current Frame to Photos	Spara aktuell bildruta i Bilder
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Ekopuls (original)
+UI.strings::Watermark	Vattenstämpel
+UI.strings::Modulation	Modulation
+UI.strings::Tracked Parameters	Spårade parametrar
+UI.strings::Eye Indicators	Ögonindikatorer
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Vattenstämpelinställningar
+UI.strings::Abstract Ribbon Storm	Abstrakt bandstorm
+UI.strings::Turn one control at a time.	Vrid en kontroll i taget.
+UI.strings::Attack	Attack
+UI.strings::GREAT FOR AMBIENT ROOMS	Passar för stämningsljus
+UI.strings::PHOTO_SHAPE_TITLE	Objektutklipp
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Inga parametrar kopplade till ansiktet ännu
+UI.strings::Lavender	Lavendel
+UI.strings::DEPTH_DETECTION_TITLE	Djupigenkänning
+UI.strings::Treb	Diskant
+UI.strings::CTRL	STYR.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Flera ljusa ekon färdas genom djuplagren.
+UI.strings::Listening for CC	Väntar på CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Stegpuls (original)
+UI.strings::Allow microphone access when prompted	Tillåt mikrofonåtkomst när du blir tillfrågad
+UI.strings::Rot	Rot.
+UI.strings::Bubble Edge	Bubbelkant
+UI.strings::Opacity (All)	Opacitet (alla)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	En låg lampa cirklar runt bilden och mejslar fram dess drag i relief.
+UI.strings::Value Indicators	Värdeindikatorer
+UI.strings::Abstract Square Tunnel	Abstrakt kvadrattunnel
+UI.strings::Sides	Sidor
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Klyftpuls (original)
+UI.strings::Turbulence	Turbulens
+UI.strings::Trigger	Trigger
+UI.strings::PHOTO_LINES_ADD_SHAPE	Lägg till form
+UI.strings::ch %d	kan. %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Formade sammetsveck fångar mjukt, färgat ljus.
+UI.strings::Connect your audio interface or mixer	Anslut ditt ljudkort eller din mixer
+UI.strings::Overlay Indicators	Indikatorer över bilden
+UI.strings::MIDI controller connected	MIDI-kontroller ansluten
+UI.strings::Missing Visual	Visual saknas
+UI.strings::How to set up Network MIDI in Ableton / Logic	Ställ in nätverks-MIDI i Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Regnbågspuls
+UI.strings::Position	Position
+UI.strings::No parameters available	Inga parametrar tillgängliga
+UI.strings::PHOTO_LINES_MORE	Fler linjer
+UI.strings::Plasma Glow	Plasmaglöd
+UI.strings::Visuals	Visualiseringar
+UI.strings::LIVE VIDEO	Livevideo
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Stöder djup-visuals
+UI.strings::Synth Tiles	Synthplattor
+UI.strings::Not Now	Inte nu
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Smält guldpuls
+UI.strings::USB MIDI Device	USB-MIDI-enhet
+UI.strings::Audio • Total	Ljud • Totalt
+UI.strings::No active visual	Inget aktivt visuellt innehåll
+UI.strings::Switching camera	Byter kamera
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Speglande krom träder fram när en mjuk våg passerar genom varje djuplager.
+UI.strings::Background Image	Bakgrundsbild
+UI.strings::Neon Pulse	Neonpuls
+UI.strings::Wireless MIDI	Trådlös MIDI
+UI.strings::Try again	Försök igen
+UI.strings::Taking photo	Tar bild
+UI.strings::Split Canvas	Dela arbetsytan
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Ditt utklipp
+UI.strings::Professional Install	Professionell installation
+UI.strings::Enable this iPhone in the Directory list	Aktivera denna iPhone i kataloglistan
+UI.strings::Pause All Visuals	Pausa alla visualiseringar
+UI.strings::Customize	Anpassa
+UI.strings::Close Sketch	Stäng teckning
+UI.strings::Dual Wide	Dubbel vidvinkelkamera
+UI.strings::Network Session 1	Nätverkssession 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminiscens
+UI.strings::4 tags found	4 markörer hittade
+UI.strings::Neon Aurora	Neonnorrsken
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Varje färgområde skiftar långsamt nyans i sin egen rytm.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Regnbågspuls (original)
+UI.strings::Sine Warp	Sinusförvrängning
+UI.strings::Videos	Videor
+UI.strings::UI_SELECT_ALL	Markera alla
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Klara neonband slingrar sig runt den fotograferade ytan.
+UI.strings::PHOTO_LINE_VISUALS	Fotolinjer
+UI.strings::Watch · 2 min	Titta · 2 min
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Vävda ljustrådar förskjuts i olika hastighet över djupytan.
+UI.strings::No Source	Ingen källa
+UI.strings::Start	Starta
+UI.strings::Turn on Bluetooth for this device	Slå på Bluetooth på den här enheten
+UI.strings::Menu	Meny
+UI.strings::Crop	Beskär
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Mjuk norrskensrök pulserar genom fotots djup.
+UI.strings::Visual	Visual
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Levande palett
+UI.strings::Synthwave Neon Sun Bands	Synthwave-neonsolränder
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Dataglitch
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Område: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Interferenspuls (original)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Linjekänslighet
+UI.strings::Channel %d	Kanal %d
+UI.strings::BuiltInTripleCamera	Trippelkamera
+UI.strings::Ready. Looking for 4 tags.	Redo. Söker efter 4 markörer.
+UI.strings::Tap to enable microphone	Tryck för att aktivera mikrofonen
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Pennstreck av ljus följer penseldragen och ritar om bilden.
+UI.strings::Audio Reactive	Ljudreaktiv
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Ispuls
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	En lysande skanning sveper från avlägsna ytor mot närmare.
+UI.strings::Time to settle from the top down to the sustain level.	Tid det tar att sjunka från toppen ned till sustainnivån.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Djup
+UI.strings::UI_PAIR	Parkoppla
+UI.strings::Hand	Hand
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Varje kontur blir ett surrande, flimrande neonrör.
+UI.strings::Pixel	Pixel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Linjer
+UI.strings::Searching for main device...	Söker efter huvudenheten…
+UI.strings::UI_RENAME	Byt namn
+UI.strings::Icon	Symbol
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Aktivera nätverkssession 1 på din Mac och anslut den till denna iPhone.
+UI.strings::Parameter	Parameter
+UI.strings::VJ Loops	VJ-loopar
+UI.strings::Music & DAWs	Musik och DAW:er
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Elektrisk storm
+UI.strings::Waveform	Vågform
+UI.strings::FASTEST SETUP	Snabb inställning
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Omloppspuls
+UI.strings::Large	Stor
+UI.strings::Connect your DAW	Anslut din DAW
+UI.strings::DEPTH_RETRY_GUIDE	Försök igen eller ta ett nytt foto.
+UI.strings::Distance	Avstånd
+UI.strings::Loading HomeKit bulbs...	Läser in HomeKit-lampor...
+UI.strings::Contours	Konturer
+UI.strings::Release	Release
+UI.strings::Search for Remote Video	Sök efter fjärrvideo
+UI.strings::Body tracking test	Test av kroppsspårning
+UI.strings::Effects	Effekter
+UI.strings::Live Video	Livevideo
+UI.strings::Connect input	Anslut ingång
+UI.strings::Back	Tillbaka
+UI.strings::PHOTO_LINES_NONE_FOUND	Inga linjer hittades. Dra mot ”Fler linjer”.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Regndroppar pärlar sig och rinner nerför glaset och bryter färgerna bakom.
+UI.strings::Abstract Shape Rift	Abstrakt formspricka
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Färgen strömmar längs sina egna penseldrag.
+UI.strings::Use as Remote Video	Använd som fjärrvideokälla
+UI.strings::Color Explosion	Färgexplosion
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Kolumner av glödande tecken faller över ytreliefen.
+UI.strings::Secondary Color	Sekundärfärg
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Skimrande ljus som i en pool flyter över djupet i ditt motiv.
+UI.strings::Levels Squares	Kvadrater i lager
+UI.strings::Bands	Band
+UI.strings::Neon Polys	Neonpolygoner
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Nyp eller dubbeltryck för att granska kanterna. Rutmönstret är genomskinligt.
+UI.strings::Circle Sequence Static	Statisk cirkelsekvens
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Glödande konturlinjer vandrar över ytor med samma djup.
+UI.strings::Welcome to Lazy Lighting	Välkommen till Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Abstrakt molntunnel
+UI.strings::Wireless Cast	Trådlös casting
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Dubbelkamera
+UI.strings::DEPTH_CROP_RECTANGLE	Rektangel
+UI.strings::Square	Fyrkantsvåg
+UI.strings::Torch	Ficklampa
+UI.strings::Camera output unavailable	Kamerautdata är inte tillgängliga
+UI.strings::Hardware input	Hårdvaruingång
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Smält guld
+UI.strings::Audio • Mid	Ljud • Mellanregister
+UI.strings::Audio Input	Ljudingång
+UI.strings::Close	Stäng
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Friläggningen är tom. Sänk tröskeln, utöka kanten eller återställ justeringarna.
+UI.strings::Decay	Avklingning
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Djupläge
+UI.strings::Connect Parameter	Koppla parameter
+UI.strings::Return Home	Till hemskärmen
+UI.strings::Map	Mappning
+UI.strings::Take a Picture	Ta bild
+UI.strings::Face	Ansikte
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Telekamera
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Nyanscykel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Färgade glasskikt glider isär och bryter ljuset medan de rör sig.
+UI.strings::Press a key on your MIDI device…	Tryck på en tangent på kontrollern…
+UI.strings::Tunnel	Tunnel
+UI.strings::Oil Flow	Oljeflöde
+UI.strings::Flow	Flöde
+UI.strings::Audio • Bass	Ljud • Bas
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Visar mask- och utskärningsreglage på fliken Anpassa.
+UI.strings::Size	Storlek
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Penselflöde
+UI.strings::DEPTH_NEXT	Nästa · Lägg till form
+UI.strings::Kaleido 2	Kalejdoskop 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Flytande krom
+UI.strings::Controls	Reglage
+UI.strings::Reactive	Reaktiv
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Iriserande pärla
+UI.strings::Select a bulb, then adjust the controls.	Välj en lampa och justera kontrollerna.
+UI.strings::Tap	Tryck tempo
+UI.strings::Neon Smoke	Neonrök
+UI.strings::Onion Skin	Lökskal
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Saker hemma
+UI.strings::Draw your own flowing visuals	Rita egna flödande visualer
+UI.strings::Box Ray	Kubstrålar
+UI.strings::Fairy Lights	Ljusslinga
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Stöder vanliga visuals och videor
+UI.strings::Glow	Glöd
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB-MIDI-keyboard, trumplattor, interface och hårdvarukontroller.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Ditt projekt sparas automatiskt.
+UI.strings::Tap a lighting control and move a knob or key	Tryck på ett ljusreglage och vrid på en ratt eller tryck på en tangent
+UI.strings::Max	Max.
+UI.strings::FX	Effekter
+UI.strings::Export	Exportera
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Skickar video till %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Blixtlinjer
+UI.strings::Save Failed	Kunde inte spara
+UI.strings::TRACKING VALUE	Spårningsvärde
+UI.strings::Liquid Bubbles	Flytande bubblor
+UI.strings::Look	Utseende
+UI.strings::How do you plan to use Lazy Lighting?	Hur vill du använda Lazy Lighting?
+UI.strings::Saw	Sågtandsvåg
+UI.strings::Dist	Avst.
+UI.strings::Triple Camera	Trippelkamera
+UI.strings::iPhone Microphone	iPhone-mikrofon
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Testprojekt – Ändringar sparas inte
+UI.strings::Preview	Förhandsvisa
+UI.strings::Purchase Failed	Köpet misslyckades
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Ljuslöpare
+UI.strings::DEPTH_CUTOUT_GUIDE	Använd den här friläggningen för att beräkna djupet.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Lågor stiger och fladdrar från varje kontur.
+UI.strings::Opacity	Opacitet
+UI.strings::DEPTH_EDIT_CROP	Redigera beskärning
+UI.strings::Show Watermark	Visa vattenstämpel
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Lägg till
+UI.strings::VHS Tape Contour	VHS-bandkonturer
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Lavaflöde
+UI.strings::Abstract Pulse Core	Abstrakt pulskärna
+UI.strings::Envelope	Envelop
+UI.strings::Add visuals on the play screen first	Lägg först till visualer på uppspelningsskärmen
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Cyanfärgade skanningslinjer och glödande kanter framhäver ytreliefen.
+UI.strings::Image	Bild
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Formen blir till punkter placerade efter djup som roterar i rummet.
+UI.strings::ADJUSTMENT	Justering
+UI.strings::UI_SHAPE	Form
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	En rörlig skiljelinje byter färg på djupstegen.
+UI.strings::Hobby	Hobby
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Interferenspuls
+UI.strings::Display visual on creation	Visa visualer när de skapas
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Böjda skanningsfronter kretsar över fasta djuplinjer.
+UI.strings::RECOMMENDED FOR LIVE SETS	Rekommenderas för liveset
+UI.strings::Pixel Rainbow Spiral	Pixelregnbågsspiral
+UI.strings::Body Tracking	Kroppsspårning
+UI.strings::Import	Importera
+UI.strings::Move a knob or key to test incoming MIDI	Vrid på en ratt eller tryck på en tangent för att testa MIDI-ingången
+UI.strings::Capturing without tags	Tar bild utan markörer
+UI.strings::Fires each time the volume rises past the line below.	Utlöses varje gång volymen stiger över linjen nedan.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Ta ett foto av ett föremål eller en målning.
+UI.strings::Secondary	Sekundärfärg
+UI.strings::Checkerboard	Schackmönster
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Glödpuls (original)
+UI.strings::Wireless Controller	Trådlös kontroller
+UI.strings::Connect	Anslut
+UI.strings::BuiltInDualWideCamera	Dubbel vidvinkelkamera
+UI.strings::Restore Defaults?	Återställ standardvärden?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Eldflugor vandrar, blinkar och landar på linjerna.
+UI.strings::Indicators	Indikatorer
+UI.strings::Abstract	Abstrakt
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Höjdkurvor
+UI.strings::Frame Options	Bildrutealternativ
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Flytande krompuls
+UI.strings::Pattern	Mönster
+UI.strings::DEPTH_VISUALS	Djupvisualiseringar
+UI.strings::Camera unavailable	Kameran är inte tillgänglig
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Utlöses varje gång bandet %@ stiger över linjen nedan.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Ljuset klättrar från de mörkaste nyanserna till de ljusaste högdagrarna.
+UI.strings::Mode	Läge
+UI.strings::UI_DUPLICATE	Duplicera
+UI.strings::UI_EDIT	Redigera
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Inga parametrar kopplade till handen ännu
+UI.strings::Not sure yet	Vet inte än
+UI.strings::Oscillator	Oscillator
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Sätt kontrollern i parkopplingsläge och anslut via Bluetooth-MIDI.
+UI.strings::DEPTH_CALCULATING	Beräknar djup…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Skissavslöjande
+UI.strings::Connect audio input	Anslut ljudingång
+UI.strings::PHOTO_SHAPE_TAG_LINES	Linjespårning
+UI.strings::Surface Pull	Ytspänning
+UI.strings::Trigger Point	Triggerpunkt
+UI.strings::Open Bluetooth MIDI and pair your controller	Öppna Bluetooth-MIDI och parkoppla din kontroller
+UI.strings::Dynamics	Dynamik
+UI.strings::Use	Använd
+UI.strings::Cancel	Avbryt
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Stöder linje-visuals
+UI.strings::VJ Loop %@	VJ-loop %@
+UI.strings::Channel	Kanal
+UI.strings::Connect wired MIDI	Anslut kabelansluten MIDI
+UI.strings::Outdoor mapping	Utomhusytor
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Objekt
+UI.strings::Thickness	Tjocklek
+UI.strings::Smart Select	Smart val
+UI.strings::Sustain	Sustain
+UI.strings::DEPTH_SOURCE_SUBJECT	Motiv
+UI.strings::Audio Sync	Ljudsynkronisering
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Mjuka, skuggade djupterrasser glöder när ljuset passerar över dem.
+UI.strings::Export Failed	Exporten misslyckades
+UI.strings::Tracking	Spårning
+UI.strings::Sync to BPM	Synkronisera till BPM
+UI.strings::Select your first visual	Välj din första visual
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Klyftpuls
+UI.strings::Continue	Fortsätt
+UI.strings::Something else	Något annat
+UI.strings::Use the device mic for room audio and ambient sound.	Använd enhetens mikrofon för rumsljud och omgivande ljud.
+UI.strings::Parameters	Parametrar
+UI.strings::Learn	Lär in
+UI.strings::Manual & Modulators	Manuellt och modulatorer
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Glödpuls
+UI.strings::Network MIDI	Nätverks-MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Omloppspuls (original)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Tappade anslutningen till %@. Söker…
+UI.strings::Saturation	Mättnad
+UI.strings::New Preset	Ny förinställning
+UI.strings::Save Drawing	Spara teckning
+UI.strings::Bluetooth MIDI Controller	Bluetooth-MIDI-kontroller
+UI.strings::UI_SETTINGS	Inställningar
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Linjerna ritar sig själva drag för drag och tonar sedan bort.
+UI.strings::New visuals appear immediately when created.	Nya visualer visas direkt när de skapas.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Norrsken
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Utklipp
+UI.strings::Pixel Solar Flare	Pixelsolutbrott
+UI.strings::Let us know how we can improve Lazy Lighting.	Berätta hur vi kan förbättra Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Tindrande stjärnor svävar över en nebulosa formad av djupet.
+UI.strings::Rainbow	Regnbåge
+UI.strings::Art gallery	Konstgalleri
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Dra reglaget tills linjerna du vill att ljuset ska följa syns.
+UI.strings::Configure Modulation	Konfigurera modulation
+UI.strings::Fractal Ribbons	Fraktalband
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Aktivera scener och modulera parametrar med en kontroller, DAW eller annan enhet.
+UI.strings::Add Frame	Lägg till bildruta
+UI.strings::Motion	Rörelse
+UI.strings::What software have you used?	Vilken programvara har du använt?
+UI.strings::Face Tracking	Ansiktsspårning
+UI.strings::Mapping Style	Mappningsstil
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Den här enheten har ingen tillgänglig kamera. Välj ett foto för att testa samma flöde.
+UI.strings::MIDI Learn	MIDI-inlärning
+UI.strings::Remote Video	Fjärrvideo
+UI.strings::CAMERA_BACK_NAME_FORMAT	Bak • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	En laser sveper över och gnistrar på varje linje den korsar.
+UI.strings::New Sketch	Ny teckning
+UI.strings::Device Display	Enhetens skärm
+UI.strings::Liquid Draw	Flytande teckning
+UI.strings::Spectrum	Spektrum
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Rörliga reflexer formar en polerad metallyta.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Regnglas
+UI.strings::Animated procedural visuals	Animerade, procedurgenererade visualer
+UI.strings::BuiltInDualCamera	Dubbelkamera
+UI.strings::Crop Clip	Beskär klipp
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Ratt eller fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth-MIDI-kontroller och trådlösa enheter i närheten.
+UI.strings::Glow Border	Lysande kant
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Anslut din kontroller eller ditt MIDI-interface och välj enheten i MIDI-inställningarna.
+UI.strings::Psychedelic Petal Tunnel	Psykedelisk kronbladstunnel
+UI.strings::Blobs	Mjuka former
+UI.strings::Disco Texture	Diskotextur
+UI.strings::No MIDI controller connected	Ingen MIDI-kontroller ansluten
+UI.strings::Small	Liten

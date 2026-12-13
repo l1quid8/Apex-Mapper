@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Berjaya Dipulihkan
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Pemulihan Gagal
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Pembelian anda berjaya dipulihkan.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Terima Kasih
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Pembelian anda tidak dapat diselesaikan. Cuba lagi.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Maklum balas anda tidak dapat dihantar. Semak sambungan internet dan cuba lagi.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Maklum Balas Tidak Dihantar
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Maklum balas anda berjaya dihantar.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Pembelian Gagal
+Alert.strings::ALERT_NETWORK_TITLE	Tiada Rangkaian
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Pembelian anda tidak dapat dipulihkan. Cuba lagi.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Semak sambungan rangkaian dan cuba lagi.
+Audio.strings::AUDIO_ROTATION	Putaran
+Audio.strings::GENERATOR_INFO_TRIGGER	Apa yang mencetuskannya. Dengan Audio, ia dicetuskan setiap kali jalur yang dipilih — atau aras keseluruhan, bagi Kelantangan — naik melepasi garisan pada meter; seret peluncur untuk menetapkan kedudukan garisan itu. Dengan MIDI, ia dicetuskan oleh not: mana-mana not, atau not yang anda pilih atau pelajari dengan menekan kekunci pada pengawal anda. Pencetus ini milik penjana itu sendiri; ia tidak menggunakan tetapan pada skrin Audio.
+Audio.strings::AUDIO_MIN	Min.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Disimpan: sal. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Sal. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Setiap pencetus memainkan keseluruhan bentuk dari mula hingga akhir, walau sesingkat mana pun hentakan atau tekanan kekunci. Pilihan semula jadi untuk rentak.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Kongsi peranti ini melalui Bluetooth supaya peranti berdekatan boleh menemuinya.
+Audio.strings::AUDIO_BASS	Bes
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Input bank %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Parameter bank %@
+Audio.strings::AUDIO_MIDI_LEARN	Pembelajaran MIDI
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Not %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Tetapan sesuatu jalur dilipat di bawah satu baris Tetapan yang menunjukkan Auto selagi semuanya menggunakan nilai terbina dalam jalur itu. Ketik baris itu untuk membukanya; setiap tetapan menunjukkan nilai semasanya dengan butang Auto di sebelahnya — ketik butang itu (atau barisnya) untuk mengambil alih tetapan tersebut dan peluncurnya akan terbuka; ketik butang itu sekali lagi untuk menyerahkannya semula kepada Auto. Baris itu menunjukkan Tersuai sebaik sahaja ada tetapan yang anda laraskan sendiri. Bagi Gate, Auto juga terus memantau muzik dan meletakkan gate di antara aras dasar jalur dengan puncaknya supaya ia terus dicetuskan mengikut rentak apabila lagu berubah, dan kekal diam sepanjang bahagian tanpa rentak.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Not: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Penjejakan %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Masa untuk jalur mencapai puncaknya selepas dicetuskan. Nilai pendek menyentak tepat pada rentak; nilai panjang naik beransur-ansur.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Pembahagian %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Kadar %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Not %ld
+Audio.strings::AUDIO_DISTANCE	Jarak
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Sejauh mana jalur kekal tinggi antara hentakan. Ia mengikut aras jalur itu sendiri: alunan bes yang stabil mengekalkan visual pada paras sederhana sementara pukulan dram bes tetap melonjak ke 100 di atasnya, dan bahagian tanpa bes membiarkannya turun ke sifar. Pada 0, jalur hanya bertindak balas kepada hentakan.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Frekuensi tengah setiap jalur ialah pemegang di bawah garisannya pada spektrum — seret ke kiri atau kanan untuk mengalihkan jalur. Bes, Pertengahan dan Trebel masing-masing mempunyai julat sendiri.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Kawalan %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Masa untuk jalur turun semula selepas hentakan. Nilai pendek terasa padu; nilai panjang pudar beransur-ansur.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Menguatkan isyarat mikrofon. Seluruh spektrum membesar atau mengecil bersamanya manakala titik gate kekal di tempatnya. Apabila Auto aktif (lalai), gandaan mengikut muzik dengan sendirinya: cepat turun apabila bunyi kuat, lambat naik apabila bunyi perlahan, dan tidak pernah naik ketika senyap. Ketik Auto untuk mematikannya dan tetapkan gandaan secara manual — naikkan jika bar hampir tidak bergerak, turunkan jika semuanya tersekat di bahagian atas.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Sambungkan pengawal MIDI melalui USB dan terus gunakannya tanpa persediaan.
+Audio.strings::AUDIO_MAX	Maks.
+Audio.strings::AUDIO_CLEAR	Kosongkan
+Audio.strings::GENERATOR_INFO_GATE	Bentuk mengikut pencetus: ia naik, turun ke aras tahanan dan kekal di situ selagi bunyi berada di atas garisan atau kekunci masih ditekan, kemudian memasuki fasa pelepasan apabila itu berakhir.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Jadikan peranti MIDI kelihatan
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Cari peranti yang tersedia pada rangkaian MIDI setempat.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Memainkan bentuk tetap pada parameter setiap kali ia dicetuskan, dan bukannya terus mengikut aras bunyi. Setiap parameter mempunyai penjananya sendiri, jadi kembangan perlahan pada satu parameter boleh wujud bersama sentakan tajam pada parameter lain.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Penetapan berpandu — Bank %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Sejauh mana kekuatan setiap hentakan membentuk puncak jalur. Pada 0, setiap hentakan naik sepenuhnya ke 100. Naikkan nilainya dan puncak akan mengikut hentakan: hentakan yang sama kuat dengan hentakan terkini jalur berhenti sedikit di bawah 100, hentakan yang jauh lebih kuat — aksen, atau pukulan dram bes pertama dalam drop — mencapai 100, dan hentakan yang lebih lembut berhenti lebih rendah. Jalur mempelajari semula tahap yang dikira kuat dalam beberapa hentakan, jadi dalam bahagian yang lebih perlahan puncaknya naik semula selepas seketika.
+Audio.strings::AUDIO_LEARN_HELP	Gunakan pembelajaran atau masukkan saluran dan CC secara manual.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Gerakkan kawalan untuk input %ld
+Audio.strings::AUDIO_SETUP_MIDI	Sediakan MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Masa dari pencetus hingga ke puncak bentuk.
+Audio.strings::GENERATOR_INFO_RELEASE	Masa untuk turun semula ke sifar selepas pencetus tamat. Untuk Gate sahaja.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Input %ld
+Audio.strings::AUDIO_MIDDLE	Pertengahan
+Audio.strings::AUDIO_VERTICAL	Menegak
+Audio.strings::AUDIO_TREBLE	Trebel
+Audio.strings::GENERATOR_INFO_SUSTAIN	Aras yang dikekalkan oleh bentuk selagi pencetus masih aktif. Untuk Gate sahaja.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Sal. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Gerakkan kawalan untuk parameter %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Audio • %@
+Audio.strings::AUDIO_HAND_TRACKING	Penjejakan tangan
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Not %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Disimpan: sal. %ld • not %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Ketinggian pencetus jalur ini — titik pada garisannya. Apabila isyarat jalur naik melepasi titik itu, jalur menjadi 100; apabila turun di bawahnya, kembali ke 0. Titik itu berisi penuh semasa jalur dicetuskan.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Masa untuk turun dari puncak dan stabil pada aras tahanan. Dalam One Shot tiada tahanan, jadi ini ialah masa untuk turun sepenuhnya kembali ke sifar.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Sal. %ld • Not %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Julat
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Sal. %ld Not %ld
+Audio.strings::AUDIO_TOTAL	Jumlah
+Audio.strings::AUDIO_AUDIO	Audio
+Audio.strings::AUDIO_ENABLE_MIC	Dayakan mikrofon
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Cari peranti MIDI
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Jalur %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Menunggu isyarat… gerakkan tombol atau fader
+Home.strings::HOME_ADVENT_REMINDER_BODY	Bukanya untuk mendapatkan visual Krismas hari ini. Ia milik anda selamanya.
+Home.strings::HOME_SORT_ALPHABETICAL	Mengikut abjad
+Home.strings::HOME_CATEGORY_ALL	Pilihan
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Anda boleh membuka hadiah hari ini!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Dikesan: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Masukkan alamat IP TV yang dipaparkan di bawah “Manual Connection”.
+Home.strings::HOME_NEW_MAPPING	Projek Baharu
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Seni Garisan Beri
+Home.strings::HOME_CONNECT_WIRED	Berwayar
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Projek ini tidak boleh dipulihkan.
+Home.strings::HOME_IDEA_COZY_CABIN	Kabin Selesa
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Untuk AirPlay, buka Pusat Kawalan, ketik Pencerminan Skrin, kemudian Hentikan Pencerminan. Untuk sambungan kabel, cabut penyesuai.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Pemanduan Retro
+Home.strings::HOME_STEP_ONE	Langkah 1
+Home.strings::CAST_STARTED_MESSAGE	Kini menstrim ke aplikasi Lazy Lighting Link pada projektor anda.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Loceng Beku
+Home.strings::HOME_FULL_DOCUMENTATION	Dokumentasi Penuh
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Bingkai diukur bagi setiap shader selepas pemanasan: %d pada %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Dapatkan Lazy Lighting Pro untuk membuka semua hadiah dengan segera
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Hadiah yang anda buka akan kekal percuma sehingga %@, atau selama-lamanya dengan Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Dibuka dalam %@
+Home.strings::HOME_TEMPLATES	Mula dengan Templat
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Masukkan PIN empat digit yang ditunjukkan pada TV.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Corak Tengah Malam
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Strim output projektor ke Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Sesi Tersimpan
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Sinar Labu
+Home.strings::HOME_ADVENT_REMINDERS	Peringatan hadiah
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Terima pemberitahuan hadiah harian
+Home.strings::HOME_THIS_SESSION	Sesi Ini
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Maks. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Cipta Pemetaan
+Home.strings::HOME_FREE_SLOT_REPLACE	Mula Projek Baharu
+Home.strings::HOME_PROJECTS	Projek
+Home.strings::HOME_SECTION_PROJECTOR	Projektor
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Disambungkan
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Selesai • Shader: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Tingkap Berhantu
+Home.strings::HOME_PROJECT_BADGE	Bentuk: %d · Visual: %d
+Home.strings::HOME_OPEN_WARNING	Perubahan pada pemetaan semasa tidak akan disimpan. Teruskan?
+Home.strings::HOME_PROJECTOR_OUTPUT	Output
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Buka “%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	Perayaan
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Baju Sejuk Orang Salji Melambai
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Saya Tiada Projektor
+Home.strings::EXTERNAL_DISPLAY_TITLE	Paparan Luaran
+Home.strings::HOME_RENAME_TAKEN	Projek dengan nama ini sudah wujud.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Projek Baharu
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Akan Datang
+Home.strings::HOME_FREE_SLOT_GET_PRO	Dapatkan Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Anda pasti mahu menulis ganti fail tersimpan ini?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Seni Garisan Hutan
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Akaun percuma menyimpan satu projek. Memulakan projek baharu akan memadamkan “%@” secara kekal.
+Home.strings::HOME_GALLERY_COMING_SOON	Akan Datang
+Home.strings::HOME_SHADER_AUDIT_TITLE	Audit Shader
+Home.strings::HOME_CREATE_BLANK_PROJECT	Mula dari Kosong
+Home.strings::HOME_START_NEW_MAPPING	Projek Kosong Baharu
+Home.strings::HOME_TEMPLATE_CUBE	Kiub
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Belum ada hasil
+Home.strings::SHADER_AUDIT_CPU_TIMING	Tunggu CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	Selesai
+Home.strings::HOME_FREE_SLOT_GO_PRO	Projek Tanpa Had
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Mengaudit %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Hadiah Hijau Pain
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Hidupkan pemberitahuan
+Home.strings::HOME_FREE_SLOT_START_TITLE	Mulakan projek baharu?
+Home.strings::HOME_LOAD_PROJECT	Muatkan Projek
+Home.strings::HOME_ADVENT_INTRO_TITLE	Dapatkan visual perayaan percuma setiap hari!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Baju Sejuk Fair Isle Nordik
+Home.strings::HOME_IDEA_FREE	PERCUMA
+Home.strings::HOME_IDEA_USE	Guna
+Home.strings::HOME_RESTORE_SESSION	Pulihkan Sesi Sebelumnya
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Hari ke-%ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Kiub Rentak
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projektor Disambungkan
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Acara tamat dalam %@
+Home.strings::HOME_CONNECT_PROJECTOR	Sambungkan Projektor Anda
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Purata %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Bukan sekarang
+Home.strings::HOME_QUICK_START_GUIDE	Panduan Mula Pantas
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Hadiah Krismas terakhir anda sedang menanti. Bukanya untuk mendapatkan visual Krismas hari ini.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld Hari Penuh Hadiah
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Hadiah seterusnya dalam
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link atau AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Akaun percuma menyimpan satu projek. Memulakan projek baharu akan memindahkan “%@” ke Sampah.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Kualiti terbaik, stabil dan tanpa lengah
+Home.strings::HOME_CATEGORY_CUTE	Comel
+Home.strings::HOME_PROJECTOR_LAG_TIP	Jika terdapat lengahan, cuba sambungan berwayar.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Dinding Denyut Bes
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Baju Sejuk Parti Penguin
+Home.strings::HOME_CONNECT_WIRELESS	Tanpa Wayar
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Parti Buih
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Baju Sejuk Ho Ho Ho
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Hadiah Krismas anda hari ini telah tiba 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Sambungan
+Home.strings::HOME_DUPLICATE	Duplikasi
+Home.strings::HOME_PROJECT_NAME_BASE	Projek
+Home.strings::HOME_IDEA_NEON_HORIZON	Ufuk Neon
+Home.strings::HOME_RENAME_TITLE	Namakan Semula Projek
+Home.strings::HOME_ADVENT_OPEN	Buka
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Semua hadiah berjaya dibuka!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Ukur masa pemaparan setiap shader
+Home.strings::HOME_FILTER_ALL	Semua
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Loceng & Pokok Hijau Sage
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Hadiah Merah Kranberi
+Home.strings::HOME_SAVE_PROJECT	Simpan Projek
+Home.strings::HOME_AUTOSAVED	Disimpan Automatik
+Home.strings::HOME_ADVENT_OPEN_ALL	Buka Semua
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Corak Orang Salji
+Home.strings::HOME_CONTINUE	Teruskan
+Home.strings::HOME_IDEAS_ZONE	Mula dengan Idea
+Home.strings::HOME_SAVED_PROJECTS	Projek Tersimpan
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Corak Gula-gula Pudina
+Home.strings::SHADER_AUDIT_FAILED_ROW	Gagal
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projektor Tidak Disambungkan
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Versi percuma terhad kepada satu projek aktif.\n“%@” akan dipadamkan.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Visual berjaya dibuka!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Disimpan Automatik · %@
+Home.strings::HOME_TAB_IDEAS	Idea
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Kereta Luncur Santa
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Seret sudut yang terkeluar ke tempatnya.
+Home.strings::HOME_SECTION_DESIGNS	Reka Bentuk
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Aliran Pastel
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Seni Garisan Pain
+Home.strings::HOME_SECTION_GET_STARTED	Mula
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Selamat Hari Krismas! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Ketik hadiah untuk membukanya
+Home.strings::HOME_SORT_LAST_EDITED	Terakhir disunting
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Putuskan Lazy Lighting Link atau AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld visual berjaya dibuka!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Pokok Lampu Berpilin
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Tarikh dicipta
+Home.strings::CAST_STARTED_TITLE	Sambungan berjaya
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Pemetaan Unjuran
+Home.strings::HOME_END_CONNECTION	Tamatkan Sambungan
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Baju Sejuk Pokok Bercahaya
+Home.strings::HOME_MY_PROJECTS	Projek Saya
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Projek siap guna akan hadir dalam kemas kini akan datang. Ini ialah pratonton.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Lampu Tingkap
+Home.strings::HOME_WIRELESS_CONNECTION	Sambungan Tanpa Wayar
+Home.strings::CAST_STOPPED_TITLE	Siaran Tanpa Wayar Dihentikan
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Corak Pokok Pain
+Home.strings::HOME_ADVENT_CARD_TODAY	Hadiah hari ini sedia untuk dibuka
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Tidak Disambungkan
+Home.strings::HOME_LAST_SESSION	Sesi Terakhir
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Corak Pokok Krismas
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Seni Garisan Tengah Malam
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Salji Turun Lembut
+Home.strings::CAST_FAILED_TITLE	Siaran Tanpa Wayar Gagal
+Home.strings::HOME_TEMPLATE_CIRCLE	Bulatan
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Perarakan Roti Halia
+Home.strings::HOME_TEMPLATE_SQUARE	Segi Empat Sama
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Jelajah
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Corak Hadiah
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Sampel: %d • Masa %@
+Home.strings::HOME_GALLERY	Galeri Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	Projek terkini anda akan muncul di sini.
+Home.strings::HOME_FREE_SLOT_TITLE	Gantikan projek anda?
+Home.strings::HOME_RESUME	Sambung Semula
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Baju Sejuk Lorong Gula-gula Tongkat
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Hadiah yang anda buka akan kekal percuma sehingga %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Sambung Tanpa Wayar
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Jalur Gula-gula Tongkat
+Home.strings::HOME_PRESET_LOAD_FAILED	Tidak dapat memuatkan pratetap ini
+Home.strings::HOME_ADVENT_INTRO_OK	Faham
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting menggunakan HomeKit untuk mengawal warna dan kecerahan lampu pintar yang dipilih.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting menggunakan kamera untuk mengesan bentuk, memaparkan visual kamera langsung, menjejaki pergerakan dan mengimbas kod pasangan.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting menggunakan rangkaian setempat anda untuk menghantar video antara peranti anda dengan penerima TV.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Menggunakan Bluetooth untuk menyambung ke peranti MIDI
+InfoPlist.strings::NSUserTrackingUsageDescription	Kami menggunakan penjejakan untuk mengetahui cara pengguna menemui aplikasi kami
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting menyimpan imej dan video yang dieksport ke rol kamera anda.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting menggunakan mikrofon supaya visual anda boleh bertindak balas kepada muzik dan bunyi.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Sambungkan projektor atau paparan luaran sebelum memulakan penjejakan AprilTag.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Pilih bentuk untuk diedit
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Objek utama ditemui. Ketik Selesai atau tukar ke Bentuk untuk kontur manual.
+Mapping.strings::MAPPING_SHAPE_BOX	Kuboid
+Mapping.strings::MAPPING_DUPLICATE	Duplikasi
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Bulatan
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Latar Pemetaan
+Mapping.strings::MAPPING_SHAPE_SQUARE	Segi empat sama
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Simpan ke Rol Kamera
+Mapping.strings::MAPPING_RESET	Set semula
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Bentuk berbilang titik tidak boleh dibengkokkan. Set semula bentuk kepada poligon empat bucu untuk meneruskan.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Imej
+Mapping.strings::Allow camera access to detect shapes with the camera.	Benarkan akses kamera untuk mengesan bentuk menggunakan kamera.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Biasa
+Mapping.strings::MAPPING_HIDE	Sembunyikan
+Mapping.strings::MAPPING_SHAPE_CUBE	Kubus
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Tiada kawasan kedalaman yang tinggal dengan tetapan ini. Kurangkan penyusutan tepi atau laraskan sempadan.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Tambah titik sauh kedua
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Jelas
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Pilih sumber imej.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Pilih foto. Segi empat tepat yang dikesan akan digariskan dengan warna hitam.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Mencari objek utama...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Menegak kiri
+Mapping.strings::MAPPING_TAB	Pemetaan
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Butiran
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Ralat pengesanan segi empat tepat: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Tidak Dapat Mengeksport Templat
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Lukis garis luar yang lebih besar
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Dikunci
+Mapping.strings::MAPPING_CONTOUR_MODE	Mod
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Lukis satu garis luar berterusan
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Menegak kanan
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Tiada imej untuk ditampal
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Kanan
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Bersih
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Fokus
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Ketik bentuk
+Mapping.strings::Import from Photos	Import daripada Foto
+Mapping.strings::MAPPING_TUT_4_BODY	Hubungkan audio, MIDI dan gerakan kepada sebarang parameter supaya cahaya mengikut rentak.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Ekstrak
+Mapping.strings::MAPPING_CURVE	Lengkung
+Mapping.strings::MAPPING_CONTOUR_TITLE	Potongan Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Kelegapan
+Mapping.strings::Allow camera access for April Tag Tracking.	Benarkan akses kamera untuk Penjejakan AprilTag.
+Mapping.strings::Camera	Kamera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Balik mendatar
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Cuba simpan atau kongsi templat sekali lagi.
+Mapping.strings::MAPPING_WIDTH	Lebar
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Set semula kepada poligon
+Mapping.strings::MAPPING_SPHERE	Sfera
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Selepas pemetaan selesai, pergi ke mod Main Balik untuk menambah visual.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Biasa
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Menganalisis imej…
+Mapping.strings::MAPPING_NEW_SHAPE	Bentuk baharu
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Lekapan diaktifkan
+Mapping.strings::Mini-map Thumbnails	Imej kecil peta mini
+Mapping.strings::MAPPING_EDIT	Edit
+Mapping.strings::MAPPING_RADIUS	Bulat
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Set semula kepada poligon?
+Mapping.strings::MAPPING_DEPTH	Kedalaman
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Bentuk ditemui: %1$d. Pilih dengan butang, kemudian ketik Selesai.
+Mapping.strings::MAPPING_HEIGHT	Tinggi
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	PNG lutsinar
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Kecil
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Padam bentuk dipilih
+Mapping.strings::MAPPING_FLIP	Terbalikkan
+Mapping.strings::MAPPING_CUBE_SIZE	Saiz
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Benarkan akses pustaka foto dalam Tetapan untuk menyimpan templat ini. Anda juga boleh mengeksportnya melalui Kongsi.
+Mapping.strings::MAPPING_BEND_COACH	Ketik pinggir bentuk untuk menambah lengkungan
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Laras
+Mapping.strings::MAPPING_EDGE_HANDLES	Pemegang pinggir
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Garis luar
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automatik
+Mapping.strings::MAPPING_DEPTH_CURVE	Lengkung kedalaman
+Mapping.strings::MAPPING_DEPTH_INSET	Penyusutan tepi
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Gantikan latar pemetaan?
+Mapping.strings::MAPPING_CUBE_TITLE	Kubus 3D
+Mapping.strings::MAPPING_SNAP_CORNERS	Lekapkan bucu
+Mapping.strings::MAPPING_TUT_4_TITLE	Bertindak balas pada muzik
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Titik tidak boleh ditambah pada bentuk melengkung. Set semula bentuk kepada poligon empat bucu untuk meneruskan.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Pilih bentuk lain
+Mapping.strings::MAPPING_ANCHOR_COUNT	Titik sauh: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Tambah visual dan kesan
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Analisis semula
+Mapping.strings::April Tag Tracking	Penjejakan AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Cipta imej rujukan untuk menjajarkan tayangan.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Mendatar
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Saiz titik
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Dipilih: %d. Ketik untuk menambah lagi.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Topeng objek utama tidak dapat dicipta.
+Mapping.strings::MAPPING_TUT_2_TITLE	Cipta dan padankan bentuk
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Tunjukkan sempadan
+Mapping.strings::MAPPING_CONTOUR_FAST	Pantas
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Templat Mapping
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Ambil foto tayangan dan gunakannya sebagai latar pemetaan.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Seting Umum
+Mapping.strings::MAPPING_TUT_3_BODY	Dalam Main Balik, isi bentuk dengan shader langsung, video dan kesan.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Terperinci
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Jangan tunjukkan lagi
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Jauh → Dekat. Seret lengkung atau pemegangnya untuk membuat satu lenturan yang licin.
+Mapping.strings::Allow camera access to capture a mapping background.	Benarkan akses kamera untuk merakam latar pemetaan.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Tampal daripada papan klip
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Penggunaan pertama akan memuat turun model kedalaman (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Edit visual
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Pratonton templat mapping
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Besar
+Mapping.strings::MAPPING_DEPTH_PHOTO	Foto
+Mapping.strings::MAPPING_RECTANGLE_NONE	Tiada segi empat tepat ditemui.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Mengenal pasti bentuk...
+Mapping.strings::MAPPING_TUT_1_TITLE	Tayangkan pada apa sahaja
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Buka Tetapan
+Mapping.strings::MAPPING_UNHIDE	Tunjukkan semula
+Mapping.strings::MAPPING_ANCHOR_POINT	Titik sauh
+Mapping.strings::MASK	TOPENG
+Mapping.strings::MAPPING_BEND	Bengkokkan
+Mapping.strings::MAPPING_POINT	Tambah titik
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Mengesan segi empat tepat…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Import imej dengan latar belakang lutsinar
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Seret bucu supaya sepadan dengan permukaan
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Alihkan titik sauh %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Pengesanan Bentuk Pintar
+Mapping.strings::MAPPING_CONTOUR_FINE	Halus
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analisis mengambil masa terlalu lama. Cuba imej yang lebih ringkas.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Pratonton
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Buang titik sauh %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Tambah bentuk
+Mapping.strings::MAPPING_PERSPECTIVE	Perspektif
+Mapping.strings::MAPPING_ROTATE	Putar
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Buka galeri foto
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Tambah imej lutsinar
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Orientasi projektor
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Sempadan %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Latar foto
+Mapping.strings::MAPPING_TUT_COACH_ADD	Ketik + untuk menambah bentuk pertama
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Objek utama
+Mapping.strings::MAPPING_EDGES	Pinggir
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Papan Dam
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Imej tidak sah
+Mapping.strings::MAPPING_EXPORT_SAVED	Disimpan ke Rol Kamera
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Pilih imej PNG dengan latar belakang lutsinar.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Segi empat tepat dikesan: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Edit kedalaman
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Benarkan Simpan ke Foto
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Gantikan
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Dibatalkan.
+Mapping.strings::MAPPING_TUT_SKIP	Langkau tutorial
+Mapping.strings::4 (Square)	4 (segi empat sama)
+Mapping.strings::MAPPING_TRANSFORM	Transformasi
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Ketik butiran dalam foto untuk menguncinya. Ketik “Titik sauh” sekali lagi untuk membatalkan.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Kiri
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Tiada objek utama ditemui.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Menegak
+Mapping.strings::MAPPING_TUT_2_BODY	Tambah segi empat sama, bulatan, kubus dan teks, kemudian seret bucu supaya sepadan dengan objek sebenar.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Tiada bentuk ditemui di situ. Ketik lagi.
+Mapping.strings::MAPPING_EXPORT_SHARE	Kongsi
+Mapping.strings::MAPPING_RETURN_HOME	Kembali ke laman utama
+Mapping.strings::MAPPING_TUT_CONTINUE	Mula mencipta
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Terbalik
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Sederhana
+Mapping.strings::MAPPING_EXPORT_SAVING	Menyimpan…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Menganalisis bentuk...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Gunakan foto sebagai latar rujukan.
+Mapping.strings::MAPPING_SHOW_VISUAL	Tunjukkan visual
+Mapping.strings::Corners	Bucu
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Templat
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Lalai
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Tiada bentuk jelas ditemui. Kurangkan Saiz min., tetapkan Fokus kepada Semua atau gunakan Objek utama.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Ketik bentuk yang mahu diekstrak.
+Mapping.strings::MAPPING_TUT_NEXT	Seterusnya
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Bertukar antara Potongan, Kedalaman dan Garisan.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Alihkan titik sauh
+Mapping.strings::MAPPING_DELETE	Padam
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Pilih cara menggunakan foto dalam Pemetaan.
+Mapping.strings::MAPPING_SHAPE_TEXT	Teks
+Mapping.strings::Use Template Image	Gunakan imej templat
+Mapping.strings::MAPPING_ROUND_CORNER	Bulatkan bucu
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Poligon tidak boleh meledingkan imej input. Ketik Main Balik, kemudian tukar ke mod topeng untuk memaparkannya.
+Mapping.strings::MAPPING_CORNER_RADIUS	Jejari bucu
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Tiada data imej yang boleh digunakan.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Balik menegak
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Buang titik sauh
+Mapping.strings::A camera is required to capture a mapping background.	Kamera diperlukan untuk merakam latar pemetaan.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Gunakan imej templat
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Pilihan
+Mapping.strings::A camera is required for April Tag Tracking.	Penjejakan AprilTag memerlukan kamera.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Tayangkan empat AprilTag untuk merakam dan menjajarkan latar secara automatik.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Anda hanya boleh mempunyai satu latar pemetaan. Latar baharu akan menggantikan latar semasa.
+Mapping.strings::MAPPING_CUBE_ROLL	Kecondongan
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Warna Kontras
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Imej dimuatkan. Mengesan segi empat tepat…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Kepekaan
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Masukkan teks
+Mapping.strings::MAPPING_SHAPE_POLYGON	Poligon
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Ambil foto dan kenal pasti bentuk secara automatik
+Mapping.strings::MAPPING_REMOVE_WELD	Pisahkan bucu
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Tambah latar pemetaan
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Akses kamera diperlukan
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Salin imej ke papan klip dahulu, kemudian cuba lagi.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Manual
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Butiran bentuk
+Mapping.strings::MAPPING_TUT_1_BODY	Pemetaan menukar objek sebenar menjadi skrin. Bentuk yang anda lukis di sini menjadi cahaya daripada projektor.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Saiz min.
+Mapping.strings::MAPPING_ROTATE_180	Putar 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Pilih cara mengambil foto permukaan tayangan.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Seting Pemetaan
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Poligon hanya boleh digunakan dalam mod topeng
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Topeng Segi Empat Tepat
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Sudah di tempatnya
+Onboarding.strings::CONNECTION_PLACE_TITLE	Letakkan projektor
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Mengambil masa 1–2 minit
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Sambungkan kedua-duanya ke Wi-Fi yang sama
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Belum, Saya Perlukan Projektor
+Onboarding.strings::CONNECTION_LINK_MANUAL	Sambung secara manual
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Tetapkan pilihan anda
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Cipta visual memukau yang menghidupkan ruang anda.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Sudah dipasang
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Cipta pemetaan ujian pertama anda
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Tiada projektor? Tiada masalah.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Pilihnya daripada senarai AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projektor disambungkan
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Persediaan paling mudah
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Sambungkan projektor anda
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Matlamat
+Onboarding.strings::WELCOME_TITLE	Selamat datang ke\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Cuba pada skrin ini
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link atau AirPlay, sesuai untuk mencuba.
+Onboarding.strings::CONNECTION_DONE_BODY	Projektor anda sudah sedia. Mari mapping objek pertama anda.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Biasa
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Malapkan lampu untuk warna terbaik
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Pasang hujung HDMI pada projektor
+Onboarding.strings::CONNECTION_HELP_CABLE	Tolak kabel dengan kemas pada kedua-dua hujung
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Pemetaan unjuran dalam poket anda
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Guna AirPlay sebaliknya
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Sesuaikan pilihan pemetaan anda
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Ketik %@ untuk menambah bentuk.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Cara ia berfungsi
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Semuanya sedia!
+Onboarding.strings::CONNECTION_HELP_LENS	Buka penutup kanta dan bangunkan projektor daripada mod sedia
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Buka Lazy Lighting Link pada projektor
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Berfungsi dengan mana-mana projektor
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Hidupkan projektor dan pilih HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Mencari kucing
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Belum perlukan projektor
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Hidupkan Apple TV atau projektor AirPlay anda
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Cuba langkah ini, kemudian semak semula.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Sudah dibuka
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Sudah di Wi-Fi yang sama
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Seret sudut yang terkeluar ke tempatnya.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Mula mencipta sekarang, tambah projektor kemudian
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Pemetaan pertama anda sudah siap
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Sambung dengan kabel %@ ke HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Lihat peralatan yang kami cadangkan untuk sistem pemetaan unjuran lengkap.
+Onboarding.strings::ONBOARDING_TAGLINE	Pemetaan unjuran dalam poket anda.
+Onboarding.strings::CONNECTION_POWER_BODY	Tekan butang kuasa, dan buka penutup kanta jika ada.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Reka pemetaan unjuran pertama anda
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Cipta persembahan pertama anda dalam beberapa minit
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Pemetaan Pertama Saya
+Onboarding.strings::CONNECTION_CONNECTING	Menyambung…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Petakan apa sahaja, hanya dengan telefon anda.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Sambungkan projektor anda untuk memaparkan pemetaan anda
+Onboarding.strings::CONNECTION_SKIP_SETUP	Langkau Persediaan Projektor
+Onboarding.strings::CONNECTION_HELP_POWER	Pastikan projektor dihidupkan
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Jubin
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Lihat Projektor dan\nAksesori yang Disyorkan
+Onboarding.strings::CONNECTION_METHOD_TITLE	Pilih kaedah sambungan
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Mula Tanpa Projektor
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link menjadikan projektor anda skrin tanpa wayar dan boleh memainkan video siap dengan sendiri. Dapatkan dari gedung aplikasi projektor anda.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Lihat ia menyala
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Bagus! Jom mainkan pemetaan baharu anda.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Ketik visual yang diserlahkan untuk menyalakannya.
+Onboarding.strings::WELCOME_SUBTITLE	Pemetaan unjuran jadi mudah
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Sambungkan port Lightning pada %@ anda ke port HDMI projektor.
+Onboarding.strings::CONNECTION_METHOD_BODY	Sambungkan projektor ke peranti ini untuk mencipta pemetaan unjuran pertama anda.
+Onboarding.strings::CONNECTION_DONE_TITLE	Semua sedia!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Sambungkan port USB pada %@ anda ke port HDMI projektor.
+Onboarding.strings::CONNECTION_PLACE_BODY	Letakkannya di atas meja atau tripod dan halakan ke arah objek yang anda mahu terangi.
+Onboarding.strings::WELCOME_START_BUTTON	Mula
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Menyediakan projek anda
+Onboarding.strings::CONNECTION_CHECK_NO	Tidak, saya tak nampak
+Onboarding.strings::CONNECTION_TV_TITLE	Tiada projektor? Tiada masalah.
+Onboarding.strings::ONBOARDING_PICK_BODY	Pilih templat untuk bermula
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Kami belum menemui projektor anda
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Pemetaan selesai!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Buka Live Cast dalam aplikasi
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Sambung Tanpa Wayar
+Onboarding.strings::CONNECTION_CHECK_BODY	Projektor anda kini sepatutnya memaparkan grid putih dengan logo Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	Jika anda sudah memilikinya, kami akan membantu menyambungkannya dalam seminit. Jika belum, anda masih boleh terus berkarya.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Pasang kabel pada %@ anda
+Onboarding.strings::CONNECTION_HELP_PORT	Cuba port HDMI atau kabel lain
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Menyimpan pemetaan anda
+Onboarding.strings::CONNECTION_HELP_RETRY	Semak semula
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Dengan meneruskan, anda bersetuju dengan %1$@ dan %2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Ya, termasuk yang tersimpan di belakang almari anda.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Pilih gaya
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Jika penyesuai ada port pengecasan, sambungkan kuasa kepadanya
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Tanpa kelewatan
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Kali pertama? Buka panduan
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	%@ dan projektor perlu berada pada rangkaian yang sama.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Menghadap objek, lebih kurang di tengah
+Onboarding.strings::CONNECTION_CABLE	Sambung dengan Kabel
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Dengan kabel atau tanpa wayar
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Perlukan kabel?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Tukar input projektor kepada HDMI jika ia tidak bersambung secara automatik.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Hidupkan Apple TV atau projektor AirPlay anda, kemudian pilih daripada senarai.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Memuatkan visual anda
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Cabut kabel dan pasang semula
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Mari paparkan gambar di dinding
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Kira-kira 1–3 m jauhnya
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Anda boleh menukarnya kemudian.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Menunggu projektor…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Ketik + untuk memilih visual.
+Onboarding.strings::CONNECTION_POWER_TITLE	Hidupkan projektor
+Onboarding.strings::CONNECTION_HDMI_TITLE	Pilih HDMI pada projektor
+Onboarding.strings::CONNECTION_HELP_INPUT	Tetapkan input (sumber) projektor kepada HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Mencari projektor anda…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Kotak
+Onboarding.strings::CONNECTION_CHECK_TITLE	Adakah anda nampak ini di dinding?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Laraskan pemetaan
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Peranti anda sudah bersambung, jadi biasanya ia tetapan pada projektor.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Mula mapping
+Onboarding.strings::CONNECTION_TV_BODY	Mainkan visual terus pada skrin anda, dan sambungkan projektor apabila anda memilikinya.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Menggunakan gaya anda
+Onboarding.strings::WELCOME_TITLE_ALT	Selamat datang ke\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Satu langkah lagi ke pemetaan unjuran pertama anda
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Lihat Panduan Sambungan
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Gunakan mana-mana projektor
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Sudah hidup
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Sambungkan Projektor Saya
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Cipta pemetaan pertama anda
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Pilih templat
+Onboarding.strings::CONNECTION_CHECK_YES	Ya, saya nampak
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Mula mencipta visual sekarang dan sambungkan projektor kemudian.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Projektor anda akan muncul di bawah. Ketik untuk menyambung.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Semuanya padan dengan sempurna.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Cipta projek pertama anda
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Lihat Kabel yang Serasi
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Muat turun dari gedung aplikasi projektor jika belum dipasang.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Petakan apa sahaja, hanya dengan iPad anda.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Saya Belum Ada Projektor
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Pusaran
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Kerlipan
+Parameters.strings::PARAMETERS_BLOOM	Pendar cahaya
+Parameters.strings::PARAMETERS_CHARGE	Cas
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Hanyutan
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Pendar kedalaman
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Bilangan lapisan
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Kecondongan faset
+Parameters.strings::PARAMETERS_SHATTER	Pecahkan
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Jangkauan bayang
+Parameters.strings::PARAMETERS_VEL_FLOW	Aliran kelajuan
+Parameters.strings::PARAMETERS_GROUP_TIME	Masa
+Parameters.strings::PARAMETERS_TRAILS	Jejak
+Parameters.strings::PARAMETERS_TILE_SIZE	Saiz jubin
+Parameters.strings::PARAMETERS_SMOKE	Asap
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Lebar benang
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Rona Jubin
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Kontras tepi
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Lingkaran Api
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Kehangatan Lampu
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Latar lutsinar
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Sebaran warna
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Bilangan benang
+Parameters.strings::PARAMETERS_NODE_COUNT	Bilangan nod
+Parameters.strings::PARAMETERS_ROTATE_X	Putaran X
+Parameters.strings::PARAMETERS_SLICES	Hirisan
+Parameters.strings::PARAMETERS_GROUP_RING	Gelang
+Parameters.strings::PARAMETERS_GROUP_FX	Kesan
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Kelajuan palet
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Percikan Pen
+Parameters.strings::PARAMETERS_BRIGHTNESS	Kecerahan
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Sinaran tepi
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Kelicinan
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Serakan warna
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Getaran Garisan
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Nafas Titik
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Ketumpatan aksara
+Parameters.strings::PARAMETERS_CHAOS	Kekacauan
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Kelajuan
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Koyakan
+Parameters.strings::PARAMETERS_SPREAD	Sebaran
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Lebar kilat
+Parameters.strings::PARAMETERS_VALUE	Nilai
+Parameters.strings::PARAMETERS_BORDER_COLOR	Warna sempadan
+Parameters.strings::PARAMETERS_SWIRL	Pusaran
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Kehangatan logam
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Kelajuan terowong
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Kedalaman tukulan
+Parameters.strings::PARAMETERS_FLICKER	Kelipan
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Kelancaran gumpalan
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fizik
+Parameters.strings::PARAMETERS_POST_FX	Kesan akhir
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Dakwat Komik
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Paralaks kedalaman
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Hanyutan Jubin
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Skala urat
+Parameters.strings::PARAMETERS_TILES	Jubin
+Parameters.strings::PARAMETERS_VIEW_Y	Pandangan Y
+Parameters.strings::PARAMETERS_BOUNCE	Lantunan
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Pemisahan warna
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Ketinggian Cahaya
+Parameters.strings::PARAMETERS_NODES	Nod
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Kocok Kawasan
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Frekuensi palet
+Parameters.strings::PARAMETERS_PHASE_B	Fasa biru
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Lebar cahaya
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Goyangan gumpalan
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Kitaran warna
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Kilauan Titisan
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Bilangan gema
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Lapisan Lorekan
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Sudut cahaya
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Jarak gema
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Saiz Jubin
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Halo
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Corak
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Bilangan lapisan
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Perubahan piksel
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Cahaya baki
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Lebar bukaan
+Parameters.strings::PARAMETERS_GROUP_BOX	Kotak
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Warna Api
+Parameters.strings::PARAMETERS_POS_Y	Kedudukan Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Lebar sapuan
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Jumlah Hujan
+Parameters.strings::PARAMETERS_DETAIL	Butiran
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Anjakan rona
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Ketajaman tirai
+Parameters.strings::PARAMETERS_OBLIQUE	Kecondongan
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Gerakan plat
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	Pemisahan RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Urutan Sapuan
+Parameters.strings::PARAMETERS_ROTATE	Putar
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Kedalaman Timbul
+Parameters.strings::PARAMETERS_WARMTH	Kehangatan
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Tampal cantum
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Bilangan kilat
+Parameters.strings::PARAMETERS_COLOR	Warna
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Kilauan Titisan
+Parameters.strings::PARAMETERS_SMOOTHNESS	Kelancaran
+Parameters.strings::PARAMETERS_VIGNETTE	Vignet
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Campuran Tiub
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Saiz titik
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Sapuan Kilauan
+Parameters.strings::PARAMETERS_DRAW_HUE	Rona lukisan
+Parameters.strings::PARAMETERS_WALL_HUE	Rona dinding
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Tarikan Garisan
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Merayau
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Cahaya 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Kelajuan zum
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Kadar Kelipan
+Parameters.strings::PARAMETERS_FLOW_SPEED	Kelajuan aliran
+Parameters.strings::PARAMETERS_GROUP_COLOR	Warna
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Lebar denyutan
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Cahaya merah
+Parameters.strings::PARAMETERS_PHASE	Fasa
+Parameters.strings::PARAMETERS_REPETITIONS	Ulangan
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Rona Bintang
+Parameters.strings::PARAMETERS_BREATHE	Nafas
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Salah Daftar
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Tindak balas cerun
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Perlanggaran
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Kaskad
+Parameters.strings::PARAMETERS_HUE_SHIFT	Anjakan rona
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Sebaran kedalaman
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Lebar garis imbasan
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Jarak Cincin
+Parameters.strings::PARAMETERS_DYE_FLOW	Aliran pewarna
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Lebar garisan
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Kilauan Sambungan
+Parameters.strings::PARAMETERS_MODE	Mod
+Parameters.strings::PARAMETERS_RING_WIDTH	Lebar gelang
+Parameters.strings::PARAMETERS_DEPTH	Kedalaman
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Panjang Sapuan
+Parameters.strings::PARAMETERS_GROUP_OPENING	Bukaan
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Kontras Lorekan
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Saiz berus
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Cahaya tengah
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Jejari gumpalan
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Lebar Laser
+Parameters.strings::PARAMETERS_DEPTH_CURL	Kerinting
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Jejak Imbasan
+Parameters.strings::PARAMETERS_ERUPTION	Letusan
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Frekuensi warna
+Parameters.strings::PARAMETERS_VEL_TRAILS	Jejak kelajuan
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Kelegapan
+Parameters.strings::PARAMETERS_SQUARE	Segi empat sama
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Kilatan
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Ketepuan Aksen
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Lebar Pen
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Herotan tekstur
+Parameters.strings::PARAMETERS_ACCENT_HUE	Rona Aksen
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Jangkauan Gelombang
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spiral
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Jumlah warna
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Kilauan
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Garisan latar
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Jalur / Vignet
+Parameters.strings::PARAMETERS_EXPONENT	Eksponen
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Kelajuan getaran
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Kelajuan kitaran warna
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Skala pantulan
+Parameters.strings::PARAMETERS_RINGS	Gelang-gelang
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Pendar cahaya
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Redaman
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Alfa lapisan
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Saiz Titisan
+Parameters.strings::PARAMETERS_NODE_ORBIT	Orbit nod
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Haba
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Penguat Sorotan
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Cahaya air
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Lebar jalur plumbum
+Parameters.strings::PARAMETERS_CORE_BIAS	Pemberat pusat
+Parameters.strings::PARAMETERS_L2_INTENSITY	Keamatan L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Putih mutiara
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Tinggi bukaan
+Parameters.strings::PARAMETERS_SEQUENCE	Jujukan
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Skala sel
+Parameters.strings::PARAMETERS_PALETTE	Palet
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Tahap warna
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Cas kedalaman
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Ketepuan
+Parameters.strings::PARAMETERS_KALEIDO	Kaleidoskop
+Parameters.strings::PARAMETERS_SPEED	Kelajuan
+Parameters.strings::PARAMETERS_CURVE	Lengkung
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Penguatan bentuk
+Parameters.strings::PARAMETERS_NODE_SIZE	Saiz nod
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Sinaran jejak
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Kontras
+Parameters.strings::PARAMETERS_GRAVITY	Graviti
+Parameters.strings::PARAMETERS_HORIZONTAL	Mendatar
+Parameters.strings::PARAMETERS_ITERATIONS	Lelaran
+Parameters.strings::PARAMETERS_LINE_WIDTH	Lebar garisan
+Parameters.strings::PARAMETERS_BREAKUP	Pecahan
+Parameters.strings::PARAMETERS_COLOR_BOOST	Penguatan warna
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Bilangan reben
+Parameters.strings::PARAMETERS_INTENSITY	Keamatan
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Kelajuan kitaran
+Parameters.strings::PARAMETERS_RAINBOW	Pelangi
+Parameters.strings::PARAMETERS_PULSE	Denyutan
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Bentuk
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Struktur
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Cahaya fabrik
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Ketebalan dinding
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Goyangan Angin
+Parameters.strings::PARAMETERS_BANDS	Jalur
+Parameters.strings::PARAMETERS_WIDTH	Lebar
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Getaran Tangan
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Aliran
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Arah Sapuan
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Bilangan tirai
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Dengung
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Rona Laser
+Parameters.strings::PARAMETERS_ROTATE_Y	Putaran Y
+Parameters.strings::PARAMETERS_PETALS	Kelopak
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Sebaran pelangi
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Rona A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Cahaya latar
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Terma
+Parameters.strings::PARAMETERS_PAN_BASE	Anjakan asas
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Jumlah herotan
+Parameters.strings::PARAMETERS_WAVE_SPEED	Kelajuan gelombang
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Garisan Imbasan
+Parameters.strings::PARAMETERS_OVERSCAN	Imbasan berlebihan
+Parameters.strings::PARAMETERS_WARP_SCALE	Skala herotan
+Parameters.strings::PARAMETERS_FOV	Medan pandangan
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Lengkung kedalaman
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Tiub Menyala
+Parameters.strings::PARAMETERS_INK_TRAILS	Jejak dakwat
+Parameters.strings::PARAMETERS_ROUGHNESS	Kekasaran
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Ketajaman Puncak
+Parameters.strings::PARAMETERS_Z_SPEED	Kelajuan Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Lebar pancaran
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Kelembutan asap
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Hijau / Ungu
+Parameters.strings::PARAMETERS_SCALE	Skala
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Kitaran warna
+Parameters.strings::PARAMETERS_GAMMA	Gama
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Kelancaran kaleido
+Parameters.strings::PARAMETERS_GROUP_BORDER	Sempadan
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Saiz Kawanan
+Parameters.strings::PARAMETERS_GROUP_DRAW	Lukisan
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Cahaya biru
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Sentuhan
+Parameters.strings::PARAMETERS_REPEAT	Ulang
+Parameters.strings::PARAMETERS_ROTATE_BASE	Putaran asas
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Kedalaman lipatan
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Cahaya
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Cahaya kerak
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Herotan kedalaman
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Bahan
+Parameters.strings::PARAMETERS_LIGHT_MODE	Mod cerah
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Sinaran bara
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Kelajuan Gelongsor
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Butiran
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Transformasi
+Parameters.strings::PARAMETERS_RADIUS	Jejari
+Parameters.strings::PARAMETERS_TWIST	Pintalan
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Bilangan lajur
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Pintalan
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Letusan Percikan
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Korus
+Parameters.strings::PARAMETERS_WIGGLE	Getaran
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Jarak Lorekan
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Lebar gelang
+Parameters.strings::PARAMETERS_HUE_SPEED	Kelajuan rona
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Pembiasan
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Cengkaman Tepi
+Parameters.strings::PARAMETERS_FILL_OPACITY	Kelegapan isian
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Kilauan Varnis
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplitud
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Anjakan Koyakan
+Parameters.strings::PARAMETERS_THICKNESS	Ketebalan
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Sumber palet
+Parameters.strings::PARAMETERS_EMBERS	Bara
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Bernafas
+Parameters.strings::PARAMETERS_GROUP_LOOK	Rupa
+Parameters.strings::PARAMETERS_COLOR_FLOW	Aliran warna
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Kontras Jalur
+Parameters.strings::PARAMETERS_VIEW_X	Pandangan X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Cabang
+Parameters.strings::PARAMETERS_BACKGROUND	Latar belakang
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Isian sektor
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Aliran tekstur
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Jarak Titik
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Ketebalan Dakwat
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Kontras tekstur
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Ketinggian cahaya
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Jalur Ton
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Warna Dakwat
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Perlanggaran bentuk
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Timbulan permukaan
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Frekuensi getaran
+Parameters.strings::PARAMETERS_GROUP_POST	Pascapemprosesan
+Parameters.strings::PARAMETERS_FADE	Pudar
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Cahaya hijau
+Parameters.strings::PARAMETERS_MELT	Leburan
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Jangkauan Pautan
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Kelancaran lipatan
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Bilangan lipatan
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Kekuatan Kanta
+Parameters.strings::PARAMETERS_LIGHT	Cahaya
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Pemberat bentuk
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Sebaran Panahan
+Parameters.strings::PARAMETERS_SHARPNESS	Ketajaman
+Parameters.strings::PARAMETERS_CORONA	Korona
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Lenturan kedalaman
+Parameters.strings::PARAMETERS_BRANCHES	Cabang
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Putaran asas Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Skala nebula
+Parameters.strings::PARAMETERS_STRIPES_VIG	Jalur/Vignet
+Parameters.strings::PARAMETERS_DEPTH_HUE	Rona
+Parameters.strings::PARAMETERS_FLOW	Aliran
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Jumlah rona
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Kilauan spekular
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Gunakan pada semua video
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Gemerlapan
+Parameters.strings::PARAMETERS_MOTION	Gerakan
+Parameters.strings::PARAMETERS_SIZE	Saiz
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Lebar reben
+Parameters.strings::PARAMETERS_LAYERS	Lapisan
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Lelaran tekanan
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Pertumbuhan skala
+Parameters.strings::PARAMETERS_LIQUIFY	Cairkan
+Parameters.strings::PARAMETERS_WARP_SPEED	Kelajuan herotan
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Ton Dakwat
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Skala tekstur
+Parameters.strings::PARAMETERS_GROUP_MOTION	Gerakan
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Sebaran cabang
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Butiran warna
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Kadar Gangguan
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Kecerahan
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Susutan gema
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Kelegapan latar
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Cahaya Bintang
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Penghantaran cahaya
+Parameters.strings::PARAMETERS_GROUP_GLOW	Sinaran
+Parameters.strings::PARAMETERS_WARP_AMT	Jumlah herotan
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Pelari
+Parameters.strings::PARAMETERS_ROT_X_BASE	Putaran asas X
+Parameters.strings::PARAMETERS_STYLE	Gaya
+Parameters.strings::PARAMETERS_PALETTE_VAL	Nilai palet
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Ketinggian Api
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Jangkauan
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Jumlah Tint
+Parameters.strings::PARAMETERS_FOCAL	Jarak fokus
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Alfa lembut
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Warna Puncak
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Jejari sel
+Parameters.strings::PARAMETERS_SPIN	Putaran
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Kilauan
+Parameters.strings::PARAMETERS_CURL	Kerinting
+Parameters.strings::PARAMETERS_ORBIT	Orbit
+Parameters.strings::PARAMETERS_COVERAGE	Liputan
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Ikut Sapuan
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Perincian Sapuan
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Skala fraktal
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Jarak antara lapisan
+Parameters.strings::PARAMETERS_SPARK	Percikan
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Bilangan kontur
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Tahan
+Parameters.strings::PARAMETERS_HUE	Rona
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Sinaran
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Kilatan Langit
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Rona Pelari
+Parameters.strings::PARAMETERS_FALLOFF	Redaman
+Parameters.strings::PARAMETERS_GROUP_NOISE	Hingar
+Parameters.strings::PARAMETERS_BORDER	Sempadan
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Bilangan baris
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Tindak balas kedalaman
+Parameters.strings::PARAMETERS_TORUS_TUBE	Tiub torus
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Cahaya Kelip-kelip
+Parameters.strings::PARAMETERS_VIEW_Z	Pandangan Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Mod Perlin
+Parameters.strings::PARAMETERS_SHAPE	Bentuk
+Parameters.strings::PARAMETERS_TURBULENCE	Pergolakan
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Sudut Imbasan
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Retakan
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Kedalaman gelombang
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Sebaran gumpalan
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Kontras Pop
+Parameters.strings::PARAMETERS_OPEN	Buka
+Parameters.strings::PARAMETERS_WAVE	Gelombang
+Parameters.strings::PARAMETERS_CLEAR	Kosongkan
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Terowong
+Parameters.strings::PARAMETERS_ROUNDNESS	Kebulatan
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Kitaran warna
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Kadar Panahan
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Kelajuan putaran
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Putaran Skrin
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Kekuatan gelombang
+Parameters.strings::PARAMETERS_GLOW	Sinaran
+Parameters.strings::PARAMETERS_INK	Dakwat
+Parameters.strings::PARAMETERS_GROUP_BLOB	Gumpalan
+Parameters.strings::PARAMETERS_PALETTE_SAT	Ketepuan palet
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Bayang Jatuh
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Lebar Sambungan
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Bilangan gelang
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Pembiasan Air
+Parameters.strings::PARAMETERS_PHASE_R	Fasa merah
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Putaran
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Skala prisma
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Putaran tekstur
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Fokus Tepi
+Parameters.strings::PARAMETERS_WOBBLE	Goyangan
+Parameters.strings::PARAMETERS_LINES	Garisan
+Parameters.strings::PARAMETERS_COMPLEXITY	Kerumitan
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Panjang jejak
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Skala tukulan
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Kekuatan cahaya
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Anjakan lipatan
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Pencahayaan
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Suhu
+Parameters.strings::PARAMETERS_ECHO	Gema
+Parameters.strings::PARAMETERS_INK_BRIGHT	Kecerahan dakwat
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Ketumpatan Kontur
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Cahaya 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Kecerahan warna
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Skala panel kaca
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Jejari torus
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Kilauan pelangi
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Campuran Cat
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Pembiasan kedalaman
+Parameters.strings::PARAMETERS_DARKNESS	Kegelapan
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Jarak Grid
+Parameters.strings::PARAMETERS_RATE	Kadar
+Parameters.strings::PARAMETERS_BEND	Lenturan
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Perjalanan warna
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Kekal
+Parameters.strings::PARAMETERS_FOLD	Lipatan
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Kelipan
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Kecerahan nebula
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Cecair
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Tekstur
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Skala asap
+Parameters.strings::PARAMETERS_TINT	Pewarnaan
+Parameters.strings::PARAMETERS_FILL_COLOR	Warna isian
+Parameters.strings::PARAMETERS_EVOLVE	Evolusi
+Parameters.strings::PARAMETERS_COLOR_SPEED	Kelajuan warna
+Parameters.strings::PARAMETERS_L1_INTENSITY	Keamatan L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Anjakan warna
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Bilangan garis imbasan
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Kegerigian
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Panjang calitan
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Jumlah isian
+Parameters.strings::PARAMETERS_ROTATION	Putaran
+Parameters.strings::PARAMETERS_ZOOM	Zum
+Parameters.strings::PARAMETERS_BACK_Z	Dinding belakang Z
+Parameters.strings::PARAMETERS_DROP	Jatuhan
+Parameters.strings::PARAMETERS_DARK_MODE	Mod gelap
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Ayunan Rona
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Saiz bintang
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Ketebalan Tiub
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Penguat Warna
+Parameters.strings::PARAMETERS_POS_X	Kedudukan X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Saiz gumpalan
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Isian Jalur
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Sudut Titisan
+Parameters.strings::PARAMETERS_BLOB_COUNT	Bilangan gumpalan
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Denyut Pautan
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Lut cahaya
+Parameters.strings::PARAMETERS_FREQUENCY	Frekuensi
+Parameters.strings::PARAMETERS_MORPH	Perubahan bentuk
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fraktal
+Parameters.strings::PARAMETERS_SHINE	Kilau
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Kilauan Kepala
+Parameters.strings::PARAMETERS_AMOEBAS	Ameba
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Takat Lebur
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Bahan Api
+Parameters.strings::PARAMETERS_VERTICAL	Menegak
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Skala faset
+Parameters.strings::PARAMETERS_SATURATION	Ketepuan
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Julat kedalaman
+Parameters.strings::PARAMETERS_GROUP_FILL	Isian
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Kekacauan Lajur
+Parameters.strings::PARAMETERS_FORCE	Daya
+Parameters.strings::PARAMETERS_CELL_SIZE	Saiz sel
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Skala air
+Parameters.strings::PARAMETERS_GROUP_FLARE	Pancaran cahaya
+Parameters.strings::PARAMETERS_MOVE	Pergerakan
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Warna Gas
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Panjang Titisan
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Putaran
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Saiz Blok
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Riak
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Gelombang Bersilang
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Ketumpatan titik
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Bilangan arus
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometri
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Kadar nafas
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Sudut orbit
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Bilangan Bintang
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Kawalan
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Isyarat
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Rona Kelip-kelip
+Parameters.strings::PARAMETERS_ANIM_SPEED	Kelajuan animasi
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Kilauan Garis Luar
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Rona Tint
+Parameters.strings::PARAMETERS_GROUP_VIEW	Pandangan
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Pergolakan
+Parameters.strings::PARAMETERS_DRIFT	Hanyutan
+Parameters.strings::PARAMETERS_PHASE_G	Fasa hijau
+Parameters.strings::PARAMETERS_WANDER	Pengembaraan
+Parameters.strings::PARAMETERS_STRANDS	Jaluran
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Sinaran tepi
+Parameters.strings::PARAMETERS_WARP	Herotan
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Kecerahan output
+Parameters.strings::PARAMETERS_OPACITY	Kelegapan
+Parameters.strings::PARAMETERS_RIPPLE	Riak
+Parameters.strings::PARAMETERS_AMBIENT	Cahaya sekitar
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Susun atur
+Parameters.strings::PARAMETERS_DOT_RADIUS	Jejari titik
+Parameters.strings::PARAMETERS_SPACING	Jarak
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Bilangan piksel
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Kelajuan arah lawan
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Output
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plasma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Rona Kilat
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Kabus Kaca
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Kerancakan
+Parameters.strings::PARAMETERS_OCTAVES	Oktaf
+Parameters.strings::PARAMETERS_CONTRAST	Kontras
+Parameters.strings::PARAMETERS_DENSITY	Ketumpatan
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Ketumpatan bintang
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Ambil Warna
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Ekor Komet
+Parameters.strings::PARAMETERS_VARIATION	Variasi
+Parameters.strings::PARAMETERS_SCROLL	Tatal
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Laluan
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Lebar urat
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Gilapan
+Parameters.strings::PARAMETERS_GROUP_RINGS	Gelang-gelang
+Parameters.strings::PARAMETERS_TIME_SPEED	Kelajuan masa
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Lebar reben
+Parameters.strings::PARAMETERS_GROUP_WARP	Herotan
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Rona B
+Parameters.strings::PARAMETERS_BAND_PUSH	Tolakan jalur
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Kelegapan sempadan
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Garisan Indeks
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Tulis ganti yang sedia ada atau simpan salinan baharu?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Pudar silang ke adegan seterusnya
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Tiada kamera ditemui. Sambungkan kamera dan ketik Segar Semula.
+Play.strings::PLAY_ALL	Semua
+Play.strings::TV_AIRPLAY_PICKER_HELP	Pilih projektor, TV atau Apple TV anda untuk menyambung secara automatik. Tidak kelihatan? Gunakan Pencerminan Skrin dalam Pusat Kawalan.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Buka Pusat Kawalan
+Play.strings::TV_UPLOAD_MISSING_FILE	Fail rakaman tiada.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Kekuatan Suntikan
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Memuat turun daripada iCloud jika perlu. Biarkan skrin ini terbuka atau ketik Batal.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Kadar bit lebih rendah dan lebih ruang kapasiti penghantaran untuk main balik yang lebih stabil.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Visual latar yang ditopengkan mengikut bentuk: satu visual berterusan merentasi semuanya.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Kelegapan Onion Skin
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Sambung
+Play.strings::SKETCH_ERASER	Pemadam
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Tidak dapat menghubungi TV. Pastikan kedua-dua peranti berada pada Wi-Fi yang sama dan aplikasi TV dibuka.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Seret sudut foto sehingga kotak putih 16:9 sepadan dengan unjuran. Cubit untuk zum dan alihkan imej bagi pelarasan lebih tepat.
+Play.strings::TV_WIRELESS_CAST_TITLE	Sambungan Tanpa Wayar
+Play.strings::TV_LAZY_LINK_TITLE	Sambung dengan Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — menunggu isyarat…
+Play.strings::TV_PAIR_REJECTED_FORMAT	TV menolak pengesahan (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d f
+Play.strings::PLAY_DRAW_EFFECTS	Kesan Lukisan
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Pilih kesan yang digunakan sebelum dan selepas pemangkasan input.
+Play.strings::SKETCH_DRAW_IN	Lukis Dalam
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Rona lukisan
+Play.strings::FX_NAME_ZOOM	Zum
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Genap-Ganjil
+Play.strings::PLAY_SHADERS	Shader
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Dikemas kini: %@
+Play.strings::PLAY_BANK_HEADING	BANK
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Tambah kesan pertama
+Play.strings::SHADER_PARAM_SPEED	Kelajuan
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Menerima pada semua saluran MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Pilih peranti daripada senarai
+Play.strings::TV_NO_PROJECTORS_FOUND	Tiada Projektor Ditemui
+Play.strings::PARAM_INFO_SET_BPM	Tetapkan BPM
+Play.strings::PLAY_SAVE_CANCEL	Batal
+Play.strings::PLAY_FX_PRE_CROP	Sebelum Pangkas
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Kesan dilapiskan di atas visual anda.\nCuba Kaleidoskop atau Jubin.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Benarkan Lazy Lighting mengakses rangkaian setempat anda dalam Tetapan untuk mencari TV anda.
+Play.strings::PLAY_FULL_SCREEN	Skrin Penuh
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Pulihkan
+Play.strings::PLAY_RECORD_DURATION	Tempoh
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Jika anda mahu menyediakan projektor kemudian, anda boleh melakukannya di sini.
+Play.strings::PLAY_RECORD_TITLE	Rakam
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Batal
+Play.strings::PLAY_DRAW	Lukis
+Play.strings::PLAY_PREVIEW_EMPTY	Tambah visual untuk bermula
+Play.strings::PLAY_VISIBILITY	Keterlihatan
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Muat turun aplikasi Lazy Lighting Link pada projektor dengan Android TV atau Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Mengembalikan tetapan, pemangkasan dan kesan visual kepada lalai.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Menunjukkan nama projek di sebelah ikon tetapan pada bar atas.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Tetapkan MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Gerakkan kawalan perkakasan untuk menetapkannya atau masukkan nombor CC-nya.
+Play.strings::TV_CAST_WIFI_HINT	Pastikan Lazy Lighting Link dan peranti anda berada pada Wi-Fi yang sama.
+Play.strings::PARAM_AUDIO_VOLUME	Kelantangan
+Play.strings::PLAY_SAVE_SAVE_NEW	Simpan Baharu
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Disambungkan ke TV
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Cahaya Belakang
+Play.strings::SKETCH_REGION_OUTSIDE	Di Luar Bentuk
+Play.strings::SHADER_PARAM_DIAGONAL	Pepenjuru
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Imej sumber yang disimpan tidak dapat dibaca.
+Play.strings::PARAM_MIDI_LEARN	Pelajari
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Visual: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Imbasan berlebihan
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Output
+Play.strings::SHADER_PARAM_ENABLED	Didayakan
+Play.strings::PARAM_MIDI_MORE_INFO	Maklumat Lanjut
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Imej sumber tidak dapat ditukar kepada data.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Tambah Parameter
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Buka “Playback” dalam aplikasi Lazy Lighting Link dan pastikan kedua-dua peranti berada pada Wi-Fi yang sama.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Tunjukkan garis bentuk dalam pangkasan
+Play.strings::PLAY_VIDEO_APPLY_ALL	Gunakan pada semua video
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Masukkan Alamat IP
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Pilih Projektor Anda
+Play.strings::PLAY_RECORD_START	Mula
+Play.strings::PLAY_BALL_DROP_CIRCLE	Bulatan
+Play.strings::PLAY_SAVE_OVERWRITE	Tulis Ganti
+Play.strings::TV_PLAYBACK_AVAILABLE	Sedia untuk Main Balik
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Nilai lebih rendah mengurangkan beban pemaparan dan boleh mencegah penurunan FPS.
+Play.strings::PARAM_INFO_VALUE_BODY	Peluncur menetapkan nilai asas parameter. Apabila sumber modulasi ditetapkan, sumber mengawal parameter secara automatik dan peluncur julat menentukan nilai mula serta akhir. Seret satu pemegang melepasi yang lain untuk menyongsangkan tindak balas. Julat sempit memberi gerakan halus, julat luas lebih ketara.
+Play.strings::SHADER_PARAM_CENTER_X	Pusat X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Berus Sembur
+Play.strings::SKETCH_STROKE_SMOOTHING	Pelicinan Strok
+Play.strings::PLAY_DRAG_TO_DRAW	Seret untuk melukis
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Lebar Tepi
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Sambungkan projektor atau paparan luaran untuk melihat statistik output langsung.
+Play.strings::PLAY_MASK_NO_SHAPES	Tambah bentuk pemetaan untuk mula menggunakan Topeng atau Potongan.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Tambah kesan pertama
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Sembur
+Play.strings::PARAM_PREVIEW_RESIZE	Ubah Saiz Pratonton
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Saiz
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Tidak Tersedia
+Play.strings::PLAY_EDIT_MAPPING	Edit Pemetaan
+Play.strings::TV_MANUAL_ENTRY	Manual
+Play.strings::PLAY_LOAD	Muatkan
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Kesan
+Play.strings::TV_STOP_WIRELESS_CAST	Hentikan Penghantaran Tanpa Wayar
+Play.strings::SKETCH_UPDATED_JUST_NOW	Baru sahaja
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Di kawasan bentuk bertopeng bertindih, Genap-Ganjil memotong pertindihan, manakala Gabungkan mengekalkannya berisi.
+Play.strings::SHADER_PARAM_AMOUNT	Keamatan
+Play.strings::PLAY_VISUAL_UNASSIGNED	Tidak dipautkan kepada bentuk
+Play.strings::FX_NAME_FISHEYE	Mata Ikan
+Play.strings::TV_COULD_NOT_CONNECT	Tidak dapat menyambung
+Play.strings::PLAY_HIDE	Sembunyikan
+Play.strings::TV_CONNECT_MANUALLY	Sambung Secara Manual
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Hantar ke TV
+Play.strings::PLAY_VIDEO_PAUSE	Jeda
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Keamatan Cahaya Baki
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Kelikatan
+Play.strings::PLAY_RESET_VISUAL	Tetapkan Semula Visual
+Play.strings::TV_MANUAL_IP_MESSAGE	Masukkan alamat IP TV yang ditunjukkan di bawah Sambungan Manual.
+Play.strings::PLAY_UNHIDE_VISUAL	Tunjukkan Visual
+Play.strings::TV_AIRPLAY_BODY	Buka Pusat Kawalan, ketik Pencerminan Skrin, kemudian pilih Apple TV atau paparan AirPlay anda. Lazy Lighting mengesan skrin secara automatik dan menghantar unjuran kepadanya.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Bingkai semasa disimpan ke Foto.
+Play.strings::PLAY_PRESET_DELETE	Padam Pratetap
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Pemetaan Disimpan
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Tambah visual pertama anda\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Projektor ini tidak menyokong %@. Kadar segar semula dikesan: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Cuba Lagi
+Play.strings::PLAY_SCENE_TRANSITION	Peralihan
+Play.strings::PLAY_VISUAL_COVERED	Terlindung di belakang visual lain
+Play.strings::PLAY_PERFORMANCE_MODE	Prestasi
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Ketik untuk tambah visual pertama
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay mungkin menyebabkan lengah dan kualiti rendah. Gunakan HDMI jika boleh.
+Play.strings::PLAY_SCENE_COLOR	Warna Adegan
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Tunjukkan Paparan Terherot
+Play.strings::FX_NAME_KALEIDOSCOPE	Kaleidoskop
+Play.strings::PLAY_SETTINGS_TITLE	Tetapan Main Balik
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Menyembunyikan senarai visual sahaja semasa menatal Laras atau Kesan.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Alihkan penunjuk main lebih jauh dari tepi klip.
+Play.strings::SKETCH_CLOSE_TITLE	Tutup lakaran ini?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Simpan
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Merender %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Alih ke Belakang
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Kami akan menyalakan projektor putih dan membuka kamera. Kemudian anda boleh melaraskan sudut foto sebelum melukis bingkai demi bingkai.
+Play.strings::SKETCH_DEVICE_PHOTO	Foto pada Peranti
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Import fail audio
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Keamatan Cahaya
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — belum ditetapkan
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Adegan %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Benarkan akses Foto dalam Seting untuk menyimpan video yang dieksport.
+Play.strings::TV_HAVING_ISSUES	Tidak menemui projektor anda?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Hantar ke TV
+Play.strings::PARAM_INFO_FACE_TITLE	Penjejakan Wajah
+Play.strings::PLAY_SCENES_INFO_BODY	Adegan ialah gambaran lengkap visual anda: setiap penetapan, kesan dan tetapan. Cipta adegan untuk setiap saat persembahan (pembukaan, drop, suasana…) dan tukar dengan satu ketikan semasa membuat persembahan; pemetaan kekal di tempatnya. Perubahan sentiasa disimpan dalam adegan aktif.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Masukkan nombor CC kawalan perkakasan yang ingin ditetapkan.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Pudar Cahaya Baki
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Tambah sekurang-kurangnya satu adegan sebelum mengeksport.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Tidak Boleh Pisah di Sini
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Susun adegan mengikut muzik
+Play.strings::TV_RECOMMENDED_BADGE	Disyorkan
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Jajarkan kawasan unjuran dengan segi empat tepat di dalam. Ruang tepi di sekelilingnya akan dikekalkan.
+Play.strings::SKETCH_BRUSH_SIZE	Saiz berus
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Akses Rangkaian Setempat Dimatikan
+Play.strings::PLAY_TRANSITION_DISSOLVE	Larut
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gama
+Play.strings::PLAY_INVERSE_MASK	Topeng Songsang
+Play.strings::TV_PROJECTORS_SECTION	Projektor Tersedia
+Play.strings::PLAY_TIMELINE_MUSIC	Muzik
+Play.strings::TV_MANUAL_SCAN_QR	Imbas Kod QR
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Pilih Kamera
+Play.strings::PLAY_CUTOUT	Potongan
+Play.strings::PLAY_HIDE_ON_PAUSE	Sembunyikan Semasa Jeda
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Senyapkan Video Diimport
+Play.strings::PLAY_ABOUT_MASKS	Tentang Topeng
+Play.strings::PLAY_FADE	Pudar
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Pilih tempoh, kemudian mula merakam
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Tetapkan semula visual?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Lihat Panduan Sambungan
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Rona Tepi
+Play.strings::TV_PAIR_INVALID_RESPONSE	TV mengembalikan respons pengesahan yang tidak sah.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Mengekalkan bar atas dan senarai visual kelihatan semasa menatal.
+Play.strings::PLAY_NONE	Kosongkan
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Tidak Dapat Menghantar
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Alih ke Hadapan
+Play.strings::TV_CAST_REJECTED	TV menolak sambungan. Cuba lagi.
+Play.strings::PLAY_CROP_UNIFORM	Seragam
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Anda kini boleh menutup aplikasi. Visual akan terus dimainkan pada TV.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Input Manual
+Play.strings::PLAY_TUT_TAP_SHAPES	Ketik bentuk untuk menggunakan visual
+Play.strings::PARAM_INFO_FACE_BODY	Kawal parameter dengan kepala melalui kamera: X dan Y mengikuti kedudukan muka, Putaran mengikuti kecondongannya. Aktifkan penjejakan dalam menu Reaktif audio dahulu.
+Play.strings::PLAY_IMPORT_IMAGE	Import Imej
+Play.strings::TV_CAST_BUFFER_SECTION	Penimbal Penghantaran
+Play.strings::PLAY_DELETE	Padam
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Foto Tidak Dapat Dimuatkan
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Benarkan akses Foto untuk menyimpan video yang dieksport.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Menyembunyikan bar atas dan senarai visual semasa menatal Laras.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Ketajaman Kilauan
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Visual: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Seting Umum
+Play.strings::TV_PLAYBACK_SENDING	Menghantar ke %@…
+Play.strings::PLAY_REMOTE_VIDEO	Video Jauh
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Kawal parameter ini dengan tombol atau fader perkakasan. Buka MIDI, pilih Pelajari dan gerakkan kawalan, atau masukkan nombor CC-nya secara manual. Penetapan parameter menerima nombor CC itu pada semua saluran MIDI. Sambungkan pengawal dalam menu Reaktif audio.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Foto itu tidak dapat dimuatkan. Bentuk telah dikembalikan kepada Bulatan.
+Play.strings::PLAY_IMPORT_VIDEO	Import Video
+Play.strings::PLAY_FULLSCREEN	Skrin Penuh
+Play.strings::PARAM_INFO_AUDIO_BODY	Jadikan visual bertindak balas kepada muzik melalui mikrofon. Bes, Pertengahan dan Trebel mengikuti jalur frekuensi masing-masing: Bes berdenyut dengan dram bes, Trebel dengan hi-hat. Kelantangan mengikuti aras bunyi keseluruhan. Ketik sumber untuk menetapkannya, kemudian laras julat bagi menentukan kekuatan tindak balas. Petua: Bes pada saiz atau kecerahan menghasilkan denyutan mengikut rentak.
+Play.strings::TV_UPLOAD_UNAVAILABLE	TV yang dipilih tidak lagi tersedia.
+Play.strings::PLAY_SEND_TO_BACK	Alih ke Paling Belakang
+Play.strings::PLAY_VIDEO_PLAY	Main
+Play.strings::PARAM_MIDI_ASSIGN	Tetapkan
+Play.strings::PLAY_SOLID_COLOR_MASK	Topeng Warna Pejal
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Akses Foto diperlukan
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Bentuk: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Tukar kepada Siaran Langsung
+Play.strings::SHADER_PARAM_SLICES	Hirisan
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Badan %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Pergolakan
+Play.strings::PLAY_TAP_TO_ADD_FX	Ketik untuk tambah kesan
+Play.strings::TV_CAST_BUSY	Peranti lain sudah membuat penghantaran ke TV ini. Hentikan penghantaran itu dan cuba lagi.
+Play.strings::SKETCH_REGION_INSIDE	Di Dalam Bentuk
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Tidak dapat menyediakan muat naik.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Topeng menunjukkan visual hanya di dalam bentuk yang dipilih. Potongan membuang bentuk tersebut daripada visual.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Bingkai %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Nilai & Julat
+Play.strings::PLAY_RECORD_CLOSE	Tutup
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Bingkai semasa tidak dapat disimpan.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Kelajuan kitaran
+Play.strings::PLAY_LEARN_MORE	Ketahui Lebih Lanjut
+Play.strings::PLAY_SAVE_UPDATED_DATE	Dikemas kini 
+Play.strings::PARAM_INFO_HAND_TITLE	Penjejakan Tangan
+Play.strings::PLAY_BALL_DROP_GRAVITY	Graviti
+Play.strings::PLAY_REORDER_INPUT	Susun Semula Input
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Sudah Wujud
+Play.strings::PLAY_SAVE_SAVED	Disimpan
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Menambah audio...
+Play.strings::PLAY_VISUAL_HIDDEN	Visual disembunyikan
+Play.strings::SHADER_PARAM_CENTER_Y	Pusat Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Visual tidak dapat dimuatkan
+Play.strings::PLAY_EDIT_CROP	Edit Pangkasan
+Play.strings::PLAY_VISUALS_SEE_ALL	Lihat semua
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Kesan & Pangkas
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Nota %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Lantunan
+Play.strings::PLAY_FIRST_EFFECT_BODY	Kesan dilapiskan di atas visual anda.\nCuba Kaleidoskop atau Jubin.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Pegang telefon sedekat mungkin dengan kanta projektor.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Arah
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Terus ke adegan seterusnya
+Play.strings::TV_CONNECTING	Menyambung…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Menunjukkan meter FPS langsung kecil pada pengepala Main.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Halakan projektor ke permukaan yang ingin ditekap.
+Play.strings::PLAY_ABOUT_EFFECTS	Tentang Kesan
+Play.strings::PLAY_SAVE_UPDATED	Dikemas Kini
+Play.strings::TV_PAIR_PIN_TITLE	Masukkan PIN TV
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Putar
+Play.strings::PARAM_INFO_MOD_BODY	LFO menaikkan dan menurunkan parameter dalam gelombang berulang tanpa input. LFO disegerakkan mengikuti BPM global. Sampul amplitud naik dan turun sekali setiap kali dicetuskan. Terdapat empat bagi setiap jenis; tetapkan kelajuan dan bentuk dalam menu Reaktif audio. Satu LFO boleh mengawal banyak parameter serentak.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Resolusi
+Play.strings::TV_AIRPLAY_NOTE	AirPlay mempunyai kelewatan lebih tinggi berbanding Lazy Lighting Link. Untuk persembahan langsung, kami mengesyorkan Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Ketik Pencerminan Skrin
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Penimbal sederhana. Pilihan lalai yang sesuai untuk penghantaran setempat.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Kekuatan Gumpalan
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Semasa Menatal
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Padankan bingkai.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Visual hanya dipaparkan pada bentuk yang dipilih.
+Play.strings::PLAY_PLAYBACK_REPEAT	Ulang
+Play.strings::PLAY_SAVE_FAILED	Gagal menyimpan
+Play.strings::PLAY_SCENE_OPEN	Buka
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Menunjukkan bentuk bukan segi empat tepat yang terakhir dipilih dalam Muat.
+Play.strings::SKETCH_REGION_INVERSE	Songsang
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Penimbal kecil. Kelewatan terendah, tetapi memerlukan Wi-Fi yang stabil.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Padam “%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Di Mana-mana
+Play.strings::PLAY_PLAYBACK_ONCE	Sekali
+Play.strings::TV_READ_CONNECTION_GUIDE	Baca Panduan Sambungan
+Play.strings::PARAM_INFO_MOD_TITLE	LFO & Sampul amplitud
+Play.strings::Adjust audio to new scene length	Laraskan audio mengikut panjang adegan baharu
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Susunan lapisan terbalik
+Play.strings::SKETCH_NAME_PLACEHOLDER	Nama Lakaran
+Play.strings::PLAY_CUTOUT_APPLIED	Potongan digunakan
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Projektor Manual
+Play.strings::PLAY_FX_POST_CROP	Selepas Pangkas
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Buka Tetapan
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Mematikan audio video yang diimport ke Main.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Pudar ke hitam antara adegan
+Play.strings::PLAY_VIDEO_RESTART	Mula Semula
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Pulihkan semua pratetap?
+Play.strings::SKETCH_DELETE_MESSAGE	Semua bingkainya akan dipadam. Tindakan ini tidak boleh dibuat asal.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Belum ada kedalaman. Tambahkannya melalui Pilihan dalam Pemetaan.
+Play.strings::SKETCH_SMOOTH_STROKES	Licin
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Ini akan menggantikan pemetaan semasa.
+Play.strings::TV_SCANNER_CONNECTING	Menyambung…
+Play.strings::PLAY_SCENES_INFO_TITLE	Adegan
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Tiada Pemetaan Disimpan
+Play.strings::SKETCH_RENAME_TITLE	Namakan Semula Lakaran
+Play.strings::PLAY_REPLACE_VISUAL	Gantikan Visual
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Masukkan alamat IP yang dipaparkan di bawah “Manual Connection” dalam aplikasi TV.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Mengawal pemaparan langsung projektor. Tetapan lebih tinggi mungkin menggunakan lebih kuasa.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Licin
+Play.strings::PLAY_BALL_DROP_RESET	Set semula
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Lukis
+Play.strings::PLAY_PRESET_UPDATE	Kemas Kini Pratetap
+Play.strings::TV_CONNECT_WITH_CABLE	Sambung dengan kabel
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Env %1$d
+Play.strings::PARAM_INFO_SET_UP	Sediakan Penjejakan
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Anjak
+Play.strings::PLAY_PLAYBACK_LOOP	Gelung
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Editor
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Pudar Utama
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Tiada
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Tersembunyi di belakang visual lain — ketik untuk alih ke hadapan
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Lukisan %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Seimbang
+Play.strings::PLAY_HIDE_VISUAL	Sembunyikan Visual
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Pulihkan Semua Pratetap
+Play.strings::TV_CAST_SEARCHING_DETAIL	Pastikan projektor berada pada tab “Live Cast” dan Wi-Fi yang sama.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Kamera tidak tersedia
+Play.strings::FX_NAME_BLUR	Kabur
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Muat Naik Imej
+Play.strings::PLAY_ADD_SHAPES_HINT	Tambah bentuk
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Simpan Pemetaan
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Kawal main, mula semula dan putaran bersama-sama.
+Play.strings::SHADER_PARAM_BLUR	Kabur
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — masa tamat
+Play.strings::TV_PAIR_PIN_MESSAGE	Masukkan PIN empat digit yang ditunjukkan pada TV.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	“Hantar ke TV” berfungsi melalui Wi-Fi dengan aplikasi Lazy Lighting Link pada projektor yang menyokong Android TV atau Google TV. Atau ketik “Muat Turun”, salin video ke pemacu USB dan mainkannya terus dari projektor anda.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	projektor semasa
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Menganalisis muzik...
+Play.strings::PLAY_TIMELINE_SPLIT	Pisah
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Percuma
+Play.strings::PLAY_VIDEO_MUTE	Senyapkan Audio
+Play.strings::PARAM_MIDI_CC_PROMPT	Masukkan nombor CC dari 0 hingga 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Ambil foto, jajarkan imej, kemudian lukis bingkai animasi di atasnya.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 bentuk
+Play.strings::SKETCH_BRUSH_MARKER	Pen Penanda
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Input Video Langsung
+Play.strings::PLAY_SHOW_PROJECT_NAME	Tunjukkan nama projek
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Rupa
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Kosongkan
+Play.strings::SKETCH_DELETE_TITLE	Padam lakaran ini?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	VIDEO LANGSUNG
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Pilih Nama
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Garis Masa
+Play.strings::PARAM_INFO_HAND_BODY	Kawal parameter dengan tangan melalui kamera: X dan Y mengikuti kedudukan tangan, Putaran sudutnya dan Jarak tahap kedekatannya. Aktifkan penjejakan dalam menu Reaktif audio dahulu.
+Play.strings::PLAY_TIMELINE_FLATTEN	Ratakan
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Sembunyikan Bar Semasa Menatal
+Play.strings::FX_NAME_COLOR_CYCLE	Kitaran Warna
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Pangkasan dibuat dahulu, kemudian kesan digunakan pada bahagian yang dipangkas sahaja, jadi kesan kekal di dalam pangkasan.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Kelajuan aliran
+Play.strings::PLAY_SCENES_INFO_WATCH	Tonton Tutorial
+Play.strings::PLAY_VIDEO_SCOPE	Skop
+Play.strings::TV_PAIR_BUSY	TV sedang sibuk. Kembali ke skrin “Home” atau “Live Cast” pada TV dan cuba lagi.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	BPM semasa: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Imej kecil peta mini
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Sembunyikan Senarai Visual
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Disimpan ke Foto
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Visual memenuhi permukaan, tetapi bentuk yang dipilih dipotong keluar dan kekal gelap.
+Play.strings::SHADER_PARAM_TILES	Bilangan Jubin
+Play.strings::PLAY_EXPORT_FINISHING	Menyiapkan video...
+Play.strings::TV_OPEN_AIRPLAY	Buka AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Tidak dapat menangkap bingkai garis masa.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Lapisan baharu muncul di kiri atau atas senarai, bukan di hujung.
+Play.strings::PLAY_SAVE_SAVE_COPY	Simpan Salinan
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 parameter
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Aplikasi TV Tersedia
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Pratetap %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Tidak dapat menghubungi TV. Biarkan app TV terbuka, sambungkan kedua-dua peranti ke Wi-Fi yang sama, dan benarkan akses Rangkaian Setempat untuk Lazy Lighting dalam Tetapan. Wi-Fi tetamu atau VPN mungkin menyekat sambungan.
+Play.strings::TV_SCANNER_INSTRUCTION	Imbas kod QR pada TV anda
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Berus Pen
+Play.strings::TV_AIRPLAY_TITLE	Sambung dengan AirPlay
+Play.strings::PLAY_ENABLE	Dayakan
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Berus Reben
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Gabungkan
+Play.strings::PLAY_UNHIDE	Tunjukkan semula
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Hitam Putih
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Tulis ganti simpanan “%@” yang sedia ada?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Berus Penanda
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Cari butang pencerminan
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Sambungan Manual
+Play.strings::TV_SWITCH_TO_PLAYBACK	Tukar kepada Main Balik
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d s
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Video tidak dapat dimuat turun. Semak sambungan anda.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Tidak dapat mencipta imej PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	“%@” sudah wujud
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Keamatan Kilauan
+Play.strings::SKETCH_CAPTURE_INTRO	Ambil foto unjuran dan cipta animasi terus di atasnya.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Visual seterusnya
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Memadam semua pratetap tersimpan untuk visual ini dan kembali ke Pratetap A.
+Play.strings::PLAY_SHOW_FPS	Tunjukkan FPS
+Play.strings::PLAY_VISUALS	Visual
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Ambil foto dari kedudukan sedekat mungkin dengan projektor.
+Play.strings::PLAY_ADD_FX	Tambah Kesan
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Tidak dapat menyimpan
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Kesan
+Play.strings::SKETCH_BRUSH_GLOW	Sinaran
+Play.strings::PLAY_MASK	Topeng
+Play.strings::TV_SEARCHING	Mencari Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Render adegan menjadi video
+Play.strings::PLAY_VIDEO_VOLUME	Kelantangan
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Tidak dapat memulakan eksport video.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Kekuatan Tolakan
+Play.strings::SKETCH_PROJECTOR_PHOTO	Foto pada Projektor
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Ke Hadapan
+Play.strings::SKETCH_ERASER_SIZE	Saiz Pemadam
+Play.strings::PLAY_PERFORMANCE_EMPTY	Tambah visual untuk mula mengawal
+Play.strings::PLAY_DELETE_FAILED	Gagal Memadam
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Visual sebelumnya
+Play.strings::PLAY_ADD_TO_TIMELINE	Tambah ke Garis Masa
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Masukkan seluruh kawasan bercahaya dalam kawasan foto.
+Play.strings::PARAM_OUTPUT_RANGE	Julat Output
+Play.strings::PLAY_MASK_APPLIED	Topeng digunakan
+Play.strings::PLAY_FIRST_VISUAL_BODY	Visual dimainkan dalam bentuk yang dipetakan. Mulakan dengan shader, video atau imej.
+Play.strings::TV_CAST_PROFILE_LIVE	Langsung
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projektor Tidak Disambungkan
+Play.strings::PLAY_REORDER	Susun Semula
+Play.strings::PLAY_VIDEO_UNMUTE	Nyahsenyap Audio
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Berus Isian
+Play.strings::SKETCH_CLOSE_MESSAGE	Karya anda akan ditutup dan tidak ditambahkan pada persembahan. Ketik Selesai jika mahu menyimpannya dahulu.
+Play.strings::PLAY_CROP_ASPECT	Nisbah
+Play.strings::PLAY_SELECT_INPUT	Pilih Visual
+Play.strings::PLAY_PLAYBACK_PING_PONG	Ulang-alik
+Play.strings::FX_NAME_TILE	Jubin
+Play.strings::PLAY_SAVE_NEXT	Seterusnya
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Kitaran Rona
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Parameter: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	TV menolak muat naik (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Visual semasa anda masih dimainkan. Cuba pilih visual seterusnya sekali lagi.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Eksport Mudah
+Play.strings::SKETCH_DRAFT_SAVED	Draf Disimpan
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Akses Foto tidak dibenarkan: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Foto itu tidak dapat dimuatkan. Imej terdahulu dikekalkan.
+Play.strings::PLAY_FILL	Latar Belakang
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Resapan
+Play.strings::TV_UPLOAD_NO_RESPONSE	TV tidak memberikan respons.
+Play.strings::SKETCH_BRUSH_PEN	Pen
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 visual
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Eksport video gagal.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Resolusi projektor dikesan sebagai %@, jadi output %@ tidak tersedia.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Muatkan “%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Tindak Balas Audio
+Play.strings::PLAY_SEND_TO_FRONT	Alih ke Paling Hadapan
+Play.strings::TV_PLAYBACK_SENT	Dihantar ke TV
+Play.strings::PLAY_VIDEO_ROTATE	Putar 90°
+Play.strings::PLAY_TROUBLESHOOT	Penyelesaian Masalah
+Play.strings::PLAY_BALL_DROP_IMAGE	Imej
+Play.strings::SKETCH_ANIMATION_STYLE	Gaya Animasi
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Apabila ditopengkan dengan bentuk bertindih, visual hanya kelihatan di kawasan persilangan.
+Play.strings::PLAY_VIDEO_AUDIO	Audio
+Play.strings::SKETCH_ANIMATIONS_BODY	Cipta animasi bingkai demi bingkai dan unjurkannya secara berulang. Gunakan Bentuk untuk melukis di dalam atau di luar bentuk yang dipetakan.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Kesan digunakan pada seluruh visual dahulu, kemudian pangkasan memotong bahagian anda, jadi kesan mungkin terpotong di tepi pangkasan.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projektor Disambungkan
+Play.strings::PLAY_TIMELINE	Garis Masa
+Play.strings::SKETCH_ALIGN	Jajarkan
+Play.strings::PLAY_VIDEO_PLAYBACK	Main Balik
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Leret ke bawah dari penjuru kanan atas
+Play.strings::TV_MANUAL_ENTER_CODE	Masukkan Alamat IP
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Sedia untuk merender %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Tiada visual ditemui
+Play.strings::PLAY_SCENES_TITLE	Adegan
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Cuba lagi dari skrin eksport.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Tetapkan Visual Baharu Secara Automatik
+Play.strings::About Effects	Tentang Kesan
+Play.strings::PARAM_ASSIGNED_BADGE	Ditetapkan
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simulasi
+Play.strings::PLAY_ADD_SCENE	Tambah Adegan
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Berus Bercahaya
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f s
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Cari visual
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Alihkan penunjuk main lebih jauh dari tepi segmen.
+Play.strings::PLAY_TUT_SCENES_HERE	Akses adegan anda di sini
+Play.strings::FX_NAME_INVERT	Songsangkan Warna
+Play.strings::PLAY_MASK_INFO_TITLE	Topeng & Potongan
+Play.strings::PLAY_SEND_FORWARD	Alih ke Hadapan
+Play.strings::SKETCH_ANIMATIONS_TITLE	Animasi Lakaran
+Play.strings::SKETCH_ERROR_TITLE	Ralat Lakaran
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ sedia
+Play.strings::PLAY_BALL_DROP_SPACE	Angkasa
+Play.strings::PLAY_INPUT_CROP_LOCATION	Kedudukan Pangkas Input
+Play.strings::SKETCH_BRUSH_RIBBON	Reben
+Play.strings::TV_LAZY_LINK_BODY	Buka aplikasi Lazy Lighting TV pada projektor atau TV, kemudian pilihnya daripada senarai di bawah. Kedua-dua peranti mesti berada pada Wi-Fi yang sama.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Terlalu banyak percubaan memasangkan. Tunggu sebentar dan cuba lagi.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Anda boleh membukanya semula dari skrin kamera lakaran; ia bermula pada langkah penjajaran.
+Play.strings::PLAY_EXPORT_TIMELINE	Eksport Garis Masa
+Play.strings::TV_LAZY_LINK_SUBTITLE	Muat turun aplikasi pada projektor yang menyokong Android TV atau Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Alih ke Belakang
+Settings.strings::SETTINGS_REMOTE_VIDEO	Guna sebagai Video Jarak Jauh
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Cache Dikosongkan
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Mesej
+Settings.strings::SETTINGS_GUIDE	Panduan
+Settings.strings::DOWNLOAD_VISUALS_ALL	Muat Turun Semua
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Saiz yang ditunjukkan ialah anggaran saiz fail video. Gelung yang dimuat turun kekal tersedia semasa aplikasi dibuka; iOS mungkin mengalih keluarnya kemudian apabila storan rendah.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d visual · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Muat turun dihentikan. Visual yang telah selesai sedia digunakan.
+Settings.strings::SETTINGS_FAQ	Soalan Lazim
+Settings.strings::SETTINGS_VERSION_FORMAT	Versi %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Cerah
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Perlu dimuat turun
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Hantar Maklum Balas
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Langganan Lazy Lighting Pro aktif
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Video ini akan dimuat turun semula apabila anda menggunakannya lagi.
+Settings.strings::DOWNLOAD_VISUALS	Muat Turun Visual
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Langganan Lazy Lighting Pro aktif
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Cache Muat Turun Video
+Settings.strings::SETTINGS_CONTACT_US	Hubungi Kami
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	%d perlu dimuat turun · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Bahasa aplikasi
+Settings.strings::SETTINGS_APPEARANCE	Penampilan
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	%d visual tidak dapat dimuat turun. Ketik kategori untuk mencuba lagi.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Memuat turun visual…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Semua visual yang dipilih telah dimuat turun.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Sudah dimuat turun
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Visual shader, lukisan dan kedalaman sudah disertakan. Muat turun gelung video mengikut kategori atau semuanya sekali gus.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	E-mel (pilihan)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Pulihkan Pembelian
+Settings.strings::SETTINGS_TITLE	Tetapan
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Gelung VJ yang dimuat turun akan dipadam. Projek tersimpan dan video yang diimport tidak akan terjejas.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Padam Video yang Dimuat Turun?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Gelap
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Mengira…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Lebih suka bayar bulanan?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Visual ini memerlukan Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Percuma selama 7 hari
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	Dapatkan 7 hari percuma. Tiada caj sehingga percubaan tamat.
+Subscription.strings::SPECIAL_OFFER_TITLE	Buka 30 hari Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Dalam 7 hari
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Buka semua visual
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Mulakan seminggu percuma
+Subscription.strings::SETUP_OFFER_START	Mulakan 30 hari percuma
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Buang tera air
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Kemudian %@ setahun. Boleh dibatalkan bila-bila masa.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Dalam 5 hari
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Percubaan anda akan tamat dalam 2 hari.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Teruskan
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Tanpa tera air · Projek tanpa had · Semua visual
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Ketik untuk melanggan
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Pembelian sekali sahaja
+Subscription.strings::SUBSCRIPTION_YEAR	Tahun
+Subscription.strings::SPECIAL_OFFER_CTA	Mulakan 30 hari percuma
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Atau dapatkan Lazy Lighting Pro pada harga %@. Boleh dibatalkan bila-bila masa.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Eksport video memerlukan Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Percubaan percuma
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Anda akan dicaj %@ setiap tahun sehingga anda membatalkan.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Dibilkan bulanan, batalkan bila-bila masa
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Langgan sekarang
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	7 hari pertama percuma, kemudian %1$@ (%2$@/bulan)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 hari percuma
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	7 hari pertama percuma, kemudian %@/bulan
+Subscription.strings::SURVEY_REVIEW_01	Aplikasi ini berfungsi dengan sangat baik. Kesannya terus menjadikan apa-apa permukaan ruang bermain untuk imaginasi anda.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Tindak balas audio
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Buka akses penuh aplikasi, simpan projek dan buang tera air
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Bentuk pintar memerlukan Pro
+Subscription.strings::SURVEY_REVIEW_02	Aplikasi ini menyeronokkan dan mudah digunakan, terutamanya jika anda baru bermula dengan pemetaan unjuran. Sangat disyorkan!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Buang tera air, simpan projek anda dan akses semua ciri Pro.
+Subscription.strings::SETUP_OFFER_BODY	Mulakan dengan 30 hari percuma dan buka visual premium, alat Pro serta sesi kreatif tanpa had.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Membuka akses penuh aplikasi
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Paling berbaloi
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Imej lut sinar memerlukan Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Tindak balas audio memerlukan Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Semua visual, pemetaan tersuai, simpan dan eksport. Tiada tera air.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Cuba 7 hari
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Pembelian
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Buka akses seumur hidup
+Subscription.strings::SURVEY_REVIEW_03	Saya menggunakannya untuk hiasan cahaya di ruang tamu semasa perayaan. Ia menyeronokkan dan mudah disediakan. Anak-anak saya dan saya sangat menikmatinya!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Lihat pelan
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Langgan
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Simpan projek anda
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Percuma
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Cipta pemetaan tersuai
+Subscription.strings::SPECIAL_OFFER_DECLINE	Tidak, terima kasih
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	Selepas percubaan percuma 7 hari, anda akan dicaj %@ setiap bulan melainkan anda membatalkan langganan.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Kamera langsung memerlukan Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Membuang tera air memerlukan Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Naik taraf ke Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Pratetap ini ialah ciri Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Cuba Secara Percuma
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Jadikan mana-mana permukaan sebagai persembahan
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Cuba pada harga %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Seret setiap bucu ke kubus · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Akses semua ciri Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	Selepas percubaan percuma 7 hari, anda akan dicaj %@ setiap tahun melainkan anda membatalkan langganan.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/tahun
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Simpan pemetaan
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Buka Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Jimat %lld%%
+Subscription.strings::SURVEY_REVIEW_04	Sama ada anda DJ atau sekadar mahu berseronok dan bereksperimen dengan projektor serta iPad di rumah, inilah aplikasi yang anda cari!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/bulan
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Pilih Bulanan
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Cipta pemetaan
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Sekali sahaja
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 hari percuma
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Petakan kubus untuk membuka tawaran istimewa anda
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Bayaran sekali sahaja sebanyak %@. Akses selama-lamanya.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modulasi memerlukan Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Kami akan mengingatkan anda sebelum percubaan tamat.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Jimat 48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Batalkan bila-bila masa sebelum percubaan tamat
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Import imej memerlukan Pro
+Subscription.strings::SURVEY_REVIEW_05	Saya mencari cara mudah untuk pemetaan unjuran. Dapat melakukannya daripada iPad dan menghantar ke projektor melalui AirPlay memang hebat!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	7 hari pertama percuma
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Langgan Lazy Lighting Pro hari ini
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Muat naik video dan imej
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Tidak, terima kasih
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Batalkan bila-bila masa.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Output projektor
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Mulakan percubaan percuma anda
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Buka Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Visual terbina dalam
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	7 hari pertama percuma, kemudian %@. Boleh dibatalkan bila-bila masa.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Buang tera air
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Saya suka kerana boleh menghasilkan kesan yang menarik di mana-mana sahaja dengan projektor mudah alih dan iPad saya!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Mingguan
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Batalkan bila-bila masa dari tetapan App Store.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Dapatkan Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/bulan
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Tahunan
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Input video langsung memerlukan Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Latar pemetaan memerlukan Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Ciri Pro yang dipilih untuk anda
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Bentuk imej memerlukan Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Kesan ini memerlukan Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Simpan dan muatkan projek dengan Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Anda akan dicaj %@ setiap bulan sehingga anda membatalkan.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Caj akan bermula. Anda boleh membatalkan bila-bila masa sebelum itu.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Dipetakan!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Simpan dan eksport
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Pilih pelan anda
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Eksport projek
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Input video langsung
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Projek tanpa had memerlukan Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Import video memerlukan Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Mulakan percubaan percuma
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Gunakan templat ini dengan akses penuh apl
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Lihat semua pelan
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Kemudian %@ sebulan. Boleh dibatalkan bila-bila masa.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Seumur hidup
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Kemudian %@ sebulan. Boleh dibatalkan bila-bila masa.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Kami akan ingatkan anda 2 hari sebelum percubaan tamat
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Mulakan seminggu percuma
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Tawaran sekali sahaja
+Subscription.strings::SUBSCRIPTION_LETS_GO	Mari mula
+Subscription.strings::SETUP_OFFER_SKIP	Langkau tawaran ini
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Buang tera air
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Bulanan
+Subscription.strings::SUBSCRIPTION_MONTH	Bulan
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Dibilkan tahunan, hanya %@/bulan
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Hari ini
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Jadikan mana-mana permukaan sebagai kanvas kreatif.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Tutorial
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Pertengahan
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Ia sedang dipaparkan pada projektor anda sekarang.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Saya pernah mencuba sedikit. Hanya tahu asasnya.
+Survey.strings::SURVEY_TARGET_HOUSE	Bahagian luar rumah saya
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Anda boleh mula mencipta serta-merta.
+Survey.strings::SURVEY_WISH_LOOKING	Saya cuma melihat-lihat
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Tambah projektor bila-bila masa anda bersedia
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Eksport video
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Latar pemetaan
+Survey.strings::SURVEY_BEFORE_LABEL	Sebelum
+Survey.strings::SURVEY_TIME_TITLE	Kebanyakan orang mencipta pemetaan unjuran pertama mereka dalam masa kurang daripada 3 minit
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Saya cuma nak mencuba
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Projek siap sedia
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Sertai %@+ orang yang menggunakan Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Simpan seberapa banyak projek yang anda mahu
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Anda boleh langkau langkah ini
+Survey.strings::SURVEY_WISH_MUSIC	Visual yang diselaraskan dengan muzik
+Survey.strings::SURVEY_TASTE_NEON	Lampu neon
+Survey.strings::SURVEY_FAVORITES_TITLE	Pilih mana-mana pemetaan yang anda suka
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Tayangkan rakaman kamera secara langsung
+Survey.strings::SURVEY_TASTE_OPTICAL	Ilusi hitam putih
+Survey.strings::SURVEY_WISH_PROJECTS	Berbilang projek
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Ini kali pertama saya mencuba pemetaan unjuran.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Barang di Rumah
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Belum Pasti
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Rakam persembahan anda sebagai video untuk dikongsi
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Unjuran Luar
+Survey.strings::SURVEY_GENDER_MALE	Lelaki
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Tiada tera air
+Survey.strings::SURVEY_USE_CASE_HOME	Hiasan rumah & perayaan
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Kod rujukan
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Ya, saya nampak
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Mula dengan reka bentuk untuk rumah, hadiah dan banyak lagi
+Survey.strings::SURVEY_PROJECTOR_TITLE	Adakah anda mempunyai projektor?
+Survey.strings::SURVEY_TIME_BODY	Tiada pengalaman diperlukan.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Tidak nampak pada projektor?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Pakar
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Semua visual animasi dan gelung video
+Survey.strings::SURVEY_WISH_HOLIDAY	Visual bertema perayaan
+Survey.strings::SURVEY_PICKS_BODY	Alat Pro yang sesuai dengan cara anda mahu menggunakan Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Tidak mengapa jika tiada — anda boleh mula terus pada iPad anda.
+Survey.strings::SURVEY_PHONE_POINT_TV	Paparkannya pada TV dengan AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Tidak mengapa! Kita boleh menyediakannya kemudian.
+Survey.strings::SURVEY_TARGET_WALL	Dinding atau bilik
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Seret sudut bentuk supaya muat pada sebarang objek
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Kamera langsung
+Survey.strings::SURVEY_CORNER_CANT_SEE	Saya tak nampak pada projektor
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Lihat peranti anda untuk teruskan
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Komuniti
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Kandungan apa yang menarik minat anda?
+Survey.strings::SURVEY_REFERRAL_TITLE	Bagaimana anda tahu tentang kami?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Tiada Pengalaman
+Survey.strings::SURVEY_REFERRAL_OTHER	Lain-lain
+Survey.strings::SURVEY_PICKS_TITLE	Dipilih untuk anda
+Survey.strings::SURVEY_WISHES_TITLE	Bagus!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Tambah kilauan, warna dan gerakan pada mana-mana visual
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Rakan atau Keluarga
+Survey.strings::SURVEY_PICKS_BASED_ON	Untuk:
+Survey.strings::SURVEY_GENDER_TITLE	Apakah jantina anda?
+Survey.strings::SURVEY_TARGET_OBJECT	Objek, seperti kotak atau patung
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Tanpa tera air
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Pemula
+Survey.strings::SURVEY_TASTE_ORGANIC	Lembut dan organik
+Survey.strings::SURVEY_PHONE_BODY	Semuanya berfungsi pada skrin ini dahulu.
+Survey.strings::SURVEY_CONTENT_GEAR	Cadangan Peralatan
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Sambungkan projektor bila-bila masa anda bersedia
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Kami akan bantu anda menyambungkannya dalam seminit
+Survey.strings::SURVEY_CORNER_DONE	Sempurna! Itulah pemetaan unjuran.
+Survey.strings::SURVEY_TASTE_PATTERN	Bentuk berwarna-warni
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Tiada masalah!
+Survey.strings::SURVEY_ANALYZING_TITLE	Memperibadikan pengalaman anda
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Ya, malah yang tersimpan di belakang almari anda.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Projek tanpa had
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Hantar
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Perempuan
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Visual berdenyut dan bergerak mengikut muzik anda
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	Kawalan MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Tindak balas audio
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Ubah mana-mana ruang menjadi pertunjukan cahaya dengan Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Berapakah umur anda?
+Survey.strings::SURVEY_CORNER_BODY	Perhatikan projektor anda semasa menyeret.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Pratonton semua visual dan cipta pemetaan lengkap hanya dengan telefon anda
+Survey.strings::SURVEY_FEATURES_TITLE	Jadikan apa sahaja pertunjukan cahaya
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Penarafan %@ di App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Siaran Langsung Media Sosial
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Saya sudah profesional dalam pemetaan unjuran.
+Survey.strings::SURVEY_PROJECTOR_NO	Belum lagi
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Ini membantu kami membina ciri untuk kemas kini akan datang.
+Survey.strings::SURVEY_USE_CASE_PARTY	Saya nak adakan parti
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Pada apa anda ingin mengunjurkan visual?
+Survey.strings::SURVEY_VISUALS_BODY	Ada sesuatu untuk setiap dinding, objek dan musim.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Sejauh mana pengalaman anda dalam pemetaan unjuran?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Pratonton semua visual dan cipta pemetaan lengkap hanya dengan iPad anda
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Isikannya dengan visual animasi, video atau foto anda sendiri
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Visual mana yang paling anda suka?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Persembahan Muzik VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Bentuk pintar
+Survey.strings::SURVEY_AGE_UNDER_18	Bawah 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Menganalisis jawapan anda
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Tidak, saya tak nampak
+Survey.strings::SURVEY_TARGET_TITLE	Apa yang anda mahu terangi dahulu?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Mula mencipta pada telefon anda sekarang
+Survey.strings::SURVEY_VISUALS_TITLE	Pilih daripada 100+ visual, atau cipta sendiri
+Survey.strings::SURVEY_PHONE_TITLE	Belum ada projektor? Mula pada telefon anda
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting memetakan cahaya pada objek sebenar, daripada kotak hadiah hingga seluruh rumah anda.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Mula mencipta dan sambungkan projektor kemudian
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Saya sudah menyiapkan projek sebenar, tetapi masih belajar.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Anda boleh guna mana-mana projektor
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Memadankan visual dengan ruang anda
+Survey.strings::SURVEY_GENDER_OTHER	Lain-lain
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Reka dan pratonton pemetaan anda di sini
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Masukkan kod rujukan\n(pilihan)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Semua kesan
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Adakah anda nampak logo Lazy Lighting pada projektor anda?
+Survey.strings::SURVEY_WISHES_BODY	Ciri apakah yang anda ingin gunakan?
+Survey.strings::SURVEY_CORNER_TITLE	Seret sudut untuk memenuhi paparan projektor
+Survey.strings::SURVEY_AFTER_LABEL	Selepas
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Guna imej dan video saya sendiri
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Paparan bersih pada projektor anda
+Survey.strings::SURVEY_FAVORITES_BODY	Ini akan membantu kami memperibadikan pengalaman anda.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Kawal persembahan anda secara langsung dari pengawal MIDI
+Survey.strings::SURVEY_PROJECTOR_YES	Ya, saya ada
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Jadikannya bergerak mengikut muzik anda
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Templat Siap Guna
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Semua visual
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Memilih idea untuk anda
+Survey.strings::SURVEY_PROJECTOR_BODY	Tidak mengapa jika tiada — anda boleh mula terus pada telefon anda.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Rancang pemetaan anda di atas foto ruang anda
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Pemasangan Profesional
+Survey.strings::SURVEY_USE_CASE_SHOWS	Persembahan, acara & instalasi
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Ambil foto dan potong objek anda sebagai bentuk
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Penjana
+UI.strings::General	Umum
+UI.strings::Static	Statik
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Lorekan Silang
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Mencari objek…
+UI.strings::Listening for MIDI	Menunggu MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Mozek Pecah
+UI.strings::Fill Color	Warna isian
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Kaca Prisma
+UI.strings::Color Drift	Peralihan Warna
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Imbasan spektrum menerangi kontur kedalaman yang tajam.
+UI.strings::Settings	Tetapan
+UI.strings::Smooth Squiggle Contours	Kontur Beralun Licin
+UI.strings::Neon Grid	Grid Neon
+UI.strings::Time to fall back to zero.	Masa untuk turun semula ke sifar.
+UI.strings::Reveal	Dedahkan
+UI.strings::Abstract Crystal Soup	Campuran Kristal Abstrak
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Pilih shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Anda boleh menukarnya kemudian.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Memainkan keseluruhan bentuk pada setiap pencetus, walau sesingkat mana pun hentakan.
+UI.strings::Done	Selesai
+UI.strings::Accent Color	Warna Aksen
+UI.strings::Abstract Liquid Wire	Dawai Cecair Abstrak
+UI.strings::Fill	Isian
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Padam
+UI.strings::Adjust bands until the meter follows the music	Laras jalur sehingga meter mengikut muzik
+UI.strings::Next	Seterusnya
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Denyutan Lapisan Kaca
+UI.strings::Timing	Pemasaan
+UI.strings::Audio reactive	Reaktif audio
+UI.strings::UI_UNDO	Buat Asal
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Sapuan Ton
+UI.strings::Border and Pin Color	Warna sempadan dan titik
+UI.strings::Corner	Bucu
+UI.strings::Soft Blob	Gumpalan Lembut
+UI.strings::Gift Ribbon	Reben Hadiah
+UI.strings::Line Drop	Garisan Jatuh
+UI.strings::DEPTH_CUTOUT_TITLE	Semak potongan
+UI.strings::Pom Bow	Reben Pompom
+UI.strings::Sketch	Lakaran
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Kilat bercabang berdetap di sepanjang garisan luar.
+UI.strings::DEPTH_FINISHING	Menyediakan bentuk anda…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Memainkan satu bentuk pada parameter ini setiap kali ia dicetuskan — oleh hentakan dalam muzik atau not MIDI.
+UI.strings::Draw frame-by-frame animations for your projection.	Lukis animasi bingkai demi bingkai untuk tayangan anda.
+UI.strings::Center	Tengah
+UI.strings::Signal Square Tunnel	Terowong Isyarat Segi Empat
+UI.strings::Fader (pitch bend)	Fader (lenturan pic)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Arus bercahaya mengalir di sepanjang cerun permukaan kedalaman.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Pancaran berputar mendedahkan gelang jarak dan gema yang dibentuk oleh kedalaman.
+UI.strings::Play music in the room	Mainkan muzik di dalam bilik
+UI.strings::Gift Bow	Simpul Reben Hadiah
+UI.strings::Adjustment	Pelarasan
+UI.strings::Last Control	Kawalan Terakhir
+UI.strings::Looking for 4 tags	Mencari 4 penanda
+UI.strings::Show visuals in mapping	Tunjukkan visual dalam pemetaan
+UI.strings::Autosave and Return Home	Simpan automatik dan kembali ke laman utama
+UI.strings::Telephoto	Kamera Telefoto
+UI.strings::BuiltInUltraWideCamera	Kamera Ultra Lebar
+UI.strings::Prismatic Reef	Terumbu Prismatik
+UI.strings::Hand Control	Kawalan tangan
+UI.strings::Assign to Buttons	Tetapkan pada Butang
+UI.strings::Amoeba Walk	Ameba Bergerak
+UI.strings::Gain	Gandaan
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Belum ada visual
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Kaca Berwarna
+UI.strings::DEPTH_RETAKE	Ambil semula foto
+UI.strings::Wired MIDI	MIDI berwayar
+UI.strings::4 tags locked	4 penanda dikunci
+UI.strings::Save Draft	Simpan draf
+UI.strings::Color Spread	Sebaran Warna
+UI.strings::Terms of Use	Terma penggunaan
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Imbasan bertentangan arah berlanggar merentasi kontur kedalaman.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Buruj
+UI.strings::Primary Color	Warna utama
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Hujan Digital
+UI.strings::Eyes	Mata
+UI.strings::Grid Sections	Bahagian grid
+UI.strings::Blob Jello	Gumpalan Jeli
+UI.strings::Pixel Kaleido Burst	Letusan Kaleido Piksel
+UI.strings::Preparing camera	Menyediakan kamera
+UI.strings::Remove	Buang
+UI.strings::This resets the colors and pattern on this page to their defaults.	Ini memulihkan warna dan corak pada halaman ini kepada tetapan lalai.
+UI.strings::Unassigned	Belum Ditetapkan
+UI.strings::Camera	Kamera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Denyutan Gema
+UI.strings::UI_REDO	Buat Semula
+UI.strings::Neon Ember	Bara Neon
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Biarkan pencahayaan mengikut audio langsung, mikrofon, input talian atau output sistem.
+UI.strings::Full	Penuh
+UI.strings::Restore to Defaults	Pulihkan Tetapan Lalai
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Edit
+UI.strings::0.5x Ultra Wide	Ultra Lebar 0.5×
+UI.strings::PHOTO_SHAPE_UNDO	Buat asal
+UI.strings::Color	Warna
+UI.strings::Skip	Langkau
+UI.strings::1x Wide	Lebar 1×
+UI.strings::Oil Swirl	Pusaran Minyak
+UI.strings::Configure Audio	Konfigurasi audio
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Denyutan Anyaman Paralaks
+UI.strings::Pick an input source. You can change this any time in Settings.	Pilih sumber input. Anda boleh menukarnya pada bila-bila masa dalam Seting.
+UI.strings::Adjust Bass, Mid, and Treble bands	Laras jalur bes, pertengahan dan trebel
+UI.strings::Unused	Tidak digunakan
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Riak merebak dari setiap garisan luar dan membengkokkan warna seperti air.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Ketik objek untuk mengekalkan atau mengalihkannya.
+UI.strings::Bubbles	Gelembung
+UI.strings::Connections	Sambungan
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Papan Tanda Neon
+UI.strings::Please try again.	Sila cuba lagi.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Hanya berfungsi dengan bentuk Garisan Foto.
+UI.strings::Style	Gaya
+UI.strings::Device	Peranti
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Mengikut hentakan: kekal selagi bunyi berada di atas garisan, kemudian turun.
+UI.strings::Pad or key	Pad atau kekunci
+UI.strings::Receive wireless video from another device.	Terima video tanpa wayar daripada peranti lain.
+UI.strings::Add Background Image	Tambah imej latar
+UI.strings::No controllable input selected	Tiada input boleh kawal dipilih
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Pelangi
+UI.strings::Enable Mask Mode	Dayakan mod topeng
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Garis kedalaman yang koyak dan bertukar warna merayap merentasi bentuk.
+UI.strings::Grid Line Color	Warna garisan grid
+UI.strings::Shape	Bentuk
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Saiz berus
+UI.strings::Front Camera	Kamera Hadapan
+UI.strings::How will you drive the show?	Bagaimanakah anda mahu mengawal persembahan?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Pilih sumber untuk dianalisis bagi kesan reaktif audio secara langsung.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Garis kedalaman berwarna pelangi bergerak dan berdenyut bersama-sama.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Logam tukulan yang hangat di bawah cahaya yang bergerak perlahan.
+UI.strings::PHOTO_DEPTH_LOADING	Memuatkan foto…
+UI.strings::Switch Scene (Backward)	Tukar Adegan (Sebelumnya)
+UI.strings::Connected: %@	Disambungkan: %@
+UI.strings::Abstract Ink Vortex	Pusaran Dakwat Abstrak
+UI.strings::UI_IMPORT_FROM_PHOTOS	Import daripada Foto
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Kaca pelangi terbias dengan sorotan permukaan yang bergerak.
+UI.strings::Recommended	Disyorkan
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Cahaya yang bergerak mendedahkan ketinggian melalui sorotan dan bayang-bayang yang terhasil.
+UI.strings::Filled	Berisi
+UI.strings::Text	Teks
+UI.strings::Live VJ	VJ langsung
+UI.strings::Overlay Accent	Aksen Pertindihan
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Panel kaca berwarna permata yang bercahaya melengkung mengikut kedalaman objek.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Garis pemisah warna menyapu kedalaman berulang kali dalam satu arah.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Laras
+UI.strings::Controls the local mapping editor shape design.	Mengawal rupa bentuk dalam editor pemetaan pada peranti.
+UI.strings::DEPTH_CROP_GUIDE	Seret bucu untuk mengubah saiz atau seret bahagian dalam untuk mengalihkan. “Segi empat tepat” mengekalkan tepi yang lurus; “Bebas” menggerakkan setiap bucu secara berasingan.
+UI.strings::Pie Shape	Sektor Bulatan
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Benarkan akses kamera dalam Tetapan untuk menggunakan penjejakan tangan dan wajah.
+UI.strings::Timeline	Garis Masa
+UI.strings::Squiggle Contours	Kontur Beralun
+UI.strings::Interference	Interferens
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Faset Kristal
+UI.strings::DEPTH_DETECTION_SUBTITLE	Tukar foto menjadi bentuk dengan visual yang mengikut kedalaman.
+UI.strings::Monthly	Bulanan
+UI.strings::No HomeKit light bulbs found.	Tiada mentol HomeKit ditemui.
+UI.strings::External	Luaran
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Kilat bercabang mengikut timbulan dengan cahaya baki yang lembut.
+UI.strings::Sine Warp Thing	Herotan Sinus
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Kabus Plasma Abstrak
+UI.strings::Any	Mana-mana
+UI.strings::Brush Cycle	Kitaran Berus
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Denyutan Awan Titik
+UI.strings::Vhs Tape Contour	Kontur Pita VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Sapuan sejuk ke arah bertentangan mendedahkan tingkat kedalaman yang halus.
+UI.strings::Abstract Pulse Veins	Urat Berdenyut Abstrak
+UI.strings::Listening for Note	Menunggu not
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Denyutan Rekahan Berulang
+UI.strings::No device connected	Tiada peranti disambungkan
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Mengikut kekunci: kekal selagi ditekan, turun apabila dilepaskan.
+UI.strings::Recent	Terkini
+UI.strings::Get notified	Dapatkan pemberitahuan
+UI.strings::Play All Visuals	Mainkan Semua Visual
+UI.strings::Play Once	Main sekali
+UI.strings::Restore Purchases	Pulihkan pembelian
+UI.strings::Synthwave Chrome Road	Jalan Krom Synthwave
+UI.strings::Delete	Padam
+UI.strings::Tags locked. Capturing...	Penanda dikunci. Merakam…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Imej pecah menjadi kepingan kaca berwarna yang hanyut.
+UI.strings::PULSE_VISUALS	Denyutan
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Ambil atau pilih foto. Kami akan membuang latar belakangnya dan mengira kedalaman pada peranti anda.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Tetapan Segerak audio terpakai pada semua visual dalam seluruh projek.
+UI.strings::Bend	Lenturan
+UI.strings::Kaleido2	Kaleidoskop 2
+UI.strings::Chrome Weave	Anyaman Krom
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Api Tepi
+UI.strings::Psychedelic Velvet Star	Bintang Baldu Psikedelik
+UI.strings::DEPTH_CROP_RESET	Set semula pangkasan
+UI.strings::Get Started	Mula
+UI.strings::Sky	Biru Langit
+UI.strings::Bend ch %d	Lenturan ch %d
+UI.strings::Would you like push notifications?	Mahukah anda menerima pemberitahuan tolak?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Denyutan Arus Cerun
+UI.strings::Mapping Design	Reka bentuk pemetaan
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Tanya soalan atau beritahu kami cara menambah baik Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Buka Persediaan MIDI Audio pada Mac anda
+UI.strings::DEPTH_REVIEW_GUIDE	Kawasan lebih cerah bermakna lebih dekat. “Seterusnya” menambah bentuk ini pada kedudukannya dalam foto; alihkan dan herotkannya untuk dijajarkan.
+UI.strings::Smart Bulb	Mentol Pintar
+UI.strings::Template Image Opacity	Kelegapan imej templat
+UI.strings::Draw	Lukis
+UI.strings::Bank Controls	Kawalan Bank
+UI.strings::Ambient Glow	Sinaran Suasana
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Garisan kontur daripada cahaya dan bayang hanyut merentasi imej.
+UI.strings::BuiltInTrueDepthCamera	Kamera TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	Gunakan kamera terbina dalam atau tambah suapan luaran.
+UI.strings::Laser Lattice	Kekisi Laser
+UI.strings::Brush Speed	Kelajuan Berus
+UI.strings::Face Tracking adds eye circle controls here.	Penjejakan Wajah menambah kawalan bulatan mata di sini.
+UI.strings::Onion Skin Frames	Bingkai bayang
+UI.strings::Large-scale mapping	Pemetaan skala besar
+UI.strings::Accent	Warna Aksen
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Warna mutiara yang lembut berkilauan di atas kontur permukaan.
+UI.strings::PHOTO_LINES_SUBTITLE	Tukar lukisan atau foto menjadi bentuk dengan visual yang menjejak garisannya.
+UI.strings::Clear	Kosongkan
+UI.strings::Window	Tingkap
+UI.strings::Free	Bebas
+UI.strings::DEPTH_USE_PHOTO	Guna foto
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Pada peranti utama, pilih “Input Video Langsung”, kemudian “Cari Video Jarak Jauh”.
+UI.strings::Ready	Sedia
+UI.strings::BEST SIGNAL	ISYARAT TERBAIK
+UI.strings::Privacy Policy	Dasar privasi
+UI.strings::Psychedelic	Psikedelik
+UI.strings::Saved	Disimpan
+UI.strings::Not assigned	Belum ditetapkan
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Plat kedalaman bernafas dan menyala secara berturutan.
+UI.strings::Info	Maklumat
+UI.strings::Stop Cast	Hentikan siaran
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Garis kedalaman berpilin berputar merentasi permukaan.
+UI.strings::Sketch Animation	Animasi lakaran
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Komet cahaya meluncur di sepanjang setiap garisan dalam foto.
+UI.strings::Speed	Kelajuan
+UI.strings::Special Offer	Tawaran istimewa
+UI.strings::React to your mapped shapes	Bertindak balas kepada bentuk yang dipetakan
+UI.strings::Fade	Pudar
+UI.strings::Looking for body	Mencari badan
+UI.strings::Neon Ribbons	Reben Neon
+UI.strings::No saved sketches yet.	Belum ada lakaran disimpan.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Cat untuk memadam kawasan atau menambahnya semula. Gunakan dua jari untuk mengalih dan mengezum.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Ralat: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Gelombang Baldu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Gelang kedalaman yang membara berhanyut dan berkelip seperti bara panas.
+UI.strings::Density	Ketumpatan
+UI.strings::Your project will be auto-saved.	Projek anda akan disimpan secara automatik.
+UI.strings::Psychedelic Candy Warp	Gula-gula Berbelit Psikedelik
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Model kedalaman tidak dapat dimuat turun. Semak sambungan anda, kemudian ketik “Cuba Lagi”.
+UI.strings::Warp	Herotan
+UI.strings::Triangle	Gelombang segi tiga
+UI.strings::White	Putih
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Tukar Adegan (Seterusnya)
+UI.strings::Shaders	Shader
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Sel bercahaya yang berdenyut berhanyut di sepanjang permukaan yang difoto.
+UI.strings::External Watermark	Tera air luaran
+UI.strings::App animations can cause visuals to lag or drop frames.	Animasi aplikasi boleh menyebabkan visual lambat atau bingkai terlangkau.
+UI.strings::Border Color	Warna sempadan
+UI.strings::PHOTO_LINES_FEWER	Kurang garisan
+UI.strings::Your current session will close.	Sesi semasa anda akan ditutup.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Gelombang panas meninggalkan lapisan yang membara di belakangnya.
+UI.strings::Camera access is needed	Akses kamera diperlukan
+UI.strings::Microphone	Mikrofon
+UI.strings::PHOTO_DEPTH_FAILED	Imej ini tidak dapat diproses. Cuba lagi, atau kembali dan pilih foto lain.
+UI.strings::PHOTO_DEPTH_CLOSE	Tutup
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Cahaya Lautan
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Tiada subjek latar depan ditemui. Kembali dan cuba foto yang subjeknya lebih jelas terpisah daripada latar belakang.
+UI.strings::Line-in or System Output	Input talian atau output sistem
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Klik dua kali Rangkaian dalam Studio MIDI
+UI.strings::Reset	Set semula
+UI.strings::Oscillo Ring	Gelang Berayun
+UI.strings::Synthwave Glow Rain	Hujan Cahaya Synthwave
+UI.strings::UI_SAVE	Simpan
+UI.strings::Amoeba Smooth	Ameba Licin
+UI.strings::Ring	Gelang
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Imej dibina semula daripada titik-titik komik yang hanyut.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Hidupkan pemberitahuan untuk mengetahui ciri baharu dan menerima peringatan berguna.
+UI.strings::UI_OPEN	Buka
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Denyutan Ais (Asal)
+UI.strings::Sine	Gelombang sinus
+UI.strings::Mint	Pudina
+UI.strings::PHOTO_LINES_TRACING	Menjejak garisan…
+UI.strings::Choose Parameter	Pilih parameter
+UI.strings::DEPTH_CROP_FREE	Bebas
+UI.strings::Disable app animations	Matikan animasi aplikasi
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Laraskan penunjuk nilai langsung dan penanda penjejakan pada paparan kamera.
+UI.strings::Previous Sketches	Lakaran terdahulu
+UI.strings::UI_CAMERA	Kamera
+UI.strings::Pixel Acid Checker	Papan Catur Piksel Terang
+UI.strings::Enable audio reactive	Dayakan reaktif audio
+UI.strings::Liquid	Cecair
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Mengikut bentuk
+UI.strings::Square Sequence Tiles	Jubin Urutan Segi Empat
+UI.strings::Output	Output
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Reben Plasma
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Ketik Pelajari, kemudian tekan butang pada pengawal anda. Disimpan pada peranti ini untuk semua projek.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Pilih persediaan yang sepadan dengan pengawal, komputer atau perkakasan anda.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Rangkaian tiga gema yang semakin pudar bergerak melalui setiap lapisan kedalaman.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Cahaya Serong
+UI.strings::Redo	Buat semula
+UI.strings::Bass	Bes
+UI.strings::Keep Editing	Teruskan mengedit
+UI.strings::Show Visual	Tunjukkan visual
+UI.strings::Checkerboard Sections	Petak papan dam
+UI.strings::AUD	AUD
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Benarkan akses mikrofon dan gunakan bunyi bilik untuk memacu kawalan visual.
+UI.strings::Connect the controller with USB or an adapter	Sambungkan pengawal melalui USB atau penyesuai
+UI.strings::Time to rise to the top.	Masa untuk naik ke puncak.
+UI.strings::Pair controller	Pasangkan pengawal
+UI.strings::Got feedback?	Ada maklum balas?
+UI.strings::UI_RESET	Set semula
+UI.strings::Audio • Treble	Audio • Trebel
+UI.strings::DEPTH_REMOVING_BACKGROUND	Membuang latar belakang…
+UI.strings::Pixel Square Tunnel	Terowong Segi Empat Piksel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Denyutan Suar Timbulan
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Hadapan • %@
+UI.strings::Configure	Konfigurasi
+UI.strings::Return Home?	Kembali ke laman utama?
+UI.strings::Cloudscape Drift	Awan Hanyut
+UI.strings::Pick the tool that feels closest to your current workflow.	Pilih alat yang paling hampir dengan aliran kerja semasa anda.
+UI.strings::Recent Messages	Mesej Terkini
+UI.strings::Medium	Sederhana
+UI.strings::Warp Plasma	Plasma Terherot
+UI.strings::Level it holds at while the trigger is on.	Aras yang dikekalkan selagi pencetus aktif.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Emas tukulan bersinar apabila gelombang lembut sampai ke setiap lapisan kedalaman.
+UI.strings::What audio should it follow?	Audio manakah yang patut diikuti?
+UI.strings::MIDI Monitor	Pemantau MIDI
+UI.strings::BEST FOR COMPUTER SETUPS	SESUAI UNTUK KOMPUTER
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Denyutan Sonar
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Cat Cair
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Kawanan Kelip-kelip
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Denyutan Tangga
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Gunakan antara muka audio, pengadun atau output yang dihalakan untuk isyarat lebih bersih.
+UI.strings::Ready-made video loops	Gelung video siap sedia
+UI.strings::Tap to learn	Ketik untuk belajar
+UI.strings::Off	Mati
+UI.strings::UI_SELECT_PHOTO	Pilih Foto
+UI.strings::Time to fall back to zero once the trigger ends.	Masa untuk turun semula ke sifar selepas pencetus tamat.
+UI.strings::Audio	Audio
+UI.strings::Grid	Grid
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Dua medan garisan bertentangan menghasilkan perlanggaran terang.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Warna pelangi yang lembut berkitar merentasi julat kedalaman.
+UI.strings::Mid	Pertengahan
+UI.strings::Ready. Tags found.	Sedia. Penanda ditemui.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Urat lebur yang membara mengalir melalui permukaan yang dibentuk oleh kedalaman.
+UI.strings::%@ active	%@ aktif
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Riak Garis Luar
+UI.strings::Perfect for animating via timeline or reacting to audio	Sesuai untuk animasi melalui garis masa atau tindak balas terhadap audio
+UI.strings::Neon Runner	Larian Neon
+UI.strings::Hand Tracking	Penjejakan tangan
+UI.strings::NO CABLES	TANPA KABEL
+UI.strings::Targets	Sasaran
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Sapuan Radar
+UI.strings::LOW LATENCY	KELENGAHAN RENDAH
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Gerakkan tombol atau fader, atau tekan pad — apa sahaja yang dihantar oleh pengawal akan dipaparkan di sini.
+UI.strings::Neon Strands	Jaluran Neon
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Denyutan Aurora
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Kontur Neon
+UI.strings::Synthwave Wire Tunnel	Terowong Dawai Synthwave
+UI.strings::Ready. Hold still.	Sedia. Jangan bergerak.
+UI.strings::Cycle Speed	Kelajuan kitaran
+UI.strings::Live Performances	Persembahan langsung
+UI.strings::PHOTO_DEPTH_LIBRARY	Pilih foto
+UI.strings::All	Semua
+UI.strings::Modulation settings are project-wide on all visuals.	Tetapan modulasi terpakai pada semua visual dalam seluruh projek.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Imej koyak menjadi blok dan warna terpisah dalam letusan mengejut.
+UI.strings::UI_ADD	Tambah
+UI.strings::Box Grid	Grid Kubus
+UI.strings::DEPTH_DOWNLOADING	Memuat turun model kedalaman…
+UI.strings::Live	Langsung
+UI.strings::UI_BACKGROUND	Latar belakang
+UI.strings::Rotation	Putaran
+UI.strings::Spin	Putaran
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Tiada objek berasingan ditemui. Gunakan Padam untuk mengalih kawasan.
+UI.strings::Nothing received yet	Belum ada apa-apa diterima
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Garis ais yang retak meluncur dan berkilauan merentasi kedalaman.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Terpakai pada output paparan luaran.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Kami boleh memaklumkan anda tentang templat dan ciri baharu serta peringatan berguna.
+UI.strings::Power	Kuasa
+UI.strings::Note	Not
+UI.strings::Restore	Pulihkan
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Dayakan akses kamera untuk Lazy Lighting dalam Tetapan, atau pilih foto di bawah.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Jaring Berdenyut Abstrak
+UI.strings::Microphone access denied	Akses mikrofon ditolak
+UI.strings::Geometric	Geometri
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	Buka seting MIDI dan pastikan peranti muncul
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Cat terang menitis dalam jaluran sehingga dihentikan oleh tepi.
+UI.strings::Press a button…	Tekan butang…
+UI.strings::DEPTH_REVIEW_TITLE	Semak kedalaman
+UI.strings::Neon Boxes	Kubus Neon
+UI.strings::Projection Mapping	Pemetaan unjuran
+UI.strings::Source	Sumber
+UI.strings::Flow Gradient	Gradien Mengalir
+UI.strings::Sketch Flow	Aliran lakaran
+UI.strings::Brightness	Kecerahan
+UI.strings::Fit	Muat
+UI.strings::Turbo Lence	Pergolakan
+UI.strings::CAMERAS	Kamera
+UI.strings::Frames Per Second	Bingkai sesaat
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Sudut dan simpang menjadi bintang berkelip yang dirangkai menjadi buruj.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Debu Kosmik
+UI.strings::Photo Library	Pustaka foto
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Muat Turun
+UI.strings::PHOTO_DEPTH_CAMERA	Ambil foto
+UI.strings::Controller	Pengawal
+UI.strings::CC	CC
+UI.strings::Annual	Tahunan
+UI.strings::DEPTH_RETRY	Cuba Lagi
+UI.strings::Incoming MIDI ready	Input MIDI sedia
+UI.strings::Undo	Buat asal
+UI.strings::Ball Drop	Bola jatuh
+UI.strings::Holiday	Perayaan
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Trebel
+UI.strings::DEPTH_SETTING_UP	Menyediakan pengesanan kedalaman…
+UI.strings::Input	Input
+UI.strings::Open Settings	Buka Tetapan
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Menyambung ke %@…
+UI.strings::Choose the input source	Pilih sumber input
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Imbasan Laser
+UI.strings::How is MIDI connected?	Bagaimanakah MIDI disambungkan?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume atau aplikasi lain yang menghantar MIDI Rangkaian.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Pop Separa Ton
+UI.strings::Brush Size	Saiz berus
+UI.strings::Visuals & Motion	Visual dan gerakan
+UI.strings::Connect an interface or routed system output, then choose the source.	Sambungkan antara muka audio atau output sistem yang dihalakan, kemudian pilih sumber.
+UI.strings::Custom	Tersuai
+UI.strings::Shapes	Bentuk
+UI.strings::FOUND	DITEMUI
+UI.strings::Move	Alih
+UI.strings::Play	Main
+UI.strings::Pop-up events	Acara sementara
+UI.strings::Hue	Rona
+UI.strings::UI_SEND	Hantar
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Faset berwarna permata menangkap cahaya yang bergerak merentasi peta kedalaman.
+UI.strings::Psychedelic Oil	Minyak Psikedelik
+UI.strings::BuiltInWideAngleCamera	Kamera Sudut Lebar
+UI.strings::Brand new to this	Baru bermula
+UI.strings::Exporting...	Mengeksport…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Tirai hijau dan ungu melengkung dan berhanyut mengikut kedalaman.
+UI.strings::PHOTO_DEPTH_TITLE	Pengesanan Kedalaman
+UI.strings::Dot	Titik
+UI.strings::Return Rate	Kadar Kembali
+UI.strings::Solid Color	Warna pejal
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Seluruh Foto
+UI.strings::Band	Jalur
+UI.strings::DEPTH_VISUALS_SUBTITLE	Hanya berfungsi dengan bentuk kedalaman.
+UI.strings::Neon Contour Field	Medan Kontur Neon
+UI.strings::Pixel Plasma Tiles	Jubin Plasma Piksel
+UI.strings::Random	Rawak
+UI.strings::Audio Bands	Jalur audio
+UI.strings::Abstract Matter Bloom	Kembangan Jirim Abstrak
+UI.strings::Mask	Topeng
+UI.strings::Resume Last Drawing	Sambung lukisan terakhir
+UI.strings::Importing video	Mengimport video
+UI.strings::Save Current Frame to Photos	Simpan bingkai semasa ke Foto
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Denyutan Gema (Asal)
+UI.strings::Watermark	Tera air
+UI.strings::Modulation	Modulasi
+UI.strings::Tracked Parameters	Parameter Dijejak
+UI.strings::Eye Indicators	Penunjuk Mata
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Seting tera air
+UI.strings::Abstract Ribbon Storm	Ribut Reben Abstrak
+UI.strings::Turn one control at a time.	Putar satu kawalan pada satu masa.
+UI.strings::Attack	Masa naik
+UI.strings::GREAT FOR AMBIENT ROOMS	SESUAI UNTUK SUASANA BILIK
+UI.strings::PHOTO_SHAPE_TITLE	Potongan Objek
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Belum ada parameter dipautkan pada wajah
+UI.strings::Lavender	Lavender
+UI.strings::DEPTH_DETECTION_TITLE	Pengesanan Kedalaman
+UI.strings::Treb	Trebel
+UI.strings::CTRL	KAW.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Beberapa gema terang bergerak melalui lapisan kedalaman.
+UI.strings::Listening for CC	Menunggu CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Denyutan Tangga (Asal)
+UI.strings::Allow microphone access when prompted	Benarkan akses mikrofon apabila diminta
+UI.strings::Rot	Putar
+UI.strings::Bubble Edge	Tepi Gelembung
+UI.strings::Opacity (All)	Kelegapan (Semua)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Lampu rendah mengelilingi imej dan memahat sapuannya menjadi timbul.
+UI.strings::Value Indicators	Penunjuk Nilai
+UI.strings::Abstract Square Tunnel	Terowong Segi Empat Abstrak
+UI.strings::Sides	Sisi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Denyutan Rekahan (Asal)
+UI.strings::Turbulence	Pergolakan
+UI.strings::Trigger	Pencetus
+UI.strings::PHOTO_LINES_ADD_SHAPE	Tambah bentuk
+UI.strings::ch %d	ch %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Lipatan baldu yang terukir menangkap cahaya berwarna yang lembut.
+UI.strings::Connect your audio interface or mixer	Sambungkan antara muka audio atau pengadun anda
+UI.strings::Overlay Indicators	Penunjuk Tindanan
+UI.strings::MIDI controller connected	Pengawal MIDI disambungkan
+UI.strings::Missing Visual	Visual tiada
+UI.strings::How to set up Network MIDI in Ableton / Logic	Cara menyediakan MIDI Rangkaian dalam Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Denyutan Pelangi
+UI.strings::Position	Kedudukan
+UI.strings::No parameters available	Tiada parameter tersedia
+UI.strings::PHOTO_LINES_MORE	Lebih banyak garisan
+UI.strings::Plasma Glow	Sinaran Plasma
+UI.strings::Visuals	Visual
+UI.strings::LIVE VIDEO	Video Langsung
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Menyokong visual kedalaman
+UI.strings::Synth Tiles	Jubin Synth
+UI.strings::Not Now	Bukan sekarang
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Denyutan Emas Lebur
+UI.strings::USB MIDI Device	Peranti MIDI USB
+UI.strings::Audio • Total	Audio • Keseluruhan
+UI.strings::No active visual	Tiada visual aktif
+UI.strings::Switching camera	Menukar kamera
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Krom berkilat muncul apabila gelombang lembut melalui setiap lapisan kedalaman.
+UI.strings::Background Image	Imej latar
+UI.strings::Neon Pulse	Denyutan Neon
+UI.strings::Wireless MIDI	MIDI wayarles
+UI.strings::Try again	Cuba Lagi
+UI.strings::Taking photo	Mengambil foto
+UI.strings::Split Canvas	Pisahkan kanvas
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Potongan anda
+UI.strings::Professional Install	Pemasangan profesional
+UI.strings::Enable this iPhone in the Directory list	Dayakan iPhone ini dalam senarai Direktori
+UI.strings::Pause All Visuals	Jeda Semua Visual
+UI.strings::Customize	Sesuaikan
+UI.strings::Close Sketch	Tutup lakaran
+UI.strings::Dual Wide	Kamera Dwi Sudut Lebar
+UI.strings::Network Session 1	Sesi Rangkaian 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminesens
+UI.strings::4 tags found	4 penanda ditemui
+UI.strings::Neon Aurora	Aurora Neon
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Setiap kawasan warna perlahan-lahan menukar rona mengikut iramanya sendiri.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Denyutan Pelangi (Asal)
+UI.strings::Sine Warp	Herotan Sinus
+UI.strings::Videos	Video
+UI.strings::UI_SELECT_ALL	Pilih Semua
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Reben neon terang melingkari permukaan yang difoto.
+UI.strings::PHOTO_LINE_VISUALS	Garisan Foto
+UI.strings::Watch · 2 min	Tonton · 2 min
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Benang cahaya yang teranyam beralih pada kelajuan berbeza merentasi permukaan kedalaman.
+UI.strings::No Source	Tiada sumber
+UI.strings::Start	Mula
+UI.strings::Turn on Bluetooth for this device	Hidupkan Bluetooth pada peranti ini
+UI.strings::Menu	Menu
+UI.strings::Crop	Pangkas
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Asap aurora yang lembut berdenyut merentasi kedalaman foto.
+UI.strings::Visual	Visual
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Palet Hidup
+UI.strings::Synthwave Neon Sun Bands	Matahari Neon Berjalur Synthwave
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Gangguan Data
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Julat: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Denyutan Interferens (Asal)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Kepekaan garisan
+UI.strings::Channel %d	Saluran %d
+UI.strings::BuiltInTripleCamera	Kamera Tiga Lensa
+UI.strings::Ready. Looking for 4 tags.	Sedia. Mencari 4 penanda.
+UI.strings::Tap to enable microphone	Ketik untuk mendayakan mikrofon
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Calitan pen cahaya mengikut sapuan berus dan melukis semula imej.
+UI.strings::Audio Reactive	Reaktif audio
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Denyutan Ais
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Imbasan bercahaya menyapu dari permukaan jauh ke permukaan dekat.
+UI.strings::Time to settle from the top down to the sustain level.	Masa untuk turun dari puncak dan stabil pada aras tahanan.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Kedalaman
+UI.strings::UI_PAIR	Pasangkan
+UI.strings::Hand	Tangan
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Setiap garisan luar menjadi tiub neon yang berdengung dan berkelip.
+UI.strings::Pixel	Piksel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Garisan
+UI.strings::Searching for main device...	Mencari peranti utama…
+UI.strings::UI_RENAME	Namakan Semula
+UI.strings::Icon	Ikon
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Dayakan Sesi Rangkaian 1 pada Mac anda dan sambungkannya ke iPhone ini.
+UI.strings::Parameter	Parameter
+UI.strings::VJ Loops	Gelung VJ
+UI.strings::Music & DAWs	Muzik dan DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Ribut Elektrik
+UI.strings::Waveform	Bentuk Gelombang
+UI.strings::FASTEST SETUP	PERSEDIAAN TERPANTAS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Denyutan Orbit
+UI.strings::Large	Besar
+UI.strings::Connect your DAW	Sambungkan DAW anda
+UI.strings::DEPTH_RETRY_GUIDE	Cuba lagi, atau ambil semula foto.
+UI.strings::Distance	Jarak
+UI.strings::Loading HomeKit bulbs...	Memuatkan mentol HomeKit...
+UI.strings::Contours	Kontur
+UI.strings::Release	Masa pelepasan
+UI.strings::Search for Remote Video	Cari Video Jarak Jauh
+UI.strings::Body tracking test	Ujian Penjejakan Badan
+UI.strings::Effects	Kesan
+UI.strings::Live Video	Video langsung
+UI.strings::Connect input	Sambungkan input
+UI.strings::Back	Kembali
+UI.strings::PHOTO_LINES_NONE_FOUND	Tiada garisan ditemui. Luncurkan ke arah "Lebih banyak garisan".
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Titisan hujan terbentuk dan mengalir di kaca, membengkokkan warna di belakangnya.
+UI.strings::Abstract Shape Rift	Rekahan Bentuk Abstrak
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Cat mengalir mengikut sapuan berusnya sendiri.
+UI.strings::Use as Remote Video	Guna sebagai Video Jarak Jauh
+UI.strings::Color Explosion	Letupan Warna
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Lajur aksara bercahaya jatuh di atas timbulan permukaan.
+UI.strings::Secondary Color	Warna sekunder
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Cahaya kolam yang berkilauan mengalir di atas kedalaman objek anda.
+UI.strings::Levels Squares	Segi Empat Berlapis
+UI.strings::Bands	Jalur
+UI.strings::Neon Polys	Poligon Neon
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Cubit atau ketik dua kali untuk memeriksa tepi. Corak papan dam menandakan kawasan lutsinar.
+UI.strings::Circle Sequence Static	Urutan Bulatan Statik
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Garis kontur bercahaya bergerak merentasi permukaan yang sama kedalamannya.
+UI.strings::Welcome to Lazy Lighting	Selamat datang ke Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Terowong Awan Abstrak
+UI.strings::Wireless Cast	Siaran wayarles
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Kamera Dwi
+UI.strings::DEPTH_CROP_RECTANGLE	Segi empat tepat
+UI.strings::Square	Gelombang segi empat
+UI.strings::Torch	Lampu Suluh
+UI.strings::Camera output unavailable	Output kamera tidak tersedia
+UI.strings::Hardware input	Input perkakasan
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Emas Lebur
+UI.strings::Audio • Mid	Audio • Pertengahan
+UI.strings::Audio Input	Input audio
+UI.strings::Close	Tutup
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Potongan kosong. Rendahkan ambang, luaskan tepi atau set semula pelarasan.
+UI.strings::Decay	Susutan
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Mod Kedalaman
+UI.strings::Connect Parameter	Hubungkan parameter
+UI.strings::Return Home	Kembali ke laman utama
+UI.strings::Map	Pemetaan
+UI.strings::Take a Picture	Ambil gambar
+UI.strings::Face	Wajah
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Kamera Telefoto
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Kitaran Rona
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Lapisan kaca berwarna terpisah dan membiaskan cahaya semasa bergerak.
+UI.strings::Press a key on your MIDI device…	Tekan kekunci pada peranti MIDI anda…
+UI.strings::Tunnel	Terowong
+UI.strings::Oil Flow	Aliran Minyak
+UI.strings::Flow	Aliran
+UI.strings::Audio • Bass	Audio • Bes
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Menunjukkan kawalan Topeng dan Potongan dalam tab Muat.
+UI.strings::Size	Saiz
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Aliran Berus
+UI.strings::DEPTH_NEXT	Seterusnya · Tambah bentuk
+UI.strings::Kaleido 2	Kaleidoskop 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Krom Cecair
+UI.strings::Controls	Kawalan
+UI.strings::Reactive	Reaktif
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Mutiara Berkilau
+UI.strings::Select a bulb, then adjust the controls.	Pilih mentol, kemudian laraskan kawalannya.
+UI.strings::Tap	Ketik Tempo
+UI.strings::Neon Smoke	Asap Neon
+UI.strings::Onion Skin	Bayang bingkai
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Benda di rumah
+UI.strings::Draw your own flowing visuals	Lukis visual mengalir anda sendiri
+UI.strings::Box Ray	Sinar Kubus
+UI.strings::Fairy Lights	Lampu Hiasan
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Menyokong visual biasa dan video
+UI.strings::Glow	Sinaran
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	Papan kekunci MIDI USB, pad dram, antara muka dan pengawal perkakasan.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Projek anda akan disimpan secara automatik.
+UI.strings::Tap a lighting control and move a knob or key	Ketik kawalan pencahayaan dan gerakkan tombol atau tekan kekunci
+UI.strings::Max	Maks.
+UI.strings::FX	Kesan
+UI.strings::Export	Eksport
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Menghantar video ke %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Garisan Kilat
+UI.strings::Save Failed	Gagal menyimpan
+UI.strings::TRACKING VALUE	Nilai Penjejakan
+UI.strings::Liquid Bubbles	Gelembung Cecair
+UI.strings::Look	Rupa
+UI.strings::How do you plan to use Lazy Lighting?	Bagaimanakah anda mahu menggunakan Lazy Lighting?
+UI.strings::Saw	Gelombang gigi gergaji
+UI.strings::Dist	Jarak
+UI.strings::Triple Camera	Kamera Tiga Lensa
+UI.strings::iPhone Microphone	Mikrofon iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Projek Ujian – Perubahan tidak disimpan
+UI.strings::Preview	Pratonton
+UI.strings::Purchase Failed	Pembelian Gagal
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Pelari Cahaya
+UI.strings::DEPTH_CUTOUT_GUIDE	Gunakan potongan ini untuk mengira kedalaman.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Api naik dan berkelip daripada setiap garisan luar.
+UI.strings::Opacity	Kelegapan
+UI.strings::DEPTH_EDIT_CROP	Edit pangkasan
+UI.strings::Show Watermark	Tunjukkan tera air
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Tambah
+UI.strings::VHS Tape Contour	Kontur Pita VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Aliran Lava
+UI.strings::Abstract Pulse Core	Teras Berdenyut Abstrak
+UI.strings::Envelope	Sampul amplitud
+UI.strings::Add visuals on the play screen first	Tambah visual pada skrin main balik dahulu
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Garis imbasan sian dan tepi bercahaya mendedahkan timbulan permukaan.
+UI.strings::Image	Imej
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Bentuk menjadi titik-titik yang diletakkan mengikut kedalaman dan berputar dalam ruang.
+UI.strings::ADJUSTMENT	Pelarasan
+UI.strings::UI_SHAPE	Bentuk
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Garis pemisah yang bergerak menukar warna tingkat kedalaman.
+UI.strings::Hobby	Hobi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Denyutan Interferens
+UI.strings::Display visual on creation	Tunjukkan visual semasa dicipta
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Gelombang imbasan melengkung mengorbit di atas garis kedalaman yang tetap.
+UI.strings::RECOMMENDED FOR LIVE SETS	DISYORKAN UNTUK PERSEMBAHAN LANGSUNG
+UI.strings::Pixel Rainbow Spiral	Spiral Pelangi Piksel
+UI.strings::Body Tracking	Penjejakan badan
+UI.strings::Import	Import
+UI.strings::Move a knob or key to test incoming MIDI	Gerakkan tombol atau tekan kekunci untuk menguji MIDI masuk
+UI.strings::Capturing without tags	Merakam tanpa penanda
+UI.strings::Fires each time the volume rises past the line below.	Dicetuskan setiap kali kelantangan naik melepasi garisan di bawah.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Ambil foto objek atau lukisan.
+UI.strings::Secondary	Warna Sekunder
+UI.strings::Checkerboard	Papan dam
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Denyutan Bara (Asal)
+UI.strings::Wireless Controller	Pengawal wayarles
+UI.strings::Connect	Sambung
+UI.strings::BuiltInDualWideCamera	Kamera Dwi Sudut Lebar
+UI.strings::Restore Defaults?	Pulihkan Tetapan Lalai?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Kelip-kelip merayau, berkelip dan hinggap pada garisan.
+UI.strings::Indicators	Penunjuk
+UI.strings::Abstract	Abstrak
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Garisan Kontur
+UI.strings::Frame Options	Pilihan bingkai
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Denyutan Krom Cecair
+UI.strings::Pattern	Corak
+UI.strings::DEPTH_VISUALS	Visual kedalaman
+UI.strings::Camera unavailable	Kamera tidak tersedia
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Dicetuskan setiap kali jalur %@ naik melepasi garisan di bawah.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Cahaya naik daripada rona paling gelap hingga sorotan paling terang.
+UI.strings::Mode	Mod
+UI.strings::UI_DUPLICATE	Duplikasi
+UI.strings::UI_EDIT	Edit
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Belum ada parameter dipautkan pada tangan
+UI.strings::Not sure yet	Belum pasti
+UI.strings::Oscillator	Pengayun
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Letakkan pengawal dalam mod berpasangan dan sambungkannya melalui MIDI Bluetooth.
+UI.strings::DEPTH_CALCULATING	Mengira kedalaman…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Lakaran Terserlah
+UI.strings::Connect audio input	Sambungkan input audio
+UI.strings::PHOTO_SHAPE_TAG_LINES	Surih Garisan
+UI.strings::Surface Pull	Tarikan Permukaan
+UI.strings::Trigger Point	Titik pencetus
+UI.strings::Open Bluetooth MIDI and pair your controller	Buka MIDI Bluetooth dan pasangkan pengawal
+UI.strings::Dynamics	Dinamik
+UI.strings::Use	Guna
+UI.strings::Cancel	Batal
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Menyokong visual garisan
+UI.strings::VJ Loop %@	Gelung VJ %@
+UI.strings::Channel	Saluran
+UI.strings::Connect wired MIDI	Sambungkan MIDI berwayar
+UI.strings::Outdoor mapping	Unjuran Luar
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Objek
+UI.strings::Thickness	Ketebalan
+UI.strings::Smart Select	Pilihan Pintar
+UI.strings::Sustain	Tahanan
+UI.strings::DEPTH_SOURCE_SUBJECT	Subjek
+UI.strings::Audio Sync	Segerak audio
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Teres kedalaman yang licin dan berlorek bersinar apabila cahaya melintas di atasnya.
+UI.strings::Export Failed	Eksport gagal
+UI.strings::Tracking	Penjejakan
+UI.strings::Sync to BPM	Segerak dengan BPM
+UI.strings::Select your first visual	Pilih visual pertama anda
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Denyutan Rekahan
+UI.strings::Continue	Teruskan
+UI.strings::Something else	Sesuatu yang lain
+UI.strings::Use the device mic for room audio and ambient sound.	Gunakan mikrofon peranti untuk audio bilik dan bunyi persekitaran.
+UI.strings::Parameters	Parameter
+UI.strings::Learn	Pelajari
+UI.strings::Manual & Modulators	Manual dan modulator
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Denyutan Bara
+UI.strings::Network MIDI	MIDI Rangkaian
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Denyutan Orbit (Asal)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Sambungan ke %@ terputus. Mencari…
+UI.strings::Saturation	Ketepuan
+UI.strings::New Preset	Pratetap Baharu
+UI.strings::Save Drawing	Simpan lukisan
+UI.strings::Bluetooth MIDI Controller	Pengawal MIDI Bluetooth
+UI.strings::UI_SETTINGS	Tetapan
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Garisan melukis dirinya sendiri sapuan demi sapuan, kemudian pudar.
+UI.strings::New visuals appear immediately when created.	Visual baharu muncul sebaik sahaja dicipta.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Aurora
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Potongan
+UI.strings::Pixel Solar Flare	Nyalaan Suria Piksel
+UI.strings::Let us know how we can improve Lazy Lighting.	Beritahu kami cara menambah baik Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Bintang berkelipan terapung di atas nebula yang dibentuk oleh kedalaman.
+UI.strings::Rainbow	Pelangi
+UI.strings::Art gallery	Galeri seni
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Luncurkan peluncur sehingga garisan yang anda mahu cahaya ikuti muncul.
+UI.strings::Configure Modulation	Konfigurasi modulasi
+UI.strings::Fractal Ribbons	Reben Fraktal
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Cetuskan adegan dan modulasikan parameter daripada pengawal, DAW atau perkakasan.
+UI.strings::Add Frame	Tambah bingkai
+UI.strings::Motion	Gerakan
+UI.strings::What software have you used?	Apakah perisian yang pernah anda gunakan?
+UI.strings::Face Tracking	Penjejakan Wajah
+UI.strings::Mapping Style	Gaya pemetaan
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Peranti ini tiada kamera yang tersedia. Pilih foto untuk mencuba aliran yang sama.
+UI.strings::MIDI Learn	Pembelajaran MIDI
+UI.strings::Remote Video	Video Jarak Jauh
+UI.strings::CAMERA_BACK_NAME_FORMAT	Belakang • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Laser menyapu dan memercik pada setiap garisan yang dilaluinya.
+UI.strings::New Sketch	Lakaran baharu
+UI.strings::Device Display	Paparan peranti
+UI.strings::Liquid Draw	Lukisan Cecair
+UI.strings::Spectrum	Spektrum
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Pantulan yang bergerak membentuk permukaan logam yang berkilat.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Kaca Hujan
+UI.strings::Animated procedural visuals	Visual prosedural beranimasi
+UI.strings::BuiltInDualCamera	Kamera Dwi
+UI.strings::Crop Clip	Pangkas klip
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Tombol atau fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Pengawal MIDI Bluetooth dan perkakasan wayarles berdekatan.
+UI.strings::Glow Border	Tepi Bercahaya
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Sambungkan pengawal atau antara muka MIDI, kemudian pilihnya dalam seting MIDI.
+UI.strings::Psychedelic Petal Tunnel	Terowong Kelopak Psikedelik
+UI.strings::Blobs	Gumpalan
+UI.strings::Disco Texture	Tekstur Disko
+UI.strings::No MIDI controller connected	Tiada pengawal MIDI disambungkan
+UI.strings::Small	Kecil

@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Gendannet
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Kunne ikke gendanne
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Dine køb er gendannet.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Tak
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Dit køb kunne ikke gennemføres. Prøv igen.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Vi kunne ikke sende din feedback. Tjek internetforbindelsen, og prøv igen.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Feedback ikke sendt
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Din feedback er sendt.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Køb mislykkedes
+Alert.strings::ALERT_NETWORK_TITLE	Ingen forbindelse
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Vi kunne ikke gendanne dine køb. Prøv igen.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Tjek netværksforbindelsen, og prøv igen.
+Audio.strings::AUDIO_ROTATION	Rotation
+Audio.strings::GENERATOR_INFO_TRIGGER	Det, der sætter den i gang. Med Lyd udløses den, hver gang det valgte bånd – eller det samlede niveau ved Lydstyrke – stiger over linjen på måleren; træk i skyderen for at bestemme, hvor linjen ligger. Med MIDI udløses den af en node: alle noder eller én, du vælger eller lærer ved at trykke på en tangent på din controller. Denne trigger hører kun til generatoren; den bruger ikke indstillingerne på Lyd-skærmen.
+Audio.strings::AUDIO_MIN	Min.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Gemt: kan. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Kan. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Hver trigger afspiller hele formen fra start til slut, uanset hvor kort slaget eller tastetrykket er. Det oplagte valg til beats.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Gør denne enhed synlig via Bluetooth, så andre enheder i nærheden kan finde den.
+Audio.strings::AUDIO_BASS	Bas
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Bank %@ indgange
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Bank %@ parametre
+Audio.strings::AUDIO_MIDI_LEARN	MIDI-læring
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Node %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Et bånds indstillinger er foldet sammen under én række, Indstillinger, som viser Auto, så længe de alle bruger båndets indbyggede værdier. Tryk på den for at åbne dem: Hver viser sin aktuelle værdi med Auto ved siden af. Tryk på Auto (eller dens række) for at overtage indstillingen, så folder dens skyder sig ud; tryk på Auto igen for at give den tilbage. Rækken Indstillinger viser Tilpasset, så snart du har overtaget en indstilling. For Gate holder Auto desuden øje med musikken og lægger tærsklen mellem båndets bundniveau og dets toppe, så båndet bliver ved med at udløse i takt, mens sangen ændrer sig, og tærsklen ligger stille i passager uden beat.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Node: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Sporing %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Hvor lang tid det tager båndet at nå sin top, når det udløses. Kort rammer præcist på beatet; længere glider blødt ind.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Deling %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Frekv. %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Node %ld
+Audio.strings::AUDIO_DISTANCE	Afstand
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Hvor meget båndet holder sig oppe mellem slagene. Sustain følger båndets eget niveau: En jævn basgang holder visualiseringen et stykke oppe, mens kickene stadig slår igennem til 100 ovenpå, og en del uden bas lader den falde til nul. Ved 0 reagerer båndet kun på slag.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Hvert bånds centerfrekvens er håndtaget under dets linje i spektret – træk det sidelæns for at flytte båndet. Bas, Mellemtone og Diskant har hver sit eget område.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Kontrol %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth-MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Hvor lang tid det tager båndet at falde tilbage efter et slag. Kort er slagkraftigt; længere klinger langsomt ud.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Forstærker mikrofonsignalet. Hele spektret skaleres med den, mens Gate-prikkerne bliver, hvor de er. Med Auto slået til (standard) følger forstærkningen selv musikken: Den skruer hurtigt ned, når det bliver højt, og langsomt op, når det er lavt – men aldrig op i stilhed. Slå Auto fra med et tryk for at indstille den manuelt: Skru op, hvis søjlerne næsten ikke bevæger sig, og ned, hvis alt ligger helt oppe i toppen.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Tilslut en MIDI-controller via USB, og brug den med det samme uden opsætning.
+Audio.strings::AUDIO_MAX	Maks.
+Audio.strings::AUDIO_CLEAR	Ryd
+Audio.strings::GENERATOR_INFO_GATE	Formen følger triggeren: Den stiger, falder til ro på sustainniveauet og holder sig der, så længe lyden er over linjen eller tangenten holdes nede, og går så over i release, når det slutter.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Gør MIDI-enhed synlig
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Søg efter tilgængelige enheder på dit lokale MIDI-netværk.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Afspiller en fast form på parameteren, hver gang den udløses, i stedet for at følge lydniveauet direkte. Hver parameter har sin egen generator, så en langsom, blød stigning på én kan køre side om side med et skarpt ryk på en anden.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Guidet tildeling — Bank %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Hvor meget styrken af hvert slag former båndets top. Ved 0 går hvert slag helt op til 100. Skru op, og toppen følger slaget: Et slag, der er lige så kraftigt som båndets seneste slag, lander lidt under 100, et meget kraftigere – en accent eller de første kicks i et drop – rammer 100, og svagere slag stopper lavere. Båndet lærer på ny over nogle få slag, hvad der tæller som kraftigt, så i en roligere del kommer toppene op igen efter et øjeblik.
+Audio.strings::AUDIO_LEARN_HELP	Brug læring, eller indtast kanal og CC manuelt.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Bevæg kontrol til indgang %ld
+Audio.strings::AUDIO_SETUP_MIDI	Indstil MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Tid fra triggeren til toppen af formen.
+Audio.strings::GENERATOR_INFO_RELEASE	Tid det tager at falde tilbage til nul, når triggeren slutter. Kun i Gate.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Indgang %ld
+Audio.strings::AUDIO_MIDDLE	Mellemtone
+Audio.strings::AUDIO_VERTICAL	Lodret
+Audio.strings::AUDIO_TREBLE	Diskant
+Audio.strings::GENERATOR_INFO_SUSTAIN	Niveauet, formen holder, mens triggeren stadig er aktiv. Kun i Gate.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Kan. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Bevæg kontrol til parameter %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Lyd • %@
+Audio.strings::AUDIO_HAND_TRACKING	Håndsporing
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Node %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Gemt: kan. %ld • node %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Dette bånds triggerhøjde – prikken på dets linje. Når båndets signal stiger over prikken, går båndet til 100; når det falder under, tilbage til 0. Prikken er udfyldt, så længe båndet er udløst.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Tid det tager at falde fra toppen ned til sustainniveauet. I One Shot er der ingen sustain, så det er tiden, det tager at falde helt tilbage til nul.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Kan. %ld • Node %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Område
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Kan. %ld Node %ld
+Audio.strings::AUDIO_TOTAL	Samlet
+Audio.strings::AUDIO_AUDIO	Lyd
+Audio.strings::AUDIO_ENABLE_MIC	Slå mikrofon til
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Find MIDI-enhed
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Bånd %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Venter på signal… bevæg en drejeknap eller fader
+Home.strings::HOME_ADVENT_REMINDER_BODY	Åbn den for at låse dagens julevisual op. Den er din at beholde.
+Home.strings::HOME_SORT_ALPHABETICAL	Alfabetisk
+Home.strings::HOME_CATEGORY_ALL	Udvalgte
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Du kan åbne dagens gave!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Registreret: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Indtast TV’ets IP-adresse, som vises under »Manual Connection«.
+Home.strings::HOME_NEW_MAPPING	Nyt projekt
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Bær i streg
+Home.strings::HOME_CONNECT_WIRED	Kabel
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Dette projekt kan ikke gendannes.
+Home.strings::HOME_IDEA_COZY_CABIN	Hyggelig hytte
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Ved AirPlay: Åbn Kontrolcenter, tryk på Skærmdublering, og tryk derefter på Stop dublering. Ved kabelforbindelse skal du tage adapteren ud.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Retrotur
+Home.strings::HOME_STEP_ONE	Trin 1
+Home.strings::CAST_STARTED_MESSAGE	Streamer nu til Lazy Lighting Link-appen på din projektor.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Frostklokker
+Home.strings::HOME_FULL_DOCUMENTATION	Fuld dokumentation
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Målte billeder pr. shader efter opvarmning: %d ved %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Få Lazy Lighting Pro, og åbn alle gaver med det samme
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Gaver, du låser op, er gratis indtil den %@ – eller for altid med Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Åbner om %@
+Home.strings::HOME_TEMPLATES	Start med en skabelon
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Indtast den firecifrede PIN-kode, der vises på tv'et.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Midnatsmønster
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Stream projektoroutput til Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Gemte sessioner
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Græskarglød
+Home.strings::HOME_ADVENT_REMINDERS	Gavepåmindelser
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Få besked om dagens gave
+Home.strings::HOME_THIS_SESSION	Denne session
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Maks. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Opret mapping
+Home.strings::HOME_FREE_SLOT_REPLACE	Start nyt projekt
+Home.strings::HOME_PROJECTS	Projekter
+Home.strings::HOME_SECTION_PROJECTOR	Projektor
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Tilsluttet
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Færdig • Shadere: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Hjemsøgt vindue
+Home.strings::HOME_PROJECT_BADGE	Former: %d · Visuals: %d
+Home.strings::HOME_OPEN_WARNING	Ændringer i din nuværende mapping bliver ikke gemt. Fortsæt?
+Home.strings::HOME_PROJECTOR_OUTPUT	Output
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Åbn ”%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	Højtider
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Sweater med vinkende snemand
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Jeg har ikke en projektor
+Home.strings::EXTERNAL_DISPLAY_TITLE	Ekstern skærm
+Home.strings::HOME_RENAME_TAKEN	Der findes allerede et projekt med dette navn.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Nyt projekt
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Kommer snart
+Home.strings::HOME_FREE_SLOT_GET_PRO	Få Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Er du sikker på, at du vil overskrive denne gemte fil?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Skov i streg
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Gratis konti har ét projekt. Hvis du starter et nyt, slettes “%@” permanent.
+Home.strings::HOME_GALLERY_COMING_SOON	Kommer snart
+Home.strings::HOME_SHADER_AUDIT_TITLE	Shaderanalyse
+Home.strings::HOME_CREATE_BLANK_PROJECT	Start fra bunden
+Home.strings::HOME_START_NEW_MAPPING	Nyt tomt projekt
+Home.strings::HOME_TEMPLATE_CUBE	Terning
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Ingen resultater endnu
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU-ventetid
+Home.strings::HOME_ADVENT_REVEAL_DONE	OK
+Home.strings::HOME_FREE_SLOT_GO_PRO	Ubegrænsede projekter
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Analyserer %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Gaver med grangrene
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Slå notifikationer til
+Home.strings::HOME_FREE_SLOT_START_TITLE	Start nyt projekt?
+Home.strings::HOME_LOAD_PROJECT	Indlæs projekt
+Home.strings::HOME_ADVENT_INTRO_TITLE	Lås en gratis julevisual op hver dag!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Nordisk Fair Isle-sweater
+Home.strings::HOME_IDEA_FREE	GRATIS
+Home.strings::HOME_IDEA_USE	Brug
+Home.strings::HOME_RESTORE_SESSION	Gendan forrige session
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Dag %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Beat-terning
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projektor tilsluttet
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Eventet slutter om %@
+Home.strings::HOME_CONNECT_PROJECTOR	Tilslut din projektor
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Gns. %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Ikke nu
+Home.strings::HOME_QUICK_START_GUIDE	Kom hurtigt i gang
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Din sidste adventsgave venter. Åbn den for at låse dagens julevisual op.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld dage med gaver
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Næste gave om
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link eller AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Gratis konti har ét projekt. Hvis du starter et nyt, flyttes “%@” til Papirkurven.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Bedste kvalitet, stabilt og uden forsinkelse
+Home.strings::HOME_CATEGORY_CUTE	Søde
+Home.strings::HOME_PROJECTOR_LAG_TIP	Hvis du oplever forsinkelse, så prøv en kabelforbindelse i stedet.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Baspulsvæg
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Sweater med pingvinfest
+Home.strings::HOME_CONNECT_WIRELESS	Trådløst
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Boblefest
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Ho ho ho-sweater
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Din adventsgave er her 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Forbindelse
+Home.strings::HOME_DUPLICATE	Dupliker
+Home.strings::HOME_PROJECT_NAME_BASE	Projekt
+Home.strings::HOME_IDEA_NEON_HORIZON	Neonhorisont
+Home.strings::HOME_RENAME_TITLE	Omdøb projekt
+Home.strings::HOME_ADVENT_OPEN	Åbn
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Alle gaver er låst op!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Mål renderingstiden for hver shader
+Home.strings::HOME_FILTER_ALL	Alle
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Salviegrønne klokker & træer
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Tranebærgaver
+Home.strings::HOME_SAVE_PROJECT	Gem projekt
+Home.strings::HOME_AUTOSAVED	Gemt automatisk
+Home.strings::HOME_ADVENT_OPEN_ALL	Åbn alle
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Snemandsmønster
+Home.strings::HOME_CONTINUE	Fortsæt
+Home.strings::HOME_IDEAS_ZONE	Start med en idé
+Home.strings::HOME_SAVED_PROJECTS	Gemte projekter
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Pebermyntemønster
+Home.strings::SHADER_AUDIT_FAILED_ROW	Mislykkedes
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projektor ikke tilsluttet
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Gratisversionen er begrænset til ét aktivt projekt.\n“%@” bliver slettet.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Visual låst op!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Gemt automatisk · %@
+Home.strings::HOME_TAB_IDEAS	Idéer
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Julemandens kane
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Træk det løse hjørne på plads.
+Home.strings::HOME_SECTION_DESIGNS	Designs
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Pasteldrift
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Gran i streg
+Home.strings::HOME_SECTION_GET_STARTED	Kom i gang
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Glædelig jul! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Tryk på gaven for at åbne den
+Home.strings::HOME_SORT_LAST_EDITED	Senest redigeret
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Afbryd Lazy Lighting Link eller AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld visualiseringer låst op!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Spiraltræ af lys
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Oprettelsesdato
+Home.strings::CAST_STARTED_TITLE	Forbindelsen lykkedes
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Mapping
+Home.strings::HOME_END_CONNECTION	Afbryd forbindelse
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Sweater med lysende træer
+Home.strings::HOME_MY_PROJECTS	Mine projekter
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Færdige projekter kommer i en senere opdatering. Dette er en forhåndsvisning.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Lys i vinduet
+Home.strings::HOME_WIRELESS_CONNECTION	Trådløs forbindelse
+Home.strings::CAST_STOPPED_TITLE	Trådløs casting stoppet
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Granmønster
+Home.strings::HOME_ADVENT_CARD_TODAY	Dagens gave er klar til at blive åbnet
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Ikke tilsluttet
+Home.strings::HOME_LAST_SESSION	Sidste session
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Træmønster
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Midnat i streg
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Stille snefald
+Home.strings::CAST_FAILED_TITLE	Trådløs casting mislykkedes
+Home.strings::HOME_TEMPLATE_CIRCLE	Cirkel
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Honningkageparade
+Home.strings::HOME_TEMPLATE_SQUARE	Kvadrat
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Rundtur
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Gavemønster
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Målinger: %d • Tid fra %@
+Home.strings::HOME_GALLERY	Lazy Lighting-galleri
+Home.strings::HOME_DESIGNS_EMPTY	Dit seneste projekt vises her.
+Home.strings::HOME_FREE_SLOT_TITLE	Erstat dit projekt?
+Home.strings::HOME_RESUME	Genoptag
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Sweater med slikstokallé
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Gaver, du låser op, er gratis indtil den %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Tilslut trådløst
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Slikstokstriber
+Home.strings::HOME_PRESET_LOAD_FAILED	Kunne ikke indlæse denne skabelon
+Home.strings::HOME_ADVENT_INTRO_OK	Forstået
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting bruger HomeKit til at styre farve og lysstyrke på den valgte smartpære.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting bruger kameraet til at registrere former, vise live kameravisuals, spore bevægelse og scanne parringskoder.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting bruger dit lokale netværk til at sende video mellem dine enheder og din tv-modtager.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Bruger Bluetooth til at oprette forbindelse til MIDI-enheder
+InfoPlist.strings::NSUserTrackingUsageDescription	Vi bruger sporing til at finde ud af, hvordan brugerne fandt vores app
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting gemmer eksporterede billeder og videoer i din kamerarulle.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting bruger mikrofonen, så dine visuals kan reagere på musik og lyd.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Tilslut en projektor eller ekstern skærm, før du starter AprilTag-sporing.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Vælg en form at redigere
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Hovedmotiv fundet. Tryk på OK, eller skift til Former for manuelle konturer.
+Mapping.strings::MAPPING_SHAPE_BOX	Kasse
+Mapping.strings::MAPPING_DUPLICATE	Duplikér
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Cirkel
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Mappingbaggrund
+Mapping.strings::MAPPING_SHAPE_SQUARE	Firkant
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Gem i Kamerarulle
+Mapping.strings::MAPPING_RESET	Nulstil
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Du kan ikke bøje en form med flere punkter. Nulstil formen til en firkant for at fortsætte.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Billede
+Mapping.strings::Allow camera access to detect shapes with the camera.	Giv adgang til kameraet for at registrere former.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normal
+Mapping.strings::MAPPING_HIDE	Skjul
+Mapping.strings::MAPPING_SHAPE_CUBE	Terning
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Med disse indstillinger er der intet dybdeområde tilbage. Reducer indrykningen, eller juster grænserne.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Tilføj et andet anker
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Tydelig
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Vælg en billedkilde.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Vælg et foto. Fundne rektangler får et sort omrids.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Finder hovedmotiv...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Lodret til venstre
+Mapping.strings::MAPPING_TAB	Mapping
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Detaljer
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Fejl ved rektangelgenkendelse: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Skabelonen kunne ikke eksporteres
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Tegn et større omrids
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Låst
+Mapping.strings::MAPPING_CONTOUR_MODE	Tilstand
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Tegn ét sammenhængende omrids
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Lodret til højre
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Intet billede at indsætte
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Højre
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Ren
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Fokus
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Tryk på en form
+Mapping.strings::Import from Photos	Importér fra Fotos
+Mapping.strings::MAPPING_TUT_4_BODY	Knyt lyd, MIDI og bevægelse til enhver parameter, så lyset følger rytmen.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Udtræk
+Mapping.strings::MAPPING_CURVE	Kurve
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision-fritlægning
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Opacitet
+Mapping.strings::Allow camera access for April Tag Tracking.	Giv adgang til kameraet for at bruge AprilTag-sporing.
+Mapping.strings::Camera	Kamera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Spejlvend vandret
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Prøv at gemme eller dele skabelonen igen.
+Mapping.strings::MAPPING_WIDTH	Bredde
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Nulstil til polygon
+Mapping.strings::MAPPING_SPHERE	Kugle
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Når du er færdig med mapping, kan du tilføje billeder i Afspilning.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normal
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Analyserer billede…
+Mapping.strings::MAPPING_NEW_SHAPE	Ny form
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Fastgøring slået til
+Mapping.strings::Mini-map Thumbnails	Miniaturer i minikort
+Mapping.strings::MAPPING_EDIT	Rediger
+Mapping.strings::MAPPING_RADIUS	Afrundet
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Nulstil til polygon?
+Mapping.strings::MAPPING_DEPTH	Dybde
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Fundne former: %1$d. Vælg dem med knapperne, og tryk på OK.
+Mapping.strings::MAPPING_HEIGHT	Højde
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Gennemsigtig PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Lille
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Slet valgt form
+Mapping.strings::MAPPING_FLIP	Spejlvend
+Mapping.strings::MAPPING_CUBE_SIZE	Størrelse
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Giv adgang til fotobiblioteket i Indstillinger for at gemme skabelonen. Du kan også bruge Del til at eksportere den.
+Mapping.strings::MAPPING_BEND_COACH	Tryk på en kant for at tilføje en bøjning
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Juster
+Mapping.strings::MAPPING_EDGE_HANDLES	Kanthåndtag
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Omrids
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automatisk
+Mapping.strings::MAPPING_DEPTH_CURVE	Dybdekurve
+Mapping.strings::MAPPING_DEPTH_INSET	Kantindrykning
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Erstat mappingbaggrund?
+Mapping.strings::MAPPING_CUBE_TITLE	3D-terning
+Mapping.strings::MAPPING_SNAP_CORNERS	Fastgør hjørner
+Mapping.strings::MAPPING_TUT_4_TITLE	Reagér på musik
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Du kan ikke føje punkter til en buet form. Nulstil formen til en firkant for at fortsætte.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Vælg en anden form
+Mapping.strings::MAPPING_ANCHOR_COUNT	Ankre: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Tilføj billeder og effekter
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Analysér igen
+Mapping.strings::April Tag Tracking	AprilTag-sporing
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Opret et referencebillede til justering af projektionen.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Vandret
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Hjørnepunktstørrelse
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Valgt: %d. Tryk for at tilføje flere.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Kunne ikke oprette masken til hovedmotivet.
+Mapping.strings::MAPPING_TUT_2_TITLE	Opret og tilpas former
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Vis kant
+Mapping.strings::MAPPING_CONTOUR_FAST	Hurtig
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Mapping-skabelon
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Fotografér projektionen, og brug fotoet som mappingbaggrund.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Generelle indstillinger
+Mapping.strings::MAPPING_TUT_3_BODY	Fyld dine former med live-shadere, videoer og effekter i Afspilning.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Detaljeret
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Vis ikke igen
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Fjernt → Nært. Træk i kurven eller dens håndtag for at lave én blød bue.
+Mapping.strings::Allow camera access to capture a mapping background.	Giv adgang til kameraet for at fotografere en mappingbaggrund.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Indsæt fra udklipsholder
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Første gang hentes dybdemodellen (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Rediger indhold
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Forhåndsvisning af mapping-skabelon
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Stor
+Mapping.strings::MAPPING_DEPTH_PHOTO	Foto
+Mapping.strings::MAPPING_RECTANGLE_NONE	Ingen rektangler fundet.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Finder form...
+Mapping.strings::MAPPING_TUT_1_TITLE	Projicér på alt
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Åbn Indstillinger
+Mapping.strings::MAPPING_UNHIDE	Vis
+Mapping.strings::MAPPING_ANCHOR_POINT	Ankerpunkt
+Mapping.strings::MASK	MASKE
+Mapping.strings::MAPPING_BEND	Bøj
+Mapping.strings::MAPPING_POINT	Tilføj punkt
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Finder rektangler…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Importér et billede med gennemsigtig baggrund
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Træk hjørnerne, så de passer til overfladen
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Flyt anker %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Smart formgenkendelse
+Mapping.strings::MAPPING_CONTOUR_FINE	Fin
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analysen tog for lang tid. Prøv et enklere billede.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Forhåndsvisning
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Fjern anker %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Tilføj form
+Mapping.strings::MAPPING_PERSPECTIVE	Perspektiv
+Mapping.strings::MAPPING_ROTATE	Rotér
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Åbn fotogalleri
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Tilføj gennemsigtigt billede
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Projektorretning
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Grænse %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Fotobaggrund
+Mapping.strings::MAPPING_TUT_COACH_ADD	Tryk på + for at tilføje din første form
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Hovedmotiv
+Mapping.strings::MAPPING_EDGES	Kanter
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Skakbræt
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Ugyldigt billede
+Mapping.strings::MAPPING_EXPORT_SAVED	Gemt i Kamerarulle
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Vælg et PNG-billede med gennemsigtig baggrund.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Fundne rektangler: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Rediger dybde
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Tillad arkivering i Fotos
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Erstat
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Annulleret.
+Mapping.strings::MAPPING_TUT_SKIP	Spring vejledning over
+Mapping.strings::4 (Square)	4 (firkant)
+Mapping.strings::MAPPING_TRANSFORM	Transformér
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Tryk på en detalje i fotoet for at låse den. Tryk på Ankerpunkt igen for at annullere.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Venstre
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Intet hovedmotiv fundet.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Lodret
+Mapping.strings::MAPPING_TUT_2_BODY	Tilføj firkanter, cirkler, terninger og tekst, og træk i hjørnerne, til de passer til genstanden.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Ingen form fundet her. Tryk igen.
+Mapping.strings::MAPPING_EXPORT_SHARE	Del
+Mapping.strings::MAPPING_RETURN_HOME	Til startsiden
+Mapping.strings::MAPPING_TUT_CONTINUE	Begynd at skabe
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	På hovedet
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Mellem
+Mapping.strings::MAPPING_EXPORT_SAVING	Gemmer…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Analyserer former...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Brug et foto som baggrundsreference.
+Mapping.strings::MAPPING_SHOW_VISUAL	Vis indhold
+Mapping.strings::Corners	Hjørner
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Skabelon
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Standard
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Ingen tydelige former fundet. Sænk Min. størrelse, sæt Fokus til Alle, eller brug Hovedmotiv.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Tryk på den form, du vil udtrække.
+Mapping.strings::MAPPING_TUT_NEXT	Næste
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Skifter mellem Udskæring, Dybde og Linjer.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Flyt anker
+Mapping.strings::MAPPING_DELETE	Slet
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Vælg, hvordan du vil bruge fotoet i Mapping.
+Mapping.strings::MAPPING_SHAPE_TEXT	Tekst
+Mapping.strings::Use Template Image	Brug skabelonbillede
+Mapping.strings::MAPPING_ROUND_CORNER	Afrund hjørne
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Polygoner kan ikke bruges til at forvrænge input. Tryk på Afspilning, og skift til masketilstand for at vise dem.
+Mapping.strings::MAPPING_CORNER_RADIUS	Hjørneradius
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Ingen brugbare billeddata.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Spejlvend lodret
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Fjern anker
+Mapping.strings::A camera is required to capture a mapping background.	Der kræves et kamera for at fotografere en mappingbaggrund.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Brug skabelonbillede
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Valg
+Mapping.strings::A camera is required for April Tag Tracking.	AprilTag-sporing kræver et kamera.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Projicér fire AprilTags for automatisk at fotografere og justere baggrunden.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Du kan kun have én mappingbaggrund. En ny baggrund erstatter den nuværende.
+Mapping.strings::MAPPING_CUBE_ROLL	Rulning
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Kontrastfarver
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Billede indlæst. Finder rektangler…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Følsomhed
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Indtast tekst
+Mapping.strings::MAPPING_SHAPE_POLYGON	Polygon
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Tag et foto, og find former automatisk
+Mapping.strings::MAPPING_REMOVE_WELD	Frigør hjørner
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Tilføj mappingbaggrund
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Adgang til kameraet kræves
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Kopiér først et billede til udklipsholderen, og prøv igen.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Manuelt
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Formdetaljer
+Mapping.strings::MAPPING_TUT_1_BODY	Mapping gør virkelige genstande til skærme. De former, du tegner her, bliver til lys fra din projektor.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Min. størrelse
+Mapping.strings::MAPPING_ROTATE_180	Rotér 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Vælg, hvordan du vil fotografere projektionsfladen.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Mappingindstillinger
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Polygoner kan kun bruges i masketilstand
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Rektangelmaske
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Den står klar
+Onboarding.strings::CONNECTION_PLACE_TITLE	Placér din projektor
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Tager 1–2 minutter
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Sæt begge på samme wifi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Nej, jeg mangler en projektor
+Onboarding.strings::CONNECTION_LINK_MANUAL	Opret forbindelse manuelt
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Vælg dine præferencer
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Skab flotte visuals, der giver dit rum liv.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Det er sat i
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Lav din første testmapping
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Ingen projektor? Intet problem.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Vælg den på AirPlay-listen
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projektor tilsluttet
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Nemmest at sætte op
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Tilslut din projektor
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Mål
+Onboarding.strings::WELCOME_TITLE	Velkommen til\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Prøv det på denne skærm
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link eller AirPlay, perfekt til at prøve det af.
+Onboarding.strings::CONNECTION_DONE_BODY	Din projektor er klar. Lad os mappe dit første objekt.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Ensfarvet
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Dæmp lyset for de bedste farver
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Sæt HDMI-enden i projektoren
+Onboarding.strings::CONNECTION_HELP_CABLE	Tryk kablet godt ind i begge ender
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Projektionsmapping i lommen
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Brug AirPlay i stedet
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Tilpas dine mapping-præferencer
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Tryk på %@ for at tilføje en form.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Sådan fungerer det
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Du er klar!
+Onboarding.strings::CONNECTION_HELP_LENS	Åbn linsedækslet, og væk projektoren fra standby
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Åbn Lazy Lighting Link på projektoren
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Virker med alle projektorer
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Tænd projektoren, og vælg HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Finder katten
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Du behøver ikke en projektor endnu
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Tænd dit Apple TV eller din AirPlay-projektor
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Prøv dette, og tjek så igen.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Den er åben
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	De er på samme wifi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Træk det løse hjørne på plads.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Begynd at skabe nu, tilføj en projektor senere
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Din første mapping er klar
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Tilslut med et %@ til HDMI-kabel
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Se vores anbefalede udstyr til et komplet projektionsmapping-setup.
+Onboarding.strings::ONBOARDING_TAGLINE	Projektionsmapping i lommen.
+Onboarding.strings::CONNECTION_POWER_BODY	Tryk på tænd-knappen, og tag linsedækslet af, hvis der er et.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Design din første mapping
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Lav dit første show på få minutter
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Min første mapping
+Onboarding.strings::CONNECTION_CONNECTING	Opretter forbindelse…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Lav mapping på hvad som helst – kun med din telefon.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Tilslut din projektor for at vise din mapping
+Onboarding.strings::CONNECTION_SKIP_SETUP	Spring projektoropsætning over
+Onboarding.strings::CONNECTION_HELP_POWER	Sørg for, at projektoren er tændt
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Fliser
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Se anbefalede projektorer\nog tilbehør
+Onboarding.strings::CONNECTION_METHOD_TITLE	Vælg forbindelsesmetode
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Kom i gang uden projektor
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link gør din projektor til en trådløs skærm og kan afspille færdige videoer på egen hånd. Hent den i projektorens app-butik.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Se det lyse op
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Super! Lad os afspille din nye mapping.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Tryk på den fremhævede visual for at tænde den.
+Onboarding.strings::WELCOME_SUBTITLE	Gør projektionsmapping enkelt
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Forbind Lightning-porten på din %@ med projektorens HDMI-port.
+Onboarding.strings::CONNECTION_METHOD_BODY	Tilslut projektoren til denne enhed for at skabe din første mapping.
+Onboarding.strings::CONNECTION_DONE_TITLE	Alt er klar!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Forbind USB-porten på din %@ med projektorens HDMI-port.
+Onboarding.strings::CONNECTION_PLACE_BODY	Stil den på et bord eller stativ, og ret den mod det, du vil oplyse.
+Onboarding.strings::WELCOME_START_BUTTON	Kom i gang
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Gør dit projekt klar
+Onboarding.strings::CONNECTION_CHECK_NO	Nej, jeg kan ikke se det
+Onboarding.strings::CONNECTION_TV_TITLE	Ingen projektor? Intet problem.
+Onboarding.strings::ONBOARDING_PICK_BODY	Vælg en skabelon for at komme i gang
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Vi kan ikke finde din projektor endnu
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Mapping fuldført!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Åbn Live Cast i appen
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Tilslut trådløst i stedet
+Onboarding.strings::CONNECTION_CHECK_BODY	Din projektor burde nu vise et hvidt gitter med Lazy Lighting-logoet.
+Onboarding.strings::CONNECTION_READY_BODY	Hvis du allerede har en, hjælper vi dig med at tilslutte den på et øjeblik. Ellers kan du stadig begynde at skabe med det samme.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Sæt kablet i din %@
+Onboarding.strings::CONNECTION_HELP_PORT	Prøv en anden HDMI-port eller et andet kabel
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Gemmer din mapping
+Onboarding.strings::CONNECTION_HELP_RETRY	Tjek igen
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Ved at fortsætte accepterer du %1$@ og %2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Ja, også den, der ligger bagerst i skabet.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Vælg et look
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Hvis din adapter har en opladningsport, så tilslut strøm til den
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Uden forsinkelse
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Første gang? Åbn opsætningsguiden
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	Din %@ og projektoren skal være på samme netværk.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Rettet mod dit objekt, cirka i midten
+Onboarding.strings::CONNECTION_CABLE	Tilslut med kabel
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Med kabel eller trådløst
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Mangler du et kabel?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Skift projektorens indgang til HDMI, hvis den ikke tilsluttes automatisk.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Tænd dit Apple TV eller din AirPlay-projektor, og vælg den på listen.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Indlæser dine visuals
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Tag kablet ud, og sæt det i igen
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Lad os få billedet op på væggen
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Ca. 1–3 m væk
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Du kan ændre det senere.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Venter på projektor…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Tryk på + for at vælge en visual.
+Onboarding.strings::CONNECTION_POWER_TITLE	Tænd projektoren
+Onboarding.strings::CONNECTION_HDMI_TITLE	Vælg HDMI på projektoren
+Onboarding.strings::CONNECTION_HELP_INPUT	Indstil projektorens indgang (kilde) til HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Leder efter din projektor…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Kasse
+Onboarding.strings::CONNECTION_CHECK_TITLE	Kan du se dette på din væg?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Finjustér mappingen
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Din enhed er forbundet, så det er som regel en indstilling på projektoren.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Start mapping
+Onboarding.strings::CONNECTION_TV_BODY	Afspil visuals direkte her på skærmen, og tilslut en projektor, når du får en.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Tilføjer din stil
+Onboarding.strings::WELCOME_TITLE_ALT	Velkommen til\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Kun ét skridt til din første mapping
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Se tilslutningsvejledning
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Brug enhver projektor
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Den er tændt
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Tilslut min projektor
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Lav din første mapping
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Vælg en skabelon
+Onboarding.strings::CONNECTION_CHECK_YES	Ja, jeg kan se det
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Begynd at skabe visuals med det samme, og tilslut projektoren senere.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Projektoren vises nedenfor. Tryk på den for at oprette forbindelse.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Alt passer perfekt.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Opret dit første projekt
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Se kompatible kabler
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Hent den i projektorens app-butik, hvis den ikke er installeret endnu.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Lav mapping på hvad som helst – kun med din iPad.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Jeg har ikke en projektor endnu
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Hvirvel
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Funklen
+Parameters.strings::PARAMETERS_BLOOM	Lysudstråling
+Parameters.strings::PARAMETERS_CHARGE	Ladning
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Drift
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Dybdeudstråling
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Antal lag
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Facethældning
+Parameters.strings::PARAMETERS_SHATTER	Splintring
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Skyggelængde
+Parameters.strings::PARAMETERS_VEL_FLOW	Hastighedsflow
+Parameters.strings::PARAMETERS_GROUP_TIME	Tid
+Parameters.strings::PARAMETERS_TRAILS	Spor
+Parameters.strings::PARAMETERS_TILE_SIZE	Flisestørrelse
+Parameters.strings::PARAMETERS_SMOKE	Røg
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Trådbredde
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Briktone
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Kantkontrast
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Flammekrølle
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Lampens varme
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Gennemsigtig baggrund
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Farvespredning
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Antal tråde
+Parameters.strings::PARAMETERS_NODE_COUNT	Antal knuder
+Parameters.strings::PARAMETERS_ROTATE_X	Rotation X
+Parameters.strings::PARAMETERS_SLICES	Segmenter
+Parameters.strings::PARAMETERS_GROUP_RING	Ring
+Parameters.strings::PARAMETERS_GROUP_FX	Effekter
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Palethastighed
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Pennegnist
+Parameters.strings::PARAMETERS_BRIGHTNESS	Lysstyrke
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Kantglød
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Blødhed
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Dispersion
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Linjeboble
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Prikåndedræt
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Tegntæthed
+Parameters.strings::PARAMETERS_CHAOS	Kaos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Hastighed
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Flænge
+Parameters.strings::PARAMETERS_SPREAD	Spredning
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Lynbredde
+Parameters.strings::PARAMETERS_VALUE	Værdi
+Parameters.strings::PARAMETERS_BORDER_COLOR	Kantfarve
+Parameters.strings::PARAMETERS_SWIRL	Hvirvel
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Metalvarme
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Tunnelhastighed
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Hamringsdybde
+Parameters.strings::PARAMETERS_FLICKER	Flimren
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Klatudjævning
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fysik
+Parameters.strings::PARAMETERS_POST_FX	Eftereffekter
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Tegneserieblæk
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Dybdeparallakse
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Briktrift
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Åreskala
+Parameters.strings::PARAMETERS_TILES	Fliser
+Parameters.strings::PARAMETERS_VIEW_Y	Visning Y
+Parameters.strings::PARAMETERS_BOUNCE	Hop
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Farvedeling
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Lysets højde
+Parameters.strings::PARAMETERS_NODES	Knuder
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Områdeblanding
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Paletfrekvens
+Parameters.strings::PARAMETERS_PHASE_B	Fase blå
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Lysbredde
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Klatbølgen
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Farvecyklusser
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Drypglød
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Antal ekkoer
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Skraveringslag
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Lysvinkel
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Ekkoafstand
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Brikstørrelse
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Halo
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Mønster
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Antal lag
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Pixelskift
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Efterglød
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Åbningsbredde
+Parameters.strings::PARAMETERS_GROUP_BOX	Kasse
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Flammefarve
+Parameters.strings::PARAMETERS_POS_Y	Position Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Strålebredde
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Regnmængde
+Parameters.strings::PARAMETERS_DETAIL	Detaljer
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Farvetoneskift
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Gardinskarphed
+Parameters.strings::PARAMETERS_OBLIQUE	Skrå
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Pladebevægelse
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB-opdeling
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Stregrækkefølge
+Parameters.strings::PARAMETERS_ROTATE	Drej
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Relieffets dybde
+Parameters.strings::PARAMETERS_WARMTH	Varme
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Patchwork
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Antal lyn
+Parameters.strings::PARAMETERS_COLOR	Farve
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Dråbeglans
+Parameters.strings::PARAMETERS_SMOOTHNESS	Udjævning
+Parameters.strings::PARAMETERS_VIGNETTE	Vignet
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Rørblanding
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Punktstørrelse
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Glimtfejning
+Parameters.strings::PARAMETERS_DRAW_HUE	Tegnefarvetone
+Parameters.strings::PARAMETERS_WALL_HUE	Vægfarvetone
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Linjetiltrækning
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Vandring
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Lys 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Zoomhastighed
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Blinkhastighed
+Parameters.strings::PARAMETERS_FLOW_SPEED	Flowhastighed
+Parameters.strings::PARAMETERS_GROUP_COLOR	Farve
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Pulsbredde
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Lys rød
+Parameters.strings::PARAMETERS_PHASE	Fase
+Parameters.strings::PARAMETERS_REPETITIONS	Gentagelser
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Stjernenuance
+Parameters.strings::PARAMETERS_BREATHE	Åndedræt
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Forskydning
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Skråningsrespons
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Kollision
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Kaskade
+Parameters.strings::PARAMETERS_HUE_SHIFT	Farvetoneskift
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Dybdespredning
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Scanlinjebredde
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Ringafstand
+Parameters.strings::PARAMETERS_DYE_FLOW	Farveflow
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Linjebredde
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Fugeglød
+Parameters.strings::PARAMETERS_MODE	Tilstand
+Parameters.strings::PARAMETERS_RING_WIDTH	Ringbredde
+Parameters.strings::PARAMETERS_DEPTH	Dybde
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Strøglængde
+Parameters.strings::PARAMETERS_GROUP_OPENING	Åbning
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Skraveringskontrast
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Penselstørrelse
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Lys i midten
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Klatradius
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Laserbredde
+Parameters.strings::PARAMETERS_DEPTH_CURL	Krølning
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Scanningsspor
+Parameters.strings::PARAMETERS_ERUPTION	Udbrud
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Farvefrekvens
+Parameters.strings::PARAMETERS_VEL_TRAILS	Hastighedsspor
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Opacitet
+Parameters.strings::PARAMETERS_SQUARE	Kvadrat
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Glimt
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Accentmætning
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Pennebredde
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Teksturforvrængning
+Parameters.strings::PARAMETERS_ACCENT_HUE	Accentfarvetone
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Bølgerækkevidde
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spiraler
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Farvemængde
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Glans
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Baggrundslinjer
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Striber / Vignet
+Parameters.strings::PARAMETERS_EXPONENT	Eksponent
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Svingningshastighed
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Farvecyklushastighed
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Refleksionsskala
+Parameters.strings::PARAMETERS_RINGS	Ringe
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Lysudstråling
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Aftagning
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Lagalfa
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Dråbestørrelse
+Parameters.strings::PARAMETERS_NODE_ORBIT	Knudebane
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Varme
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Højlysforstærkning
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Vandlys
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Blybredde
+Parameters.strings::PARAMETERS_CORE_BIAS	Kernevægtning
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2-intensitet
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Perlehvid
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Åbningshøjde
+Parameters.strings::PARAMETERS_SEQUENCE	Sekvens
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Celleskala
+Parameters.strings::PARAMETERS_PALETTE	Palet
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Farvetrin
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Dybdeladning
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Mætning
+Parameters.strings::PARAMETERS_KALEIDO	Kalejdoskop
+Parameters.strings::PARAMETERS_SPEED	Hastighed
+Parameters.strings::PARAMETERS_CURVE	Kurve
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Formforstærkning
+Parameters.strings::PARAMETERS_NODE_SIZE	Knudestørrelse
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Sporglød
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_GRAVITY	Tyngdekraft
+Parameters.strings::PARAMETERS_HORIZONTAL	Vandret
+Parameters.strings::PARAMETERS_ITERATIONS	Iterationer
+Parameters.strings::PARAMETERS_LINE_WIDTH	Linjebredde
+Parameters.strings::PARAMETERS_BREAKUP	Opbrydning
+Parameters.strings::PARAMETERS_COLOR_BOOST	Farveforstærkning
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Antal bånd
+Parameters.strings::PARAMETERS_INTENSITY	Intensitet
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Cyklushastighed
+Parameters.strings::PARAMETERS_RAINBOW	Regnbue
+Parameters.strings::PARAMETERS_PULSE	Puls
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Form
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Struktur
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Stoflys
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Vægtykkelse
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Vindsving
+Parameters.strings::PARAMETERS_BANDS	Bånd
+Parameters.strings::PARAMETERS_WIDTH	Bredde
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Håndrysten
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Flow
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Fejeretning
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Antal gardiner
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Summen
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Lasernuance
+Parameters.strings::PARAMETERS_ROTATE_Y	Rotation Y
+Parameters.strings::PARAMETERS_PETALS	Kronblade
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Regnbuespredning
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Farvetone A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Baggrundslys
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Termisk
+Parameters.strings::PARAMETERS_PAN_BASE	Grundforskydning
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Forvrængningsgrad
+Parameters.strings::PARAMETERS_WAVE_SPEED	Bølgehastighed
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Scanlinjer
+Parameters.strings::PARAMETERS_OVERSCAN	Overscan
+Parameters.strings::PARAMETERS_WARP_SCALE	Forvrængningsskala
+Parameters.strings::PARAMETERS_FOV	Synsfelt
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Dybdekurve
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Tændte rør
+Parameters.strings::PARAMETERS_INK_TRAILS	Blækspor
+Parameters.strings::PARAMETERS_ROUGHNESS	Ruhed
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Toppens skarphed
+Parameters.strings::PARAMETERS_Z_SPEED	Z-hastighed
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Strålebredde
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Røgblødhed
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Grøn / Violet
+Parameters.strings::PARAMETERS_SCALE	Skala
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Farvecyklus
+Parameters.strings::PARAMETERS_GAMMA	Gamma
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Kalejdoudjævning
+Parameters.strings::PARAMETERS_GROUP_BORDER	Kant
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Sværmstørrelse
+Parameters.strings::PARAMETERS_GROUP_DRAW	Tegning
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Lys blå
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Berøring
+Parameters.strings::PARAMETERS_REPEAT	Gentag
+Parameters.strings::PARAMETERS_ROTATE_BASE	Grundrotation
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Folddybde
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Lys
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Skorpelys
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Dybdeforvrængning
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Materiale
+Parameters.strings::PARAMETERS_LIGHT_MODE	Lys tilstand
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Glødeskær
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Glidehastighed
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Kornethed
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Transformation
+Parameters.strings::PARAMETERS_RADIUS	Radius
+Parameters.strings::PARAMETERS_TWIST	Vridning
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Antal kolonner
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Vridning
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Gnistregn
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Kor
+Parameters.strings::PARAMETERS_WIGGLE	Svingning
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Skraveringsafstand
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Ringbredde
+Parameters.strings::PARAMETERS_HUE_SPEED	Farvetonehastighed
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Lysbrydning
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Kantgreb
+Parameters.strings::PARAMETERS_FILL_OPACITY	Fyldopacitet
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Fernisglans
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplitude
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Rivforskydning
+Parameters.strings::PARAMETERS_THICKNESS	Tykkelse
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Paletkilde
+Parameters.strings::PARAMETERS_EMBERS	Gløder
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Åndedræt
+Parameters.strings::PARAMETERS_GROUP_LOOK	Udseende
+Parameters.strings::PARAMETERS_COLOR_FLOW	Farveflow
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Strøgkontrast
+Parameters.strings::PARAMETERS_VIEW_X	Visning X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Forgreninger
+Parameters.strings::PARAMETERS_BACKGROUND	Baggrund
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Sektorfyld
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Teksturflow
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Prikafstand
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Blækvægt
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Teksturkontrast
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Lyshøjde
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Tonebånd
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Blækfarve
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Formkollisioner
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Overfladerelief
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Svingningsfrekvens
+Parameters.strings::PARAMETERS_GROUP_POST	Efterbehandling
+Parameters.strings::PARAMETERS_FADE	Udtoning
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Lys grøn
+Parameters.strings::PARAMETERS_MELT	Smeltning
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Forbindelsesrækkevidde
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Foldudjævning
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Antal folder
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Linsestyrke
+Parameters.strings::PARAMETERS_LIGHT	Lys
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Formvægtning
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Nedslagsspredning
+Parameters.strings::PARAMETERS_SHARPNESS	Skarphed
+Parameters.strings::PARAMETERS_CORONA	Lyskrans
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Dybdebøjning
+Parameters.strings::PARAMETERS_BRANCHES	Forgreninger
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Grundrotation Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Tågeskala
+Parameters.strings::PARAMETERS_STRIPES_VIG	Striber/Vign.
+Parameters.strings::PARAMETERS_DEPTH_HUE	Farvetone
+Parameters.strings::PARAMETERS_FLOW	Flow
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Farvetonemængde
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Højlys
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Anvend på alle videoer
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Glitren
+Parameters.strings::PARAMETERS_MOTION	Bevægelse
+Parameters.strings::PARAMETERS_SIZE	Størrelse
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Båndbredde
+Parameters.strings::PARAMETERS_LAYERS	Lag
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Trykiterationer
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Skalavækst
+Parameters.strings::PARAMETERS_LIQUIFY	Gør flydende
+Parameters.strings::PARAMETERS_WARP_SPEED	Forvrængningshast.
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Blæktone
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Teksturskala
+Parameters.strings::PARAMETERS_GROUP_MOTION	Bevægelse
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Forgrening
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Farvedetaljer
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Fejlhyppighed
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Lysstyrke
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Ekkohenfald
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Baggrundsopacitet
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Stjerneglød
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Lystransmission
+Parameters.strings::PARAMETERS_GROUP_GLOW	Glød
+Parameters.strings::PARAMETERS_WARP_AMT	Forvrængningsgrad
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Løbere
+Parameters.strings::PARAMETERS_ROT_X_BASE	Grundrotation X
+Parameters.strings::PARAMETERS_STYLE	Stil
+Parameters.strings::PARAMETERS_PALETTE_VAL	Paletværdi
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Flammehøjde
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Rækkevidde
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Tonemængde
+Parameters.strings::PARAMETERS_FOCAL	Brændvidde
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Blød alfa
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Toppens farve
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Celleradius
+Parameters.strings::PARAMETERS_SPIN	Drejning
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Glimt
+Parameters.strings::PARAMETERS_CURL	Krølning
+Parameters.strings::PARAMETERS_ORBIT	Kredsløb
+Parameters.strings::PARAMETERS_COVERAGE	Dækning
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Følg strøgene
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Strøgdetaljer
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Fraktalskala
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Lagafstand
+Parameters.strings::PARAMETERS_SPARK	Gnist
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Antal konturer
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Hold
+Parameters.strings::PARAMETERS_HUE	Farvetone
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Glød
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Himmelglimt
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Løbernuance
+Parameters.strings::PARAMETERS_FALLOFF	Aftagning
+Parameters.strings::PARAMETERS_GROUP_NOISE	Støj
+Parameters.strings::PARAMETERS_BORDER	Kant
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Antal rækker
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Dybderespons
+Parameters.strings::PARAMETERS_TORUS_TUBE	Torusrør
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Ildflueglød
+Parameters.strings::PARAMETERS_VIEW_Z	Visning Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin-tilstand
+Parameters.strings::PARAMETERS_SHAPE	Form
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulens
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Scanningsvinkel
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Brud
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Bølgedybde
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Klatspredning
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Popkontrast
+Parameters.strings::PARAMETERS_OPEN	Åbn
+Parameters.strings::PARAMETERS_WAVE	Bølge
+Parameters.strings::PARAMETERS_CLEAR	Ryd
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Tunnel
+Parameters.strings::PARAMETERS_ROUNDNESS	Rundhed
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Farvecyklus
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Nedslagshastighed
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Rotationshastighed
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Rasterrotation
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Bølgestyrke
+Parameters.strings::PARAMETERS_GLOW	Glød
+Parameters.strings::PARAMETERS_INK	Blæk
+Parameters.strings::PARAMETERS_GROUP_BLOB	Klat
+Parameters.strings::PARAMETERS_PALETTE_SAT	Paletmætning
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Kastede skygger
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Fugebredde
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Antal ringe
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Vandbrydning
+Parameters.strings::PARAMETERS_PHASE_R	Fase rød
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Rotation
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Prismeskala
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Teksturrotation
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Kantfokus
+Parameters.strings::PARAMETERS_WOBBLE	Vuggen
+Parameters.strings::PARAMETERS_LINES	Linjer
+Parameters.strings::PARAMETERS_COMPLEXITY	Kompleksitet
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Sporlængde
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Hamringsskala
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Lysintensitet
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Foldforskydning
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Belysning
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Temperatur
+Parameters.strings::PARAMETERS_ECHO	Ekko
+Parameters.strings::PARAMETERS_INK_BRIGHT	Blæklys
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Kurvetæthed
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Lys 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Lyshed
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Rudeskala
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Torusradius
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Irisering
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Farveblanding
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Dybdebrydning
+Parameters.strings::PARAMETERS_DARKNESS	Mørke
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Gitterafstand
+Parameters.strings::PARAMETERS_RATE	Tempo
+Parameters.strings::PARAMETERS_BEND	Bøjning
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Farvevandring
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Efterglød
+Parameters.strings::PARAMETERS_FOLD	Foldning
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Flimren
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Tågens lysstyrke
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Væske
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Tekstur
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Røgskala
+Parameters.strings::PARAMETERS_TINT	Toning
+Parameters.strings::PARAMETERS_FILL_COLOR	Fyldfarve
+Parameters.strings::PARAMETERS_EVOLVE	Udvikling
+Parameters.strings::PARAMETERS_COLOR_SPEED	Farvehastighed
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1-intensitet
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Farveskift
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Antal scanlinjer
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Takkethed
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Stribelængde
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Fyldmængde
+Parameters.strings::PARAMETERS_ROTATION	Rotation
+Parameters.strings::PARAMETERS_ZOOM	Zoom
+Parameters.strings::PARAMETERS_BACK_Z	Bagvæg Z
+Parameters.strings::PARAMETERS_DROP	Fald
+Parameters.strings::PARAMETERS_DARK_MODE	Mørk tilstand
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Nuancesving
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Stjernestørrelse
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Rørtykkelse
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Farveforstærkning
+Parameters.strings::PARAMETERS_POS_X	Position X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Klatstørrelse
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Båndfyld
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Drypvinkel
+Parameters.strings::PARAMETERS_BLOB_COUNT	Antal klatter
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Forbindelsespuls
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Gennemskinnelighed
+Parameters.strings::PARAMETERS_FREQUENCY	Frekvens
+Parameters.strings::PARAMETERS_MORPH	Formskift
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fraktal
+Parameters.strings::PARAMETERS_SHINE	Glans
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Hovedglød
+Parameters.strings::PARAMETERS_AMOEBAS	Amøber
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Smeltepunkt
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Brændstof
+Parameters.strings::PARAMETERS_VERTICAL	Lodret
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Facetskala
+Parameters.strings::PARAMETERS_SATURATION	Mætning
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Dybdeområde
+Parameters.strings::PARAMETERS_GROUP_FILL	Fyld
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Søjlekaos
+Parameters.strings::PARAMETERS_FORCE	Kraft
+Parameters.strings::PARAMETERS_CELL_SIZE	Cellestørrelse
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Vandskala
+Parameters.strings::PARAMETERS_GROUP_FLARE	Lysskær
+Parameters.strings::PARAMETERS_MOVE	Flytning
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Gasfarve
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Dryplængde
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Rotation
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Blokstørrelse
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Krusning
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Krydsbølger
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Punkttæthed
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Antal strømme
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometri
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Åndedrætstempo
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Kredsløbsvinkel
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Antal stjerner
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Kontroller
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Signal
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Ildfluenuance
+Parameters.strings::PARAMETERS_ANIM_SPEED	Animationshast.
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Konturglød
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Tonenuance
+Parameters.strings::PARAMETERS_GROUP_VIEW	Visning
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulens
+Parameters.strings::PARAMETERS_DRIFT	Drift
+Parameters.strings::PARAMETERS_PHASE_G	Fase grøn
+Parameters.strings::PARAMETERS_WANDER	Vandring
+Parameters.strings::PARAMETERS_STRANDS	Tråde
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Kantglød
+Parameters.strings::PARAMETERS_WARP	Forvrængning
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Outputlysstyrke
+Parameters.strings::PARAMETERS_OPACITY	Opacitet
+Parameters.strings::PARAMETERS_RIPPLE	Krusning
+Parameters.strings::PARAMETERS_AMBIENT	Omgivelseslys
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Layout
+Parameters.strings::PARAMETERS_DOT_RADIUS	Prikradius
+Parameters.strings::PARAMETERS_SPACING	Afstand
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Antal pixels
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Modhastighed
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Output
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plasma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Lynnuance
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Dug på glasset
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Livlighed
+Parameters.strings::PARAMETERS_OCTAVES	Oktaver
+Parameters.strings::PARAMETERS_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_DENSITY	Tæthed
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Stjernetæthed
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Farveopsamling
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Komethale
+Parameters.strings::PARAMETERS_VARIATION	Variation
+Parameters.strings::PARAMETERS_SCROLL	Rulning
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Baner
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Årebredde
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Polering
+Parameters.strings::PARAMETERS_GROUP_RINGS	Ringe
+Parameters.strings::PARAMETERS_TIME_SPEED	Tidshastighed
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Båndbredde
+Parameters.strings::PARAMETERS_GROUP_WARP	Forvrængning
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Farvetone B
+Parameters.strings::PARAMETERS_BAND_PUSH	Båndskub
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Kantopacitet
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Indekskurver
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Vil du overskrive den eller gemme en ny kopi?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Overblænd fra en scene til den næste
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Ingen kameraer fundet. Tilslut et kamera, og tryk på Opdater.
+Play.strings::PLAY_ALL	Alle
+Play.strings::TV_AIRPLAY_PICKER_HELP	Vælg din projektor, dit tv eller Apple TV — det forbinder automatisk. Kan du ikke se det? Brug Dubler skærm i Kontrolcenter.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Åbn Kontrolcenter
+Play.strings::TV_UPLOAD_MISSING_FILE	Optagelsesfilen mangler.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Tilførselsstyrke
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Henter fra iCloud, hvis det er nødvendigt. Lad denne skærm være åben, eller tryk på Annuller.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Lavere bitrate og mere sendekapacitet i reserve giver stabil afspilning.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	En baggrundsvisualisering maskeret med figurer: ét sammenhængende billede på tværs af dem alle.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Nabobilleders opacitet
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Forbind
+Play.strings::SKETCH_ERASER	Viskelæder
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Kunne ikke få kontakt med tv’et. Sørg for, at begge enheder er på samme Wi-Fi, og at tv-appen er åben.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Træk fotoets hjørner, til den hvide 16:9-ramme matcher projektionen. Knib for at zoome, og flyt billedet for at justere mere præcist.
+Play.strings::TV_WIRELESS_CAST_TITLE	Trådløs forbindelse
+Play.strings::TV_LAZY_LINK_TITLE	Forbind med Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — lytter…
+Play.strings::TV_PAIR_REJECTED_FORMAT	Tv’et afviste godkendelsen (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d f
+Play.strings::PLAY_DRAW_EFFECTS	Tegneeffekter
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Vælg, hvilke effekter der skal anvendes før og efter beskæring af input.
+Play.strings::SKETCH_DRAW_IN	Tegn i
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Tegnefarvetone
+Play.strings::FX_NAME_ZOOM	Zoom
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Lige-ulige
+Play.strings::PLAY_SHADERS	Shadere
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Opdateret: %@
+Play.strings::PLAY_BANK_HEADING	BANK
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Tilføj din første effekt
+Play.strings::SHADER_PARAM_SPEED	Hastighed
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Lytter på alle MIDI-kanaler
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Vælg enheden på listen
+Play.strings::TV_NO_PROJECTORS_FOUND	Ingen projektorer fundet
+Play.strings::PARAM_INFO_SET_BPM	Indstil BPM
+Play.strings::PLAY_SAVE_CANCEL	Annuller
+Play.strings::PLAY_FX_PRE_CROP	Før beskæring
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Effekter lægges oven på din visualisering.\nPrøv Kalejdoskop eller Fliser.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Giv Lazy Lighting adgang til dit lokale netværk i Indstillinger for at finde dit tv.
+Play.strings::PLAY_FULL_SCREEN	Fuld skærm
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Gendan
+Play.strings::PLAY_RECORD_DURATION	Varighed
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Hvis du vil sætte din projektor op senere, kan du gøre det her.
+Play.strings::PLAY_RECORD_TITLE	Optag
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Annuller
+Play.strings::PLAY_DRAW	Tegn
+Play.strings::PLAY_PREVIEW_EMPTY	Tilføj en visualisering for at starte
+Play.strings::PLAY_VISIBILITY	Synlighed
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Hent appen Lazy Lighting Link på din projektor med Android TV eller Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Nulstiller visualiseringens indstillinger, beskæring og effekter til standard.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Viser projektets navn ved siden af indstillingsikonet i topbjælken.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Tilknyt MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Bevæg en fysisk kontrol for at tilknytte den, eller indtast dens CC-nummer.
+Play.strings::TV_CAST_WIFI_HINT	Sørg for, at Lazy Lighting Link og din enhed er på samme Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Lydstyrke
+Play.strings::PLAY_SAVE_SAVE_NEW	Gem som ny
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Forbundet til tv
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Baglys
+Play.strings::SKETCH_REGION_OUTSIDE	Uden for figurer
+Play.strings::SHADER_PARAM_DIAGONAL	Diagonal
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Kunne ikke læse det gemte kildebillede.
+Play.strings::PARAM_MIDI_LEARN	Lær
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Visualiseringer: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Overscan
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Output
+Play.strings::SHADER_PARAM_ENABLED	Aktiveret
+Play.strings::PARAM_MIDI_MORE_INFO	Flere oplysninger
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Kunne ikke omdanne kildebilledet til data.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Tilføj parameter
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Åbn “Playback” i appen Lazy Lighting Link, og sørg for, at begge enheder er på samme Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Vis figurkontur i beskæring
+Play.strings::PLAY_VIDEO_APPLY_ALL	Anvend på alle videoer
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Indtast IP-adresse
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Vælg din projektor
+Play.strings::PLAY_RECORD_START	Start
+Play.strings::PLAY_BALL_DROP_CIRCLE	Cirkel
+Play.strings::PLAY_SAVE_OVERWRITE	Overskriv
+Play.strings::TV_PLAYBACK_AVAILABLE	Klar til afspilning
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Lavere værdier mindsker renderbelastningen og kan forhindre FPS-fald.
+Play.strings::PARAM_INFO_VALUE_BODY	Skyderen indstiller parameterens grundværdi. Når en modulationskilde er tilknyttet, styrer den parameteren automatisk, og områdeskyderen angiver start- og slutværdier. Træk det ene håndtag forbi det andet for at vende reaktionen. Et smalt område giver diskrete bevægelser, et bredt giver kraftige.
+Play.strings::SHADER_PARAM_CENTER_X	Centrum X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Spraypensel
+Play.strings::SKETCH_STROKE_SMOOTHING	Udglatning af streger
+Play.strings::PLAY_DRAG_TO_DRAW	Træk for at tegne
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Kantbredde
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Tilslut en projektor eller ekstern skærm for at se live-outputstatistik.
+Play.strings::PLAY_MASK_NO_SHAPES	Tilføj en mappingfigur for at bruge Maske eller Udskæring.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Tilføj din første effekt
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Spray
+Play.strings::PARAM_PREVIEW_RESIZE	Tilpas forhåndsvisning
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Størrelse
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Ikke tilgængelig
+Play.strings::PLAY_EDIT_MAPPING	Redigér mapping
+Play.strings::TV_MANUAL_ENTRY	Manuelt
+Play.strings::PLAY_LOAD	Indlæs
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Effekter
+Play.strings::TV_STOP_WIRELESS_CAST	Stop trådløs streaming
+Play.strings::SKETCH_UPDATED_JUST_NOW	Lige nu
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Hvor maskede figurer overlapper, skærer Lige-ulige overlappet væk, mens Kombinér bevarer det udfyldt.
+Play.strings::SHADER_PARAM_AMOUNT	Mængde
+Play.strings::PLAY_VISUAL_UNASSIGNED	Ikke knyttet til en figur
+Play.strings::FX_NAME_FISHEYE	Fiskeøje
+Play.strings::TV_COULD_NOT_CONNECT	Kunne ikke forbinde
+Play.strings::PLAY_HIDE	Skjul
+Play.strings::TV_CONNECT_MANUALLY	Forbind manuelt
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Send til tv
+Play.strings::PLAY_VIDEO_PAUSE	Pause
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Efterglødens styrke
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viskositet
+Play.strings::PLAY_RESET_VISUAL	Nulstil visualisering
+Play.strings::TV_MANUAL_IP_MESSAGE	Indtast tv'ets IP-adresse, som vises under Manuel forbindelse.
+Play.strings::PLAY_UNHIDE_VISUAL	Vis visualisering
+Play.strings::TV_AIRPLAY_BODY	Åbn Kontrolcenter, tryk på Dubler skærm, og vælg dit Apple TV eller din AirPlay-skærm. Lazy Lighting finder skærmen og sender automatisk projektionen til den.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Det aktuelle billede er gemt i Fotos.
+Play.strings::PLAY_PRESET_DELETE	Slet forudindstilling
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Gemte mappings
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Tilføj din første visualisering\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Denne projektor understøtter ikke %@. Registreret opdateringsfrekvens: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Prøv igen
+Play.strings::PLAY_SCENE_TRANSITION	Overgang
+Play.strings::PLAY_VISUAL_COVERED	Skjult bag en anden visualisering
+Play.strings::PLAY_PERFORMANCE_MODE	Ydeevne
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Tryk for at tilføje første visualisering
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay kan give forsinkelse og lav kvalitet. Brug HDMI, når det er muligt.
+Play.strings::PLAY_SCENE_COLOR	Scenefarve
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Vis forvrænget visning
+Play.strings::FX_NAME_KALEIDOSCOPE	Kalejdoskop
+Play.strings::PLAY_SETTINGS_TITLE	Afspilningsindstillinger
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Skjuler kun listen med visualiseringer, når du ruller i Juster eller Effekter.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Flyt afspilningsmarkøren længere fra klippets kant.
+Play.strings::SKETCH_CLOSE_TITLE	Luk denne skitse?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Gem
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Renderer %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Flyt bagud
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Vi lyser projektoren hvid, åbner kameraet og lader dig tilpasse fotoets hjørner, før du tegner billede for billede.
+Play.strings::SKETCH_DEVICE_PHOTO	Foto på enhed
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Importér en lydfil
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Glødstyrke
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — ikke tilknyttet
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Scene %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Tillad adgang til Fotos i Indstillinger for at gemme den eksporterede video.
+Play.strings::TV_HAVING_ISSUES	Kan du ikke finde projektoren?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Send til tv
+Play.strings::PARAM_INFO_FACE_TITLE	Ansigtssporing
+Play.strings::PLAY_SCENES_INFO_BODY	En scene gemmer hele din opsætning af visualiseringer: alle tilknytninger, effekter og indstillinger. Lav en scene til hvert øjeblik i showet (opvarmning, drop, ambient…) og skift med ét tryk under optræden; mappingen bliver på plads. Ændringer gemmes altid i den aktive scene.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Indtast CC-nummeret på den fysiske kontrol, du vil tilknytte.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Efterglødens falmning
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Tilføj mindst én scene før eksport.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Kan ikke opdele her
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Sæt scener i rækkefølge til musik
+Play.strings::TV_RECOMMENDED_BADGE	ANBEFALET
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Juster det projicerede område efter det indre rektangel. Kanten omkring det bevares.
+Play.strings::SKETCH_BRUSH_SIZE	Penselstørrelse
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Adgang til lokalt netværk er slået fra
+Play.strings::PLAY_TRANSITION_DISSOLVE	Overblænding
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gamma
+Play.strings::PLAY_INVERSE_MASK	Omvendt maske
+Play.strings::TV_PROJECTORS_SECTION	Tilgængelige projektorer
+Play.strings::PLAY_TIMELINE_MUSIC	Musik
+Play.strings::TV_MANUAL_SCAN_QR	Scan QR-kode
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Vælg kamera
+Play.strings::PLAY_CUTOUT	Udskæring
+Play.strings::PLAY_HIDE_ON_PAUSE	Skjul ved pause
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Slå lyd fra i importerede videoer
+Play.strings::PLAY_ABOUT_MASKS	Om masker
+Play.strings::PLAY_FADE	Udtoning
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Vælg varighed, og start optagelsen
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Nulstil visualisering?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Se tilslutningsvejledning
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Kantfarvetone
+Play.strings::TV_PAIR_INVALID_RESPONSE	Tv’et sendte et ugyldigt godkendelsessvar.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Holder topbjælken og listen med visualiseringer synlige, mens du ruller.
+Play.strings::PLAY_NONE	Ryd
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Kunne ikke sende
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Flyt fremad
+Play.strings::TV_CAST_REJECTED	Tv’et afviste forbindelsen. Prøv igen.
+Play.strings::PLAY_CROP_UNIFORM	Ensartet
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Du kan nu lukke appen. Det visuelle indhold fortsætter med at spille på tv’et.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Manuel indtastning
+Play.strings::PLAY_TUT_TAP_SHAPES	Tryk på former for at anvende visualiseringer
+Play.strings::PARAM_INFO_FACE_BODY	Styr parameteren med hovedet via kameraet: X og Y følger ansigtets position, Rotation følger hældningen. Slå først sporing til i menuen Lydreaktiv.
+Play.strings::PLAY_IMPORT_IMAGE	Importér billede
+Play.strings::TV_CAST_BUFFER_SECTION	Streamingbuffer
+Play.strings::PLAY_DELETE	Slet
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Kunne ikke indlæse foto
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Tillad adgang til Fotos for at gemme den eksporterede video.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Skjuler topbjælken og listen med visualiseringer, når du ruller i Juster.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Refleksskarphed
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Visualiseringer: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Generelle indstillinger
+Play.strings::TV_PLAYBACK_SENDING	Sender til %@…
+Play.strings::PLAY_REMOTE_VIDEO	Fjernvideo
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Styr parameteren med en fysisk drejeknap eller fader. Åbn MIDI, vælg Lær, og bevæg en kontrol, eller indtast dens CC-nummer manuelt. Parametertilknytninger modtager dette CC-nummer på alle MIDI-kanaler. Tilslut controllere i menuen Lydreaktiv.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Fotoet kunne ikke indlæses. Formen er skiftet tilbage til Cirkel.
+Play.strings::PLAY_IMPORT_VIDEO	Importér video
+Play.strings::PLAY_FULLSCREEN	Fuld skærm
+Play.strings::PARAM_INFO_AUDIO_BODY	Lad visualiseringen reagere på musik via mikrofonen. Bas, Mellemtone og Diskant følger hvert sit frekvensbånd: Bas pulserer med stortrommen, Diskant med hi-hatten. Lydstyrke følger det samlede niveau. Tryk på en kilde for at tilknytte den, og brug området til at styre styrken. Tip: Bas på størrelse eller lysstyrke giver en klassisk rytmepuls.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Det valgte tv er ikke længere tilgængeligt.
+Play.strings::PLAY_SEND_TO_BACK	Send bagest
+Play.strings::PLAY_VIDEO_PLAY	Afspil
+Play.strings::PARAM_MIDI_ASSIGN	Tilknyt
+Play.strings::PLAY_SOLID_COLOR_MASK	Maske i ensfarve
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Adgang til Fotos kræves
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Figurer: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Skift til livecast
+Play.strings::SHADER_PARAM_SLICES	Segmenter
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Krop %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulens
+Play.strings::PLAY_TAP_TO_ADD_FX	Tryk for at tilføje en effekt
+Play.strings::TV_CAST_BUSY	En anden enhed streamer allerede til dette tv. Stop den streaming, og prøv igen.
+Play.strings::SKETCH_REGION_INSIDE	Inden i figurer
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Kunne ikke forberede upload.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Maske viser kun visualiseringen inde i de valgte figurer. Udskæring fjerner figurerne fra visualiseringen.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Billede %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Værdi og område
+Play.strings::PLAY_RECORD_CLOSE	Luk
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Kunne ikke gemme det aktuelle billede.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Cyklushastighed
+Play.strings::PLAY_LEARN_MORE	Læs mere
+Play.strings::PLAY_SAVE_UPDATED_DATE	Opdateret 
+Play.strings::PARAM_INFO_HAND_TITLE	Håndsporing
+Play.strings::PLAY_BALL_DROP_GRAVITY	Tyngdekraft
+Play.strings::PLAY_REORDER_INPUT	Omarrangér input
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Findes allerede
+Play.strings::PLAY_SAVE_SAVED	Gemt
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Tilføjer lyd…
+Play.strings::PLAY_VISUAL_HIDDEN	Visualisering skjult
+Play.strings::SHADER_PARAM_CENTER_Y	Centrum Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Visualiseringen kunne ikke indlæses
+Play.strings::PLAY_EDIT_CROP	Redigér beskæring
+Play.strings::PLAY_VISUALS_SEE_ALL	Se alle
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Effekter og beskæring
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Node %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Hop
+Play.strings::PLAY_FIRST_EFFECT_BODY	Effekter lægges oven på din visualisering.\nPrøv Kalejdoskop eller Fliser.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Hold telefonen så tæt på projektorens linse som muligt.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Retning
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Skift direkte til næste scene
+Play.strings::TV_CONNECTING	Opretter forbindelse…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Viser en lille live-FPS-måler i Afspil-overskriften.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Ret projektoren mod den overflade, du vil tegne efter.
+Play.strings::PLAY_ABOUT_EFFECTS	Om effekter
+Play.strings::PLAY_SAVE_UPDATED	Opdateret
+Play.strings::TV_PAIR_PIN_TITLE	Indtast tv’ets PIN
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Rotation
+Play.strings::PARAM_INFO_MOD_BODY	LFO’er bevæger parameteren op og ned i en gentagen bølge uden input. Synkroniserede LFO’er følger den globale BPM. Envelopes stiger og falder én gang, hver gang de udløses. Der er fire af hver; indstil hastighed og form i menuen Lydreaktiv. Én LFO kan styre flere parametre på én gang.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Opløsning
+Play.strings::TV_AIRPLAY_NOTE	AirPlay har mere forsinkelse end Lazy Lighting Link. Vi anbefaler Lazy Lighting Link til liveoptrædener.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Tryk på Dubler skærm
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Mellemstor buffer. God standard til lokal streaming.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Klatstyrke
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Ved rulning
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Få rammen til at passe.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Visualiseringen vises kun på de valgte figurer.
+Play.strings::PLAY_PLAYBACK_REPEAT	Gentag
+Play.strings::PLAY_SAVE_FAILED	Kunne ikke gemme
+Play.strings::PLAY_SCENE_OPEN	Åbn
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Viser den senest valgte form, der ikke er et rektangel, i Tilpas.
+Play.strings::SKETCH_REGION_INVERSE	Omvendt
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Lille buffer. Mindst forsinkelse, men kræver stabilt Wi-Fi.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Slet “%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Overalt
+Play.strings::PLAY_PLAYBACK_ONCE	Én gang
+Play.strings::TV_READ_CONNECTION_GUIDE	Læs forbindelsesguiden
+Play.strings::PARAM_INFO_MOD_TITLE	LFO og envelope
+Play.strings::Adjust audio to new scene length	Tilpas lyden til scenens nye varighed
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Omvendt lagrækkefølge
+Play.strings::SKETCH_NAME_PLACEHOLDER	Skitse navn
+Play.strings::PLAY_CUTOUT_APPLIED	Udskæring anvendt
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Manuel projektor
+Play.strings::PLAY_FX_POST_CROP	Efter beskæring
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Åbn Indstillinger
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Slår lyden fra i videoer, du importerer til Afspil.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Ton ned til sort mellem scener
+Play.strings::PLAY_VIDEO_RESTART	Genstart
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Gendan alle forudindstillinger?
+Play.strings::SKETCH_DELETE_MESSAGE	Alle dens billeder fjernes. Det kan ikke fortrydes.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Ingen dybde endnu. Tilføj den med Valg i Mapping.
+Play.strings::SKETCH_SMOOTH_STROKES	Udglat
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Dette erstatter den aktuelle mapping.
+Play.strings::TV_SCANNER_CONNECTING	Opretter forbindelse…
+Play.strings::PLAY_SCENES_INFO_TITLE	Scener
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Ingen gemte mappings
+Play.strings::SKETCH_RENAME_TITLE	Omdøb skitse
+Play.strings::PLAY_REPLACE_VISUAL	Erstat visualisering
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Indtast IP-adressen, der vises under “Manual Connection” i tv-appen.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Styrer projektorens liverendering. Højere indstillinger kan bruge mere strøm.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Udglat
+Play.strings::PLAY_BALL_DROP_RESET	Nulstil
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Tegn
+Play.strings::PLAY_PRESET_UPDATE	Opdatér forudindstilling
+Play.strings::TV_CONNECT_WITH_CABLE	Forbind med et kabel i stedet
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Env. %1$d
+Play.strings::PARAM_INFO_SET_UP	Opsæt sporing
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Forskydning
+Play.strings::PLAY_PLAYBACK_LOOP	Gentag
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Editor
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Primær udtoning
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Ingen
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Skjult bag en anden visualisering — tryk for at flytte frem
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Tegning %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Balanceret
+Play.strings::PLAY_HIDE_VISUAL	Skjul visualisering
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Gendan alle forudindstillinger
+Play.strings::TV_CAST_SEARCHING_DETAIL	Sørg for, at projektoren viser fanen “Live Cast” og er på samme Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Kamera ikke tilgængeligt
+Play.strings::FX_NAME_BLUR	Sløring
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Upload billede
+Play.strings::PLAY_ADD_SHAPES_HINT	Tilføj figurer
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Gem mapping
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Styr afspilning, genstart og rotation samlet.
+Play.strings::SHADER_PARAM_BLUR	Sløring
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — tiden er udløbet
+Play.strings::TV_PAIR_PIN_MESSAGE	Indtast den firecifrede PIN-kode, der vises på tv'et.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	»Send til tv« virker via Wi-Fi med appen Lazy Lighting Link på en projektor med Android TV eller Google TV. Du kan også trykke på »Hent«, kopiere videoen til et USB-drev og afspille den direkte fra projektoren.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	den aktuelle projektor
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Analyserer musik...
+Play.strings::PLAY_TIMELINE_SPLIT	Opdel
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Gratis
+Play.strings::PLAY_VIDEO_MUTE	Slå lyd fra
+Play.strings::PARAM_MIDI_CC_PROMPT	Indtast et CC-nummer fra 0 til 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Tag fotoet, juster det, og tegn animationsbilleder ovenpå.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 figur
+Play.strings::SKETCH_BRUSH_MARKER	Tus
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Livevideoindgang
+Play.strings::PLAY_SHOW_PROJECT_NAME	Vis projektnavn
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Udseende
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Ryd
+Play.strings::SKETCH_DELETE_TITLE	Slet denne skitse?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	LIVEVIDEO
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Vælg et navn
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Tidslinje
+Play.strings::PARAM_INFO_HAND_BODY	Styr parameteren med hånden via kameraet: X og Y følger håndens position, Rotation dens vinkel og Afstand hvor tæt den er på. Slå først sporing til i menuen Lydreaktiv.
+Play.strings::PLAY_TIMELINE_FLATTEN	Udjævn
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Skjul bjælker ved rulning
+Play.strings::FX_NAME_COLOR_CYCLE	Farvecyklus
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Beskæringen sker først, og derefter lægges effekterne kun på den beskårne del, så effekten holder sig inden for beskæringen.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Flowhastighed
+Play.strings::PLAY_SCENES_INFO_WATCH	Se vejledning
+Play.strings::PLAY_VIDEO_SCOPE	Omfang
+Play.strings::TV_PAIR_BUSY	Tv’et er optaget. Gå tilbage til “Home” eller “Live Cast” på tv’et, og prøv igen.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Aktuel BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Miniaturer i minikort
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Skjul visualliste
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Gemt i Fotos
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Visualiseringen fylder fladen, mens de valgte figurer skæres ud og forbliver mørke.
+Play.strings::SHADER_PARAM_TILES	Antal fliser
+Play.strings::PLAY_EXPORT_FINISHING	Færdiggør video…
+Play.strings::TV_OPEN_AIRPLAY	Åbn AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Kunne ikke optage billedet fra tidslinjen.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Nye lag vises til venstre eller øverst på listerne i stedet for til sidst.
+Play.strings::PLAY_SAVE_SAVE_COPY	Gem som kopi
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 parameter
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Tilgængelige tv-apps
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Forudindstilling %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Kunne ikke få forbindelse til tv'et. Hold tv-appen åben, slut begge enheder til det samme Wi-Fi, og tillad adgang til lokalt netværk for Lazy Lighting i Indstillinger. Gæste-Wi-Fi eller en VPN kan blokere forbindelsen.
+Play.strings::TV_SCANNER_INSTRUCTION	Scan QR-koden på dit tv
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Penpensel
+Play.strings::TV_AIRPLAY_TITLE	Forbind med AirPlay
+Play.strings::PLAY_ENABLE	Aktivér
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Båndpensel
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Kombinér
+Play.strings::PLAY_UNHIDE	Vis
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Sort-hvid
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Overskriv din gemte “%@”?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Tuspensel
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Find knappen Dubler skærm
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Manuel forbindelse
+Play.strings::TV_SWITCH_TO_PLAYBACK	Skift til afspilning
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d s
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	En video kunne ikke hentes. Tjek din forbindelse.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Kunne ikke oprette PNG-billede
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	“%@” findes allerede
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Refleksstyrke
+Play.strings::SKETCH_CAPTURE_INTRO	Tag et foto af din projektion, og animér direkte ovenpå.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Næste visualisering
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Fjerner alle gemte forudindstillinger for denne visualisering og vender tilbage til Forudindstilling A.
+Play.strings::PLAY_SHOW_FPS	Vis FPS
+Play.strings::PLAY_VISUALS	Visualiseringer
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Tag fotoet så tæt på projektoren som muligt.
+Play.strings::PLAY_ADD_FX	Tilføj effekt
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Kunne ikke gemme
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Effekter
+Play.strings::SKETCH_BRUSH_GLOW	Glød
+Play.strings::PLAY_MASK	Maske
+Play.strings::TV_SEARCHING	Søger efter Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Render dine scener til en video
+Play.strings::PLAY_VIDEO_VOLUME	Lydstyrke
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Videoeksporten kunne ikke starte.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Skubbestyrke
+Play.strings::SKETCH_PROJECTOR_PHOTO	Foto på projektor
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Fremad
+Play.strings::SKETCH_ERASER_SIZE	Viskelæderstørrelse
+Play.strings::PLAY_PERFORMANCE_EMPTY	Tilføj en visualisering for at styre den
+Play.strings::PLAY_DELETE_FAILED	Kunne ikke slette
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Forrige visualisering
+Play.strings::PLAY_ADD_TO_TIMELINE	Føj til tidslinje
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Få hele det oplyste område med i fotoområdet.
+Play.strings::PARAM_OUTPUT_RANGE	Outputområde
+Play.strings::PLAY_MASK_APPLIED	Maske anvendt
+Play.strings::PLAY_FIRST_VISUAL_BODY	Visualiseringer afspilles i dine mappede former. Start med en shader, video eller et billede.
+Play.strings::TV_CAST_PROFILE_LIVE	Live
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projektor ikke tilsluttet
+Play.strings::PLAY_REORDER	Skift rækkefølge
+Play.strings::PLAY_VIDEO_UNMUTE	Slå lyd til
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Fyldpensel
+Play.strings::SKETCH_CLOSE_MESSAGE	Dit værk lukkes og føjes ikke til showet. Tryk på OK, hvis du vil gemme det først.
+Play.strings::PLAY_CROP_ASPECT	Format
+Play.strings::PLAY_SELECT_INPUT	Vælg visualisering
+Play.strings::PLAY_PLAYBACK_PING_PONG	Frem og tilbage
+Play.strings::FX_NAME_TILE	Fliser
+Play.strings::PLAY_SAVE_NEXT	Næste
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Farvecyklus
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Parametre: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	Tv’et afviste upload (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Din nuværende visualisering afspilles stadig. Prøv at vælge den næste visualisering igen.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Enkel eksport
+Play.strings::SKETCH_DRAFT_SAVED	Kladde gemt
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Ingen adgang til Fotos: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Fotoet kunne ikke indlæses. Dit tidligere billede blev bevaret.
+Play.strings::PLAY_FILL	Baggrund
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Spredning
+Play.strings::TV_UPLOAD_NO_RESPONSE	Tv’et svarede ikke.
+Play.strings::SKETCH_BRUSH_PEN	Pen
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 visualisering
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Videoeksporten mislykkedes.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Projektoren er registreret til %@, så output på %@ er ikke tilgængeligt.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Indlæs “%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Lydreaktion
+Play.strings::PLAY_SEND_TO_FRONT	Flyt forrest
+Play.strings::TV_PLAYBACK_SENT	Sendt til tv
+Play.strings::PLAY_VIDEO_ROTATE	Rotér 90°
+Play.strings::PLAY_TROUBLESHOOT	Fejlfinding
+Play.strings::PLAY_BALL_DROP_IMAGE	Billede
+Play.strings::SKETCH_ANIMATION_STYLE	Animationsstil
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Ved maskering med en overlappende figur ses visualiseringen kun i fællesområdet.
+Play.strings::PLAY_VIDEO_AUDIO	Lyd
+Play.strings::SKETCH_ANIMATIONS_BODY	Lav animationer billede for billede og projicér dem i løkke. Brug Figurer til at tegne inden for eller uden for dine mappede former.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Effekterne lægges først på hele visualet, og derefter skærer beskæringen din del ud, så effekten kan blive skåret af ved beskæringens kanter.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projektor tilsluttet
+Play.strings::PLAY_TIMELINE	Tidslinje
+Play.strings::SKETCH_ALIGN	Justér
+Play.strings::PLAY_VIDEO_PLAYBACK	Afspilning
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Skub ned fra øverste højre hjørne
+Play.strings::TV_MANUAL_ENTER_CODE	Indtast IP-adresse
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Klar til at rendere %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Ingen visuals fundet
+Play.strings::PLAY_SCENES_TITLE	Scener
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Prøv igen fra eksportskærmen.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Tilknyt nye visualiseringer automatisk
+Play.strings::About Effects	Om effekter
+Play.strings::PARAM_ASSIGNED_BADGE	Tilknyttet
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simulation
+Play.strings::PLAY_ADD_SCENE	Tilføj scene
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Glødepensel
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f s
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Søg i visuals
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Flyt afspilningsmarkøren længere fra segmentets kant.
+Play.strings::PLAY_TUT_SCENES_HERE	Find dine scener her
+Play.strings::FX_NAME_INVERT	Invertering
+Play.strings::PLAY_MASK_INFO_TITLE	Masker og udskæringer
+Play.strings::PLAY_SEND_FORWARD	Flyt fremad
+Play.strings::SKETCH_ANIMATIONS_TITLE	Tegneanimationer
+Play.strings::SKETCH_ERROR_TITLE	Skitsefejl
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ klar
+Play.strings::PLAY_BALL_DROP_SPACE	Rummet
+Play.strings::PLAY_INPUT_CROP_LOCATION	Placering af inputbeskæring
+Play.strings::SKETCH_BRUSH_RIBBON	Bånd
+Play.strings::TV_LAZY_LINK_BODY	Åbn appen Lazy Lighting TV på projektoren eller tv’et, og vælg det på listen nedenfor. Begge enheder skal være på samme Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	For mange forsøg på parring. Vent et øjeblik, og prøv igen.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Du kan åbne det igen fra skitsekameraet; det starter ved justering.
+Play.strings::PLAY_EXPORT_TIMELINE	Eksportér tidslinje
+Play.strings::TV_LAZY_LINK_SUBTITLE	Hent appen på din projektor med Android TV eller Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Flyt bagud
+Settings.strings::SETTINGS_REMOTE_VIDEO	Brug som fjernvideo
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Cache ryddet
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Besked
+Settings.strings::SETTINGS_GUIDE	Vejledning
+Settings.strings::DOWNLOAD_VISUALS_ALL	Hent alle
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Størrelserne er omtrentlige videofilstørrelser. Hentede loops forbliver tilgængelige, mens appen er åben; iOS kan fjerne dem senere, hvis der bliver lidt lagerplads.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	Visualiseringer: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Hentningen er stoppet. Færdige visualiseringer er klar til brug.
+Settings.strings::SETTINGS_FAQ	Ofte stillede spørgsmål
+Settings.strings::SETTINGS_VERSION_FORMAT	Version %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Lys
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Skal hentes
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Send feedback
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Abonnerer på Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Disse videoer bliver hentet igen, næste gang du bruger dem.
+Settings.strings::DOWNLOAD_VISUALS	Hent visualiseringer
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Abonnerer på Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Videocache
+Settings.strings::SETTINGS_CONTACT_US	Kontakt os
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	Skal hentes: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	App-sprog
+Settings.strings::SETTINGS_APPEARANCE	Udseende
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Visualiseringer, der ikke kunne hentes: %d. Tryk på en kategori for at prøve igen.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Henter visualiseringer…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Alle valgte visualiseringer er hentet.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Hentet
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Shader-, tegne- og dybdevisualiseringer er allerede inkluderet. Hent videoloops efter kategori, eller hent dem alle.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	E-mail (valgfri)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Gendan køb
+Settings.strings::SETTINGS_TITLE	Indstillinger
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Downloadede VJ-loops bliver slettet. Gemte projekter og importerede videoer bliver ikke påvirket.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Slet downloadede videoer?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Mørk
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Beregner…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Vil du hellere betale månedligt?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Denne visualisering kræver Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Gratis i 7 dage
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	Få 7 dage gratis. Der trækkes intet, før prøveperioden er slut.
+Subscription.strings::SPECIAL_OFFER_TITLE	Lås op for 30 dage med Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Om 7 dage
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Lås alle visualiseringer op
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Start min gratis uge
+Subscription.strings::SETUP_OFFER_START	Start mine 30 gratis dage
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Fjern vandmærke
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Derefter %@ om året. Kan opsiges når som helst.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Om 5 dage
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Din prøveperiode slutter om 2 dage.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Fortsæt
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Intet vandmærke · Ubegrænsede projekter · Alle visualiseringer
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Tryk for at abonnere
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Engangskøb
+Subscription.strings::SUBSCRIPTION_YEAR	År
+Subscription.strings::SPECIAL_OFFER_CTA	Start mine 30 gratis dage
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Få Lazy Lighting Pro for %@ i stedet. Kan opsiges når som helst.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Videoeksport kræver Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Gratis prøveperiode
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Du opkræves %@ hvert år, indtil du opsiger.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Månedlig betaling, kan opsiges når som helst
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Abonner nu
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	Først 7 dage gratis, derefter %1$@ (%2$@/måned)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 dage gratis
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	Først 7 dage gratis, derefter %@/måned
+Subscription.strings::SURVEY_REVIEW_01	Denne app fungerer så godt. Effekterne gør straks enhver overflade til en legeplads for fantasien.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Lydreaktivitet
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Få hele appen, gem projekter, og fjern vandmærket
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Smarte former kræver Pro
+Subscription.strings::SURVEY_REVIEW_02	Appen er sjov og intuitiv, især hvis du lige er begyndt med projection mapping. Kan varmt anbefales!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Fjern vandmærket, gem dit projekt, og få alle Pro-funktioner.
+Subscription.strings::SETUP_OFFER_BODY	Start med 30 gratis dage, og få premiumvisualiseringer, Pro-værktøjer og ubegrænsede kreative sessioner.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Giver adgang til hele appen
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Bedste pris
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Gennemsigtige billeder kræver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Lydreaktivitet kræver Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Alle visuals, egne mappings, gem og eksport. Intet vandmærke.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Prøv i 7 dage
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Køb
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Lås op for livstidsadgang
+Subscription.strings::SURVEY_REVIEW_03	Jeg bruger den til at lave lysdekorationer i stuen til højtider. Den er sjov og nem at sætte op. Mine børn og jeg hygger os virkelig med den!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Se abonnementer
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Abonner
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Gem dit projekt
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Gratis
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Opret egne mappings
+Subscription.strings::SPECIAL_OFFER_DECLINE	Nej tak
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	Efter 7 dages gratis prøveperiode betaler du %@ om måneden, medmindre du opsiger.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Livekamera kræver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Fjernelse af vandmærke kræver Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Opgrader til Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Denne skabelon er en Pro-funktion
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Prøv gratis
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Gør enhver overflade til et show
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Prøv for %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Træk hvert hjørne over på terningen · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Få alle Pro-funktioner
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	Efter 7 dages gratis prøveperiode betaler du %@ om året, medmindre du opsiger.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/år
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Gem mappings
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Lås op for Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Spar %lld %%
+Subscription.strings::SURVEY_REVIEW_04	Uanset om du er DJ eller bare vil eksperimentere med en projektor og din iPad derhjemme, er dette appen for dig!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/måned
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Vælg månedlig
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Opret mappings
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Engangs
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 dage gratis
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Map terningen for at låse op for dit særtilbud
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Betal %@ én gang, og få adgang for altid.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modulation kræver Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Vi minder dig om, at din prøveperiode snart slutter.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Spar 48 %
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Opsig når som helst, inden prøveperioden slutter
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Billedimport kræver Pro
+Subscription.strings::SURVEY_REVIEW_05	Jeg har ledt efter en nem måde at lave projection mapping på. At kunne gøre det fra min iPad og sende det til projektoren med AirPlay er fantastisk!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	De første 7 dage gratis
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Få Lazy Lighting Pro i dag
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Upload videoer og billeder
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Nej tak
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Opsig når som helst.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Projektoroutput
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Start din gratis prøveperiode
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Lås op for Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Indbyggede visualiseringer
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	De første 7 dage gratis, derefter %@. Kan opsiges når som helst.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Fjern vandmærker
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Jeg elsker, at jeg kan skabe flotte effekter på farten med min bærbare projektor og iPad!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Ugentligt
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Opsig når som helst i dine App Store-indstillinger.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Få Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/måned
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Årligt
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Livevideoindgang kræver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Mappingbaggrund kræver Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Pro-funktioner valgt til dig
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Billedformer kræver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Denne effekt kræver Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Gem og indlæs projekter med Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Du opkræves %@ hver måned, indtil du opsiger.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Betalingen starter. Du kan opsige når som helst inden da.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Mappet!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Gem og eksporter
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Vælg dit abonnement
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Eksporter projekt
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Livevideoindgang
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Ubegrænsede projekter kræver Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Videoimport kræver Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Start gratis prøveperiode
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Brug denne skabelon med fuld adgang til appen
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Se alle abonnementer
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Derefter %@ om måneden. Kan opsiges når som helst.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Livstid
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Derefter %@ om måneden. Kan opsiges når som helst.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Vi minder dig om det 2 dage før prøveperioden slutter
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Start min gratis uge
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Engangstilbud
+Subscription.strings::SUBSCRIPTION_LETS_GO	Kom i gang
+Subscription.strings::SETUP_OFFER_SKIP	Spring tilbuddet over
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Fjern vandmærke
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Månedligt
+Subscription.strings::SUBSCRIPTION_MONTH	Måned
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Årlig betaling, kun %@/måned
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	I dag
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Gør enhver overflade til et kreativt lærred.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Vejledninger
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Øvet
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Det vises på din projektor lige nu.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Jeg har prøvet det lidt. Jeg kan kun det grundlæggende.
+Survey.strings::SURVEY_TARGET_HOUSE	Facaden på mit hus
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Du kan begynde at skabe med det samme.
+Survey.strings::SURVEY_WISH_LOOKING	Jeg kigger bare
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Tilføj en projektor, når du er klar
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Videoeksport
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Mappingbaggrund
+Survey.strings::SURVEY_BEFORE_LABEL	Før
+Survey.strings::SURVEY_TIME_TITLE	De fleste laver deres første mapping på under 3 minutter
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Jeg vil bare prøve det
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Færdige projekter
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Slut dig til over %@ personer, der bruger Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Gem lige så mange projekter, du vil
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Du kan springe dette trin over
+Survey.strings::SURVEY_WISH_MUSIC	Visuals synkroniseret med musik
+Survey.strings::SURVEY_TASTE_NEON	Neonlys
+Survey.strings::SURVEY_FAVORITES_TITLE	Vælg de mappings, du kan lide
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Projicer et livebillede fra kameraet
+Survey.strings::SURVEY_TASTE_OPTICAL	Sort-hvid illusion
+Survey.strings::SURVEY_WISH_PROJECTS	Flere projekter
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Det er min første gang med projektionsmapping.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Ting derhjemme
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Ved ikke endnu
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Optag dit show som video, du kan dele
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Udendørs projektioner
+Survey.strings::SURVEY_GENDER_MALE	Mand
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Intet vandmærke
+Survey.strings::SURVEY_USE_CASE_HOME	Pynt til hjemmet og højtider
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Henvisningskode
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Ja, jeg kan se det
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Start med designs til huse, gaver og meget mere
+Survey.strings::SURVEY_PROJECTOR_TITLE	Har du en projektor?
+Survey.strings::SURVEY_TIME_BODY	Ingen erfaring nødvendig.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Kan du ikke se det på projektoren?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Ekspert
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Alle animerede visualiseringer og videoloops
+Survey.strings::SURVEY_WISH_HOLIDAY	Visuals med højtidstema
+Survey.strings::SURVEY_PICKS_BODY	Pro-værktøjer, der passer til, hvordan du vil bruge Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Helt fint, hvis ikke – du kan starte direkte på din iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	Vis det på et tv med AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Det er helt okay! Vi kan sætte den op senere.
+Survey.strings::SURVEY_TARGET_WALL	En væg eller et rum
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Træk i en forms hjørner, så den passer til ethvert objekt
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Livekamera
+Survey.strings::SURVEY_CORNER_CANT_SEE	Jeg kan ikke se det på projektoren
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Se på din enhed for at fortsætte
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Fællesskab
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Hvilket indhold interesserer dig?
+Survey.strings::SURVEY_REFERRAL_TITLE	Hvor hørte du om os?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Ingen erfaring
+Survey.strings::SURVEY_REFERRAL_OTHER	Andet
+Survey.strings::SURVEY_PICKS_TITLE	Udvalgt til dig
+Survey.strings::SURVEY_WISHES_TITLE	Super!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Tilføj glød, farve og bevægelse til enhver visualisering
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Venner eller familie
+Survey.strings::SURVEY_PICKS_BASED_ON	Til:
+Survey.strings::SURVEY_GENDER_TITLE	Hvad er dit køn?
+Survey.strings::SURVEY_TARGET_OBJECT	En genstand, fx en kasse eller en statue
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Intet vandmærke
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Begynder
+Survey.strings::SURVEY_TASTE_ORGANIC	Blødt og organisk
+Survey.strings::SURVEY_PHONE_BODY	Alt fungerer først her på skærmen.
+Survey.strings::SURVEY_CONTENT_GEAR	Anbefalet udstyr
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Tilslut en projektor, når du er klar
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Vi hjælper dig med at tilslutte den på et øjeblik
+Survey.strings::SURVEY_CORNER_DONE	Perfekt! Det er projektionsmapping.
+Survey.strings::SURVEY_TASTE_PATTERN	Farverige former
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Intet problem!
+Survey.strings::SURVEY_ANALYZING_TITLE	Tilpasser din oplevelse
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Ja, også den, der ligger bagerst i skabet.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Ubegrænsede projekter
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Send
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Kvinde
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Visualiseringer, der pulserer og bevæger sig til din musik
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI-styring
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Lydreaktivitet
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Forvandl ethvert rum til et lysshow med Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Hvor gammel er du?
+Survey.strings::SURVEY_CORNER_BODY	Hold øje med projektoren, mens du trækker.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Se alle visuals og lav komplette mappings med kun din telefon
+Survey.strings::SURVEY_FEATURES_TITLE	Forvandl alt til et lysshow
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Bedømt %@ i App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Livestreams på sociale medier
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Jeg er allerede professionel inden for projektionsmapping.
+Survey.strings::SURVEY_PROJECTOR_NO	Ikke endnu
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Det hjælper os med at udvikle funktioner til kommende opdateringer.
+Survey.strings::SURVEY_USE_CASE_PARTY	Jeg holder fest
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Hvad vil du projicere på?
+Survey.strings::SURVEY_VISUALS_BODY	Noget til enhver væg, ting og årstid.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Hvor meget erfaring har du med projektionsmapping?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Se alle visuals og lav komplette mappings med kun din iPad
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Fyld den med animerede visuals, videoer eller dine egne fotos
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Hvilken visualisering kan du bedst lide?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Musikoptrædener med VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Smarte former
+Survey.strings::SURVEY_AGE_UNDER_18	Under 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Analyserer dine svar
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Nej, jeg kan ikke se det
+Survey.strings::SURVEY_TARGET_TITLE	Hvad vil du lyse op først?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Begynd at skabe på din telefon nu
+Survey.strings::SURVEY_VISUALS_TITLE	Vælg mellem 100+ visualiseringer, eller lav dine egne
+Survey.strings::SURVEY_PHONE_TITLE	Ingen projektor endnu? Start på din telefon
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting projicerer lys præcist på rigtige ting – fra en gaveæske til hele dit hus.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Kom i gang nu, og tilslut din projektor senere
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Jeg har lavet rigtige projekter, men lærer stadig.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Du kan bruge enhver projektor
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Matcher visuals til dit rum
+Survey.strings::SURVEY_GENDER_OTHER	Andet
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Design og forhåndsvis dit mapping lige her
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Indtast henvisningskode\n(valgfrit)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Alle effekter
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Kan du se Lazy Lighting-logoet på din projektor?
+Survey.strings::SURVEY_WISHES_BODY	Hvilke funktioner vil du gerne bruge?
+Survey.strings::SURVEY_CORNER_TITLE	Træk i hjørnet, så det fylder hele projektorbilledet
+Survey.strings::SURVEY_AFTER_LABEL	Efter
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Bruge mine egne billeder og videoer
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Rent billede på din projektor
+Survey.strings::SURVEY_FAVORITES_BODY	Det hjælper os med at tilpasse din oplevelse.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Styr dit show live fra en MIDI-controller
+Survey.strings::SURVEY_PROJECTOR_YES	Ja, jeg har en
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Få den til at bevæge sig til din musik
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Færdige skabeloner
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Alle visualiseringer
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Udvælger idéer til dig
+Survey.strings::SURVEY_PROJECTOR_BODY	Helt fint, hvis ikke – du kan starte direkte på din telefon.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Planlæg din mapping oven på et foto af dit rum
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Professionelle installationer
+Survey.strings::SURVEY_USE_CASE_SHOWS	Shows, events og installationer
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Tag et foto, og klip din genstand ud som en form
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generator
+UI.strings::General	Generelt
+UI.strings::Static	Statisk
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Krydsskravering
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Finder objekter…
+UI.strings::Listening for MIDI	Venter på MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Mosaikskår
+UI.strings::Fill Color	Fyldfarve
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Prismeglas
+UI.strings::Color Drift	Farvedrift
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	En spektral scanning oplyser skarpe dybdekonturer.
+UI.strings::Settings	Indstillinger
+UI.strings::Smooth Squiggle Contours	Bløde bølgekonturer
+UI.strings::Neon Grid	Neongitter
+UI.strings::Time to fall back to zero.	Tid det tager at falde tilbage til nul.
+UI.strings::Reveal	Afsløring
+UI.strings::Abstract Crystal Soup	Abstrakt krystalsuppe
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Vælg shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Du kan ændre det senere.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Afspiller hele formen ved hver trigger, uanset hvor kort slaget er.
+UI.strings::Done	OK
+UI.strings::Accent Color	Accentfarve
+UI.strings::Abstract Liquid Wire	Abstrakt flydende tråd
+UI.strings::Fill	Fyld
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Slet
+UI.strings::Adjust bands until the meter follows the music	Juster båndene, indtil måleren følger musikken
+UI.strings::Next	Næste
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Glaslagspuls
+UI.strings::Timing	Timing
+UI.strings::Audio reactive	Lydreaktiv
+UI.strings::UI_UNDO	Fortryd
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Tonefejning
+UI.strings::Border and Pin Color	Kant- og hjørnepunktsfarve
+UI.strings::Corner	Hjørne
+UI.strings::Soft Blob	Blød klump
+UI.strings::Gift Ribbon	Gavebånd
+UI.strings::Line Drop	Faldende linjer
+UI.strings::DEPTH_CUTOUT_TITLE	Tjek fritlægningen
+UI.strings::Pom Bow	Pomponsløjfe
+UI.strings::Sketch	Tegning
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Forgrenede lyn knitrer langs konturerne.
+UI.strings::DEPTH_FINISHING	Klargør din form…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Afspiller en form på denne parameter, hver gang den udløses — af et slag i musikken eller en MIDI-node.
+UI.strings::Draw frame-by-frame animations for your projection.	Tegn animationer frame for frame til din projektion.
+UI.strings::Center	Midte
+UI.strings::Signal Square Tunnel	Kvadratisk signaltunnel
+UI.strings::Fader (pitch bend)	Fader (pitchbend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Lysende strømme flyder langs skråningerne på dybdefladen.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	En roterende stråle afslører afstandsringe og ekkoer formet af dybden.
+UI.strings::Play music in the room	Afspil musik i rummet
+UI.strings::Gift Bow	Gavesløjfe
+UI.strings::Adjustment	Justering
+UI.strings::Last Control	Seneste kontrol
+UI.strings::Looking for 4 tags	Søger efter 4 markører
+UI.strings::Show visuals in mapping	Vis visuals under mapping
+UI.strings::Autosave and Return Home	Gem automatisk og gå til startsiden
+UI.strings::Telephoto	Telekamera
+UI.strings::BuiltInUltraWideCamera	Ultravidvinkelkamera
+UI.strings::Prismatic Reef	Prismatisk rev
+UI.strings::Hand Control	Gestusstyring
+UI.strings::Assign to Buttons	Tilknyt til knapper
+UI.strings::Amoeba Walk	Vandrende amøbe
+UI.strings::Gain	Forstærkning
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Ingen visuals endnu
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Glasmosaik
+UI.strings::DEPTH_RETAKE	Tag nyt foto
+UI.strings::Wired MIDI	Kablet MIDI
+UI.strings::4 tags locked	4 markører låst
+UI.strings::Save Draft	Gem kladde
+UI.strings::Color Spread	Farvespredning
+UI.strings::Terms of Use	Brugsvilkår
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Modsatrettede scanninger støder sammen hen over dybdekonturerne.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Stjernebilleder
+UI.strings::Primary Color	Primær farve
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Digital regn
+UI.strings::Eyes	Øjne
+UI.strings::Grid Sections	Gitterfelter
+UI.strings::Blob Jello	Geléklump
+UI.strings::Pixel Kaleido Burst	Pixelkalejdoskop i udbrud
+UI.strings::Preparing camera	Klargør kamera
+UI.strings::Remove	Fjern
+UI.strings::This resets the colors and pattern on this page to their defaults.	Dette gendanner standardfarverne og standardmønsteret på denne side.
+UI.strings::Unassigned	Ikke tildelt
+UI.strings::Camera	Kamera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Ekkopuls
+UI.strings::UI_REDO	Gentag
+UI.strings::Neon Ember	Neongløder
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Lad lyset følge live lyd, mikrofon, linjeindgang eller systemoutput.
+UI.strings::Full	Fuld opløsning
+UI.strings::Restore to Defaults	Gendan standarder
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Rediger
+UI.strings::0.5x Ultra Wide	Ultravidvinkel 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Fortryd
+UI.strings::Color	Farve
+UI.strings::Skip	Spring over
+UI.strings::1x Wide	Vidvinkel 1×
+UI.strings::Oil Swirl	Oliehvirvel
+UI.strings::Configure Audio	Konfigurer lyd
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Parallaksevævspuls
+UI.strings::Pick an input source. You can change this any time in Settings.	Vælg en inputkilde. Du kan altid ændre den i Indstillinger.
+UI.strings::Adjust Bass, Mid, and Treble bands	Juster bas, mellemtone og diskant
+UI.strings::Unused	Ubrugt
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Krusninger breder sig fra hver kontur og bøjer farverne som vand.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Tryk på en genstand for at beholde eller fjerne den.
+UI.strings::Bubbles	Bobler
+UI.strings::Connections	Forbindelser
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Neonskilt
+UI.strings::Please try again.	Prøv igen.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Virker kun med Fotolinjer-former.
+UI.strings::Style	Stil
+UI.strings::Device	Enhed
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Følger slaget: holder, mens lyden er over linjen, og falder derefter.
+UI.strings::Pad or key	Pad eller tangent
+UI.strings::Receive wireless video from another device.	Modtag trådløs video fra en anden enhed.
+UI.strings::Add Background Image	Tilføj baggrundsbillede
+UI.strings::No controllable input selected	Ingen styrbar indgang valgt
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Regnbue
+UI.strings::Enable Mask Mode	Slå masketilstand til
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Flængede, farveskiftende dybdelinjer kravler hen over formen.
+UI.strings::Grid Line Color	Gitterlinjefarve
+UI.strings::Shape	Form
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Penselstørrelse
+UI.strings::Front Camera	Frontkamera
+UI.strings::How will you drive the show?	Hvordan vil du styre showet?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Vælg den lydkilde, der skal analyseres til live lydreaktive effekter.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Regnbuefarvede dybdelinjer bevæger sig og pulserer i takt.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Varmt hamret metal under langsomt rullende lys.
+UI.strings::PHOTO_DEPTH_LOADING	Indlæser foto…
+UI.strings::Switch Scene (Backward)	Skift scene (tilbage)
+UI.strings::Connected: %@	Tilsluttet: %@
+UI.strings::Abstract Ink Vortex	Abstrakt blækhvirvel
+UI.strings::UI_IMPORT_FROM_PHOTOS	Importér fra Fotos
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Regnbueglas med lysbrydning og bevægelige højlys på overfladen.
+UI.strings::Recommended	Anbefalet
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Et bevægeligt lys afslører højden gennem højlys og slagskygger.
+UI.strings::Filled	Udfyldt
+UI.strings::Text	Tekst
+UI.strings::Live VJ	Live-VJ
+UI.strings::Overlay Accent	Overlapsaccent
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Glødende ruder i ædelstensfarver bøjer sig efter motivets dybde.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Farveskellet fejer igen og igen gennem dybden i samme retning.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Juster
+UI.strings::Controls the local mapping editor shape design.	Styrer figurernes udseende i enhedens mappingeditor.
+UI.strings::DEPTH_CROP_GUIDE	Træk i hjørnerne for at ændre størrelsen, eller træk indeni for at flytte. »Rektangel« holder kanterne lige; »Fri« flytter hvert hjørne for sig.
+UI.strings::Pie Shape	Cirkeludsnit
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Giv adgang til kameraet i Indstillinger for at bruge hånd- og ansigtssporing.
+UI.strings::Timeline	Tidslinje
+UI.strings::Squiggle Contours	Bølgekonturer
+UI.strings::Interference	Interferens
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Krystalfacetter
+UI.strings::DEPTH_DETECTION_SUBTITLE	Gør et foto til en form med dybdefølsomme visualiseringer.
+UI.strings::Monthly	Månedligt
+UI.strings::No HomeKit light bulbs found.	Ingen HomeKit-pærer fundet.
+UI.strings::External	Ekstern
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Forgrenede lyn følger relieffet med en blød efterglød.
+UI.strings::Sine Warp Thing	Sinusforvrængning
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Abstrakt plasmatåge
+UI.strings::Any	Alle
+UI.strings::Brush Cycle	Penselcyklus
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Punktskypuls
+UI.strings::Vhs Tape Contour	VHS-båndkonturer
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	En kold scanning i modsat retning afslører fine dybdetrin.
+UI.strings::Abstract Pulse Veins	Abstrakte pulsårer
+UI.strings::Listening for Note	Venter på node
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Kløftpuls i loop
+UI.strings::No device connected	Ingen enhed tilsluttet
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Følger tangenten: holder, mens den er trykket ned, og falder, når den slippes.
+UI.strings::Recent	Seneste
+UI.strings::Get notified	Få notifikationer
+UI.strings::Play All Visuals	Afspil alle visualiseringer
+UI.strings::Play Once	Afspil én gang
+UI.strings::Restore Purchases	Gendan køb
+UI.strings::Synthwave Chrome Road	Synthwave-kromvej
+UI.strings::Delete	Slet
+UI.strings::Tags locked. Capturing...	Markører låst. Optager…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Billedet brydes op i drivende glasmosaikbrikker.
+UI.strings::PULSE_VISUALS	Puls
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Tag eller vælg et foto. Vi fjerner baggrunden og beregner dybden på din enhed.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Indstillinger for Lydsynkronisering gælder for alle visualiseringer i projektet.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Kalejdoskop 2
+UI.strings::Chrome Weave	Kromvævning
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Kantflammer
+UI.strings::Psychedelic Velvet Star	Psykedelisk fløjlsstjerne
+UI.strings::DEPTH_CROP_RESET	Nulstil beskæring
+UI.strings::Get Started	Kom i gang
+UI.strings::Sky	Himmelblå
+UI.strings::Bend ch %d	Bend kan. %d
+UI.strings::Would you like push notifications?	Vil du have pushnotifikationer?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Skråningsstrømpuls
+UI.strings::Mapping Design	Mappingdesign
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Stil et spørgsmål, eller fortæl os, hvordan vi kan forbedre Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Åbn Indstil lyd og MIDI på din Mac
+UI.strings::DEPTH_REVIEW_GUIDE	Lysere er tættere på. Næste tilføjer formen på dens plads i fotoet; flyt og forvræng den, så den passer.
+UI.strings::Smart Bulb	Smartpære
+UI.strings::Template Image Opacity	Skabelonbilledets opacitet
+UI.strings::Draw	Tegn
+UI.strings::Bank Controls	Bankkontroller
+UI.strings::Ambient Glow	Omgivelsesglød
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Højdekurver tegnet af lys og skygge glider hen over billedet.
+UI.strings::BuiltInTrueDepthCamera	TrueDepth-kamera
+UI.strings::Use the built-in camera or add an external feed.	Brug det indbyggede kamera, eller tilføj en ekstern videokilde.
+UI.strings::Laser Lattice	Lasergitter
+UI.strings::Brush Speed	Penselhastighed
+UI.strings::Face Tracking adds eye circle controls here.	Ansigtssporing tilføjer indstillinger for øjencirkler her.
+UI.strings::Onion Skin Frames	Referenceframes
+UI.strings::Large-scale mapping	Mapping i stor skala
+UI.strings::Accent	Accentfarve
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Bløde perlemorsfarver skinner hen over overfladens konturer.
+UI.strings::PHOTO_LINES_SUBTITLE	Gør et maleri eller foto til en form med visuals, der følger dets linjer.
+UI.strings::Clear	Ryd
+UI.strings::Window	Vindue
+UI.strings::Free	Frit tempo
+UI.strings::DEPTH_USE_PHOTO	Brug foto
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Vælg »Livevideoindgang« på hovedenheden og derefter »Søg efter fjernvideo«.
+UI.strings::Ready	Klar
+UI.strings::BEST SIGNAL	Bedste signal
+UI.strings::Privacy Policy	Anonymitetspolitik
+UI.strings::Psychedelic	Psykedelisk
+UI.strings::Saved	Gemt
+UI.strings::Not assigned	Ikke tilknyttet
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Dybdeplader ånder og lyser op i en kaskade.
+UI.strings::Info	Info
+UI.strings::Stop Cast	Stop casting
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Spiralformede dybdelinjer roterer hen over overfladen.
+UI.strings::Sketch Animation	Tegnet animation
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Lyskometer suser langs hver linje i fotoet.
+UI.strings::Speed	Hastighed
+UI.strings::Special Offer	Særtilbud
+UI.strings::React to your mapped shapes	Reagerer på dine mappede figurer
+UI.strings::Fade	Udtoning
+UI.strings::Looking for body	Søger efter en krop
+UI.strings::Neon Ribbons	Neonbånd
+UI.strings::No saved sketches yet.	Ingen gemte tegninger endnu.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Mal for at slette områder eller tilføje dem igen. Brug to fingre til at flytte og zoome.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Fejl: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Fløjlsbølger
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Glødende dybderinge driver og flimrer som gløder.
+UI.strings::Density	Tæthed
+UI.strings::Your project will be auto-saved.	Dit projekt gemmes automatisk.
+UI.strings::Psychedelic Candy Warp	Psykedelisk slikforvrængning
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Dybdemodellen kunne ikke hentes. Tjek forbindelsen, og tryk på Prøv igen.
+UI.strings::Warp	Forvrængning
+UI.strings::Triangle	Trekantsbølge
+UI.strings::White	Hvid
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Skift scene (frem)
+UI.strings::Shaders	Shadere
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Pulserende, selvlysende celler driver hen over den fotograferede overflade.
+UI.strings::External Watermark	Eksternt vandmærke
+UI.strings::App animations can cause visuals to lag or drop frames.	Appanimationer kan give forsinkelse eller tab af frames.
+UI.strings::Border Color	Kantfarve
+UI.strings::PHOTO_LINES_FEWER	Færre linjer
+UI.strings::Your current session will close.	Din aktuelle session lukkes.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	En varm front efterlader glødende lag i sit kølvand.
+UI.strings::Camera access is needed	Adgang til kameraet kræves
+UI.strings::Microphone	Mikrofon
+UI.strings::PHOTO_DEPTH_FAILED	Billedet kunne ikke behandles. Prøv igen, eller gå tilbage, og vælg et andet foto.
+UI.strings::PHOTO_DEPTH_CLOSE	Luk
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Havlys
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Der blev ikke fundet noget motiv i forgrunden. Gå tilbage, og prøv et foto, hvor motivet skiller sig tydeligere ud fra baggrunden.
+UI.strings::Line-in or System Output	Linjeindgang eller systemoutput
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Dobbeltklik på Netværk i MIDI Studio
+UI.strings::Reset	Nulstil
+UI.strings::Oscillo Ring	Svingende ring
+UI.strings::Synthwave Glow Rain	Synthwave-lysregn
+UI.strings::UI_SAVE	Gem
+UI.strings::Amoeba Smooth	Blød amøbe
+UI.strings::Ring	Ring
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Billedet genopbygges af drivende tegneserieprikker.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Slå notifikationer til for at få nyheder og nyttige påmindelser.
+UI.strings::UI_OPEN	Åbn
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Ispuls (original)
+UI.strings::Sine	Sinusbølge
+UI.strings::Mint	Mint
+UI.strings::PHOTO_LINES_TRACING	Sporer linjer…
+UI.strings::Choose Parameter	Vælg parameter
+UI.strings::DEPTH_CROP_FREE	Fri
+UI.strings::Disable app animations	Slå appanimationer fra
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Tilpas liveværdier og sporingsmarkører på kamerabilledet.
+UI.strings::Previous Sketches	Tidligere tegninger
+UI.strings::UI_CAMERA	Kamera
+UI.strings::Pixel Acid Checker	Syrefarvet pixelskakbræt
+UI.strings::Enable audio reactive	Slå lydreaktion til
+UI.strings::Liquid	Væske
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Reagerer på figurer
+UI.strings::Square Sequence Tiles	Fliser med kvadratsekvenser
+UI.strings::Output	Output
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Plasmabånd
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Tryk på Lær, og tryk derefter på knappen på din controller. Gemmes på denne enhed til alle projekter.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Vælg den opsætning, der passer til din controller, computer eller enhed.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Rækker af tre aftagende ekkoer bevæger sig gennem hvert dybdelag.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Strejflys
+UI.strings::Redo	Gentag
+UI.strings::Bass	Bas
+UI.strings::Keep Editing	Rediger videre
+UI.strings::Show Visual	Vis indhold
+UI.strings::Checkerboard Sections	Skakbrætsfelter
+UI.strings::AUD	LYD
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Tillad mikrofonadgang, så rummets lyd kan styre dine visuals.
+UI.strings::Connect the controller with USB or an adapter	Tilslut controlleren via USB eller en adapter
+UI.strings::Time to rise to the top.	Tid det tager at stige til toppen.
+UI.strings::Pair controller	Par controller
+UI.strings::Got feedback?	Har du feedback?
+UI.strings::UI_RESET	Nulstil
+UI.strings::Audio • Treble	Lyd • Diskant
+UI.strings::DEPTH_REMOVING_BACKGROUND	Fjerner baggrund…
+UI.strings::Pixel Square Tunnel	Pixelkvadrattunnel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Relieflyspuls
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Foran • %@
+UI.strings::Configure	Konfigurer
+UI.strings::Return Home?	Tilbage til start?
+UI.strings::Cloudscape Drift	Drivende skyer
+UI.strings::Pick the tool that feels closest to your current workflow.	Vælg det værktøj, der passer bedst til din nuværende arbejdsgang.
+UI.strings::Recent Messages	Seneste beskeder
+UI.strings::Medium	Mellem
+UI.strings::Warp Plasma	Forvrænget plasma
+UI.strings::Level it holds at while the trigger is on.	Niveauet, der holdes, mens triggeren er aktiv.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Hamret guld gløder, når en blød bølge når hvert dybdelag.
+UI.strings::What audio should it follow?	Hvilken lyd skal lyset følge?
+UI.strings::MIDI Monitor	MIDI-monitor
+UI.strings::BEST FOR COMPUTER SETUPS	Ideel med computer
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Sonarpuls
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Smeltende maling
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Ildfluesværm
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Trinpuls
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Brug et lydkort, en mixer eller et videresendt output for at få et renere signal.
+UI.strings::Ready-made video loops	Færdige videoloops
+UI.strings::Tap to learn	Tryk for at tilknytte
+UI.strings::Off	Fra
+UI.strings::UI_SELECT_PHOTO	Vælg foto
+UI.strings::Time to fall back to zero once the trigger ends.	Tid det tager at falde tilbage til nul, når triggeren slutter.
+UI.strings::Audio	Lyd
+UI.strings::Grid	Gitter
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	To modsatrettede linjefelter skaber klare kollisioner.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Bløde regnbuefarver skifter gennem hele dybdeområdet.
+UI.strings::Mid	Mellemtone
+UI.strings::Ready. Tags found.	Klar. Markører fundet.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Glødende lavaårer flyder gennem den dybdeformede overflade.
+UI.strings::%@ active	%@ aktiv
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Konturkrusninger
+UI.strings::Perfect for animating via timeline or reacting to audio	Ideel til animation på tidslinjen eller reaktion på lyd
+UI.strings::Neon Runner	Neonløb
+UI.strings::Hand Tracking	Håndsporing
+UI.strings::NO CABLES	Ingen kabler
+UI.strings::Targets	Mål
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Radarscanning
+UI.strings::LOW LATENCY	Lav forsinkelse
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Bevæg en drejeknap, fader eller pad — alt, hvad controlleren sender, vises her.
+UI.strings::Neon Strands	Neontråde
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Nordlyspuls
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Neonkonturer
+UI.strings::Synthwave Wire Tunnel	Synthwave-trådtunnel
+UI.strings::Ready. Hold still.	Klar. Hold dig stille.
+UI.strings::Cycle Speed	Cyklushastighed
+UI.strings::Live Performances	Liveoptrædener
+UI.strings::PHOTO_DEPTH_LIBRARY	Vælg et foto
+UI.strings::All	Alle
+UI.strings::Modulation settings are project-wide on all visuals.	Modulationsindstillinger gælder for alle visualiseringer i projektet.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Billedet rives op i blokke og splittede farver i pludselige udbrud.
+UI.strings::UI_ADD	Tilføj
+UI.strings::Box Grid	Terninggitter
+UI.strings::DEPTH_DOWNLOADING	Henter dybdemodel…
+UI.strings::Live	Live
+UI.strings::UI_BACKGROUND	Baggrund
+UI.strings::Rotation	Rotation
+UI.strings::Spin	Drejning
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Ingen separate objekter fundet. Brug Slet til at fjerne områder.
+UI.strings::Nothing received yet	Intet modtaget endnu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Sprækkede islinjer glider og funkler hen over dybden.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Gælder outputtet på den eksterne skærm.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Vi kan give dig besked om nye skabeloner, funktioner og nyttige påmindelser.
+UI.strings::Power	Strøm
+UI.strings::Note	Node
+UI.strings::Restore	Gendan
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Giv Lazy Lighting adgang til kameraet i Indstillinger, eller vælg et foto nedenfor.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Abstrakt pulsnet
+UI.strings::Microphone access denied	Ingen mikrofonadgang
+UI.strings::Geometric	Geometrisk
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	Åbn MIDI-indstillingerne, og tjek, at enheden vises
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Lys maling drypper ned i striber, indtil en kant stopper den.
+UI.strings::Press a button…	Venter…
+UI.strings::DEPTH_REVIEW_TITLE	Tjek dybden
+UI.strings::Neon Boxes	Neonterninger
+UI.strings::Projection Mapping	Projektionsmapping
+UI.strings::Source	Kilde
+UI.strings::Flow Gradient	Flydende farveforløb
+UI.strings::Sketch Flow	Tegneforløb
+UI.strings::Brightness	Lysstyrke
+UI.strings::Fit	Tilpas
+UI.strings::Turbo Lence	Turbulens
+UI.strings::CAMERAS	Kameraer
+UI.strings::Frames Per Second	Frames pr. sekund
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Hjørner og kryds bliver til funklende stjerner bundet sammen i stjernebilleder.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Kosmisk støv
+UI.strings::Photo Library	Fotobibliotek
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Hent
+UI.strings::PHOTO_DEPTH_CAMERA	Tag et foto
+UI.strings::Controller	Controller
+UI.strings::CC	CC
+UI.strings::Annual	Årligt
+UI.strings::DEPTH_RETRY	Prøv igen
+UI.strings::Incoming MIDI ready	MIDI-indgang klar
+UI.strings::Undo	Fortryd
+UI.strings::Ball Drop	Faldende bolde
+UI.strings::Holiday	Højtider
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Diskant
+UI.strings::DEPTH_SETTING_UP	Klargør dybdegenkendelse…
+UI.strings::Input	Input
+UI.strings::Open Settings	Åbn Indstillinger
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Opretter forbindelse til %@…
+UI.strings::Choose the input source	Vælg inputkilde
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Laserscanning
+UI.strings::How is MIDI connected?	Hvordan er MIDI tilsluttet?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume eller en anden app, der sender netværks-MIDI.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Rasterpop
+UI.strings::Brush Size	Penselstørrelse
+UI.strings::Visuals & Motion	Visuals og bevægelse
+UI.strings::Connect an interface or routed system output, then choose the source.	Tilslut et lydkort eller et videresendt systemoutput, og vælg kilden.
+UI.strings::Custom	Tilpasset
+UI.strings::Shapes	Figurer
+UI.strings::FOUND	Fundet
+UI.strings::Move	Bevægelse
+UI.strings::Play	Afspil
+UI.strings::Pop-up events	Popupevents
+UI.strings::Hue	Farvetone
+UI.strings::UI_SEND	Send
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Facetter i ædelstensfarver fanger bevægeligt lys hen over dybdekortet.
+UI.strings::Psychedelic Oil	Psykedelisk olie
+UI.strings::BuiltInWideAngleCamera	Vidvinkelkamera
+UI.strings::Brand new to this	Helt ny i det
+UI.strings::Exporting...	Eksporterer…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Grønne og violette lysgardiner bøjer sig og driver med dybden.
+UI.strings::PHOTO_DEPTH_TITLE	Dybdegenkendelse
+UI.strings::Dot	Prik
+UI.strings::Return Rate	Returhastighed
+UI.strings::Solid Color	Ensfarvet
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Hele fotoet
+UI.strings::Band	Bånd
+UI.strings::DEPTH_VISUALS_SUBTITLE	Virker kun med dybdeformer.
+UI.strings::Neon Contour Field	Neonkonturfelt
+UI.strings::Pixel Plasma Tiles	Pixelplasmafliser
+UI.strings::Random	Tilfældig
+UI.strings::Audio Bands	Frekvensbånd
+UI.strings::Abstract Matter Bloom	Abstrakt stofblomst
+UI.strings::Mask	Maske
+UI.strings::Resume Last Drawing	Fortsæt seneste tegning
+UI.strings::Importing video	Importerer video
+UI.strings::Save Current Frame to Photos	Gem aktuel frame i Fotos
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Ekkopuls (original)
+UI.strings::Watermark	Vandmærke
+UI.strings::Modulation	Modulation
+UI.strings::Tracked Parameters	Sporede parametre
+UI.strings::Eye Indicators	Øjenindikatorer
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Vandmærkeindstillinger
+UI.strings::Abstract Ribbon Storm	Abstrakt båndstorm
+UI.strings::Turn one control at a time.	Drej én kontrol ad gangen.
+UI.strings::Attack	Attack
+UI.strings::GREAT FOR AMBIENT ROOMS	Ideel til stemningslys
+UI.strings::PHOTO_SHAPE_TITLE	Objektudskæring
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Ingen parametre knyttet til ansigtet endnu
+UI.strings::Lavender	Lavendel
+UI.strings::DEPTH_DETECTION_TITLE	Dybdegenkendelse
+UI.strings::Treb	Diskant
+UI.strings::CTRL	STYR.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Flere klare ekkoer bevæger sig gennem dybdelagene.
+UI.strings::Listening for CC	Venter på CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Trinpuls (original)
+UI.strings::Allow microphone access when prompted	Tillad mikrofonadgang, når du bliver spurgt
+UI.strings::Rot	Rot.
+UI.strings::Bubble Edge	Boblekant
+UI.strings::Opacity (All)	Opacitet (alle)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	En lav lampe kredser om billedet og mejsler penselstrøgene frem i relief.
+UI.strings::Value Indicators	Værdiindikatorer
+UI.strings::Abstract Square Tunnel	Abstrakt kvadrattunnel
+UI.strings::Sides	Sider
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Kløftpuls (original)
+UI.strings::Turbulence	Turbulens
+UI.strings::Trigger	Trigger
+UI.strings::PHOTO_LINES_ADD_SHAPE	Tilføj form
+UI.strings::ch %d	kan. %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Formede fløjlsfolder fanger blødt, farvet lys.
+UI.strings::Connect your audio interface or mixer	Tilslut dit lydkort eller din mixer
+UI.strings::Overlay Indicators	Indikatorer over billedet
+UI.strings::MIDI controller connected	MIDI-controller tilsluttet
+UI.strings::Missing Visual	Visual mangler
+UI.strings::How to set up Network MIDI in Ableton / Logic	Sådan opsætter du netværks-MIDI i Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Regnbuepuls
+UI.strings::Position	Position
+UI.strings::No parameters available	Ingen tilgængelige parametre
+UI.strings::PHOTO_LINES_MORE	Flere linjer
+UI.strings::Plasma Glow	Plasmaglød
+UI.strings::Visuals	Visualiseringer
+UI.strings::LIVE VIDEO	Livevideo
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Understøtter dybde-visuals
+UI.strings::Synth Tiles	Synthfliser
+UI.strings::Not Now	Ikke nu
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Smeltet guldpuls
+UI.strings::USB MIDI Device	USB-MIDI-enhed
+UI.strings::Audio • Total	Lyd • Samlet
+UI.strings::No active visual	Intet aktivt visuelt indhold
+UI.strings::Switching camera	Skifter kamera
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Spejlblank krom kommer til syne, mens en blød bølge passerer gennem hvert dybdelag.
+UI.strings::Background Image	Baggrundsbillede
+UI.strings::Neon Pulse	Neonpuls
+UI.strings::Wireless MIDI	Trådløs MIDI
+UI.strings::Try again	Prøv igen
+UI.strings::Taking photo	Tager foto
+UI.strings::Split Canvas	Opdel lærred
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Din udskæring
+UI.strings::Professional Install	Professionel installation
+UI.strings::Enable this iPhone in the Directory list	Aktiver denne iPhone på listen Bibliotek
+UI.strings::Pause All Visuals	Sæt alle visualiseringer på pause
+UI.strings::Customize	Tilpas
+UI.strings::Close Sketch	Luk tegning
+UI.strings::Dual Wide	Dobbelt vidvinkelkamera
+UI.strings::Network Session 1	Netværkssession 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminescens
+UI.strings::4 tags found	4 markører fundet
+UI.strings::Neon Aurora	Neonnordlys
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Hvert farveområde skifter langsomt nuance i sin egen rytme.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Regnbuepuls (original)
+UI.strings::Sine Warp	Sinusforvrængning
+UI.strings::Videos	Videoer
+UI.strings::UI_SELECT_ALL	Vælg alle
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Klare neonbånd snor sig rundt om den fotograferede overflade.
+UI.strings::PHOTO_LINE_VISUALS	Fotolinjer
+UI.strings::Watch · 2 min	Se · 2 min.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Vævede lystråde forskydes med forskellig hastighed hen over dybdefladen.
+UI.strings::No Source	Ingen kilde
+UI.strings::Start	Start
+UI.strings::Turn on Bluetooth for this device	Slå Bluetooth til på denne enhed
+UI.strings::Menu	Menu
+UI.strings::Crop	Beskær
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Blød nordlysrøg pulserer gennem fotoets dybde.
+UI.strings::Visual	Visual
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Levende palet
+UI.strings::Synthwave Neon Sun Bands	Synthwave-neonsolstriber
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Datafejl
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Område: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Interferenspuls (original)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Linjefølsomhed
+UI.strings::Channel %d	Kanal %d
+UI.strings::BuiltInTripleCamera	Tredobbelt kamera
+UI.strings::Ready. Looking for 4 tags.	Klar. Søger efter 4 markører.
+UI.strings::Tap to enable microphone	Tryk for at slå mikrofon til
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Penselstrøg af lys følger malingen og tegner billedet igen.
+UI.strings::Audio Reactive	Lydreaktiv
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Ispuls
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	En lysende scanning bevæger sig fra fjerne flader mod nære.
+UI.strings::Time to settle from the top down to the sustain level.	Tid det tager at falde fra toppen ned til sustainniveauet.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Dybde
+UI.strings::UI_PAIR	Dan par
+UI.strings::Hand	Hånd
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Hver kontur bliver til et summende, blinkende neonrør.
+UI.strings::Pixel	Pixel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Linjer
+UI.strings::Searching for main device...	Søger efter hovedenheden…
+UI.strings::UI_RENAME	Omdøb
+UI.strings::Icon	Ikon
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Aktiver netværkssession 1 på din Mac, og forbind den til denne iPhone.
+UI.strings::Parameter	Parameter
+UI.strings::VJ Loops	VJ-loops
+UI.strings::Music & DAWs	Musik og DAW’er
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Elektrisk storm
+UI.strings::Waveform	Bølgeform
+UI.strings::FASTEST SETUP	Hurtig opsætning
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Kredsløbspuls
+UI.strings::Large	Stor
+UI.strings::Connect your DAW	Tilslut din DAW
+UI.strings::DEPTH_RETRY_GUIDE	Prøv igen, eller tag et nyt foto.
+UI.strings::Distance	Afstand
+UI.strings::Loading HomeKit bulbs...	Indlæser HomeKit-pærer...
+UI.strings::Contours	Konturer
+UI.strings::Release	Release
+UI.strings::Search for Remote Video	Søg efter fjernvideo
+UI.strings::Body tracking test	Test af kropssporing
+UI.strings::Effects	Effekter
+UI.strings::Live Video	Livevideo
+UI.strings::Connect input	Tilslut input
+UI.strings::Back	Tilbage
+UI.strings::PHOTO_LINES_NONE_FOUND	Ingen linjer fundet. Træk mod “Flere linjer”.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Regndråber perler og løber ned ad glasset og bøjer farverne bag det.
+UI.strings::Abstract Shape Rift	Abstrakt formrift
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Malingen strømmer langs sine egne penselstrøg.
+UI.strings::Use as Remote Video	Brug som fjernvideo
+UI.strings::Color Explosion	Farveeksplosion
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Kolonner af glødende tegn falder ned over overfladens relief.
+UI.strings::Secondary Color	Sekundær farve
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Glitrende lys som i en swimmingpool flyder hen over dybden i dit motiv.
+UI.strings::Levels Squares	Kvadrater i lag
+UI.strings::Bands	Bånd
+UI.strings::Neon Polys	Neonpolygoner
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Knib eller dobbelttryk for at se kanterne nærmere. Det ternede mønster er gennemsigtigt.
+UI.strings::Circle Sequence Static	Statiske cirkelsekvenser
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Glødende konturlinjer bevæger sig hen over flader med samme dybde.
+UI.strings::Welcome to Lazy Lighting	Velkommen til Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Abstrakt skytunnel
+UI.strings::Wireless Cast	Trådløs casting
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Dobbeltkamera
+UI.strings::DEPTH_CROP_RECTANGLE	Rektangel
+UI.strings::Square	Firkantbølge
+UI.strings::Torch	Lommelygte
+UI.strings::Camera output unavailable	Kameraoutput er ikke tilgængeligt
+UI.strings::Hardware input	Hardwareinput
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Smeltet guld
+UI.strings::Audio • Mid	Lyd • Mellemtone
+UI.strings::Audio Input	Lydinput
+UI.strings::Close	Luk
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Fritlægningen er tom. Sænk tærsklen, udvid kanten, eller nulstil justeringerne.
+UI.strings::Decay	Henfald
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Dybdetilstand
+UI.strings::Connect Parameter	Tilknyt parameter
+UI.strings::Return Home	Til startsiden
+UI.strings::Map	Mapping
+UI.strings::Take a Picture	Tag et foto
+UI.strings::Face	Ansigt
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Telekamera
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Farvetonecyklus
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Farvede glaslag skilles ad og bryder lyset, mens de bevæger sig.
+UI.strings::Press a key on your MIDI device…	Tryk på en tangent på controlleren…
+UI.strings::Tunnel	Tunnel
+UI.strings::Oil Flow	Oliestrøm
+UI.strings::Flow	Flow
+UI.strings::Audio • Bass	Lyd • Bas
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Viser kontroller til masker og udskæring på fanen Tilpas.
+UI.strings::Size	Størrelse
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Penselstrøm
+UI.strings::DEPTH_NEXT	Næste · Tilføj form
+UI.strings::Kaleido 2	Kalejdoskop 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Flydende krom
+UI.strings::Controls	Kontroller
+UI.strings::Reactive	Reaktiv
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Iriserende perle
+UI.strings::Select a bulb, then adjust the controls.	Vælg en pære, og juster indstillingerne.
+UI.strings::Tap	Tryk tempo
+UI.strings::Neon Smoke	Neonrøg
+UI.strings::Onion Skin	Løgskind
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Ting derhjemme
+UI.strings::Draw your own flowing visuals	Tegn dine egne flydende visuals
+UI.strings::Box Ray	Terningsstråler
+UI.strings::Fairy Lights	Lyskæde
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Understøtter almindelige visuals og videoer
+UI.strings::Glow	Glød
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB-MIDI-keyboards, trommepads, interfaces og hardwarecontrollere.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Dit projekt gemmes automatisk.
+UI.strings::Tap a lighting control and move a knob or key	Tryk på en lyskontrol, og drej en knap eller tryk på en tangent
+UI.strings::Max	Maks.
+UI.strings::FX	Effekter
+UI.strings::Export	Eksporter
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Sender video til %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Lynlinjer
+UI.strings::Save Failed	Kunne ikke gemme
+UI.strings::TRACKING VALUE	Sporingsværdi
+UI.strings::Liquid Bubbles	Flydende bobler
+UI.strings::Look	Udseende
+UI.strings::How do you plan to use Lazy Lighting?	Hvordan vil du bruge Lazy Lighting?
+UI.strings::Saw	Savtakbølge
+UI.strings::Dist	Afst.
+UI.strings::Triple Camera	Tredobbelt kamera
+UI.strings::iPhone Microphone	iPhone-mikrofon
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Testprojekt – Ændringer gemmes ikke
+UI.strings::Preview	Forhåndsvis
+UI.strings::Purchase Failed	Køb mislykkedes
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Lysløbere
+UI.strings::DEPTH_CUTOUT_GUIDE	Brug denne fritlægning til at beregne dybden.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Flammer stiger op og blafrer fra hver kontur.
+UI.strings::Opacity	Opacitet
+UI.strings::DEPTH_EDIT_CROP	Redigér beskæring
+UI.strings::Show Watermark	Vis vandmærke
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Tilføj
+UI.strings::VHS Tape Contour	VHS-båndkonturer
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Lavastrøm
+UI.strings::Abstract Pulse Core	Abstrakt pulskerne
+UI.strings::Envelope	Envelope
+UI.strings::Add visuals on the play screen first	Tilføj først visuals på afspilningsskærmen
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Cyanfarvede scanlinjer og glødende kanter fremhæver overfladens relief.
+UI.strings::Image	Billede
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Formen bliver til punkter placeret efter dybde, som roterer i rummet.
+UI.strings::ADJUSTMENT	Justering
+UI.strings::UI_SHAPE	Form
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	En bevægelig skillelinje skifter farverne på dybdetrinene.
+UI.strings::Hobby	Hobby
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Interferenspuls
+UI.strings::Display visual on creation	Vis visuals ved oprettelse
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Buede scanningsfronter kredser over faste dybdelinjer.
+UI.strings::RECOMMENDED FOR LIVE SETS	Anbefalet til livesæt
+UI.strings::Pixel Rainbow Spiral	Pixelregnbuespiral
+UI.strings::Body Tracking	Kropssporing
+UI.strings::Import	Importer
+UI.strings::Move a knob or key to test incoming MIDI	Drej en knap eller tryk på en tangent for at teste MIDI-input
+UI.strings::Capturing without tags	Optager uden markører
+UI.strings::Fires each time the volume rises past the line below.	Udløses, hver gang lydstyrken stiger over linjen nedenfor.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Tag et billede af en genstand eller et maleri.
+UI.strings::Secondary	Sekundær farve
+UI.strings::Checkerboard	Skakbræt
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Glødpuls (original)
+UI.strings::Wireless Controller	Trådløs controller
+UI.strings::Connect	Forbind
+UI.strings::BuiltInDualWideCamera	Dobbelt vidvinkelkamera
+UI.strings::Restore Defaults?	Gendan standardindstillinger?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Ildfluer vandrer, blinker og slår sig ned på linjerne.
+UI.strings::Indicators	Indikatorer
+UI.strings::Abstract	Abstrakt
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Højdekurver
+UI.strings::Frame Options	Frameindstillinger
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Flydende krompuls
+UI.strings::Pattern	Mønster
+UI.strings::DEPTH_VISUALS	Dybdevisualiseringer
+UI.strings::Camera unavailable	Kameraet er ikke tilgængeligt
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Udløses, hver gang båndet %@ stiger over linjen nedenfor.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Lyset stiger fra de mørkeste nuancer til de lyseste højlys.
+UI.strings::Mode	Tilstand
+UI.strings::UI_DUPLICATE	Dupliker
+UI.strings::UI_EDIT	Rediger
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Ingen parametre knyttet til hånden endnu
+UI.strings::Not sure yet	Ved ikke endnu
+UI.strings::Oscillator	Oscillator
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Sæt controlleren i parringstilstand, og tilslut den via Bluetooth-MIDI.
+UI.strings::DEPTH_CALCULATING	Beregner dybde…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Skitseafsløring
+UI.strings::Connect audio input	Tilslut lydinput
+UI.strings::PHOTO_SHAPE_TAG_LINES	Linjesporing
+UI.strings::Surface Pull	Overfladespænding
+UI.strings::Trigger Point	Triggerpunkt
+UI.strings::Open Bluetooth MIDI and pair your controller	Åbn Bluetooth-MIDI, og par din controller
+UI.strings::Dynamics	Dynamik
+UI.strings::Use	Brug
+UI.strings::Cancel	Annuller
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Understøtter linje-visuals
+UI.strings::VJ Loop %@	VJ-loop %@
+UI.strings::Channel	Kanal
+UI.strings::Connect wired MIDI	Tilslut kablet MIDI
+UI.strings::Outdoor mapping	Udendørs projektioner
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Objekter
+UI.strings::Thickness	Tykkelse
+UI.strings::Smart Select	Smart valg
+UI.strings::Sustain	Sustain
+UI.strings::DEPTH_SOURCE_SUBJECT	Motiv
+UI.strings::Audio Sync	Lydsynkronisering
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Bløde, skyggelagte dybdeterrasser gløder, når lyset passerer hen over dem.
+UI.strings::Export Failed	Eksport mislykkedes
+UI.strings::Tracking	Sporing
+UI.strings::Sync to BPM	Synkroniser til BPM
+UI.strings::Select your first visual	Vælg dit første visual
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Kløftpuls
+UI.strings::Continue	Fortsæt
+UI.strings::Something else	Noget andet
+UI.strings::Use the device mic for room audio and ambient sound.	Brug enhedens mikrofon til rummets lyd og baggrundslyd.
+UI.strings::Parameters	Parametre
+UI.strings::Learn	Lær
+UI.strings::Manual & Modulators	Manuelt og modulatorer
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Glødpuls
+UI.strings::Network MIDI	Netværks-MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Kredsløbspuls (original)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Mistet forbindelse til %@. Søger…
+UI.strings::Saturation	Mætning
+UI.strings::New Preset	Ny forudindstilling
+UI.strings::Save Drawing	Gem tegning
+UI.strings::Bluetooth MIDI Controller	Bluetooth-MIDI-controller
+UI.strings::UI_SETTINGS	Indstillinger
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Linjerne tegner sig selv streg for streg og toner derefter ud.
+UI.strings::New visuals appear immediately when created.	Nye visuals vises straks, når de oprettes.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Nordlys
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Udskæring
+UI.strings::Pixel Solar Flare	Pixelsoludbrud
+UI.strings::Let us know how we can improve Lazy Lighting.	Fortæl os, hvordan vi kan forbedre Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Funklende stjerner svæver over en stjernetåge formet af dybden.
+UI.strings::Rainbow	Regnbue
+UI.strings::Art gallery	Kunstgalleri
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Træk skyderen, indtil de linjer, du vil have lyset til at følge, vises.
+UI.strings::Configure Modulation	Konfigurer modulation
+UI.strings::Fractal Ribbons	Fraktalbånd
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Aktiver scener og moduler parametre fra en controller, DAW eller anden enhed.
+UI.strings::Add Frame	Tilføj frame
+UI.strings::Motion	Bevægelse
+UI.strings::What software have you used?	Hvilken software har du brugt?
+UI.strings::Face Tracking	Ansigtssporing
+UI.strings::Mapping Style	Mappingstil
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Denne enhed har intet tilgængeligt kamera. Vælg et foto for at prøve det samme forløb.
+UI.strings::MIDI Learn	MIDI-læring
+UI.strings::Remote Video	Fjernvideo
+UI.strings::CAMERA_BACK_NAME_FORMAT	Bagpå • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	En laser fejer hen over og gnistrer på hver linje, den krydser.
+UI.strings::New Sketch	Ny tegning
+UI.strings::Device Display	Enhedens skærm
+UI.strings::Liquid Draw	Flydende tegning
+UI.strings::Spectrum	Spektrum
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Bevægelige refleksioner former en poleret metaloverflade.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Regnglas
+UI.strings::Animated procedural visuals	Animerede, procedurebaserede visuals
+UI.strings::BuiltInDualCamera	Dobbeltkamera
+UI.strings::Crop Clip	Beskær klip
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Drejeknap eller fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth-MIDI-controllere og trådløse enheder i nærheden.
+UI.strings::Glow Border	Lysende kant
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Tilslut din controller eller MIDI-interface, og vælg den i MIDI-indstillingerne.
+UI.strings::Psychedelic Petal Tunnel	Psykedelisk kronbladstunnel
+UI.strings::Blobs	Bløde former
+UI.strings::Disco Texture	Diskotekstur
+UI.strings::No MIDI controller connected	Ingen MIDI-controller tilsluttet
+UI.strings::Small	Lille

@@ -1,0 +1,127 @@
+{
+  "createdAt": "2026-10-21T12:00:00Z",
+  "lastMode": "mapping",
+  "mapping": {
+    "canvasRect": {
+      "h": 0.2813261408492664,
+      "w": 0.4989945417983338,
+      "x": 0.2505240086394927,
+      "y": 0.3593582091140263
+    },
+    "warpViews": [
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.513612,
+            "y": 0.387491
+          },
+          {
+            "x": 0.612122,
+            "y": 0.441283
+          },
+          {
+            "x": 0.491278,
+            "y": 0.485011
+          },
+          {
+            "x": 0.387921,
+            "y": 0.417337
+          }
+        ],
+        "warpID": "2F1C9CF7-7A60-528B-B23F-CE39CB5F9F1B"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.387921,
+            "y": 0.417337
+          },
+          {
+            "x": 0.491278,
+            "y": 0.485011
+          },
+          {
+            "x": 0.492663,
+            "y": 0.612552
+          },
+          {
+            "x": 0.402463,
+            "y": 0.542274
+          }
+        ],
+        "warpID": "CBC61C9D-0F44-5BB6-8E88-5CA1CAF5AF9C"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.491278,
+            "y": 0.485011
+          },
+          {
+            "x": 0.612122,
+            "y": 0.441283
+          },
+          {
+            "x": 0.59983,
+            "y": 0.555289
+          },
+          {
+            "x": 0.492663,
+            "y": 0.612552
+          }
+        ],
+        "warpID": "8C51AF0D-541C-500C-89EE-228C08EA2679"
+      }
+    ]
+  },
+  "name": "Box",
+  "play": {
+    "activeSlotIndex": 0,
+    "slots": [
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.675,
+          "x": 0.1625,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "kind": "shader",
+          "name": "discoTexture"
+        },
+        "isBankActive": false,
+        "maskInverse": false,
+        "maskWarpIDs": [],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "2F1C9CF7-7A60-528B-B23F-CE39CB5F9F1B",
+          "CBC61C9D-0F44-5BB6-8E88-5CA1CAF5AF9C",
+          "8C51AF0D-541C-500C-89EE-228C08EA2679"
+        ],
+        "slotID": "1D410ECF-CA43-525D-8B05-017F984C1AA7",
+        "videoCropUsesFittedCanvasCoordinates": true
+      }
+    ]
+  },
+  "updatedAt": "2026-10-21T12:00:00Z"
+}

@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Achiziții restaurate
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Restaurare eșuată
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Achizițiile tale au fost restaurate.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Mulțumim
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Achiziția nu a putut fi finalizată. Încearcă din nou.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Nu am putut trimite feedbackul. Verifică conexiunea la internet și încearcă din nou.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Feedback netrimis
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Feedbackul tău a fost trimis.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Achiziție eșuată
+Alert.strings::ALERT_NETWORK_TITLE	Fără conexiune
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Nu am putut restaura achizițiile. Încearcă din nou.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Verifică conexiunea la rețea și încearcă din nou.
+Audio.strings::AUDIO_ROTATION	Rotație
+Audio.strings::GENERATOR_INFO_TRIGGER	Ce îl pornește. Cu Audio, se declanșează de fiecare dată când banda aleasă — sau nivelul total, pentru Volum — depășește linia de pe indicator; trage glisorul ca să stabilești unde stă linia. Cu MIDI, se declanșează la o notă: orice notă sau una pe care o alegi ori o înveți apăsând o clapă pe controler. Acest declanșator îi aparține doar generatorului; nu folosește setările din ecranul audio.
+Audio.strings::AUDIO_MIN	Min.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Salvat: canal %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Canal %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Fiecare declanșare redă întreaga formă de la început până la sfârșit, oricât de scurtă ar fi lovitura sau apăsarea. Alegerea firească pentru ritmuri.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Partajează acest dispozitiv prin Bluetooth pentru ca dispozitivele din apropiere să îl poată găsi.
+Audio.strings::AUDIO_BASS	Joase
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Intrări banca %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Parametri banca %@
+Audio.strings::AUDIO_MIDI_LEARN	Învățare MIDI
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Notă %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Setările unei benzi sunt strânse sub un singur rând Configurări, care afișează Auto cât timp toate folosesc valorile implicite ale benzii. Atinge-l ca să le deschizi; fiecare își arată valoarea curentă, cu un buton Auto alături — atinge butonul (sau rândul) ca să preiei setarea, iar glisorul ei se desfășoară; atinge din nou butonul ca s-o readuci pe Auto. Rândul afișează Personalizat imediat ce preiei oricare setare. La Gate, modul Auto urmărește în plus muzica și așază pragul între nivelul minim al benzii și vârfurile ei, ca să declanșeze mereu pe ritm chiar și când piesa se schimbă, și stă pe loc în porțiunile fără ritm.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Notă: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Urmărire %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Cât timp îi ia benzii să atingă vârful după declanșare. Un atac scurt lovește fix pe ritm; unul mai lung intră lin.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Diviziune %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Frecv. %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Notă %ld
+Audio.strings::AUDIO_DISTANCE	Distanță
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Cât se menține banda între lovituri. Susținerea urmează nivelul propriu al benzii: o linie de bas constantă ține vizualul parțial ridicat, iar loviturile de tobă mare îl duc în continuare până la 100, pe când o secțiune fără bas îl lasă să coboare la zero. La 0, banda reacționează doar la lovituri.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Frecvența centrală a fiecărei benzi este mânerul de sub linia ei de pe spectru — trage-l în lateral ca să muți banda. Joase, Medii și Înalte au fiecare propriul interval.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Control %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI prin Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Cât timp îi ia benzii să coboare după o lovitură. O eliberare scurtă e percutantă; una mai lungă se stinge treptat.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Amplifică semnalul microfonului. Întregul spectru se scalează odată cu el, iar punctele Gate rămân pe loc. Cu Auto activat (implicit), câștigul urmărește singur muzica: scade repede când sunetul devine puternic, crește încet când devine slab și nu crește niciodată când e liniște. Atinge Auto ca să-l dezactivezi și să reglezi câștigul manual — mărește-l dacă barele abia se mișcă, micșorează-l dacă totul stă lipit sus.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Conectează un controler MIDI prin USB și folosește-l imediat, fără configurare.
+Audio.strings::AUDIO_MAX	Max.
+Audio.strings::AUDIO_CLEAR	Șterge
+Audio.strings::GENERATOR_INFO_GATE	Forma urmează declanșatorul: urcă, se stabilizează la nivelul de susținere și rămâne acolo cât timp sunetul stă deasupra liniei sau clapa rămâne apăsată, apoi, când acestea se încheie, trece la eliberare.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Fă dispozitivul MIDI vizibil
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Caută dispozitive disponibile în rețeaua MIDI locală.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Redă o formă fixă pe parametru la fiecare declanșare, în loc să urmărească direct nivelul sunetului. Fiecare parametru are propriul generator, așa că o înflorire lentă pe unul poate sta alături de o zvâcnire bruscă pe altul.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Atribuire ghidată — Banca %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Cât de mult influențează intensitatea fiecărei lovituri vârful benzii. La 0, fiecare lovitură urcă până la 100. Mărește dinamica și vârful urmează lovitura: una la fel de puternică precum loviturile recente ale benzii ajunge puțin sub 100, una mult mai puternică — un accent sau primele lovituri de tobă mare dintr-un drop — atinge 100, iar cele mai slabe se opresc mai jos. Banda reînvață în câteva lovituri ce înseamnă tare, așa că într-o parte mai liniștită vârfurile urcă din nou după o clipă.
+Audio.strings::AUDIO_LEARN_HELP	Folosește învățarea sau introdu manual canalul și CC-ul.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Mișcă controlul pentru intrarea %ld
+Audio.strings::AUDIO_SETUP_MIDI	Configurează MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Timpul de la declanșare până la vârful formei.
+Audio.strings::GENERATOR_INFO_RELEASE	Timpul de revenire la zero după ce declanșatorul se încheie. Doar în modul Gate.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Intrare %ld
+Audio.strings::AUDIO_MIDDLE	Medii
+Audio.strings::AUDIO_VERTICAL	Vertical
+Audio.strings::AUDIO_TREBLE	Înalte
+Audio.strings::GENERATOR_INFO_SUSTAIN	Nivelul la care se menține forma cât timp declanșatorul este încă activ. Doar în modul Gate.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Canal %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Mișcă controlul pentru parametrul %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Audio • %@
+Audio.strings::AUDIO_HAND_TRACKING	Urmărirea mâinilor
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Notă %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Salvat: canal %ld • notă %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Înălțimea de declanșare a acestei benzi — punctul de pe linia ei. Când semnalul benzii urcă peste punct, banda sare la 100; când coboară sub el, revine la 0. Punctul se umple cât timp banda este declanșată.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Timpul de coborâre de la vârf la nivelul de susținere. În modul One Shot nu există susținere, așa că este timpul de coborâre până la zero.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Canal %ld • Notă %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Interval
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Canal %ld Notă %ld
+Audio.strings::AUDIO_TOTAL	Total
+Audio.strings::AUDIO_AUDIO	Audio
+Audio.strings::AUDIO_ENABLE_MIC	Activează microfonul
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Caută dispozitiv MIDI
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Bandă %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Se așteaptă semnal… mișcă un buton rotativ sau un fader
+Home.strings::HOME_ADVENT_REMINDER_BODY	Deschide-l ca să deblochezi elementul vizual de Crăciun de azi. Rămâne al tău pentru totdeauna.
+Home.strings::HOME_SORT_ALPHABETICAL	Alfabetic
+Home.strings::HOME_CATEGORY_ALL	Recomandate
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Poți deschide cadoul de azi!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Detectat: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Introdu adresa IP a televizorului afișată sub „Manual Connection”.
+Home.strings::HOME_NEW_MAPPING	Proiect nou
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Fructe de pădure în linii
+Home.strings::HOME_CONNECT_WIRED	Prin cablu
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Acest proiect nu va mai putea fi recuperat.
+Home.strings::HOME_IDEA_COZY_CABIN	Cabană primitoare
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Pentru AirPlay, deschide Centrul de control, atinge Oglindire ecran, apoi Opriți oglindirea. Pentru conexiune prin cablu, deconectează adaptorul.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Plimbare retro
+Home.strings::HOME_STEP_ONE	Pasul 1
+Home.strings::CAST_STARTED_MESSAGE	Se transmite acum către aplicația Lazy Lighting Link de pe proiector.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Clopoței înghețați
+Home.strings::HOME_FULL_DOCUMENTATION	Documentație completă
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Cadre măsurate per shader după încălzire: %d la %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Obține Lazy Lighting Pro ca să deschizi imediat toate cadourile
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Cadourile pe care le deblochezi rămân gratuite până la %@ sau pentru totdeauna cu Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Se deschide în %@
+Home.strings::HOME_TEMPLATES	Începe cu un șablon
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Introdu codul PIN de patru cifre afișat pe televizor.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Model miez de noapte
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Transmite ieșirea proiectorului către Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Sesiuni salvate
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Strălucire de dovleac
+Home.strings::HOME_ADVENT_REMINDERS	Mementouri pentru cadouri
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Primește notificări pentru cadourile zilnice
+Home.strings::HOME_THIS_SESSION	Această sesiune
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Max. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Creează videomapping
+Home.strings::HOME_FREE_SLOT_REPLACE	Începe un proiect nou
+Home.strings::HOME_PROJECTS	Proiecte
+Home.strings::HOME_SECTION_PROJECTOR	Proiector
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Conectat
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Finalizat • Shadere: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Fereastră bântuită
+Home.strings::HOME_PROJECT_BADGE	Forme: %d · Vizualuri: %d
+Home.strings::HOME_OPEN_WARNING	Modificările videomappingului curent nu vor fi salvate. Continui?
+Home.strings::HOME_PROJECTOR_OUTPUT	Ieșire
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Deschide „%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	Sărbători
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Pulover cu om de zăpadă care salută
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Nu am proiector
+Home.strings::EXTERNAL_DISPLAY_TITLE	Ecran extern
+Home.strings::HOME_RENAME_TAKEN	Există deja un proiect cu acest nume.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Proiect nou
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	În curând
+Home.strings::HOME_FREE_SLOT_GET_PRO	Obține Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Sigur vrei să suprascrii acest fișier salvat?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Pădure în linii
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Conturile gratuite păstrează un proiect. Un proiect nou șterge definitiv „%@”.
+Home.strings::HOME_GALLERY_COMING_SOON	În curând
+Home.strings::HOME_SHADER_AUDIT_TITLE	Analiză shadere
+Home.strings::HOME_CREATE_BLANK_PROJECT	Pornește de la zero
+Home.strings::HOME_START_NEW_MAPPING	Proiect gol nou
+Home.strings::HOME_TEMPLATE_CUBE	Cub
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Încă nu există rezultate
+Home.strings::SHADER_AUDIT_CPU_TIMING	Așteptare CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	Gata
+Home.strings::HOME_FREE_SLOT_GO_PRO	Proiecte nelimitate
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Analiză %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Cadouri verde-brad
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Activează notificările
+Home.strings::HOME_FREE_SLOT_START_TITLE	Începi un proiect nou?
+Home.strings::HOME_LOAD_PROJECT	Încarcă proiect
+Home.strings::HOME_ADVENT_INTRO_TITLE	Deblochează în fiecare zi un element vizual gratuit de sărbători!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Pulover cu model nordic
+Home.strings::HOME_IDEA_FREE	GRATUIT
+Home.strings::HOME_IDEA_USE	Folosește
+Home.strings::HOME_RESTORE_SESSION	Restaurează sesiunea anterioară
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Ziua %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Cub ritmic
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Proiector conectat
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Evenimentul se încheie în %@
+Home.strings::HOME_CONNECT_PROJECTOR	Conectează proiectorul
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Medie %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Nu acum
+Home.strings::HOME_QUICK_START_GUIDE	Ghid de pornire rapidă
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Ultimul tău cadou de Advent te așteaptă. Deschide-l ca să deblochezi elementul vizual de Crăciun de azi.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld de zile cu cadouri
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Următorul cadou în
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link sau AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Conturile gratuite păstrează un proiect. Un proiect nou mută „%@” în Coșul de gunoi.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Cea mai bună calitate, stabil și fără întârziere
+Home.strings::HOME_CATEGORY_CUTE	Drăguț
+Home.strings::HOME_PROJECTOR_LAG_TIP	Dacă observi întârzieri, încearcă o conexiune prin cablu.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Perete cu puls de bas
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Pulover cu petrecerea pinguinilor
+Home.strings::HOME_CONNECT_WIRELESS	Fără fir
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Petrecere cu bule
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Pulover Ho-ho-ho
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Cadoul tău de Advent a sosit 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Conexiune
+Home.strings::HOME_DUPLICATE	Duplică
+Home.strings::HOME_PROJECT_NAME_BASE	Proiect
+Home.strings::HOME_IDEA_NEON_HORIZON	Orizont neon
+Home.strings::HOME_RENAME_TITLE	Redenumește proiectul
+Home.strings::HOME_ADVENT_OPEN	Deschide
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Toate cadourile sunt deblocate!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Măsoară timpul de randare al fiecărui shader
+Home.strings::HOME_FILTER_ALL	Toate
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Clopoței și brazi verde-salvie
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Cadouri roșu-merișor
+Home.strings::HOME_SAVE_PROJECT	Salvează proiect
+Home.strings::HOME_AUTOSAVED	Salvat automat
+Home.strings::HOME_ADVENT_OPEN_ALL	Deschide tot
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Model cu oameni de zăpadă
+Home.strings::HOME_CONTINUE	Continuă
+Home.strings::HOME_IDEAS_ZONE	Începe cu o idee
+Home.strings::HOME_SAVED_PROJECTS	Proiecte salvate
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Model cu bomboane de mentă
+Home.strings::SHADER_AUDIT_FAILED_ROW	Eșuat
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Proiector neconectat
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Versiunea gratuită este limitată la un proiect activ.\n„%@” va fi șters.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Element vizual deblocat!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Salvat automat · %@
+Home.strings::HOME_TAB_IDEAS	Idei
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Sania lui Moș Crăciun
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Trage colțul deplasat la locul lui.
+Home.strings::HOME_SECTION_DESIGNS	Designuri
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Flux pastel
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Pini în linii
+Home.strings::HOME_SECTION_GET_STARTED	Începe
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Crăciun fericit! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Atinge cadoul ca să-l deschizi
+Home.strings::HOME_SORT_LAST_EDITED	Editat ultima dată
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Deconectează Lazy Lighting Link sau AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	Vizuale deblocate: %ld!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Brad de lumini în spirală
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Data creării
+Home.strings::CAST_STARTED_TITLE	Conexiune reușită
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Videomapping
+Home.strings::HOME_END_CONNECTION	Încheie conexiunea
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Pulover cu brăduți luminoși
+Home.strings::HOME_MY_PROJECTS	Proiectele mele
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Proiectele gata de folosit vor sosi într-o actualizare viitoare. Aceasta este o previzualizare.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Lumini la fereastră
+Home.strings::HOME_WIRELESS_CONNECTION	Conexiune fără fir
+Home.strings::CAST_STOPPED_TITLE	Transmisie fără fir oprită
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Model cu pini
+Home.strings::HOME_ADVENT_CARD_TODAY	Cadoul de azi e gata de deschis
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Neconectat
+Home.strings::HOME_LAST_SESSION	Ultima sesiune
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Model cu brazi
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Miez de noapte în linii
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Ninsoare lină
+Home.strings::CAST_FAILED_TITLE	Transmisie fără fir eșuată
+Home.strings::HOME_TEMPLATE_CIRCLE	Cerc
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Paradă de turtă dulce
+Home.strings::HOME_TEMPLATE_SQUARE	Pătrat
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Tur
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Model cu cadouri
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Eșantioane: %d • Timp %@
+Home.strings::HOME_GALLERY	Galeria Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	Cel mai recent proiect al tău va apărea aici.
+Home.strings::HOME_FREE_SLOT_TITLE	Înlocuiești proiectul?
+Home.strings::HOME_RESUME	Reia
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Pulover cu aleea bastoanelor de zahăr
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Cadourile pe care le deblochezi rămân gratuite până la %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Conectează fără fir
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Dungi de baston de zahăr
+Home.strings::HOME_PRESET_LOAD_FAILED	Nu s-a putut încărca acest șablon
+Home.strings::HOME_ADVENT_INTRO_OK	Am înțeles
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting folosește HomeKit pentru a controla culoarea și luminozitatea luminii inteligente selectate.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting folosește camera pentru a detecta forme, a afișa vizualuri live de la cameră, a urmări mișcarea și a scana coduri de asociere.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting folosește rețeaua locală pentru a trimite videoclipuri între dispozitivele tale și receptorul TV.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Folosește Bluetooth pentru conectarea la dispozitive MIDI
+InfoPlist.strings::NSUserTrackingUsageDescription	Folosim urmărirea pentru a afla cum au descoperit utilizatorii aplicația noastră
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting salvează imaginile și clipurile exportate în fototeca ta.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting folosește microfonul pentru ca vizualurile tale să poată reacționa la muzică și sunet.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Conectează un proiector sau un ecran extern înainte de a porni urmărirea AprilTag.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Selectează forma de editat
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Obiectul principal a fost găsit. Atinge OK sau treci la Forme pentru contururi manuale.
+Mapping.strings::MAPPING_SHAPE_BOX	Paralelipiped
+Mapping.strings::MAPPING_DUPLICATE	Duplică
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Cerc
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Fundal de mapare
+Mapping.strings::MAPPING_SHAPE_SQUARE	Pătrat
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Salvează în Poze
+Mapping.strings::MAPPING_RESET	Resetează
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Nu poți îndoi o formă cu mai multe puncte. Reseteaz-o la un patrulater pentru a continua.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Imagine
+Mapping.strings::Allow camera access to detect shapes with the camera.	Permite accesul la cameră pentru a detecta forme cu camera.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normal
+Mapping.strings::MAPPING_HIDE	Ascunde
+Mapping.strings::MAPPING_SHAPE_CUBE	Cub
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Cu aceste setări nu mai rămâne nicio zonă de adâncime. Redu retragerea sau ajustează limitele.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Adaugă al doilea punct fix
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Evidente
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Alege o sursă pentru imagine.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Alege o fotografie. Dreptunghiurile detectate vor avea contur negru.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Se caută obiectul principal...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Vertical stânga
+Mapping.strings::MAPPING_TAB	Mapare
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Detaliu
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Eroare la detectarea dreptunghiurilor: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Șablonul nu a putut fi exportat
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Desenează un contur mai mare
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Fixat
+Mapping.strings::MAPPING_CONTOUR_MODE	Mod
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Desenează un singur contur continuu
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Vertical dreapta
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Nicio imagine de lipit
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Dreapta
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Curat
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Focalizare
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Atinge o formă
+Mapping.strings::Import from Photos	Importă din Poze
+Mapping.strings::MAPPING_TUT_4_BODY	Leagă sunetul, MIDI și mișcarea de orice parametru, iar lumina va urma ritmul.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Extrage
+Mapping.strings::MAPPING_CURVE	Curbă
+Mapping.strings::MAPPING_CONTOUR_TITLE	Decupaj Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Opacitate
+Mapping.strings::Allow camera access for April Tag Tracking.	Permite accesul la cameră pentru urmărirea AprilTag.
+Mapping.strings::Camera	Cameră
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Oglindește oriz.
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Încearcă să salvezi sau să distribui din nou șablonul.
+Mapping.strings::MAPPING_WIDTH	Lățime
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Resetează la poligon
+Mapping.strings::MAPPING_SPHERE	Sferă
+Mapping.strings::MAPPING_TUT_COACH_PLAY	După ce termini maparea, mergi la Redare ca să adaugi conținut vizual.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normal
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Se analizează imaginea…
+Mapping.strings::MAPPING_NEW_SHAPE	Formă nouă
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Aliniere magnetică activă
+Mapping.strings::Mini-map Thumbnails	Miniaturi minimapă
+Mapping.strings::MAPPING_EDIT	Editează
+Mapping.strings::MAPPING_RADIUS	Rotunjit
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Resetezi la poligon?
+Mapping.strings::MAPPING_DEPTH	Adâncime
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Forme găsite: %1$d. Selectează-le cu butoanele, apoi atinge OK.
+Mapping.strings::MAPPING_HEIGHT	Înălțime
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	PNG transparent
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Mică
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Șterge forma selectată
+Mapping.strings::MAPPING_FLIP	Oglindește
+Mapping.strings::MAPPING_CUBE_SIZE	Dimensiune
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Permite accesul la fototecă în Configurări pentru a salva acest șablon. Îl poți exporta și prin Distribuie.
+Mapping.strings::MAPPING_BEND_COACH	Atinge marginea formei pentru a adăuga o curbură
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Ajustează
+Mapping.strings::MAPPING_EDGE_HANDLES	Mânere de margine
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Contur
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automat
+Mapping.strings::MAPPING_DEPTH_CURVE	Curba adâncimii
+Mapping.strings::MAPPING_DEPTH_INSET	Retragere margine
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Înlocuiești fundalul de mapare?
+Mapping.strings::MAPPING_CUBE_TITLE	Cub 3D
+Mapping.strings::MAPPING_SNAP_CORNERS	Aliniază colțurile
+Mapping.strings::MAPPING_TUT_4_TITLE	Reacționează la muzică
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Nu poți adăuga puncte la o formă curbată. Reseteaz-o la un patrulater pentru a continua.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Alege altă formă
+Mapping.strings::MAPPING_ANCHOR_COUNT	Puncte fixe: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Adaugă imagini și efecte
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Analizează din nou
+Mapping.strings::April Tag Tracking	Urmărire AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Creează o imagine de referință pentru alinierea proiecției.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Orizontal
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Mărimea punctelor
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Selectate: %d. Atinge pentru a adăuga altele.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Nu s-a putut crea masca obiectului principal.
+Mapping.strings::MAPPING_TUT_2_TITLE	Creează și potrivește forme
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Arată conturul
+Mapping.strings::MAPPING_CONTOUR_FAST	Rapid
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Șablon de mapping
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Fotografiază proiecția și folosește-o ca fundal de mapare.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Configurări generale
+Mapping.strings::MAPPING_TUT_3_BODY	În Redare, umple formele cu shadere în timp real, videoclipuri și efecte.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Detaliat
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Nu mai afișa
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Departe → Aproape. Trage curba sau mânerul ei pentru a crea o singură curbură lină.
+Mapping.strings::Allow camera access to capture a mapping background.	Permite accesul la cameră pentru a fotografia un fundal de mapare.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Lipește din clipboard
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	La prima utilizare se descarcă modelul de adâncime (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Editează imaginea
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Previzualizarea șablonului de mapping
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Mare
+Mapping.strings::MAPPING_DEPTH_PHOTO	Foto
+Mapping.strings::MAPPING_RECTANGLE_NONE	Nu s-au găsit dreptunghiuri.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Se identifică forma...
+Mapping.strings::MAPPING_TUT_1_TITLE	Proiectează pe orice
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Deschide Configurări
+Mapping.strings::MAPPING_UNHIDE	Arată
+Mapping.strings::MAPPING_ANCHOR_POINT	Punct fix
+Mapping.strings::MASK	MASCĂ
+Mapping.strings::MAPPING_BEND	Îndoaie
+Mapping.strings::MAPPING_POINT	Adaugă punct
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Se detectează dreptunghiuri…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Importă o imagine cu fundal transparent
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Trage colțurile ca să se potrivească suprafeței
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Mută punctul fix %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Detectare inteligentă a formelor
+Mapping.strings::MAPPING_CONTOUR_FINE	Fin
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analiza a durat prea mult. Încearcă o imagine mai simplă.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Previzualizare
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Elimină punctul fix %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Adaugă formă
+Mapping.strings::MAPPING_PERSPECTIVE	Perspectivă
+Mapping.strings::MAPPING_ROTATE	Rotește
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Deschide galeria foto
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Adaugă imagine transparentă
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Orientarea proiectorului
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Limita %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Fundal foto
+Mapping.strings::MAPPING_TUT_COACH_ADD	Atinge + pentru a adăuga prima formă
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Obiect principal
+Mapping.strings::MAPPING_EDGES	Margini
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Tablă de șah
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Imagine nevalidă
+Mapping.strings::MAPPING_EXPORT_SAVED	Salvat în Poze
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Selectează o imagine PNG cu fundal transparent.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Dreptunghiuri detectate: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Editează adâncimea
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Permite salvarea în Poze
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Înlocuiește
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Anulat.
+Mapping.strings::MAPPING_TUT_SKIP	Omite tutorialul
+Mapping.strings::4 (Square)	4 (pătrat)
+Mapping.strings::MAPPING_TRANSFORM	Transformă
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Atinge un detaliu din fotografie pentru a-l fixa. Atinge din nou „Punct fix” pentru a anula.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Stânga
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Nu s-a găsit niciun obiect principal.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Vertical
+Mapping.strings::MAPPING_TUT_2_BODY	Adaugă pătrate, cercuri, cuburi și text, apoi trage colțurile până se potrivesc cu obiectul real.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Nu s-a găsit nicio formă aici. Atinge din nou.
+Mapping.strings::MAPPING_EXPORT_SHARE	Distribuie
+Mapping.strings::MAPPING_RETURN_HOME	La ecranul principal
+Mapping.strings::MAPPING_TUT_CONTINUE	Începe să creezi
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Răsturnat
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Medie
+Mapping.strings::MAPPING_EXPORT_SAVING	Se salvează…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Se analizează formele...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Folosește o fotografie ca fundal de referință.
+Mapping.strings::MAPPING_SHOW_VISUAL	Arată imaginea
+Mapping.strings::Corners	Colțuri
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Șablon
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Implicit
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Nu s-au găsit forme evidente. Redu Dim. minimă, setează Focalizarea la Toate sau folosește Obiect principal.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Atinge forma pe care vrei să o extragi.
+Mapping.strings::MAPPING_TUT_NEXT	Înainte
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Comută între Decupaj, Adâncime și Linii.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Mută punctul fix
+Mapping.strings::MAPPING_DELETE	Șterge
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Alege cum vrei să folosești fotografia în Mapare.
+Mapping.strings::MAPPING_SHAPE_TEXT	Text
+Mapping.strings::Use Template Image	Folosește imaginea șablon
+Mapping.strings::MAPPING_ROUND_CORNER	Rotunjește colțul
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Poligoanele nu pot deforma imaginile de intrare. Atinge Redare și treci la modul mască pentru a le afișa.
+Mapping.strings::MAPPING_CORNER_RADIUS	Raza colțului
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Nu există date de imagine utilizabile.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Oglindește vert.
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Elimină punctul fix
+Mapping.strings::A camera is required to capture a mapping background.	Ai nevoie de o cameră pentru a fotografia un fundal de mapare.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Folosește imaginea șablon
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Opțiuni
+Mapping.strings::A camera is required for April Tag Tracking.	Urmărirea AprilTag necesită o cameră.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Proiectează patru etichete AprilTag pentru a fotografia și alinia automat fundalul.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Poți avea un singur fundal de mapare. Unul nou îl va înlocui pe cel actual.
+Mapping.strings::MAPPING_CUBE_ROLL	Înclinare
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Culori de contrast
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Imagine încărcată. Se detectează dreptunghiuri…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Sensibilitate
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Introdu text
+Mapping.strings::MAPPING_SHAPE_POLYGON	Poligon
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Fă o fotografie și identifică automat formele
+Mapping.strings::MAPPING_REMOVE_WELD	Separă colțurile
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Adaugă fundal de mapare
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Este necesar accesul la cameră
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Copiază mai întâi o imagine în clipboard și încearcă din nou.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Manual
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Detaliu formă
+Mapping.strings::MAPPING_TUT_1_BODY	Maparea transformă obiectele reale în ecrane. Formele pe care le desenezi aici devin lumină din proiector.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Dim. minimă
+Mapping.strings::MAPPING_ROTATE_180	Rotește 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Alege cum vrei să fotografiezi suprafața de proiecție.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Configurări mapare
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Poligoanele pot fi folosite doar în modul mască
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Mască dreptunghiulară
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	E la locul lui
+Onboarding.strings::CONNECTION_PLACE_TITLE	Așază proiectorul
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Durează 1–2 minute
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Conectează-le pe amândouă la aceeași rețea Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Nu, am nevoie de un proiector
+Onboarding.strings::CONNECTION_LINK_MANUAL	Conectează manual
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Setează-ți preferințele
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Creează vizualuri spectaculoase care dau viață spațiului tău.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	E conectat
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Creează-ți primul videomapping de test
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Fără proiector? Nicio problemă.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Alege-l din lista AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Proiector conectat
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Cea mai simplă configurare
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Conectează proiectorul
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Obiectiv
+Onboarding.strings::WELCOME_TITLE	Bun venit în\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Încearcă pe acest ecran
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link sau AirPlay, ideal pentru teste.
+Onboarding.strings::CONNECTION_DONE_BODY	Proiectorul e pregătit. Hai să mapăm primul tău obiect.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Simplu
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Redu luminile pentru cele mai bune culori
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Conectează capătul HDMI la proiector
+Onboarding.strings::CONNECTION_HELP_CABLE	Împinge bine cablul la ambele capete
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Videomapping în buzunarul tău
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Folosește AirPlay
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Personalizează-ți preferințele de mapare
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Atinge „%@” ca să adaugi o formă.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Cum funcționează
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Totul e gata!
+Onboarding.strings::CONNECTION_HELP_LENS	Scoate capacul obiectivului și trezește proiectorul din standby
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Deschide Lazy Lighting Link pe proiector
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Funcționează cu orice proiector
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Pornește proiectorul și alege HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Căutăm pisica
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Încă nu ai nevoie de proiector
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Pornește Apple TV-ul sau proiectorul AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Încearcă pașii de mai jos, apoi verifică din nou.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	E deschisă
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Sunt în aceeași rețea Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Trage colțul deplasat la locul lui.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Începe să creezi acum, adaugă un proiector mai târziu
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Primul tău videomapping e gata
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Conectează cu un cablu %@ la HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Descoperă echipamentele recomandate de noi pentru un sistem complet de videomapping.
+Onboarding.strings::ONBOARDING_TAGLINE	Videomapping în buzunarul tău.
+Onboarding.strings::CONNECTION_POWER_BODY	Apasă butonul de pornire și scoate capacul obiectivului, dacă are.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Creează-ți primul videomapping
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Creează-ți primul show în câteva minute
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Prima mea mapare
+Onboarding.strings::CONNECTION_CONNECTING	Se conectează…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Mapează orice, doar cu telefonul tău.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Conectează proiectorul ca să-ți afișezi videomappingul
+Onboarding.strings::CONNECTION_SKIP_SETUP	Omite configurarea proiectorului
+Onboarding.strings::CONNECTION_HELP_POWER	Asigură-te că proiectorul e pornit
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Faianță
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Vezi proiectoare\nși accesorii recomandate
+Onboarding.strings::CONNECTION_METHOD_TITLE	Alege metoda de conectare
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Începe fără proiector
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link transformă proiectorul într-un ecran wireless și poate reda singur videoclipuri finalizate. Descarc-o din magazinul de aplicații al proiectorului.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Privește-l cum se luminează
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Super! Hai să redăm noul tău videomapping.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Atinge vizualul evidențiat ca să-l aprinzi.
+Onboarding.strings::WELCOME_SUBTITLE	Videomapping fără complicații
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Conectează portul Lightning al dispozitivului %@ la portul HDMI al proiectorului.
+Onboarding.strings::CONNECTION_METHOD_BODY	Conectează proiectorul la acest dispozitiv pentru a crea primul tău videomapping.
+Onboarding.strings::CONNECTION_DONE_TITLE	Totul e gata!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Conectează portul USB al dispozitivului %@ la portul HDMI al proiectorului.
+Onboarding.strings::CONNECTION_PLACE_BODY	Pune-l pe o masă sau pe un trepied și îndreaptă-l spre ce vrei să luminezi.
+Onboarding.strings::WELCOME_START_BUTTON	Începe
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Îți pregătim proiectul
+Onboarding.strings::CONNECTION_CHECK_NO	Nu, nu văd nimic
+Onboarding.strings::CONNECTION_TV_TITLE	Fără proiector? Nicio problemă.
+Onboarding.strings::ONBOARDING_PICK_BODY	Alege un șablon ca să începi
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Încă nu găsim proiectorul tău
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Videomapping gata!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Deschide Live Cast în aplicație
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Conectează fără fir
+Onboarding.strings::CONNECTION_CHECK_BODY	Proiectorul ar trebui să afișeze acum o grilă albă cu logoul Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	Dacă ai deja unul, te ajutăm să-l conectezi într-un minut. Dacă nu, poți începe oricum să creezi imediat.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Conectează cablul la %@
+Onboarding.strings::CONNECTION_HELP_PORT	Încearcă alt port HDMI sau alt cablu
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Îți salvăm videomapping-ul
+Onboarding.strings::CONNECTION_HELP_RETRY	Verifică din nou
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Continuând, accepți documentele „%1$@” și „%2$@”
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Da, chiar și pe cel din fundul dulapului.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Alege un stil
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Dacă adaptorul are un port de încărcare, conectează-l la curent
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Fără întârziere
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Prima dată? Deschide ghidul
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	%@ și proiectorul trebuie să fie în aceeași rețea.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Orientat spre obiect, cam pe centru
+Onboarding.strings::CONNECTION_CABLE	Conectează prin cablu
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Cu cablu sau wireless
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Ai nevoie de un cablu?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Schimbă intrarea proiectorului la HDMI dacă nu se conectează automat.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Pornește Apple TV-ul sau proiectorul AirPlay, apoi alege-l din listă.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Îți încărcăm vizualurile
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Scoate cablul și conectează-l din nou
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Hai să aducem imaginea pe perete
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	La aproximativ 1–3 m distanță
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Poți schimba asta mai târziu.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Se așteaptă proiectorul…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Atinge + pentru a alege un vizual.
+Onboarding.strings::CONNECTION_POWER_TITLE	Pornește proiectorul
+Onboarding.strings::CONNECTION_HDMI_TITLE	Alege HDMI pe proiector
+Onboarding.strings::CONNECTION_HELP_INPUT	Setează intrarea (sursa) proiectorului pe HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Căutăm proiectorul tău…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Cutie
+Onboarding.strings::CONNECTION_CHECK_TITLE	Vezi asta pe perete?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Ajustează maparea
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Dispozitivul e conectat, deci de obicei e o setare a proiectorului.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Începe maparea
+Onboarding.strings::CONNECTION_TV_BODY	Redă vizualuri chiar aici pe ecran și conectează un proiector când vei avea unul.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Îți aplicăm stilul
+Onboarding.strings::WELCOME_TITLE_ALT	Bun venit în\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Încă un pas până la primul tău videomapping
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Vezi ghidul de conectare
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Folosește orice proiector
+Onboarding.strings::CONNECTION_POWER_CONFIRM	E pornit
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Conectează proiectorul meu
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Creează-ți prima mapare
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Alege un șablon
+Onboarding.strings::CONNECTION_CHECK_YES	Da, îl văd
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Începe să creezi vizualuri acum și conectează proiectorul mai târziu.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Proiectorul apare mai jos. Atinge-l pentru a te conecta.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Totul se potrivește perfect.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Creează-ți primul proiect
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Vezi cabluri compatibile
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Descarc-o din magazinul de aplicații al proiectorului dacă nu e instalată încă.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Mapează orice, doar cu iPadul tău.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Nu am încă un proiector
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Vârtej
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Scânteiere
+Parameters.strings::PARAMETERS_BLOOM	Strălucire difuză
+Parameters.strings::PARAMETERS_CHARGE	Sarcină
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Derivă
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Difuzie adâncime
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Număr de straturi
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Înclinare fațete
+Parameters.strings::PARAMETERS_SHATTER	Spargere
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Lungime umbre
+Parameters.strings::PARAMETERS_VEL_FLOW	Flux de viteză
+Parameters.strings::PARAMETERS_GROUP_TIME	Timp
+Parameters.strings::PARAMETERS_TRAILS	Urme
+Parameters.strings::PARAMETERS_TILE_SIZE	Mărime dale
+Parameters.strings::PARAMETERS_SMOKE	Fum
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Lățime fir
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Nuanța plăcuțelor
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Contrast margini
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Unduirea flăcării
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Căldura lămpii
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Fundal transparent
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Dispersie culori
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Număr de fire
+Parameters.strings::PARAMETERS_NODE_COUNT	Număr de noduri
+Parameters.strings::PARAMETERS_ROTATE_X	Rotație X
+Parameters.strings::PARAMETERS_SLICES	Sectoare
+Parameters.strings::PARAMETERS_GROUP_RING	Inel
+Parameters.strings::PARAMETERS_GROUP_FX	Efecte
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Viteză paletă
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Scânteia creionului
+Parameters.strings::PARAMETERS_BRIGHTNESS	Luminozitate
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Strălucire contur
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Netezime
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Separare culori
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Tremurul liniilor
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Respirația punctelor
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Densitate simboluri
+Parameters.strings::PARAMETERS_CHAOS	Haos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Viteză
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Rupere
+Parameters.strings::PARAMETERS_SPREAD	Dispersie
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Grosime fulgere
+Parameters.strings::PARAMETERS_VALUE	Valoare
+Parameters.strings::PARAMETERS_BORDER_COLOR	Culoare contur
+Parameters.strings::PARAMETERS_SWIRL	Vârtej
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Căldură metal
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Viteză tunel
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Adâncime textură
+Parameters.strings::PARAMETERS_FLICKER	Pâlpâire
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Netezirea petelor
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fizică
+Parameters.strings::PARAMETERS_POST_FX	Efecte finale
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Cerneală de benzi desenate
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Paralaxă adâncime
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Deriva plăcuțelor
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Scară vene
+Parameters.strings::PARAMETERS_TILES	Dale
+Parameters.strings::PARAMETERS_VIEW_Y	Vedere Y
+Parameters.strings::PARAMETERS_BOUNCE	Ricoșeu
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Divizare culori
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Înălțimea luminii
+Parameters.strings::PARAMETERS_NODES	Noduri
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Amestecarea zonelor
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Frecvență paletă
+Parameters.strings::PARAMETERS_PHASE_B	Fază albastră
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Lățime lumină
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Oscilația petelor
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Cicluri de culori
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Strălucirea scurgerii
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Număr de ecouri
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Straturi de hașură
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Unghi lumină
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Spațiere ecouri
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Mărimea plăcuțelor
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Halou
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Model
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Număr de straturi
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Schimbare pixeli
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Remanență
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Lățime deschidere
+Parameters.strings::PARAMETERS_GROUP_BOX	Cutie
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Culoarea flăcării
+Parameters.strings::PARAMETERS_POS_Y	Poziție Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Lățime scanare
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Cantitatea de ploaie
+Parameters.strings::PARAMETERS_DETAIL	Detaliu
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Decalaj nuanță
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Claritate perdele
+Parameters.strings::PARAMETERS_OBLIQUE	Oblic
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Mișcare plăci
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	Separare RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Ordinea tușelor
+Parameters.strings::PARAMETERS_ROTATE	Rotește
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Adâncimea reliefului
+Parameters.strings::PARAMETERS_WARMTH	Căldură
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Mozaic
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Număr de fulgere
+Parameters.strings::PARAMETERS_COLOR	Culoare
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Luciul picăturilor
+Parameters.strings::PARAMETERS_SMOOTHNESS	Netezime
+Parameters.strings::PARAMETERS_VIGNETTE	Vinietă
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Varietatea tuburilor
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Mărime puncte
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Baleiaj de sclipiri
+Parameters.strings::PARAMETERS_DRAW_HUE	Nuanța desenului
+Parameters.strings::PARAMETERS_WALL_HUE	Nuanța peretelui
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Atracția liniilor
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Rătăcire
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Lumină 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Viteză zoom
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Ritmul clipirii
+Parameters.strings::PARAMETERS_FLOW_SPEED	Viteză flux
+Parameters.strings::PARAMETERS_GROUP_COLOR	Culoare
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Lățime puls
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Lumină roșie
+Parameters.strings::PARAMETERS_PHASE	Fază
+Parameters.strings::PARAMETERS_REPETITIONS	Repetări
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Nuanța stelelor
+Parameters.strings::PARAMETERS_BREATHE	Respirație
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Decalaj
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Răspuns pantă
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Coliziune
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Cascadă
+Parameters.strings::PARAMETERS_HUE_SHIFT	Deplasare nuanță
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Dispersie adâncime
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Lățime linii
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Distanța dintre inele
+Parameters.strings::PARAMETERS_DYE_FLOW	Flux de pigment
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Lățime linie
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Strălucirea rosturilor
+Parameters.strings::PARAMETERS_MODE	Mod
+Parameters.strings::PARAMETERS_RING_WIDTH	Lățime inel
+Parameters.strings::PARAMETERS_DEPTH	Adâncime
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Lungimea tușei
+Parameters.strings::PARAMETERS_GROUP_OPENING	Deschidere
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Contrastul hașurii
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Mărime pensulă
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Lumină centrală
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Raza petelor
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Lățimea laserului
+Parameters.strings::PARAMETERS_DEPTH_CURL	Cârlionțare
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Urma scanării
+Parameters.strings::PARAMETERS_ERUPTION	Erupție
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Frecvență culoare
+Parameters.strings::PARAMETERS_VEL_TRAILS	Urme de viteză
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Opacitate
+Parameters.strings::PARAMETERS_SQUARE	Pătrat
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Sclipire
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Saturație de accent
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Grosimea creionului
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Deformare textură
+Parameters.strings::PARAMETERS_ACCENT_HUE	Nuanță de accent
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Raza undei
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spirale
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Cantitate de culoare
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Luciu
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Linii fundal
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Dungi / Vinietă
+Parameters.strings::PARAMETERS_EXPONENT	Exponent
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Viteză oscilație
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Viteză ciclu culori
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Scară reflexii
+Parameters.strings::PARAMETERS_RINGS	Inele
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Strălucire difuză
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Atenuare
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Alfa strat
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Mărimea picăturilor
+Parameters.strings::PARAMETERS_NODE_ORBIT	Orbita nodurilor
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Căldură
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Intensificare lumini
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Lumină apă
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Lățime plumb
+Parameters.strings::PARAMETERS_CORE_BIAS	Influența centrului
+Parameters.strings::PARAMETERS_L2_INTENSITY	Intensitate L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Alb perlat
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Înălțime deschidere
+Parameters.strings::PARAMETERS_SEQUENCE	Secvență
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Scară celule
+Parameters.strings::PARAMETERS_PALETTE	Paletă
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Trepte de culoare
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Sarcină adâncime
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Saturație
+Parameters.strings::PARAMETERS_KALEIDO	Caleidoscop
+Parameters.strings::PARAMETERS_SPEED	Viteză
+Parameters.strings::PARAMETERS_CURVE	Curbă
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Amplificare formă
+Parameters.strings::PARAMETERS_NODE_SIZE	Mărimea nodurilor
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Strălucire urme
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Contrast
+Parameters.strings::PARAMETERS_GRAVITY	Gravitație
+Parameters.strings::PARAMETERS_HORIZONTAL	Orizontal
+Parameters.strings::PARAMETERS_ITERATIONS	Iterații
+Parameters.strings::PARAMETERS_LINE_WIDTH	Lățime linie
+Parameters.strings::PARAMETERS_BREAKUP	Fragmentare
+Parameters.strings::PARAMETERS_COLOR_BOOST	Intensificare culoare
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Număr de panglici
+Parameters.strings::PARAMETERS_INTENSITY	Intensitate
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Viteză ciclu
+Parameters.strings::PARAMETERS_RAINBOW	Curcubeu
+Parameters.strings::PARAMETERS_PULSE	Puls
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Formă
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Structură
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Lumină țesătură
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Grosimea peretelui
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Legănarea vântului
+Parameters.strings::PARAMETERS_BANDS	Benzi
+Parameters.strings::PARAMETERS_WIDTH	Lățime
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Tremurul mâinii
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Flux
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Traseul baleiajului
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Număr de perdele
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Bâzâit
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Nuanța laserului
+Parameters.strings::PARAMETERS_ROTATE_Y	Rotație Y
+Parameters.strings::PARAMETERS_PETALS	Petale
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Dispersie curcubeu
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Nuanță A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Lumină fundal
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Termic
+Parameters.strings::PARAMETERS_PAN_BASE	Deplasare de bază
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Grad de deformare
+Parameters.strings::PARAMETERS_WAVE_SPEED	Viteză unde
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Linii de scanare
+Parameters.strings::PARAMETERS_OVERSCAN	Suprascanare
+Parameters.strings::PARAMETERS_WARP_SCALE	Scară deformare
+Parameters.strings::PARAMETERS_FOV	Câmp vizual
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Curbă adâncime
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Tuburi aprinse
+Parameters.strings::PARAMETERS_INK_TRAILS	Urme de cerneală
+Parameters.strings::PARAMETERS_ROUGHNESS	Rugozitate
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Claritatea crestei
+Parameters.strings::PARAMETERS_Z_SPEED	Viteză Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Lățime fascicul
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Moliciune fum
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Verde / Violet
+Parameters.strings::PARAMETERS_SCALE	Scară
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Ciclu de culori
+Parameters.strings::PARAMETERS_GAMMA	Gama
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Netezire caleido
+Parameters.strings::PARAMETERS_GROUP_BORDER	Contur
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Mărimea roiului
+Parameters.strings::PARAMETERS_GROUP_DRAW	Desen
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Lumină albastră
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Atingere
+Parameters.strings::PARAMETERS_REPEAT	Repetă
+Parameters.strings::PARAMETERS_ROTATE_BASE	Rotație de bază
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Adâncime pliuri
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Lumină
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Lumină crustă
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Deformare adâncime
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Material
+Parameters.strings::PARAMETERS_LIGHT_MODE	Mod luminos
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Strălucire jar
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Viteza alunecării
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Granulație
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Transformare
+Parameters.strings::PARAMETERS_RADIUS	Rază
+Parameters.strings::PARAMETERS_TWIST	Răsucire
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Număr de coloane
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Răsucire
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Jerbă de scântei
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Cor
+Parameters.strings::PARAMETERS_WIGGLE	Oscilație
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Distanța hașurilor
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Lățime inel
+Parameters.strings::PARAMETERS_HUE_SPEED	Viteză nuanță
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Refracție
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Aderența marginilor
+Parameters.strings::PARAMETERS_FILL_OPACITY	Opacitate umplere
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Luciul lacului
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplitudine
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Decalajul rupturii
+Parameters.strings::PARAMETERS_THICKNESS	Grosime
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Sursa paletei
+Parameters.strings::PARAMETERS_EMBERS	Jăratic
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Respirație
+Parameters.strings::PARAMETERS_GROUP_LOOK	Aspect
+Parameters.strings::PARAMETERS_COLOR_FLOW	Flux de culoare
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Contrastul dârelor
+Parameters.strings::PARAMETERS_VIEW_X	Vedere X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Ramificații
+Parameters.strings::PARAMETERS_BACKGROUND	Fundal
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Umplere sector
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Flux textură
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Pasul punctelor
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Grosimea cernelii
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Contrast textură
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Înălțime lumină
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Bandă de ton
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Culoarea cernelii
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Coliziuni între forme
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Relief suprafață
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Frecvență oscilație
+Parameters.strings::PARAMETERS_GROUP_POST	Postprocesare
+Parameters.strings::PARAMETERS_FADE	Estompare
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Lumină verde
+Parameters.strings::PARAMETERS_MELT	Topire
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Raza legăturilor
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Netezire pliuri
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Număr de pliuri
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Puterea lentilei
+Parameters.strings::PARAMETERS_LIGHT	Lumină
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Influența formei
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Răspândirea loviturilor
+Parameters.strings::PARAMETERS_SHARPNESS	Claritate
+Parameters.strings::PARAMETERS_CORONA	Coroană
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Îndoire adâncime
+Parameters.strings::PARAMETERS_BRANCHES	Ramuri
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Rotație de bază Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Scara nebuloasei
+Parameters.strings::PARAMETERS_STRIPES_VIG	Dungi/Vinietă
+Parameters.strings::PARAMETERS_DEPTH_HUE	Nuanță
+Parameters.strings::PARAMETERS_FLOW	Flux
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Cantitate de nuanță
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Reflexie speculară
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Aplică tuturor videoclipurilor
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Licărire
+Parameters.strings::PARAMETERS_MOTION	Mișcare
+Parameters.strings::PARAMETERS_SIZE	Mărime
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Lățime panglică
+Parameters.strings::PARAMETERS_LAYERS	Straturi
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Iterații presiune
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Creștere scară
+Parameters.strings::PARAMETERS_LIQUIFY	Lichefiere
+Parameters.strings::PARAMETERS_WARP_SPEED	Viteză deformare
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Tonul cernelii
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Scară textură
+Parameters.strings::PARAMETERS_GROUP_MOTION	Mișcare
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Ramificare
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Detaliu culoare
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Frecvența erorilor
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Luminozitate
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Descreștere ecou
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Opacitate fundal
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Strălucirea stelelor
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Transmisie lumină
+Parameters.strings::PARAMETERS_GROUP_GLOW	Strălucire
+Parameters.strings::PARAMETERS_WARP_AMT	Grad de deformare
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Alergători
+Parameters.strings::PARAMETERS_ROT_X_BASE	Rotație de bază X
+Parameters.strings::PARAMETERS_STYLE	Stil
+Parameters.strings::PARAMETERS_PALETTE_VAL	Valoare paletă
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Înălțimea flăcării
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Rază
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Intensitatea tentei
+Parameters.strings::PARAMETERS_FOCAL	Distanță focală
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Alfa moale
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Culoarea crestei
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Raza celulelor
+Parameters.strings::PARAMETERS_SPIN	Rotire
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Sclipire
+Parameters.strings::PARAMETERS_CURL	Cârlionțare
+Parameters.strings::PARAMETERS_ORBIT	Orbită
+Parameters.strings::PARAMETERS_COVERAGE	Acoperire
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Urmează tușele
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Detaliul tușelor
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Scară fractal
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Separare straturi
+Parameters.strings::PARAMETERS_SPARK	Scânteie
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Număr de contururi
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Menținere
+Parameters.strings::PARAMETERS_HUE	Nuanță
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Strălucire
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Fulgerarea cerului
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Nuanța alergătorilor
+Parameters.strings::PARAMETERS_FALLOFF	Atenuare
+Parameters.strings::PARAMETERS_GROUP_NOISE	Zgomot
+Parameters.strings::PARAMETERS_BORDER	Contur
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Număr de rânduri
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Răspuns adâncime
+Parameters.strings::PARAMETERS_TORUS_TUBE	Tubul torului
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Strălucirea licuricilor
+Parameters.strings::PARAMETERS_VIEW_Z	Vedere Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Mod Perlin
+Parameters.strings::PARAMETERS_SHAPE	Formă
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulență
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Unghiul scanării
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Fractură
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Adâncime unde
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Dispersia petelor
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Contrast pop
+Parameters.strings::PARAMETERS_OPEN	Deschide
+Parameters.strings::PARAMETERS_WAVE	Undă
+Parameters.strings::PARAMETERS_CLEAR	Șterge
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Tunel
+Parameters.strings::PARAMETERS_ROUNDNESS	Rotunjire
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Ciclu de culori
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Frecvența loviturilor
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Viteză rotație
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Rotirea rasterului
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Forță unde
+Parameters.strings::PARAMETERS_GLOW	Strălucire
+Parameters.strings::PARAMETERS_INK	Cerneală
+Parameters.strings::PARAMETERS_GROUP_BLOB	Pată
+Parameters.strings::PARAMETERS_PALETTE_SAT	Saturație paletă
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Umbre proiectate
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Lățimea rosturilor
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Număr de inele
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Refracția apei
+Parameters.strings::PARAMETERS_PHASE_R	Fază roșie
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Rotație
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Scară prisme
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Rotație textură
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Accent pe margini
+Parameters.strings::PARAMETERS_WOBBLE	Legănare
+Parameters.strings::PARAMETERS_LINES	Linii
+Parameters.strings::PARAMETERS_COMPLEXITY	Complexitate
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Lungime urme
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Scară textură
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Intensitate lumină
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Decalaj pliuri
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Iluminare
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Temperatură
+Parameters.strings::PARAMETERS_ECHO	Ecou
+Parameters.strings::PARAMETERS_INK_BRIGHT	Luminozitate cerneală
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Densitatea curbelor
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Lumină 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Luminozitate culoare
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Scară panouri
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Raza torului
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Irizare
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Amestec de culoare
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Refracție adâncime
+Parameters.strings::PARAMETERS_DARKNESS	Întunecare
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Pasul grilei
+Parameters.strings::PARAMETERS_RATE	Ritm
+Parameters.strings::PARAMETERS_BEND	Îndoire
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Mișcare culoare
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Persistență
+Parameters.strings::PARAMETERS_FOLD	Pliu
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Pâlpâire
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Lumina nebuloasei
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Lichid
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Textură
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Scară fum
+Parameters.strings::PARAMETERS_TINT	Tentă
+Parameters.strings::PARAMETERS_FILL_COLOR	Culoare umplere
+Parameters.strings::PARAMETERS_EVOLVE	Evoluție
+Parameters.strings::PARAMETERS_COLOR_SPEED	Viteză culoare
+Parameters.strings::PARAMETERS_L1_INTENSITY	Intensitate L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Deplasare culoare
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Număr de linii
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Zimțare
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Lungime dâre
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Grad de umplere
+Parameters.strings::PARAMETERS_ROTATION	Rotație
+Parameters.strings::PARAMETERS_ZOOM	Zoom
+Parameters.strings::PARAMETERS_BACK_Z	Perete spate Z
+Parameters.strings::PARAMETERS_DROP	Cădere
+Parameters.strings::PARAMETERS_DARK_MODE	Mod întunecat
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Oscilația nuanței
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Mărime stele
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Grosimea tubului
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Intensificare culoare
+Parameters.strings::PARAMETERS_POS_X	Poziție X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Mărimea petelor
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Umplerea benzilor
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Unghiul scurgerii
+Parameters.strings::PARAMETERS_BLOB_COUNT	Număr de pete
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Pulsul legăturilor
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Transluciditate
+Parameters.strings::PARAMETERS_FREQUENCY	Frecvență
+Parameters.strings::PARAMETERS_MORPH	Transformare formă
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fractal
+Parameters.strings::PARAMETERS_SHINE	Strălucire
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Strălucirea capului
+Parameters.strings::PARAMETERS_AMOEBAS	Amibe
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Punct de topire
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Combustibil
+Parameters.strings::PARAMETERS_VERTICAL	Vertical
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Scară fațete
+Parameters.strings::PARAMETERS_SATURATION	Saturație
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Interval adâncime
+Parameters.strings::PARAMETERS_GROUP_FILL	Umplere
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Haosul coloanelor
+Parameters.strings::PARAMETERS_FORCE	Forță
+Parameters.strings::PARAMETERS_CELL_SIZE	Mărime celule
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Scară apă
+Parameters.strings::PARAMETERS_GROUP_FLARE	Licărire
+Parameters.strings::PARAMETERS_MOVE	Deplasare
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Culoarea gazului
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Lungimea scurgerii
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Rotație
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Mărimea blocurilor
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Ondulație
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Valuri încrucișate
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Densitate puncte
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Număr de curenți
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometrie
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Ritm respirație
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Unghi orbită
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Numărul stelelor
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Comenzi
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Semnal
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Nuanța licuricilor
+Parameters.strings::PARAMETERS_ANIM_SPEED	Viteză animație
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Strălucirea conturului
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Nuanța tentei
+Parameters.strings::PARAMETERS_GROUP_VIEW	Vedere
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulență
+Parameters.strings::PARAMETERS_DRIFT	Derivă
+Parameters.strings::PARAMETERS_PHASE_G	Fază verde
+Parameters.strings::PARAMETERS_WANDER	Rătăcire
+Parameters.strings::PARAMETERS_STRANDS	Fire
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Strălucire margini
+Parameters.strings::PARAMETERS_WARP	Deformare
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Luminozitate ieșire
+Parameters.strings::PARAMETERS_OPACITY	Opacitate
+Parameters.strings::PARAMETERS_RIPPLE	Ondulație
+Parameters.strings::PARAMETERS_AMBIENT	Lumină ambientală
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Aranjare
+Parameters.strings::PARAMETERS_DOT_RADIUS	Raza punctelor
+Parameters.strings::PARAMETERS_SPACING	Spațiere
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Număr de pixeli
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Viteză opusă
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Ieșire
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plasmă
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Nuanța fulgerului
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Aburul geamului
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Vivacitate
+Parameters.strings::PARAMETERS_OCTAVES	Octave
+Parameters.strings::PARAMETERS_CONTRAST	Contrast
+Parameters.strings::PARAMETERS_DENSITY	Densitate
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Densitate stele
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Preluare culoare
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Coada cometei
+Parameters.strings::PARAMETERS_VARIATION	Variație
+Parameters.strings::PARAMETERS_SCROLL	Derulare
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Trasee
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Lățime vene
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Lustru
+Parameters.strings::PARAMETERS_GROUP_RINGS	Inele
+Parameters.strings::PARAMETERS_TIME_SPEED	Viteză timp
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Lățime panglică
+Parameters.strings::PARAMETERS_GROUP_WARP	Deformare
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Nuanță B
+Parameters.strings::PARAMETERS_BAND_PUSH	Deplasarea benzilor
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Opacitate contur
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Curbe principale
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Vrei să suprascrii sau să salvezi o copie nouă?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Suprapune treptat scena următoare
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Nu s-au găsit camere. Conectează o cameră și atinge Reîmprospătează.
+Play.strings::PLAY_ALL	Toate
+Play.strings::TV_AIRPLAY_PICKER_HELP	Alege proiectorul, televizorul sau Apple TV pentru conectare automată. Nu apare? Folosește Oglindire ecran din Centrul de control.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Deschide Centrul de control
+Play.strings::TV_UPLOAD_MISSING_FILE	Fișierul înregistrării lipsește.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Forța injectării
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Se descarcă din iCloud dacă este necesar. Lasă acest ecran deschis sau atinge Anulează.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Rată de biți redusă și mai multă capacitate liberă de trimitere pentru redare stabilă.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Un vizual de fundal mascat cu forme: o imagine continuă pe toate formele.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Opacitatea cadrelor vecine
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Conectează
+Play.strings::SKETCH_ERASER	Radieră
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Nu se poate contacta televizorul. Asigură-te că ambele dispozitive sunt pe aceeași rețea Wi-Fi și că aplicația TV este deschisă.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Trage colțurile fotografiei până când cadrul alb 16:9 se potrivește cu proiecția. Apropie sau depărtează două degete pentru zoom și deplasează imaginea pentru reglaje fine.
+Play.strings::TV_WIRELESS_CAST_TITLE	Conexiune fără fir
+Play.strings::TV_LAZY_LINK_TITLE	Conectează prin Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — așteaptă semnal…
+Play.strings::TV_PAIR_REJECTED_FORMAT	Televizorul a respins autentificarea (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d c
+Play.strings::PLAY_DRAW_EFFECTS	Efecte de desen
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Alege efectele care se aplică înainte și după decuparea intrării.
+Play.strings::SKETCH_DRAW_IN	Desenează în
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Nuanța desenului
+Play.strings::FX_NAME_ZOOM	Zoom
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Par-impar
+Play.strings::PLAY_SHADERS	Shadere
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Actualizat: %@
+Play.strings::PLAY_BANK_HEADING	GRUP
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Adaugă primul efect
+Play.strings::SHADER_PARAM_SPEED	Viteză
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Recepționează pe toate canalele MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Alege dispozitivul din listă
+Play.strings::TV_NO_PROJECTORS_FOUND	Nu s-au găsit proiectoare
+Play.strings::PARAM_INFO_SET_BPM	Setează BPM
+Play.strings::PLAY_SAVE_CANCEL	Anulează
+Play.strings::PLAY_FX_PRE_CROP	Înainte de decupare
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Efectele se suprapun peste vizual.\nÎncearcă Caleidoscop sau Mozaic.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Permite accesul la rețeaua locală pentru Lazy Lighting în Configurări ca să îți găsească televizorul.
+Play.strings::PLAY_FULL_SCREEN	Ecran complet
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Restabilește
+Play.strings::PLAY_RECORD_DURATION	Durată
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Dacă vrei să configurezi proiectorul mai târziu, o poți face de aici.
+Play.strings::PLAY_RECORD_TITLE	Înregistrează
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Anulează
+Play.strings::PLAY_DRAW	Desenează
+Play.strings::PLAY_PREVIEW_EMPTY	Adaugă un vizual pentru a începe
+Play.strings::PLAY_VISIBILITY	Vizibilitate
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Descarcă aplicația Lazy Lighting Link pe proiectorul cu Android TV sau Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Readuce setările, decuparea și efectele vizualului la valorile implicite.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Arată numele proiectului lângă pictograma de configurări din bara de sus.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Atribuie MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Mișcă un control fizic pentru a-l atribui sau introdu numărul său CC.
+Play.strings::TV_CAST_WIFI_HINT	Asigură-te că Lazy Lighting Link și dispozitivul tău sunt pe aceeași rețea Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Volum
+Play.strings::PLAY_SAVE_SAVE_NEW	Salvează ca nou
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Conectat la TV
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Contralumină
+Play.strings::SKETCH_REGION_OUTSIDE	În afara formelor
+Play.strings::SHADER_PARAM_DIAGONAL	Diagonală
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Imaginea sursă salvată nu a putut fi citită.
+Play.strings::PARAM_MIDI_LEARN	Învață
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Vizualuri: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Suprascanare
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Ieșire
+Play.strings::SHADER_PARAM_ENABLED	Activat
+Play.strings::PARAM_MIDI_MORE_INFO	Mai multe informații
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Imaginea sursă nu a putut fi convertită în date.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Adaugă parametru
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Deschide „Playback” în aplicația Lazy Lighting Link și asigură-te că ambele dispozitive sunt pe aceeași rețea Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Arată conturul formei la decupare
+Play.strings::PLAY_VIDEO_APPLY_ALL	Aplică tuturor videoclipurilor
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Introdu adresa IP
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Selectează proiectorul
+Play.strings::PLAY_RECORD_START	Pornește
+Play.strings::PLAY_BALL_DROP_CIRCLE	Cerc
+Play.strings::PLAY_SAVE_OVERWRITE	Suprascrie
+Play.strings::TV_PLAYBACK_AVAILABLE	Pregătit pentru redare
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Valorile mici reduc sarcina de randare și pot preveni scăderile de FPS.
+Play.strings::PARAM_INFO_VALUE_BODY	Glisorul stabilește valoarea de bază a parametrului. Cu o sursă de modulație atribuită, aceasta îl controlează automat, iar glisorul de interval stabilește valorile de început și sfârșit. Trage un mâner dincolo de celălalt pentru a inversa răspunsul. Un interval îngust dă mișcare subtilă, unul larg mișcare intensă.
+Play.strings::SHADER_PARAM_CENTER_X	Centru X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Pensulă spray
+Play.strings::SKETCH_STROKE_SMOOTHING	Netezirea trasării
+Play.strings::PLAY_DRAG_TO_DRAW	Trage pentru a desena
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Lățimea marginii
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Conectează un proiector sau ecran extern pentru statistici de ieșire live.
+Play.strings::PLAY_MASK_NO_SHAPES	Adaugă o formă de mapare pentru a folosi Mască sau Decupaj.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Adaugă primul efect
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Spray
+Play.strings::PARAM_PREVIEW_RESIZE	Redimensionează previzualizarea
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Mărime
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Indisponibil
+Play.strings::PLAY_EDIT_MAPPING	Editează maparea
+Play.strings::TV_MANUAL_ENTRY	Manual
+Play.strings::PLAY_LOAD	Încarcă
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Efecte
+Play.strings::TV_STOP_WIRELESS_CAST	Oprește transmisia wireless
+Play.strings::SKETCH_UPDATED_JUST_NOW	Chiar acum
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Unde se suprapun formele mascate, Par-impar decupează suprapunerea, iar Combină o păstrează umplută.
+Play.strings::SHADER_PARAM_AMOUNT	Intensitate
+Play.strings::PLAY_VISUAL_UNASSIGNED	Neatribuit unei forme
+Play.strings::FX_NAME_FISHEYE	Ochi de pește
+Play.strings::TV_COULD_NOT_CONNECT	Nu se poate conecta
+Play.strings::PLAY_HIDE	Ascunde
+Play.strings::TV_CONNECT_MANUALLY	Conectează manual
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Trimite la TV
+Play.strings::PLAY_VIDEO_PAUSE	Pauză
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Intensitatea remanenței
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Vâscozitate
+Play.strings::PLAY_RESET_VISUAL	Resetează vizualul
+Play.strings::TV_MANUAL_IP_MESSAGE	Introdu adresa IP a televizorului afișată la Conexiune manuală.
+Play.strings::PLAY_UNHIDE_VISUAL	Arată vizualul
+Play.strings::TV_AIRPLAY_BODY	Deschide Centrul de control, atinge Oglindire ecran și alege Apple TV sau ecranul AirPlay. Lazy Lighting detectează automat ecranul și trimite proiecția către el.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Cadrul curent a fost salvat în Poze.
+Play.strings::PLAY_PRESET_DELETE	Șterge presetarea
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Mapări salvate
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Adaugă primul tău vizual\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Acest proiector nu acceptă %@. Rată de reîmprospătare detectată: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Încearcă din nou
+Play.strings::PLAY_SCENE_TRANSITION	Tranziție
+Play.strings::PLAY_VISUAL_COVERED	Ascuns de alt vizual
+Play.strings::PLAY_PERFORMANCE_MODE	Performanță
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Atinge pentru primul tău vizual
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay poate cauza întârziere și calitate scăzută. Folosește HDMI când este posibil.
+Play.strings::PLAY_SCENE_COLOR	Culoarea scenei
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Arată vederea deformată
+Play.strings::FX_NAME_KALEIDOSCOPE	Caleidoscop
+Play.strings::PLAY_SETTINGS_TITLE	Setări de redare
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Ascunde doar lista de vizuale la derularea în „Ajustează” sau Efecte.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Mută cursorul de redare mai departe de marginea clipului.
+Play.strings::SKETCH_CLOSE_TITLE	Închizi această schiță?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Salvează
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Randare %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Un strat în spate
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Vom aprinde proiectorul în alb și vom deschide camera. Apoi poți alinia colțurile fotografiei înainte de a desena cadru cu cadru.
+Play.strings::SKETCH_DEVICE_PHOTO	Fotografie pe dispozitiv
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Importă un fișier audio
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Intensitatea strălucirii
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — neatribuit
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Scena %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Permite accesul la Poze din Configurări pentru a salva videoclipul exportat.
+Play.strings::TV_HAVING_ISSUES	Nu găsești proiectorul?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Trimite la TV
+Play.strings::PARAM_INFO_FACE_TITLE	Urmărire facială
+Play.strings::PLAY_SCENES_INFO_BODY	O scenă este o captură completă a vizualelor: fiecare atribuire, efect și setare. Creează câte una pentru fiecare moment al spectacolului (introducere, drop, ambient…) și schimbă-le cu o atingere în timpul reprezentației; maparea rămâne pe loc. Modificările se salvează mereu în scena activă.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Introdu numărul CC al controlului fizic pe care vrei să-l atribui.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Estomparea remanenței
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Adaugă cel puțin o scenă înainte de export.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Nu se poate diviza aici
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Ordonează scenele pe muzică
+Play.strings::TV_RECOMMENDED_BADGE	Recomandat
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Aliniază zona proiectată cu dreptunghiul interior. Marginile din jur vor fi păstrate.
+Play.strings::SKETCH_BRUSH_SIZE	Mărime pensulă
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Accesul la rețeaua locală este dezactivat
+Play.strings::PLAY_TRANSITION_DISSOLVE	Dizolvare
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gama
+Play.strings::PLAY_INVERSE_MASK	Mască inversă
+Play.strings::TV_PROJECTORS_SECTION	Proiectoare disponibile
+Play.strings::PLAY_TIMELINE_MUSIC	Muzică
+Play.strings::TV_MANUAL_SCAN_QR	Scanează codul QR
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Alege camera
+Play.strings::PLAY_CUTOUT	Decupaj
+Play.strings::PLAY_HIDE_ON_PAUSE	Ascunde la pauză
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Dezactivează sunetul clipurilor importate
+Play.strings::PLAY_ABOUT_MASKS	Despre măști
+Play.strings::PLAY_FADE	Estompare
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Alege durata, apoi începe înregistrarea
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Resetezi vizualul?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Vezi ghidul de conectare
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Nuanța marginii
+Play.strings::TV_PAIR_INVALID_RESPONSE	Televizorul a returnat un răspuns de autentificare nevalid.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Menține bara de sus și lista de vizuale vizibile la derulare.
+Play.strings::PLAY_NONE	Șterge
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Nu se poate trimite
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Un strat în față
+Play.strings::TV_CAST_REJECTED	Televizorul a respins conexiunea. Încearcă din nou.
+Play.strings::PLAY_CROP_UNIFORM	Uniform
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Acum poți închide aplicația. Vizualul va continua să ruleze pe televizor.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Introducere manuală
+Play.strings::PLAY_TUT_TAP_SHAPES	Atinge formele pentru a aplica vizuale
+Play.strings::PARAM_INFO_FACE_BODY	Controlează parametrul cu mișcările capului prin cameră: X și Y urmăresc poziția feței, iar Rotație urmărește înclinarea. Activează mai întâi urmărirea în meniul Reacție la sunet.
+Play.strings::PLAY_IMPORT_IMAGE	Importă imagine
+Play.strings::TV_CAST_BUFFER_SECTION	Buffer de transmisie
+Play.strings::PLAY_DELETE	Șterge
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Fotografia nu poate fi încărcată
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Permite accesul la Poze pentru a salva videoclipul exportat.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Ascunde bara de sus și lista de vizuale la derularea în „Ajustează”.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Claritatea reflexiei
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Vizualuri: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Configurări generale
+Play.strings::TV_PLAYBACK_SENDING	Se trimite la %@…
+Play.strings::PLAY_REMOTE_VIDEO	Video la distanță
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Controlează parametrul cu un buton rotativ sau fader fizic. Deschide MIDI, alege Învață și mișcă un control sau introdu numărul său CC. Atribuirile primesc acel CC pe toate canalele MIDI. Conectează controlerele în meniul Reacție la sunet.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Fotografia nu poate fi încărcată. S-a revenit la forma Cerc.
+Play.strings::PLAY_IMPORT_VIDEO	Importă video
+Play.strings::PLAY_FULLSCREEN	Ecran complet
+Play.strings::PARAM_INFO_AUDIO_BODY	Fă vizualul să reacționeze la muzică prin microfon. Bași, Medii și Înalte urmăresc benzi separate: bașii pulsează cu toba mare, înaltele cu hi-hat-ul. Volum urmărește nivelul total. Atinge o sursă pentru a o atribui, apoi reglează intervalul pentru intensitate. Sfat: bașii pe dimensiune sau luminozitate creează pulsația clasică pe ritm.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Televizorul selectat nu mai este disponibil.
+Play.strings::PLAY_SEND_TO_BACK	Trimite în spate
+Play.strings::PLAY_VIDEO_PLAY	Redă
+Play.strings::PARAM_MIDI_ASSIGN	Atribuie
+Play.strings::PLAY_SOLID_COLOR_MASK	Mască de culoare uniformă
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Este necesar accesul la Poze
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Forme: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Comută la transmisie în direct
+Play.strings::SHADER_PARAM_SLICES	Sectoare
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Corp %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulență
+Play.strings::PLAY_TAP_TO_ADD_FX	Atinge pentru a adăuga un efect
+Play.strings::TV_CAST_BUSY	Alt dispozitiv transmite deja către acest televizor. Oprește acea transmisie și încearcă din nou.
+Play.strings::SKETCH_REGION_INSIDE	În forme
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Nu s-a putut pregăti încărcarea.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Masca arată vizualul doar în formele selectate. Decupajul elimină aceste forme din vizual.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Cadrul %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Valoare și interval
+Play.strings::PLAY_RECORD_CLOSE	Închide
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Cadrul curent nu a putut fi salvat.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Viteză ciclu
+Play.strings::PLAY_LEARN_MORE	Află mai multe
+Play.strings::PLAY_SAVE_UPDATED_DATE	Actualizat 
+Play.strings::PARAM_INFO_HAND_TITLE	Urmărirea mâinii
+Play.strings::PLAY_BALL_DROP_GRAVITY	Gravitație
+Play.strings::PLAY_REORDER_INPUT	Reordonează intrările
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Există deja
+Play.strings::PLAY_SAVE_SAVED	Salvat
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Se adaugă sunetul...
+Play.strings::PLAY_VISUAL_HIDDEN	Vizual ascuns
+Play.strings::SHADER_PARAM_CENTER_Y	Centru Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Vizualul nu a putut fi încărcat
+Play.strings::PLAY_EDIT_CROP	Editează decuparea
+Play.strings::PLAY_VISUALS_SEE_ALL	Vezi tot
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Efecte și decupare
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Notă %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Ricoșeu
+Play.strings::PLAY_FIRST_EFFECT_BODY	Efectele se suprapun peste vizual.\nÎncearcă Caleidoscop sau Mozaic.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Ține telefonul cât mai aproape de lentila proiectorului.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Direcție
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Treci direct la scena următoare
+Play.strings::TV_CONNECTING	Se conectează…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Arată un mic indicator FPS live în antetul Redare.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Îndreaptă proiectorul spre suprafața pe care vrei să o conturezi.
+Play.strings::PLAY_ABOUT_EFFECTS	Despre efecte
+Play.strings::PLAY_SAVE_UPDATED	Actualizat
+Play.strings::TV_PAIR_PIN_TITLE	Introdu PIN-ul TV
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Rotire
+Play.strings::PARAM_INFO_MOD_BODY	LFO-urile cresc și scad parametrul într-o undă repetată, fără intrare. LFO-urile sincronizate urmăresc BPM-ul global. Anvelopele cresc și scad o singură dată la fiecare declanșare. Există câte patru; setează viteza și forma în meniul Reacție la sunet. Un LFO poate controla mai mulți parametri simultan.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Rezoluție
+Play.strings::TV_AIRPLAY_NOTE	AirPlay are o întârziere mai mare decât Lazy Lighting Link. Pentru spectacole live, recomandăm Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Atinge Oglindire ecran
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Buffer mediu. O alegere bună pentru transmisie în rețeaua locală.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Forța maselor
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	La derulare
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Potrivește cadrul.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Vizualul apare doar pe formele selectate.
+Play.strings::PLAY_PLAYBACK_REPEAT	Repetă
+Play.strings::PLAY_SAVE_FAILED	Salvarea a eșuat
+Play.strings::PLAY_SCENE_OPEN	Deschide
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Arată în Încadrare ultima formă selectată care nu este dreptunghiulară.
+Play.strings::SKETCH_REGION_INVERSE	Invers
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Buffer mic. Întârziere minimă, dar necesită Wi-Fi stabil.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Ștergi „%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Peste tot
+Play.strings::PLAY_PLAYBACK_ONCE	O dată
+Play.strings::TV_READ_CONNECTION_GUIDE	Citește ghidul de conectare
+Play.strings::PARAM_INFO_MOD_TITLE	LFO și anvelopă
+Play.strings::Adjust audio to new scene length	Ajustează sunetul la noua durată a scenei
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Ordine inversă a straturilor
+Play.strings::SKETCH_NAME_PLACEHOLDER	Numele schiței
+Play.strings::PLAY_CUTOUT_APPLIED	Decupaj aplicat
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Proiector adăugat manual
+Play.strings::PLAY_FX_POST_CROP	După decupare
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Deschide Configurări
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Dezactivează sunetul videoclipurilor importate în Redare.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Treci prin negru între scene
+Play.strings::PLAY_VIDEO_RESTART	Repornește
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Restabilești toate presetările?
+Play.strings::SKETCH_DELETE_MESSAGE	Toate cadrele sale vor fi șterse. Acțiunea nu poate fi anulată.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Încă nu are adâncime. Adaug-o din Opțiuni în Mapare.
+Play.strings::SKETCH_SMOOTH_STROKES	Netezește
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Aceasta va înlocui maparea actuală.
+Play.strings::TV_SCANNER_CONNECTING	Se conectează…
+Play.strings::PLAY_SCENES_INFO_TITLE	Scene
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Nicio mapare salvată
+Play.strings::SKETCH_RENAME_TITLE	Redenumește schița
+Play.strings::PLAY_REPLACE_VISUAL	Înlocuiește vizualul
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Introdu adresa IP afișată sub „Manual Connection” în aplicația TV.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Controlează randarea live a proiectorului. Setările ridicate pot consuma mai multă energie.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Netezește
+Play.strings::PLAY_BALL_DROP_RESET	Resetează
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Desenează
+Play.strings::PLAY_PRESET_UPDATE	Actualizează presetarea
+Play.strings::TV_CONNECT_WITH_CABLE	Conectează prin cablu
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Anv. %1$d
+Play.strings::PARAM_INFO_SET_UP	Configurează urmărirea
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Deplasare
+Play.strings::PLAY_PLAYBACK_LOOP	Buclă
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Editor
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Estompare principală
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Niciunul
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Ascuns în spatele altui vizual — atinge pentru a aduce în față
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Desen %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Echilibrat
+Play.strings::PLAY_HIDE_VISUAL	Ascunde vizualul
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Restabilește toate presetările
+Play.strings::TV_CAST_SEARCHING_DETAIL	Asigură-te că proiectorul este în fila „Live Cast” și pe aceeași rețea Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Camera nu este disponibilă
+Play.strings::FX_NAME_BLUR	Estompare
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Încarcă imagine
+Play.strings::PLAY_ADD_SHAPES_HINT	Adaugă forme
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Salvează maparea
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Controlează redarea, repornirea și rotirea împreună.
+Play.strings::SHADER_PARAM_BLUR	Estompare
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — timp expirat
+Play.strings::TV_PAIR_PIN_MESSAGE	Introdu codul PIN de patru cifre afișat pe televizor.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	„Trimite la TV” funcționează prin Wi-Fi cu aplicația Lazy Lighting Link pe un proiector cu Android TV sau Google TV. Sau atinge „Descarcă”, copiază videoclipul pe o unitate USB și redă-l direct de pe proiector.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	proiectorul actual
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Se analizează muzica...
+Play.strings::PLAY_TIMELINE_SPLIT	Divizează
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Gratuite
+Play.strings::PLAY_VIDEO_MUTE	Oprește sunetul
+Play.strings::PARAM_MIDI_CC_PROMPT	Introdu un număr CC între 0 și 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Fă fotografia, aliniază imaginea, apoi desenează cadrele animației peste ea.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 formă
+Play.strings::SKETCH_BRUSH_MARKER	Marker
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Intrare video live
+Play.strings::PLAY_SHOW_PROJECT_NAME	Arată numele proiectului
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Aspect
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Șterge
+Play.strings::SKETCH_DELETE_TITLE	Ștergi această schiță?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	VIDEO LIVE
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Alege un nume
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Cronologie
+Play.strings::PARAM_INFO_HAND_BODY	Controlează parametrul cu mâna prin cameră: X și Y urmăresc poziția mâinii, Rotație unghiul, iar Distanță apropierea. Activează mai întâi urmărirea în meniul Reacție la sunet.
+Play.strings::PLAY_TIMELINE_FLATTEN	Aplatizează
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Ascunde barele la derulare
+Play.strings::FX_NAME_COLOR_CYCLE	Ciclu de culori
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Mai întâi se face decuparea, apoi efectele se aplică doar pe partea decupată, așa că efectul rămâne în interiorul decupării.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Viteză flux
+Play.strings::PLAY_SCENES_INFO_WATCH	Urmărește tutorialul
+Play.strings::PLAY_VIDEO_SCOPE	Domeniu
+Play.strings::TV_PAIR_BUSY	Televizorul este ocupat. Revino la ecranul „Home” sau „Live Cast” de pe televizor și încearcă din nou.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	BPM curent: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Miniaturi minimapă
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Ascunde lista de vizualuri
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Salvat în Poze
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Vizualul umple suprafața; formele selectate sunt decupate și rămân întunecate.
+Play.strings::SHADER_PARAM_TILES	Dale
+Play.strings::PLAY_EXPORT_FINISHING	Se finalizează videoclipul...
+Play.strings::TV_OPEN_AIRPLAY	Deschide AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Nu s-a putut captura cadrul din cronologie.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Straturile noi apar în stânga sau sus în liste, nu la sfârșit.
+Play.strings::PLAY_SAVE_SAVE_COPY	Salvează o copie
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 parametru
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Aplicații TV disponibile
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Presetare %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Televizorul nu a putut fi contactat. Ține aplicația de pe televizor deschisă, conectează ambele dispozitive la aceeași rețea Wi-Fi și permite accesul la rețeaua locală pentru Lazy Lighting în Configurări. O rețea Wi-Fi pentru oaspeți sau un VPN pot bloca conexiunea.
+Play.strings::TV_SCANNER_INSTRUCTION	Scanează codul QR de pe televizor
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Pensulă stilou
+Play.strings::TV_AIRPLAY_TITLE	Conectează prin AirPlay
+Play.strings::PLAY_ENABLE	Activează
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Pensulă panglică
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Combină
+Play.strings::PLAY_UNHIDE	Arată
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Alb-negru
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Suprascrii salvarea existentă „%@”?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Pensulă marker
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Găsește butonul de oglindire
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Conectare manuală
+Play.strings::TV_SWITCH_TO_PLAYBACK	Comută la redare
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d s
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Un videoclip nu a putut fi descărcat. Verifică conexiunea.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Nu s-a putut crea imaginea PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	„%@” există deja
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Intensitatea reflexiei
+Play.strings::SKETCH_CAPTURE_INTRO	Fotografiază proiecția și animă direct peste ea.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Vizualul următor
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Șterge toate presetările salvate pentru acest vizual și revine la Presetarea A.
+Play.strings::PLAY_SHOW_FPS	Arată FPS
+Play.strings::PLAY_VISUALS	Vizuale
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Fă fotografia dintr-un loc cât mai aproape de proiector.
+Play.strings::PLAY_ADD_FX	Adaugă efect
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Nu se poate salva
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Efecte
+Play.strings::SKETCH_BRUSH_GLOW	Strălucire
+Play.strings::PLAY_MASK	Mască
+Play.strings::TV_SEARCHING	Se caută Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Randează scenele într-un video
+Play.strings::PLAY_VIDEO_VOLUME	Volum
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Nu s-a putut porni exportul video.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Forța împingerii
+Play.strings::SKETCH_PROJECTOR_PHOTO	Fotografie pe proiector
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Înainte
+Play.strings::SKETCH_ERASER_SIZE	Dimensiunea radierei
+Play.strings::PLAY_PERFORMANCE_EMPTY	Adaugă un vizual pentru a-l controla
+Play.strings::PLAY_DELETE_FAILED	Ștergerea a eșuat
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Vizualul anterior
+Play.strings::PLAY_ADD_TO_TIMELINE	Adaugă la cronologie
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Include toată zona luminată în interiorul zonei fotografiei.
+Play.strings::PARAM_OUTPUT_RANGE	Interval de ieșire
+Play.strings::PLAY_MASK_APPLIED	Mască aplicată
+Play.strings::PLAY_FIRST_VISUAL_BODY	Vizualele se redau în formele mapate. Începe cu un shader, videoclip sau imagine.
+Play.strings::TV_CAST_PROFILE_LIVE	Live
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Proiector neconectat
+Play.strings::PLAY_REORDER	Reordonează
+Play.strings::PLAY_VIDEO_UNMUTE	Pornește sunetul
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Pensulă de umplere
+Play.strings::SKETCH_CLOSE_MESSAGE	Creația ta se va închide și nu va fi adăugată la spectacol. Atinge Gata dacă vrei să o salvezi mai întâi.
+Play.strings::PLAY_CROP_ASPECT	Proporții
+Play.strings::PLAY_SELECT_INPUT	Alege vizualul
+Play.strings::PLAY_PLAYBACK_PING_PONG	Dus-întors
+Play.strings::FX_NAME_TILE	Mozaic
+Play.strings::PLAY_SAVE_NEXT	Înainte
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Ciclu de nuanță
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Parametri: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	Televizorul a respins încărcarea (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Vizualul curent continuă să ruleze. Încearcă din nou să selectezi vizualul următor.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Export simplu
+Play.strings::SKETCH_DRAFT_SAVED	Ciornă salvată
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Accesul la Poze nu este autorizat: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Fotografia nu poate fi încărcată. Imaginea precedentă a fost păstrată.
+Play.strings::PLAY_FILL	Fundal
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Difuzie
+Play.strings::TV_UPLOAD_NO_RESPONSE	Televizorul nu a răspuns.
+Play.strings::SKETCH_BRUSH_PEN	Stilou
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 vizual
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Exportul video a eșuat.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Rezoluția detectată a proiectorului este %@, deci ieșirea %@ nu este disponibilă.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Încarci „%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Reacție la sunet
+Play.strings::PLAY_SEND_TO_FRONT	Adu în față
+Play.strings::TV_PLAYBACK_SENT	Trimis la TV
+Play.strings::PLAY_VIDEO_ROTATE	Rotește 90°
+Play.strings::PLAY_TROUBLESHOOT	Depanare
+Play.strings::PLAY_BALL_DROP_IMAGE	Imagine
+Play.strings::SKETCH_ANIMATION_STYLE	Stilul animației
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Când masca are o formă suprapusă, vizualul apare doar la intersecție.
+Play.strings::PLAY_VIDEO_AUDIO	Audio
+Play.strings::SKETCH_ANIMATIONS_BODY	Creează animații cadru cu cadru și proiectează-le în buclă. Folosește Forme pentru a desena în interiorul sau în exteriorul formelor mapate.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Efectele se aplică mai întâi pe tot vizualul, apoi decuparea păstrează doar partea ta, așa că efectul poate fi tăiat la marginile decupării.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Proiector conectat
+Play.strings::PLAY_TIMELINE	Cronologie
+Play.strings::SKETCH_ALIGN	Aliniază
+Play.strings::PLAY_VIDEO_PLAYBACK	Redare
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Glisează în jos din colțul din dreapta sus
+Play.strings::TV_MANUAL_ENTER_CODE	Introdu adresa IP
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Pregătit pentru randare %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Niciun vizual găsit
+Play.strings::PLAY_SCENES_TITLE	Scene
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Încearcă din nou din ecranul de export.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Atribuie automat vizualurile noi
+Play.strings::About Effects	Despre efecte
+Play.strings::PARAM_ASSIGNED_BADGE	Atribuit
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simulare
+Play.strings::PLAY_ADD_SCENE	Adaugă scenă
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Pensulă luminoasă
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f s
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Caută vizualuri
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Mută cursorul de redare mai departe de marginea segmentului.
+Play.strings::PLAY_TUT_SCENES_HERE	Accesează scenele tale aici
+Play.strings::FX_NAME_INVERT	Inversare
+Play.strings::PLAY_MASK_INFO_TITLE	Măști și decupaje
+Play.strings::PLAY_SEND_FORWARD	Un strat în față
+Play.strings::SKETCH_ANIMATIONS_TITLE	Animații desenate
+Play.strings::SKETCH_ERROR_TITLE	Eroare de schiță
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ pregătit
+Play.strings::PLAY_BALL_DROP_SPACE	Spațiu
+Play.strings::PLAY_INPUT_CROP_LOCATION	Poziția decupării de intrare
+Play.strings::SKETCH_BRUSH_RIBBON	Panglică
+Play.strings::TV_LAZY_LINK_BODY	Deschide aplicația Lazy Lighting TV pe proiector sau televizor, apoi alege dispozitivul din lista de mai jos. Ambele dispozitive trebuie să fie pe aceeași rețea Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Prea multe încercări de asociere. Așteaptă puțin și încearcă din nou.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	O poți redeschide din ecranul camerei de schițe; va începe la aliniere.
+Play.strings::PLAY_EXPORT_TIMELINE	Exportă cronologia
+Play.strings::TV_LAZY_LINK_SUBTITLE	Descarcă aplicația pe proiectorul cu Android TV sau Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Un strat în spate
+Settings.strings::SETTINGS_REMOTE_VIDEO	Folosește ca sursă video la distanță
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Cache golit
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Mesaj
+Settings.strings::SETTINGS_GUIDE	Ghid
+Settings.strings::DOWNLOAD_VISUALS_ALL	Descarcă tot
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Dimensiunile sunt aproximative și se referă la fișierele video. Buclele descărcate rămân disponibile cât timp aplicația este deschisă; ulterior, iOS le poate elimina când spațiul de stocare este redus.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	Vizualuri: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Descărcarea a fost oprită. Vizualurile finalizate sunt gata de utilizare.
+Settings.strings::SETTINGS_FAQ	Întrebări frecvente
+Settings.strings::SETTINGS_VERSION_FORMAT	Versiunea %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Luminos
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Necesită descărcare
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Trimite feedback
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Abonament Lazy Lighting Pro activ
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Aceste videoclipuri se vor descărca din nou la următoarea utilizare.
+Settings.strings::DOWNLOAD_VISUALS	Descarcă vizualuri
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Abonament Lazy Lighting Pro activ
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Cache video
+Settings.strings::SETTINGS_CONTACT_US	Contactează-ne
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	De descărcat: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Limba aplicației
+Settings.strings::SETTINGS_APPEARANCE	Aspect
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Vizualuri nedescărcate: %d. Atinge o categorie pentru a reîncerca.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Se descarcă vizualurile…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Toate vizualurile selectate au fost descărcate.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Descărcat
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Vizualurile shader, de desen și de adâncime sunt deja incluse. Descarcă buclele video pe categorii sau pe toate odată.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	E-mail (opțional)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Restaurează achizițiile
+Settings.strings::SETTINGS_TITLE	Configurări
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Buclele VJ descărcate vor fi șterse. Proiectele salvate și videoclipurile importate nu vor fi afectate.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Ștergi videoclipurile descărcate?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Întunecat
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Se calculează…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Preferi să plătești lunar?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Acest vizual necesită Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Gratuit timp de 7 zile
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7 zile gratuit. Nu se percepe nimic până la finalul perioadei de probă.
+Subscription.strings::SPECIAL_OFFER_TITLE	Deblochează 30 de zile de Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Peste 7 zile
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Deblochează toate vizualurile
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Începe săptămâna gratuită
+Subscription.strings::SETUP_OFFER_START	Începe cele 30 de zile gratuite
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Elimină filigranul
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Apoi %@ pe an. Anulezi oricând.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Peste 5 zile
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Perioada ta de probă se va încheia în 2 zile.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Continuă
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Fără filigran · Proiecte nelimitate · Toate vizualurile
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Atinge pentru abonare
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Achiziție unică
+Subscription.strings::SUBSCRIPTION_YEAR	An
+Subscription.strings::SPECIAL_OFFER_CTA	Începe cele 30 de zile gratuite
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Sau ia Lazy Lighting Pro cu %@. Anulezi oricând.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Exportul video necesită Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Probă gratuită
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Vei fi taxat cu %@ în fiecare an până când anulezi.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Facturare lunară, anulezi oricând
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Abonează-te acum
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	Primele 7 zile gratuit, apoi %1$@ (%2$@/lună)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 de zile gratuit
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	Primele 7 zile gratuit, apoi %@/lună
+Subscription.strings::SURVEY_REVIEW_01	Aplicația funcționează excelent. Efectele transformă instantaneu orice suprafață într-un spațiu de joacă pentru imaginație.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Reacție la sunet
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Deblochează toată aplicația, salvează proiecte și elimină filigranul
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Formele inteligente necesită Pro
+Subscription.strings::SURVEY_REVIEW_02	Aplicația este distractivă și intuitivă, mai ales dacă abia începi cu maparea prin proiecție. O recomand cu drag!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Elimină filigranul, salvează proiectul și folosește toate funcțiile Pro.
+Subscription.strings::SETUP_OFFER_BODY	Începe cu 30 de zile gratuite și deblochează vizualuri premium, instrumente Pro și sesiuni creative nelimitate.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Deblochează întreaga aplicație
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Cel mai avantajos
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Imaginile transparente necesită Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Reacția la sunet necesită Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Toate vizualurile, mapări personalizate, salvare și export. Fără filigran.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Încearcă 7 zile
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Achiziție
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Deblochează accesul pe viață
+Subscription.strings::SURVEY_REVIEW_03	O folosesc pentru decorațiuni luminoase în sufragerie de sărbători. Este distractivă și ușor de configurat. Copiii mei și cu mine ne distrăm de minune!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Vezi planurile
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Abonează-te
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Salvează proiectul
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Gratuit
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Creează mapări personalizate
+Subscription.strings::SPECIAL_OFFER_DECLINE	Nu, mulțumesc
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	După cele 7 zile de probă gratuită, vei plăti %@ lunar dacă nu anulezi abonamentul.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Camera live necesită Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Eliminarea filigranului necesită Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Treci la Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Acest șablon este o funcție Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Încearcă gratuit
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Transformă orice suprafață într-un spectacol
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Încearcă pentru %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Trage fiecare colț pe cub · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Toate funcțiile Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	După cele 7 zile de probă gratuită, vei plăti %@ anual dacă nu anulezi abonamentul.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/an
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Salvează mapările
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Deblochează Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Economisești %lld%%
+Subscription.strings::SURVEY_REVIEW_04	Dacă ești DJ sau doar vrei să te distrezi și să experimentezi acasă cu un proiector și iPadul, aceasta este aplicația potrivită!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/lună
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Alege planul lunar
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Creare de mapări
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Unică
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 zile gratuit
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Mapează cubul ca să deblochezi oferta ta specială
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	O singură plată de %@. Acces pentru totdeauna.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modularea necesită Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Îți vom aminti că proba se încheie în curând.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Economisești 48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Anulează oricând înainte de încheierea probei
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Importul de imagini necesită Pro
+Subscription.strings::SURVEY_REVIEW_05	Căutam o metodă simplă de mapare prin proiecție. Faptul că pot lucra pe iPad și transmite la proiector prin AirPlay este minunat!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	Primele 7 zile gratuit
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Abonează-te la Lazy Lighting Pro azi
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Încărcare video și imagini
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Nu, mulțumesc
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Anulează oricând.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Ieșire către proiector
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Începe proba ta gratuită
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Deblochează Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Vizualuri integrate
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	Primele 7 zile gratuit, apoi %@. Anulezi oricând.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Elimină filigranele
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Îmi place că pot crea efecte grozave oriunde cu proiectorul portabil și iPadul meu!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Săptămânal
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Anulează oricând din setările App Store.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Alege Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/lună
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Anual
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Intrarea video live necesită Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Fundalul mapării necesită Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Funcții Pro alese pentru tine
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Formele din imagini necesită Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Acest efect necesită Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Salvează și încarcă proiecte cu Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Vei fi taxat cu %@ în fiecare lună până când anulezi.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Va începe facturarea. Poți anula oricând înainte.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Mapat!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Salvează și exportă
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Alege-ți planul
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Exportă proiectul
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Intrare video live
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Proiectele nelimitate necesită Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Importul video necesită Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Începe proba gratuită
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Folosește acest șablon cu acces complet la aplicație
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Vezi toate planurile
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Apoi %@ pe lună. Anulezi oricând.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Pe viață
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Apoi %@ pe lună. Anulezi oricând.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Te vom anunța cu 2 zile înainte să se încheie perioada de probă
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Începe săptămâna gratuită
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Ofertă unică
+Subscription.strings::SUBSCRIPTION_LETS_GO	Să începem
+Subscription.strings::SETUP_OFFER_SKIP	Omite oferta
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Elimină filigranul
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Lunar
+Subscription.strings::SUBSCRIPTION_MONTH	Lună
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Facturare anuală, doar %@/lună
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Azi
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Transformă orice suprafață într-o pânză creativă.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Tutoriale
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Intermediar
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Apare acum pe proiectorul tău.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Am încercat puțin. Cunosc doar bazele.
+Survey.strings::SURVEY_TARGET_HOUSE	Fațada casei mele
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Poți începe să creezi imediat.
+Survey.strings::SURVEY_WISH_LOOKING	Doar mă uit
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Adaugă un proiector oricând ești gata
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Export video
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Fundal de mapare
+Survey.strings::SURVEY_BEFORE_LABEL	Înainte
+Survey.strings::SURVEY_TIME_TITLE	Majoritatea oamenilor își creează primul videomapping în mai puțin de 3 minute
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Vreau doar să încerc
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Proiecte gata făcute
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Alătură-te celor peste %@ de oameni care folosesc Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Salvează câte proiecte vrei
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Poți sări peste acest pas
+Survey.strings::SURVEY_WISH_MUSIC	Vizualuri sincronizate cu muzica
+Survey.strings::SURVEY_TASTE_NEON	Lumini neon
+Survey.strings::SURVEY_FAVORITES_TITLE	Alege mappingurile care îți plac
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Proiectează imaginea live a camerei
+Survey.strings::SURVEY_TASTE_OPTICAL	Iluzie alb-negru
+Survey.strings::SURVEY_WISH_PROJECTS	Mai multe proiecte
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Este prima dată când încerc videomappingul.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Obiecte de acasă
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Nu știu încă
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Înregistrează-ți show-ul ca video de distribuit
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Proiecții în aer liber
+Survey.strings::SURVEY_GENDER_MALE	Masculin
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Fără filigran
+Survey.strings::SURVEY_USE_CASE_HOME	Decorațiuni pentru casă și sărbători
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Cod de recomandare
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Da, îl văd
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Începe cu modele pentru case, cadouri și multe altele
+Survey.strings::SURVEY_PROJECTOR_TITLE	Ai un proiector?
+Survey.strings::SURVEY_TIME_BODY	Nu ai nevoie de experiență.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Nu îl vezi pe proiector?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Expert
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Toate vizualurile animate și buclele video
+Survey.strings::SURVEY_WISH_HOLIDAY	Vizualuri tematice de sărbători
+Survey.strings::SURVEY_PICKS_BODY	Instrumente Pro potrivite pentru felul în care vrei să folosești Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Nicio problemă dacă nu ai — poți începe direct pe iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	Afișeaz-o pe un televizor prin AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	E în regulă! Îl putem configura mai târziu.
+Survey.strings::SURVEY_TARGET_WALL	Un perete sau o cameră
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Trage colțurile unei forme ca să se potrivească pe orice obiect
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Cameră live
+Survey.strings::SURVEY_CORNER_CANT_SEE	Nu îl văd pe proiector
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Uită-te la dispozitiv pentru a continua
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Comunitate
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Ce tipuri de conținut te interesează?
+Survey.strings::SURVEY_REFERRAL_TITLE	Cum ai auzit de noi?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Fără experiență
+Survey.strings::SURVEY_REFERRAL_OTHER	Altul
+Survey.strings::SURVEY_PICKS_TITLE	Ales pentru tine
+Survey.strings::SURVEY_WISHES_TITLE	Grozav!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Adaugă strălucire, culoare și mișcare oricărui vizual
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Prieteni sau familie
+Survey.strings::SURVEY_PICKS_BASED_ON	Pentru:
+Survey.strings::SURVEY_GENDER_TITLE	Care este genul tău?
+Survey.strings::SURVEY_TARGET_OBJECT	Un obiect, cum ar fi o cutie sau o statuie
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Fără filigran
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Începător
+Survey.strings::SURVEY_TASTE_ORGANIC	Delicat și organic
+Survey.strings::SURVEY_PHONE_BODY	Totul funcționează mai întâi pe acest ecran.
+Survey.strings::SURVEY_CONTENT_GEAR	Recomandări de echipamente
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Conectează un proiector oricând ești gata
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Te ajutăm să-l conectezi într-un minut
+Survey.strings::SURVEY_CORNER_DONE	Perfect! Asta e videomappingul.
+Survey.strings::SURVEY_TASTE_PATTERN	Forme colorate
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Nicio problemă!
+Survey.strings::SURVEY_ANALYZING_TITLE	Îți personalizăm experiența
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Da, chiar și cel uitat în fundul dulapului.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Proiecte nelimitate
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Trimite
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Feminin
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Vizualuri care pulsează și se mișcă pe muzica ta
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	Control MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Reacție la sunet
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Transformă orice spațiu într-un spectacol de lumini cu Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Câți ani ai?
+Survey.strings::SURVEY_CORNER_BODY	Urmărește proiectorul în timp ce tragi.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Previzualizează toate vizualurile și creează mapări complete doar cu telefonul
+Survey.strings::SURVEY_FEATURES_TITLE	Transformă orice într-un spectacol de lumini
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Evaluare de %@ în App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Transmisiuni live pe rețele sociale
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Fac deja videomapping la nivel profesionist.
+Survey.strings::SURVEY_PROJECTOR_NO	Încă nu
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Asta ne ajută să creăm funcții pentru actualizările viitoare.
+Survey.strings::SURVEY_USE_CASE_PARTY	Dau o petrecere
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Pe ce vrei să proiectezi?
+Survey.strings::SURVEY_VISUALS_BODY	Ceva pentru fiecare perete, obiect și anotimp.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Ce experiență ai cu videomappingul?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Previzualizează toate vizualurile și creează mapări complete doar cu iPadul
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Umple-o cu efecte vizuale animate, videoclipuri sau propriile fotografii
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Care vizual îți place cel mai mult?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Spectacole muzicale VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Forme inteligente
+Survey.strings::SURVEY_AGE_UNDER_18	Sub 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Îți analizăm răspunsurile
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Nu, nu îl văd
+Survey.strings::SURVEY_TARGET_TITLE	Ce ai lumina mai întâi?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Începe să creezi pe telefon chiar acum
+Survey.strings::SURVEY_VISUALS_TITLE	Alege din peste 100 de vizuale sau creează-le pe ale tale
+Survey.strings::SURVEY_PHONE_TITLE	Încă nu ai proiector? Începe pe telefon
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting proiectează lumină pe obiecte reale, de la o cutie cadou până la toată casa ta.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Începe să creezi și conectează proiectorul mai târziu
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Am realizat proiecte reale, dar încă învăț.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Poți folosi orice proiector
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Potrivim vizualurile cu spațiul tău
+Survey.strings::SURVEY_GENDER_OTHER	Altul
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Creează și previzualizează-ți maparea chiar aici
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Introdu codul de recomandare\n(opțional)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Toate efectele
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Vezi logoul Lazy Lighting pe proiector?
+Survey.strings::SURVEY_WISHES_BODY	Ce funcții ai vrea să folosești?
+Survey.strings::SURVEY_CORNER_TITLE	Trage colțul ca să umpli proiecția
+Survey.strings::SURVEY_AFTER_LABEL	După
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Să folosesc propriile imagini și videoclipuri
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Imagine curată pe proiector
+Survey.strings::SURVEY_FAVORITES_BODY	Ne va ajuta să îți personalizăm experiența.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Controlează show-ul live de pe un controler MIDI
+Survey.strings::SURVEY_PROJECTOR_YES	Da, am unul
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Fă-o să se miște în ritmul muzicii tale
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Șabloane gata de folosit
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Toate vizualurile
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Alegem idei pentru tine
+Survey.strings::SURVEY_PROJECTOR_BODY	Nicio problemă dacă nu ai — poți începe direct pe telefon.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Planifică maparea pe o fotografie a spațiului tău
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Instalații profesionale
+Survey.strings::SURVEY_USE_CASE_SHOWS	Spectacole, evenimente și instalații
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Fă o fotografie și decupează obiectul ca formă
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generator
+UI.strings::General	General
+UI.strings::Static	Static
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Hașurare încrucișată
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Se caută obiectele…
+UI.strings::Listening for MIDI	Se așteaptă MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Mozaic spart
+UI.strings::Fill Color	Culoare umplere
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Sticlă prismatică
+UI.strings::Color Drift	Derivă de culoare
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	O scanare spectrală luminează contururi clare de adâncime.
+UI.strings::Settings	Configurări
+UI.strings::Smooth Squiggle Contours	Contururi ondulate line
+UI.strings::Neon Grid	Grilă neon
+UI.strings::Time to fall back to zero.	Timpul de revenire la zero.
+UI.strings::Reveal	Dezvăluire
+UI.strings::Abstract Crystal Soup	Supă abstractă de cristale
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Alege shaderul
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Poți schimba asta mai târziu.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Redă întreaga formă la fiecare declanșare, oricât de scurtă ar fi lovitura.
+UI.strings::Done	Gata
+UI.strings::Accent Color	Culoare accent
+UI.strings::Abstract Liquid Wire	Fir lichid abstract
+UI.strings::Fill	Umplere
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Șterge
+UI.strings::Adjust bands until the meter follows the music	Reglează benzile până când indicatorul urmărește muzica
+UI.strings::Next	Înainte
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Puls straturi de sticlă
+UI.strings::Timing	Temporizare
+UI.strings::Audio reactive	Reacție la sunet
+UI.strings::UI_UNDO	Anulează
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Baleiaj de tonuri
+UI.strings::Border and Pin Color	Culoarea marginii și punctelor
+UI.strings::Corner	Colț
+UI.strings::Soft Blob	Masă moale
+UI.strings::Gift Ribbon	Panglică de cadou
+UI.strings::Line Drop	Cădere de linii
+UI.strings::DEPTH_CUTOUT_TITLE	Verifică decupajul
+UI.strings::Pom Bow	Fundă pompon
+UI.strings::Sketch	Desen
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Fulgere ramificate trosnesc de-a lungul contururilor.
+UI.strings::DEPTH_FINISHING	Se pregătește forma…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Redă o formă pe acest parametru la fiecare declanșare — printr-o lovitură din muzică sau o notă MIDI.
+UI.strings::Draw frame-by-frame animations for your projection.	Desenează animații cadru cu cadru pentru proiecție.
+UI.strings::Center	Centru
+UI.strings::Signal Square Tunnel	Tunel pătrat de semnale
+UI.strings::Fader (pitch bend)	Fader (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Curenți luminoși curg de-a lungul pantelor suprafeței de adâncime.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Un fascicul rotativ dezvăluie inele de distanță și ecouri modelate de adâncime.
+UI.strings::Play music in the room	Redă muzică în încăpere
+UI.strings::Gift Bow	Fundă de cadou
+UI.strings::Adjustment	Ajustare
+UI.strings::Last Control	Ultimul control
+UI.strings::Looking for 4 tags	Se caută 4 marcaje
+UI.strings::Show visuals in mapping	Afișează elementele la mapare
+UI.strings::Autosave and Return Home	Salvează automat și revino la ecranul principal
+UI.strings::Telephoto	Teleobiectiv
+UI.strings::BuiltInUltraWideCamera	Cameră cu unghi ultra-larg
+UI.strings::Prismatic Reef	Recif prismatic
+UI.strings::Hand Control	Control prin gesturi
+UI.strings::Assign to Buttons	Atribuire la butoane
+UI.strings::Amoeba Walk	Amebă în mișcare
+UI.strings::Gain	Câștig
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Nu există încă elemente vizuale
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Vitraliu
+UI.strings::DEPTH_RETAKE	Refă fotografia
+UI.strings::Wired MIDI	MIDI prin cablu
+UI.strings::4 tags locked	4 marcaje fixate
+UI.strings::Save Draft	Salvează ciorna
+UI.strings::Color Spread	Dispersie culori
+UI.strings::Terms of Use	Condiții de utilizare
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Scanări din direcții opuse se ciocnesc pe contururile de adâncime.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Constelații
+UI.strings::Primary Color	Culoare principală
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Ploaie digitală
+UI.strings::Eyes	Ochi
+UI.strings::Grid Sections	Diviziunile grilei
+UI.strings::Blob Jello	Masă gelatinoasă
+UI.strings::Pixel Kaleido Burst	Explozie caleido în pixeli
+UI.strings::Preparing camera	Se pregătește camera
+UI.strings::Remove	Elimină
+UI.strings::This resets the colors and pattern on this page to their defaults.	Culorile și modelul acestei pagini vor reveni la valorile implicite.
+UI.strings::Unassigned	Neatribuit
+UI.strings::Camera	Cameră
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Puls ecou
+UI.strings::UI_REDO	Refă
+UI.strings::Neon Ember	Jar neon
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Lasă luminile să urmărească sunetul live, microfonul, intrarea de linie sau ieșirea sistemului.
+UI.strings::Full	Rezoluție completă
+UI.strings::Restore to Defaults	Restabilește valorile implicite
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Editează
+UI.strings::0.5x Ultra Wide	Ultra-larg 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Anulează
+UI.strings::Color	Culoare
+UI.strings::Skip	Omite
+UI.strings::1x Wide	Larg 1×
+UI.strings::Oil Swirl	Vârtej de ulei
+UI.strings::Configure Audio	Configurează sunetul
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Puls țesătură paralaxă
+UI.strings::Pick an input source. You can change this any time in Settings.	Alege o sursă de intrare. O poți schimba oricând din Configurări.
+UI.strings::Adjust Bass, Mid, and Treble bands	Reglează benzile de joase, medii și înalte
+UI.strings::Unused	Nefolosit
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Undele pornesc din fiecare contur și îndoaie culorile ca apa.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Atinge un obiect pentru a-l păstra sau elimina.
+UI.strings::Bubbles	Bule
+UI.strings::Connections	Conexiuni
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Firmă cu neon
+UI.strings::Please try again.	Încearcă din nou.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Funcționează doar cu forme Linii foto.
+UI.strings::Style	Stil
+UI.strings::Device	Dispozitiv
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Urmează lovitura: se menține cât timp sunetul rămâne deasupra liniei, apoi scade.
+UI.strings::Pad or key	Pad sau clapă
+UI.strings::Receive wireless video from another device.	Primește video fără fir de la alt dispozitiv.
+UI.strings::Add Background Image	Adaugă imagine de fundal
+UI.strings::No controllable input selected	Nicio intrare controlabilă selectată
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Curcubeu
+UI.strings::Enable Mask Mode	Activează modul mască
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Linii de adâncime rupte, care își schimbă culoarea, se târăsc peste formă.
+UI.strings::Grid Line Color	Culoarea grilei
+UI.strings::Shape	Formă
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Dimensiunea pensulei
+UI.strings::Front Camera	Cameră frontală
+UI.strings::How will you drive the show?	Cum vrei să controlezi spectacolul?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Alege sursa audio de analizat pentru efectele care reacționează la sunet în timp real.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Linii de adâncime în culorile curcubeului se deplasează și pulsează împreună.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Metal ciocănit, cald, sub o lumină care alunecă lent.
+UI.strings::PHOTO_DEPTH_LOADING	Se încarcă fotografia…
+UI.strings::Switch Scene (Backward)	Schimbă scena (înapoi)
+UI.strings::Connected: %@	Conectat: %@
+UI.strings::Abstract Ink Vortex	Vârtej abstract de cerneală
+UI.strings::UI_IMPORT_FROM_PHOTOS	Importă din Poze
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Sticlă curcubeu care refractă lumina, cu reflexe în mișcare pe suprafață.
+UI.strings::Recommended	Recomandat
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	O lumină în mișcare dezvăluie înălțimea prin reflexe și umbre proiectate.
+UI.strings::Filled	Umplut
+UI.strings::Text	Text
+UI.strings::Live VJ	VJ live
+UI.strings::Overlay Accent	Accent la suprapunere
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Panouri luminoase în culori de pietre prețioase se curbează după adâncimea obiectului.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Linia de demarcație a culorilor străbate adâncimea în mod repetat, mereu în aceeași direcție.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Ajustează
+UI.strings::Controls the local mapping editor shape design.	Controlează aspectul formelor în editorul de mapare de pe dispozitiv.
+UI.strings::DEPTH_CROP_GUIDE	Trage colțurile pentru a redimensiona sau trage în interior pentru a muta. „Dreptunghi” păstrează marginile drepte; „Liber” mută fiecare colț independent.
+UI.strings::Pie Shape	Sector circular
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Permite accesul la cameră în Configurări pentru a folosi urmărirea mâinilor și a feței.
+UI.strings::Timeline	Cronologie
+UI.strings::Squiggle Contours	Contururi ondulate
+UI.strings::Interference	Interferență
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Fațete de cristal
+UI.strings::DEPTH_DETECTION_SUBTITLE	Transformă o fotografie într-o formă cu vizualuri care reacționează la adâncime.
+UI.strings::Monthly	Lunar
+UI.strings::No HomeKit light bulbs found.	Nu s-au găsit becuri HomeKit.
+UI.strings::External	Extern
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Fulgere ramificate urmează relieful, lăsând o strălucire remanentă discretă.
+UI.strings::Sine Warp Thing	Deformare sinusoidală
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Ceață abstractă de plasmă
+UI.strings::Any	Oricare
+UI.strings::Brush Cycle	Ciclu pensulă
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Puls nor de puncte
+UI.strings::Vhs Tape Contour	Contururi de bandă VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	O scanare rece în sens invers dezvăluie trepte fine de adâncime.
+UI.strings::Abstract Pulse Veins	Vene abstracte pulsatorii
+UI.strings::Listening for Note	Se așteaptă o notă
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Puls ruptură în buclă
+UI.strings::No device connected	Niciun dispozitiv conectat
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Urmează clapa: se menține cât timp e apăsată și scade când e eliberată.
+UI.strings::Recent	Recente
+UI.strings::Get notified	Activează notificările
+UI.strings::Play All Visuals	Redă toate vizualurile
+UI.strings::Play Once	Redă o dată
+UI.strings::Restore Purchases	Restaurează achizițiile
+UI.strings::Synthwave Chrome Road	Drum cromat synthwave
+UI.strings::Delete	Șterge
+UI.strings::Tags locked. Capturing...	Marcaje fixate. Se capturează…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Imaginea se sparge în bucăți de vitraliu care plutesc.
+UI.strings::PULSE_VISUALS	Puls
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Fă sau alege o fotografie. Îi vom elimina fundalul și vom calcula adâncimea pe dispozitivul tău.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Configurările pentru Sincronizare audio se aplică întregului proiect, tuturor vizualurilor.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Caleidoscop 2
+UI.strings::Chrome Weave	Țesătură cromată
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Flăcări pe margini
+UI.strings::Psychedelic Velvet Star	Stea de catifea psihedelică
+UI.strings::DEPTH_CROP_RESET	Resetează decuparea
+UI.strings::Get Started	Începe
+UI.strings::Sky	Albastru cer
+UI.strings::Bend ch %d	Bend canal %d
+UI.strings::Would you like push notifications?	Vrei notificări push?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Puls curent de pantă
+UI.strings::Mapping Design	Aspectul mapării
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Pune-ne o întrebare sau spune-ne cum putem îmbunătăți Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Deschide Configurare audio MIDI pe Mac
+UI.strings::DEPTH_REVIEW_GUIDE	Mai deschis înseamnă mai aproape. „Înainte” adaugă forma în poziția din fotografie; mut-o și deformeaz-o pentru a o alinia.
+UI.strings::Smart Bulb	Bec inteligent
+UI.strings::Template Image Opacity	Opacitatea imaginii șablon
+UI.strings::Draw	Desenează
+UI.strings::Bank Controls	Controale bancă
+UI.strings::Ambient Glow	Strălucire ambientală
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Curbe de nivel trasate din lumină și umbră plutesc pe imagine.
+UI.strings::BuiltInTrueDepthCamera	Cameră TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	Folosește camera integrată sau adaugă o sursă video externă.
+UI.strings::Laser Lattice	Grilaj laser
+UI.strings::Brush Speed	Viteză pensulă
+UI.strings::Face Tracking adds eye circle controls here.	Urmărirea feței adaugă aici controalele cercurilor ochilor.
+UI.strings::Onion Skin Frames	Cadre de referință
+UI.strings::Large-scale mapping	Mapare la scară mare
+UI.strings::Accent	Culoare accent
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Culori sidefate delicate strălucesc pe contururile suprafeței.
+UI.strings::PHOTO_LINES_SUBTITLE	Transformă o pictură sau o fotografie într-o formă cu vizualuri care îi urmează liniile.
+UI.strings::Clear	Șterge
+UI.strings::Window	Fereastră
+UI.strings::Free	Liber
+UI.strings::DEPTH_USE_PHOTO	Folosește fotografia
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Pe dispozitivul principal, alege „Intrare video live”, apoi „Caută video la distanță”.
+UI.strings::Ready	Gata
+UI.strings::BEST SIGNAL	Cel mai bun semnal
+UI.strings::Privacy Policy	Politica de confidențialitate
+UI.strings::Psychedelic	Psihedelic
+UI.strings::Saved	Salvat
+UI.strings::Not assigned	Neatribuit
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Plăcile de adâncime respiră și se aprind în cascadă.
+UI.strings::Info	Informații
+UI.strings::Stop Cast	Oprește transmisia
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Linii de adâncime în spirală se rotesc pe suprafață.
+UI.strings::Sketch Animation	Animație desenată
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Comete de lumină aleargă de-a lungul fiecărei linii din fotografie.
+UI.strings::Speed	Viteză
+UI.strings::Special Offer	Ofertă specială
+UI.strings::React to your mapped shapes	Reacționează la formele mapate
+UI.strings::Fade	Estompare
+UI.strings::Looking for body	Se caută corpul
+UI.strings::Neon Ribbons	Panglici neon
+UI.strings::No saved sketches yet.	Nu ai încă desene salvate.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Pictează pentru a șterge zone sau a le adăuga înapoi. Folosește două degete pentru a muta și a mări.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Eroare: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Valuri de catifea
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Inele de adâncime incandescente plutesc și pâlpâie ca jarul.
+UI.strings::Density	Densitate
+UI.strings::Your project will be auto-saved.	Proiectul se va salva automat.
+UI.strings::Psychedelic Candy Warp	Bomboane deformate psihedelice
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Modelul de adâncime nu a putut fi descărcat. Verifică conexiunea și atinge „Încearcă din nou”.
+UI.strings::Warp	Deformare
+UI.strings::Triangle	Undă triunghiulară
+UI.strings::White	Alb
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Schimbă scena (înainte)
+UI.strings::Shaders	Shadere
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Celule luminoase pulsatile plutesc pe suprafața fotografiată.
+UI.strings::External Watermark	Filigran extern
+UI.strings::App animations can cause visuals to lag or drop frames.	Animațiile aplicației pot provoca întârzieri sau pierderi de cadre.
+UI.strings::Border Color	Culoare contur
+UI.strings::PHOTO_LINES_FEWER	Mai puține linii
+UI.strings::Your current session will close.	Sesiunea curentă se va închide.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Un front fierbinte lasă în urmă straturi incandescente.
+UI.strings::Camera access is needed	Este necesar accesul la cameră
+UI.strings::Microphone	Microfon
+UI.strings::PHOTO_DEPTH_FAILED	Imaginea nu a putut fi procesată. Încearcă din nou sau revino și alege altă fotografie.
+UI.strings::PHOTO_DEPTH_CLOSE	Închide
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Reflexe oceanice
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Nu a fost găsit niciun subiect în prim-plan. Revino și încearcă o fotografie în care subiectul se distinge mai clar de fundal.
+UI.strings::Line-in or System Output	Intrare de linie sau ieșire de sistem
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Fă dublu clic pe Rețea în Studioul MIDI
+UI.strings::Reset	Resetează
+UI.strings::Oscillo Ring	Inel oscilant
+UI.strings::Synthwave Glow Rain	Ploaie luminoasă synthwave
+UI.strings::UI_SAVE	Salvează
+UI.strings::Amoeba Smooth	Amebă netedă
+UI.strings::Ring	Inel
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Imaginea este refăcută din puncte de benzi desenate în mișcare.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Activează notificările despre funcții noi și mementouri utile.
+UI.strings::UI_OPEN	Deschide
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Puls gheață (original)
+UI.strings::Sine	Undă sinusoidală
+UI.strings::Mint	Mentă
+UI.strings::PHOTO_LINES_TRACING	Se urmăresc liniile…
+UI.strings::Choose Parameter	Alege parametrul
+UI.strings::DEPTH_CROP_FREE	Liber
+UI.strings::Disable app animations	Dezactivează animațiile aplicației
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Ajustează indicatorii valorilor live și marcajele de urmărire din imaginea camerei.
+UI.strings::Previous Sketches	Desene anterioare
+UI.strings::UI_CAMERA	Cameră
+UI.strings::Pixel Acid Checker	Tablă de șah în pixeli aprinși
+UI.strings::Enable audio reactive	Activează reacția la sunet
+UI.strings::Liquid	Lichid
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Reacție la forme
+UI.strings::Square Sequence Tiles	Plăci cu secvențe de pătrate
+UI.strings::Output	Ieșire
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Panglici de plasmă
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Atinge Învață, apoi apasă butonul de pe controler. Se salvează pe acest dispozitiv pentru toate proiectele.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Alege configurația potrivită pentru controler, computer sau dispozitiv.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Șiruri de câte trei ecouri care se estompează străbat fiecare strat de adâncime.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Lumină razantă
+UI.strings::Redo	Refă
+UI.strings::Bass	Bași
+UI.strings::Keep Editing	Continuă editarea
+UI.strings::Show Visual	Arată imaginea
+UI.strings::Checkerboard Sections	Pătratele tablei
+UI.strings::AUD	AUDIO
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Permite accesul la microfon pentru a controla elementele vizuale prin sunetul din încăpere.
+UI.strings::Connect the controller with USB or an adapter	Conectează controlerul prin USB sau adaptor
+UI.strings::Time to rise to the top.	Timpul de urcare până la vârf.
+UI.strings::Pair controller	Asociază controlerul
+UI.strings::Got feedback?	Ai sugestii?
+UI.strings::UI_RESET	Resetează
+UI.strings::Audio • Treble	Audio • Înalte
+UI.strings::DEPTH_REMOVING_BACKGROUND	Se elimină fundalul…
+UI.strings::Pixel Square Tunnel	Tunel pătrat în pixeli
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Puls far de relief
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Față • %@
+UI.strings::Configure	Configurează
+UI.strings::Return Home?	Revii la ecranul principal?
+UI.strings::Cloudscape Drift	Nori în derivă
+UI.strings::Pick the tool that feels closest to your current workflow.	Alege instrumentul cel mai apropiat de modul tău actual de lucru.
+UI.strings::Recent Messages	Mesaje recente
+UI.strings::Medium	Medie
+UI.strings::Warp Plasma	Plasmă deformată
+UI.strings::Level it holds at while the trigger is on.	Nivelul menținut cât timp declanșatorul este activ.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Aurul ciocănit strălucește pe măsură ce un val blând ajunge la fiecare strat de adâncime.
+UI.strings::What audio should it follow?	Ce sunet să urmărească luminile?
+UI.strings::MIDI Monitor	Monitor MIDI
+UI.strings::BEST FOR COMPUTER SETUPS	Ideal pentru computer
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Puls sonar
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Vopsea topită
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Roi de licurici
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Puls în trepte
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Folosește o interfață audio, un mixer sau o ieșire redirecționată pentru un semnal mai curat.
+UI.strings::Ready-made video loops	Bucle video gata de folosit
+UI.strings::Tap to learn	Atinge pentru a atribui
+UI.strings::Off	Dezactivat
+UI.strings::UI_SELECT_PHOTO	Selectează fotografia
+UI.strings::Time to fall back to zero once the trigger ends.	Timpul de revenire la zero după ce declanșatorul se încheie.
+UI.strings::Audio	Audio
+UI.strings::Grid	Grilă
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Două câmpuri de linii opuse creează coliziuni luminoase.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Culori line de curcubeu parcurg intervalul de adâncime.
+UI.strings::Mid	Medii
+UI.strings::Ready. Tags found.	Gata. Marcaje găsite.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Vene incandescente de lavă curg pe suprafața modelată de adâncime.
+UI.strings::%@ active	Sursă activă: %@
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Unde de contur
+UI.strings::Perfect for animating via timeline or reacting to audio	Ideal pentru animații pe cronologie sau reacție la sunet
+UI.strings::Neon Runner	Cursă neon
+UI.strings::Hand Tracking	Urmărirea mâinilor
+UI.strings::NO CABLES	Fără cabluri
+UI.strings::Targets	Destinații
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Scanare radar
+UI.strings::LOW LATENCY	Latență redusă
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Rotește un buton, mișcă un fader sau apasă un pad — tot ce trimite controlerul apare aici.
+UI.strings::Neon Strands	Fire neon
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Puls auroră
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Contururi neon
+UI.strings::Synthwave Wire Tunnel	Tunel de sârmă synthwave
+UI.strings::Ready. Hold still.	Gata. Nu te mișca.
+UI.strings::Cycle Speed	Viteză ciclu
+UI.strings::Live Performances	Spectacole live
+UI.strings::PHOTO_DEPTH_LIBRARY	Alege o fotografie
+UI.strings::All	Toate
+UI.strings::Modulation settings are project-wide on all visuals.	Configurările de modulație se aplică întregului proiect, tuturor vizualurilor.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Imaginea se rupe în blocuri și culori decalate în rafale bruște.
+UI.strings::UI_ADD	Adaugă
+UI.strings::Box Grid	Grilă de cuburi
+UI.strings::DEPTH_DOWNLOADING	Se descarcă modelul de adâncime…
+UI.strings::Live	Live
+UI.strings::UI_BACKGROUND	Fundal
+UI.strings::Rotation	Rotație
+UI.strings::Spin	Rotire
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Nu s-au găsit obiecte separate. Folosește Șterge pentru a elimina zone.
+UI.strings::Nothing received yet	Încă nu s-a primit nimic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Linii de gheață fracturate alunecă și sclipesc prin adâncime.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Se aplică ieșirii pe ecranul extern.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Te putem anunța despre șabloane noi, funcții noi și mementouri utile.
+UI.strings::Power	Alimentare
+UI.strings::Note	Notă
+UI.strings::Restore	Restabilește
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Permite accesul la cameră pentru Lazy Lighting în Configurări sau alege o fotografie mai jos.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Pânză abstractă pulsatorie
+UI.strings::Microphone access denied	Acces la microfon refuzat
+UI.strings::Geometric	Geometric
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	Deschide configurările MIDI și verifică dacă apare dispozitivul
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Vopseaua deschisă se scurge în dâre până o oprește o margine.
+UI.strings::Press a button…	Apasă o tastă…
+UI.strings::DEPTH_REVIEW_TITLE	Verifică adâncimea
+UI.strings::Neon Boxes	Cuburi neon
+UI.strings::Projection Mapping	Mapare de proiecție
+UI.strings::Source	Sursă
+UI.strings::Flow Gradient	Degrade fluid
+UI.strings::Sketch Flow	Flux de desenare
+UI.strings::Brightness	Luminozitate
+UI.strings::Fit	Încadrare
+UI.strings::Turbo Lence	Turbulență
+UI.strings::CAMERAS	Camere
+UI.strings::Frames Per Second	Cadre pe secundă
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Colțurile și intersecțiile devin stele sclipitoare unite în constelații.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Praf cosmic
+UI.strings::Photo Library	Biblioteca foto
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Descarcă
+UI.strings::PHOTO_DEPTH_CAMERA	Fă o fotografie
+UI.strings::Controller	Controler
+UI.strings::CC	CC
+UI.strings::Annual	Anual
+UI.strings::DEPTH_RETRY	Încearcă din nou
+UI.strings::Incoming MIDI ready	Intrare MIDI pregătită
+UI.strings::Undo	Anulează
+UI.strings::Ball Drop	Bile în cădere
+UI.strings::Holiday	Sărbători
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Înalte
+UI.strings::DEPTH_SETTING_UP	Se pregătește detectarea adâncimii…
+UI.strings::Input	Intrare
+UI.strings::Open Settings	Deschide Configurări
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Se conectează la %@…
+UI.strings::Choose the input source	Alege sursa de intrare
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Scanare laser
+UI.strings::How is MIDI connected?	Cum este conectat MIDI?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume sau altă aplicație care trimite MIDI prin rețea.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Pop în semiton
+UI.strings::Brush Size	Mărime pensulă
+UI.strings::Visuals & Motion	Elemente vizuale și mișcare
+UI.strings::Connect an interface or routed system output, then choose the source.	Conectează o interfață audio sau o ieșire de sistem redirecționată, apoi alege sursa.
+UI.strings::Custom	Personalizat
+UI.strings::Shapes	Forme
+UI.strings::FOUND	Găsit
+UI.strings::Move	Mișcare
+UI.strings::Play	Redă
+UI.strings::Pop-up events	Evenimente temporare
+UI.strings::Hue	Nuanță
+UI.strings::UI_SEND	Trimite
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Fațete în tonuri de pietre prețioase prind lumina în mișcare pe harta de adâncime.
+UI.strings::Psychedelic Oil	Ulei psihedelic
+UI.strings::BuiltInWideAngleCamera	Cameră cu unghi larg
+UI.strings::Brand new to this	Abia încep
+UI.strings::Exporting...	Se exportă…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Perdele verzi și violete se curbează și plutesc odată cu adâncimea.
+UI.strings::PHOTO_DEPTH_TITLE	Detectarea adâncimii
+UI.strings::Dot	Punct
+UI.strings::Return Rate	Viteză de revenire
+UI.strings::Solid Color	Culoare uniformă
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Toată fotografia
+UI.strings::Band	Bandă
+UI.strings::DEPTH_VISUALS_SUBTITLE	Funcționează doar cu forme de adâncime.
+UI.strings::Neon Contour Field	Câmp de contururi neon
+UI.strings::Pixel Plasma Tiles	Plăci de plasmă în pixeli
+UI.strings::Random	Aleatoriu
+UI.strings::Audio Bands	Benzi de frecvență
+UI.strings::Abstract Matter Bloom	Înflorire abstractă a materiei
+UI.strings::Mask	Mască
+UI.strings::Resume Last Drawing	Reia ultimul desen
+UI.strings::Importing video	Se importă videoclipul
+UI.strings::Save Current Frame to Photos	Salvează cadrul curent în Poze
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Puls ecou (original)
+UI.strings::Watermark	Filigran
+UI.strings::Modulation	Modulație
+UI.strings::Tracked Parameters	Parametri urmăriți
+UI.strings::Eye Indicators	Indicatori ochi
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Configurări filigran
+UI.strings::Abstract Ribbon Storm	Furtună abstractă de panglici
+UI.strings::Turn one control at a time.	Rotește un singur control pe rând.
+UI.strings::Attack	Atac
+UI.strings::GREAT FOR AMBIENT ROOMS	Ideal pentru lumină ambientală
+UI.strings::PHOTO_SHAPE_TITLE	Decupare obiect
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Încă nu există parametri legați de față
+UI.strings::Lavender	Lavandă
+UI.strings::DEPTH_DETECTION_TITLE	Detectarea adâncimii
+UI.strings::Treb	Înalte
+UI.strings::CTRL	CTRL
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Mai multe ecouri luminoase străbat straturile de adâncime.
+UI.strings::Listening for CC	Se așteaptă CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Puls în trepte (original)
+UI.strings::Allow microphone access when prompted	Permite accesul la microfon când ți se cere
+UI.strings::Rot	Rot.
+UI.strings::Bubble Edge	Marginea bulelor
+UI.strings::Opacity (All)	Opacitate (toate)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	O lampă joasă se rotește în jurul imaginii și îi sculptează tușele în relief.
+UI.strings::Value Indicators	Indicatori de valori
+UI.strings::Abstract Square Tunnel	Tunel pătrat abstract
+UI.strings::Sides	Laturi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Puls ruptură (original)
+UI.strings::Turbulence	Turbulență
+UI.strings::Trigger	Declanșator
+UI.strings::PHOTO_LINES_ADD_SHAPE	Adaugă formă
+UI.strings::ch %d	canal %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Falduri sculptate de catifea prind o lumină colorată delicată.
+UI.strings::Connect your audio interface or mixer	Conectează interfața audio sau mixerul
+UI.strings::Overlay Indicators	Indicatori suprapuși
+UI.strings::MIDI controller connected	Controler MIDI conectat
+UI.strings::Missing Visual	Lipsește elementul vizual
+UI.strings::How to set up Network MIDI in Ableton / Logic	Configurarea MIDI prin rețea în Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Puls curcubeu
+UI.strings::Position	Poziție
+UI.strings::No parameters available	Niciun parametru disponibil
+UI.strings::PHOTO_LINES_MORE	Mai multe linii
+UI.strings::Plasma Glow	Strălucire de plasmă
+UI.strings::Visuals	Vizuale
+UI.strings::LIVE VIDEO	Video live
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Acceptă vizualuri de adâncime
+UI.strings::Synth Tiles	Plăci synth
+UI.strings::Not Now	Nu acum
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Puls aur topit
+UI.strings::USB MIDI Device	Dispozitiv MIDI USB
+UI.strings::Audio • Total	Audio • Total
+UI.strings::No active visual	Niciun vizual activ
+UI.strings::Switching camera	Se schimbă camera
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Un crom reflectorizant apare pe măsură ce un val blând trece prin fiecare strat de adâncime.
+UI.strings::Background Image	Imagine de fundal
+UI.strings::Neon Pulse	Puls neon
+UI.strings::Wireless MIDI	MIDI wireless
+UI.strings::Try again	Încearcă din nou
+UI.strings::Taking photo	Se face poza
+UI.strings::Split Canvas	Împarte pânza
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Decupajul tău
+UI.strings::Professional Install	Instalație profesională
+UI.strings::Enable this iPhone in the Directory list	Activează acest iPhone în lista Director
+UI.strings::Pause All Visuals	Pune pe pauză toate vizualurile
+UI.strings::Customize	Personalizează
+UI.strings::Close Sketch	Închide desenul
+UI.strings::Dual Wide	Cameră dublă cu unghi larg
+UI.strings::Network Session 1	Sesiune de rețea 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminescență
+UI.strings::4 tags found	4 marcaje găsite
+UI.strings::Neon Aurora	Auroră neon
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Fiecare zonă de culoare își schimbă încet nuanța în propriul ritm.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Puls curcubeu (original)
+UI.strings::Sine Warp	Deformare sinusoidală
+UI.strings::Videos	Videoclipuri
+UI.strings::UI_SELECT_ALL	Selectează tot
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Panglici neon strălucitoare se încolăcesc în jurul suprafeței fotografiate.
+UI.strings::PHOTO_LINE_VISUALS	Linii foto
+UI.strings::Watch · 2 min	Vizionează · 2 min
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Fire de lumină împletite se deplasează cu viteze diferite pe suprafața de adâncime.
+UI.strings::No Source	Nicio sursă
+UI.strings::Start	Pornește
+UI.strings::Turn on Bluetooth for this device	Activează Bluetooth pe acest dispozitiv
+UI.strings::Menu	Meniu
+UI.strings::Crop	Decupează
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Un fum delicat de auroră pulsează prin adâncimea fotografiei.
+UI.strings::Visual	Element vizual
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Paletă vie
+UI.strings::Synthwave Neon Sun Bands	Soare neon în dungi synthwave
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Eroare de date
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Interval: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Puls interferență (original)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Sensibilitatea liniilor
+UI.strings::Channel %d	Canal %d
+UI.strings::BuiltInTripleCamera	Cameră triplă
+UI.strings::Ready. Looking for 4 tags.	Gata. Se caută 4 marcaje.
+UI.strings::Tap to enable microphone	Atinge pentru a activa microfonul
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Tușe de lumină urmează pensulația și redesenează imaginea.
+UI.strings::Audio Reactive	Reacție la sunet
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Puls gheață
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	O scanare luminoasă se deplasează de la suprafețele îndepărtate spre cele apropiate.
+UI.strings::Time to settle from the top down to the sustain level.	Timpul de coborâre de la vârf la nivelul de susținere.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Adâncime
+UI.strings::UI_PAIR	Asociază
+UI.strings::Hand	Mână
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Fiecare contur devine un tub de neon care bâzâie și pâlpâie.
+UI.strings::Pixel	Pixel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Linii
+UI.strings::Searching for main device...	Se caută dispozitivul principal…
+UI.strings::UI_RENAME	Redenumește
+UI.strings::Icon	Pictogramă
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Activează sesiunea de rețea 1 pe Mac și conecteaz-o la acest iPhone.
+UI.strings::Parameter	Parametru
+UI.strings::VJ Loops	Bucle VJ
+UI.strings::Music & DAWs	Muzică și DAW-uri
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Furtună electrică
+UI.strings::Waveform	Formă de undă
+UI.strings::FASTEST SETUP	Configurare rapidă
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Puls orbită
+UI.strings::Large	Mare
+UI.strings::Connect your DAW	Conectează DAW-ul
+UI.strings::DEPTH_RETRY_GUIDE	Încearcă din nou sau refă fotografia.
+UI.strings::Distance	Distanță
+UI.strings::Loading HomeKit bulbs...	Se încarcă becurile HomeKit...
+UI.strings::Contours	Contururi
+UI.strings::Release	Eliberare
+UI.strings::Search for Remote Video	Caută video la distanță
+UI.strings::Body tracking test	Test de urmărire a corpului
+UI.strings::Effects	Efecte
+UI.strings::Live Video	Video live
+UI.strings::Connect input	Conectează intrarea
+UI.strings::Back	Înapoi
+UI.strings::PHOTO_LINES_NONE_FOUND	Nu s-au găsit linii. Glisează spre „Mai multe linii”.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Picăturile de ploaie se adună și curg pe geam, îndoind culorile din spate.
+UI.strings::Abstract Shape Rift	Fisură abstractă de forme
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Vopseaua curge de-a lungul propriilor tușe.
+UI.strings::Use as Remote Video	Folosește ca sursă video la distanță
+UI.strings::Color Explosion	Explozie de culori
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Coloane de simboluri luminoase cad peste relieful suprafeței.
+UI.strings::Secondary Color	Culoare secundară
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Lumina sclipitoare a unei piscine curge peste adâncimea obiectului tău.
+UI.strings::Levels Squares	Pătrate în straturi
+UI.strings::Bands	Benzi
+UI.strings::Neon Polys	Poligoane neon
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Ciupește sau atinge de două ori pentru a inspecta marginile. Modelul în carouri indică transparența.
+UI.strings::Circle Sequence Static	Secvență statică de cercuri
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Linii de contur luminoase se deplasează pe suprafețele de adâncime egală.
+UI.strings::Welcome to Lazy Lighting	Bun venit în Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Tunel abstract de nori
+UI.strings::Wireless Cast	Transmisie wireless
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Cameră dublă
+UI.strings::DEPTH_CROP_RECTANGLE	Dreptunghi
+UI.strings::Square	Undă dreptunghiulară
+UI.strings::Torch	Lanternă
+UI.strings::Camera output unavailable	Ieșirea camerei nu este disponibilă
+UI.strings::Hardware input	Intrare hardware
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Aur topit
+UI.strings::Audio • Mid	Audio • Medii
+UI.strings::Audio Input	Intrare audio
+UI.strings::Close	Închide
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Decupajul este gol. Coboară pragul, extinde marginea sau resetează ajustările.
+UI.strings::Decay	Descreștere
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Mod adâncime
+UI.strings::Connect Parameter	Asociază parametrul
+UI.strings::Return Home	La ecranul principal
+UI.strings::Map	Mapare
+UI.strings::Take a Picture	Fă o poză
+UI.strings::Face	Față
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Teleobiectiv
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Ciclu de nuanță
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Straturi de sticlă colorată se separă și refractă lumina în timp ce se mișcă.
+UI.strings::Press a key on your MIDI device…	Apasă o clapă pe dispozitivul MIDI…
+UI.strings::Tunnel	Tunel
+UI.strings::Oil Flow	Flux de ulei
+UI.strings::Flow	Flux
+UI.strings::Audio • Bass	Audio • Bași
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Afișează controalele pentru mască și decupare în fila Încadrare.
+UI.strings::Size	Mărime
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Flux de pensulă
+UI.strings::DEPTH_NEXT	Înainte · Adaugă forma
+UI.strings::Kaleido 2	Caleidoscop 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Crom lichid
+UI.strings::Controls	Comenzi
+UI.strings::Reactive	Reactiv
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Perlă irizată
+UI.strings::Select a bulb, then adjust the controls.	Selectează un bec, apoi ajustează controalele.
+UI.strings::Tap	Bate ritmul
+UI.strings::Neon Smoke	Fum neon
+UI.strings::Onion Skin	Suprapunere de cadre
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologramă
+UI.strings::Things at home	Obiecte din casă
+UI.strings::Draw your own flowing visuals	Desenează propriile elemente vizuale fluide
+UI.strings::Box Ray	Raze de cuburi
+UI.strings::Fairy Lights	Ghirlandă luminoasă
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Acceptă vizualuri obișnuite și videoclipuri
+UI.strings::Glow	Strălucire
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	Claviaturi MIDI USB, paduri de tobe, interfețe și controlere hardware.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Proiectul tău va fi salvat automat.
+UI.strings::Tap a lighting control and move a knob or key	Atinge un control de lumină, apoi rotește un buton sau apasă o clapă
+UI.strings::Max	Max.
+UI.strings::FX	Efecte
+UI.strings::Export	Exportă
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Se trimite video către %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Linii de fulger
+UI.strings::Save Failed	Salvarea a eșuat
+UI.strings::TRACKING VALUE	Valoare urmărită
+UI.strings::Liquid Bubbles	Bule lichide
+UI.strings::Look	Aspect
+UI.strings::How do you plan to use Lazy Lighting?	Cum vrei să folosești Lazy Lighting?
+UI.strings::Saw	Undă dinte de fierăstrău
+UI.strings::Dist	Dist.
+UI.strings::Triple Camera	Cameră triplă
+UI.strings::iPhone Microphone	Microfon iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Proiect de test – Modificările nu se salvează
+UI.strings::Preview	Previzualizare
+UI.strings::Purchase Failed	Achiziție eșuată
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Alergători de lumină
+UI.strings::DEPTH_CUTOUT_GUIDE	Folosește acest decupaj pentru a calcula adâncimea.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Flăcări se ridică și pâlpâie de pe fiecare contur.
+UI.strings::Opacity	Opacitate
+UI.strings::DEPTH_EDIT_CROP	Editează decuparea
+UI.strings::Show Watermark	Afișează filigranul
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Adaugă
+UI.strings::VHS Tape Contour	Contururi de bandă VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Curgere de lavă
+UI.strings::Abstract Pulse Core	Nucleu abstract pulsatoriu
+UI.strings::Envelope	Anvelopă
+UI.strings::Add visuals on the play screen first	Adaugă mai întâi elemente vizuale pe ecranul de redare
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Linii de scanare cyan și margini luminoase dezvăluie relieful suprafeței.
+UI.strings::Image	Imagine
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Forma devine o mulțime de puncte poziționate după adâncime, care se rotesc în spațiu.
+UI.strings::ADJUSTMENT	Ajustare
+UI.strings::UI_SHAPE	Formă
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	O linie de demarcație în mișcare schimbă culorile treptelor de adâncime.
+UI.strings::Hobby	Hobby
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Puls interferență
+UI.strings::Display visual on creation	Afișează elementele la creare
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Fronturi de scanare curbate orbitează peste linii fixe de adâncime.
+UI.strings::RECOMMENDED FOR LIVE SETS	Recomandat pentru spectacole live
+UI.strings::Pixel Rainbow Spiral	Spirală curcubeu în pixeli
+UI.strings::Body Tracking	Urmărirea corpului
+UI.strings::Import	Importă
+UI.strings::Move a knob or key to test incoming MIDI	Rotește un buton sau apasă o clapă pentru a testa intrarea MIDI
+UI.strings::Capturing without tags	Captură fără marcaje
+UI.strings::Fires each time the volume rises past the line below.	Se declanșează de fiecare dată când volumul depășește linia de mai jos.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Fotografiază un obiect sau un tablou.
+UI.strings::Secondary	Culoare secundară
+UI.strings::Checkerboard	Tablă de șah
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Puls jar (original)
+UI.strings::Wireless Controller	Controler wireless
+UI.strings::Connect	Conectează
+UI.strings::BuiltInDualWideCamera	Cameră dublă cu unghi larg
+UI.strings::Restore Defaults?	Restabilești valorile implicite?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Licuricii rătăcesc, clipesc și se așază pe linii.
+UI.strings::Indicators	Indicatori
+UI.strings::Abstract	Abstract
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Curbe de nivel
+UI.strings::Frame Options	Opțiuni cadru
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Puls crom lichid
+UI.strings::Pattern	Model
+UI.strings::DEPTH_VISUALS	Vizualuri de adâncime
+UI.strings::Camera unavailable	Camera nu este disponibilă
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Se declanșează de fiecare dată când banda „%@” depășește linia de mai jos.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Lumina urcă de la cele mai întunecate nuanțe până la cele mai luminoase zone.
+UI.strings::Mode	Mod
+UI.strings::UI_DUPLICATE	Duplică
+UI.strings::UI_EDIT	Editează
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Încă nu există parametri legați de mână
+UI.strings::Not sure yet	Nu știu încă
+UI.strings::Oscillator	Oscilator
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Pune controlerul în modul de asociere și conectează-l prin MIDI Bluetooth.
+UI.strings::DEPTH_CALCULATING	Se calculează adâncimea…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Schiță dezvăluită
+UI.strings::Connect audio input	Conectează intrarea audio
+UI.strings::PHOTO_SHAPE_TAG_LINES	Urmărirea liniilor
+UI.strings::Surface Pull	Tensiune superficială
+UI.strings::Trigger Point	Punct de declanșare
+UI.strings::Open Bluetooth MIDI and pair your controller	Deschide MIDI Bluetooth și asociază controlerul
+UI.strings::Dynamics	Dinamică
+UI.strings::Use	Folosește
+UI.strings::Cancel	Anulează
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Acceptă vizualuri cu linii
+UI.strings::VJ Loop %@	Buclă VJ %@
+UI.strings::Channel	Canal
+UI.strings::Connect wired MIDI	Conectează MIDI prin cablu
+UI.strings::Outdoor mapping	Proiecții în aer liber
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Obiecte
+UI.strings::Thickness	Grosime
+UI.strings::Smart Select	Selecție inteligentă
+UI.strings::Sustain	Susținere
+UI.strings::DEPTH_SOURCE_SUBJECT	Subiect
+UI.strings::Audio Sync	Sincronizare audio
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Terase de adâncime line și umbrite strălucesc când lumina trece peste ele.
+UI.strings::Export Failed	Export nereușit
+UI.strings::Tracking	Urmărire
+UI.strings::Sync to BPM	Sincronizează cu BPM
+UI.strings::Select your first visual	Alege primul element vizual
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Puls ruptură
+UI.strings::Continue	Continuă
+UI.strings::Something else	Altceva
+UI.strings::Use the device mic for room audio and ambient sound.	Folosește microfonul dispozitivului pentru sunetul din încăpere și cel ambiental.
+UI.strings::Parameters	Parametri
+UI.strings::Learn	Învață
+UI.strings::Manual & Modulators	Manual și modulatoare
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Puls jar
+UI.strings::Network MIDI	MIDI în rețea
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Puls orbită (original)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Conexiunea cu %@ s-a pierdut. Se caută…
+UI.strings::Saturation	Saturație
+UI.strings::New Preset	Presetare nouă
+UI.strings::Save Drawing	Salvează desenul
+UI.strings::Bluetooth MIDI Controller	Controler MIDI Bluetooth
+UI.strings::UI_SETTINGS	Configurări
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Liniile se desenează singure, tușă cu tușă, apoi dispar.
+UI.strings::New visuals appear immediately when created.	Elementele vizuale noi apar imediat după creare.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Auroră
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Decupaj
+UI.strings::Pixel Solar Flare	Erupție solară în pixeli
+UI.strings::Let us know how we can improve Lazy Lighting.	Spune-ne cum putem îmbunătăți Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Stele sclipitoare plutesc peste o nebuloasă modelată de adâncime.
+UI.strings::Rainbow	Curcubeu
+UI.strings::Art gallery	Galerie de artă
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Glisează până apar liniile pe care vrei să le urmeze lumina.
+UI.strings::Configure Modulation	Configurează modulația
+UI.strings::Fractal Ribbons	Panglici fractale
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Declanșează scene și modulează parametri dintr-un controler, DAW sau alt dispozitiv.
+UI.strings::Add Frame	Adaugă cadru
+UI.strings::Motion	Mișcare
+UI.strings::What software have you used?	Ce software ai folosit?
+UI.strings::Face Tracking	Urmărire facială
+UI.strings::Mapping Style	Stilul mapării
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Acest dispozitiv nu are nicio cameră disponibilă. Alege o fotografie pentru a încerca același flux.
+UI.strings::MIDI Learn	Învățare MIDI
+UI.strings::Remote Video	Video la distanță
+UI.strings::CAMERA_BACK_NAME_FORMAT	Spate • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Un laser trece peste imagine și scânteiază pe fiecare linie pe care o traversează.
+UI.strings::New Sketch	Desen nou
+UI.strings::Device Display	Ecranul dispozitivului
+UI.strings::Liquid Draw	Desen lichid
+UI.strings::Spectrum	Spectru
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Reflexii în mișcare sculptează o suprafață de metal lustruit.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Geam cu ploaie
+UI.strings::Animated procedural visuals	Elemente vizuale animate, generate procedural
+UI.strings::BuiltInDualCamera	Cameră dublă
+UI.strings::Crop Clip	Decupează clipul
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Buton rotativ sau fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Controlere MIDI Bluetooth și dispozitive wireless din apropiere.
+UI.strings::Glow Border	Contur luminos
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Conectează controlerul sau interfața MIDI, apoi selectează dispozitivul din configurările MIDI.
+UI.strings::Psychedelic Petal Tunnel	Tunel de petale psihedelic
+UI.strings::Blobs	Pete
+UI.strings::Disco Texture	Textură disco
+UI.strings::No MIDI controller connected	Niciun controler MIDI conectat
+UI.strings::Small	Mică

@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Restored
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Restore Failed
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Your purchases have been successfully restored.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Thank You
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Your purchase could not be completed. Please try again.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	We couldn’t send your feedback. Check your internet connection and try again.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Feedback Not Sent
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Your feedback has been submitted successfully.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Purchase Failed
+Alert.strings::ALERT_NETWORK_TITLE	No Network
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	We couldn’t restore your purchases. Please try again.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Check your network connection and try again.
+Audio.strings::AUDIO_ROTATION	Rotation
+Audio.strings::GENERATOR_INFO_TRIGGER	What sets it off. With Audio, it fires each time the chosen band — or the overall level, for Volume — rises past the line on the meter; drag the slider to set where that line sits. With MIDI, it fires from a note: any note, or one you pick or learn by pressing a key on your controller. This trigger is the generator's own; it doesn't use the settings on the Audio screen.
+Audio.strings::AUDIO_MIN	Min
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Saved Ch %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Ch %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Every trigger plays the whole shape from start to finish, however short the hit or the tap. The natural choice for beats.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Share this device locally over bluetooth so other devices can find it.
+Audio.strings::AUDIO_BASS	Bass
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Bank %@ Inputs
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Bank %@ Params
+Audio.strings::AUDIO_MIDI_LEARN	MIDI Learn
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Note %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	A band's settings fold under one Settings row that reads Auto while they all use the band's built-in values. Tap it to open them; each shows its current value with an Auto pill beside it — tap the pill (or the row) to take the setting over and its slider unfolds; tap the pill again to hand it back. The row reads Custom once any setting is yours. For Gate, Auto also keeps watching the music and sits the gate between the band's floor and its peaks so it keeps triggering on the beat as the song changes, holding still through beatless parts.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Note: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Track %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	How long the band takes to reach its peak once it triggers. Short snaps on the beat; longer eases in.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Division %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Rate %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Note %ld
+Audio.strings::AUDIO_DISTANCE	Distance
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	How much the band holds up between hits. It follows the band's own level: a steady bassline keeps the visual part way up with the kicks still punching to 100 on top, and a section with no bass lets it fall to zero. At 0 the band is hits only.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Each band's centre frequency is the handle under its line on the spectrum — drag it sideways to move the band. Bass, Mid and Treble each have their own range.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Control %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	How long the band takes to fall back after a hit. Short is punchy; longer trails off.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Amplifies the microphone signal. The whole spectrum scales with it while the gate dots stay put. With Auto on (the default) it follows the music by itself: quick to back off when things get loud, slow to creep up when they're quiet, and it never creeps up on silence. Tap Auto off to set it by hand — raise it if the bars barely move, lower it if everything sits at the top.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Connect a MIDI controller via USB and begin using it immediately, no setup required.
+Audio.strings::AUDIO_MAX	Max
+Audio.strings::AUDIO_CLEAR	Clear
+Audio.strings::GENERATOR_INFO_GATE	The shape follows the trigger: it rises, settles to the sustain level and holds there while the sound stays above the line or the key stays down, then releases when that ends.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Advertise MIDI Device
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Search For MIDI devices available on your local MIDI Network.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Plays a fixed shape on the parameter each time it's triggered, instead of following the sound level directly. Each parameter has its own, so a slow bloom on one can sit next to a sharp flick on another.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Smart Select — Bank %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	How much each hit's loudness shapes the band's peak. At 0 every hit goes all the way to 100. Turn it up and the peak follows the hit: one as loud as the band's recent hits lands a little under 100, a much louder one — an accent, or the first kicks of a drop — hits 100, and softer hits stop lower. The band relearns what counts as loud over a few hits, so a quieter part settles back up after a moment.
+Audio.strings::AUDIO_LEARN_HELP	Use Learn, or enter Channel + CC manually.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Move control for Input %ld
+Audio.strings::AUDIO_SETUP_MIDI	Setup MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Time from the trigger to the top of the shape.
+Audio.strings::GENERATOR_INFO_RELEASE	Time to fall back to zero once the trigger ends. Gate only.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Input %ld
+Audio.strings::AUDIO_MIDDLE	Middle
+Audio.strings::AUDIO_VERTICAL	Vertical
+Audio.strings::AUDIO_TREBLE	Treble
+Audio.strings::GENERATOR_INFO_SUSTAIN	The level the shape holds at while the trigger is still on. Gate only.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Ch %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Move control for Param %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Audio • %@
+Audio.strings::AUDIO_HAND_TRACKING	Hand Tracking
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Note %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Saved Ch %ld • Note %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	This band's trigger height — the dot on its line. When the band's signal rises above the dot, the band goes to 100; when it drops below, back to 0. The dot fills in while the band is triggered.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Time to settle from the top down to the sustain level. In One Shot there is no sustain, so it's the time to fall all the way back to zero.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Ch %ld • Note %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Range
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Ch %ld Note %ld
+Audio.strings::AUDIO_TOTAL	Total
+Audio.strings::AUDIO_AUDIO	Audio
+Audio.strings::AUDIO_ENABLE_MIC	Enable Mic
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Find MIDI Device
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Band %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Listening... move a knob/fader now
+Home.strings::HOME_ADVENT_REMINDER_BODY	Open it to unlock today's Christmas visual. It's yours to keep.
+Home.strings::HOME_SORT_ALPHABETICAL	Alphabetical
+Home.strings::HOME_CATEGORY_ALL	Top
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	You can open today's gift!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Detected: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Enter the TV IP address shown under Manual Connection.
+Home.strings::HOME_NEW_MAPPING	New Project
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Berry Line Art
+Home.strings::HOME_CONNECT_WIRED	Wired
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	This project can't be recovered.
+Home.strings::HOME_IDEA_COZY_CABIN	Cozy Cabin
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	For AirPlay, open Control Center, tap Screen Mirroring, then tap Stop Mirroring. For a cable connection, unplug the adapter.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Retro Drive
+Home.strings::HOME_STEP_ONE	Step 1
+Home.strings::CAST_STARTED_MESSAGE	Now streaming to the Lazy Lighting Link app on your projector.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Frosty Bells
+Home.strings::HOME_FULL_DOCUMENTATION	Full Documentation
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	%d measured frames per shader at %@ after warmup.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Get Lazy Lighting Pro to open all gifts immediately
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Gifts you unlock will stay free until %@, or for good with Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Opens in %@
+Home.strings::HOME_TEMPLATES	Start with a Template
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Enter the four-digit PIN shown on the TV.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Midnight Pattern
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Stream projector output to Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Saved Sessions
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Pumpkin Glow
+Home.strings::HOME_ADVENT_REMINDERS	Gift reminders
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Get notified for daily gifts
+Home.strings::HOME_THIS_SESSION	This Session
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Max %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Create Mapping
+Home.strings::HOME_FREE_SLOT_REPLACE	Start New Project
+Home.strings::HOME_PROJECTS	Projects
+Home.strings::HOME_SECTION_PROJECTOR	Projector
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Connected
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Complete • %d shaders • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Haunted Window
+Home.strings::HOME_PROJECT_BADGE	%d shapes · %d visuals
+Home.strings::HOME_OPEN_WARNING	Changes to your current mapping will not be saved. Continue?
+Home.strings::HOME_PROJECTOR_OUTPUT	Output
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Open “%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	Holidays
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Snowman Wave Sweater
+Home.strings::HOME_CONNECT_NO_PROJECTOR	I don't have a projector
+Home.strings::EXTERNAL_DISPLAY_TITLE	External Display
+Home.strings::HOME_RENAME_TAKEN	A project with this name already exists.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	New Project
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Coming Soon
+Home.strings::HOME_FREE_SLOT_GET_PRO	Get Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Are you sure you want to overwrite this save file?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Forest Line Art
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Free accounts keep one project. Starting a new one deletes “%@” for good.
+Home.strings::HOME_GALLERY_COMING_SOON	Coming Soon
+Home.strings::HOME_SHADER_AUDIT_TITLE	Shader Audit
+Home.strings::HOME_CREATE_BLANK_PROJECT	Start Blank
+Home.strings::HOME_START_NEW_MAPPING	New Empty Project
+Home.strings::HOME_TEMPLATE_CUBE	Cube
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	No results yet
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU Wait
+Home.strings::HOME_ADVENT_REVEAL_DONE	Done
+Home.strings::HOME_FREE_SLOT_GO_PRO	Get Unlimited Projects
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Auditing %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Pine Gifts
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Turn on notifications
+Home.strings::HOME_FREE_SLOT_START_TITLE	Start new project?
+Home.strings::HOME_LOAD_PROJECT	Load Project
+Home.strings::HOME_ADVENT_INTRO_TITLE	Unlock a free Holiday Visual every day!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Nordic Fair Isle Sweater
+Home.strings::HOME_IDEA_FREE	FREE
+Home.strings::HOME_IDEA_USE	Use
+Home.strings::HOME_RESTORE_SESSION	Restore Previous
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Day %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Beat Cube
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projector Connected
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Event ends in %@
+Home.strings::HOME_CONNECT_PROJECTOR	Connect Your Projector
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Avg %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Not now
+Home.strings::HOME_QUICK_START_GUIDE	Quick Start Guide
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Your last advent gift is waiting. Open it to unlock today's Christmas visual.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld Days of Gifts
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Next gift in
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link or AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Free accounts keep one project. Starting a new one moves “%@” to Trash.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Best quality, stable and lag-free
+Home.strings::HOME_CATEGORY_CUTE	Cute
+Home.strings::HOME_PROJECTOR_LAG_TIP	If you notice any lag, try a wired connection instead.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Bass Pulse Wall
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Penguin Party Sweater
+Home.strings::HOME_CONNECT_WIRELESS	Wireless
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Bubble Party
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Ho Ho Ho Sweater
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Your advent gift is here 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Connection
+Home.strings::HOME_DUPLICATE	Duplicate
+Home.strings::HOME_PROJECT_NAME_BASE	Project
+Home.strings::HOME_IDEA_NEON_HORIZON	Neon Horizon
+Home.strings::HOME_RENAME_TITLE	Rename Project
+Home.strings::HOME_ADVENT_OPEN	Open
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	All gifts unlocked!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Measure every shader render time
+Home.strings::HOME_FILTER_ALL	All
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Sage Bells & Trees
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Cranberry Gifts
+Home.strings::HOME_SAVE_PROJECT	Save Project
+Home.strings::HOME_AUTOSAVED	Autosaved
+Home.strings::HOME_ADVENT_OPEN_ALL	Open All
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Snowman Pattern
+Home.strings::HOME_CONTINUE	Continue
+Home.strings::HOME_IDEAS_ZONE	Start with an Idea
+Home.strings::HOME_SAVED_PROJECTS	Saved Projects
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Peppermint Pattern
+Home.strings::SHADER_AUDIT_FAILED_ROW	Failed
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projector Not Connected
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	The free tier is limited to one active project.\n“%@” will be deleted.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Visual unlocked!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Autosaved · %@
+Home.strings::HOME_TAB_IDEAS	Ideas
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Santa's Sleigh
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Drag the loose corner into place.
+Home.strings::HOME_SECTION_DESIGNS	Designs
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Pastel Drift
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Pine Line Art
+Home.strings::HOME_SECTION_GET_STARTED	Get Started
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Merry Christmas! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Tap the gift to open it
+Home.strings::HOME_SORT_LAST_EDITED	Last edited
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Disconnect Lazy Lighting Link or AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld visuals unlocked!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Spiral Light Tree
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Date created
+Home.strings::CAST_STARTED_TITLE	Connection successful
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Mapping
+Home.strings::HOME_END_CONNECTION	End Connection
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Light-Up Trees Sweater
+Home.strings::HOME_MY_PROJECTS	My Projects
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Ready-made projects are coming in a future update. This is a preview.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Window Lights
+Home.strings::HOME_WIRELESS_CONNECTION	Wireless Connection
+Home.strings::CAST_STOPPED_TITLE	Wireless Cast Stopped
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Pine Pattern
+Home.strings::HOME_ADVENT_CARD_TODAY	Today's gift is ready to open
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Not Connected
+Home.strings::HOME_LAST_SESSION	Last Session
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Tree Pattern
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Midnight Line Art
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Gentle Snowfall
+Home.strings::CAST_FAILED_TITLE	Wireless Cast Failed
+Home.strings::HOME_TEMPLATE_CIRCLE	Circle
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Gingerbread Parade
+Home.strings::HOME_TEMPLATE_SQUARE	Square
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Tour
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Gift Pattern
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	%d samples • %@ timing
+Home.strings::HOME_GALLERY	Lazy Lighting Gallery
+Home.strings::HOME_DESIGNS_EMPTY	Your latest project will appear here.
+Home.strings::HOME_FREE_SLOT_TITLE	Replace your project?
+Home.strings::HOME_RESUME	Resume
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Candy Cane Lane Sweater
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Gifts you unlock will stay free until %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Connect wirelessly
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Candy Cane Stripes
+Home.strings::HOME_PRESET_LOAD_FAILED	Couldn't load this preset
+Home.strings::HOME_ADVENT_INTRO_OK	Got it
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting uses HomeKit to control the color and brightness of your selected smart light.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting uses the camera to detect shapes, show live camera visuals, track motion, and scan pairing codes.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting uses your local network to send video between your devices and your TV receiver.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Uses bluetooth to connect to MIDI devices
+InfoPlist.strings::NSUserTrackingUsageDescription	We use tracking to help discover where our users came from
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting saves exported images and videos to your camera roll.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting uses the microphone so your visuals can react to music and sound.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Connect a projector or external display before starting April Tag Tracking.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Select shape to edit
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Main object found. Tap Done or switch to Shapes for manual contours.
+Mapping.strings::MAPPING_SHAPE_BOX	Box
+Mapping.strings::MAPPING_DUPLICATE	Duplicate
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Circle
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Mapping Background
+Mapping.strings::MAPPING_SHAPE_SQUARE	Square
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Save to Camera Roll
+Mapping.strings::MAPPING_RESET	Reset
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	You cannot add a bend to a multi-point shape. Reset this shape to a four-corner polygon to continue.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Image
+Mapping.strings::Allow camera access to detect shapes with the camera.	Allow camera access to detect shapes with the camera.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normal
+Mapping.strings::MAPPING_HIDE	Hide
+Mapping.strings::MAPPING_SHAPE_CUBE	Cube
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	No depth region remains with these settings. Reduce the inset or adjust the boundaries.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Add second anchor
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Obvious
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Choose an image source.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Pick a photo. Detected rectangles will be outlined in black.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Finding main object...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Vertical Left
+Mapping.strings::MAPPING_TAB	Mapping
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Detail
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Rectangle detection error: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Could Not Export Template
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Draw a larger outline
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Locked
+Mapping.strings::MAPPING_CONTOUR_MODE	Mode
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Draw one continuous outline
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Vertical Right
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	No Image to Paste
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Right
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Clean
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Focus
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Tap a Shape
+Mapping.strings::Import from Photos	Import from Photos
+Mapping.strings::MAPPING_TUT_4_BODY	Route audio, MIDI and motion to any parameter — your light moves with the beat.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Extract
+Mapping.strings::MAPPING_CURVE	Curve
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision Cutout
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Opacity
+Mapping.strings::Allow camera access for April Tag Tracking.	Allow camera access for April Tag Tracking.
+Mapping.strings::Camera	Camera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Flip H
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Please try saving or sharing the template again.
+Mapping.strings::MAPPING_WIDTH	Width
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Reset to Polygon
+Mapping.strings::MAPPING_SPHERE	Sphere
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Once you're done with mapping, go to Play mode to add visuals
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normal
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Analyzing image…
+Mapping.strings::MAPPING_NEW_SHAPE	New Shape
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Snap Enabled
+Mapping.strings::Mini-map Thumbnails	Mini-map Thumbnails
+Mapping.strings::MAPPING_EDIT	Edit
+Mapping.strings::MAPPING_RADIUS	Rounded
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Reset to Polygon?
+Mapping.strings::MAPPING_DEPTH	Depth
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Found %1$d shapes. Toggle the chips, then tap Done.
+Mapping.strings::MAPPING_HEIGHT	Height
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Transparent PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Small
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Delete Selected Shape
+Mapping.strings::MAPPING_FLIP	Flip
+Mapping.strings::MAPPING_CUBE_SIZE	Size
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Allow photo library access in Settings to save this template. You can also use Share to export it.
+Mapping.strings::MAPPING_BEND_COACH	Tap on a shape edge to add a bend
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Adjust
+Mapping.strings::MAPPING_EDGE_HANDLES	Edge Handles
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Outline
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automatic
+Mapping.strings::MAPPING_DEPTH_CURVE	Depth curve
+Mapping.strings::MAPPING_DEPTH_INSET	Border inset
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Replace Mapping Background?
+Mapping.strings::MAPPING_CUBE_TITLE	3D Cube
+Mapping.strings::MAPPING_SNAP_CORNERS	Snap Corners
+Mapping.strings::MAPPING_TUT_4_TITLE	React to music
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	You cannot add points to a curved shape. Reset this shape to a four-corner polygon to continue.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Choose a Different Shape
+Mapping.strings::MAPPING_ANCHOR_COUNT	Anchors: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Add visuals & effects
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Analyze Again
+Mapping.strings::April Tag Tracking	April Tag Tracking
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Create a reference image for aligning your projection.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Horizontal
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Pin Size
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	%d selected. Tap to add more.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Could not render main object mask.
+Mapping.strings::MAPPING_TUT_2_TITLE	Build & fit shapes
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Show Border
+Mapping.strings::MAPPING_CONTOUR_FAST	Fast
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Mapping Template
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Photograph the projection and use it as the mapping background.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	General Settings
+Mapping.strings::MAPPING_TUT_3_BODY	In Play, fill your shapes with live shaders, videos and effects.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Detailed
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Don't Show Again
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Far → Near. Drag the curve or its handle to make one smooth bend.
+Mapping.strings::Allow camera access to capture a mapping background.	Allow camera access to capture a mapping background.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Paste from Clipboard
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	First use downloads the depth model (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Edit Visual
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Mapping template preview
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Large
+Mapping.strings::MAPPING_DEPTH_PHOTO	Photo
+Mapping.strings::MAPPING_RECTANGLE_NONE	No rectangles found.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Identifying shape...
+Mapping.strings::MAPPING_TUT_1_TITLE	Project onto anything
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Open Settings
+Mapping.strings::MAPPING_UNHIDE	Unhide
+Mapping.strings::MAPPING_ANCHOR_POINT	Anchor point
+Mapping.strings::MASK	MASK
+Mapping.strings::MAPPING_BEND	Bend
+Mapping.strings::MAPPING_POINT	Add Point
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Detecting rectangles…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Import an image with a transparent background
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Drag the corners to fit your surface
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Move anchor %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Shape Cutout
+Mapping.strings::MAPPING_CONTOUR_FINE	Fine
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analyze time out. Try a simpler image.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Preview
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Remove anchor %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Add Shape
+Mapping.strings::MAPPING_PERSPECTIVE	Perspective
+Mapping.strings::MAPPING_ROTATE	Rotate
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Open Photo Gallery
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Add Transparent Image
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Projector Orientation
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Boundary %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Photo Background
+Mapping.strings::MAPPING_TUT_COACH_ADD	Tap + to add your first shape
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Main Object
+Mapping.strings::MAPPING_EDGES	Edges
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Checkerboard
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Invalid Image
+Mapping.strings::MAPPING_EXPORT_SAVED	Saved to Camera Roll
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Please select a PNG image with a transparent background.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Detected %1$d rectangle(s).
+Mapping.strings::MAPPING_DEPTH_EDIT	Edit depth
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Allow Saving to Photos
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Replace
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Cancelled.
+Mapping.strings::MAPPING_TUT_SKIP	Skip tutorial
+Mapping.strings::4 (Square)	4 (Square)
+Mapping.strings::MAPPING_TRANSFORM	Transform
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Tap a detail in the photo to lock it. Tap Anchor point again to cancel.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Left
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	No main object found.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Vertical
+Mapping.strings::MAPPING_TUT_2_BODY	Add squares, circles, cubes and text — then drag the corners until they hug the real object.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	No shape found at that spot. Tap again.
+Mapping.strings::MAPPING_EXPORT_SHARE	Share
+Mapping.strings::MAPPING_RETURN_HOME	Return Home
+Mapping.strings::MAPPING_TUT_CONTINUE	Start creating
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Upside Down
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Medium
+Mapping.strings::MAPPING_EXPORT_SAVING	Saving…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Analyzing shapes...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Use a photo as a background reference.
+Mapping.strings::MAPPING_SHOW_VISUAL	Show Visual
+Mapping.strings::Corners	Corners
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Template
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Default
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	No obvious shapes found. Lower Min Size, switch Focus to All, or use Main Object.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Tap the shape you want to extract.
+Mapping.strings::MAPPING_TUT_NEXT	Next
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Switches between Cutout, Depth and Lines.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Reposition anchor
+Mapping.strings::MAPPING_DELETE	Delete
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Choose how you want to bring the photo into Mapping.
+Mapping.strings::MAPPING_SHAPE_TEXT	Text
+Mapping.strings::Use Template Image	Use Template Image
+Mapping.strings::MAPPING_ROUND_CORNER	Round Corner
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Polygon shapes can't be used for warping inputs. After tapping play, switch to the mask mode to display.
+Mapping.strings::MAPPING_CORNER_RADIUS	Corner Radius
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	No CGImage backing.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Flip V
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Remove anchor
+Mapping.strings::A camera is required to capture a mapping background.	A camera is required to capture a mapping background.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Use Template Image
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Options
+Mapping.strings::A camera is required for April Tag Tracking.	A camera is required for April Tag Tracking.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Project four AprilTags to capture and align the backdrop automatically.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	You can only have one mapping background. Adding a new one will replace the current background.
+Mapping.strings::MAPPING_CUBE_ROLL	Roll
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Contrast Colors
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Image loaded. Detecting rectangles…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Sensitivity
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Enter text
+Mapping.strings::MAPPING_SHAPE_POLYGON	Polygon
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Take a photo and identify shapes automatically
+Mapping.strings::MAPPING_REMOVE_WELD	Remove Weld
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Add Mapping Background
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Camera access needed
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Copy an image to your clipboard first, then try again.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Manual
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Shape Detail
+Mapping.strings::MAPPING_TUT_1_BODY	Mapping turns real objects into screens. Shapes you draw here become light on your projector.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Min Size
+Mapping.strings::MAPPING_ROTATE_180	Rotate 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Choose how you want to capture the projection surface.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Mapping Settings
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Polygon can only be used in mask mode
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Rectangle Mask
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	It's in place
+Onboarding.strings::CONNECTION_PLACE_TITLE	Place your projector
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Takes 1–2 minutes
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Put both on the same Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	No, I need a projector
+Onboarding.strings::CONNECTION_LINK_MANUAL	Connect manually
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Set your preferences
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Create stunning visuals that bring your space to life.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	It's plugged in
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Create your first test mapping
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	No projector? No problem.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Pick it from the AirPlay list
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projector Connected
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Easiest setup
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Connect your projector
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Goal
+Onboarding.strings::WELCOME_TITLE	Welcome to\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Try it on this screen
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link or AirPlay, perfect for testing.
+Onboarding.strings::CONNECTION_DONE_BODY	Your projector is ready. Let's map your first object.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Plain
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Dim the lights for the best colors
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Plug the HDMI end into the projector
+Onboarding.strings::CONNECTION_HELP_CABLE	Push the cable firmly into both ends
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Projection Mapping in your Pocket
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Use AirPlay instead
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Customize your mapping preferences
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Tap %@ to add a shape.
+Onboarding.strings::ONBOARDING_INTRO_HOW	How it works
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	You're all set!
+Onboarding.strings::CONNECTION_HELP_LENS	Open the lens cover and wake the projector from standby
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Open Lazy Lighting Link on your projector
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Works with any projector
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Turn the projector on and choose HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Finding cat
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	No projector needed yet
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Turn on your Apple TV or AirPlay projector
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Try these, then check again.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	It's open
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	They're on the same Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Drag the loose corner into place.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Start creating now, add a projector later
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Your first mapping is ready
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Connect using a %@ to HDMI Cable
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Browse our recommended hardware for a full projection mapping setup.
+Onboarding.strings::ONBOARDING_TAGLINE	Projection Mapping in your Pocket.
+Onboarding.strings::CONNECTION_POWER_BODY	Press the power button, and open the lens cover if there is one.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Design your first mapping
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Create your first show in minutes
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	My First Mapping
+Onboarding.strings::CONNECTION_CONNECTING	Connecting...
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Map anything, with just your phone.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Connect your projector to show your mapping
+Onboarding.strings::CONNECTION_SKIP_SETUP	Skip projector setup
+Onboarding.strings::CONNECTION_HELP_POWER	Make sure the projector is switched on
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Tiles
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Browse recommended projectors\nand accessories
+Onboarding.strings::CONNECTION_METHOD_TITLE	Choose connection method
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Get Started without a projector
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link makes your projector a wireless screen and can play finished videos on its own. Get it from your projector's app store.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	See it light up
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Great! Let's Play your new mapping.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Tap the highlighted visual to light it up.
+Onboarding.strings::WELCOME_SUBTITLE	Make projection mapping simple
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Connect the Lightning port of your %@ to your projector's HDMI port.
+Onboarding.strings::CONNECTION_METHOD_BODY	Connect your projector to this device to create your first mapping.
+Onboarding.strings::CONNECTION_DONE_TITLE	You're all set!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Connect the USB-Port of your %@ to your projector's HDMI port.
+Onboarding.strings::CONNECTION_PLACE_BODY	Put it on a table or tripod and point it at what you want to light up.
+Onboarding.strings::WELCOME_START_BUTTON	Get Started
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Setting up your project
+Onboarding.strings::CONNECTION_CHECK_NO	No, I don't see it
+Onboarding.strings::CONNECTION_TV_TITLE	No projector? No problem.
+Onboarding.strings::ONBOARDING_PICK_BODY	Select a template to get started
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	We can't find your projector yet
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Mapping Complete!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Open Live Cast in the app
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Connect wirelessly instead
+Onboarding.strings::CONNECTION_CHECK_BODY	Your projector should now show a white grid with the Lazy Lighting logo.
+Onboarding.strings::CONNECTION_READY_BODY	If you already have one, we'll help you get connected in a minute. If not, you can still start creating right away.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Plug the cable into your %@
+Onboarding.strings::CONNECTION_HELP_PORT	Try another HDMI port or cable
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Saving your mapping
+Onboarding.strings::CONNECTION_HELP_RETRY	Check again
+Onboarding.strings::WELCOME_LEGAL_FORMAT	By continuing you agree to the %1$@ and %2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Yes, even the one in the back of your closet.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Pick a look
+Onboarding.strings::CONNECTION_HELP_ADAPTER	If your adapter has a charging port, connect power to it
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Lag-free
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	First time? Open the setup guide
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	Your %@ and the projector need to be on the same network.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Facing your object, roughly centered
+Onboarding.strings::CONNECTION_CABLE	Connect using a cable
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Use with a cable or wirelessly
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Need a cable?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Switch the projector input to HDMI if it doesn't connect automatically.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Turn on your Apple TV or AirPlay projector, then pick it from the list.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Loading your visuals
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Unplug the cable and plug it back in
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Let's get the picture on your wall
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	About 1–3 m (3–10 ft) away
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	You can change this later.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Waiting for projector…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Tap + to choose a visual.
+Onboarding.strings::CONNECTION_POWER_TITLE	Turn the projector on
+Onboarding.strings::CONNECTION_HDMI_TITLE	Choose HDMI on the projector
+Onboarding.strings::CONNECTION_HELP_INPUT	Set the projector's input (source) to HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Looking for your projector…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Box
+Onboarding.strings::CONNECTION_CHECK_TITLE	Do you see this on your wall?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Tweak the Mapping
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Your device is connected, so it's usually a setting on the projector.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Start mapping
+Onboarding.strings::CONNECTION_TV_BODY	Play visuals right here on your screen, and connect a projector whenever you get one.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Applying your style
+Onboarding.strings::WELCOME_TITLE_ALT	Welcome to\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	One more step to your first mapping
+Onboarding.strings::CONNECTION_VIEW_GUIDE	View Connection Guide
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Use Any Projector
+Onboarding.strings::CONNECTION_POWER_CONFIRM	It's on
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Connect my projector
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Create your first mapping
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Pick a template
+Onboarding.strings::CONNECTION_CHECK_YES	Yes, I see it
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Start creating visuals immediately and connect your projector later.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Your projector shows up below. Tap it to connect.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Everything lines up perfectly.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Create your first Project
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Explore compatible cables
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Get it from your projector's app store if it isn't installed yet.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Map anything, with just your iPad.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	I don't have a projector yet
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Swirl
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Twinkle
+Parameters.strings::PARAMETERS_BLOOM	Bloom
+Parameters.strings::PARAMETERS_CHARGE	Charge
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Drift
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Depth Bloom
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Layer Count
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Facet Tilt
+Parameters.strings::PARAMETERS_SHATTER	Shatter
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Shadow reach
+Parameters.strings::PARAMETERS_VEL_FLOW	Vel Flow
+Parameters.strings::PARAMETERS_GROUP_TIME	Time
+Parameters.strings::PARAMETERS_TRAILS	Trails
+Parameters.strings::PARAMETERS_TILE_SIZE	Tile Size
+Parameters.strings::PARAMETERS_SMOKE	Smoke
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Thread width
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Tile Tint
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Edge Contrast
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Flame Curl
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Lamp Warmth
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Transparent BG
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Color Spread
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Thread count
+Parameters.strings::PARAMETERS_NODE_COUNT	Node Count
+Parameters.strings::PARAMETERS_ROTATE_X	Rotate X
+Parameters.strings::PARAMETERS_SLICES	Slices
+Parameters.strings::PARAMETERS_GROUP_RING	Ring
+Parameters.strings::PARAMETERS_GROUP_FX	FX
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Palette Speed
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Pen Spark
+Parameters.strings::PARAMETERS_BRIGHTNESS	Brightness
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Rim Glow
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Smoothness
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Dispersion
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Line Boil
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Dot Breath
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Glyph Density
+Parameters.strings::PARAMETERS_CHAOS	Chaos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Speed
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Tear
+Parameters.strings::PARAMETERS_SPREAD	Spread
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Bolt Width
+Parameters.strings::PARAMETERS_VALUE	Value
+Parameters.strings::PARAMETERS_BORDER_COLOR	Border Color
+Parameters.strings::PARAMETERS_SWIRL	Swirl
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Metal Warmth
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Tunnel Speed
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Hammer Depth
+Parameters.strings::PARAMETERS_FLICKER	Flicker
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Blob Smooth
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Physics
+Parameters.strings::PARAMETERS_POST_FX	Post FX
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Comic Ink
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Depth Parallax
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Tile Drift
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Vein Scale
+Parameters.strings::PARAMETERS_TILES	Tiles
+Parameters.strings::PARAMETERS_VIEW_Y	View Y
+Parameters.strings::PARAMETERS_BOUNCE	Bounce
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Color split
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Light Elevation
+Parameters.strings::PARAMETERS_NODES	Nodes
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Region Shuffle
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Palette Freq
+Parameters.strings::PARAMETERS_PHASE_B	Phase B
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Light Width
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Blob Wobble
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Color Cycles
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Drip Glow
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Echo Count
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Hatch Layers
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Light Angle
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Echo spacing
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Tile Size
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Halo
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Pattern
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Layer count
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Pixel Change
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Afterglow
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Open Width
+Parameters.strings::PARAMETERS_GROUP_BOX	Box
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Flame Color
+Parameters.strings::PARAMETERS_POS_Y	Pos Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Sweep Width
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Rain Amount
+Parameters.strings::PARAMETERS_DETAIL	Detail
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Hue Offset
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Curtain Sharpness
+Parameters.strings::PARAMETERS_OBLIQUE	Oblique
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Plate movement
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB Split
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Stroke Order
+Parameters.strings::PARAMETERS_ROTATE	Rotate
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Relief Depth
+Parameters.strings::PARAMETERS_WARMTH	Warmth
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Quilt
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Bolt Count
+Parameters.strings::PARAMETERS_COLOR	Color
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Drop Shine
+Parameters.strings::PARAMETERS_SMOOTHNESS	Smoothness
+Parameters.strings::PARAMETERS_VIGNETTE	Vignette
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Tube Mix
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Point size
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Glint Sweep
+Parameters.strings::PARAMETERS_DRAW_HUE	Draw Hue
+Parameters.strings::PARAMETERS_WALL_HUE	Wall Hue
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Line Pull
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Wander
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Light 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Zoom Speed
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Blink Rate
+Parameters.strings::PARAMETERS_FLOW_SPEED	Flow Speed
+Parameters.strings::PARAMETERS_GROUP_COLOR	Color
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Pulse Width
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Light Color R
+Parameters.strings::PARAMETERS_PHASE	Phase
+Parameters.strings::PARAMETERS_REPETITIONS	Repetitions
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Star Hue
+Parameters.strings::PARAMETERS_BREATHE	Breathe
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Misregister
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Slope response
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Collision
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Cascade
+Parameters.strings::PARAMETERS_HUE_SHIFT	Hue Shift
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Depth spread
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Scanline Width
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Ring Spacing
+Parameters.strings::PARAMETERS_DYE_FLOW	Dye Flow
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Line Width
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Grout Glow
+Parameters.strings::PARAMETERS_MODE	Mode
+Parameters.strings::PARAMETERS_RING_WIDTH	Ring Width
+Parameters.strings::PARAMETERS_DEPTH	Depth
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Stroke Length
+Parameters.strings::PARAMETERS_GROUP_OPENING	Opening
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Hatch Contrast
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Brush Size
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Center Light
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Blob Radius
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Laser Width
+Parameters.strings::PARAMETERS_DEPTH_CURL	Curl
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Scan Trail
+Parameters.strings::PARAMETERS_ERUPTION	Eruption
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Color Frequency
+Parameters.strings::PARAMETERS_VEL_TRAILS	Vel Trails
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Opacity
+Parameters.strings::PARAMETERS_SQUARE	Square
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Glint
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Accent Saturation
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Pen Width
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Texture Warp
+Parameters.strings::PARAMETERS_ACCENT_HUE	Accent Hue
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Wave Reach
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spirals
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Color Amount
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Sheen
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Background Lines
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Stripes / Vignette
+Parameters.strings::PARAMETERS_EXPONENT	Exponent
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Wiggle Speed
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Color Cycle Speed
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Reflection Scale
+Parameters.strings::PARAMETERS_RINGS	Rings
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Bloom
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Falloff
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Layer Alpha
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Drop Size
+Parameters.strings::PARAMETERS_NODE_ORBIT	Node Orbit
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Heat
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Highlight Boost
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Water Light
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Lead Width
+Parameters.strings::PARAMETERS_CORE_BIAS	Core Bias
+Parameters.strings::PARAMETERS_L2_INTENSITY	L2 Intensity
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Pearl White
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Open Height
+Parameters.strings::PARAMETERS_SEQUENCE	Sequence
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Cell Scale
+Parameters.strings::PARAMETERS_PALETTE	Palette
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Color Steps
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Depth Charge
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Saturation
+Parameters.strings::PARAMETERS_KALEIDO	Kaleido
+Parameters.strings::PARAMETERS_SPEED	Speed
+Parameters.strings::PARAMETERS_CURVE	Curve
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Shape Gain
+Parameters.strings::PARAMETERS_NODE_SIZE	Node Size
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Trail Glow
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Contrast
+Parameters.strings::PARAMETERS_GRAVITY	Gravity
+Parameters.strings::PARAMETERS_HORIZONTAL	Horizontal
+Parameters.strings::PARAMETERS_ITERATIONS	Iterations
+Parameters.strings::PARAMETERS_LINE_WIDTH	Line Width
+Parameters.strings::PARAMETERS_BREAKUP	Breakup
+Parameters.strings::PARAMETERS_COLOR_BOOST	Color Boost
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Ribbon Count
+Parameters.strings::PARAMETERS_INTENSITY	Intensity
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Cycle Speed
+Parameters.strings::PARAMETERS_RAINBOW	Rainbow
+Parameters.strings::PARAMETERS_PULSE	Pulse
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Shape
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Structure
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Fabric Light
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Wall Thickness
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Wind Sway
+Parameters.strings::PARAMETERS_BANDS	Bands
+Parameters.strings::PARAMETERS_WIDTH	Width
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Hand Wobble
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Flow
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Sweep Path
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Curtain Count
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Buzz
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Laser Hue
+Parameters.strings::PARAMETERS_ROTATE_Y	Rotate Y
+Parameters.strings::PARAMETERS_PETALS	Petals
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Rainbow Spread
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Hue A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Background Light
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Thermal
+Parameters.strings::PARAMETERS_PAN_BASE	Pan Base
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Warp Amount
+Parameters.strings::PARAMETERS_WAVE_SPEED	Wave Speed
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Scanlines
+Parameters.strings::PARAMETERS_OVERSCAN	Overscan
+Parameters.strings::PARAMETERS_WARP_SCALE	Warp Scale
+Parameters.strings::PARAMETERS_FOV	FOV
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Depth Curve
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Tubes Lit
+Parameters.strings::PARAMETERS_INK_TRAILS	Ink Trails
+Parameters.strings::PARAMETERS_ROUGHNESS	Roughness
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Crest Sharpness
+Parameters.strings::PARAMETERS_Z_SPEED	Z Speed
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Beam Width
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Smoke Softness
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Green / Violet
+Parameters.strings::PARAMETERS_SCALE	Scale
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Color Cycle
+Parameters.strings::PARAMETERS_GAMMA	Gamma
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Kaleido Smooth
+Parameters.strings::PARAMETERS_GROUP_BORDER	Border
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Swarm Size
+Parameters.strings::PARAMETERS_GROUP_DRAW	Draw
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Light Color B
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Touch
+Parameters.strings::PARAMETERS_REPEAT	Repeat
+Parameters.strings::PARAMETERS_ROTATE_BASE	Rotate Base
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Fold Depth
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Light
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Crust Light
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Depth Warp
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Material
+Parameters.strings::PARAMETERS_LIGHT_MODE	Light Mode
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Ember Glow
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Slide Speed
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Grain
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Transform
+Parameters.strings::PARAMETERS_RADIUS	Radius
+Parameters.strings::PARAMETERS_TWIST	Twist
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Column Count
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Twist
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Spark Burst
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Chorus
+Parameters.strings::PARAMETERS_WIGGLE	Wiggle
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Hatch Spacing
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Ring Width
+Parameters.strings::PARAMETERS_HUE_SPEED	Hue Speed
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Refraction
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Edge Grip
+Parameters.strings::PARAMETERS_FILL_OPACITY	Fill Opacity
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Varnish Gloss
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplitude
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Tear Shift
+Parameters.strings::PARAMETERS_THICKNESS	Thickness
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Palette Source
+Parameters.strings::PARAMETERS_EMBERS	Embers
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Breathe
+Parameters.strings::PARAMETERS_GROUP_LOOK	Look
+Parameters.strings::PARAMETERS_COLOR_FLOW	Color Flow
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Streak Contrast
+Parameters.strings::PARAMETERS_VIEW_X	View X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Forks
+Parameters.strings::PARAMETERS_BACKGROUND	Background
+Parameters.strings::PARAMETERS_ALPHA	Alpha
+Parameters.strings::PARAMETERS_PIE_FILL	Pie Fill
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Texture Flow
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Dot Pitch
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Ink Weight
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Texture Contrast
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Light height
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Tone Band
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Ink Color
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Shape Collisions
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Surface Relief
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Wiggle Freq
+Parameters.strings::PARAMETERS_GROUP_POST	Post
+Parameters.strings::PARAMETERS_FADE	Fade
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Light Color G
+Parameters.strings::PARAMETERS_MELT	Melt
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Link Reach
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Fold Smooth
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Fold Count
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Lens Strength
+Parameters.strings::PARAMETERS_LIGHT	Light
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Shape Bias
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Strike Spread
+Parameters.strings::PARAMETERS_SHARPNESS	Sharpness
+Parameters.strings::PARAMETERS_CORONA	Corona
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Depth Bend
+Parameters.strings::PARAMETERS_BRANCHES	Branches
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Rot Y Base
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Nebula Scale
+Parameters.strings::PARAMETERS_STRIPES_VIG	Stripes/Vig
+Parameters.strings::PARAMETERS_DEPTH_HUE	Hue
+Parameters.strings::PARAMETERS_FLOW	Flow
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Hue Amount
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Specular
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Apply to All Videos
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Shimmer
+Parameters.strings::PARAMETERS_MOTION	Motion
+Parameters.strings::PARAMETERS_SIZE	Size
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Ribbon Width
+Parameters.strings::PARAMETERS_LAYERS	Layers
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Pressure Iters
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Scale Growth
+Parameters.strings::PARAMETERS_LIQUIFY	Liquify
+Parameters.strings::PARAMETERS_WARP_SPEED	Warp Speed
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Ink Tone
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Texture Scale
+Parameters.strings::PARAMETERS_GROUP_MOTION	Motion
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Branch Spread
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Color Detail
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Glitch Rate
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Brightness
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Echo decay
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Background Opacity
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Star Glow
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Transmission
+Parameters.strings::PARAMETERS_GROUP_GLOW	Glow
+Parameters.strings::PARAMETERS_WARP_AMT	Warp Amt
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Runners
+Parameters.strings::PARAMETERS_ROT_X_BASE	Rot X Base
+Parameters.strings::PARAMETERS_STYLE	Style
+Parameters.strings::PARAMETERS_PALETTE_VAL	Palette Val
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Flame Height
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Reach
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Tint Amount
+Parameters.strings::PARAMETERS_FOCAL	Focal
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Alpha Soft
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Crest Color
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Cell Radius
+Parameters.strings::PARAMETERS_SPIN	Spin
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Sparkle
+Parameters.strings::PARAMETERS_CURL	Curl
+Parameters.strings::PARAMETERS_ORBIT	Orbit
+Parameters.strings::PARAMETERS_COVERAGE	Coverage
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Follow Strokes
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Stroke Detail
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Fractal Scale
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Layer separation
+Parameters.strings::PARAMETERS_SPARK	Spark
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Contour Count
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Hold
+Parameters.strings::PARAMETERS_HUE	Hue
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Glow
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Sky Flash
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Runner Hue
+Parameters.strings::PARAMETERS_FALLOFF	Falloff
+Parameters.strings::PARAMETERS_GROUP_NOISE	Noise
+Parameters.strings::PARAMETERS_BORDER	Border
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Row Count
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Depth Response
+Parameters.strings::PARAMETERS_TORUS_TUBE	Torus Tube
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Firefly Glow
+Parameters.strings::PARAMETERS_VIEW_Z	View Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlin Mode
+Parameters.strings::PARAMETERS_SHAPE	Shape
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulence
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Scan Angle
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Fracture
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Wave Depth
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Blob Spread
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Pop Contrast
+Parameters.strings::PARAMETERS_OPEN	Open
+Parameters.strings::PARAMETERS_WAVE	Wave
+Parameters.strings::PARAMETERS_CLEAR	Clear
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Tunnel
+Parameters.strings::PARAMETERS_ROUNDNESS	Roundness
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Color Cycle
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Strike Rate
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Rotate Speed
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Screen Spin
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Wave Strength
+Parameters.strings::PARAMETERS_GLOW	Glow
+Parameters.strings::PARAMETERS_INK	Ink
+Parameters.strings::PARAMETERS_GROUP_BLOB	Blob
+Parameters.strings::PARAMETERS_PALETTE_SAT	Palette Sat
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Cast Shadows
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Grout Width
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Ring Count
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Water Bend
+Parameters.strings::PARAMETERS_PHASE_R	Phase R
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Rotation
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Prism Scale
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Texture Spin
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Edge Focus
+Parameters.strings::PARAMETERS_WOBBLE	Wobble
+Parameters.strings::PARAMETERS_LINES	Lines
+Parameters.strings::PARAMETERS_COMPLEXITY	Complexity
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Trail Length
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Hammer Scale
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Light Strength
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Fold Offset
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Lighting
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Temperature
+Parameters.strings::PARAMETERS_ECHO	Echo
+Parameters.strings::PARAMETERS_INK_BRIGHT	Ink Bright
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Contour Density
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Light 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Lightness
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Pane Scale
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Torus Radius
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Iridescence
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Paint Mix
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Depth Refraction
+Parameters.strings::PARAMETERS_DARKNESS	Darkness
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Grid Pitch
+Parameters.strings::PARAMETERS_RATE	Rate
+Parameters.strings::PARAMETERS_BEND	Bend
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Color Travel
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Linger
+Parameters.strings::PARAMETERS_FOLD	Fold
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Flicker
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Nebula Brightness
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Liquid
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Texture
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Smoke Scale
+Parameters.strings::PARAMETERS_TINT	Tint
+Parameters.strings::PARAMETERS_FILL_COLOR	Fill Color
+Parameters.strings::PARAMETERS_EVOLVE	Evolve
+Parameters.strings::PARAMETERS_COLOR_SPEED	Color Speed
+Parameters.strings::PARAMETERS_L1_INTENSITY	L1 Intensity
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Color Shift
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Scanline Count
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Jaggedness
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Streak length
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Fill Amount
+Parameters.strings::PARAMETERS_ROTATION	Rotation
+Parameters.strings::PARAMETERS_ZOOM	Zoom
+Parameters.strings::PARAMETERS_BACK_Z	Back Z
+Parameters.strings::PARAMETERS_DROP	Drop
+Parameters.strings::PARAMETERS_DARK_MODE	Dark Mode
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Hue Swing
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Star Size
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Tube Gauge
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Color Boost
+Parameters.strings::PARAMETERS_POS_X	Pos X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Blob Size
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Band Fill
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Drip Angle
+Parameters.strings::PARAMETERS_BLOB_COUNT	Blob Count
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Link Pulse
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Translucency
+Parameters.strings::PARAMETERS_FREQUENCY	Frequency
+Parameters.strings::PARAMETERS_MORPH	Morph
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fractal
+Parameters.strings::PARAMETERS_SHINE	Shine
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Head Flare
+Parameters.strings::PARAMETERS_AMOEBAS	Amoebas
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Melt Point
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Fuel
+Parameters.strings::PARAMETERS_VERTICAL	Vertical
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Facet Scale
+Parameters.strings::PARAMETERS_SATURATION	Saturation
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Depth Range
+Parameters.strings::PARAMETERS_GROUP_FILL	Fill
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Column Chaos
+Parameters.strings::PARAMETERS_FORCE	Force
+Parameters.strings::PARAMETERS_CELL_SIZE	Cell Size
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Water Scale
+Parameters.strings::PARAMETERS_GROUP_FLARE	Flare
+Parameters.strings::PARAMETERS_MOVE	Move
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Gas Color
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Drip Length
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Rotation
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Block Size
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Ripple
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Cross Waves
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Point density
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Stream count
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometry
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Breathe Speed
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Orbit angle
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Star Count
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Controls
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Signal
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Firefly Hue
+Parameters.strings::PARAMETERS_ANIM_SPEED	Anim Speed
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Outline Glow
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Tint Hue
+Parameters.strings::PARAMETERS_GROUP_VIEW	View
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulence
+Parameters.strings::PARAMETERS_DRIFT	Drift
+Parameters.strings::PARAMETERS_PHASE_G	Phase G
+Parameters.strings::PARAMETERS_WANDER	Wander
+Parameters.strings::PARAMETERS_STRANDS	Strands
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Edge glow
+Parameters.strings::PARAMETERS_WARP	Warp
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Output Bright
+Parameters.strings::PARAMETERS_OPACITY	Opacity
+Parameters.strings::PARAMETERS_RIPPLE	Ripple
+Parameters.strings::PARAMETERS_AMBIENT	Ambient
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Layout
+Parameters.strings::PARAMETERS_DOT_RADIUS	Dot Radius
+Parameters.strings::PARAMETERS_SPACING	Spacing
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Pixel Count
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Counter speed
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Output
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plasma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Bolt Hue
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Glass Fog
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Vibrance
+Parameters.strings::PARAMETERS_OCTAVES	Octaves
+Parameters.strings::PARAMETERS_CONTRAST	Contrast
+Parameters.strings::PARAMETERS_DENSITY	Density
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Star Density
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Paint Pickup
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Comet Tail
+Parameters.strings::PARAMETERS_VARIATION	Variation
+Parameters.strings::PARAMETERS_SCROLL	Scroll
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Paths
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Vein Width
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Polish
+Parameters.strings::PARAMETERS_GROUP_RINGS	Rings
+Parameters.strings::PARAMETERS_TIME_SPEED	Time Speed
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Ribbon Width
+Parameters.strings::PARAMETERS_GROUP_WARP	Warp
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Hue B
+Parameters.strings::PARAMETERS_BAND_PUSH	Band Push
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Border Opacity
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Index Lines
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Do You want to overwrite it, or save a new copy?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Crossfade one scene into the next
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	No cameras found. Connect a camera and tap refresh.
+Play.strings::PLAY_ALL	All
+Play.strings::TV_AIRPLAY_PICKER_HELP	Pick your projector, TV or Apple TV — it connects automatically. Can't see it? Use Screen Mirroring in Control Center.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Open Control Center
+Play.strings::TV_UPLOAD_MISSING_FILE	The recording file is missing.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Inject Strength
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Downloading from iCloud if needed. Keep this open or tap Cancel.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Lower bitrate and extra send headroom for steadier playback.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	A background visual masked to shapes: one continuous visual across all of them.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Onion Skin Opacity
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Connect
+Play.strings::SKETCH_ERASER	Eraser
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Could not reach the TV. Make sure both devices are on the same Wi-Fi and the TV app is open.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Drag the photo corners until the white 16:9 box matches the projection. Pinch to zoom and pan for finer control.
+Play.strings::TV_WIRELESS_CAST_TITLE	Wireless Connection
+Play.strings::TV_LAZY_LINK_TITLE	Connect with Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — listening…
+Play.strings::TV_PAIR_REJECTED_FORMAT	The TV rejected authentication (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$df
+Play.strings::PLAY_DRAW_EFFECTS	Draw FX
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Decide which effects come before and after the input cropping.
+Play.strings::SKETCH_DRAW_IN	Draw In
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Draw Hue
+Play.strings::FX_NAME_ZOOM	Zoom
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Even-Odd
+Play.strings::PLAY_SHADERS	Shaders
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Updated: %@
+Play.strings::PLAY_BANK_HEADING	BANK
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Add your first effect
+Play.strings::SHADER_PARAM_SPEED	Speed
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Listens on all MIDI channels
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Choose the device from the list
+Play.strings::TV_NO_PROJECTORS_FOUND	No Projectors Found
+Play.strings::PARAM_INFO_SET_BPM	Set BPM
+Play.strings::PLAY_SAVE_CANCEL	Cancel
+Play.strings::PLAY_FX_PRE_CROP	Pre-Crop
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Effects stack on top of your visual.\nTry Kaleidoscope or Tile.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Allow Lazy Lighting to access your local network in Settings to find your TV.
+Play.strings::PLAY_FULL_SCREEN	Full Screen
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Restore
+Play.strings::PLAY_RECORD_DURATION	Duration
+Play.strings::PLAY_PROJECTOR_LATER_HINT	If you want to set up your projector later, you can do it here.
+Play.strings::PLAY_RECORD_TITLE	Record
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Cancel
+Play.strings::PLAY_DRAW	Draw
+Play.strings::PLAY_PREVIEW_EMPTY	Add a visual to get started
+Play.strings::PLAY_VISIBILITY	Visibility
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Download the Lazy Lighting Link app on your projector with Android TV or Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	This returns the visual's settings, crop and effects to their defaults.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Shows the project's name next to the settings icon in the top bar.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Assign MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Learn from a hardware control or enter its CC number.
+Play.strings::TV_CAST_WIFI_HINT	Make sure Lazy Lighting Link and your device are on the same Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Volume
+Play.strings::PLAY_SAVE_SAVE_NEW	Save New
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Connected to TV
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Backlight
+Play.strings::SKETCH_REGION_OUTSIDE	Outside Shapes
+Play.strings::SHADER_PARAM_DIAGONAL	Diagonal
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Could not decode saved source image.
+Play.strings::PARAM_MIDI_LEARN	Learn
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	%d visuals
+Play.strings::SHADER_PARAM_OVERSCAN	Overscan
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Output
+Play.strings::SHADER_PARAM_ENABLED	Enabled
+Play.strings::PARAM_MIDI_MORE_INFO	More Info
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Could not serialize source image.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Add Param
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Open Playback in the Lazy Lighting Link app and make sure both devices are on the same Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Show shape outline in crop view
+Play.strings::PLAY_VIDEO_APPLY_ALL	Apply to All Videos
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Enter IP Address
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Select Your Projector
+Play.strings::PLAY_RECORD_START	Start
+Play.strings::PLAY_BALL_DROP_CIRCLE	Circle
+Play.strings::PLAY_SAVE_OVERWRITE	Overwrite
+Play.strings::TV_PLAYBACK_AVAILABLE	Ready for Playback
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Lower values reduce render load and can prevent drops.
+Play.strings::PARAM_INFO_VALUE_BODY	The slider sets the parameter's base value. When a modulation source is assigned, the source drives the parameter automatically and the range slider sets its start and end values. Drag either handle past the other to reverse the response — narrow for subtle movement, wide for drama.
+Play.strings::SHADER_PARAM_CENTER_X	Center X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Spray Brush
+Play.strings::SKETCH_STROKE_SMOOTHING	Stroke Smoothing
+Play.strings::PLAY_DRAG_TO_DRAW	Drag to draw
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Edge Width
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Connect a projector or external display to see live output stats.
+Play.strings::PLAY_MASK_NO_SHAPES	Add a mapping shape to start using Mask or Cutout.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Add your first effect
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Spray
+Play.strings::PARAM_PREVIEW_RESIZE	Resize Preview
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Size
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Not Available
+Play.strings::PLAY_EDIT_MAPPING	Edit Mapping
+Play.strings::TV_MANUAL_ENTRY	Manual
+Play.strings::PLAY_LOAD	Load
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Effects
+Play.strings::TV_STOP_WIRELESS_CAST	Stop Wireless Cast
+Play.strings::SKETCH_UPDATED_JUST_NOW	Just now
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Where masked shapes overlap: Even-Odd cuts the overlap out, Combine keeps it filled.
+Play.strings::SHADER_PARAM_AMOUNT	Amount
+Play.strings::PLAY_VISUAL_UNASSIGNED	Not connected to a shape
+Play.strings::FX_NAME_FISHEYE	Fisheye
+Play.strings::TV_COULD_NOT_CONNECT	Could not connect
+Play.strings::PLAY_HIDE	Hide
+Play.strings::TV_CONNECT_MANUALLY	Connect Manually
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Send to TV
+Play.strings::PLAY_VIDEO_PAUSE	Pause
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Afterglow Strength
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viscosity
+Play.strings::PLAY_RESET_VISUAL	Reset Visual
+Play.strings::TV_MANUAL_IP_MESSAGE	Enter the TV IP address shown under Manual Connection.
+Play.strings::PLAY_UNHIDE_VISUAL	Unhide Visual
+Play.strings::TV_AIRPLAY_BODY	Open Control Center, tap Screen Mirroring, and pick your Apple TV or AirPlay display. Lazy Lighting detects the screen automatically and sends the projection to it.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Current frame saved to Photos.
+Play.strings::PLAY_PRESET_DELETE	Delete Preset
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Saved Mappings
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Add your first visual\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	This projector does not support %@. Detected refresh rate: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Try Again
+Play.strings::PLAY_SCENE_TRANSITION	Transition
+Play.strings::PLAY_VISUAL_COVERED	Hidden behind another visual
+Play.strings::PLAY_PERFORMANCE_MODE	Performance
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Tap to add your first visual
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay may introduce lag and low quality. Use HDMI when possible.
+Play.strings::PLAY_SCENE_COLOR	Scene Color
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Show Warped View
+Play.strings::FX_NAME_KALEIDOSCOPE	Kaleidoscope
+Play.strings::PLAY_SETTINGS_TITLE	Play Settings
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Hides only the visual list while scrolling Adjust or Effects.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Move the playhead further from the clip's edge.
+Play.strings::SKETCH_CLOSE_TITLE	Close this sketch?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Save
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Rendering %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Send Backward
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	We’ll flash the projector white, open the camera, then let you corner-pin the photo before drawing frame by frame.
+Play.strings::SKETCH_DEVICE_PHOTO	Device Photo
+Play.strings::FX_NAME_VINTAGE	Vintage
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Import an audio file
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Glow Strength
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — not assigned
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Scene %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Allow Photos access in Settings to save the exported video.
+Play.strings::TV_HAVING_ISSUES	Can’t find your projector?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Send to TV
+Play.strings::PARAM_INFO_FACE_TITLE	Face Tracking
+Play.strings::PLAY_SCENES_INFO_BODY	A scene is a complete snapshot of your visuals — every assignment, effect and setting. Build one scene per moment of your show (warm-up, drop, ambient…) and switch between them with one tap while performing; the mapping stays put. Changes always save into the active scene.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Enter the CC number of the hardware control you want to assign.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Afterglow Fade
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Add at least one scene before exporting.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Unable to Split Here
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Sequence scenes to music
+Play.strings::TV_RECOMMENDED_BADGE	RECOMMENDED
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Align the projected area with the inner rectangle. The surrounding padding will be kept.
+Play.strings::SKETCH_BRUSH_SIZE	Brush Size
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Local Network Access Is Off
+Play.strings::PLAY_TRANSITION_DISSOLVE	Dissolve
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gamma
+Play.strings::PLAY_INVERSE_MASK	Inverse Mask
+Play.strings::TV_PROJECTORS_SECTION	Available Projectors
+Play.strings::PLAY_TIMELINE_MUSIC	Music
+Play.strings::TV_MANUAL_SCAN_QR	Scan QR Code
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Select Camera
+Play.strings::PLAY_CUTOUT	Cutout
+Play.strings::PLAY_HIDE_ON_PAUSE	Hide On Pause
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Mute Imported Videos
+Play.strings::PLAY_ABOUT_MASKS	About Masks
+Play.strings::PLAY_FADE	Fade
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Choose duration, then start recording
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Reset Visual?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	View Connection Guide
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Edge Hue
+Play.strings::TV_PAIR_INVALID_RESPONSE	The TV returned an invalid authentication response.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Keeps the top bar and visual list visible while scrolling.
+Play.strings::PLAY_NONE	Clear
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Could Not Send
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Move Forward
+Play.strings::TV_CAST_REJECTED	The TV rejected the connection. Try again.
+Play.strings::PLAY_CROP_UNIFORM	Uniform
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	You can now close the app. The visual will continue playing on your TV.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Manual Entry
+Play.strings::PLAY_TUT_TAP_SHAPES	Tap shapes to apply visuals
+Play.strings::PARAM_INFO_FACE_BODY	Drive the parameter with your head via the camera: X and Y follow your face's position, Rotation follows its tilt. Enable tracking in the Audio Reactive menu first.
+Play.strings::PLAY_IMPORT_IMAGE	Import Image
+Play.strings::TV_CAST_BUFFER_SECTION	Cast Buffer
+Play.strings::PLAY_DELETE	Delete
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Couldn’t Load Photo
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Allow Photos access to save the exported video.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Hides the top bar and visual list while scrolling Adjust.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Spec Power
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - %2$d visuals
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	General Settings
+Play.strings::TV_PLAYBACK_SENDING	Sending to %@…
+Play.strings::PLAY_REMOTE_VIDEO	Remote Video
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Control this parameter with a hardware knob or fader. Open MIDI and choose Learn to move a control, or enter its CC number manually. Parameter assignments listen for that CC number on every MIDI channel. Connect controllers in the Audio Reactive menu.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	That photo couldn’t be loaded. Ball Drop has been switched back to Circle.
+Play.strings::PLAY_IMPORT_VIDEO	Import Video
+Play.strings::PLAY_FULLSCREEN	Fullscreen
+Play.strings::PARAM_INFO_AUDIO_BODY	Make the visual react to music through the microphone. Bass, Middle and Treble each follow one frequency band — Bass pulses with kick drums, Treble with hi-hats — while Total follows overall loudness. Tap one to assign it, then use the range to set how hard it hits. Tip: Bass on a size or brightness parameter gives the classic beat pulse.
+Play.strings::TV_UPLOAD_UNAVAILABLE	The selected TV is no longer available.
+Play.strings::PLAY_SEND_TO_BACK	Send to Back
+Play.strings::PLAY_VIDEO_PLAY	Play
+Play.strings::PARAM_MIDI_ASSIGN	Assign
+Play.strings::PLAY_SOLID_COLOR_MASK	Solid Color Mask
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Photos access needed
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	%d shapes
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Switch to Live Cast
+Play.strings::SHADER_PARAM_SLICES	Slices
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Body %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulence
+Play.strings::PLAY_TAP_TO_ADD_FX	Tap to Add FX
+Play.strings::TV_CAST_BUSY	Another device is already casting to this TV. Stop that cast and try again.
+Play.strings::SKETCH_REGION_INSIDE	Inside Shapes
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Could not prepare the upload.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Mask shows the visual only inside the selected shapes. Cutout removes the selected shapes from the visual.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Frame %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Value & Range
+Play.strings::PLAY_RECORD_CLOSE	Close
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Could not save the current frame.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Cycle Speed
+Play.strings::PLAY_LEARN_MORE	Learn More
+Play.strings::PLAY_SAVE_UPDATED_DATE	Updated 
+Play.strings::PARAM_INFO_HAND_TITLE	Hand Tracking
+Play.strings::PLAY_BALL_DROP_GRAVITY	Gravity
+Play.strings::PLAY_REORDER_INPUT	Reorder Input
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Already Exists
+Play.strings::PLAY_SAVE_SAVED	Saved
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Adding audio...
+Play.strings::PLAY_VISUAL_HIDDEN	Visual hidden
+Play.strings::SHADER_PARAM_CENTER_Y	Center Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Could not load visual
+Play.strings::PLAY_EDIT_CROP	Edit Crop
+Play.strings::PLAY_VISUALS_SEE_ALL	See all
+Play.strings::PLAY_FX_CROP_INFO_TITLE	FX and Crop
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Note %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Bounce
+Play.strings::PLAY_FIRST_EFFECT_BODY	Effects stack on top of your visual.\nTry Kaleidoscope or Tile.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Hold the phone as close to the projector lens as you can.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Direction
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Cut straight to the next scene
+Play.strings::TV_CONNECTING	Connecting...
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Shows a small live FPS meter in the Play header.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Turn the projector toward the surface you want to trace.
+Play.strings::PLAY_ABOUT_EFFECTS	About Effects
+Play.strings::PLAY_SAVE_UPDATED	Updated
+Play.strings::TV_PAIR_PIN_TITLE	Enter TV PIN
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Rotate
+Play.strings::PARAM_INFO_MOD_BODY	LFOs sweep the parameter up and down in a repeating wave — no input needed. Synced LFOs follow the global BPM. Envelopes rise and fall once each time they're triggered. There are four of each; set their speed and shape in the Audio Reactive menu, and one LFO can drive many parameters at once.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Resolution
+Play.strings::TV_AIRPLAY_NOTE	AirPlay has more latency than Lazy Lighting Link. For live performance we recommend Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Tap Screen Mirroring
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Medium buffer. Good default for local casting.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Blob Strength
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	On Scroll
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Match the frame.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	The visual shows only on the selected shapes.
+Play.strings::PLAY_PLAYBACK_REPEAT	Repeat
+Play.strings::PLAY_SAVE_FAILED	Save Failed
+Play.strings::PLAY_SCENE_OPEN	Open
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Shows the most recently selected non-rectangle shape in Fit.
+Play.strings::SKETCH_REGION_INVERSE	Inverse
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Small buffer. Lowest delay, less forgiving on Wi-Fi.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Delete “%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Everywhere
+Play.strings::PLAY_PLAYBACK_ONCE	Once
+Play.strings::TV_READ_CONNECTION_GUIDE	Read the Connection Guide
+Play.strings::PARAM_INFO_MOD_TITLE	LFO & Envelope
+Play.strings::Adjust audio to new scene length	Adjust audio to new scene length
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Inverted layer order
+Play.strings::SKETCH_NAME_PLACEHOLDER	Sketch Name
+Play.strings::PLAY_CUTOUT_APPLIED	Cutout applied
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Manual Projector
+Play.strings::PLAY_FX_POST_CROP	Post-Crop
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Open Settings
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Turns off audio for videos you import into Play.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Dip to black between scenes
+Play.strings::PLAY_VIDEO_RESTART	Restart
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Restore all presets?
+Play.strings::SKETCH_DELETE_MESSAGE	All of its frames will be removed. This can’t be undone.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	No depth yet. Add it with Options in Mapping.
+Play.strings::SKETCH_SMOOTH_STROKES	Smooth
+Play.strings::PLAY_LOAD_REPLACE_WARNING	This will replace the current mapping.
+Play.strings::TV_SCANNER_CONNECTING	Connecting…
+Play.strings::PLAY_SCENES_INFO_TITLE	Scenes
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	No Saved Mappings
+Play.strings::SKETCH_RENAME_TITLE	Rename Sketch
+Play.strings::PLAY_REPLACE_VISUAL	Replace Visual
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Enter the IP address shown under Manual Connection in the TV app.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Controls the live projector render. Higher settings can use more power.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Smooth
+Play.strings::PLAY_BALL_DROP_RESET	Reset
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Draw
+Play.strings::PLAY_PRESET_UPDATE	Update Preset
+Play.strings::TV_CONNECT_WITH_CABLE	Connect with a cable instead
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Env %1$d
+Play.strings::PARAM_INFO_SET_UP	Set Up Tracking
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Slide
+Play.strings::PLAY_PLAYBACK_LOOP	Loop
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Editor
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Fade (Main)
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	None
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Hidden behind another visual — tap to move forward
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Draw %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Balanced
+Play.strings::PLAY_HIDE_VISUAL	Hide Visual
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Restore All Presets
+Play.strings::TV_CAST_SEARCHING_DETAIL	Make sure the projector is on the Live Cast tab and on the same Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Camera Unavailable
+Play.strings::FX_NAME_BLUR	Blur
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Upload Image
+Play.strings::PLAY_ADD_SHAPES_HINT	Add shapes
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Save Mapping
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Control play, restart, and rotate together.
+Play.strings::SHADER_PARAM_BLUR	Blur
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — timed out
+Play.strings::TV_PAIR_PIN_MESSAGE	Enter the four-digit PIN shown on the TV.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	Send to TV works over Wi-Fi with the Lazy Lighting Link app on an Android TV or Google TV projector. Or tap Download, copy the video to a USB drive and play it straight from your projector.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	the current projector
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Analyzing music...
+Play.strings::PLAY_TIMELINE_SPLIT	Split
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Free
+Play.strings::PLAY_VIDEO_MUTE	Mute Audio
+Play.strings::PARAM_MIDI_CC_PROMPT	Enter a CC number from 0 to 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Snap the photo, align the image, then draw animation frames on top.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 shape
+Play.strings::SKETCH_BRUSH_MARKER	Marker
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Live Video Input
+Play.strings::PLAY_SHOW_PROJECT_NAME	Show project name
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Look
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Clear
+Play.strings::SKETCH_DELETE_TITLE	Delete this sketch?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	LIVE VIDEO
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Choose a Name
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Timeline
+Play.strings::PARAM_INFO_HAND_BODY	Drive the parameter with your hand via the camera: X and Y follow the hand's position, Rotation its angle, Distance how close it is. Enable tracking in the Audio Reactive menu first.
+Play.strings::PLAY_TIMELINE_FLATTEN	Flatten
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Hide Bars on Scroll
+Play.strings::FX_NAME_COLOR_CYCLE	Color Cycle
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	The crop happens first, then effects run on just the cropped part, so the effect fits inside the crop.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Flow Speed
+Play.strings::PLAY_SCENES_INFO_WATCH	Watch Tutorial
+Play.strings::PLAY_VIDEO_SCOPE	Scope
+Play.strings::TV_PAIR_BUSY	The TV is busy. Return to its Home or Live Cast screen and try again.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Current BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Mini-map Thumbnails
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Hide Visual List
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Saved to camera roll
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	The visual fills the surface — the selected shapes are punched out and stay dark.
+Play.strings::SHADER_PARAM_TILES	Tiles
+Play.strings::PLAY_EXPORT_FINISHING	Finishing video...
+Play.strings::TV_OPEN_AIRPLAY	Open AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Could not capture the timeline frame.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	New layers appear at the left or top of the lists instead of the end.
+Play.strings::PLAY_SAVE_SAVE_COPY	Save as Copy
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 param
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Available TV Apps
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Preset %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Could not reach the TV. Keep the TV app open, connect both devices to the same Wi-Fi, and allow Local Network access for Lazy Lighting in Settings. Guest Wi-Fi or a VPN may block the connection.
+Play.strings::TV_SCANNER_INSTRUCTION	Scan the QR code on your TV
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Pen Brush
+Play.strings::TV_AIRPLAY_TITLE	Connect with AirPlay
+Play.strings::PLAY_ENABLE	Enable
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Ribbon Brush
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Combine
+Play.strings::PLAY_UNHIDE	Unhide
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	B&W
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Overwrite your existing save "%@"?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Marker Brush
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Find the mirroring tile
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Manual Connection
+Play.strings::TV_SWITCH_TO_PLAYBACK	Switch to Playback
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$ds
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Couldn't download a video. Check your connection.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	pngData() failed
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	“%@” Already Exists
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Spec Strength
+Play.strings::SKETCH_CAPTURE_INTRO	Shoot your projection and animate right on top of it.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Next visual
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	This removes every saved preset for this visual and returns to Preset A.
+Play.strings::PLAY_SHOW_FPS	Show FPS
+Play.strings::PLAY_VISUALS	Visuals
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Take the photo as close as you can to your projector.
+Play.strings::PLAY_ADD_FX	Add Effect
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Could not save
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	FXs
+Play.strings::SKETCH_BRUSH_GLOW	Glow
+Play.strings::PLAY_MASK	Mask
+Play.strings::TV_SEARCHING	Searching for Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Render your scenes to a video
+Play.strings::PLAY_VIDEO_VOLUME	Volume
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Could not start the video export.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Push Strength
+Play.strings::SKETCH_PROJECTOR_PHOTO	Projector Photo
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Straight
+Play.strings::SKETCH_ERASER_SIZE	Eraser Size
+Play.strings::PLAY_PERFORMANCE_EMPTY	Add a visual to start controlling
+Play.strings::PLAY_DELETE_FAILED	Delete Failed
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Previous visual
+Play.strings::PLAY_ADD_TO_TIMELINE	Add to Timeline
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Include all of the lit area inside the photo area.
+Play.strings::PARAM_OUTPUT_RANGE	Output Range
+Play.strings::PLAY_MASK_APPLIED	Mask applied
+Play.strings::PLAY_FIRST_VISUAL_BODY	Visuals play inside your mapped shapes. Start with a shader, video or image.
+Play.strings::TV_CAST_PROFILE_LIVE	Live
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projector Not Connected
+Play.strings::PLAY_REORDER	Reorder
+Play.strings::PLAY_VIDEO_UNMUTE	Unmute Audio
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Fill Brush
+Play.strings::SKETCH_CLOSE_MESSAGE	Your creation will close and won’t be added to the show. Tap Done if you want to save it first.
+Play.strings::PLAY_CROP_ASPECT	Aspect
+Play.strings::PLAY_SELECT_INPUT	Select Visual
+Play.strings::PLAY_PLAYBACK_PING_PONG	Ping-Pong
+Play.strings::FX_NAME_TILE	Tile
+Play.strings::PLAY_SAVE_NEXT	Next
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Hue Cycle
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	%1$d params
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	The TV rejected the upload (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Your current visual is still playing. Try selecting the next visual again.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Simple Export
+Play.strings::SKETCH_DRAFT_SAVED	Draft Saved
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Photos not authorized: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	That photo couldn’t be loaded. Your previous image was kept.
+Play.strings::PLAY_FILL	Background
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Diffusion
+Play.strings::TV_UPLOAD_NO_RESPONSE	The TV did not respond.
+Play.strings::SKETCH_BRUSH_PEN	Pen
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 visual
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	The video export failed.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	This projector is detected at %@, so %@ output is not available.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Load “%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Audio Reactivity
+Play.strings::PLAY_SEND_TO_FRONT	Send to Front
+Play.strings::TV_PLAYBACK_SENT	Sent to TV
+Play.strings::PLAY_VIDEO_ROTATE	Rotate 90°
+Play.strings::PLAY_TROUBLESHOOT	Troubleshoot
+Play.strings::PLAY_BALL_DROP_IMAGE	Image
+Play.strings::SKETCH_ANIMATION_STYLE	Animation Style
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Masked by an overlapping shape: the visual shows only at the intersection.
+Play.strings::PLAY_VIDEO_AUDIO	Audio
+Play.strings::SKETCH_ANIMATIONS_BODY	Create frame-by-frame animations and project them as looping animations. Use Shapes to draw inside or outside your mapped shapes.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Effects run on the whole visual first, then the crop cuts out your part, so the effect can get cut off at the crop edges.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projector Connected
+Play.strings::PLAY_TIMELINE	Timeline
+Play.strings::SKETCH_ALIGN	Align
+Play.strings::PLAY_VIDEO_PLAYBACK	Playback
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Swipe down from top-right corner
+Play.strings::TV_MANUAL_ENTER_CODE	Enter IP Address
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Ready to render %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	No visuals found
+Play.strings::PLAY_SCENES_TITLE	Scenes
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Try again from the export screen.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Auto-assign New Visuals
+Play.strings::About Effects	About Effects
+Play.strings::PARAM_ASSIGNED_BADGE	Assigned
+Play.strings::PLAY_LIQUID_DRAW_SIM	Sim
+Play.strings::PLAY_ADD_SCENE	Add Scene
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Glow Brush
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1fs
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Search visuals
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Move the playhead further from the segment's edge.
+Play.strings::PLAY_TUT_SCENES_HERE	Access your scenes here
+Play.strings::FX_NAME_INVERT	Invert
+Play.strings::PLAY_MASK_INFO_TITLE	Masks & Cutouts
+Play.strings::PLAY_SEND_FORWARD	Send Forward
+Play.strings::SKETCH_ANIMATIONS_TITLE	Sketch Animations
+Play.strings::SKETCH_ERROR_TITLE	Sketch Error
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ ready
+Play.strings::PLAY_BALL_DROP_SPACE	Space
+Play.strings::PLAY_INPUT_CROP_LOCATION	Input Crop Location
+Play.strings::SKETCH_BRUSH_RIBBON	Ribbon
+Play.strings::TV_LAZY_LINK_BODY	Open the Lazy Lighting TV app on your projector or TV, then pick it from the list below. Both devices need to be on the same Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Too many pairing attempts. Wait a moment and try again.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	You can reopen it from the sketch camera screen and it will start at align.
+Play.strings::PLAY_EXPORT_TIMELINE	Export Timeline
+Play.strings::TV_LAZY_LINK_SUBTITLE	Download the app on your Android TV or Google TV enabled projector.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Move Backward
+Settings.strings::SETTINGS_REMOTE_VIDEO	Use as Remote Video
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Cache Cleared
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Message
+Settings.strings::SETTINGS_GUIDE	Guide
+Settings.strings::DOWNLOAD_VISUALS_ALL	Download All
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Sizes are approximate video file sizes. Downloaded loops stay available while the app is open; iOS may reclaim them later when storage is low.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d visuals · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Download stopped. Completed visuals are ready to use.
+Settings.strings::SETTINGS_FAQ	FAQ
+Settings.strings::SETTINGS_VERSION_FORMAT	Version %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Light
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Download required
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Leave Feedback
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Subscribed to Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	These videos will download again the next time you use them.
+Settings.strings::DOWNLOAD_VISUALS	Download Visuals
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Subscribed to Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Video Download Cache
+Settings.strings::SETTINGS_CONTACT_US	Contact Us
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	%d to download · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	App Language
+Settings.strings::SETTINGS_APPEARANCE	Appearance
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	%d visuals could not be downloaded. Tap a category to retry.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Downloading visuals…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	All selected visuals are downloaded.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Downloaded
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Shader, draw and depth visuals are already included. Download video loops by category or get them all.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	Email (optional)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Restore Purchase
+Settings.strings::SETTINGS_TITLE	Settings
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Downloaded VJ loops will be cleared. Saved projects and imported videos will not be affected.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Clear Downloaded Videos?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Dark
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Calculating…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Prefer to pay monthly?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	This Visual is a Pro Feature
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Free for 7 Days
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	Get 7 days free. Nothing is charged until the trial is over.
+Subscription.strings::SPECIAL_OFFER_TITLE	Unlock 30 days of Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	In 7 days
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Unlock All Visuals
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Start my Free Week
+Subscription.strings::SETUP_OFFER_START	Start My 30 Days Free
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Remove Watermark
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Renews yearly at %@. Cancel anytime.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	In 5 days
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Your trial will end in 2 days.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Continue
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	No watermark · Unlimited projects · All visuals
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Tap to Subscribe
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	One-time purchase
+Subscription.strings::SUBSCRIPTION_YEAR	Year
+Subscription.strings::SPECIAL_OFFER_CTA	Start My Free 30 Days
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Get Lazy Lighting Pro for %@ instead. Cancel anytime.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Video Export is a Pro Feature
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Free Trial
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	You’ll be charged %@ every year until you cancel.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Billed Monthly, cancel anytime
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Subscribe Now
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	First 7 days free, then %1$@ (%2$@/month)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 Days Free
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	First 7 days free, then %@/month
+Subscription.strings::SURVEY_REVIEW_01	This app works so well. The FX make any surface an instant playground for your imagination.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Audio Reactivity
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Unlock full app access, save projects, remove watermark
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Smart Shapes are a Pro Feature
+Subscription.strings::SURVEY_REVIEW_02	This app is so fun and intuitive to use, especially if you’re just getting into projector mapping. Highly recommended!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Remove watermark, save your project, access all Pro features.
+Subscription.strings::SETUP_OFFER_BODY	Start with 30 days free and unlock premium visuals, pro tools, and unlimited creative sessions.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Unlocks full app access
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Best Value
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Transparent Images are a Pro Feature
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Audio Reactivity is a Pro Feature
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Every visual, custom mappings, save and export. No watermark.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Start 7-Day Trial
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Purchase
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Unlock Lifetime Access
+Subscription.strings::SURVEY_REVIEW_03	I have been using this to design lights in my living room for holiday decorations and it’s been so fun to use and easy to set up. My kids and I are having a blast with it!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	See Plans
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Subscribe
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Save your project
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Free
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Create Custom Mappings
+Subscription.strings::SPECIAL_OFFER_DECLINE	No Thanks
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	After your 7-day free trial you’ll be charged %@ every month unless you cancel.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Live Camera is a Pro Feature
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Watermark Removal is a Pro Feature
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Upgrade to Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	This Preset is a Pro Feature
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Try for Free
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Turn any surface into a show
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Try for %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Drag each corner onto the cube · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Access all Pro features
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	After your 7-day free trial you’ll be charged %@ every year unless you cancel.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/Year
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Save Mappings
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Unlock Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Save %lld%%
+Subscription.strings::SURVEY_REVIEW_04	If you’re a DJ or simply wanting to have fun and experiment with a projector and your iPad at home. Look no more!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/Month
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Choose Monthly
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Create Mappings
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	One-Time
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 Days Free
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Map the cube to unlock your special offer
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	One payment of %@ — yours forever.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modulation is a Pro Feature
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	We’ll send you a reminder that your trial is ending soon.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Save 48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Cancel anytime before trial ends
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Image Import is a Pro Feature
+Subscription.strings::SURVEY_REVIEW_05	I have been looking for an easy way to do projection mapping, But to be able to airplay to my projector and do it from my iPad is amazing!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	First 7 days free
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Join Lazy Lighting Pro today
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Upload Videos & Images
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	No thanks
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Cancel anytime.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Projector Output
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Start your free trial
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Unlock Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Built-in Visuals
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	First 7 days free, then %@. Cancel anytime.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Remove Watermarks
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	I love how I can use my portable projector and my iPad to create some great effects on the go!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Weekly
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Cancel any time from your App Store settings.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Go Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/month
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Annual
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Live Video Input is a Pro Feature
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Mapping Background is a Pro Feature
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Pro Features picked for you
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Image Shapes are a Pro Feature
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	This Effect is a Pro Feature
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Save and load projects with Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	You’ll be charged %@ every month until you cancel.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	You’ll be charged, cancel anytime before.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Mapped!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Save and Export
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Choose your plan
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Export Project
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Live Video Input
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Unlimited Projects is a Pro Feature
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Video Import is a Pro Feature
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Start Free Trial
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Use this template with full app access
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	See all plans
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Renews monthly at %@. Cancel anytime.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Lifetime
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Then continues monthly at %@. Cancel anytime.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	We’ll remind you 2 days before your trial ends
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Start My Free Week
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	One Time Only Offer
+Subscription.strings::SUBSCRIPTION_LETS_GO	Let's Go
+Subscription.strings::SETUP_OFFER_SKIP	Skip this offer
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Remove watermark
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Monthly
+Subscription.strings::SUBSCRIPTION_MONTH	Month
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Billed Annually, only %@/month
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Today
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Turn any surface into a creative canvas.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Tutorials
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Intermediate
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	It's on your projector right now.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	I’ve tried it a bit. I only know the basics.
+Survey.strings::SURVEY_TARGET_HOUSE	The outside of my house
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	You can start creating right away.
+Survey.strings::SURVEY_WISH_LOOKING	I'm just looking around
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Add a projector whenever you’re ready
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Video export
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Mapping background
+Survey.strings::SURVEY_BEFORE_LABEL	Before
+Survey.strings::SURVEY_TIME_TITLE	Most people create their first mapping in under 3 minutes
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	I just want to try it out
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Ready-made projects
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Join %@+ people using Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Save as many projects as you like
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	You can skip this step
+Survey.strings::SURVEY_WISH_MUSIC	Visuals synced to music
+Survey.strings::SURVEY_TASTE_NEON	Neon lights
+Survey.strings::SURVEY_FAVORITES_TITLE	Select any mappings you like
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Project a live camera feed
+Survey.strings::SURVEY_TASTE_OPTICAL	Black-and-white illusion
+Survey.strings::SURVEY_WISH_PROJECTS	Multiple projects
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	This is my first time Projection Mapping.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Just Stuff at Home
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Not Sure
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Record your show as a video to share
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Outdoor Mapping
+Survey.strings::SURVEY_GENDER_MALE	Male
+Survey.strings::SURVEY_WISH_NO_WATERMARK	No watermark
+Survey.strings::SURVEY_USE_CASE_HOME	Home & holiday decor
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Referral Code
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Yes, I see it
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Start from designs for houses, gifts and more
+Survey.strings::SURVEY_PROJECTOR_TITLE	Do you have a projector?
+Survey.strings::SURVEY_TIME_BODY	No experience needed.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Don't see it on your projector?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Expert
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	All animated visuals and video loops
+Survey.strings::SURVEY_WISH_HOLIDAY	Holiday themed visuals
+Survey.strings::SURVEY_PICKS_BODY	Pro tools that fit how you want to use Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	No worries if not — you can start right on your iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	Show it on a TV with AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	It's ok! We can set it up later.
+Survey.strings::SURVEY_TARGET_WALL	A wall or a room
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Drag a shape’s corners to fit any object
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Live camera
+Survey.strings::SURVEY_CORNER_CANT_SEE	I don't see it on my projector
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Look at your device to continue
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Community
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	What kinds of content would you be interested in?
+Survey.strings::SURVEY_REFERRAL_TITLE	How did you hear about us?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	No Experience
+Survey.strings::SURVEY_REFERRAL_OTHER	Other
+Survey.strings::SURVEY_PICKS_TITLE	Picked for you
+Survey.strings::SURVEY_WISHES_TITLE	Great!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Add glow, color and motion on top of any visual
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Friends or Family
+Survey.strings::SURVEY_PICKS_BASED_ON	For:
+Survey.strings::SURVEY_GENDER_TITLE	What is your gender?
+Survey.strings::SURVEY_TARGET_OBJECT	An object, like a box or a statue
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	No watermark
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Beginner
+Survey.strings::SURVEY_TASTE_ORGANIC	Soft and organic
+Survey.strings::SURVEY_PHONE_BODY	Everything works on this screen first.
+Survey.strings::SURVEY_CONTENT_GEAR	Gear recommendations
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Connect a projector whenever you’re ready
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	We’ll help you connect it in a minute
+Survey.strings::SURVEY_CORNER_DONE	Perfect! That's projection mapping.
+Survey.strings::SURVEY_TASTE_PATTERN	Colorful shapes
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	No problem!
+Survey.strings::SURVEY_ANALYZING_TITLE	Personalizing your experience
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Yes, even the one in the back of your closet.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Unlimited projects
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Submit
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Female
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Visuals pulse and move with your music
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI control
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Audio reactivity
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Turn any space into a light show with Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	How old are you?
+Survey.strings::SURVEY_CORNER_BODY	Watch your projector while you drag.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Preview all visuals and create complete mappings with only your phone
+Survey.strings::SURVEY_FEATURES_TITLE	Turn anything into a light show
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Rated %@ on the App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Social media live events
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	I'm a Projection Mapping pro already.
+Survey.strings::SURVEY_PROJECTOR_NO	Not yet
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	This helps us create features for future updates.
+Survey.strings::SURVEY_USE_CASE_PARTY	I'm throwing a party
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	What do you plan on mapping?
+Survey.strings::SURVEY_VISUALS_BODY	Something for every wall, object and season.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	What’s your projection mapping experience?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Preview all visuals and create complete mappings with only your iPad
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Fill it with animated visuals, videos or your own photos
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Which Visual do you like the most?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Audio Performance VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Smart shapes
+Survey.strings::SURVEY_AGE_UNDER_18	Under 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Analyzing your answers
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	No, I don't see it
+Survey.strings::SURVEY_TARGET_TITLE	What would you light up first?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Start creating on your phone right now
+Survey.strings::SURVEY_VISUALS_TITLE	Choose from 100+ visuals, or create your own
+Survey.strings::SURVEY_PHONE_TITLE	No projector yet? Start on your phone
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting maps light onto real objects, from a gift box to your whole house.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Start creating and connect your projector later
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	I’ve done real projects but I'm still learning.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	You can use any projector
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Matching visuals to your space
+Survey.strings::SURVEY_GENDER_OTHER	Other
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Design and preview your mapping right here
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Enter referral code\n(optional)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	All effects
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Can you see the Lazy Lighting logo on your projector?
+Survey.strings::SURVEY_WISHES_BODY	What kind of features are you looking to use?
+Survey.strings::SURVEY_CORNER_TITLE	Drag the corner to fill your projector
+Survey.strings::SURVEY_AFTER_LABEL	After
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Use my own images and video
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Clean output on your projector
+Survey.strings::SURVEY_FAVORITES_BODY	This will help us personalize your experience.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Play your show live from a MIDI controller
+Survey.strings::SURVEY_PROJECTOR_YES	Yes, I have one
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Make it move to your music
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Ready-made templates
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Every visual
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Picking ideas for you
+Survey.strings::SURVEY_PROJECTOR_BODY	No worries if not — you can start right on your phone.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Plan your mapping over a photo of your space
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Professional Installations
+Survey.strings::SURVEY_USE_CASE_SHOWS	Shows, events & installations
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Snap a photo and cut your object out as a shape
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generator
+UI.strings::General	General
+UI.strings::Static	Static
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Crosshatch
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Finding objects…
+UI.strings::Listening for MIDI	Listening for MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Mosaic Shatter
+UI.strings::Fill Color	Fill Color
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Prism Glass
+UI.strings::Color Drift	Color Drift
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	A spectral scan lights up crisp depth contours.
+UI.strings::Settings	Settings
+UI.strings::Smooth Squiggle Contours	Smooth Squiggle Contours
+UI.strings::Neon Grid	Neon Grid
+UI.strings::Time to fall back to zero.	Time to fall back to zero.
+UI.strings::Reveal	Reveal
+UI.strings::Abstract Crystal Soup	Abstract Crystal Soup
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Choose shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	You can change this later.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Plays the whole shape on every trigger, however short the hit.
+UI.strings::Done	Done
+UI.strings::Accent Color	Accent Color
+UI.strings::Abstract Liquid Wire	Abstract Liquid Wire
+UI.strings::Fill	Fill
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Erase
+UI.strings::Adjust bands until the meter follows the music	Adjust bands until the meter follows the music
+UI.strings::Next	Next
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Pulse Glass Strata
+UI.strings::Timing	Timing
+UI.strings::Audio reactive	Audio Reactive
+UI.strings::UI_UNDO	Undo
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Tone Sweep
+UI.strings::Border and Pin Color	Border and Pin Color
+UI.strings::Corner	Corner
+UI.strings::Soft Blob	Soft Blob
+UI.strings::Gift Ribbon	Gift Ribbon
+UI.strings::Line Drop	Line Drop
+UI.strings::DEPTH_CUTOUT_TITLE	Review cutout
+UI.strings::Pom Bow	Pom Bow
+UI.strings::Sketch	Sketch
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Forked lightning crackles along the outlines.
+UI.strings::DEPTH_FINISHING	Preparing your shape…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.
+UI.strings::Draw frame-by-frame animations for your projection.	Draw frame-by-frame animations for your projection.
+UI.strings::Center	Center
+UI.strings::Signal Square Tunnel	Signal Square Tunnel
+UI.strings::Fader (pitch bend)	Fader (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Luminous currents flow along the slopes of the depth surface.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	A rotating beam reveals depth-shaped range rings and echoes.
+UI.strings::Play music in the room	Play music in the room
+UI.strings::Gift Bow	Gift Bow
+UI.strings::Adjustment	Adjustment
+UI.strings::Last Control	Last Control
+UI.strings::Looking for 4 tags	Looking for 4 tags
+UI.strings::Show visuals in mapping	Show Visuals in Mapping
+UI.strings::Autosave and Return Home	Autosave and Return Home
+UI.strings::Telephoto	Telephoto
+UI.strings::BuiltInUltraWideCamera	BuiltInUltraWideCamera
+UI.strings::Prismatic Reef	Prismatic Reef
+UI.strings::Hand Control	Hand Control
+UI.strings::Assign to Buttons	Assign to Buttons
+UI.strings::Amoeba Walk	Amoeba Walk
+UI.strings::Gain	Gain
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	No Visuals Yet
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Stained Glass
+UI.strings::DEPTH_RETAKE	Retake photo
+UI.strings::Wired MIDI	Wired MIDI
+UI.strings::4 tags locked	4 tags locked
+UI.strings::Save Draft	Save Draft
+UI.strings::Color Spread	Color Spread
+UI.strings::Terms of Use	Terms of Use
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Opposing scans collide across the depth contours.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Constellations
+UI.strings::Primary Color	Primary Color
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Digital Rain
+UI.strings::Eyes	Eyes
+UI.strings::Grid Sections	Grid Sections
+UI.strings::Blob Jello	Blob Jello
+UI.strings::Pixel Kaleido Burst	Pixel Kaleido Burst
+UI.strings::Preparing camera	Preparing Camera
+UI.strings::Remove	Remove
+UI.strings::This resets the colors and pattern on this page to their defaults.	This resets the colors and pattern on this page to their defaults.
+UI.strings::Unassigned	Unassigned
+UI.strings::Camera	Camera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Pulse Echo
+UI.strings::UI_REDO	Redo
+UI.strings::Neon Ember	Neon Ember
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Let the lighting follow a live audio feed, mic, line-in, or system output.
+UI.strings::Full	Full
+UI.strings::Restore to Defaults	Restore to Defaults
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Edit
+UI.strings::0.5x Ultra Wide	0.5x Ultra Wide
+UI.strings::PHOTO_SHAPE_UNDO	Undo
+UI.strings::Color	Color
+UI.strings::Skip	Skip
+UI.strings::1x Wide	1x Wide
+UI.strings::Oil Swirl	Oil Swirl
+UI.strings::Configure Audio	Configure Audio
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Pulse Parallax Weave
+UI.strings::Pick an input source. You can change this any time in Settings.	Pick an input source. You can change this any time in Settings.
+UI.strings::Adjust Bass, Mid, and Treble bands	Adjust Bass, Mid, and Treble bands
+UI.strings::Unused	Unused
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Ripples spread from every outline and bend the colors like water.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Tap an object to keep or remove it.
+UI.strings::Bubbles	Bubbles
+UI.strings::Connections	Connections
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Neon Sign
+UI.strings::Please try again.	Please try again.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Only work with Photo Lines shapes.
+UI.strings::Style	Style
+UI.strings::Device	Device
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Follows the hit: holds while the sound stays above the line, then falls.
+UI.strings::Pad or key	Pad or key
+UI.strings::Receive wireless video from another device.	Receive wireless video from another device.
+UI.strings::Add Background Image	Add Background Image
+UI.strings::No controllable input selected	No controllable input selected
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Rainbow
+UI.strings::Enable Mask Mode	Enable Mask Mode
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Torn, color-changing depth lines crawl across the shape.
+UI.strings::Grid Line Color	Grid Line Color
+UI.strings::Shape	Shape
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Brush size
+UI.strings::Front Camera	Front Camera
+UI.strings::How will you drive the show?	How will you drive the show?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Pick the source you want to analyze for live audio-reactive effects.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Rainbow depth lines travel and pulse together.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Warm hammered metal under slowly rolling light.
+UI.strings::PHOTO_DEPTH_LOADING	Loading photo…
+UI.strings::Switch Scene (Backward)	Switch Scene (Backward)
+UI.strings::Connected: %@	Connected: %@
+UI.strings::Abstract Ink Vortex	Abstract Ink Vortex
+UI.strings::UI_IMPORT_FROM_PHOTOS	Import from Photos
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Refracted rainbow glass with moving surface highlights.
+UI.strings::Recommended	Recommended
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	A moving light reveals height through highlights and cast shadows.
+UI.strings::Filled	Filled
+UI.strings::Text	Text
+UI.strings::Live VJ	Live VJ
+UI.strings::Overlay Accent	Overlay Accent
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Glowing jewel panes bend across the depth of the object.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	The color divide repeatedly sweeps through depth in one direction.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Adjust
+UI.strings::Controls the local mapping editor shape design.	Controls the local mapping editor shape design.
+UI.strings::DEPTH_CROP_GUIDE	Drag corners to resize or drag inside to move. Rectangle keeps straight edges; Free moves each corner independently.
+UI.strings::Pie Shape	Pie Shape
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Allow camera access in Settings to use hand and face tracking.
+UI.strings::Timeline	Timeline
+UI.strings::Squiggle Contours	Squiggle Contours
+UI.strings::Interference	Interference
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Crystal Facets
+UI.strings::DEPTH_DETECTION_SUBTITLE	Turn a photo into a shape with depth-aware visuals.
+UI.strings::Monthly	Monthly
+UI.strings::No HomeKit light bulbs found.	No HomeKit light bulbs found.
+UI.strings::External	External
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Branching lightning follows the relief with a soft afterglow.
+UI.strings::Sine Warp Thing	Sine Warp Thing
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Abstract Plasma Fog
+UI.strings::Any	Any
+UI.strings::Brush Cycle	Brush Cycle
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Pulse Point Cloud
+UI.strings::Vhs Tape Contour	Vhs Tape Contour
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	A cold reverse sweep reveals fine depth shelves.
+UI.strings::Abstract Pulse Veins	Abstract Pulse Veins
+UI.strings::Listening for Note	Listening for Note
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Pulse Rift Loop
+UI.strings::No device connected	No device connected
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Follows the key: holds while it's down, falls when it lifts.
+UI.strings::Recent	Recent
+UI.strings::Get notified	Get Notified
+UI.strings::Play All Visuals	Play All Visuals
+UI.strings::Play Once	Play Once
+UI.strings::Restore Purchases	Restore Purchases
+UI.strings::Synthwave Chrome Road	Synthwave Chrome Road
+UI.strings::Delete	Delete
+UI.strings::Tags locked. Capturing...	Tags locked. Capturing...
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	The image breaks into drifting stained-glass tiles.
+UI.strings::PULSE_VISUALS	Pulse
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Take or choose a photo. We’ll remove its background and calculate depth on your device.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Audio Sync settings are project-wide on all visuals.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Kaleido2
+UI.strings::Chrome Weave	Chrome Weave
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Edge Flames
+UI.strings::Psychedelic Velvet Star	Psychedelic Velvet Star
+UI.strings::DEPTH_CROP_RESET	Reset crop
+UI.strings::Get Started	Get Started
+UI.strings::Sky	Sky
+UI.strings::Bend ch %d	Bend ch %d
+UI.strings::Would you like push notifications?	Would you like push notifications?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Pulse Slope Current
+UI.strings::Mapping Design	Mapping Design
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Ask us a question or let us know how we can improve Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Open Audio MIDI Setup on your Mac
+UI.strings::DEPTH_REVIEW_GUIDE	Lighter is nearer. Next adds this shape in its photo position; move and warp it to align.
+UI.strings::Smart Bulb	Smart Bulb
+UI.strings::Template Image Opacity	Template Image Opacity
+UI.strings::Draw	Draw
+UI.strings::Bank Controls	Bank Controls
+UI.strings::Ambient Glow	Ambient Glow
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Contour lines traced from light and shadow drift across the image.
+UI.strings::BuiltInTrueDepthCamera	BuiltInTrueDepthCamera
+UI.strings::Use the built-in camera or add an external feed.	Use the built-in camera or add an external feed.
+UI.strings::Laser Lattice	Laser Lattice
+UI.strings::Brush Speed	Brush Speed
+UI.strings::Face Tracking adds eye circle controls here.	Face Tracking adds eye circle controls here.
+UI.strings::Onion Skin Frames	Onion Skin Frames
+UI.strings::Large-scale mapping	Large-Scale Mapping
+UI.strings::Accent	Accent
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Soft pearlescent colors shimmer over the surface contours.
+UI.strings::PHOTO_LINES_SUBTITLE	Turn a painting or photo into a shape with line-tracing visuals.
+UI.strings::Clear	Clear
+UI.strings::Window	Window
+UI.strings::Free	Free
+UI.strings::DEPTH_USE_PHOTO	Use photo
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	On the main device, choose Live Video Input, then Search for Remote Video.
+UI.strings::Ready	Ready
+UI.strings::BEST SIGNAL	BEST SIGNAL
+UI.strings::Privacy Policy	Privacy Policy
+UI.strings::Psychedelic	Psychedelic
+UI.strings::Saved	Saved
+UI.strings::Not assigned	Not assigned
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Depth plates breathe and light up in a cascade.
+UI.strings::Info	Info
+UI.strings::Stop Cast	Stop Cast
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Spiraling depth lines rotate across the surface.
+UI.strings::Sketch Animation	Sketch Animation
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Comets of light race along every line in the photo.
+UI.strings::Speed	Speed
+UI.strings::Special Offer	Special Offer
+UI.strings::React to your mapped shapes	React to your mapped shapes
+UI.strings::Fade	Fade
+UI.strings::Looking for body	Looking for body
+UI.strings::Neon Ribbons	Neon Ribbons
+UI.strings::No saved sketches yet.	No saved sketches yet.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Paint to erase areas or add them back. Use two fingers to move and zoom.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Error: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Velvet Waves
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Glowing depth rings drift and flicker like hot coals.
+UI.strings::Density	Density
+UI.strings::Your project will be auto-saved.	Your project will be auto-saved.
+UI.strings::Psychedelic Candy Warp	Psychedelic Candy Warp
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	The depth model could not be downloaded. Check your connection and tap Try again.
+UI.strings::Warp	Warp
+UI.strings::Triangle	Triangle
+UI.strings::White	White
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Switch Scene (Forward)
+UI.strings::Shaders	Shaders
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Pulsing luminous cells drift along the photographed surface.
+UI.strings::External Watermark	External Watermark
+UI.strings::App animations can cause visuals to lag or drop frames.	App animations can cause visuals to lag or drop frames.
+UI.strings::Border Color	Border Color
+UI.strings::PHOTO_LINES_FEWER	Fewer lines
+UI.strings::Your current session will close.	Your current session will close.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	A hot front leaves glowing layers in its wake.
+UI.strings::Camera access is needed	Camera access is needed
+UI.strings::Microphone	Microphone
+UI.strings::PHOTO_DEPTH_FAILED	This image could not be processed. Try again, or go back and choose another photo.
+UI.strings::PHOTO_DEPTH_CLOSE	Close
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Ocean Caustics
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	No foreground subject was found. Go back and try a photo with clearer separation from the background.
+UI.strings::Line-in or System Output	Line-In or System Output
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Double-click Network in MIDI Studio
+UI.strings::Reset	Reset
+UI.strings::Oscillo Ring	Oscillo Ring
+UI.strings::Synthwave Glow Rain	Synthwave Glow Rain
+UI.strings::UI_SAVE	Save
+UI.strings::Amoeba Smooth	Amoeba Smooth
+UI.strings::Ring	Ring
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	The image is rebuilt from drifting comic-book dots.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Turn on notifications to hear about new features and helpful reminders.
+UI.strings::UI_OPEN	Open
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Pulse Ice (Original)
+UI.strings::Sine	Sine
+UI.strings::Mint	Mint
+UI.strings::PHOTO_LINES_TRACING	Tracing lines…
+UI.strings::Choose Parameter	Choose Parameter
+UI.strings::DEPTH_CROP_FREE	Free
+UI.strings::Disable app animations	Disable App Animations
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Tune the live value chips and tracking markers you see on the camera.
+UI.strings::Previous Sketches	Previous Sketches
+UI.strings::UI_CAMERA	Camera
+UI.strings::Pixel Acid Checker	Pixel Acid Checker
+UI.strings::Enable audio reactive	Enable Audio Reactive
+UI.strings::Liquid	Liquid
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Shape Aware
+UI.strings::Square Sequence Tiles	Square Sequence Tiles
+UI.strings::Output	Output
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Plasma Ribbons
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Tap Learn, then press the button on your controller. Saved on this device for every project.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Choose the setup that matches your controller, computer, or hardware.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Trains of three fading echoes move through every depth layer.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Raking Light
+UI.strings::Redo	Redo
+UI.strings::Bass	Bass
+UI.strings::Keep Editing	Keep Editing
+UI.strings::Show Visual	Show Visual
+UI.strings::Checkerboard Sections	Checkerboard Sections
+UI.strings::AUD	AUD
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Allow microphone access and use room sound to drive the visual controls.
+UI.strings::Connect the controller with USB or an adapter	Connect the controller with USB or an adapter
+UI.strings::Time to rise to the top.	Time to rise to the top.
+UI.strings::Pair controller	Pair Controller
+UI.strings::Got feedback?	Got feedback?
+UI.strings::UI_RESET	Reset
+UI.strings::Audio • Treble	Audio • Treble
+UI.strings::DEPTH_REMOVING_BACKGROUND	Removing background…
+UI.strings::Pixel Square Tunnel	Pixel Square Tunnel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Pulse Relief Beacon
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Front • %@
+UI.strings::Configure	Configure
+UI.strings::Return Home?	Return Home?
+UI.strings::Cloudscape Drift	Cloudscape Drift
+UI.strings::Pick the tool that feels closest to your current workflow.	Pick the tool that feels closest to your current workflow.
+UI.strings::Recent Messages	Recent Messages
+UI.strings::Medium	Medium
+UI.strings::Warp Plasma	Warp Plasma
+UI.strings::Level it holds at while the trigger is on.	Level it holds at while the trigger is on.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Hammered gold glows as a soft wave reaches each depth layer.
+UI.strings::What audio should it follow?	What audio should it follow?
+UI.strings::MIDI Monitor	MIDI Monitor
+UI.strings::BEST FOR COMPUTER SETUPS	BEST FOR COMPUTER SETUPS
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Sonar Pulse
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Paint Melt
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Firefly Swarm
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Pulse Ladder
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Use an audio interface, mixer, or routed output for cleaner signal.
+UI.strings::Ready-made video loops	Ready-made video loops
+UI.strings::Tap to learn	Tap to Learn
+UI.strings::Off	Off
+UI.strings::UI_SELECT_PHOTO	Select Photo
+UI.strings::Time to fall back to zero once the trigger ends.	Time to fall back to zero once the trigger ends.
+UI.strings::Audio	Audio
+UI.strings::Grid	Grid
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Two opposing line fields create bright collisions.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Smooth rainbow colors cycle through the depth range.
+UI.strings::Mid	Mid
+UI.strings::Ready. Tags found.	Ready. Tags found.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Glowing molten veins flow through the depth-shaped surface.
+UI.strings::%@ active	%@ active
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Outline Ripples
+UI.strings::Perfect for animating via timeline or reacting to audio	Perfect for animating via timeline or reacting to audio
+UI.strings::Neon Runner	Neon Runner
+UI.strings::Hand Tracking	Hand Tracking
+UI.strings::NO CABLES	NO CABLES
+UI.strings::Targets	Targets
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Radar Sweep
+UI.strings::LOW LATENCY	LOW LATENCY
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Move a knob, fader or pad — anything the controller sends shows up here.
+UI.strings::Neon Strands	Neon Strands
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Aurora Pulse
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Neon Contours
+UI.strings::Synthwave Wire Tunnel	Synthwave Wire Tunnel
+UI.strings::Ready. Hold still.	Ready. Hold still.
+UI.strings::Cycle Speed	Cycle Speed
+UI.strings::Live Performances	Live Performances
+UI.strings::PHOTO_DEPTH_LIBRARY	Choose a photo
+UI.strings::All	All
+UI.strings::Modulation settings are project-wide on all visuals.	Modulation settings are project-wide on all visuals.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	The image tears into blocks and split colors in sudden bursts.
+UI.strings::UI_ADD	Add
+UI.strings::Box Grid	Box Grid
+UI.strings::DEPTH_DOWNLOADING	Downloading depth model…
+UI.strings::Live	Live
+UI.strings::UI_BACKGROUND	Background
+UI.strings::Rotation	Rotation
+UI.strings::Spin	Spin
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	No separate objects found. Use Erase to remove areas.
+UI.strings::Nothing received yet	Nothing received yet
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Fractured ice lines slide and sparkle across depth.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Applies to the external display output.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	We can let you know about new templates, feature drops, and helpful reminders.
+UI.strings::Power	Power
+UI.strings::Note	Note
+UI.strings::Restore	Restore
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Enable camera access for Lazy Lighting in Settings, or choose a photo below.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Abstract Pulse Web
+UI.strings::Microphone access denied	Microphone Access Denied
+UI.strings::Geometric	Geometric
+UI.strings::Min	Min
+UI.strings::Open MIDI settings and confirm it appears	Open MIDI settings and confirm it appears
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Bright paint drips down in streaks until an edge stops it.
+UI.strings::Press a button…	Press a button…
+UI.strings::DEPTH_REVIEW_TITLE	Review depth
+UI.strings::Neon Boxes	Neon Boxes
+UI.strings::Projection Mapping	Projection Mapping
+UI.strings::Source	Source
+UI.strings::Flow Gradient	Flow Gradient
+UI.strings::Sketch Flow	Sketch Flow
+UI.strings::Brightness	Brightness
+UI.strings::Fit	Fit
+UI.strings::Turbo Lence	Turbo Lence
+UI.strings::CAMERAS	CAMERAS
+UI.strings::Frames Per Second	Frames Per Second
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Corners and junctions become twinkling stars linked into constellations.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Cosmic Dust
+UI.strings::Photo Library	Photo Library
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Download
+UI.strings::PHOTO_DEPTH_CAMERA	Take a photo
+UI.strings::Controller	Controller
+UI.strings::CC	CC
+UI.strings::Annual	Annual
+UI.strings::DEPTH_RETRY	Try again
+UI.strings::Incoming MIDI ready	Incoming MIDI ready
+UI.strings::Undo	Undo
+UI.strings::Ball Drop	Ball Drop
+UI.strings::Holiday	Holiday
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Treble
+UI.strings::DEPTH_SETTING_UP	Setting up depth detection…
+UI.strings::Input	Input
+UI.strings::Open Settings	Open Settings
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Connecting to %@...
+UI.strings::Choose the input source	Choose the Input Source
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Laser Scan
+UI.strings::How is MIDI connected?	How is MIDI connected?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume, or another app sending Network MIDI.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Halftone Pop
+UI.strings::Brush Size	Brush Size
+UI.strings::Visuals & Motion	Visuals & Motion
+UI.strings::Connect an interface or routed system output, then choose the source.	Connect an interface or routed system output, then choose the source.
+UI.strings::Custom	Custom
+UI.strings::Shapes	Shapes
+UI.strings::FOUND	FOUND
+UI.strings::Move	Move
+UI.strings::Play	Play
+UI.strings::Pop-up events	Pop-Up Events
+UI.strings::Hue	Hue
+UI.strings::UI_SEND	Send
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Jewel-toned facets catch moving light across the depth map.
+UI.strings::Psychedelic Oil	Psychedelic Oil
+UI.strings::BuiltInWideAngleCamera	BuiltInWideAngleCamera
+UI.strings::Brand new to this	Brand New to This
+UI.strings::Exporting...	Exporting...
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Green and violet curtains bend and drift with the depth.
+UI.strings::PHOTO_DEPTH_TITLE	Depth Detection
+UI.strings::Dot	Dot
+UI.strings::Return Rate	Return Rate
+UI.strings::Solid Color	Solid Color
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Whole Photo
+UI.strings::Band	Band
+UI.strings::DEPTH_VISUALS_SUBTITLE	Only work with depth shapes.
+UI.strings::Neon Contour Field	Neon Contour Field
+UI.strings::Pixel Plasma Tiles	Pixel Plasma Tiles
+UI.strings::Random	Random
+UI.strings::Audio Bands	Audio Bands
+UI.strings::Abstract Matter Bloom	Abstract Matter Bloom
+UI.strings::Mask	Mask
+UI.strings::Resume Last Drawing	Resume Last Drawing
+UI.strings::Importing video	Importing Video
+UI.strings::Save Current Frame to Photos	Save Current Frame to Photos
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Pulse Echo (Original)
+UI.strings::Watermark	Watermark
+UI.strings::Modulation	Modulation
+UI.strings::Tracked Parameters	Tracked Parameters
+UI.strings::Eye Indicators	Eye Indicators
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Watermark Settings
+UI.strings::Abstract Ribbon Storm	Abstract Ribbon Storm
+UI.strings::Turn one control at a time.	Turn one control at a time.
+UI.strings::Attack	Attack
+UI.strings::GREAT FOR AMBIENT ROOMS	GREAT FOR AMBIENT ROOMS
+UI.strings::PHOTO_SHAPE_TITLE	Object Cutout
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	No face-linked parameters yet
+UI.strings::Lavender	Lavender
+UI.strings::DEPTH_DETECTION_TITLE	Depth Detection
+UI.strings::Treb	Treb
+UI.strings::CTRL	CTRL
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Several bright echoes travel through the depth layers.
+UI.strings::Listening for CC	Listening for CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Pulse Ladder (Original)
+UI.strings::Allow microphone access when prompted	Allow microphone access when prompted
+UI.strings::Rot	Rot
+UI.strings::Bubble Edge	Bubble Edge
+UI.strings::Opacity (All)	Opacity (All)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	A low lamp circles the image and carves its strokes into relief.
+UI.strings::Value Indicators	Value Indicators
+UI.strings::Abstract Square Tunnel	Abstract Square Tunnel
+UI.strings::Sides	Sides
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Pulse Rift (Original)
+UI.strings::Turbulence	Turbulence
+UI.strings::Trigger	Trigger
+UI.strings::PHOTO_LINES_ADD_SHAPE	Add shape
+UI.strings::ch %d	ch %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Sculpted velvet folds catch soft colored light.
+UI.strings::Connect your audio interface or mixer	Connect your audio interface or mixer
+UI.strings::Overlay Indicators	Overlay Indicators
+UI.strings::MIDI controller connected	MIDI controller connected
+UI.strings::Missing Visual	Missing Visual
+UI.strings::How to set up Network MIDI in Ableton / Logic	How to set up Network MIDI in Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Pulse Rainbow
+UI.strings::Position	Position
+UI.strings::No parameters available	No Parameters Available
+UI.strings::PHOTO_LINES_MORE	More lines
+UI.strings::Plasma Glow	Plasma Glow
+UI.strings::Visuals	Visuals
+UI.strings::LIVE VIDEO	LIVE VIDEO
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Supports depth visuals
+UI.strings::Synth Tiles	Synth Tiles
+UI.strings::Not Now	Not Now
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Molten Gold Pulse
+UI.strings::USB MIDI Device	USB MIDI Device
+UI.strings::Audio • Total	Audio • Total
+UI.strings::No active visual	No active visual
+UI.strings::Switching camera	Switching camera
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Reflective chrome appears as a soft wave passes through each depth layer.
+UI.strings::Background Image	Background Image
+UI.strings::Neon Pulse	Neon Pulse
+UI.strings::Wireless MIDI	Wireless MIDI
+UI.strings::Try again	Try again
+UI.strings::Taking photo	Taking Photo
+UI.strings::Split Canvas	Split Canvas
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Your cutout
+UI.strings::Professional Install	Professional Install
+UI.strings::Enable this iPhone in the Directory list	Enable this iPhone in the Directory list
+UI.strings::Pause All Visuals	Pause All Visuals
+UI.strings::Customize	Customize
+UI.strings::Close Sketch	Close Sketch
+UI.strings::Dual Wide	Dual Wide
+UI.strings::Network Session 1	Network Session 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminescence
+UI.strings::4 tags found	4 tags found
+UI.strings::Neon Aurora	Neon Aurora
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Each color area slowly shifts hue on its own rhythm.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Pulse Rainbow (Original)
+UI.strings::Sine Warp	Sine Warp
+UI.strings::Videos	Videos
+UI.strings::UI_SELECT_ALL	Select All
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Bright neon ribbons curl around the photographed surface.
+UI.strings::PHOTO_LINE_VISUALS	Photo Lines
+UI.strings::Watch · 2 min	Watch · 2 min
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Woven light threads shift at different speeds across the depth surface.
+UI.strings::No Source	No Source
+UI.strings::Start	Start
+UI.strings::Turn on Bluetooth for this device	Turn on Bluetooth for this device
+UI.strings::Menu	Menu
+UI.strings::Crop	Crop
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Soft aurora smoke pulses through the photo’s depth.
+UI.strings::Visual	Visual
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Living Palette
+UI.strings::Synthwave Neon Sun Bands	Synthwave Neon Sun Bands
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Data Glitch
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	%@ Range
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Pulse Interference (Original)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Line sensitivity
+UI.strings::Channel %d	Channel %d
+UI.strings::BuiltInTripleCamera	BuiltInTripleCamera
+UI.strings::Ready. Looking for 4 tags.	Ready. Looking for 4 tags.
+UI.strings::Tap to enable microphone	Tap to Enable Microphone
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Pen strokes of light follow the brushwork and redraw the image.
+UI.strings::Audio Reactive	Audio Reactive
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Pulse Ice
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	A luminous scan sweeps from far surfaces toward near ones.
+UI.strings::Time to settle from the top down to the sustain level.	Time to settle from the top down to the sustain level.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Depth
+UI.strings::UI_PAIR	Pair
+UI.strings::Hand	Hand
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Every outline becomes a buzzing, flickering neon tube.
+UI.strings::Pixel	Pixel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Lines
+UI.strings::Searching for main device...	Searching for main device...
+UI.strings::UI_RENAME	Rename
+UI.strings::Icon	Icon
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Enable Network Session 1 on your Mac and point it at this iPhone.
+UI.strings::Parameter	Parameter
+UI.strings::VJ Loops	VJ Loops
+UI.strings::Music & DAWs	Music & DAWs
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Electric Storm
+UI.strings::Waveform	Waveform
+UI.strings::FASTEST SETUP	FASTEST SETUP
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Pulse Orbit
+UI.strings::Large	Large
+UI.strings::Connect your DAW	Connect Your DAW
+UI.strings::DEPTH_RETRY_GUIDE	Try again, or retake the photo.
+UI.strings::Distance	Distance
+UI.strings::Loading HomeKit bulbs...	Loading HomeKit bulbs...
+UI.strings::Contours	Contours
+UI.strings::Release	Release
+UI.strings::Search for Remote Video	Search for Remote Video
+UI.strings::Body tracking test	Body tracking test
+UI.strings::Effects	Effects
+UI.strings::Live Video	Live Video
+UI.strings::Connect input	Connect Input
+UI.strings::Back	Back
+UI.strings::PHOTO_LINES_NONE_FOUND	No lines found. Slide toward More lines.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Raindrops bead and run down the glass, bending the colors behind it.
+UI.strings::Abstract Shape Rift	Abstract Shape Rift
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	The paint streams along its own brushstrokes.
+UI.strings::Use as Remote Video	Use as Remote Video
+UI.strings::Color Explosion	Color Explosion
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Columns of glowing glyphs fall over the surface relief.
+UI.strings::Secondary Color	Secondary Color
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Shimmering pool light flows over the depth of your object.
+UI.strings::Levels Squares	Levels Squares
+UI.strings::Bands	Bands
+UI.strings::Neon Polys	Neon Polys
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Pinch or double-tap to inspect the edges. The checkerboard is transparent.
+UI.strings::Circle Sequence Static	Circle Sequence Static
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Glowing contour lines travel across equal-depth surfaces.
+UI.strings::Welcome to Lazy Lighting	Welcome to Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Abstract Cloud Tunnel
+UI.strings::Wireless Cast	Wireless Cast
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Dual Camera
+UI.strings::DEPTH_CROP_RECTANGLE	Rectangle
+UI.strings::Square	Square
+UI.strings::Torch	Torch
+UI.strings::Camera output unavailable	Camera output unavailable
+UI.strings::Hardware input	Hardware Input
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Molten Gold
+UI.strings::Audio • Mid	Audio • Mid
+UI.strings::Audio Input	Audio Input
+UI.strings::Close	Close
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	The cutout is empty. Lower the threshold, expand the edge, or reset the adjustments.
+UI.strings::Decay	Decay
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Depth Mode
+UI.strings::Connect Parameter	Connect Parameter
+UI.strings::Return Home	Return Home
+UI.strings::Map	Map
+UI.strings::Take a Picture	Take a Picture
+UI.strings::Face	Face
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	BuiltInTelephotoCamera
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Hue Cycle
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Colored glass layers separate and refract as they move.
+UI.strings::Press a key on your MIDI device…	Press a key on your MIDI device…
+UI.strings::Tunnel	Tunnel
+UI.strings::Oil Flow	Oil Flow
+UI.strings::Flow	Flow
+UI.strings::Audio • Bass	Audio • Bass
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Shows Mask and Cutout controls in the Fit tab.
+UI.strings::Size	Size
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Brush Flow
+UI.strings::DEPTH_NEXT	Next · Add shape
+UI.strings::Kaleido 2	Kaleido 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Liquid Chrome
+UI.strings::Controls	Controls
+UI.strings::Reactive	Reactive
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Iridescent Pearl
+UI.strings::Select a bulb, then adjust the controls.	Select a bulb, then adjust the controls.
+UI.strings::Tap	Tap
+UI.strings::Neon Smoke	Neon Smoke
+UI.strings::Onion Skin	Onion Skin
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Things at Home
+UI.strings::Draw your own flowing visuals	Draw your own flowing visuals
+UI.strings::Box Ray	Box Ray
+UI.strings::Fairy Lights	Fairy Lights
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Supports regular visuals and videos
+UI.strings::Glow	Glow
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDI keyboards, drum pads, interfaces, and hardware controllers.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Your project will be autosaved.
+UI.strings::Tap a lighting control and move a knob or key	Tap a lighting control and move a knob or key
+UI.strings::Max	Max
+UI.strings::FX	FX
+UI.strings::Export	Export
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Sending video to %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Lightning Lines
+UI.strings::Save Failed	Save Failed
+UI.strings::TRACKING VALUE	TRACKING VALUE
+UI.strings::Liquid Bubbles	Liquid Bubbles
+UI.strings::Look	Look
+UI.strings::How do you plan to use Lazy Lighting?	How do you plan to use Lazy Lighting?
+UI.strings::Saw	Saw
+UI.strings::Dist	Dist
+UI.strings::Triple Camera	Triple Camera
+UI.strings::iPhone Microphone	iPhone Microphone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Test Project – Changes are not saved
+UI.strings::Preview	Preview
+UI.strings::Purchase Failed	Purchase Failed
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Light Runners
+UI.strings::DEPTH_CUTOUT_GUIDE	Use this cutout to calculate depth.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Flames rise and flicker off every outline.
+UI.strings::Opacity	Opacity
+UI.strings::DEPTH_EDIT_CROP	Edit crop
+UI.strings::Show Watermark	Show Watermark
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Add
+UI.strings::VHS Tape Contour	VHS Tape Contour
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Lava Flow
+UI.strings::Abstract Pulse Core	Abstract Pulse Core
+UI.strings::Envelope	Envelope
+UI.strings::Add visuals on the play screen first	Add visuals on the play screen first
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Cyan scanlines and glowing edges reveal the surface relief.
+UI.strings::Image	Image
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	The shape becomes depth-positioned points that rotate in space.
+UI.strings::ADJUSTMENT	ADJUSTMENT
+UI.strings::UI_SHAPE	Shape
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	A moving divide switches the colors of depth stages.
+UI.strings::Hobby	Hobby
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Pulse Interference
+UI.strings::Display visual on creation	Display Visual on Creation
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Curved scan fronts orbit over fixed depth lines.
+UI.strings::RECOMMENDED FOR LIVE SETS	RECOMMENDED FOR LIVE SETS
+UI.strings::Pixel Rainbow Spiral	Pixel Rainbow Spiral
+UI.strings::Body Tracking	Body Tracking
+UI.strings::Import	Import
+UI.strings::Move a knob or key to test incoming MIDI	Move a knob or key to test incoming MIDI
+UI.strings::Capturing without tags	Capturing without tags
+UI.strings::Fires each time the volume rises past the line below.	Fires each time the volume rises past the line below.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Take a photo of an object or painting.
+UI.strings::Secondary	Secondary
+UI.strings::Checkerboard	Checkerboard
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Pulse Ember (Original)
+UI.strings::Wireless Controller	Wireless Controller
+UI.strings::Connect	Connect
+UI.strings::BuiltInDualWideCamera	BuiltInDualWideCamera
+UI.strings::Restore Defaults?	Restore Defaults?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Fireflies wander, blink and settle onto the lines.
+UI.strings::Indicators	Indicators
+UI.strings::Abstract	Abstract
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Topo Lines
+UI.strings::Frame Options	Frame Options
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Liquid Chrome Pulse
+UI.strings::Pattern	Pattern
+UI.strings::DEPTH_VISUALS	Depth visuals
+UI.strings::Camera unavailable	Camera unavailable
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Fires each time the %@ band rises past the line below.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Light climbs from the darkest shades to the brightest highlights.
+UI.strings::Mode	Mode
+UI.strings::UI_DUPLICATE	Duplicate
+UI.strings::UI_EDIT	Edit
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	No hand-linked parameters yet
+UI.strings::Not sure yet	Not Sure Yet
+UI.strings::Oscillator	Oscillator
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Put your controller in pairing mode and connect it through Bluetooth MIDI.
+UI.strings::DEPTH_CALCULATING	Calculating depth…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Sketch Reveal
+UI.strings::Connect audio input	Connect Audio Input
+UI.strings::PHOTO_SHAPE_TAG_LINES	Line Tracing
+UI.strings::Surface Pull	Surface Pull
+UI.strings::Trigger Point	Trigger Point
+UI.strings::Open Bluetooth MIDI and pair your controller	Open Bluetooth MIDI and pair your controller
+UI.strings::Dynamics	Dynamics
+UI.strings::Use	Use
+UI.strings::Cancel	Cancel
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Supports line visuals
+UI.strings::VJ Loop %@	VJ Loop %@
+UI.strings::Channel	Channel
+UI.strings::Connect wired MIDI	Connect Wired MIDI
+UI.strings::Outdoor mapping	Outdoor Mapping
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Objects
+UI.strings::Thickness	Thickness
+UI.strings::Smart Select	Smart Select
+UI.strings::Sustain	Sustain
+UI.strings::DEPTH_SOURCE_SUBJECT	Subject
+UI.strings::Audio Sync	Audio Sync
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Smooth, shaded depth terraces glow as light passes over them.
+UI.strings::Export Failed	Export Failed
+UI.strings::Tracking	Tracking
+UI.strings::Sync to BPM	Sync to BPM
+UI.strings::Select your first visual	Select Your First Visual
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Pulse Rift
+UI.strings::Continue	Continue
+UI.strings::Something else	Something Else
+UI.strings::Use the device mic for room audio and ambient sound.	Use the device mic for room audio and ambient sound.
+UI.strings::Parameters	Parameters
+UI.strings::Learn	Learn
+UI.strings::Manual & Modulators	Manual & Modulators
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Pulse Ember
+UI.strings::Network MIDI	Network MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Pulse Orbit (Original)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Lost %@. Searching...
+UI.strings::Saturation	Saturation
+UI.strings::New Preset	New Preset
+UI.strings::Save Drawing	Save Drawing
+UI.strings::Bluetooth MIDI Controller	Bluetooth MIDI Controller
+UI.strings::UI_SETTINGS	Settings
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	The lines draw themselves stroke by stroke, then fade away.
+UI.strings::New visuals appear immediately when created.	New visuals appear immediately when created.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Aurora
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Cutout
+UI.strings::Pixel Solar Flare	Pixel Solar Flare
+UI.strings::Let us know how we can improve Lazy Lighting.	Let us know how we can improve Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Twinkling stars float over a nebula shaped by the depth.
+UI.strings::Rainbow	Rainbow
+UI.strings::Art gallery	Art Gallery
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Slide until the lines you want the light to follow appear.
+UI.strings::Configure Modulation	Configure Modulation
+UI.strings::Fractal Ribbons	Fractal Ribbons
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Trigger scenes and modulate parameters from a controller, DAW, or hardware.
+UI.strings::Add Frame	Add Frame
+UI.strings::Motion	Motion
+UI.strings::What software have you used?	What software have you used?
+UI.strings::Face Tracking	Face Tracking
+UI.strings::Mapping Style	Mapping Style
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	This device has no available camera. Choose a photo to try the same flow.
+UI.strings::MIDI Learn	MIDI Learn
+UI.strings::Remote Video	Remote Video
+UI.strings::CAMERA_BACK_NAME_FORMAT	Back • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	A laser sweeps across, sparking on every line it crosses.
+UI.strings::New Sketch	New Sketch
+UI.strings::Device Display	Device Display
+UI.strings::Liquid Draw	Liquid Draw
+UI.strings::Spectrum	Spectrum
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Moving reflections sculpt a polished metal surface.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Rain Glass
+UI.strings::Animated procedural visuals	Animated procedural visuals
+UI.strings::BuiltInDualCamera	BuiltInDualCamera
+UI.strings::Crop Clip	Crop Clip
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Knob or fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth MIDI controllers and nearby wireless hardware.
+UI.strings::Glow Border	Glow Border
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Plug in your controller or MIDI interface, then choose it in MIDI settings.
+UI.strings::Psychedelic Petal Tunnel	Psychedelic Petal Tunnel
+UI.strings::Blobs	Blobs
+UI.strings::Disco Texture	Disco Texture
+UI.strings::No MIDI controller connected	No MIDI controller connected
+UI.strings::Small	Small

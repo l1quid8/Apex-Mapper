@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	הרכישות שוחזרו
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	השחזור נכשל
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	הרכישות שלך שוחזרו בהצלחה.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	תודה
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	לא ניתן היה להשלים את הרכישה. יש לנסות שוב.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	לא ניתן היה לשלוח את המשוב. יש לבדוק את החיבור לאינטרנט ולנסות שוב.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	המשוב לא נשלח
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	המשוב שלך נשלח בהצלחה.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	הרכישה נכשלה
+Alert.strings::ALERT_NETWORK_TITLE	אין חיבור לרשת
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	לא ניתן היה לשחזר את הרכישות. יש לנסות שוב.
+Alert.strings::ALERT_OK	אישור
+Alert.strings::ALERT_NETWORK_MESSAGE	יש לבדוק את החיבור לרשת ולנסות שוב.
+Audio.strings::AUDIO_ROTATION	סיבוב
+Audio.strings::GENERATOR_INFO_TRIGGER	מה מפעיל אותו. עם ״שמע״, הוא מופעל בכל פעם שהתחום שנבחר — או העוצמה הכוללת, ב״עוצמת קול״ — עולה מעל הקו שבמד; גררו את המחוון כדי לקבוע איפה הקו נמצא. עם MIDI, הוא מופעל על ידי תו: כל תו, או תו שתבחרו או שתלמדו בלחיצה על קליד בבקר שלכם. הטריגר הזה שייך למחולל בלבד; הוא לא משתמש בהגדרות שבמסך ״שמע״.
+Audio.strings::AUDIO_MIN	מינ׳
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	מעטפת %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	נשמר: ערוץ %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • ערוץ %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	כל הפעלה מריצה את הצורה המלאה מההתחלה ועד הסוף, קצרה ככל שתהיה הפעימה או הלחיצה. הבחירה הטבעית לביטים.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	שתפו מכשיר זה ב־Bluetooth כדי שמכשירים קרובים יוכלו למצוא אותו.
+Audio.strings::AUDIO_BASS	נמוכים
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	קלטי בנק %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	פרמטרי בנק %@
+Audio.strings::AUDIO_MIDI_LEARN	למידת MIDI
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	מעטפת %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • תו %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	ההגדרות של כל תחום מקופלות תחת שורת ״הגדרות״ אחת, שבה מופיע ״אוטומטי״ כל עוד כולן משתמשות בערכים המובנים של התחום. הקישו עליה כדי לפתוח אותן: כל הגדרה מציגה את הערך הנוכחי שלה ולצדו לחצן ״אוטומטי״. הקישו על הלחצן (או על השורה) כדי לשלוט בהגדרה בעצמכם, והמחוון שלה ייפתח; הקישו שוב על הלחצן כדי להחזיר אותה למצב אוטומטי. בשורה יופיע ״מותאם אישית״ ברגע שאחת ההגדרות בשליטתכם. ב־Gate, המצב האוטומטי גם ממשיך להאזין למוזיקה וממקם את נקודת ה־Gate בין הרמה הבסיסית של התחום לשיאים שלו, כך שימשיך להיות מופעל בקצב גם כשהשיר משתנה, ויישאר במקום בקטעים ללא ביט.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	תו: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	מעקב %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	כמה זמן לוקח לתחום להגיע לשיא שלו אחרי שהוא מופעל. זמן קצר נוחת בדיוק על הביט; זמן ארוך יותר נכנס בהדרגה.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	חלוקה %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	תדר %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	מעטפת %ld • תו %ld
+Audio.strings::AUDIO_DISTANCE	מרחק
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	כמה התחום נשאר למעלה בין הפעימות. ההחזקה עוקבת אחר הרמה של התחום עצמו: קו בס יציב שומר את התוכן החזותי ברמה בינונית בזמן שתוף הבס עדיין מכה עד 100 מעליה, ואילו קטע בלי בס מניח לו לרדת לאפס. ב־0 התחום מגיב לפעימות בלבד.
+Audio.strings::AUDIO_BANDS_INFO_BAND	תדר המרכז של כל תחום הוא הידית שמתחת לקו שלו בספקטרום — גררו אותה הצידה כדי להזיז את התחום. לנמוכים, לביניים ולגבוהים יש לכל אחד טווח משלו.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	פקד %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI ב־Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	כמה זמן לוקח לתחום לרדת בחזרה אחרי פעימה. זמן קצר נותן תגובה חדה; זמן ארוך יותר דועך בהדרגה.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	מגביר את אות המיקרופון. הספקטרום כולו גדל וקטן איתו, ונקודות ה־Gate נשארות במקומן. כש״אוטומטי״ פועל (ברירת המחדל), ההגבר עוקב אחר המוזיקה בעצמו: יורד מהר כשהצליל מתחזק, עולה לאט בקטעים שקטים, ולעולם לא עולה בשקט. הקישו על ״אוטומטי״ כדי לכבות אותו ולכוון ידנית — הגבירו אם העמודות כמעט לא זזות, והנמיכו אם הכול נשאר למעלה.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	חברו בקר MIDI באמצעות USB והשתמשו בו מיד, ללא צורך בהגדרה.
+Audio.strings::AUDIO_MAX	מקס׳
+Audio.strings::AUDIO_CLEAR	ניקוי
+Audio.strings::GENERATOR_INFO_GATE	הצורה עוקבת אחר הטריגר: היא עולה, מתייצבת ברמת ההחזקה ונשארת שם כל עוד הצליל נשאר מעל הקו או שהקליד לחוץ, ואז משתחררת כשזה נגמר.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	הפיכת מכשיר MIDI לגלוי
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	חפשו מכשירים זמינים ברשת ה־MIDI המקומית.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	מריץ צורה קבועה על הפרמטר בכל פעם שהוא מופעל, במקום לעקוב ישירות אחר עוצמת הצליל. לכל פרמטר יש מחולל משלו, כך שפריחה איטית באחד יכולה לדור לצד הבזק חד באחר.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	הקצאה מודרכת — בנק %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	כמה עוצמת כל פעימה משפיעה על השיא של התחום. ב־0 כל פעימה מגיעה עד 100. כשמגבירים אותה, השיא עוקב אחר הפעימה: פעימה חזקה כמו הפעימות האחרונות של התחום נוחתת מעט מתחת ל־100, פעימה חזקה בהרבה — הדגשה, או מכות תוף הבס הראשונות בדרופ — מגיעה ל־100, ופעימות חלשות יותר נעצרות נמוך יותר. תוך כמה פעימות התחום לומד מחדש מה נחשב חזק, כך שקטע שקט יותר חוזר לעלות אחרי רגע.
+Audio.strings::AUDIO_LEARN_HELP	השתמשו בלמידה או הזינו ערוץ ו־CC ידנית.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	הזיזו פקד לקלט %ld
+Audio.strings::AUDIO_SETUP_MIDI	הגדרת MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	הזמן מהטריגר ועד שיא הצורה.
+Audio.strings::GENERATOR_INFO_RELEASE	הזמן לחזור לאפס אחרי שהטריגר מסתיים. ב־Gate בלבד.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	קלט %ld
+Audio.strings::AUDIO_MIDDLE	ביניים
+Audio.strings::AUDIO_VERTICAL	אנכי
+Audio.strings::AUDIO_TREBLE	גבוהים
+Audio.strings::GENERATOR_INFO_SUSTAIN	הרמה שבה הצורה נשארת כל עוד הטריגר עדיין פעיל. ב־Gate בלבד.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	ערוץ %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	הזיזו פקד לפרמטר %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	שמע • %@
+Audio.strings::AUDIO_HAND_TRACKING	מעקב ידיים
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	תו %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	נשמר: ערוץ %ld • תו %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	גובה ההפעלה של התחום הזה — הנקודה שעל הקו שלו. כשאות התחום עולה מעל הנקודה, התחום עולה ל־100; כשהוא יורד מתחתיה, הוא חוזר ל־0. הנקודה מתמלאת כל עוד התחום מופעל.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	מעטפת %ld
+Audio.strings::GENERATOR_INFO_DECAY	הזמן לרדת מהשיא לרמת ההחזקה. ב־One Shot אין החזקה, ולכן זה הזמן לרדת עד לאפס.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld אלפיות שנ׳
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	ערוץ %ld • תו %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f שנ׳
+Audio.strings::AUDIO_RANGE	טווח
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • ערוץ %ld תו %ld
+Audio.strings::AUDIO_TOTAL	כולל
+Audio.strings::AUDIO_AUDIO	שמע
+Audio.strings::AUDIO_ENABLE_MIC	הפעלת מיקרופון
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	חיפוש מכשיר MIDI
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	תחום %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	מעטפת %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	ממתין לאות… הזיזו כפתור סיבובי או פיידר
+Home.strings::HOME_ADVENT_REMINDER_BODY	פתחו אותה וקבלו את התוכן החזותי של היום לחג המולד. הוא נשאר שלכם לתמיד.
+Home.strings::HOME_SORT_ALPHABETICAL	לפי א״ב
+Home.strings::HOME_CATEGORY_ALL	מומלצים
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	אפשר לפתוח את המתנה של היום!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	זוהה: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	יש להזין את כתובת ה-IP של הטלוויזיה שמופיעה תחת ״Manual Connection״.
+Home.strings::HOME_NEW_MAPPING	פרויקט חדש
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	פירות יער בקווים
+Home.strings::HOME_CONNECT_WIRED	קווי
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	לא ניתן יהיה לשחזר את הפרויקט הזה.
+Home.strings::HOME_IDEA_COZY_CABIN	בקתה חמימה
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	ב-AirPlay יש לפתוח את מרכז הבקרה, להקיש על שיקוף מסך ואז על הפסקת שיקוף. בחיבור קווי יש לנתק את המתאם.
+Home.strings::HOME_IDEA_RETRO_DRIVE	נסיעת רטרו
+Home.strings::HOME_STEP_ONE	שלב 1
+Home.strings::CAST_STARTED_MESSAGE	משדרים כעת לאפליקציית Lazy Lighting Link במקרן שלך.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	פעמונים קפואים
+Home.strings::HOME_FULL_DOCUMENTATION	התיעוד המלא
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	פריימים שנמדדו לכל שיידר לאחר חימום: %d ברזולוציה %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	קבלו את Lazy Lighting Pro ופתחו את כל המתנות מיד
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	מתנות שתפתחו יישארו בחינם עד %@, או לתמיד עם Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	נפתחת בעוד %@
+Home.strings::HOME_TEMPLATES	מתחילים מתבנית
+Home.strings::CAST_PAIRING_PIN_MESSAGE	יש להזין את קוד ה-PIN בן ארבע הספרות שמופיע בטלוויזיה.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	דוגמת חצות
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	שידור פלט המקרן אל Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	הפעלות שמורות
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	זוהר דלעת
+Home.strings::HOME_ADVENT_REMINDERS	תזכורות למתנות
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	קבלו עדכון על המתנות היומיות
+Home.strings::HOME_THIS_SESSION	ההפעלה הזו
+Home.strings::SHADER_AUDIT_MAX_FORMAT	מרבי %.2f ms
+Home.strings::HOME_MAPPING_TITLE	יצירת מיפוי הקרנה
+Home.strings::HOME_FREE_SLOT_REPLACE	התחלת פרויקט חדש
+Home.strings::HOME_PROJECTS	פרויקטים
+Home.strings::HOME_SECTION_PROJECTOR	מקרן
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	מחובר
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	הושלם • שיידרים: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	חלון רדוף
+Home.strings::HOME_PROJECT_BADGE	צורות: %d · אפקטים: %d
+Home.strings::HOME_OPEN_WARNING	השינויים במיפוי ההקרנה הנוכחי לא יישמרו. להמשיך?
+Home.strings::HOME_PROJECTOR_OUTPUT	פלט
+Home.strings::HOME_OPEN_PROJECT_FORMAT	פתיחת ״%@״
+Home.strings::HOME_CATEGORY_HOLIDAYS	חגים
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	סוודר איש שלג מנופף
+Home.strings::HOME_CONNECT_NO_PROJECTOR	אין לי מקרן
+Home.strings::EXTERNAL_DISPLAY_TITLE	מסך חיצוני
+Home.strings::HOME_RENAME_TAKEN	כבר קיים פרויקט בשם הזה.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	פרויקט חדש
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	בקרוב
+Home.strings::HOME_FREE_SLOT_GET_PRO	קבל את Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	האם להחליף את קובץ השמירה הזה?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	יער בקווים
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	בחשבון חינמי נשמר פרויקט אחד. התחלת פרויקט חדש תמחק את “%@” לצמיתות.
+Home.strings::HOME_GALLERY_COMING_SOON	בקרוב
+Home.strings::HOME_SHADER_AUDIT_TITLE	בדיקת שיידרים
+Home.strings::HOME_CREATE_BLANK_PROJECT	התחלה מדף ריק
+Home.strings::HOME_START_NEW_MAPPING	פרויקט ריק חדש
+Home.strings::HOME_TEMPLATE_CUBE	קובייה
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	עדיין אין תוצאות
+Home.strings::SHADER_AUDIT_CPU_TIMING	המתנת CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	סיום
+Home.strings::HOME_FREE_SLOT_GO_PRO	פרויקטים ללא הגבלה
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	בדיקה %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	מתנות בירוק אורן
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	הפעלת עדכונים
+Home.strings::HOME_FREE_SLOT_START_TITLE	להתחיל פרויקט חדש?
+Home.strings::HOME_LOAD_PROJECT	טעינת פרויקט
+Home.strings::HOME_ADVENT_INTRO_TITLE	קבלו בכל יום תוכן חזותי לחגים בחינם!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	סוודר נורדי סרוג
+Home.strings::HOME_IDEA_FREE	בחינם
+Home.strings::HOME_IDEA_USE	שימוש
+Home.strings::HOME_RESTORE_SESSION	שחזור ההפעלה הקודמת
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	יום %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	קוביית קצב
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	המקרן מחובר
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	האירוע מסתיים בעוד %@
+Home.strings::HOME_CONNECT_PROJECTOR	חיבור המקרן
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	ממוצע %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	לא עכשיו
+Home.strings::HOME_QUICK_START_GUIDE	מדריך להתחלה מהירה
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	המתנה האחרונה שלכם מחכה. פתחו אותה וקבלו את התוכן החזותי של היום לחג המולד.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld ימים של מתנות
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	המתנה הבאה בעוד
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link או AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	בחשבון חינמי נשמר פרויקט אחד. התחלת פרויקט חדש תעביר את “%@” לאשפה.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	איכות מיטבית, יציב וללא השהיה
+Home.strings::HOME_CATEGORY_CUTE	חמוד
+Home.strings::HOME_PROJECTOR_LAG_TIP	אם יש השהיה, נסו חיבור בכבל במקום.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	קיר פעימות בס
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	סוודר מסיבת פינגווינים
+Home.strings::HOME_CONNECT_WIRELESS	אלחוטי
+Home.strings::HOME_IDEA_BUBBLE_PARTY	מסיבת בועות
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	סוודר הו הו הו
+Home.strings::HOME_ADVENT_REMINDER_TITLE	המתנה היומית שלכם הגיעה 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	חיבור
+Home.strings::HOME_DUPLICATE	שכפול
+Home.strings::HOME_PROJECT_NAME_BASE	פרויקט
+Home.strings::HOME_IDEA_NEON_HORIZON	אופק ניאון
+Home.strings::HOME_RENAME_TITLE	שינוי שם הפרויקט
+Home.strings::HOME_ADVENT_OPEN	פתיחה
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	כל המתנות נפתחו!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	מדידת זמן הרינדור של כל שיידר
+Home.strings::HOME_FILTER_ALL	הכול
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	פעמונים ועצים בירוק מרווה
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	מתנות בצבע חמוציות
+Home.strings::HOME_SAVE_PROJECT	שמירת פרויקט
+Home.strings::HOME_AUTOSAVED	נשמר אוטומטית
+Home.strings::HOME_ADVENT_OPEN_ALL	פתיחת הכול
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	דוגמת אנשי שלג
+Home.strings::HOME_CONTINUE	המשך
+Home.strings::HOME_IDEAS_ZONE	מתחילים מרעיון
+Home.strings::HOME_SAVED_PROJECTS	פרויקטים שמורים
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	דוגמת סוכריות מנטה
+Home.strings::SHADER_AUDIT_FAILED_ROW	נכשל
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	המקרן אינו מחובר
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	הגרסה החינמית מוגבלת לפרויקט פעיל אחד.\n“%@” יימחק.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	תוכן חזותי נפתח!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	נשמר אוטומטית · %@
+Home.strings::HOME_TAB_IDEAS	רעיונות
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	המזחלת של סנטה
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	גררו את הפינה שזזה בחזרה למקומה.
+Home.strings::HOME_SECTION_DESIGNS	עיצובים
+Home.strings::HOME_IDEA_PASTEL_DRIFT	זרימת פסטל
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	אורנים בקווים
+Home.strings::HOME_SECTION_GET_STARTED	מתחילים
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	חג מולד שמח! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	הקישו על המתנה כדי לפתוח אותה
+Home.strings::HOME_SORT_LAST_EDITED	נערך לאחרונה
+Home.strings::HOME_END_CONNECTION_SUBTITLE	ניתוק Lazy Lighting Link או AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	נפתחו %ld תכנים חזותיים!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	עץ אורות ספירלי
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	תאריך יצירה
+Home.strings::CAST_STARTED_TITLE	החיבור הצליח
+Home.strings::HOME_DEFAULT_PROJECT_NAME	מיפוי הקרנה
+Home.strings::HOME_END_CONNECTION	ניתוק
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	סוודר עצים מוארים
+Home.strings::HOME_MY_PROJECTS	הפרויקטים שלי
+Home.strings::HOME_IDEA_COMING_SOON_BODY	פרויקטים מוכנים יגיעו בעדכון עתידי. זו תצוגה מקדימה.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	אורות בחלון
+Home.strings::HOME_WIRELESS_CONNECTION	חיבור אלחוטי
+Home.strings::CAST_STOPPED_TITLE	השידור האלחוטי הופסק
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	דוגמת אורנים
+Home.strings::HOME_ADVENT_CARD_TODAY	המתנה של היום מוכנה לפתיחה
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	לא מחובר
+Home.strings::HOME_LAST_SESSION	ההפעלה האחרונה
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	דוגמת עצים
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	חצות בקווים
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	שלג עדין
+Home.strings::CAST_FAILED_TITLE	השידור האלחוטי נכשל
+Home.strings::HOME_TEMPLATE_CIRCLE	עיגול
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	מצעד עוגיות ג׳ינג׳ר
+Home.strings::HOME_TEMPLATE_SQUARE	ריבוע
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	סיור
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	דוגמת מתנות
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	דגימות: %d • תזמון %@
+Home.strings::HOME_GALLERY	גלריית Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	הפרויקט האחרון שלך יופיע כאן.
+Home.strings::HOME_FREE_SLOT_TITLE	להחליף את הפרויקט שלך?
+Home.strings::HOME_RESUME	המשך עבודה
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	סוודר סוכריות מקל
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	מתנות שתפתחו יישארו בחינם עד %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	ליל כל הקדושים
+Home.strings::HOME_LAZY_LINK_SUBTITLE	חיבור אלחוטי
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	פסים של סוכריות מקל
+Home.strings::HOME_PRESET_LOAD_FAILED	לא ניתן לטעון את התבנית הזו
+Home.strings::HOME_ADVENT_INTRO_OK	הבנתי
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting משתמש ב-HomeKit כדי לשלוט בצבע ובעוצמת האור של התאורה החכמה שנבחרה.
+InfoPlist.strings::NSCameraUsageDescription	‏Lazy Lighting משתמשת במצלמה כדי לזהות צורות, להציג ויזואליה חיה מהמצלמה, לעקוב אחר תנועה ולסרוק קודי התאמה.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting משתמש ברשת המקומית כדי לשלוח וידאו בין המכשירים שלך למקלט הטלוויזיה.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	משתמש ב-Bluetooth כדי להתחבר למכשירי MIDI
+InfoPlist.strings::NSUserTrackingUsageDescription	אנו משתמשים במעקב כדי להבין איך משתמשים גילו את האפליקציה שלנו
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting שומר תמונות וסרטונים שיוצאו לגלריית התמונות שלך.
+InfoPlist.strings::NSMicrophoneUsageDescription	‏Lazy Lighting משתמשת במיקרופון כדי שהוויזואליה שלך תגיב למוזיקה ולצלילים.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	חברו מקרן או צג חיצוני לפני תחילת מעקב AprilTag.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	בחרו צורה לעריכה
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	הנושא הראשי נמצא. הקישו על סיום או עברו לצורות להגדרת מתארים ידנית.
+Mapping.strings::MAPPING_SHAPE_BOX	תיבה
+Mapping.strings::MAPPING_DUPLICATE	שכפול
+Mapping.strings::MAPPING_SHAPE_CIRCLE	עיגול
+Mapping.strings::MAPPING_BACKGROUND_TITLE	רקע למיפוי
+Mapping.strings::MAPPING_SHAPE_SQUARE	ריבוע
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	שמירה לגלריה
+Mapping.strings::MAPPING_RESET	איפוס
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	אי אפשר לכופף צורה עם נקודות מרובות. כדי להמשיך, אפסו אותה למצולע בעל ארבע פינות.
+Mapping.strings::MAPPING_SHAPE_IMAGE	תמונה
+Mapping.strings::Allow camera access to detect shapes with the camera.	אפשרו גישה למצלמה כדי לזהות צורות באמצעותה.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	רגיל
+Mapping.strings::MAPPING_HIDE	הסתרה
+Mapping.strings::MAPPING_SHAPE_CUBE	קובייה
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	עם ההגדרות האלה לא נשאר אזור עומק. הקטינו את ההזחה או שנו את הגבולות.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	הוספת נקודת עיגון שנייה
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	ברור
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	בחרו מקור תמונה.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	בחרו תמונה. המלבנים שיזוהו יסומנו במתאר שחור.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	מחפש את הנושא הראשי...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	אנכי שמאלה
+Mapping.strings::MAPPING_TAB	מיפוי
+Mapping.strings::MAPPING_CONTOUR_DETAIL	פירוט
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	שגיאה בזיהוי מלבנים: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	לא ניתן לייצא את התבנית
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	ציירו מתאר גדול יותר
+Mapping.strings::MAPPING_ANCHOR_LOCKED	מקובעת
+Mapping.strings::MAPPING_CONTOUR_MODE	מצב
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	ציירו קו מתאר אחד רציף
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	אנכי ימינה
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	אין תמונה להדבקה
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	ימין
+Mapping.strings::MAPPING_CONTOUR_CLEAN	נקי
+Mapping.strings::MAPPING_CONTOUR_FOCUS	מיקוד
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	הקישו על צורה
+Mapping.strings::Import from Photos	ייבוא מתמונות
+Mapping.strings::MAPPING_TUT_4_BODY	חברו שמע, MIDI ותנועה לכל פרמטר, והאור ינוע לפי הקצב.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	חילוץ
+Mapping.strings::MAPPING_CURVE	עקומה
+Mapping.strings::MAPPING_CONTOUR_TITLE	גזירה עם Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	אטימות
+Mapping.strings::Allow camera access for April Tag Tracking.	אפשרו גישה למצלמה למעקב AprilTag.
+Mapping.strings::Camera	מצלמה
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	היפוך אופקי
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	נסה לשמור או לשתף את התבנית שוב.
+Mapping.strings::MAPPING_WIDTH	רוחב
+Mapping.strings::MAPPING_RESET_TO_POLYGON	איפוס למצולע
+Mapping.strings::MAPPING_SPHERE	כדור
+Mapping.strings::MAPPING_TUT_COACH_PLAY	בסיום המיפוי, עברו למצב ניגון כדי להוסיף תוכן חזותי.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	רגיל
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	מנתח תמונה…
+Mapping.strings::MAPPING_NEW_SHAPE	צורה חדשה
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	הצמדה מופעלת
+Mapping.strings::Mini-map Thumbnails	תמונות ממוזערות במפת העזר
+Mapping.strings::MAPPING_EDIT	עריכה
+Mapping.strings::MAPPING_RADIUS	מעוגל
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	לאפס למצולע?
+Mapping.strings::MAPPING_DEPTH	עומק
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	צורות שנמצאו: %1$d. בחרו אותן באמצעות הכפתורים והקישו על סיום.
+Mapping.strings::MAPPING_HEIGHT	גובה
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	PNG שקוף
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	קטן
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	מחיקת הצורה שנבחרה
+Mapping.strings::MAPPING_FLIP	היפוך
+Mapping.strings::MAPPING_CUBE_SIZE	גודל
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	אפשר גישה לספריית התמונות בהגדרות כדי לשמור את התבנית. אפשר גם לייצא אותה באמצעות שיתוף.
+Mapping.strings::MAPPING_BEND_COACH	הקישו על קצה הצורה כדי להוסיף כיפוף
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	התאמה
+Mapping.strings::MAPPING_EDGE_HANDLES	ידיות קצה
+Mapping.strings::MAPPING_SHAPE_OUTLINE	מתאר
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	אוטומטי
+Mapping.strings::MAPPING_DEPTH_CURVE	עקומת עומק
+Mapping.strings::MAPPING_DEPTH_INSET	הזחת שוליים פנימה
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	להחליף את רקע המיפוי?
+Mapping.strings::MAPPING_CUBE_TITLE	קוביית תלת־ממד
+Mapping.strings::MAPPING_SNAP_CORNERS	הצמדת פינות
+Mapping.strings::MAPPING_TUT_4_TITLE	תגובה למוזיקה
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	אי אפשר להוסיף נקודות לצורה מעוגלת. כדי להמשיך, אפסו אותה למצולע בעל ארבע פינות.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	בחירת צורה אחרת
+Mapping.strings::MAPPING_ANCHOR_COUNT	נקודות עיגון: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	הוספת תוכן ואפקטים
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	ניתוח מחדש
+Mapping.strings::April Tag Tracking	מעקב AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	צרו תמונת ייחוס ליישור ההקרנה.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	אופקי
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	גודל נקודות
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	צורות שנבחרו: %d. הקישו להוספת עוד.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	לא ניתן ליצור מסכה לנושא הראשי.
+Mapping.strings::MAPPING_TUT_2_TITLE	יצירה והתאמה של צורות
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	הצגת מסגרת
+Mapping.strings::MAPPING_CONTOUR_FAST	מהיר
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	תבנית Mapping
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	צלמו את ההקרנה והשתמשו בתמונה כרקע למיפוי.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	הגדרות כלליות
+Mapping.strings::MAPPING_TUT_3_BODY	במצב ניגון, מלאו את הצורות בשיידרים חיים, סרטונים ואפקטים.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	מפורט
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	לא להציג שוב
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	קרוב → רחוק. גררו את העקומה או את הידית שלה כדי ליצור כיפוף חלק אחד.
+Mapping.strings::Allow camera access to capture a mapping background.	אפשרו גישה למצלמה כדי לצלם רקע למיפוי.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	הדבקה מהלוח
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	בשימוש הראשון יורד מודל העומק (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	עריכת התוכן
+Mapping.strings::MAPPING_EXPORT_PREVIEW	תצוגה מקדימה של תבנית ה-Mapping
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	גדול
+Mapping.strings::MAPPING_DEPTH_PHOTO	תמונה
+Mapping.strings::MAPPING_RECTANGLE_NONE	לא נמצאו מלבנים.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	מזהה צורה...
+Mapping.strings::MAPPING_TUT_1_TITLE	להקרין על כל דבר
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	פתיחת הגדרות
+Mapping.strings::MAPPING_UNHIDE	ביטול הסתרה
+Mapping.strings::MAPPING_ANCHOR_POINT	נקודת עיגון
+Mapping.strings::MASK	מסכה
+Mapping.strings::MAPPING_BEND	כיפוף
+Mapping.strings::MAPPING_POINT	הוספת נקודה
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	מזהה מלבנים…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	ייבוא תמונה עם רקע שקוף
+Mapping.strings::MAPPING_TUT_COACH_DRAG	גררו את הפינות כדי להתאים למשטח
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	הזזת נקודת עיגון %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	זיהוי צורות חכם
+Mapping.strings::MAPPING_CONTOUR_FINE	עדין
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	הניתוח ארך יותר מדי זמן. נסו תמונה פשוטה יותר.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	תצוגה מקדימה
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	הסרת נקודת עיגון %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	הוספת צורה
+Mapping.strings::MAPPING_PERSPECTIVE	פרספקטיבה
+Mapping.strings::MAPPING_ROTATE	סיבוב
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	פתיחת גלריית התמונות
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	הוספת תמונה שקופה
+Mapping.strings::MAPPING_ORIENTATION_TITLE	כיוון המקרן
+Mapping.strings::MAPPING_DEPTH_DIVIDER	גבול %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	רקע מצילום
+Mapping.strings::MAPPING_TUT_COACH_ADD	הקישו על + כדי להוסיף את הצורה הראשונה
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	הנושא הראשי
+Mapping.strings::MAPPING_EDGES	קצוות
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	לוח שחמט
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	תמונה לא תקינה
+Mapping.strings::MAPPING_EXPORT_SAVED	נשמר לגלריה
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	בחרו תמונת PNG עם רקע שקוף.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	מלבנים שזוהו: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	עריכת העומק
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	אישור שמירה לתמונות
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	החלפה
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	בוטל.
+Mapping.strings::MAPPING_TUT_SKIP	דילוג על ההדרכה
+Mapping.strings::4 (Square)	4 (ריבוע)
+Mapping.strings::MAPPING_TRANSFORM	שינוי צורה
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	הקישו על פרט בתמונה כדי לקבע אותו. הקישו שוב על ״נקודת עיגון״ כדי לבטל.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	שמאל
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	הנושא הראשי לא נמצא.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	אנכי
+Mapping.strings::MAPPING_TUT_2_BODY	הוסיפו ריבועים, עיגולים, קוביות וטקסט, ואז גררו את הפינות עד שיתאימו לעצם האמיתי.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	לא נמצאה צורה במיקום הזה. הקישו שוב.
+Mapping.strings::MAPPING_EXPORT_SHARE	שיתוף
+Mapping.strings::MAPPING_RETURN_HOME	חזרה למסך הבית
+Mapping.strings::MAPPING_TUT_CONTINUE	מתחילים ליצור
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	הפוך
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	בינוני
+Mapping.strings::MAPPING_EXPORT_SAVING	שומר…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	מנתח צורות...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	השתמשו בתמונה כרקע לייחוס.
+Mapping.strings::MAPPING_SHOW_VISUAL	הצגת התוכן
+Mapping.strings::Corners	פינות
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	תבנית
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	ברירת מחדל
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	לא נמצאו צורות ברורות. הקטינו את הגודל המזערי, הגדירו מיקוד להכול או השתמשו בנושא הראשי.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	הקישו על הצורה שברצונכם לחלץ.
+Mapping.strings::MAPPING_TUT_NEXT	הבא
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	מחליף בין חיתוך, עומק וקווים.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	הזזת נקודת העיגון
+Mapping.strings::MAPPING_DELETE	מחיקה
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	בחרו כיצד להשתמש בתמונה במיפוי.
+Mapping.strings::MAPPING_SHAPE_TEXT	טקסט
+Mapping.strings::Use Template Image	שימוש בתמונת תבנית
+Mapping.strings::MAPPING_ROUND_CORNER	עיגול פינה
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	אי אפשר לעוות מקורות קלט באמצעות מצולעים. הקישו על ניגון ועברו למצב מסכה כדי להציג אותם.
+Mapping.strings::MAPPING_CORNER_RADIUS	רדיוס פינה
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	אין נתוני תמונה שמישים.
+Mapping.strings::MAPPING_FLIP_VERTICAL	היפוך אנכי
+Mapping.strings::MAPPING_ANCHOR_REMOVE	הסרת נקודת העיגון
+Mapping.strings::A camera is required to capture a mapping background.	נדרשת מצלמה לצילום רקע למיפוי.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	שימוש בתמונת תבנית
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	אפשרויות
+Mapping.strings::A camera is required for April Tag Tracking.	נדרשת מצלמה למעקב AprilTag.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	הקרינו ארבעה סימוני AprilTag כדי לצלם וליישר את הרקע אוטומטית.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	אפשר להשתמש ברקע מיפוי אחד בלבד. הוספת רקע חדש תחליף את הרקע הנוכחי.
+Mapping.strings::MAPPING_CUBE_ROLL	גלגול
+Mapping.strings::MAPPING_EXPORT_CONTRAST	צבעי ניגודיות
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	התמונה נטענה. מזהה מלבנים…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	רגישות
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	הזנת טקסט
+Mapping.strings::MAPPING_SHAPE_POLYGON	מצולע
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	צלמו תמונה וזהו צורות אוטומטית
+Mapping.strings::MAPPING_REMOVE_WELD	ניתוק פינות
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	הוספת רקע למיפוי
+Mapping.strings::MAPPING_OK	אישור
+Mapping.strings::Camera access needed	נדרשת גישה למצלמה
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	תחילה העתיקו תמונה ללוח, ואז נסו שוב.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	ידני
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	פרטי הצורה
+Mapping.strings::MAPPING_TUT_1_BODY	מיפוי הקרנה הופך עצמים אמיתיים למסכים. הצורות שתציירו כאן יהפכו לאור מהמקרן.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	גודל מזערי
+Mapping.strings::MAPPING_ROTATE_180	סיבוב ב־180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	בחרו כיצד לצלם את משטח ההקרנה.
+Mapping.strings::MAPPING_SETTINGS_TITLE	הגדרות מיפוי
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	אפשר להשתמש במצולעים רק במצב מסכה
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	מסכה מלבנית
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	הוא במקום
+Onboarding.strings::CONNECTION_PLACE_TITLE	מציבים את המקרן
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	לוקח דקה–שתיים
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	מחברים את שניהם לאותה רשת Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	לא, צריך מקרן
+Onboarding.strings::CONNECTION_LINK_MANUAL	חיבור ידני
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	מגדירים את ההעדפות שלך
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	צרו אפקטים חזותיים מרהיבים שיכניסו חיים לחלל שלכם.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	מחובר
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	יצירת מיפוי הקרנה ראשון לניסיון
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	אין מקרן? אין בעיה.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	בוחרים אותו ברשימת AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	המקרן מחובר
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	ההגדרה הכי פשוטה
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	חיבור המקרן
+Onboarding.strings::ONBOARDING_INTRO_GOAL	המטרה
+Onboarding.strings::WELCOME_TITLE	ברוכים הבאים ל-\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	נסו על המסך הזה
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link או AirPlay, מושלם להתנסות.
+Onboarding.strings::CONNECTION_DONE_BODY	המקרן מוכן. בואו נמפה את החפץ הראשון.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	חלק
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	כדאי לעמעם את האורות לצבעים הכי טובים
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	מחברים את קצה ה-HDMI למקרן
+Onboarding.strings::CONNECTION_HELP_CABLE	מכניסים את הכבל היטב בשני הקצוות
+Onboarding.strings::WELCOME_POCKET_TAGLINE	מיפוי הקרנה בכיס שלך
+Onboarding.strings::CONNECTION_USE_AIRPLAY	להשתמש ב-AirPlay במקום
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	התאמה אישית של העדפות המיפוי
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	מקישים על %@ כדי להוסיף צורה.
+Onboarding.strings::ONBOARDING_INTRO_HOW	איך זה עובד
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	הכול מוכן!
+Onboarding.strings::CONNECTION_HELP_LENS	פותחים את מכסה העדשה ומעירים את המקרן ממצב המתנה
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	פותחים את Lazy Lighting Link במקרן
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	עובד עם כל מקרן
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	מדליקים את המקרן ובוחרים HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	מחפשים את החתול
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	עדיין לא צריך מקרן
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	מדליקים את ה-Apple TV או את מקרן ה-AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	כדאי לנסות את הדברים האלה ולבדוק שוב.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	היא פתוחה
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	שניהם באותה רשת Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	אפשר לגרור את הפינה שזזה למקומה.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	התחילו ליצור עכשיו, הוסיפו מקרן אחר כך
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	מיפוי ההקרנה הראשון שלך מוכן
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	חיבור באמצעות כבל %@ ל-HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	כאן אפשר למצוא את הציוד המומלץ שלנו למערכת מיפוי הקרנה מלאה.
+Onboarding.strings::ONBOARDING_TAGLINE	מיפוי הקרנה בכיס שלך.
+Onboarding.strings::CONNECTION_POWER_BODY	לוחצים על כפתור ההפעלה ופותחים את מכסה העדשה, אם יש.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	עיצוב מיפוי ההקרנה הראשון שלך
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	צרו את המופע הראשון שלכם תוך דקות
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	המיפוי הראשון שלי
+Onboarding.strings::CONNECTION_CONNECTING	מתחבר…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	מפו כל דבר, רק עם הטלפון שלכם.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	מחברים את המקרן כדי להציג את מיפוי ההקרנה שלך
+Onboarding.strings::CONNECTION_SKIP_SETUP	דילוג על הגדרת המקרן
+Onboarding.strings::CONNECTION_HELP_POWER	מוודאים שהמקרן דולק
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	אריחים
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	מקרנים ואביזרים\nמומלצים
+Onboarding.strings::CONNECTION_METHOD_TITLE	בחירת שיטת חיבור
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	מתחילים בלי מקרן
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link הופכת את המקרן למסך אלחוטי ויכולה להציג סרטונים מוכנים באופן עצמאי. אפשר להוריד אותה מחנות האפליקציות של המקרן.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	רואים את זה נדלק
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	מעולה! בואו נפעיל את המיפוי החדש שלך.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	הקישו על הוויזואל המודגש כדי להאיר אותו.
+Onboarding.strings::WELCOME_SUBTITLE	מיפוי הקרנה בקלות
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	יש לחבר את יציאת ה-Lightning של ה-%@ לכניסת ה-HDMI במקרן.
+Onboarding.strings::CONNECTION_METHOD_BODY	יש לחבר את המקרן למכשיר הזה כדי ליצור את מיפוי ההקרנה הראשון.
+Onboarding.strings::CONNECTION_DONE_TITLE	הכול מוכן!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	יש לחבר את יציאת ה-USB של ה-%@ לכניסת ה-HDMI במקרן.
+Onboarding.strings::CONNECTION_PLACE_BODY	מניחים אותו על שולחן או חצובה ומכוונים אותו אל מה שרוצים להאיר.
+Onboarding.strings::WELCOME_START_BUTTON	מתחילים
+Onboarding.strings::ONBOARDING_SETUP_TITLE	מכינים את הפרויקט שלך
+Onboarding.strings::CONNECTION_CHECK_NO	לא, לא רואים
+Onboarding.strings::CONNECTION_TV_TITLE	אין מקרן? אין בעיה.
+Onboarding.strings::ONBOARDING_PICK_BODY	אפשר לבחור תבנית כדי להתחיל
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	עדיין לא מצאנו את המקרן
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	מיפוי ההקרנה הושלם!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	פותחים את Live Cast באפליקציה
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	חיבור אלחוטי במקום
+Onboarding.strings::CONNECTION_CHECK_BODY	המקרן אמור להציג עכשיו רשת לבנה עם הלוגו של Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	אם כבר יש לך מקרן, נעזור לחבר אותו בתוך דקה. אם לא, אפשר להתחיל ליצור כבר עכשיו.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	מחברים את הכבל ל-%@
+Onboarding.strings::CONNECTION_HELP_PORT	מנסים יציאת HDMI או כבל אחרים
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	שומרים את המיפוי שלך
+Onboarding.strings::CONNECTION_HELP_RETRY	בדיקה חוזרת
+Onboarding.strings::WELCOME_LEGAL_FORMAT	המשך השימוש מהווה הסכמה למסמכים ״%1$@״ ו״%2$@״
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	כן, גם זה שמסתתר בעומק הארון.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	בחירת סגנון
+Onboarding.strings::CONNECTION_HELP_ADAPTER	אם במתאם יש יציאת טעינה, מחברים אותו לחשמל
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	בלי עיכוב
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	פעם ראשונה? פתיחת מדריך ההגדרה
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	ה-%@ והמקרן צריכים להיות באותה רשת.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	מול החפץ, פחות או יותר במרכז
+Onboarding.strings::CONNECTION_CABLE	חיבור באמצעות כבל
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	בכבל או באופן אלחוטי
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	צריכים כבל?
+Onboarding.strings::CONNECTION_HDMI_INPUT	אם החיבור לא נוצר אוטומטית, יש להעביר את כניסת המקרן ל-HDMI.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	מדליקים את ה-Apple TV או את מקרן ה-AirPlay ובוחרים אותו מהרשימה.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	טוענים את הוויז'ואלים שלך
+Onboarding.strings::CONNECTION_HELP_RECONNECT	מנתקים את הכבל ומחברים אותו שוב
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	בואו נביא את התמונה לקיר
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	במרחק של כ-1–3 מ'
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	אפשר לשנות את זה אחר כך.
+Onboarding.strings::CONNECTION_PLUG_WAITING	ממתינים למקרן…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	הקישו על + כדי לבחור ויזואל.
+Onboarding.strings::CONNECTION_POWER_TITLE	מדליקים את המקרן
+Onboarding.strings::CONNECTION_HDMI_TITLE	בוחרים HDMI במקרן
+Onboarding.strings::CONNECTION_HELP_INPUT	מעבירים את כניסת המקרן (מקור) ל-HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	מחפשים את המקרן…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	קופסה
+Onboarding.strings::CONNECTION_CHECK_TITLE	רואים את זה על הקיר?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	מכווננים את המיפוי
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	המכשיר מחובר, אז בדרך כלל מדובר בהגדרה של המקרן.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	מתחילים במיפוי
+Onboarding.strings::CONNECTION_TV_BODY	הציגו ויזואלים כאן על המסך, וחברו מקרן כשיהיה לכם אחד.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	מחילים את הסגנון שלך
+Onboarding.strings::WELCOME_TITLE_ALT	ברוכים הבאים ל-\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	עוד צעד אחד למיפוי ההקרנה הראשון שלך
+Onboarding.strings::CONNECTION_VIEW_GUIDE	פתיחת מדריך החיבור
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	השתמשו בכל מקרן
+Onboarding.strings::CONNECTION_POWER_CONFIRM	הוא דולק
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	חיבור המקרן שלי
+Onboarding.strings::ONBOARDING_INTRO_TITLE	צרו את המיפוי הראשון שלכם
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	בוחרים תבנית
+Onboarding.strings::CONNECTION_CHECK_YES	כן, רואים
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	אפשר להתחיל ליצור אפקטים חזותיים עכשיו ולחבר מקרן בהמשך.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	המקרן יופיע למטה. מקישים עליו כדי להתחבר.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	הכול מתיישר בצורה מושלמת.
+Onboarding.strings::ONBOARDING_PICK_TITLE	יצירת הפרויקט הראשון שלך
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	כבלים תואמים
+Onboarding.strings::CONNECTION_LINK_APP_BODY	אם היא עוד לא מותקנת, מורידים אותה מחנות האפליקציות של המקרן.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	מפו כל דבר, רק עם ה-iPad שלכם.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	עדיין אין לי מקרן
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	מערבולת
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	נצנוץ
+Parameters.strings::PARAMETERS_BLOOM	הילה מפוזרת
+Parameters.strings::PARAMETERS_CHARGE	מטען
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	סחיפה
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	הילת עומק
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	מספר שכבות
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	הטיית פאות
+Parameters.strings::PARAMETERS_SHATTER	ניפוץ
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	טווח צל
+Parameters.strings::PARAMETERS_VEL_FLOW	זרימת מהירות
+Parameters.strings::PARAMETERS_GROUP_TIME	זמן
+Parameters.strings::PARAMETERS_TRAILS	שובלים
+Parameters.strings::PARAMETERS_TILE_SIZE	גודל אריחים
+Parameters.strings::PARAMETERS_SMOKE	עשן
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	רוחב חוט
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	גוון האריחים
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	ניגודיות קצוות
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	סלסול הלהבה
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	חמימות המנורה
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	רקע שקוף
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	פיזור צבע
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	מספר חוטים
+Parameters.strings::PARAMETERS_NODE_COUNT	מספר צמתים
+Parameters.strings::PARAMETERS_ROTATE_X	סיבוב X
+Parameters.strings::PARAMETERS_SLICES	מקטעים
+Parameters.strings::PARAMETERS_GROUP_RING	טבעת
+Parameters.strings::PARAMETERS_GROUP_FX	אפקטים
+Parameters.strings::PARAMETERS_PALETTE_SPEED	מהירות לוח צבעים
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	ניצוץ העט
+Parameters.strings::PARAMETERS_BRIGHTNESS	בהירות
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	זוהר שוליים
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	חלקות
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	פיצול צבעים
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	רעידת קווים
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	נשימת נקודות
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	צפיפות סימנים
+Parameters.strings::PARAMETERS_CHAOS	כאוס
+Parameters.strings::PARAMETERS_DEPTH_SPEED	מהירות
+Parameters.strings::PARAMETERS_DEPTH_TEAR	קריעה
+Parameters.strings::PARAMETERS_SPREAD	פיזור
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	עובי ברקים
+Parameters.strings::PARAMETERS_VALUE	ערך
+Parameters.strings::PARAMETERS_BORDER_COLOR	צבע מסגרת
+Parameters.strings::PARAMETERS_SWIRL	מערבולת
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	חמימות מתכת
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	מהירות מנהרה
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	עומק מרקם
+Parameters.strings::PARAMETERS_FLICKER	הבהוב
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	החלקת כתמים
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	פיזיקה
+Parameters.strings::PARAMETERS_POST_FX	אפקטים סופיים
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	דיו קומיקס
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	פרלקסת עומק
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	סחיפת האריחים
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	קנה מידה לעורקים
+Parameters.strings::PARAMETERS_TILES	אריחים
+Parameters.strings::PARAMETERS_VIEW_Y	תצוגה Y
+Parameters.strings::PARAMETERS_BOUNCE	קפיצה
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	הפרדת צבעים
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	גובה האור
+Parameters.strings::PARAMETERS_NODES	צמתים
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	ערבוב אזורים
+Parameters.strings::PARAMETERS_PALETTE_FREQ	תדירות לוח צבעים
+Parameters.strings::PARAMETERS_PHASE_B	מופע כחול
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	רוחב אור
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	תנודת כתמים
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	מחזורי צבע
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	זוהר הטפטוף
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	מספר הדים
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	שכבות הצללה
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	זווית אור
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	מרווח הדים
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	גודל האריחים
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	הילה
+Parameters.strings::PARAMETERS_GROUP_PATTERN	דוגמה
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	מספר שכבות
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	שינוי פיקסלים
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	זוהר שיורי
+Parameters.strings::PARAMETERS_OPEN_WIDTH	רוחב הפתח
+Parameters.strings::PARAMETERS_GROUP_BOX	קופסה
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	צבע הלהבה
+Parameters.strings::PARAMETERS_POS_Y	מיקום Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	רוחב סריקה
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	כמות הגשם
+Parameters.strings::PARAMETERS_DETAIL	פירוט
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	היסט גוון
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	חדות וילונות
+Parameters.strings::PARAMETERS_OBLIQUE	אלכסוניות
+Parameters.strings::PARAMETERS_DEPTH_HOLD	תנועת לוחות
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	פיצול RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	סדר המשיכות
+Parameters.strings::PARAMETERS_ROTATE	סיבוב
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	עומק התבליט
+Parameters.strings::PARAMETERS_WARMTH	חמימות
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	טלאים
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	מספר ברקים
+Parameters.strings::PARAMETERS_COLOR	צבע
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	ברק הטיפות
+Parameters.strings::PARAMETERS_SMOOTHNESS	חלקות
+Parameters.strings::PARAMETERS_VIGNETTE	וינייטה
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	תמהיל צינורות
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	גודל נקודות
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	גל ברק
+Parameters.strings::PARAMETERS_DRAW_HUE	גוון ציור
+Parameters.strings::PARAMETERS_WALL_HUE	גוון קיר
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	משיכת הקווים
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	שיטוט
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	אור 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	מהירות זום
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	קצב הבהוב
+Parameters.strings::PARAMETERS_FLOW_SPEED	מהירות זרימה
+Parameters.strings::PARAMETERS_GROUP_COLOR	צבע
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	רוחב פולס
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	אור אדום
+Parameters.strings::PARAMETERS_PHASE	מופע
+Parameters.strings::PARAMETERS_REPETITIONS	חזרות
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	גוון הכוכבים
+Parameters.strings::PARAMETERS_BREATHE	נשימה
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	היסט רישום
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	תגובת שיפוע
+Parameters.strings::PARAMETERS_DEPTH_BEAT	התנגשות
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	מפל
+Parameters.strings::PARAMETERS_HUE_SHIFT	הזזת גוון
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	פיזור עומק
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	רוחב קווי סריקה
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	מרווח טבעות
+Parameters.strings::PARAMETERS_DYE_FLOW	זרימת צבע
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	רוחב קו
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	זוהר הרובה
+Parameters.strings::PARAMETERS_MODE	מצב
+Parameters.strings::PARAMETERS_RING_WIDTH	רוחב טבעת
+Parameters.strings::PARAMETERS_DEPTH	עומק
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	אורך משיכה
+Parameters.strings::PARAMETERS_GROUP_OPENING	פתח
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	ניגודיות ההצללה
+Parameters.strings::PARAMETERS_BRUSH_SIZE	גודל מברשת
+Parameters.strings::PARAMETERS_CENTER_LIGHT	אור במרכז
+Parameters.strings::PARAMETERS_BLOB_RADIUS	רדיוס כתמים
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	רוחב הלייזר
+Parameters.strings::PARAMETERS_DEPTH_CURL	סלסול
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	שובל הסריקה
+Parameters.strings::PARAMETERS_ERUPTION	התפרצות
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	תדירות צבע
+Parameters.strings::PARAMETERS_VEL_TRAILS	שובל מהירות
+Parameters.strings::PARAMETERS_GROUP_OPACITY	אטימות
+Parameters.strings::PARAMETERS_SQUARE	ריבוע
+Parameters.strings::PARAMETERS_DEPTH_GLINT	בוהק
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	רוויית הדגשה
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	עובי העט
+Parameters.strings::PARAMETERS_TEXTURE_WARP	עיוות מרקם
+Parameters.strings::PARAMETERS_ACCENT_HUE	גוון הדגשה
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	טווח הגל
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	ספירלות
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	כמות צבע
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	ברק
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	קווי רקע
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	פסים / וינייטה
+Parameters.strings::PARAMETERS_EXPONENT	מעריך
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	מהירות רטט
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	מהירות מחזור צבעים
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	קנה מידה להשתקפות
+Parameters.strings::PARAMETERS_RINGS	טבעות
+Parameters.strings::PARAMETERS_GROUP_BLOOM	הילה מפוזרת
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	דעיכה
+Parameters.strings::PARAMETERS_LAYER_ALPHA	אלפא שכבה
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	גודל הטיפות
+Parameters.strings::PARAMETERS_NODE_ORBIT	מסלול צמתים
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	חום
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	הגברת הדגשות
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	אור מים
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	רוחב עופרת
+Parameters.strings::PARAMETERS_CORE_BIAS	השפעת המרכז
+Parameters.strings::PARAMETERS_L2_INTENSITY	עוצמת L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	לבן פנינה
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	גובה הפתח
+Parameters.strings::PARAMETERS_SEQUENCE	רצף
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	קנה מידה לתאים
+Parameters.strings::PARAMETERS_PALETTE	לוח צבעים
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	מדרגות צבע
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	מטען עומק
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	רוויה
+Parameters.strings::PARAMETERS_KALEIDO	קליידוסקופ
+Parameters.strings::PARAMETERS_SPEED	מהירות
+Parameters.strings::PARAMETERS_CURVE	עקומה
+Parameters.strings::PARAMETERS_SHAPE_GAIN	הגברת צורה
+Parameters.strings::PARAMETERS_NODE_SIZE	גודל צמתים
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	זוהר שובל
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	ניגודיות
+Parameters.strings::PARAMETERS_GRAVITY	כבידה
+Parameters.strings::PARAMETERS_HORIZONTAL	אופקי
+Parameters.strings::PARAMETERS_ITERATIONS	איטרציות
+Parameters.strings::PARAMETERS_LINE_WIDTH	רוחב קו
+Parameters.strings::PARAMETERS_BREAKUP	פירוק
+Parameters.strings::PARAMETERS_COLOR_BOOST	הגברת צבע
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	מספר סרטים
+Parameters.strings::PARAMETERS_INTENSITY	עוצמה
+Parameters.strings::PARAMETERS_CYCLE_SPEED	מהירות מחזור
+Parameters.strings::PARAMETERS_RAINBOW	קשת
+Parameters.strings::PARAMETERS_PULSE	פעימה
+Parameters.strings::PARAMETERS_GROUP_SHAPE	צורה
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	מבנה
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	אור בד
+Parameters.strings::PARAMETERS_WALL_THICKNESS	עובי קיר
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	נדנוד רוח
+Parameters.strings::PARAMETERS_BANDS	פסים
+Parameters.strings::PARAMETERS_WIDTH	רוחב
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	רעד ביד
+Parameters.strings::PARAMETERS_DEPTH_FLOW	זרימה
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	מסלול סריקה
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	מספר וילונות
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	זמזום
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	גוון הלייזר
+Parameters.strings::PARAMETERS_ROTATE_Y	סיבוב Y
+Parameters.strings::PARAMETERS_PETALS	עלי כותרת
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	פיזור קשת
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	גוון A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	אור רקע
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	תרמי
+Parameters.strings::PARAMETERS_PAN_BASE	הזזת בסיס
+Parameters.strings::PARAMETERS_WARP_AMOUNT	כמות עיוות
+Parameters.strings::PARAMETERS_WAVE_SPEED	מהירות גלים
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	קווי סריקה
+Parameters.strings::PARAMETERS_OVERSCAN	סריקת יתר
+Parameters.strings::PARAMETERS_WARP_SCALE	קנה מידה לעיוות
+Parameters.strings::PARAMETERS_FOV	שדה ראייה
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	עקומת עומק
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	צינורות דולקים
+Parameters.strings::PARAMETERS_INK_TRAILS	שובל דיו
+Parameters.strings::PARAMETERS_ROUGHNESS	חספוס
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	חדות הרכס
+Parameters.strings::PARAMETERS_Z_SPEED	מהירות Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	רוחב אלומה
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	רכות עשן
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	ירוק / סגול
+Parameters.strings::PARAMETERS_SCALE	קנה מידה
+Parameters.strings::PARAMETERS_COLOR_CYCLE	מחזור צבעים
+Parameters.strings::PARAMETERS_GAMMA	גאמה
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	החלקת קליידו
+Parameters.strings::PARAMETERS_GROUP_BORDER	מסגרת
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	גודל הנחיל
+Parameters.strings::PARAMETERS_GROUP_DRAW	ציור
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	אור כחול
+Parameters.strings::PARAMETERS_GROUP_TOUCH	מגע
+Parameters.strings::PARAMETERS_REPEAT	חזרה
+Parameters.strings::PARAMETERS_ROTATE_BASE	סיבוב בסיס
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	עומק קפלים
+Parameters.strings::PARAMETERS_GROUP_LIGHT	אור
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	אור קרום
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	עיוות עומק
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	חומר
+Parameters.strings::PARAMETERS_LIGHT_MODE	מצב בהיר
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	זוהר גחלים
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	מהירות ההחלקה
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	גרעיניות
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	שינוי צורה
+Parameters.strings::PARAMETERS_RADIUS	רדיוס
+Parameters.strings::PARAMETERS_TWIST	פיתול
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	מספר טורים
+Parameters.strings::PARAMETERS_DEPTH_TWIST	פיתול
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	פרץ ניצוצות
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	כורוס
+Parameters.strings::PARAMETERS_WIGGLE	רטט
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	מרווח ההצללה
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	רוחב טבעת
+Parameters.strings::PARAMETERS_HUE_SPEED	מהירות גוון
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	שבירת אור
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	אחיזת הקצוות
+Parameters.strings::PARAMETERS_FILL_OPACITY	אטימות מילוי
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	ברק הלכה
+Parameters.strings::PARAMETERS_AMPLITUDE	משרעת
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	הסטת קריעה
+Parameters.strings::PARAMETERS_THICKNESS	עובי
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	מקור לוח צבעים
+Parameters.strings::PARAMETERS_EMBERS	גחלים
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	נשימה
+Parameters.strings::PARAMETERS_GROUP_LOOK	מראה
+Parameters.strings::PARAMETERS_COLOR_FLOW	זרימת צבע
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	ניגודיות פסים
+Parameters.strings::PARAMETERS_VIEW_X	תצוגה X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	הסתעפויות
+Parameters.strings::PARAMETERS_BACKGROUND	רקע
+Parameters.strings::PARAMETERS_ALPHA	אלפא
+Parameters.strings::PARAMETERS_PIE_FILL	מילוי גזרה
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	זרימת מרקם
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	מרווח נקודות
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	עובי הדיו
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	ניגודיות מרקם
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	גובה אור
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	רצועת גוון
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	צבע הדיו
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	התנגשויות צורות
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	תבליט משטח
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	תדירות רטט
+Parameters.strings::PARAMETERS_GROUP_POST	עיבוד סופי
+Parameters.strings::PARAMETERS_FADE	עמעום
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	אור ירוק
+Parameters.strings::PARAMETERS_MELT	המסה
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	טווח החיבורים
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	החלקת קפלים
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	מספר קפלים
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	עוצמת העדשה
+Parameters.strings::PARAMETERS_LIGHT	אור
+Parameters.strings::PARAMETERS_SHAPE_BIAS	הטיית צורה
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	פיזור הפגיעות
+Parameters.strings::PARAMETERS_SHARPNESS	חדות
+Parameters.strings::PARAMETERS_CORONA	הילה
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	כיפוף עומק
+Parameters.strings::PARAMETERS_BRANCHES	ענפים
+Parameters.strings::PARAMETERS_ROT_Y_BASE	סיבוב בסיס Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	קנה מידה לערפילית
+Parameters.strings::PARAMETERS_STRIPES_VIG	פסים/וינייטה
+Parameters.strings::PARAMETERS_DEPTH_HUE	גוון
+Parameters.strings::PARAMETERS_FLOW	זרימה
+Parameters.strings::PARAMETERS_HUE_AMOUNT	כמות גוון
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	ברק ספקולרי
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	החלה על כל הסרטונים
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	ריצוד
+Parameters.strings::PARAMETERS_MOTION	תנועה
+Parameters.strings::PARAMETERS_SIZE	גודל
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	רוחב סרט
+Parameters.strings::PARAMETERS_LAYERS	שכבות
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	איטרציות לחץ
+Parameters.strings::PARAMETERS_SCALE_GROWTH	גדילת קנה מידה
+Parameters.strings::PARAMETERS_LIQUIFY	הנזלה
+Parameters.strings::PARAMETERS_WARP_SPEED	מהירות עיוות
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	גוון הדיו
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	קנה מידה למרקם
+Parameters.strings::PARAMETERS_GROUP_MOTION	תנועה
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	התפצלות
+Parameters.strings::PARAMETERS_COLOR_DETAIL	פירוט צבע
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	קצב התקלות
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	בהירות
+Parameters.strings::PARAMETERS_DEPTH_DECAY	דעיכת הדים
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	אטימות רקע
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	זוהר הכוכבים
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	העברת אור
+Parameters.strings::PARAMETERS_GROUP_GLOW	זוהר
+Parameters.strings::PARAMETERS_WARP_AMT	כמות עיוות
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	רצים
+Parameters.strings::PARAMETERS_ROT_X_BASE	סיבוב בסיס X
+Parameters.strings::PARAMETERS_STYLE	סגנון
+Parameters.strings::PARAMETERS_PALETTE_VAL	ערך לוח צבעים
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	גובה הלהבה
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	טווח
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	עוצמת הצביעה
+Parameters.strings::PARAMETERS_FOCAL	אורך מוקד
+Parameters.strings::PARAMETERS_ALPHA_SOFT	אלפא רכה
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	צבע הרכס
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	רדיוס תאים
+Parameters.strings::PARAMETERS_SPIN	סחרור
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	נצנוץ
+Parameters.strings::PARAMETERS_CURL	סלסול
+Parameters.strings::PARAMETERS_ORBIT	מסלול
+Parameters.strings::PARAMETERS_COVERAGE	כיסוי
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	מעקב אחר המשיכות
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	פירוט המשיכות
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	קנה מידה פרקטלי
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	מרווח בין שכבות
+Parameters.strings::PARAMETERS_SPARK	ניצוץ
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	מספר קווי מתאר
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	השהיה
+Parameters.strings::PARAMETERS_HUE	גוון
+Parameters.strings::PARAMETERS_DEPTH_GLOW	זוהר
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	הבזק שמיים
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	גוון הרץ
+Parameters.strings::PARAMETERS_FALLOFF	דעיכה
+Parameters.strings::PARAMETERS_GROUP_NOISE	רעש
+Parameters.strings::PARAMETERS_BORDER	מסגרת
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	מספר שורות
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	תגובת עומק
+Parameters.strings::PARAMETERS_TORUS_TUBE	צינור הטורוס
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	זוהר הגחליליות
+Parameters.strings::PARAMETERS_VIEW_Z	תצוגה Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	מצב Perlin
+Parameters.strings::PARAMETERS_SHAPE	צורה
+Parameters.strings::PARAMETERS_TURBULENCE	ערבול
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	זווית הסריקה
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	סדיקה
+Parameters.strings::PARAMETERS_WAVE_DEPTH	עומק גלים
+Parameters.strings::PARAMETERS_BLOB_SPREAD	פיזור כתמים
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	ניגודיות פופ
+Parameters.strings::PARAMETERS_OPEN	פתיחה
+Parameters.strings::PARAMETERS_WAVE	גל
+Parameters.strings::PARAMETERS_CLEAR	ניקוי
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	מנהרה
+Parameters.strings::PARAMETERS_ROUNDNESS	עגלגלות
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	מחזור צבעים
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	קצב הפגיעות
+Parameters.strings::PARAMETERS_ROTATE_SPEED	מהירות סיבוב
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	סיבוב הרשת
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	עוצמת גלים
+Parameters.strings::PARAMETERS_GLOW	זוהר
+Parameters.strings::PARAMETERS_INK	דיו
+Parameters.strings::PARAMETERS_GROUP_BLOB	כתם
+Parameters.strings::PARAMETERS_PALETTE_SAT	רוויית לוח צבעים
+Parameters.strings::PARAMETERS_EMOJI	אמוג׳י
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	צללים מוטלים
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	רוחב הרובה
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	מספר טבעות
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	כיפוף מים
+Parameters.strings::PARAMETERS_PHASE_R	מופע אדום
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	סיבוב
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	קנה מידה לפריזמות
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	סיבוב מרקם
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	מיקוד בקצוות
+Parameters.strings::PARAMETERS_WOBBLE	נדנוד
+Parameters.strings::PARAMETERS_LINES	קווים
+Parameters.strings::PARAMETERS_COMPLEXITY	מורכבות
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	אורך שובל
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	קנה מידה למרקם
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	עוצמת אור
+Parameters.strings::PARAMETERS_FOLD_OFFSET	הזזת קפלים
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	תאורה
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	טמפרטורה
+Parameters.strings::PARAMETERS_ECHO	הד חזותי
+Parameters.strings::PARAMETERS_INK_BRIGHT	בהירות דיו
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	צפיפות קווים
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	אור 1
+Parameters.strings::PARAMETERS_LIGHTNESS	בהירות צבע
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	קנה מידה לזגוגיות
+Parameters.strings::PARAMETERS_TORUS_RADIUS	רדיוס טורוס
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	ססגוניות
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	ערבוב צבע
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	שבירת עומק
+Parameters.strings::PARAMETERS_DARKNESS	כהות
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	מרווח הרשת
+Parameters.strings::PARAMETERS_RATE	קצב
+Parameters.strings::PARAMETERS_BEND	כיפוף
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	תנועת צבע
+Parameters.strings::PARAMETERS_DEPTH_LINGER	השתהות
+Parameters.strings::PARAMETERS_FOLD	קיפול
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	הבהוב
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	בהירות ערפילית
+Parameters.strings::PARAMETERS_GROUP_LIQUID	נוזל
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	מרקם
+Parameters.strings::PARAMETERS_SMOKE_SCALE	קנה מידה לעשן
+Parameters.strings::PARAMETERS_TINT	גיוון
+Parameters.strings::PARAMETERS_FILL_COLOR	צבע מילוי
+Parameters.strings::PARAMETERS_EVOLVE	התפתחות
+Parameters.strings::PARAMETERS_COLOR_SPEED	מהירות צבע
+Parameters.strings::PARAMETERS_L1_INTENSITY	עוצמת L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	הזזת צבע
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	מספר קווי סריקה
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	משוננות
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	אורך פסים
+Parameters.strings::PARAMETERS_FILL_AMOUNT	כמות מילוי
+Parameters.strings::PARAMETERS_ROTATION	סיבוב
+Parameters.strings::PARAMETERS_ZOOM	זום
+Parameters.strings::PARAMETERS_BACK_Z	קיר אחורי Z
+Parameters.strings::PARAMETERS_DROP	נפילה
+Parameters.strings::PARAMETERS_DARK_MODE	מצב כהה
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	תנודת גוון
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	גודל כוכבים
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	עובי הצינור
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	הגברת צבע
+Parameters.strings::PARAMETERS_POS_X	מיקום X
+Parameters.strings::PARAMETERS_BLOB_SIZE	גודל כתמים
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	מילוי רצועות
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	זווית הטפטוף
+Parameters.strings::PARAMETERS_BLOB_COUNT	מספר כתמים
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	פעימת החיבורים
+Parameters.strings::PARAMETERS_TRANSLUCENCY	שקיפות חלקית
+Parameters.strings::PARAMETERS_FREQUENCY	תדירות
+Parameters.strings::PARAMETERS_MORPH	מעבר צורה
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	פרקטל
+Parameters.strings::PARAMETERS_SHINE	זוהר
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	זוהר הראש
+Parameters.strings::PARAMETERS_AMOEBAS	אמבות
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	נקודת התכה
+Parameters.strings::PARAMETERS_DEPTH_FUEL	דלק
+Parameters.strings::PARAMETERS_VERTICAL	אנכי
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	קנה מידה לפאות
+Parameters.strings::PARAMETERS_SATURATION	רוויה
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	טווח עומק
+Parameters.strings::PARAMETERS_GROUP_FILL	מילוי
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	כאוס עמודות
+Parameters.strings::PARAMETERS_FORCE	כוח
+Parameters.strings::PARAMETERS_CELL_SIZE	גודל תאים
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	קנה מידה למים
+Parameters.strings::PARAMETERS_GROUP_FLARE	הבזק
+Parameters.strings::PARAMETERS_MOVE	הזזה
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	צבע הגז
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	אורך הטפטוף
+Parameters.strings::PARAMETERS_GROUP_ROTATION	סיבוב
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	גודל הבלוקים
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	אדוות
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	גלים חוצים
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	צפיפות נקודות
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	מספר זרמים
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	גאומטריה
+Parameters.strings::PARAMETERS_BREATHE_SPEED	קצב נשימה
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	זווית מסלול
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	מספר הכוכבים
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	פקדים
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	אות
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	גוון הגחליליות
+Parameters.strings::PARAMETERS_ANIM_SPEED	מהירות הנפשה
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	זוהר קווי מתאר
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	גוון הצביעה
+Parameters.strings::PARAMETERS_GROUP_VIEW	תצוגה
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	ערבול
+Parameters.strings::PARAMETERS_DRIFT	סחיפה
+Parameters.strings::PARAMETERS_PHASE_G	מופע ירוק
+Parameters.strings::PARAMETERS_WANDER	שיטוט
+Parameters.strings::PARAMETERS_STRANDS	חוטים
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	זוהר קצוות
+Parameters.strings::PARAMETERS_WARP	עיוות
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	בהירות פלט
+Parameters.strings::PARAMETERS_OPACITY	אטימות
+Parameters.strings::PARAMETERS_RIPPLE	אדוות
+Parameters.strings::PARAMETERS_AMBIENT	אור סביבתי
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	פריסה
+Parameters.strings::PARAMETERS_DOT_RADIUS	רדיוס נקודה
+Parameters.strings::PARAMETERS_SPACING	ריווח
+Parameters.strings::PARAMETERS_PIXEL_COUNT	מספר פיקסלים
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	מהירות נגדית
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	פלט
+Parameters.strings::PARAMETERS_GROUP_PLASMA	פלזמה
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	גוון הברק
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	אדים על הזכוכית
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	חיוניות
+Parameters.strings::PARAMETERS_OCTAVES	אוקטבות
+Parameters.strings::PARAMETERS_CONTRAST	ניגודיות
+Parameters.strings::PARAMETERS_DENSITY	צפיפות
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	צפיפות כוכבים
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	איסוף צבע
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	זנב השביט
+Parameters.strings::PARAMETERS_VARIATION	שונות
+Parameters.strings::PARAMETERS_SCROLL	גלילה
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	מסלולים
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	רוחב עורקים
+Parameters.strings::PARAMETERS_DEPTH_POLISH	ליטוש
+Parameters.strings::PARAMETERS_GROUP_RINGS	טבעות
+Parameters.strings::PARAMETERS_TIME_SPEED	מהירות הזמן
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	רוחב סרט
+Parameters.strings::PARAMETERS_GROUP_WARP	עיוות
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	גוון B
+Parameters.strings::PARAMETERS_BAND_PUSH	דחיפת פסים
+Parameters.strings::PARAMETERS_BORDER_OPACITY	אטימות מסגרת
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	קווי אינדקס
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	להחליף את הקיים או לשמור עותק חדש?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	מיזוג הדרגתי לסצנה הבאה
+Play.strings::PLAY_VIDEO_SECTION_TITLE	וידאו
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	לא נמצאו מצלמות. חברו מצלמה והקישו על רענון.
+Play.strings::PLAY_ALL	הכול
+Play.strings::TV_AIRPLAY_PICKER_HELP	בחרו מקרן, טלוויזיה או Apple TV — החיבור אוטומטי. המכשיר לא מופיע? השתמשו בשיקוף מסך במרכז הבקרה.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	פתחו את מרכז הבקרה
+Play.strings::TV_UPLOAD_MISSING_FILE	קובץ ההקלטה חסר.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	עוצמת הזרקה
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	מוריד מ־iCloud במידת הצורך. השאירו את המסך פתוח או הקישו על ביטול.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	קצב נתונים נמוך יותר ומרווח שליחה גדול יותר לניגון יציב.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	תוכן רקע שממוסך לפי צורות: תמונה רציפה אחת על פני כולן.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	אטימות פריימים סמוכים
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	חיבור
+Play.strings::SKETCH_ERASER	מחק
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	לא ניתן להגיע לטלוויזיה. ודאו ששני המכשירים באותה רשת Wi-Fi ושהיישום בטלוויזיה פתוח.
+Play.strings::SKETCH_ALIGN_HELP_BODY	גררו את פינות התמונה עד שהמסגרת הלבנה ביחס 16:9 תתאים להקרנה. צבטו לזום והזיזו את התמונה לדיוק רב יותר.
+Play.strings::TV_WIRELESS_CAST_TITLE	חיבור אלחוטי
+Play.strings::TV_LAZY_LINK_TITLE	חיבור דרך Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — ממתין לאות…
+Play.strings::TV_PAIR_REJECTED_FORMAT	הטלוויזיה דחתה את האימות (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d פ׳
+Play.strings::PLAY_DRAW_EFFECTS	אפקטי ציור
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	בחרו אילו אפקטים יופעלו לפני חיתוך הקלט ואילו אחריו.
+Play.strings::SKETCH_DRAW_IN	ציור בתוך
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	גוון ציור
+Play.strings::FX_NAME_ZOOM	זום
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	זוגי־אי־זוגי
+Play.strings::PLAY_SHADERS	שיידרים
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	עודכן: %@
+Play.strings::PLAY_BANK_HEADING	בנק
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	טלוויזיה
+Play.strings::Add your first effect	הוסיפו אפקט ראשון
+Play.strings::SHADER_PARAM_SPEED	מהירות
+Play.strings::PARAM_MIDI_ALL_CHANNELS	קולט בכל ערוצי ה־MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	בחרו את המכשיר מהרשימה
+Play.strings::TV_NO_PROJECTORS_FOUND	לא נמצאו מקרנים
+Play.strings::PARAM_INFO_SET_BPM	הגדרת BPM
+Play.strings::PLAY_SAVE_CANCEL	ביטול
+Play.strings::PLAY_FX_PRE_CROP	לפני החיתוך
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	אפקטים נערמים מעל התוכן.\nנסו קליידוסקופ או אריחים.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	אפשרו ל-Lazy Lighting גישה לרשת המקומית בהגדרות כדי למצוא את הטלוויזיה.
+Play.strings::PLAY_FULL_SCREEN	מסך מלא
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	שחזור
+Play.strings::PLAY_RECORD_DURATION	משך
+Play.strings::PLAY_PROJECTOR_LATER_HINT	אם תרצו להגדיר את המקרן מאוחר יותר, אפשר לעשות את זה כאן.
+Play.strings::PLAY_RECORD_TITLE	הקלטה
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	ביטול
+Play.strings::PLAY_DRAW	ציור
+Play.strings::PLAY_PREVIEW_EMPTY	הוסיפו תוכן חזותי כדי להתחיל
+Play.strings::PLAY_VISIBILITY	נראות
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	הורידו את היישום Lazy Lighting Link למקרן עם Android TV או Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	מחזיר את הגדרות התוכן, החיתוך והאפקטים לברירות המחדל.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	מציג את שם הפרויקט ליד סמל ההגדרות בסרגל העליון.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	הקצאת MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	הזיזו בקר פיזי כדי לשייך אותו, או הזינו את מספר ה־CC שלו.
+Play.strings::TV_CAST_WIFI_HINT	ודאו ש־Lazy Lighting Link והמכשיר שלכם מחוברים לאותה רשת Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	עוצמת קול
+Play.strings::PLAY_SAVE_SAVE_NEW	שמירה כחדש
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	מחובר לטלוויזיה
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	תאורה אחורית
+Play.strings::SKETCH_REGION_OUTSIDE	מחוץ לצורות
+Play.strings::SHADER_PARAM_DIAGONAL	אלכסון
+Play.strings::PLAY_VIDEO	וידאו
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	לא ניתן לקרוא את תמונת המקור השמורה.
+Play.strings::PARAM_MIDI_LEARN	למידה
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	תכנים חזותיים: %d
+Play.strings::SHADER_PARAM_OVERSCAN	סריקת יתר
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	פלט
+Play.strings::SHADER_PARAM_ENABLED	מופעל
+Play.strings::PARAM_MIDI_MORE_INFO	מידע נוסף
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	לא ניתן להמיר את תמונת המקור לנתונים.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	הוספת פרמטר
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	פתחו את ״Playback״ ביישום Lazy Lighting Link וודאו ששני המכשירים מחוברים לאותה רשת Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	הצגת קו מתאר בחיתוך
+Play.strings::PLAY_VIDEO_APPLY_ALL	החלה על כל הסרטונים
+Play.strings::TV_SCANNER_MANUAL_ENTRY	הזנת כתובת IP
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	בחרו את המקרן
+Play.strings::PLAY_RECORD_START	התחלה
+Play.strings::PLAY_BALL_DROP_CIRCLE	עיגול
+Play.strings::PLAY_SAVE_OVERWRITE	החלפה
+Play.strings::TV_PLAYBACK_AVAILABLE	מוכן לניגון
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	ערכים נמוכים מפחיתים את עומס הרינדור ועשויים למנוע ירידות FPS.
+Play.strings::PARAM_INFO_VALUE_BODY	המחוון מגדיר את ערך הבסיס של הפרמטר. כשמוקצה מקור אפנון, הוא שולט בפרמטר אוטומטית ומחוון הטווח קובע את ערכי ההתחלה והסיום. גררו ידית מעבר לידית השנייה כדי להפוך את התגובה. טווח צר יוצר תנועה עדינה, וטווח רחב תנועה חזקה.
+Play.strings::SHADER_PARAM_CENTER_X	מרכז X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	מברשת תרסיס
+Play.strings::SKETCH_STROKE_SMOOTHING	החלקת קווים
+Play.strings::PLAY_DRAG_TO_DRAW	גררו כדי לצייר
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	רוחב קצה
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	חברו מקרן או צג חיצוני להצגת נתוני פלט בזמן אמת.
+Play.strings::PLAY_MASK_NO_SHAPES	יש להוסיף צורת מיפוי כדי להשתמש במסכה או בחיתוך.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	הוסיפו אפקט ראשון
+Play.strings::PLAY_SAVE_OK	אישור
+Play.strings::SKETCH_BRUSH_SPRAY	תרסיס
+Play.strings::PARAM_PREVIEW_RESIZE	שינוי גודל התצוגה המקדימה
+Play.strings::PLAY_LIQUID_DRAW_SIZE	גודל
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	לא זמין
+Play.strings::PLAY_EDIT_MAPPING	עריכת המיפוי
+Play.strings::TV_MANUAL_ENTRY	ידני
+Play.strings::PLAY_LOAD	טעינה
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	אפקטים
+Play.strings::TV_STOP_WIRELESS_CAST	הפסקת שידור אלחוטי
+Play.strings::SKETCH_UPDATED_JUST_NOW	לפני רגע
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	בחפיפת צורות ממוסכות, זוגי־אי־זוגי חותך את החפיפה; שילוב משאיר אותה מלאה.
+Play.strings::SHADER_PARAM_AMOUNT	עוצמה
+Play.strings::PLAY_VISUAL_UNASSIGNED	לא משויך לצורה
+Play.strings::FX_NAME_FISHEYE	עין הדג
+Play.strings::TV_COULD_NOT_CONNECT	החיבור נכשל
+Play.strings::PLAY_HIDE	הסתרה
+Play.strings::TV_CONNECT_MANUALLY	חיבור ידני
+Play.strings::TV_PLAYBACK_PICKER_TITLE	שליחה לטלוויזיה
+Play.strings::PLAY_VIDEO_PAUSE	השהיה
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	עוצמת זוהר שיורי
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	צמיגות
+Play.strings::PLAY_RESET_VISUAL	איפוס התוכן
+Play.strings::TV_MANUAL_IP_MESSAGE	יש להזין את כתובת ה-IP של הטלוויזיה שמופיעה תחת חיבור ידני.
+Play.strings::PLAY_UNHIDE_VISUAL	הצגת התוכן
+Play.strings::TV_AIRPLAY_BODY	פתחו את מרכז הבקרה, הקישו על שיקוף מסך ובחרו את ה־Apple TV או צג ה־AirPlay. ‏Lazy Lighting מזהה את המסך ושולח אליו את ההקרנה אוטומטית.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	הפריים הנוכחי נשמר בתמונות.
+Play.strings::PLAY_PRESET_DELETE	מחיקת הגדרה שמורה
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	מיפויים שמורים
+Play.strings::PLAY_FIRST_VISUAL_TITLE	הוסיפו את התוכן הראשון\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	המקרן לא תומך ב־%@. קצב הרענון שזוהה: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	ניסיון חוזר
+Play.strings::PLAY_SCENE_TRANSITION	מעבר
+Play.strings::PLAY_VISUAL_COVERED	מוסתר מאחורי תוכן אחר
+Play.strings::PLAY_PERFORMANCE_MODE	ביצועים
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	יש להקיש להוספת תוכן חזותי ראשון
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay עלול לגרום להשהיה ולאיכות נמוכה. השתמשו ב־HDMI כשאפשר.
+Play.strings::PLAY_SCENE_COLOR	צבע הסצנה
+Play.strings::SKETCH_SHOW_WARPED_VIEW	הצגת תצוגה מעוותת
+Play.strings::FX_NAME_KALEIDOSCOPE	קליידוסקופ
+Play.strings::PLAY_SETTINGS_TITLE	הגדרות ניגון
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	מסתיר רק את רשימת התכנים בגלילה בהתאמה או באפקטים.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	הרחיקו את סמן ההפעלה מקצה הקליפ.
+Play.strings::SKETCH_CLOSE_TITLE	לסגור את הסקיצה?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	שמירה
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	מעבד %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	שכבה אחת לאחור
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	נאיר את המקרן בלבן, נפתח את המצלמה, ואז תוכלו ליישר את פינות התמונה לפני ציור פריים אחר פריים.
+Play.strings::SKETCH_DEVICE_PHOTO	תמונה במכשיר
+Play.strings::FX_NAME_VINTAGE	רטרו
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	ייבוא קובץ שמע
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	עוצמת זוהר
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — לא שויך
+Play.strings::PLAY_SCENE_TITLE_FORMAT	סצנה %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	אפשרו גישה לתמונות בהגדרות כדי לשמור את הווידאו שיוצא.
+Play.strings::TV_HAVING_ISSUES	לא מוצאים את המקרן?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	שליחה לטלוויזיה
+Play.strings::PARAM_INFO_FACE_TITLE	מעקב פנים
+Play.strings::PLAY_SCENES_INFO_BODY	סצנה שומרת תמונת מצב מלאה של התכנים: כל שיוך, אפקט והגדרה. צרו סצנה לכל רגע במופע (פתיחה, דרופ, אווירה…) ועברו ביניהן בהקשה במהלך ההופעה; מיפוי ההקרנה נשאר במקומו. השינויים נשמרים תמיד בסצנה הפעילה.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	הזינו את מספר ה־CC של הבקר הפיזי שברצונכם לשייך.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	דעיכת זוהר שיורי
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	הוסיפו לפחות סצנה אחת לפני הייצוא.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	אי אפשר לפצל כאן
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	סידור סצנות לפי מוזיקה
+Play.strings::TV_RECOMMENDED_BADGE	מומלץ
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	ישרו את האזור המוקרן עם המלבן הפנימי. השוליים שסביבו יישמרו.
+Play.strings::SKETCH_BRUSH_SIZE	גודל מברשת
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	הגישה לרשת המקומית כבויה
+Play.strings::PLAY_TRANSITION_DISSOLVE	מיזוג
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	גאמה
+Play.strings::PLAY_INVERSE_MASK	מסכה הפוכה
+Play.strings::TV_PROJECTORS_SECTION	מקרנים זמינים
+Play.strings::PLAY_TIMELINE_MUSIC	מוזיקה
+Play.strings::TV_MANUAL_SCAN_QR	סריקת קוד QR
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	בחירת מצלמה
+Play.strings::PLAY_CUTOUT	חיתוך
+Play.strings::PLAY_HIDE_ON_PAUSE	הסתרה בהשהיה
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	השתקת סרטונים שיובאו
+Play.strings::PLAY_ABOUT_MASKS	על מסכות
+Play.strings::PLAY_FADE	עמעום
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	בחרו משך ואז התחילו להקליט
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	לאפס את התוכן?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	פתיחת מדריך החיבור
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	גוון קצה
+Play.strings::TV_PAIR_INVALID_RESPONSE	הטלוויזיה החזירה תשובת אימות לא תקינה.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	משאיר את הסרגל העליון ורשימת התכנים גלויים בזמן גלילה.
+Play.strings::PLAY_NONE	ניקוי
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	השליחה נכשלה
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	שכבה אחת קדימה
+Play.strings::TV_CAST_REJECTED	הטלוויזיה דחתה את החיבור. נסו שוב.
+Play.strings::PLAY_CROP_UNIFORM	אחיד
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	אפשר לסגור את היישום. התוכן החזותי ימשיך להתנגן בטלוויזיה.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	הזנה ידנית
+Play.strings::PLAY_TUT_TAP_SHAPES	הקישו על צורות כדי להחיל תכנים
+Play.strings::PARAM_INFO_FACE_BODY	שלטו בפרמטר באמצעות תנועות הראש מול המצלמה: X ו־Y עוקבים אחר מיקום הפנים, וסיבוב עוקב אחר ההטיה. הפעילו תחילה מעקב בתפריט תגובה לשמע.
+Play.strings::PLAY_IMPORT_IMAGE	ייבוא תמונה
+Play.strings::TV_CAST_BUFFER_SECTION	מאגר השידור
+Play.strings::PLAY_DELETE	מחיקה
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	לא ניתן לטעון את התמונה
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	אפשרו גישה לתמונות כדי לשמור את הווידאו שיוצא.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	מסתיר את הסרגל העליון ורשימת התכנים בגלילה בהתאמה.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	חדות ברק
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - תכנים: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	הגדרות כלליות
+Play.strings::TV_PLAYBACK_SENDING	שולח אל %@…
+Play.strings::PLAY_REMOTE_VIDEO	וידאו מרוחק
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	שלטו בפרמטר באמצעות כפתור סיבובי או פיידר פיזי. פתחו MIDI, בחרו למידה והזיזו בקר, או הזינו את מספר ה־CC שלו ידנית. שיוכי הפרמטרים קולטים את מספר ה־CC הזה בכל ערוצי MIDI. חברו בקרים בתפריט תגובה לשמע.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	לא ניתן לטעון את התמונה. הצורה הוחזרה לעיגול.
+Play.strings::PLAY_IMPORT_VIDEO	ייבוא וידאו
+Play.strings::PLAY_FULLSCREEN	מסך מלא
+Play.strings::PARAM_INFO_AUDIO_BODY	תנו לתוכן להגיב למוזיקה דרך המיקרופון. בס, אמצע וגבוהים עוקבים אחר תחומי תדר נפרדים: הבס פועם עם תוף הבס, והגבוהים עם ההיי־האט. עוצמת הקול עוקבת אחר העוצמה הכוללת. הקישו על מקור להקצאה, ואז כוונו את הטווח לעוצמת התגובה הרצויה. טיפ: שיוך בס לגודל או לבהירות יוצר פעימה קצבית.
+Play.strings::TV_UPLOAD_UNAVAILABLE	הטלוויזיה שנבחרה כבר לא זמינה.
+Play.strings::PLAY_SEND_TO_BACK	העברה לרקע
+Play.strings::PLAY_VIDEO_PLAY	הפעלה
+Play.strings::PARAM_MIDI_ASSIGN	הקצאה
+Play.strings::PLAY_SOLID_COLOR_MASK	מסכת צבע אחיד
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	נדרשת גישה לתמונות
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	צורות: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	מעבר לשידור חי
+Play.strings::SHADER_PARAM_SLICES	מקטעים
+Play.strings::PARAM_BODY_NUMBER_FORMAT	גוף %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	ערבול
+Play.strings::PLAY_TAP_TO_ADD_FX	יש להקיש להוספת אפקט
+Play.strings::TV_CAST_BUSY	מכשיר אחר כבר משדר לטלוויזיה הזו. עצרו את השידור הזה ונסו שוב.
+Play.strings::SKETCH_REGION_INSIDE	בתוך הצורות
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	לא ניתן להכין את ההעלאה.
+Play.strings::PLAY_MASK_EDUCATION_BODY	מסכה מציגה את התוכן רק בתוך הצורות שנבחרו. חיתוך מסיר את הצורות האלו מהתוכן.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	פריים %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	ערך וטווח
+Play.strings::PLAY_RECORD_CLOSE	סגירה
+Play.strings::SKETCH_FRAME_SAVE_FAILED	לא ניתן לשמור את הפריים הנוכחי.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	מהירות מחזור
+Play.strings::PLAY_LEARN_MORE	מידע נוסף
+Play.strings::PLAY_SAVE_UPDATED_DATE	עודכן 
+Play.strings::PARAM_INFO_HAND_TITLE	מעקב יד
+Play.strings::PLAY_BALL_DROP_GRAVITY	כבידה
+Play.strings::PLAY_REORDER_INPUT	סידור הקלט
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	כבר קיים
+Play.strings::PLAY_SAVE_SAVED	נשמר
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	מוסיף שמע…
+Play.strings::PLAY_VISUAL_HIDDEN	התוכן מוסתר
+Play.strings::SHADER_PARAM_CENTER_Y	מרכז Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	לא ניתן לטעון את התוכן החזותי
+Play.strings::PLAY_EDIT_CROP	עריכת החיתוך
+Play.strings::PLAY_VISUALS_SEE_ALL	הצג הכול
+Play.strings::PLAY_FX_CROP_INFO_TITLE	אפקטים וחיתוך
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	תו %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	קפיצה
+Play.strings::PLAY_FIRST_EFFECT_BODY	אפקטים נערמים מעל התוכן.\nנסו קליידוסקופ או אריחים.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	החזיקו את הטלפון קרוב ככל האפשר לעדשת המקרן.
+Play.strings::PLAY_PLAYBACK_DIRECTION	כיוון
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	מעבר ישיר לסצנה הבאה
+Play.strings::TV_CONNECTING	מתחבר…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	מציג מד FPS קטן בזמן אמת בכותרת ההפעלה.
+Play.strings::PLAY_NEON	ניאון
+Play.strings::SKETCH_CAPTURE_STEP_AIM	כוונו את המקרן למשטח שברצונכם לעקוב אחריו בציור.
+Play.strings::PLAY_ABOUT_EFFECTS	על אפקטים
+Play.strings::PLAY_SAVE_UPDATED	עודכן
+Play.strings::TV_PAIR_PIN_TITLE	הזנת PIN הטלוויזיה
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	סיבוב
+Play.strings::PARAM_INFO_MOD_BODY	LFO מעלים ומורידים את הפרמטר בגל חוזר ללא קלט. LFO מסונכרנים עוקבים אחר ה־BPM הכללי. מעטפות עולות ויורדות פעם אחת בכל הפעלה. יש ארבעה מכל סוג; הגדירו מהירות וצורה בתפריט תגובה לשמע. LFO אחד יכול לשלוט בכמה פרמטרים יחד.
+Play.strings::PLAY_OUTPUT_RESOLUTION	רזולוציה
+Play.strings::TV_AIRPLAY_NOTE	ל־AirPlay יש יותר השהיה מאשר ל־Lazy Lighting Link. להופעות חיות אנו ממליצים על Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	הקישו על שיקוף מסך
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	מאגר בינוני. ברירת מחדל טובה לשידור מקומי.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	עוצמת כתמים
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	בעת גלילה
+Play.strings::SKETCH_ALIGN_HELP_TITLE	התאימו את המסגרת.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	התוכן מוצג רק על הצורות שנבחרו.
+Play.strings::PLAY_PLAYBACK_REPEAT	חזרה
+Play.strings::PLAY_SAVE_FAILED	השמירה נכשלה
+Play.strings::PLAY_SCENE_OPEN	פתיחה
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	מציג בהתאמה את הצורה האחרונה שנבחרה שאינה מלבן.
+Play.strings::SKETCH_REGION_INVERSE	הפוך
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	מאגר קטן. השהיה מזערית, אך דורש Wi-Fi יציב.
+Play.strings::PLAY_DELETE_NAME_FORMAT	למחוק את ״%@״?
+Play.strings::SKETCH_REGION_EVERYWHERE	בכל מקום
+Play.strings::PLAY_PLAYBACK_ONCE	פעם אחת
+Play.strings::TV_READ_CONNECTION_GUIDE	מדריך החיבור
+Play.strings::PARAM_INFO_MOD_TITLE	LFO ומעטפת
+Play.strings::Adjust audio to new scene length	התאמת השמע לאורך הסצנה החדש
+Play.strings::PLAY_INVERTED_LAYER_ORDER	סדר שכבות הפוך
+Play.strings::SKETCH_NAME_PLACEHOLDER	שם הסקיצה
+Play.strings::PLAY_CUTOUT_APPLIED	החיתוך הוחל
+Play.strings::TV_MANUAL_PROJECTOR_NAME	מקרן שנוסף ידנית
+Play.strings::PLAY_FX_POST_CROP	אחרי החיתוך
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	פתיחת הגדרות
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	משתיק סרטונים שמיובאים להפעלה.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	דעיכה לשחור בין סצנות
+Play.strings::PLAY_VIDEO_RESTART	הפעלה מחדש
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	לשחזר את כל ההגדרות השמורות?
+Play.strings::SKETCH_DELETE_MESSAGE	כל הפריימים שלה יימחקו. לא ניתן לבטל פעולה זו.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	אין עדיין עומק. אפשר להוסיף אותו דרך אפשרויות במיפוי.
+Play.strings::SKETCH_SMOOTH_STROKES	החלקה
+Play.strings::PLAY_LOAD_REPLACE_WARNING	פעולה זו תחליף את המיפוי הנוכחי.
+Play.strings::TV_SCANNER_CONNECTING	מתחבר…
+Play.strings::PLAY_SCENES_INFO_TITLE	סצנות
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	אין מיפויים שמורים
+Play.strings::SKETCH_RENAME_TITLE	שינוי שם הסקיצה
+Play.strings::PLAY_REPLACE_VISUAL	החלפת תוכן חזותי
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	הזינו את כתובת ה־IP שמופיעה תחת ״Manual Connection״ ביישום בטלוויזיה.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	שולט ברינדור החי של המקרן. הגדרות גבוהות יותר עשויות לצרוך יותר חשמל.
+Play.strings::TV_CAST_PROFILE_SMOOTH	החלקה
+Play.strings::PLAY_BALL_DROP_RESET	איפוס
+Play.strings::PLAY_LIQUID_DRAW_DRAW	ציור
+Play.strings::PLAY_PRESET_UPDATE	עדכון הגדרה שמורה
+Play.strings::TV_CONNECT_WITH_CABLE	חיבור בכבל במקום
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	מעטפת %1$d
+Play.strings::PARAM_INFO_SET_UP	הגדרת מעקב
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	הזזה
+Play.strings::PLAY_PLAYBACK_LOOP	לולאה
+Play.strings::PLAY_EDITOR_SECTION_TITLE	עורך
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	דעיכה ראשית
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	ללא
+Play.strings::PLAY_VISUAL_COVERED_ACTION	מוסתר מאחורי תוכן אחר — הקישו כדי להעביר קדימה
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	ציור %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	מאוזן
+Play.strings::PLAY_HIDE_VISUAL	הסתרת התוכן
+Play.strings::PLAY_PRESETS_RESTORE_ALL	שחזור כל ההגדרות השמורות
+Play.strings::TV_CAST_SEARCHING_DETAIL	ודאו שבמקרן פתוחה הלשונית ״Live Cast״ ושהוא מחובר לאותה רשת Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	המצלמה לא זמינה
+Play.strings::FX_NAME_BLUR	טשטוש
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	העלאת תמונה
+Play.strings::PLAY_ADD_SHAPES_HINT	הוספת צורות
+Play.strings::PLAY_SAVE_SAVE_MAPPING	שמירת המיפוי
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	שליטה משותפת בניגון, בהפעלה מחדש ובסיבוב.
+Play.strings::SHADER_PARAM_BLUR	טשטוש
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — הזמן הקצוב הסתיים
+Play.strings::TV_PAIR_PIN_MESSAGE	יש להזין את קוד ה-PIN בן ארבע הספרות שמופיע בטלוויזיה.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	"שליחה לטלוויזיה" פועלת דרך Wi-Fi עם היישום Lazy Lighting Link במקרן עם Android TV או Google TV. אפשר גם להקיש על "הורדה", להעתיק את הסרטון לכונן USB ולהפעיל אותו ישירות מהמקרן.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	המקרן הנוכחי
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	מנתח מוזיקה...
+Play.strings::PLAY_TIMELINE_SPLIT	פיצול
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	חינם
+Play.strings::PLAY_VIDEO_MUTE	השתקת שמע
+Play.strings::PARAM_MIDI_CC_PROMPT	הזינו מספר CC בין 0 ל־127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	צלמו, ישרו את התמונה, ואז ציירו מעליה את פריימי האנימציה.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	צורה אחת
+Play.strings::SKETCH_BRUSH_MARKER	טוש
+Play.strings::LIVE_VIDEO_INPUT_TITLE	קלט וידאו חי
+Play.strings::PLAY_SHOW_PROJECT_NAME	הצגת שם הפרויקט
+Play.strings::PLAY_LIQUID_DRAW_LOOK	מראה
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	ניקוי
+Play.strings::SKETCH_DELETE_TITLE	למחוק את הסקיצה?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	וידאו חי
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	בחירת שם
+Play.strings::PLAY_SCENES_TIMELINE_MODE	ציר זמן
+Play.strings::PARAM_INFO_HAND_BODY	שלטו בפרמטר באמצעות היד מול המצלמה: X ו־Y עוקבים אחר מיקום היד, סיבוב אחר הזווית, ומרחק אחר הקרבה. הפעילו תחילה מעקב בתפריט תגובה לשמע.
+Play.strings::PLAY_TIMELINE_FLATTEN	השטחה
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	הסתרת סרגלים בגלילה
+Play.strings::FX_NAME_COLOR_CYCLE	מחזור צבעים
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	החיתוך מתבצע קודם, ואז האפקטים מוחלים רק על החלק החתוך, כך שהאפקט נשאר בתוך החיתוך.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	מהירות זרימה
+Play.strings::PLAY_SCENES_INFO_WATCH	צפייה במדריך
+Play.strings::PLAY_VIDEO_SCOPE	טווח החלה
+Play.strings::TV_PAIR_BUSY	הטלוויזיה עסוקה. חזרו בה למסך ״Home״ או ״Live Cast״ ונסו שוב.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	BPM נוכחי: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	תמונות ממוזערות במפת העזר
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	הסתרת רשימת התכנים
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	נשמר בתמונות
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	התוכן ממלא את המשטח; הצורות שנבחרו נחתכות ממנו ונשארות חשוכות.
+Play.strings::SHADER_PARAM_TILES	מספר אריחים
+Play.strings::PLAY_EXPORT_FINISHING	מסיים את הווידאו…
+Play.strings::TV_OPEN_AIRPLAY	פתיחת AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	לא ניתן ללכוד את הפריים מציר הזמן.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	שכבות חדשות מופיעות משמאל או בראש הרשימות במקום בסופן.
+Play.strings::PLAY_SAVE_SAVE_COPY	שמירת עותק
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	פרמטר אחד
+Play.strings::TV_PLAYBACK_PICKER_SECTION	יישומי טלוויזיה זמינים
+Play.strings::PLAY_PRESET_LETTER_FORMAT	הגדרה שמורה %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	לא ניתן להתחבר לטלוויזיה. השאר את האפליקציה בטלוויזיה פתוחה, חבר את שני המכשירים לאותה רשת Wi-Fi ואפשר ל-Lazy Lighting גישה לרשת המקומית בהגדרות. רשת אורחים או VPN עלולות לחסום את החיבור.
+Play.strings::TV_SCANNER_INSTRUCTION	סרקו את קוד ה־QR בטלוויזיה
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	מברשת עט
+Play.strings::TV_AIRPLAY_TITLE	חיבור דרך AirPlay
+Play.strings::PLAY_ENABLE	הפעלה
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	מברשת סרט
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	שילוב
+Play.strings::PLAY_UNHIDE	ביטול הסתרה
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	שחור־לבן
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	להחליף את השמירה הקיימת ״%@״?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	מברשת טוש
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	מצאו את כפתור שיקוף המסך
+Play.strings::TV_MANUAL_CONNECTION_TITLE	חיבור ידני
+Play.strings::TV_SWITCH_TO_PLAYBACK	מעבר למצב הפעלה
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d ש׳
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	לא ניתן היה להוריד סרטון. בדקו את החיבור.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	לא ניתן ליצור תמונת PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	״%@״ כבר קיים
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	עוצמת ברק
+Play.strings::SKETCH_CAPTURE_INTRO	צלמו את ההקרנה וציירו אנימציה ישירות מעליה.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	התוכן החזותי הבא
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	מוחק את כל ההגדרות השמורות לתוכן הזה וחוזר להגדרה שמורה A.
+Play.strings::PLAY_SHOW_FPS	הצגת FPS
+Play.strings::PLAY_VISUALS	תכנים חזותיים
+Play.strings::SKETCH_PHOTO_POSITION_HELP	צלמו מנקודה קרובה ככל האפשר למקרן.
+Play.strings::PLAY_ADD_FX	הוספת אפקט
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	השמירה נכשלה
+Play.strings::PLAY_BALL_DROP_EMOJI	אמוג׳י
+Play.strings::PLAY_FXS	אפקטים
+Play.strings::SKETCH_BRUSH_GLOW	זוהר
+Play.strings::PLAY_MASK	מסכה
+Play.strings::TV_SEARCHING	מחפש את Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	המרת הסצנות לסרטון
+Play.strings::PLAY_VIDEO_VOLUME	עוצמת קול
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	לא ניתן להתחיל את ייצוא הווידאו.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	עוצמת דחיפה
+Play.strings::SKETCH_PROJECTOR_PHOTO	תמונה במקרן
+Play.strings::PLAY_PLAYBACK_STRAIGHT	קדימה
+Play.strings::SKETCH_ERASER_SIZE	גודל המחק
+Play.strings::PLAY_PERFORMANCE_EMPTY	יש להוסיף תוכן חזותי כדי לשלוט בו
+Play.strings::PLAY_DELETE_FAILED	המחיקה נכשלה
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	התוכן החזותי הקודם
+Play.strings::PLAY_ADD_TO_TIMELINE	הוספה לציר הזמן
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	הכניסו את כל האזור המואר לתוך אזור התמונה.
+Play.strings::PARAM_OUTPUT_RANGE	טווח הפלט
+Play.strings::PLAY_MASK_APPLIED	המסכה הוחלה
+Play.strings::PLAY_FIRST_VISUAL_BODY	התכנים מתנגנים בתוך צורות ההקרנה שמיפיתם. התחילו משיידר, סרטון או תמונה.
+Play.strings::TV_CAST_PROFILE_LIVE	חי
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	המקרן אינו מחובר
+Play.strings::PLAY_REORDER	סידור מחדש
+Play.strings::PLAY_VIDEO_UNMUTE	ביטול השתקה
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	מברשת מילוי
+Play.strings::SKETCH_CLOSE_MESSAGE	היצירה תיסגר ולא תתווסף למופע. הקישו על סיום אם ברצונכם לשמור אותה קודם.
+Play.strings::PLAY_CROP_ASPECT	יחס ממדים
+Play.strings::PLAY_SELECT_INPUT	בחירת תוכן חזותי
+Play.strings::PLAY_PLAYBACK_PING_PONG	הלוך ושוב
+Play.strings::FX_NAME_TILE	אריחים
+Play.strings::PLAY_SAVE_NEXT	הבא
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	מחזור גוון
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	פרמטרים: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	הטלוויזיה דחתה את ההעלאה (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	התוכן החזותי הנוכחי ממשיך להתנגן. נסו לבחור שוב את התוכן הבא.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	ייצוא פשוט
+Play.strings::SKETCH_DRAFT_SAVED	הטיוטה נשמרה
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	אין הרשאה לתמונות: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	לא ניתן לטעון את התמונה. התמונה הקודמת נשמרה.
+Play.strings::PLAY_FILL	רקע
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	פיזור
+Play.strings::TV_UPLOAD_NO_RESPONSE	הטלוויזיה לא הגיבה.
+Play.strings::SKETCH_BRUSH_PEN	עט
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	תוכן חזותי אחד
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	ייצוא הווידאו נכשל.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	רזולוציית המקרן שזוהתה היא %@, לכן פלט %@ אינו זמין.
+Play.strings::PLAY_LOAD_NAME_FORMAT	לטעון את ״%@״?
+Play.strings::PARAM_INFO_AUDIO_TITLE	תגובה לצליל
+Play.strings::PLAY_SEND_TO_FRONT	העברה לחזית
+Play.strings::TV_PLAYBACK_SENT	נשלח לטלוויזיה
+Play.strings::PLAY_VIDEO_ROTATE	סיבוב ב־90°
+Play.strings::PLAY_TROUBLESHOOT	פתרון בעיות
+Play.strings::PLAY_BALL_DROP_IMAGE	תמונה
+Play.strings::SKETCH_ANIMATION_STYLE	סגנון האנימציה
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	במסכה עם צורה חופפת, התוכן מוצג רק באזור החפיפה.
+Play.strings::PLAY_VIDEO_AUDIO	שמע
+Play.strings::SKETCH_ANIMATIONS_BODY	צרו אנימציות פריים אחר פריים והקרינו אותן בלולאה. השתמשו בצורות כדי לצייר בתוך צורות ההקרנה שמיפיתם או מחוץ להן.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	האפקטים מוחלים קודם על כל הוויז׳ואל, ואז החיתוך גוזר את החלק שלך, כך שהאפקט עלול להיחתך בקצוות החיתוך.
+Play.strings::PLAY_PROJECTOR_CONNECTED	המקרן מחובר
+Play.strings::PLAY_TIMELINE	ציר זמן
+Play.strings::SKETCH_ALIGN	יישור
+Play.strings::PLAY_VIDEO_PLAYBACK	ניגון
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	החליקו מטה מהפינה השמאלית העליונה
+Play.strings::TV_MANUAL_ENTER_CODE	הזנת כתובת IP
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	מוכן לעיבוד %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	לא נמצאו ויז'ואלים
+Play.strings::PLAY_SCENES_TITLE	סצנות
+Play.strings::PLAY_EXPORT_TRY_AGAIN	נסו שוב ממסך הייצוא.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	הקצאה אוטומטית של תכנים חדשים
+Play.strings::About Effects	על אפקטים
+Play.strings::PARAM_ASSIGNED_BADGE	הוקצה
+Play.strings::PLAY_LIQUID_DRAW_SIM	הדמיה
+Play.strings::PLAY_ADD_SCENE	הוספת סצנה
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	מברשת זוהר
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f ש׳
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	חיפוש ויז'ואלים
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	הרחיקו את סמן ההפעלה מקצה המקטע.
+Play.strings::PLAY_TUT_SCENES_HERE	פתחו את הסצנות שלכם כאן
+Play.strings::FX_NAME_INVERT	היפוך צבעים
+Play.strings::PLAY_MASK_INFO_TITLE	מסכות וחיתוכים
+Play.strings::PLAY_SEND_FORWARD	שכבה אחת קדימה
+Play.strings::SKETCH_ANIMATIONS_TITLE	אנימציות מצוירות
+Play.strings::SKETCH_ERROR_TITLE	שגיאת סקיצה
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ מוכן
+Play.strings::PLAY_BALL_DROP_SPACE	חלל
+Play.strings::PLAY_INPUT_CROP_LOCATION	מיקום חיתוך הקלט
+Play.strings::SKETCH_BRUSH_RIBBON	סרט
+Play.strings::TV_LAZY_LINK_BODY	פתחו את היישום Lazy Lighting TV במקרן או בטלוויזיה, ואז בחרו אותו ברשימה למטה. שני המכשירים צריכים להיות באותה רשת Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	יותר מדי ניסיונות שיוך. המתינו רגע ונסו שוב.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	אפשר לפתוח אותה שוב ממסך מצלמת הסקיצות; היא תתחיל בשלב היישור.
+Play.strings::PLAY_EXPORT_TIMELINE	ייצוא ציר הזמן
+Play.strings::TV_LAZY_LINK_SUBTITLE	הורידו את היישום למקרן עם Android TV או Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	שכבה אחת לאחור
+Settings.strings::SETTINGS_REMOTE_VIDEO	שימוש כמקור וידאו מרוחק
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	המטמון נוקה
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	הודעה
+Settings.strings::SETTINGS_GUIDE	מדריך
+Settings.strings::DOWNLOAD_VISUALS_ALL	הורדת הכול
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	הגדלים הם הערכה של גודל קובצי הווידאו. לולאות שהורדו נשארות זמינות כל עוד האפליקציה פתוחה; מערכת iOS עשויה לפנות אותן בהמשך כשאין מספיק מקום אחסון.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	תכנים חזותיים: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	ההורדה הופסקה. תכנים שהורדו במלואם מוכנים לשימוש.
+Settings.strings::SETTINGS_FAQ	שאלות נפוצות
+Settings.strings::SETTINGS_VERSION_FORMAT	גרסה %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	בהיר
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	נדרשת הורדה
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	שליחת משוב
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	המינוי ל-Lazy Lighting Pro פעיל
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	הסרטונים האלה יורדו שוב בשימוש הבא.
+Settings.strings::DOWNLOAD_VISUALS	הורדת תכנים חזותיים
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	המינוי ל-Lazy Lighting Pro פעיל
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	מטמון סרטונים
+Settings.strings::SETTINGS_CONTACT_US	יצירת קשר
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	להורדה: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	שפת האפליקציה
+Settings.strings::SETTINGS_APPEARANCE	מראה
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	תכנים שלא הורדו: %d. הקישו על קטגוריה כדי לנסות שוב.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	מוריד תכנים חזותיים…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	כל התכנים החזותיים שנבחרו הורדו.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	ההורדה הושלמה
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	תכני שיידר, ציור ועומק כבר כלולים. הורידו לולאות וידאו לפי קטגוריה או את כולן יחד.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	אימייל (לא חובה)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	שחזור רכישות
+Settings.strings::SETTINGS_TITLE	הגדרות
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	לולאות VJ שהורדו יימחקו. פרויקטים שמורים וסרטונים שיובאו לא יושפעו.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	למחוק סרטונים שהורדו?
+Settings.strings::SETTINGS_APPEARANCE_DARK	כהה
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	מתבצע חישוב…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	מעדיפים לשלם מדי חודש?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	האפקט החזותי הזה דורש Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	חינם ל-7 ימים
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7 ימים בחינם. לא נגבה דבר עד סוף תקופת הניסיון.
+Subscription.strings::SPECIAL_OFFER_TITLE	פתחו 30 ימים של Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	בעוד 7 ימים
+Subscription.strings::SUBSCRIPTION_FEATURE_2	פתיחת כל האפקטים החזותיים
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	להתחיל שבוע בחינם
+Subscription.strings::SETUP_OFFER_START	להתחיל 30 ימים בחינם
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	הסרת סימן מים
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	אחר כך %@ בשנה. ניתן לבטל בכל עת.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	בעוד 5 ימים
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	תקופת הניסיון תסתיים בעוד יומיים.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	המשך
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	בלי סימן מים · פרויקטים ללא הגבלה · כל האפקטים החזותיים
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	להקיש כדי להירשם
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	רכישה חד-פעמית
+Subscription.strings::SUBSCRIPTION_YEAR	שנה
+Subscription.strings::SPECIAL_OFFER_CTA	להתחיל 30 ימים בחינם
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	או קבלו את Lazy Lighting Pro ב-%@. ניתן לבטל בכל עת.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	ייצוא וידאו דורש Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	ניסיון בחינם
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	תחויבו ב-%@ מדי שנה עד לביטול.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	חיוב חודשי, ניתן לבטל בכל עת
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	להירשם עכשיו
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	7 ימים בחינם, ואז %1$@ (%2$@ לחודש)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 ימים בחינם
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	7 ימים בחינם, ואז %@ לחודש
+Subscription.strings::SURVEY_REVIEW_01	האפליקציה הזאת עובדת מעולה. האפקטים הופכים כל משטח מיד למגרש משחקים לדמיון.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	תגובה לשמע
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	גישה לכל האפליקציה, שמירת פרויקטים והסרת סימן המים
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	צורות חכמות דורשות Pro
+Subscription.strings::SURVEY_REVIEW_02	האפליקציה כיפית וקלה להבנה, במיוחד למי שרק מתחילים עם מיפוי הקרנה. מומלצת בחום!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	הסירו את סימן המים, שמרו פרויקטים וקבלו את כל תכונות Pro.
+Subscription.strings::SETUP_OFFER_BODY	התחילו עם 30 ימים בחינם וקבלו אפקטים חזותיים מתקדמים, כלי Pro ומפגשי יצירה ללא הגבלה.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	פותח גישה לכל האפליקציה
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	הכי משתלם
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	תמונות שקופות דורשות Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	תגובה לשמע דורשת Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	כל הוויזואלים, מיפויים מותאמים, שמירה וייצוא. בלי סימן מים.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	ניסיון ל-7 ימים
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	רכישה
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	פתיחת גישה לכל החיים
+Subscription.strings::SURVEY_REVIEW_03	האפליקציה משמשת אותי לעיצוב קישוטי אור בסלון לחגים. היא כיפית וקלה להגדרה. הילדים שלי ואני נהנים מאוד!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	הצגת מסלולים
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	הרשמה למינוי
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	שמירת הפרויקט
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	חינם
+Subscription.strings::SUBSCRIPTION_FEATURE_3	יצירת מיפויים מותאמים
+Subscription.strings::SPECIAL_OFFER_DECLINE	לא, תודה
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	בתום 7 ימי הניסיון בחינם, יתבצע חיוב חודשי של %@ אלא אם המינוי יבוטל.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	מצלמה חיה דורשת Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	הסרת סימן המים דורשת Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	שדרוג ל-Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	התבנית הזו היא תכונת Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	נסו בחינם
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	הפכו כל משטח למופע
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	לנסות ב-%@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	גררו כל פינה אל הקובייה · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	כל תכונות Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	בתום 7 ימי הניסיון בחינם, יתבצע חיוב שנתי של %@ אלא אם המינוי יבוטל.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@ לשנה
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	שמירת מיפויים
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	פתיחת Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	חיסכון של %lld%%
+Subscription.strings::SURVEY_REVIEW_04	אם אתם DJ או פשוט רוצים ליהנות ולהתנסות עם מקרן ו-iPad בבית, זו האפליקציה שחיפשתם!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@ לחודש
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	בחירה במנוי חודשי
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	יצירת מיפויים
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	חד-פעמי
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 ימים בחינם
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	מפו את הקובייה כדי לפתוח את ההצעה המיוחדת שלכם
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	תשלום חד-פעמי של %@ וגישה לתמיד.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	אפנון דורש Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	נשלח תזכורת לפני שתקופת הניסיון תסתיים.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	חיסכון של 48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	ניתן לבטל בכל עת לפני סוף תקופת הניסיון
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	ייבוא תמונות דורש Pro
+Subscription.strings::SURVEY_REVIEW_05	חיפשתי דרך קלה למיפוי הקרנה. האפשרות לעבוד מה-iPad ולהעביר למקרן דרך AirPlay פשוט מדהימה!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	7 הימים הראשונים בחינם
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	הצטרפו ל-Lazy Lighting Pro היום
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	העלאת סרטונים ותמונות
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	לא, תודה
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	אפשר לבטל בכל עת.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	פלט למקרן
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	התחלת תקופת הניסיון בחינם
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	פתיחת Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	אפקטים חזותיים מובנים
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	7 הימים הראשונים בחינם, ואחר כך %@. ניתן לבטל בכל עת.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	הסרת סימני מים
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	נהדר שאפשר ליצור אפקטים מרשימים גם בדרכים עם המקרן הנייד וה-iPad שלי!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	שבועי
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	אפשר לבטל בכל עת דרך הגדרות ה-App Store.
+Subscription.strings::SUBSCRIPTION_GO_PRO	מעבר ל-Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	כ־%@ לחודש
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	שנתי
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	קלט וידאו חי דורש Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	רקע למיפוי דורש Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	תכונות Pro שנבחרו בשבילכם
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	צורות מתמונות דורשות Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	האפקט הזה דורש Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	שמרו וטענו פרויקטים עם Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	תחויבו ב-%@ מדי חודש עד לביטול.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	יתבצע חיוב. ניתן לבטל בכל עת לפני כן.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	ממופה!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	שמירה וייצוא
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	בחירת מסלול
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	ייצוא פרויקט
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	קלט וידאו חי
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	פרויקטים ללא הגבלה דורשים Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	ייבוא וידאו דורש Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	התחלת ניסיון בחינם
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	אפשר להשתמש בתבנית הזו עם גישה מלאה לאפליקציה
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	הצגת כל המסלולים
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	אחר כך %@ בחודש. ניתן לבטל בכל עת.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	לכל החיים
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	אחר כך %@ בחודש. ניתן לבטל בכל עת.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	נזכיר לכם יומיים לפני שתקופת הניסיון מסתיימת
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	להתחיל שבוע בחינם
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	הצעה חד-פעמית
+Subscription.strings::SUBSCRIPTION_LETS_GO	מתחילים
+Subscription.strings::SETUP_OFFER_SKIP	דילוג על ההצעה
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	הסרת סימן מים
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	חודשי
+Subscription.strings::SUBSCRIPTION_MONTH	חודש
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	חיוב שנתי, רק %@ לחודש
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	היום
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	הפכו כל משטח לקנבס יצירתי.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	הדרכות
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	רמת ביניים
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	הוא מוצג בהקרנה ממש עכשיו.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	ניסיתי קצת. יש לי רק ידע בסיסי.
+Survey.strings::SURVEY_TARGET_HOUSE	החזית של הבית שלי
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	אפשר להתחיל ליצור מיד.
+Survey.strings::SURVEY_WISH_LOOKING	רק מסתכלים בינתיים
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	הוסיפו מקרן מתי שתהיו מוכנים
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	ייצוא וידאו
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	רקע למיפוי
+Survey.strings::SURVEY_BEFORE_LABEL	לפני
+Survey.strings::SURVEY_TIME_TITLE	רוב האנשים יוצרים את מיפוי ההקרנה הראשון שלהם בפחות מ-3 דקות
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	אני רק רוצה לנסות
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	פרויקטים מוכנים
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	הצטרפו ליותר מ-%@ אנשים שמשתמשים ב-Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	שמרו כמה פרויקטים שתרצו
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	אפשר לדלג על השלב הזה
+Survey.strings::SURVEY_WISH_MUSIC	אפקטים חזותיים מסונכרנים למוזיקה
+Survey.strings::SURVEY_TASTE_NEON	אורות ניאון
+Survey.strings::SURVEY_FAVORITES_TITLE	בחרו את המיפויים שאהבתם
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	הקרינו שידור חי ממצלמה
+Survey.strings::SURVEY_TASTE_OPTICAL	אשליה בשחור-לבן
+Survey.strings::SURVEY_WISH_PROJECTS	כמה פרויקטים
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	זו הפעם הראשונה שלי במיפוי הקרנה.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	חפצים בבית
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	עוד לא החלטתי
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	הקליטו את המופע שלכם כווידאו לשיתוף
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	הקרנות בחוץ
+Survey.strings::SURVEY_GENDER_MALE	גבר
+Survey.strings::SURVEY_WISH_NO_WATERMARK	בלי סימן מים
+Survey.strings::SURVEY_USE_CASE_HOME	עיצוב הבית וקישוטי חגים
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	קוד הפניה
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	כן, אני רואה אותו
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	התחילו מעיצובים לבתים, למתנות ועוד
+Survey.strings::SURVEY_PROJECTOR_TITLE	יש לך מקרן?
+Survey.strings::SURVEY_TIME_BODY	לא צריך ניסיון.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	לא רואים את זה בהקרנה?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	מומחים
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	כל התכנים החזותיים המונפשים ולופים של וידאו
+Survey.strings::SURVEY_WISH_HOLIDAY	אפקטים חזותיים בנושא חגים
+Survey.strings::SURVEY_PICKS_BODY	כלי Pro שמתאימים לדרך שבה תרצו להשתמש ב־Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	לא נורא אם לא — אפשר להתחיל ישירות ב-iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	הציגו אותו בטלוויזיה עם AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	זה בסדר! אפשר להגדיר את זה אחר כך.
+Survey.strings::SURVEY_TARGET_WALL	קיר או חדר
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	גררו את הפינות של צורה כדי להתאים אותה לכל חפץ
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	מצלמה חיה
+Survey.strings::SURVEY_CORNER_CANT_SEE	אני לא רואה את זה בהקרנה
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	הסתכלו במכשיר כדי להמשיך
+Survey.strings::SURVEY_CONTENT_COMMUNITY	קהילה
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	איזה תוכן מעניין אותך?
+Survey.strings::SURVEY_REFERRAL_TITLE	איך שמעת עלינו?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	ללא ניסיון
+Survey.strings::SURVEY_REFERRAL_OTHER	אחר
+Survey.strings::SURVEY_PICKS_TITLE	נבחרו בשבילך
+Survey.strings::SURVEY_WISHES_TITLE	מעולה!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	הוסיפו זוהר, צבע ותנועה לכל תוכן חזותי
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	חברים או משפחה
+Survey.strings::SURVEY_PICKS_BASED_ON	עבור:
+Survey.strings::SURVEY_GENDER_TITLE	מה המגדר שלך?
+Survey.strings::SURVEY_TARGET_OBJECT	חפץ, כמו קופסה או פסל
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	בלי סימן מים
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	מתחילים
+Survey.strings::SURVEY_TASTE_ORGANIC	רך ואורגני
+Survey.strings::SURVEY_PHONE_BODY	הכול עובד קודם על המסך הזה.
+Survey.strings::SURVEY_CONTENT_GEAR	המלצות לציוד
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	חברו מקרן מתי שתהיו מוכנים
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	נעזור לכם לחבר אותו בתוך דקה
+Survey.strings::SURVEY_CORNER_DONE	מושלם! זה מיפוי הקרנה.
+Survey.strings::SURVEY_TASTE_PATTERN	צורות צבעוניות
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	אין בעיה!
+Survey.strings::SURVEY_ANALYZING_TITLE	מתאימים את החוויה בשבילכם
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	כן, אפילו זה שקבור בעומק הארון.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	פרויקטים ללא הגבלה
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	שליחה
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	אישה
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	תכנים חזותיים שפועמים ונעים לצלילי המוזיקה שלכם
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	שליטה ב־MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	תגובה לשמע
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	הפכו כל חלל למופע אורות עם Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	מה הגיל שלך?
+Survey.strings::SURVEY_CORNER_BODY	הסתכלו על ההקרנה תוך כדי גרירה.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	צפו בכל האפקטים החזותיים וצרו מיפויים מלאים רק עם הטלפון
+Survey.strings::SURVEY_FEATURES_TITLE	הפכו כל דבר למופע אורות
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	דירוג %@ ב-App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	שידורים חיים ברשתות חברתיות
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	כבר יש לי ניסיון מקצועי במיפוי הקרנה.
+Survey.strings::SURVEY_PROJECTOR_NO	עדיין לא
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	זה יעזור לנו לפתח תכונות לעדכונים הבאים.
+Survey.strings::SURVEY_USE_CASE_PARTY	יש לי מסיבה
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	על מה תרצו להקרין?
+Survey.strings::SURVEY_VISUALS_BODY	משהו לכל קיר, חפץ ועונה.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	מה הניסיון שלך במיפוי הקרנה?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	צפו בכל האפקטים החזותיים וצרו מיפויים מלאים רק עם ה-iPad
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	מלאו אותה באנימציות, בסרטונים או בתמונות משלכם
+Survey.strings::SURVEY_TASTE_PICK_TITLE	איזה תוכן חזותי הכי מוצא חן בעיניכם?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	מופעי VJ מוזיקליים
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	צורות חכמות
+Survey.strings::SURVEY_AGE_UNDER_18	מתחת ל-18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	מנתחים את התשובות שלכם
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	לא, אני לא רואה אותו
+Survey.strings::SURVEY_TARGET_TITLE	מה הייתם מאירים קודם?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	התחילו ליצור בטלפון כבר עכשיו
+Survey.strings::SURVEY_VISUALS_TITLE	בחרו מתוך יותר מ-100 תכנים חזותיים, או צרו משלכם
+Survey.strings::SURVEY_PHONE_TITLE	עדיין אין מקרן? התחילו בטלפון
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting מקרינה אור על חפצים אמיתיים, מקופסת מתנה ועד הבית כולו.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	התחילו ליצור וחברו את המקרן בהמשך
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	כבר השלמתי פרויקטים, אבל יש לי עוד מה ללמוד.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	אפשר להשתמש בכל מקרן
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	מתאימים את האפקטים לחלל שלכם
+Survey.strings::SURVEY_GENDER_OTHER	אחר
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	עצבו את המיפוי וצפו בתצוגה מקדימה כאן
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	הזינו קוד הפניה\n(אופציונלי)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	כל האפקטים
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	רואים את הלוגו של Lazy Lighting בהקרנה?
+Survey.strings::SURVEY_WISHES_BODY	באילו תכונות תרצו להשתמש?
+Survey.strings::SURVEY_CORNER_TITLE	גררו את הפינה כדי למלא את ההקרנה
+Survey.strings::SURVEY_AFTER_LABEL	אחרי
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	שימוש בתמונות ובסרטונים שלי
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	תמונה נקייה במקרן
+Survey.strings::SURVEY_FAVORITES_BODY	זה יעזור לנו להתאים את החוויה בשבילכם.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	שלטו במופע בזמן אמת מבקר MIDI
+Survey.strings::SURVEY_PROJECTOR_YES	כן, יש לי
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	תנו לה לזוז לקצב המוזיקה שלכם
+Survey.strings::SURVEY_CONTENT_TEMPLATES	תבניות מוכנות
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	כל התכנים החזותיים
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	בוחרים רעיונות בשבילכם
+Survey.strings::SURVEY_PROJECTOR_BODY	לא נורא אם לא — אפשר להתחיל ישירות בטלפון.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	תכננו את המיפוי על גבי תמונה של המרחב שלכם
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	מיצבים מקצועיים
+Survey.strings::SURVEY_USE_CASE_SHOWS	מופעים, אירועים ומיצבים
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	צלמו תמונה וגזרו את החפץ כצורה
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	מחולל
+UI.strings::General	כללי
+UI.strings::Static	סטטי
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	הצללה מוצלבת
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	מחפש אובייקטים…
+UI.strings::Listening for MIDI	ממתין ל־MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	פסיפס מנופץ
+UI.strings::Fill Color	צבע מילוי
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	זכוכית פריזמה
+UI.strings::Color Drift	סחיפת צבע
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	סריקה ספקטרלית מאירה קווי מתאר חדים של העומק.
+UI.strings::Settings	הגדרות
+UI.strings::Smooth Squiggle Contours	קווי מתאר גליים וחלקים
+UI.strings::Neon Grid	רשת ניאון
+UI.strings::Time to fall back to zero.	הזמן לחזור לאפס.
+UI.strings::Reveal	חשיפה
+UI.strings::Abstract Crystal Soup	תערובת גבישים מופשטת
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	בחירת שיידר
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	אפשר לשנות זאת מאוחר יותר.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	מריץ את הצורה המלאה בכל הפעלה, גם אם הפעימה קצרה מאוד.
+UI.strings::Done	סיום
+UI.strings::Accent Color	צבע הדגשה
+UI.strings::Abstract Liquid Wire	חוט נוזלי מופשט
+UI.strings::Fill	מילוי
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	מחיקה
+UI.strings::Adjust bands until the meter follows the music	כוונו את תחומי התדר עד שהמד יעקוב אחר המוזיקה
+UI.strings::Next	הבא
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	פולס שכבות זכוכית
+UI.strings::Timing	תזמון
+UI.strings::Audio reactive	תגובה לשמע
+UI.strings::UI_UNDO	ביטול פעולה
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	סריקת גוונים
+UI.strings::Border and Pin Color	צבע המסגרת והנקודות
+UI.strings::Corner	פינה
+UI.strings::Soft Blob	גוש רך
+UI.strings::Gift Ribbon	סרט מתנה
+UI.strings::Line Drop	קווים נופלים
+UI.strings::DEPTH_CUTOUT_TITLE	בדיקת החיתוך
+UI.strings::Pom Bow	קשת פונפון
+UI.strings::Sketch	ציור
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	ברקים מפוצלים מתפצפצים לאורך קווי המתאר.
+UI.strings::DEPTH_FINISHING	מכין את הצורה…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	מריץ צורה על הפרמטר הזה בכל הפעלה — מפעימה במוזיקה או מתו MIDI.
+UI.strings::Draw frame-by-frame animations for your projection.	ציירו הנפשות פריים אחר פריים להקרנה.
+UI.strings::Center	מרכז
+UI.strings::Signal Square Tunnel	מנהרת אותות מרובעת
+UI.strings::Fader (pitch bend)	פיידר (כיפוף צליל)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	זרמים זוהרים זורמים לאורך המדרונות של משטח העומק.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	אלומה מסתובבת חושפת טבעות טווח והדים שמעוצבים לפי העומק.
+UI.strings::Play music in the room	השמיעו מוזיקה בחדר
+UI.strings::Gift Bow	קשת מתנה
+UI.strings::Adjustment	התאמה
+UI.strings::Last Control	הפקד האחרון
+UI.strings::Looking for 4 tags	חיפוש 4 סמנים
+UI.strings::Show visuals in mapping	הצגת תוכן חזותי במיפוי
+UI.strings::Autosave and Return Home	שמירה אוטומטית וחזרה למסך הבית
+UI.strings::Telephoto	מצלמת טלפוטו
+UI.strings::BuiltInUltraWideCamera	מצלמה אולטרה רחבה
+UI.strings::Prismatic Reef	שונית מנסרות
+UI.strings::Hand Control	שליטה בידיים
+UI.strings::Assign to Buttons	הקצאה ללחצנים
+UI.strings::Amoeba Walk	אמבה בתנועה
+UI.strings::Gain	הגבר
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	אין עדיין תוכן חזותי
+UI.strings::ENV	מעטפת
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	ויטראז׳
+UI.strings::DEPTH_RETAKE	צילום מחדש
+UI.strings::Wired MIDI	MIDI קווי
+UI.strings::4 tags locked	4 סמנים ננעלו
+UI.strings::Save Draft	שמירת טיוטה
+UI.strings::Color Spread	פיזור צבעים
+UI.strings::Terms of Use	תנאי שימוש
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	סריקות נגדיות מתנגשות על פני קווי המתאר של העומק.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	קבוצות כוכבים
+UI.strings::Primary Color	צבע ראשי
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	גשם דיגיטלי
+UI.strings::Eyes	עיניים
+UI.strings::Grid Sections	חלוקת הרשת
+UI.strings::Blob Jello	גוש ג'לי
+UI.strings::Pixel Kaleido Burst	פרץ קליידוסקופ פיקסלים
+UI.strings::Preparing camera	מכין מצלמה
+UI.strings::Remove	הסרה
+UI.strings::This resets the colors and pattern on this page to their defaults.	הצבעים והדוגמה בעמוד הזה יחזרו לברירות המחדל.
+UI.strings::Unassigned	לא הוקצה
+UI.strings::Camera	מצלמה
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	פולס הד
+UI.strings::UI_REDO	ביצוע שוב
+UI.strings::Neon Ember	גחלי ניאון
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	תנו לתאורה לעקוב אחר שמע חי, מיקרופון, כניסת שמע או פלט המערכת.
+UI.strings::Full	מלא
+UI.strings::Restore to Defaults	שחזור ברירות מחדל
+UI.strings::Simplex	סימפלקס
+UI.strings::Edit	עריכה
+UI.strings::0.5x Ultra Wide	אולטרה רחבה 0.5×
+UI.strings::PHOTO_SHAPE_UNDO	ביטול
+UI.strings::Color	צבע
+UI.strings::Skip	דילוג
+UI.strings::1x Wide	רחבה 1×
+UI.strings::Oil Swirl	מערבולת שמן
+UI.strings::Configure Audio	הגדרת שמע
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	פולס מארג פרלקסה
+UI.strings::Pick an input source. You can change this any time in Settings.	בחרו מקור קלט. אפשר לשנות אותו בכל עת בהגדרות.
+UI.strings::Adjust Bass, Mid, and Treble bands	כוונו את תחומי התדר הנמוכים, הבינוניים והגבוהים
+UI.strings::Unused	לא בשימוש
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	אדוות מתפשטות מכל קו מתאר ומכופפות את הצבעים כמו מים.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	הקישו על אובייקט כדי להשאיר או להסיר אותו.
+UI.strings::Bubbles	בועות
+UI.strings::Connections	חיבורים
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	שלט ניאון
+UI.strings::Please try again.	נסו שוב.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	פועלים רק עם צורות של קווי תמונה.
+UI.strings::Style	סגנון
+UI.strings::Device	מכשיר
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	עוקב אחר הפעימה: נשאר למעלה כל עוד הצליל מעל הקו, ואז יורד.
+UI.strings::Pad or key	פד או קליד
+UI.strings::Receive wireless video from another device.	קבלת וידאו אלחוטי ממכשיר אחר.
+UI.strings::Add Background Image	הוספת תמונת רקע
+UI.strings::No controllable input selected	לא נבחר קלט שניתן לשליטה
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	קשת בענן
+UI.strings::Enable Mask Mode	הפעלת מצב מסכה
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	קווי עומק קרועים ומחליפי צבע זוחלים על פני הצורה.
+UI.strings::Grid Line Color	צבע קווי הרשת
+UI.strings::Shape	צורה
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	גודל מכחול
+UI.strings::Front Camera	מצלמה קדמית
+UI.strings::How will you drive the show?	איך תשלוטו במופע?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	בחרו את המקור לניתוח עבור אפקטים שמגיבים לשמע בזמן אמת.
+UI.strings::Neon	ניאון
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	קווי עומק בצבעי הקשת נעים ופועמים יחד.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	מתכת מרוקעת וחמימה תחת אור שנע לאט.
+UI.strings::PHOTO_DEPTH_LOADING	טוען תמונה…
+UI.strings::Switch Scene (Backward)	החלפת סצנה (אחורה)
+UI.strings::Connected: %@	מחובר: %@
+UI.strings::Abstract Ink Vortex	מערבולת דיו מופשטת
+UI.strings::UI_IMPORT_FROM_PHOTOS	ייבוא מתמונות
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	זכוכית בצבעי הקשת ששוברת את האור, עם הדגשות אור נעות על פני המשטח.
+UI.strings::Recommended	מומלץ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	אור נע חושף גובה באמצעות הדגשות אור וצללים מוטלים.
+UI.strings::Filled	מלא
+UI.strings::Text	טקסט
+UI.strings::Live VJ	VJ בהופעה חיה
+UI.strings::Overlay Accent	הדגשת חפיפה
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	זגוגיות זוהרות בגווני אבני חן מתכופפות לאורך עומק האובייקט.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	קו הפרדת הצבעים סורק את העומק שוב ושוב בכיוון אחד.
+UI.strings::Shader	שיידר
+UI.strings::Adjust	התאמה
+UI.strings::Controls the local mapping editor shape design.	קובע את מראה הצורות בעורך המיפוי במכשיר.
+UI.strings::DEPTH_CROP_GUIDE	גררו את הפינות כדי לשנות גודל, או גררו מבפנים כדי להזיז. ״מלבן״ שומר על קצוות ישרים; ״חופשי״ מזיז כל פינה בנפרד.
+UI.strings::Pie Shape	גזרה עגולה
+UI.strings::Allow camera access in Settings to use hand and face tracking.	אפשרו גישה למצלמה בהגדרות כדי להשתמש במעקב ידיים ופנים.
+UI.strings::Timeline	ציר זמן
+UI.strings::Squiggle Contours	קווי מתאר גליים
+UI.strings::Interference	התאבכות
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	פאות קריסטל
+UI.strings::DEPTH_DETECTION_SUBTITLE	הפכו תמונה לצורה עם תוכן חזותי שמגיב לעומק.
+UI.strings::Monthly	חודשי
+UI.strings::No HomeKit light bulbs found.	לא נמצאו נורות HomeKit.
+UI.strings::External	חיצוני
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	ברקים מסתעפים עוקבים אחר התבליט ומשאירים זוהר שיורי רך.
+UI.strings::Sine Warp Thing	עיוות סינוס
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	ערפל פלזמה מופשט
+UI.strings::Any	כל תו
+UI.strings::Brush Cycle	מחזור מברשת
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	פולס ענן נקודות
+UI.strings::Vhs Tape Contour	קווי מתאר של קלטת VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	סריקה קרה בכיוון ההפוך חושפת מדרגות עומק עדינות.
+UI.strings::Abstract Pulse Veins	ורידים פועמים מופשטים
+UI.strings::Listening for Note	ממתין לתו
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	פולס קרע בלולאה
+UI.strings::No device connected	אין מכשיר מחובר
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	עוקב אחר הקליד: נשאר למעלה כל עוד הוא לחוץ, ויורד כשמשחררים אותו.
+UI.strings::Recent	אחרונים
+UI.strings::Get notified	קבלת עדכונים
+UI.strings::Play All Visuals	הפעלת כל התכנים
+UI.strings::Play Once	ניגון פעם אחת
+UI.strings::Restore Purchases	שחזור רכישות
+UI.strings::Synthwave Chrome Road	כביש כרום בסינת'ווייב
+UI.strings::Delete	מחיקה
+UI.strings::Tags locked. Capturing...	הסמנים ננעלו. מתבצע צילום…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	התמונה מתפרקת לאריחי ויטראז׳ נודדים.
+UI.strings::PULSE_VISUALS	פולס
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	צלמו או בחרו תמונה. נסיר את הרקע שלה ונחשב את העומק במכשיר שלכם.
+UI.strings::Audio Sync settings are project-wide on all visuals.	הגדרות סנכרון השמע חלות על כל התכנים החזותיים בפרויקט.
+UI.strings::Bend	כיפוף
+UI.strings::Kaleido2	קליידוסקופ 2
+UI.strings::Chrome Weave	מארג כרום
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	להבות בקצוות
+UI.strings::Psychedelic Velvet Star	כוכב קטיפה פסיכדלי
+UI.strings::DEPTH_CROP_RESET	איפוס החיתוך
+UI.strings::Get Started	מתחילים
+UI.strings::Sky	תכלת
+UI.strings::Bend ch %d	כיפוף ערוץ %d
+UI.strings::Would you like push notifications?	רוצים לקבל עדכונים?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	פולס זרם מדרונות
+UI.strings::Mapping Design	עיצוב המיפוי
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	שאלו אותנו שאלה או ספרו לנו איך לשפר את Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	פתחו את הגדרת שמע ו־MIDI ב־Mac
+UI.strings::DEPTH_REVIEW_GUIDE	ככל שהאזור בהיר יותר, הוא קרוב יותר. ״הבא״ מוסיף את הצורה במיקומה בתמונה; הזיזו ועוותו אותה כדי ליישר.
+UI.strings::Smart Bulb	נורה חכמה
+UI.strings::Template Image Opacity	אטימות תמונת התבנית
+UI.strings::Draw	ציור
+UI.strings::Bank Controls	פקדי בנק
+UI.strings::Ambient Glow	זוהר סביבתי
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	קווי גובה שנגזרו מאור וצל נודדים על פני התמונה.
+UI.strings::BuiltInTrueDepthCamera	מצלמת TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	השתמשו במצלמה המובנית או הוסיפו מקור חיצוני.
+UI.strings::Laser Lattice	רשת לייזר
+UI.strings::Brush Speed	מהירות מברשת
+UI.strings::Face Tracking adds eye circle controls here.	מעקב פנים מוסיף כאן פקדים לעיגולי העיניים.
+UI.strings::Onion Skin Frames	פריימים בשקיפות
+UI.strings::Large-scale mapping	מיפוי בקנה מידה גדול
+UI.strings::Accent	צבע הדגשה
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	צבעי פנינה רכים מנצנצים על קווי המתאר של המשטח.
+UI.strings::PHOTO_LINES_SUBTITLE	הפכו ציור או תמונה לצורה עם אפקטים שעוקבים אחרי הקווים שלה.
+UI.strings::Clear	ניקוי
+UI.strings::Window	חלון
+UI.strings::Free	ללא סנכרון
+UI.strings::DEPTH_USE_PHOTO	שימוש בתמונה
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	במכשיר הראשי, יש לבחור ב״קלט וידאו חי״ ואז ב״חיפוש וידאו מרוחק״.
+UI.strings::Ready	מוכן
+UI.strings::BEST SIGNAL	האות האיכותי ביותר
+UI.strings::Privacy Policy	מדיניות פרטיות
+UI.strings::Psychedelic	פסיכדלי
+UI.strings::Saved	נשמר
+UI.strings::Not assigned	לא הוקצה
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	לוחות העומק נושמים ונדלקים בזה אחר זה כמו מפל.
+UI.strings::Info	מידע
+UI.strings::Stop Cast	הפסקת השידור
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	קווי עומק ספירליים מסתובבים על פני המשטח.
+UI.strings::Sketch Animation	הנפשת ציור
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	שביטי אור דוהרים לאורך כל קו בתמונה.
+UI.strings::Speed	מהירות
+UI.strings::Special Offer	הצעה מיוחדת
+UI.strings::React to your mapped shapes	תגובה לצורות שמיפיתם
+UI.strings::Fade	עמעום
+UI.strings::Looking for body	חיפוש גוף
+UI.strings::Neon Ribbons	סרטי ניאון
+UI.strings::No saved sketches yet.	אין עדיין ציורים שמורים.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	צבעו כדי למחוק אזורים או להוסיף אותם בחזרה. השתמשו בשתי אצבעות כדי להזיז ולהגדיל.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	שגיאה: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	גלי קטיפה
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	טבעות עומק זוהרות נסחפות ומהבהבות כמו גחלים לוהטות.
+UI.strings::Density	צפיפות
+UI.strings::Your project will be auto-saved.	הפרויקט יישמר אוטומטית.
+UI.strings::Psychedelic Candy Warp	ממתק מעוות פסיכדלי
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	לא ניתן היה להוריד את מודל העומק. בדקו את החיבור והקישו על ״ניסיון נוסף״.
+UI.strings::Warp	עיוות
+UI.strings::Triangle	גל משולש
+UI.strings::White	לבן
+UI.strings::Auto	אוטומטי
+UI.strings::Switch Scene (Forward)	החלפת סצנה (קדימה)
+UI.strings::Shaders	שיידרים
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	תאים זוהרים ופועמים נסחפים לאורך המשטח שצולם.
+UI.strings::External Watermark	סימן מים בצג חיצוני
+UI.strings::App animations can cause visuals to lag or drop frames.	הנפשות ביישום עלולות לגרום להשהיות או לאובדן פריימים בתוכן.
+UI.strings::Border Color	צבע מסגרת
+UI.strings::PHOTO_LINES_FEWER	פחות קווים
+UI.strings::Your current session will close.	ההפעלה הנוכחית תיסגר.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	חזית לוהטת משאירה אחריה שכבות זוהרות.
+UI.strings::Camera access is needed	נדרשת גישה למצלמה
+UI.strings::Microphone	מיקרופון
+UI.strings::PHOTO_DEPTH_FAILED	לא ניתן היה לעבד את התמונה הזו. נסו שוב, או חזרו ובחרו תמונה אחרת.
+UI.strings::PHOTO_DEPTH_CLOSE	סגירה
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	ריצודי אוקיינוס
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	לא נמצא נושא בחזית התמונה. חזרו ונסו תמונה שבה הנושא נפרד בבירור מהרקע.
+UI.strings::Line-in or System Output	כניסת שמע או פלט מערכת
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	לחצו פעמיים על רשת באולפן MIDI
+UI.strings::Reset	איפוס
+UI.strings::Oscillo Ring	טבעת מתנודדת
+UI.strings::Synthwave Glow Rain	גשם זוהר בסינת'ווייב
+UI.strings::UI_SAVE	שמירה
+UI.strings::Amoeba Smooth	אמבה חלקה
+UI.strings::Ring	טבעת
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	התמונה נבנית מחדש מנקודות קומיקס נודדות.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	הפעילו עדכונים כדי לשמוע על תכונות חדשות ולקבל תזכורות מועילות.
+UI.strings::UI_OPEN	פתיחה
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	פולס קרח (מקורי)
+UI.strings::Sine	סינוס
+UI.strings::Mint	מנטה
+UI.strings::PHOTO_LINES_TRACING	מאתר קווים…
+UI.strings::Choose Parameter	בחירת פרמטר
+UI.strings::DEPTH_CROP_FREE	חופשי
+UI.strings::Disable app animations	ביטול הנפשות ביישום
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	התאמת ערכי הזמן האמיתי וסמני המעקב שמוצגים בתמונת המצלמה.
+UI.strings::Previous Sketches	ציורים קודמים
+UI.strings::UI_CAMERA	מצלמה
+UI.strings::Pixel Acid Checker	לוח פיקסלים זרחני
+UI.strings::Enable audio reactive	הפעלת תגובה לשמע
+UI.strings::Liquid	נוזל
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	מותאם לצורה
+UI.strings::Square Sequence Tiles	אריחים ברצף ריבועים
+UI.strings::Output	פלט
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	סרטי פלזמה
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	הקישו על למידה ואז לחצו על הלחצן בבקר. נשמר במכשיר הזה לכל הפרויקטים.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	בחרו הגדרה שמתאימה לבקר, למחשב או לציוד שלכם.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	רצפים של שלושה הדים דועכים נעים דרך כל שכבת עומק.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	אור צידי
+UI.strings::Redo	ביצוע חוזר
+UI.strings::Bass	בס
+UI.strings::Keep Editing	המשך עריכה
+UI.strings::Show Visual	הצגת התוכן
+UI.strings::Checkerboard Sections	חלוקת המשבצות
+UI.strings::AUD	שמע
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	אפשרו גישה למיקרופון והשתמשו בצלילי החדר כדי לשלוט בתוכן החזותי.
+UI.strings::Connect the controller with USB or an adapter	חברו את הבקר באמצעות USB או מתאם
+UI.strings::Time to rise to the top.	הזמן לעלות עד לשיא.
+UI.strings::Pair controller	שיוך בקר
+UI.strings::Got feedback?	יש לכם משוב?
+UI.strings::UI_RESET	איפוס
+UI.strings::Audio • Treble	שמע • גבוהים
+UI.strings::DEPTH_REMOVING_BACKGROUND	מסיר את הרקע…
+UI.strings::Pixel Square Tunnel	מנהרת פיקסלים מרובעת
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	פולס משואת תבליט
+UI.strings::CAMERA_FRONT_NAME_FORMAT	קדמית • %@
+UI.strings::Configure	הגדרה
+UI.strings::Return Home?	לחזור למסך הבית?
+UI.strings::Cloudscape Drift	עננים נסחפים
+UI.strings::Pick the tool that feels closest to your current workflow.	בחרו את הכלי שהכי דומה לתהליך העבודה שלכם.
+UI.strings::Recent Messages	הודעות אחרונות
+UI.strings::Medium	בינוני
+UI.strings::Warp Plasma	פלזמה מעוותת
+UI.strings::Level it holds at while the trigger is on.	הרמה שנשמרת כל עוד הטריגר פעיל.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	זהב מרוקע זוהר כשגל רך מגיע לכל שכבת עומק.
+UI.strings::What audio should it follow?	אחרי איזה שמע לעקוב?
+UI.strings::MIDI Monitor	מוניטור MIDI
+UI.strings::BEST FOR COMPUTER SETUPS	מתאים למערכות מחשב
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	פולס סונאר
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	צבע נמס
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	נחיל גחליליות
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	פולס מדרגות
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	השתמשו בממשק שמע, במיקסר או בפלט מנותב לקבלת אות נקי יותר.
+UI.strings::Ready-made video loops	לולאות וידאו מוכנות
+UI.strings::Tap to learn	הקישו ללמידה
+UI.strings::Off	כבוי
+UI.strings::UI_SELECT_PHOTO	בחירת תמונה
+UI.strings::Time to fall back to zero once the trigger ends.	הזמן לחזור לאפס אחרי שהטריגר מסתיים.
+UI.strings::Audio	שמע
+UI.strings::Grid	רשת
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	שני שדות קווים מנוגדים יוצרים התנגשויות בוהקות.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	צבעי קשת רכים מתחלפים לאורך טווח העומק.
+UI.strings::Mid	אמצע
+UI.strings::Ready. Tags found.	מוכן. הסמנים נמצאו.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	עורקים זוהרים של לבה מותכת זורמים על המשטח שהעומק מעצב.
+UI.strings::%@ active	%@ פעיל
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	אדוות קווי מתאר
+UI.strings::Perfect for animating via timeline or reacting to audio	מתאים להנפשה בציר הזמן או לתגובה לשמע
+UI.strings::Neon Runner	מסלול ניאון
+UI.strings::Hand Tracking	מעקב ידיים
+UI.strings::NO CABLES	ללא כבלים
+UI.strings::Targets	יעדים
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	סריקת מכ״ם
+UI.strings::LOW LATENCY	השהיה נמוכה
+UI.strings::PHOTO_DEPTH_OK	אישור
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	סובבו כפתור, הזיזו פיידר או לחצו על פד — כל מה שהבקר שולח יופיע כאן.
+UI.strings::Neon Strands	חוטי ניאון
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	פולס זוהר קוטבי
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	קווי מתאר בניאון
+UI.strings::Synthwave Wire Tunnel	מנהרת תיל בסינת'ווייב
+UI.strings::Ready. Hold still.	מוכן. יש להישאר ללא תזוזה.
+UI.strings::Cycle Speed	מהירות מחזור
+UI.strings::Live Performances	הופעות חיות
+UI.strings::PHOTO_DEPTH_LIBRARY	בחירת תמונה
+UI.strings::All	הכול
+UI.strings::Modulation settings are project-wide on all visuals.	הגדרות האפנון חלות על כל התכנים החזותיים בפרויקט.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	התמונה נקרעת לבלוקים ולצבעים מפוצלים בפרצים פתאומיים.
+UI.strings::UI_ADD	הוספה
+UI.strings::Box Grid	רשת קוביות
+UI.strings::DEPTH_DOWNLOADING	מוריד את מודל העומק…
+UI.strings::Live	חי
+UI.strings::UI_BACKGROUND	רקע
+UI.strings::Rotation	סיבוב
+UI.strings::Spin	סחרור
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	לא נמצאו אובייקטים נפרדים. השתמשו במחיקה כדי להסיר אזורים.
+UI.strings::Nothing received yet	עדיין לא התקבל דבר
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	קווי קרח סדוקים מחליקים ומנצנצים לאורך העומק.
+UI.strings::OK	אישור
+UI.strings::Applies to the external display output.	חל על הפלט לצג החיצוני.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	נוכל לעדכן אתכם על תבניות ותכונות חדשות ולשלוח תזכורות מועילות.
+UI.strings::Power	הפעלה
+UI.strings::Note	תו
+UI.strings::Restore	שחזור
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	אפשרו ל-Lazy Lighting גישה למצלמה בהגדרות, או בחרו תמונה למטה.
+UI.strings::Synthwave	סינתווייב
+UI.strings::Abstract Pulse Web	רשת פועמת מופשטת
+UI.strings::Microphone access denied	הגישה למיקרופון נדחתה
+UI.strings::Geometric	גאומטרי
+UI.strings::Min	מינ׳
+UI.strings::Open MIDI settings and confirm it appears	פתחו את הגדרות MIDI וודאו שהמכשיר מופיע
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	צבע בהיר נוטף בפסים עד שקצה עוצר אותו.
+UI.strings::Press a button…	לחצו על לחצן…
+UI.strings::DEPTH_REVIEW_TITLE	בדיקת העומק
+UI.strings::Neon Boxes	קוביות ניאון
+UI.strings::Projection Mapping	מיפוי הקרנה
+UI.strings::Source	מקור
+UI.strings::Flow Gradient	מדרג צבע זורם
+UI.strings::Sketch Flow	ציור זורם
+UI.strings::Brightness	בהירות
+UI.strings::Fit	התאמה
+UI.strings::Turbo Lence	ערבול
+UI.strings::CAMERAS	מצלמות
+UI.strings::Frames Per Second	פריימים לשנייה
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	פינות וצמתים הופכים לכוכבים מנצנצים המחוברים לקבוצות כוכבים.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	אבק קוסמי
+UI.strings::Photo Library	ספריית תמונות
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	הורדה
+UI.strings::PHOTO_DEPTH_CAMERA	צילום תמונה
+UI.strings::Controller	בקר
+UI.strings::CC	CC
+UI.strings::Annual	שנתי
+UI.strings::DEPTH_RETRY	ניסיון נוסף
+UI.strings::Incoming MIDI ready	קלט MIDI מוכן
+UI.strings::Undo	ביטול
+UI.strings::Ball Drop	נפילת כדור
+UI.strings::Holiday	חגים
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	גבוהים
+UI.strings::DEPTH_SETTING_UP	מכין את זיהוי העומק…
+UI.strings::Input	קלט
+UI.strings::Open Settings	פתיחת הגדרות
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	מתחבר אל %@…
+UI.strings::Choose the input source	בחירת מקור קלט
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	סריקת לייזר
+UI.strings::How is MIDI connected?	איך ה־MIDI מחובר?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton,‏ Logic,‏ Resolume או יישום אחר ששולח MIDI ברשת.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	פופ רסטר
+UI.strings::Brush Size	גודל מברשת
+UI.strings::Visuals & Motion	תוכן ותנועה
+UI.strings::Connect an interface or routed system output, then choose the source.	חברו ממשק שמע או פלט מערכת מנותב, ואז בחרו מקור.
+UI.strings::Custom	מותאם אישית
+UI.strings::Shapes	צורות
+UI.strings::FOUND	נמצא
+UI.strings::Move	הזזה
+UI.strings::Play	הפעלה
+UI.strings::Pop-up events	אירועים זמניים
+UI.strings::Hue	גוון
+UI.strings::UI_SEND	שליחה
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	פאות בגווני אבני חן לוכדות אור נע לאורך מפת העומק.
+UI.strings::Psychedelic Oil	שמן פסיכדלי
+UI.strings::BuiltInWideAngleCamera	מצלמה רחבת זווית
+UI.strings::Brand new to this	מתחילים מאפס
+UI.strings::Exporting...	מייצא…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	וילונות אור ירוקים וסגולים מתכופפים ונסחפים עם העומק.
+UI.strings::PHOTO_DEPTH_TITLE	זיהוי עומק
+UI.strings::Dot	נקודה
+UI.strings::Return Rate	מהירות חזרה
+UI.strings::Solid Color	צבע אחיד
+UI.strings::Video	וידאו
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	כל התמונה
+UI.strings::Band	תחום
+UI.strings::DEPTH_VISUALS_SUBTITLE	פועלים רק עם צורות עומק.
+UI.strings::Neon Contour Field	שדה קווי מתאר בניאון
+UI.strings::Pixel Plasma Tiles	אריחי פלזמה מפיקסלים
+UI.strings::Random	אקראי
+UI.strings::Audio Bands	תחומי שמע
+UI.strings::Abstract Matter Bloom	פריחת חומר מופשטת
+UI.strings::Mask	מסכה
+UI.strings::Resume Last Drawing	המשך הציור האחרון
+UI.strings::Importing video	מייבא סרטון
+UI.strings::Save Current Frame to Photos	שמירת הפריים הנוכחי בתמונות
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	פולס הד (מקורי)
+UI.strings::Watermark	סימן מים
+UI.strings::Modulation	אפנון
+UI.strings::Tracked Parameters	פרמטרים במעקב
+UI.strings::Eye Indicators	מחווני עיניים
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	הגדרות סימן מים
+UI.strings::Abstract Ribbon Storm	סערת סרטים מופשטת
+UI.strings::Turn one control at a time.	יש לסובב פקד אחד בכל פעם.
+UI.strings::Attack	זמן עלייה
+UI.strings::GREAT FOR AMBIENT ROOMS	מתאים לאווירת החדר
+UI.strings::PHOTO_SHAPE_TITLE	חיתוך אובייקט
+UI.strings::3D	תלת־ממד
+UI.strings::No face-linked parameters yet	אין עדיין פרמטרים המקושרים לפנים
+UI.strings::Lavender	לבנדר
+UI.strings::DEPTH_DETECTION_TITLE	זיהוי עומק
+UI.strings::Treb	גבוהים
+UI.strings::CTRL	בקר
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	כמה הדים בוהקים נעים דרך שכבות העומק.
+UI.strings::Listening for CC	ממתין ל־CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	פולס מדרגות (מקורי)
+UI.strings::Allow microphone access when prompted	אפשרו גישה למיקרופון כשתתבקשו
+UI.strings::Rot	סיבוב
+UI.strings::Bubble Edge	שפת בועות
+UI.strings::Opacity (All)	אטימות (הכול)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	מנורה נמוכה מקיפה את התמונה ומפסלת את משיכותיה בתבליט.
+UI.strings::Value Indicators	מחווני ערכים
+UI.strings::Abstract Square Tunnel	מנהרה מרובעת מופשטת
+UI.strings::Sides	צלעות
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	פולס קרע (מקורי)
+UI.strings::Turbulence	ערבול
+UI.strings::Trigger	טריגר
+UI.strings::PHOTO_LINES_ADD_SHAPE	הוספת צורה
+UI.strings::ch %d	ערוץ %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	קפלי קטיפה מפוסלים לוכדים אור צבעוני רך.
+UI.strings::Connect your audio interface or mixer	חברו את ממשק השמע או המיקסר
+UI.strings::Overlay Indicators	מחוונים על התמונה
+UI.strings::MIDI controller connected	בקר MIDI מחובר
+UI.strings::Missing Visual	תוכן חזותי חסר
+UI.strings::How to set up Network MIDI in Ableton / Logic	הגדרת MIDI ברשת ב־Ableton או Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	פולס קשת בענן
+UI.strings::Position	מיקום
+UI.strings::No parameters available	אין פרמטרים זמינים
+UI.strings::PHOTO_LINES_MORE	יותר קווים
+UI.strings::Plasma Glow	זוהר פלזמה
+UI.strings::Visuals	תכנים חזותיים
+UI.strings::LIVE VIDEO	וידאו חי
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	תומך בוויזואלים של עומק
+UI.strings::Synth Tiles	אריחי סינת'
+UI.strings::Not Now	לא עכשיו
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	פולס זהב מותך
+UI.strings::USB MIDI Device	מכשיר MIDI ב־USB
+UI.strings::Audio • Total	שמע • כולל
+UI.strings::No active visual	אין תוכן חזותי פעיל
+UI.strings::Switching camera	החלפת מצלמה
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	כרום מבריק מופיע כשגל רך עובר דרך כל שכבת עומק.
+UI.strings::Background Image	תמונת רקע
+UI.strings::Neon Pulse	פעימת ניאון
+UI.strings::Wireless MIDI	MIDI אלחוטי
+UI.strings::Try again	ניסיון נוסף
+UI.strings::Taking photo	מצלם תמונה
+UI.strings::Split Canvas	פיצול משטח הציור
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	החיתוך שלך
+UI.strings::Professional Install	התקנה מקצועית
+UI.strings::Enable this iPhone in the Directory list	הפעילו את ה־iPhone הזה ברשימת המכשירים
+UI.strings::Pause All Visuals	השהיית כל התכנים
+UI.strings::Customize	התאמה אישית
+UI.strings::Close Sketch	סגירת הציור
+UI.strings::Dual Wide	מצלמה רחבה כפולה
+UI.strings::Network Session 1	הפעלת רשת 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	ביולומינסנציה
+UI.strings::4 tags found	נמצאו 4 סמנים
+UI.strings::Neon Aurora	זוהר קוטבי בניאון
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	כל אזור צבע משנה לאט את הגוון בקצב משלו.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	פולס קשת בענן (מקורי)
+UI.strings::Sine Warp	עיוות סינוס
+UI.strings::Videos	סרטונים
+UI.strings::UI_SELECT_ALL	בחירת הכול
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	סרטי ניאון בוהקים מתפתלים סביב המשטח שצולם.
+UI.strings::PHOTO_LINE_VISUALS	קווי תמונה
+UI.strings::Watch · 2 min	צפייה · 2 דקות
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	חוטי אור ארוגים זזים במהירויות שונות על פני משטח העומק.
+UI.strings::No Source	ללא מקור
+UI.strings::Start	התחלה
+UI.strings::Turn on Bluetooth for this device	הפעילו Bluetooth במכשיר הזה
+UI.strings::Menu	תפריט
+UI.strings::Crop	חיתוך
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	עשן רך של זוהר קוטבי פועם לאורך העומק של התמונה.
+UI.strings::Visual	תוכן חזותי
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	פלטה חיה
+UI.strings::Synthwave Neon Sun Bands	שמש ניאון מפוספסת בסינת'ווייב
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	תקלת נתונים
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	טווח: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	פולס התאבכות (מקורי)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	רגישות קווים
+UI.strings::Channel %d	ערוץ %d
+UI.strings::BuiltInTripleCamera	מצלמה משולשת
+UI.strings::Ready. Looking for 4 tags.	מוכן. חיפוש 4 סמנים.
+UI.strings::Tap to enable microphone	הקישו להפעלת המיקרופון
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	משיכות עט של אור עוקבות אחרי המכחול ומשרטטות את התמונה מחדש.
+UI.strings::Audio Reactive	תגובה לשמע
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	פולס קרח
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	סריקה זוהרת נעה ממשטחים רחוקים אל הקרובים.
+UI.strings::Time to settle from the top down to the sustain level.	הזמן לרדת מהשיא לרמת ההחזקה.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	עומק
+UI.strings::UI_PAIR	קישור
+UI.strings::Hand	יד
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	כל קו מתאר הופך לצינור ניאון מזמזם ומהבהב.
+UI.strings::Pixel	פיקסל
+UI.strings::PHOTO_SHAPE_TYPE_LINES	קווים
+UI.strings::Searching for main device...	חיפוש המכשיר הראשי…
+UI.strings::UI_RENAME	שינוי שם
+UI.strings::Icon	סמל
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	הפעילו את סשן הרשת 1 ב־Mac וחברו אותו ל־iPhone הזה.
+UI.strings::Parameter	פרמטר
+UI.strings::VJ Loops	לולאות VJ
+UI.strings::Music & DAWs	מוזיקה ותוכנות הפקה
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	סערה חשמלית
+UI.strings::Waveform	צורת גל
+UI.strings::FASTEST SETUP	ההגדרה המהירה ביותר
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	פולס מסלול
+UI.strings::Large	גדול
+UI.strings::Connect your DAW	חיבור תוכנת המוזיקה
+UI.strings::DEPTH_RETRY_GUIDE	נסו שוב, או צלמו את התמונה מחדש.
+UI.strings::Distance	מרחק
+UI.strings::Loading HomeKit bulbs...	טעינת נורות HomeKit...
+UI.strings::Contours	קווי מתאר
+UI.strings::Release	שחרור
+UI.strings::Search for Remote Video	חיפוש וידאו מרוחק
+UI.strings::Body tracking test	בדיקת מעקב גוף
+UI.strings::Effects	אפקטים
+UI.strings::Live Video	וידאו חי
+UI.strings::Connect input	חיבור קלט
+UI.strings::Back	חזרה
+UI.strings::PHOTO_LINES_NONE_FOUND	לא נמצאו קווים. הזיזו לכיוון "יותר קווים".
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	טיפות גשם מצטברות וזולגות על הזכוכית ומכופפות את הצבעים שמאחוריה.
+UI.strings::Abstract Shape Rift	קרע צורות מופשט
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	הצבע זורם לאורך משיכות המכחול שלו.
+UI.strings::Use as Remote Video	שימוש כמקור וידאו מרוחק
+UI.strings::Color Explosion	פיצוץ צבעים
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	טורים של סימנים זוהרים נופלים על תבליט המשטח.
+UI.strings::Secondary Color	צבע משני
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	אור מנצנץ של בריכה זורם על פני העומק של האובייקט שלכם.
+UI.strings::Levels Squares	ריבועים בשכבות
+UI.strings::Bands	תחומים
+UI.strings::Neon Polys	מצולעי ניאון
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	צבטו או הקישו פעמיים כדי לבחון את הקצוות. דוגמת השחמט מציינת שקיפות.
+UI.strings::Circle Sequence Static	רצף עיגולים קבוע
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	קווי מתאר זוהרים נעים על פני משטחים בעומק שווה.
+UI.strings::Welcome to Lazy Lighting	ברוכים הבאים ל־Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	מנהרת עננים מופשטת
+UI.strings::Wireless Cast	שידור אלחוטי
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	מצלמה כפולה
+UI.strings::DEPTH_CROP_RECTANGLE	מלבן
+UI.strings::Square	גל מרובע
+UI.strings::Torch	פנס
+UI.strings::Camera output unavailable	פלט המצלמה אינו זמין
+UI.strings::Hardware input	קלט חומרה
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	זהב מותך
+UI.strings::Audio • Mid	שמע • אמצע
+UI.strings::Audio Input	קלט שמע
+UI.strings::Close	סגירה
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	החיתוך ריק. הנמיכו את הסף, הרחיבו את הקצה או אפסו את ההתאמות.
+UI.strings::Decay	דעיכה
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	מצב עומק
+UI.strings::Connect Parameter	חיבור פרמטר
+UI.strings::Return Home	חזרה למסך הבית
+UI.strings::Map	מיפוי
+UI.strings::Take a Picture	צילום תמונה
+UI.strings::Face	פנים
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	מצלמת טלפוטו
+UI.strings::Halloween	ליל כל הקדושים
+UI.strings::Hue Cycle	מחזור גוון
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	שכבות זכוכית צבעוניות נפרדות ושוברות את האור בזמן שהן נעות.
+UI.strings::Press a key on your MIDI device…	לחצו על קליד במכשיר ה־MIDI…
+UI.strings::Tunnel	מנהרה
+UI.strings::Oil Flow	זרימת שמן
+UI.strings::Flow	זרימה
+UI.strings::Audio • Bass	שמע • בס
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	מציג פקדי מסכה וגזירה בלשונית התאמה.
+UI.strings::Size	גודל
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	זרימת מכחול
+UI.strings::DEPTH_NEXT	הבא · הוספת צורה
+UI.strings::Kaleido 2	קליידוסקופ 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	כרום נוזלי
+UI.strings::Controls	פקדים
+UI.strings::Reactive	תגובתי
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	פנינה ססגונית
+UI.strings::Select a bulb, then adjust the controls.	יש לבחור נורה ואז להתאים את הפקדים.
+UI.strings::Tap	הקשת קצב
+UI.strings::Neon Smoke	עשן ניאון
+UI.strings::Onion Skin	שקיפות פריימים
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	הולוגרמה
+UI.strings::Things at home	דברים בבית
+UI.strings::Draw your own flowing visuals	ציירו תוכן זורם משלכם
+UI.strings::Box Ray	קרני קוביות
+UI.strings::Fairy Lights	שרשרת אורות
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	תומך בוויזואלים רגילים ובסרטונים
+UI.strings::Glow	זוהר
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	מקלדות MIDI ב־USB, פדי תופים, ממשקים ובקרי חומרה.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	הפרויקט שלכם יישמר אוטומטית.
+UI.strings::Tap a lighting control and move a knob or key	הקישו על פקד תאורה וסובבו כפתור או לחצו על קליד
+UI.strings::Max	מקס׳
+UI.strings::FX	אפקטים
+UI.strings::Export	ייצוא
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	שליחת וידאו אל %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	קווי ברק
+UI.strings::Save Failed	השמירה נכשלה
+UI.strings::TRACKING VALUE	ערך מעקב
+UI.strings::Liquid Bubbles	בועות נוזליות
+UI.strings::Look	מראה
+UI.strings::How do you plan to use Lazy Lighting?	איך אתם מתכננים להשתמש ב־Lazy Lighting?
+UI.strings::Saw	שן מסור
+UI.strings::Dist	מרחק
+UI.strings::Triple Camera	מצלמה משולשת
+UI.strings::iPhone Microphone	מיקרופון iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	פרויקט ניסיון – השינויים לא נשמרים
+UI.strings::Preview	תצוגה מקדימה
+UI.strings::Purchase Failed	הרכישה נכשלה
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	רצי אור
+UI.strings::DEPTH_CUTOUT_GUIDE	השתמשו בחיתוך הזה כדי לחשב את העומק.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	להבות עולות ומרצדות מכל קו מתאר.
+UI.strings::Opacity	אטימות
+UI.strings::DEPTH_EDIT_CROP	עריכת החיתוך
+UI.strings::Show Watermark	הצגת סימן מים
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	הוספה
+UI.strings::VHS Tape Contour	קווי מתאר של קלטת VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	זרם לבה
+UI.strings::Abstract Pulse Core	ליבה פועמת מופשטת
+UI.strings::Envelope	מעטפת
+UI.strings::Add visuals on the play screen first	הוסיפו תחילה תוכן חזותי במסך הניגון
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	קווי סריקה בציאן וקצוות זוהרים חושפים את תבליט המשטח.
+UI.strings::Image	תמונה
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	הצורה הופכת לנקודות הממוקמות לפי העומק ומסתובבות בחלל.
+UI.strings::ADJUSTMENT	התאמה
+UI.strings::UI_SHAPE	צורה
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	קו הפרדה נע מחליף את הצבעים של מדרגות העומק.
+UI.strings::Hobby	תחביב
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	פולס התאבכות
+UI.strings::Display visual on creation	הצגת תוכן בעת היצירה
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	חזיתות סריקה מעוקלות מקיפות קווי עומק קבועים.
+UI.strings::RECOMMENDED FOR LIVE SETS	מומלץ להופעות חיות
+UI.strings::Pixel Rainbow Spiral	ספירלת קשת מפיקסלים
+UI.strings::Body Tracking	מעקב גוף
+UI.strings::Import	ייבוא
+UI.strings::Move a knob or key to test incoming MIDI	סובבו כפתור או לחצו על קליד לבדיקת MIDI נכנס
+UI.strings::Capturing without tags	צילום ללא סמנים
+UI.strings::Fires each time the volume rises past the line below.	מופעל בכל פעם שעוצמת הקול עולה מעל הקו שלמטה.
+UI.strings::PHOTO_SHAPE_SUBTITLE	צלמו אובייקט או ציור.
+UI.strings::Secondary	צבע משני
+UI.strings::Checkerboard	לוח משבצות
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	פולס גחלים (מקורי)
+UI.strings::Wireless Controller	בקר אלחוטי
+UI.strings::Connect	חיבור
+UI.strings::BuiltInDualWideCamera	מצלמה רחבה כפולה
+UI.strings::Restore Defaults?	לשחזר את ברירות המחדל?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	גחליליות משוטטות, מהבהבות ונוחתות על הקווים.
+UI.strings::Indicators	מחוונים
+UI.strings::Abstract	מופשט
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	קווי גובה
+UI.strings::Frame Options	אפשרויות פריים
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	פולס כרום נוזלי
+UI.strings::Pattern	דוגמה
+UI.strings::DEPTH_VISUALS	תכני עומק
+UI.strings::Camera unavailable	המצלמה אינה זמינה
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	מופעל בכל פעם שתחום ה־%@ עולה מעל הקו שלמטה.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	האור מטפס מהגוונים הכהים ביותר אל ההדגשות הבהירות ביותר.
+UI.strings::Mode	מצב
+UI.strings::UI_DUPLICATE	שכפול
+UI.strings::UI_EDIT	עריכה
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	אין עדיין פרמטרים המקושרים ליד
+UI.strings::Not sure yet	עדיין לא בטוחים
+UI.strings::Oscillator	מתנד
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	העבירו את הבקר למצב שיוך וחברו אותו דרך MIDI ב־Bluetooth.
+UI.strings::DEPTH_CALCULATING	מחשב עומק…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	סקיצה נחשפת
+UI.strings::Connect audio input	חיבור קלט שמע
+UI.strings::PHOTO_SHAPE_TAG_LINES	מעקב קווים
+UI.strings::Surface Pull	מתח פנים
+UI.strings::Trigger Point	נקודת הפעלה
+UI.strings::Open Bluetooth MIDI and pair your controller	פתחו MIDI ב־Bluetooth ושייכו את הבקר
+UI.strings::Dynamics	דינמיקה
+UI.strings::Use	שימוש
+UI.strings::Cancel	ביטול
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	תומך בוויזואלים של קווים
+UI.strings::VJ Loop %@	לולאת VJ %@
+UI.strings::Channel	ערוץ
+UI.strings::Connect wired MIDI	חיבור MIDI קווי
+UI.strings::Outdoor mapping	הקרנות בחוץ
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	אובייקטים
+UI.strings::Thickness	עובי
+UI.strings::Smart Select	בחירה חכמה
+UI.strings::Sustain	החזקה
+UI.strings::DEPTH_SOURCE_SUBJECT	נושא
+UI.strings::Audio Sync	סנכרון שמע
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	טרסות עומק חלקות ומוצללות זוהרות כשהאור עובר מעליהן.
+UI.strings::Export Failed	הייצוא נכשל
+UI.strings::Tracking	מעקב
+UI.strings::Sync to BPM	סנכרון לקצב
+UI.strings::Select your first visual	בחירת התוכן החזותי הראשון
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	פולס קרע
+UI.strings::Continue	המשך
+UI.strings::Something else	משהו אחר
+UI.strings::Use the device mic for room audio and ambient sound.	השתמשו במיקרופון המכשיר לקליטת צלילי החדר והסביבה.
+UI.strings::Parameters	פרמטרים
+UI.strings::Learn	למידה
+UI.strings::Manual & Modulators	שליטה ידנית ומאפננים
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	פולס גחלים
+UI.strings::Network MIDI	MIDI ברשת
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	פולס מסלול (מקורי)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	החיבור אל %@ אבד. מתבצע חיפוש…
+UI.strings::Saturation	רוויה
+UI.strings::New Preset	הגדרה קבועה חדשה
+UI.strings::Save Drawing	שמירת הציור
+UI.strings::Bluetooth MIDI Controller	בקר MIDI ב־Bluetooth
+UI.strings::UI_SETTINGS	הגדרות
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	הקווים מציירים את עצמם קו אחר קו ואז דועכים.
+UI.strings::New visuals appear immediately when created.	תוכן חזותי חדש מוצג מיד עם יצירתו.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	זוהר קוטבי
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	חיתוך
+UI.strings::Pixel Solar Flare	התפרצות שמש מפיקסלים
+UI.strings::Let us know how we can improve Lazy Lighting.	ספרו לנו איך נוכל לשפר את Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	כוכבים מנצנצים מרחפים מעל ערפילית שהעומק מעצב.
+UI.strings::Rainbow	קשת
+UI.strings::Art gallery	גלריית אמנות
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	הזיזו את המחוון עד שיופיעו הקווים שתרצו שהאור יעקוב אחריהם.
+UI.strings::Configure Modulation	הגדרת אפנון
+UI.strings::Fractal Ribbons	סרטים פרקטליים
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	הפעילו סצנות ואפננו פרמטרים מבקר, מתוכנת הפקה או מחומרה.
+UI.strings::Add Frame	הוספת פריים
+UI.strings::Motion	תנועה
+UI.strings::What software have you used?	באילו תוכנות השתמשתם?
+UI.strings::Face Tracking	מעקב פנים
+UI.strings::Mapping Style	סגנון המיפוי
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	אין במכשיר הזה מצלמה זמינה. בחרו תמונה כדי לנסות את אותו התהליך.
+UI.strings::MIDI Learn	למידת MIDI
+UI.strings::Remote Video	וידאו מרוחק
+UI.strings::CAMERA_BACK_NAME_FORMAT	אחורית • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	לייזר סורק לרוחב ומנצנץ בכל קו שהוא חוצה.
+UI.strings::New Sketch	ציור חדש
+UI.strings::Device Display	מסך המכשיר
+UI.strings::Liquid Draw	ציור נוזלי
+UI.strings::Spectrum	ספקטרום
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	השתקפויות נעות מפסלות משטח מתכת מלוטש.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	זכוכית גשומה
+UI.strings::Animated procedural visuals	תוכן חזותי מונפש שנוצר בחישוב
+UI.strings::BuiltInDualCamera	מצלמה כפולה
+UI.strings::Crop Clip	חיתוך קליפ
+UI.strings::Tempo	קצב
+UI.strings::Knob or fader	כפתור סיבובי או פיידר
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	בקרי MIDI ב־Bluetooth וציוד אלחוטי קרוב.
+UI.strings::Glow Border	מסגרת זוהרת
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	חברו את הבקר או ממשק ה־MIDI, ואז בחרו אותו בהגדרות MIDI.
+UI.strings::Psychedelic Petal Tunnel	מנהרת עלי כותרת פסיכדלית
+UI.strings::Blobs	כתמים
+UI.strings::Disco Texture	מרקם דיסקו
+UI.strings::No MIDI controller connected	אין בקר MIDI מחובר
+UI.strings::Small	קטן

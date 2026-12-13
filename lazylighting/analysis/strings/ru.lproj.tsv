@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Покупки восстановлены
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Не удалось восстановить
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Ваши покупки успешно восстановлены.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Спасибо
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Не удалось завершить покупку. Попробуйте ещё раз.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Не удалось отправить отзыв. Проверьте подключение к интернету и попробуйте ещё раз.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Отзыв не отправлен
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Ваш отзыв отправлен.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Покупка не удалась
+Alert.strings::ALERT_NETWORK_TITLE	Нет подключения
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Не удалось восстановить покупки. Попробуйте ещё раз.
+Alert.strings::ALERT_OK	ОК
+Alert.strings::ALERT_NETWORK_MESSAGE	Проверьте подключение к сети и попробуйте ещё раз.
+Audio.strings::AUDIO_ROTATION	Поворот
+Audio.strings::GENERATOR_INFO_TRIGGER	Что его запускает. В режиме «Аудио» он срабатывает каждый раз, когда выбранная полоса — или общий уровень в режиме «Громкость» — поднимается выше линии на индикаторе; перетащите ползунок, чтобы задать положение этой линии. В режиме MIDI он срабатывает от ноты: любой, выбранной вами или назначенной через обучение нажатием клавиши на контроллере. Этот триггер принадлежит только генератору и не использует настройки экрана аудио.
+Audio.strings::AUDIO_MIN	Мин.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Сохранено: кан. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Кан. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Каждое срабатывание проигрывает всю форму от начала до конца, каким бы коротким ни был удар или нажатие. Естественный выбор для битов.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Откройте доступ к этому устройству по Bluetooth, чтобы устройства поблизости могли его найти.
+Audio.strings::AUDIO_BASS	Басы
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Гц
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Входы банка %@
+Audio.strings::20 Hz	20 Гц
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Параметры банка %@
+Audio.strings::AUDIO_MIDI_LEARN	MIDI-обучение
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Нота %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Настройки полосы свёрнуты в одну строку «Настройки», которая показывает «Авто», пока все они используют встроенные значения полосы. Нажмите на неё, чтобы раскрыть их: у каждой настройки видно текущее значение и кнопку «Авто» рядом — нажмите кнопку (или строку), чтобы взять настройку под свой контроль, и раскроется её ползунок; нажмите кнопку ещё раз, чтобы вернуть её в «Авто». Как только хотя бы одна настройка задана вами, в строке отображается «Вручную». Для гейта режим «Авто» также постоянно слушает музыку и ставит порог между нижним уровнем полосы и её пиками, чтобы гейт продолжал срабатывать в такт, когда песня меняется, и замирал на участках без бита.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Нота: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Трекинг %ld
+Audio.strings::2 kHz	2 кГц
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Сколько времени нужно полосе, чтобы после срабатывания достичь пика. Короткая атака чётко попадает в бит; более длинная нарастает плавно.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Деление %@ · %.2f Гц
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Частота %.2f Гц
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Нота %ld
+Audio.strings::AUDIO_DISTANCE	Расстояние
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Насколько полоса держит уровень между ударами. Удержание следует за собственным уровнем полосы: ровная басовая линия держит визуал на промежуточном уровне, пока бочка по-прежнему пробивает до 100, а участок без баса позволяет ему опуститься до нуля. При 0 полоса реагирует только на удары.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Центральная частота каждой полосы — это ручка под её линией на спектре: перетащите её влево или вправо, чтобы сдвинуть полосу. У полос «Басы», «Средние» и «Высокие» свои диапазоны.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Регулятор %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI по Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Сколько времени нужно полосе, чтобы опуститься после удара. Короткое отпускание даёт резкий, упругий отклик; более длинное плавно затухает.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Усиливает сигнал микрофона. Весь спектр масштабируется вместе с ним, а точки гейта остаются на месте. Когда режим «Авто» включён (по умолчанию), усиление само подстраивается под музыку: быстро снижается, когда становится громко, медленно растёт, когда тихо, и никогда не растёт в тишине. Нажмите «Авто», чтобы выключить его и задать усиление вручную: увеличьте, если столбики едва двигаются, и уменьшите, если всё упирается в верх.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Подключите MIDI-контроллер по USB и сразу пользуйтесь им — настройка не нужна.
+Audio.strings::AUDIO_MAX	Макс.
+Audio.strings::AUDIO_CLEAR	Очистить
+Audio.strings::GENERATOR_INFO_GATE	Форма следует за триггером: поднимается, опускается до уровня удержания и держится на нём, пока звук выше линии или клавиша нажата, а когда это заканчивается, начинается отпускание.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Сделать MIDI-устройство видимым
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Найдите доступные устройства в локальной сети MIDI.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f дБ
+Audio.strings::GENERATOR_INFO_GENERATOR	Проигрывает фиксированную форму на параметре при каждом срабатывании, вместо того чтобы напрямую следовать за уровнем звука. У каждого параметра свой генератор, поэтому медленное нарастание на одном может соседствовать с резким всплеском на другом.
+Audio.strings::200 Hz	200 Гц
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Мастер назначения — Банк %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Насколько громкость каждого удара влияет на пик полосы. При 0 каждый удар доходит до 100. Увеличьте динамику — и пик будет следовать за ударом: удар такой же громкий, как недавние удары полосы, останавливается чуть ниже 100, гораздо более громкий — акцент или первые удары бочки в дропе — доходит до 100, а более тихие останавливаются ниже. За несколько ударов полоса заново узнаёт, что считать громким, поэтому в более тихой части пики через мгновение снова поднимаются.
+Audio.strings::AUDIO_LEARN_HELP	Используйте обучение или введите канал и CC вручную.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Двигайте регулятор для входа %ld
+Audio.strings::AUDIO_SETUP_MIDI	Настроить MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Время от срабатывания до пика формы.
+Audio.strings::GENERATOR_INFO_RELEASE	Время спада до нуля после окончания триггера. Только в режиме «Гейт».
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Вход %ld
+Audio.strings::AUDIO_MIDDLE	Средние
+Audio.strings::AUDIO_VERTICAL	По вертикали
+Audio.strings::AUDIO_TREBLE	Высокие
+Audio.strings::GENERATOR_INFO_SUSTAIN	Уровень, на котором форма держится, пока триггер ещё активен. Только в режиме «Гейт».
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Кан. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Двигайте регулятор для параметра %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Аудио • %@
+Audio.strings::AUDIO_HAND_TRACKING	Отслеживание рук
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Нота %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Сохранено: кан. %ld • нота %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Высота срабатывания этой полосы — точка на её линии. Когда сигнал полосы поднимается выше точки, полоса подскакивает до 100, а когда опускается ниже — возвращается к 0. Во время срабатывания точка закрашена.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Время спада от пика до уровня удержания. В режиме «Однократно» удержания нет, поэтому это время спада до самого нуля.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld мс
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld уд/мин
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Кан. %ld • Нота %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f с
+Audio.strings::AUDIO_RANGE	Диапазон
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Кан. %ld Нота %ld
+Audio.strings::AUDIO_TOTAL	Общий
+Audio.strings::AUDIO_AUDIO	Аудио
+Audio.strings::AUDIO_ENABLE_MIC	Включить микрофон
+Audio.strings::20 kHz	20 кГц
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Найти MIDI-устройство
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f кГц
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Полоса %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Ожидание сигнала… поверните ручку или сдвиньте фейдер
+Home.strings::HOME_ADVENT_REMINDER_BODY	Откройте его, чтобы получить сегодняшний рождественский визуал. Он останется у вас навсегда.
+Home.strings::HOME_SORT_ALPHABETICAL	По алфавиту
+Home.strings::HOME_CATEGORY_ALL	Популярное
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Сегодняшний подарок уже можно открыть!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Обнаружено: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Введите IP-адрес телевизора, указанный в разделе «Manual Connection».
+Home.strings::HOME_NEW_MAPPING	Новый проект
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Ягодные линии
+Home.strings::HOME_CONNECT_WIRED	По кабелю
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Этот проект нельзя будет восстановить.
+Home.strings::HOME_IDEA_COZY_CABIN	Уютный домик
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Для AirPlay откройте Пункт управления, нажмите «Повтор экрана», затем «Остановить повтор». При подключении по кабелю отсоедините адаптер.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Ретро-поездка
+Home.strings::HOME_STEP_ONE	Шаг 1
+Home.strings::CAST_STARTED_MESSAGE	Идёт трансляция в приложение Lazy Lighting Link на вашем проекторе.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Морозные колокольчики
+Home.strings::HOME_FULL_DOCUMENTATION	Полная документация
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Замер после прогрева: кадров на шейдер — %d, разрешение — %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Получите Lazy Lighting Pro, чтобы открыть все подарки сразу
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Открытые подарки останутся бесплатными до %@, а с Lazy Lighting Pro — навсегда.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Откроется через %@
+Home.strings::HOME_TEMPLATES	Начните с шаблона
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Введите четырёхзначный PIN-код, показанный на телевизоре.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Полуночный узор
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Транслировать изображение проектора в Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Сохранённые сеансы
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Тыквенное сияние
+Home.strings::HOME_ADVENT_REMINDERS	Напоминания о подарках
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Получайте уведомления о ежедневных подарках
+Home.strings::HOME_THIS_SESSION	Этот сеанс
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Макс. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Создать видеомэппинг
+Home.strings::HOME_FREE_SLOT_REPLACE	Начать новый проект
+Home.strings::HOME_PROJECTS	Проекты
+Home.strings::HOME_SECTION_PROJECTOR	Проектор
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Подключено
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Готово • Шейдеры: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Окно с привидениями
+Home.strings::HOME_PROJECT_BADGE	Фигуры: %d · Визуалы: %d
+Home.strings::HOME_OPEN_WARNING	Изменения текущего видеомэппинга не сохранятся. Продолжить?
+Home.strings::HOME_PROJECTOR_OUTPUT	Вывод
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Открыть «%@»
+Home.strings::HOME_CATEGORY_HOLIDAYS	Праздники
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Свитер с машущим снеговиком
+Home.strings::HOME_CONNECT_NO_PROJECTOR	У меня нет проектора
+Home.strings::EXTERNAL_DISPLAY_TITLE	Внешний экран
+Home.strings::HOME_RENAME_TAKEN	Проект с таким названием уже есть.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Новый проект
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Скоро
+Home.strings::HOME_FREE_SLOT_GET_PRO	Получить Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Вы уверены, что хотите перезаписать это сохранение?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Лесные линии
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	В бесплатном аккаунте хранится один проект. Новый проект безвозвратно удалит «%@».
+Home.strings::HOME_GALLERY_COMING_SOON	Скоро
+Home.strings::HOME_SHADER_AUDIT_TITLE	Проверка шейдеров
+Home.strings::HOME_CREATE_BLANK_PROJECT	Начать с нуля
+Home.strings::HOME_START_NEW_MAPPING	Новый пустой проект
+Home.strings::HOME_TEMPLATE_CUBE	Куб
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Пока нет результатов
+Home.strings::SHADER_AUDIT_CPU_TIMING	Ожидание CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	Готово
+Home.strings::HOME_FREE_SLOT_GO_PRO	Безлимит проектов
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Проверка %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Хвойные подарки
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Включить уведомления
+Home.strings::HOME_FREE_SLOT_START_TITLE	Начать новый проект?
+Home.strings::HOME_LOAD_PROJECT	Загрузить проект
+Home.strings::HOME_ADVENT_INTRO_TITLE	Получайте бесплатный праздничный визуал каждый день!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Свитер со скандинавским узором
+Home.strings::HOME_IDEA_FREE	БЕСПЛАТНО
+Home.strings::HOME_IDEA_USE	Применить
+Home.strings::HOME_RESTORE_SESSION	Восстановить предыдущий сеанс
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	День %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Ритмичный куб
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Проектор подключён
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Событие завершится через %@
+Home.strings::HOME_CONNECT_PROJECTOR	Подключить проектор
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Среднее %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Не сейчас
+Home.strings::HOME_QUICK_START_GUIDE	Быстрый старт
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Последний подарок из адвент-календаря ждёт вас. Откройте его, чтобы получить сегодняшний рождественский визуал.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld дней подарков
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Следующий подарок через
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link или AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	В бесплатном аккаунте хранится один проект. Новый проект переместит «%@» в Корзину.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Лучшее качество, стабильно и без задержек
+Home.strings::HOME_CATEGORY_CUTE	Милое
+Home.strings::HOME_PROJECTOR_LAG_TIP	Если заметите задержку, попробуйте лучше проводное подключение.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Стена басовых пульсаций
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Свитер «Пингвинья вечеринка»
+Home.strings::HOME_CONNECT_WIRELESS	Без проводов
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Пузырьковая вечеринка
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Свитер «Хо-хо-хо»
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Новый подарок из адвент-календаря 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Подключение
+Home.strings::HOME_DUPLICATE	Дублировать
+Home.strings::HOME_PROJECT_NAME_BASE	Проект
+Home.strings::HOME_IDEA_NEON_HORIZON	Неоновый горизонт
+Home.strings::HOME_RENAME_TITLE	Переименовать проект
+Home.strings::HOME_ADVENT_OPEN	Открыть
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Все подарки открыты!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Измерить время отрисовки каждого шейдера
+Home.strings::HOME_FILTER_ALL	Все
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Колокольчики и ёлки цвета шалфея
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Клюквенные подарки
+Home.strings::HOME_SAVE_PROJECT	Сохранить проект
+Home.strings::HOME_AUTOSAVED	Автосохранено
+Home.strings::HOME_ADVENT_OPEN_ALL	Открыть все
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Узор со снеговиками
+Home.strings::HOME_CONTINUE	Продолжить
+Home.strings::HOME_IDEAS_ZONE	Начните с идеи
+Home.strings::HOME_SAVED_PROJECTS	Сохранённые проекты
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Узор из мятных леденцов
+Home.strings::SHADER_AUDIT_FAILED_ROW	Ошибка
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Проектор не подключён
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	В бесплатной версии можно иметь только один активный проект.\n«%@» будет удалён.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Визуал открыт!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Автосохранено · %@
+Home.strings::HOME_TAB_IDEAS	Идеи
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Сани Санта-Клауса
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Перетащите сдвинутый угол на место.
+Home.strings::HOME_SECTION_DESIGNS	Дизайны
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Пастельный поток
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Хвойные линии
+Home.strings::HOME_SECTION_GET_STARTED	Начать
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	С Рождеством! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Коснитесь подарка, чтобы открыть его
+Home.strings::HOME_SORT_LAST_EDITED	Последнее изменение
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Отключить Lazy Lighting Link или AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	Открыто визуалов: %ld
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Спиральная ёлка из огней
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Дата создания
+Home.strings::CAST_STARTED_TITLE	Подключение выполнено
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Видеомэппинг
+Home.strings::HOME_END_CONNECTION	Отключить
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Свитер со светящимися ёлками
+Home.strings::HOME_MY_PROJECTS	Мои проекты
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Готовые проекты появятся в одном из будущих обновлений. Это предварительный просмотр.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Огоньки на окне
+Home.strings::HOME_WIRELESS_CONNECTION	Беспроводное подключение
+Home.strings::CAST_STOPPED_TITLE	Беспроводная трансляция остановлена
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Хвойный узор
+Home.strings::HOME_ADVENT_CARD_TODAY	Сегодняшний подарок уже можно открыть
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Не подключено
+Home.strings::HOME_LAST_SESSION	Последний сеанс
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Узор с ёлками
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Полуночные линии
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Тихий снегопад
+Home.strings::CAST_FAILED_TITLE	Сбой беспроводной трансляции
+Home.strings::HOME_TEMPLATE_CIRCLE	Круг
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Парад пряничных человечков
+Home.strings::HOME_TEMPLATE_SQUARE	Квадрат
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Обзор
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Узор с подарками
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Замеры: %d • Таймер: %@
+Home.strings::HOME_GALLERY	Галерея Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	Здесь появится ваш последний проект.
+Home.strings::HOME_FREE_SLOT_TITLE	Заменить проект?
+Home.strings::HOME_RESUME	Продолжить работу
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Свитер «Карамельная аллея»
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Открытые подарки останутся бесплатными до %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Хэллоуин
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Подключить без проводов
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Карамельные полоски
+Home.strings::HOME_PRESET_LOAD_FAILED	Не удалось загрузить этот шаблон
+Home.strings::HOME_ADVENT_INTRO_OK	Понятно
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting использует HomeKit для управления цветом и яркостью выбранного умного светильника.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting использует камеру для распознавания фигур, показа живого видео с камеры, отслеживания движения и сканирования кодов сопряжения.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting использует локальную сеть для передачи видео между вашими устройствами и ТВ-приёмником.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Использует Bluetooth для подключения к MIDI-устройствам
+InfoPlist.strings::NSUserTrackingUsageDescription	Мы используем отслеживание, чтобы узнать, как пользователи нашли наше приложение
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting сохраняет экспортированные изображения и видео в медиатеку Фото.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting использует микрофон, чтобы ваши визуалы могли реагировать на музыку и звук.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Перед запуском отслеживания AprilTag подключите проектор или внешний дисплей.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Выберите фигуру для редактирования
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Главный объект найден. Нажмите «Готово» или перейдите в «Фигуры» для ручных контуров.
+Mapping.strings::MAPPING_SHAPE_BOX	Параллелепипед
+Mapping.strings::MAPPING_DUPLICATE	Дублировать
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Круг
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Фон мэппинга
+Mapping.strings::MAPPING_SHAPE_SQUARE	Квадрат
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Сохранить в Фото
+Mapping.strings::MAPPING_RESET	Сбросить
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Нельзя добавить изгиб к фигуре с несколькими точками. Для продолжения сбросьте её до четырёхугольника.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Изображение
+Mapping.strings::Allow camera access to detect shapes with the camera.	Разрешите доступ к камере, чтобы распознавать фигуры с её помощью.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Обычная
+Mapping.strings::MAPPING_HIDE	Скрыть
+Mapping.strings::MAPPING_SHAPE_CUBE	Куб
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	При этих настройках не остаётся ни одной области глубины. Уменьшите отступ или измените границы.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Добавить второй якорь
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Явные
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Выберите источник изображения.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Выберите фото. Распознанные прямоугольники будут обведены чёрным.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Поиск главного объекта...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Вертикально влево
+Mapping.strings::MAPPING_TAB	Мэппинг
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Детализация
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Ошибка распознавания прямоугольников: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Не удалось экспортировать шаблон
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Нарисуйте контур большего размера
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Закреплено
+Mapping.strings::MAPPING_CONTOUR_MODE	Режим
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Нарисуйте один непрерывный контур
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Вертикально вправо
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Нет изображения для вставки
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Вправо
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Чистые
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Область
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Нажмите на фигуру
+Mapping.strings::Import from Photos	Импорт из Фото
+Mapping.strings::MAPPING_TUT_4_BODY	Свяжите звук, MIDI и движение с любым параметром — свет будет двигаться в ритм.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Извлечь
+Mapping.strings::MAPPING_CURVE	Кривая
+Mapping.strings::MAPPING_CONTOUR_TITLE	Вырезка Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Непрозрачность
+Mapping.strings::Allow camera access for April Tag Tracking.	Разрешите доступ к камере для отслеживания AprilTag.
+Mapping.strings::Camera	Камера
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Отразить гориз.
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Попробуйте сохранить или отправить шаблон ещё раз.
+Mapping.strings::MAPPING_WIDTH	Ширина
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Вернуть многоугольник
+Mapping.strings::MAPPING_SPHERE	Сфера
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Завершив мэппинг, перейдите в режим воспроизведения и добавьте визуалы.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Обычная
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Анализ изображения…
+Mapping.strings::MAPPING_NEW_SHAPE	Новая фигура
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Привязка включена
+Mapping.strings::Mini-map Thumbnails	Миниатюры мини-карты
+Mapping.strings::MAPPING_EDIT	Изменить
+Mapping.strings::MAPPING_RADIUS	Скругление
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Вернуть многоугольник?
+Mapping.strings::MAPPING_DEPTH	Глубина
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Найдено фигур: %1$d. Выберите их кнопками и нажмите «Готово».
+Mapping.strings::MAPPING_HEIGHT	Высота
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Прозрачный PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Малый
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Удалить выбранную фигуру
+Mapping.strings::MAPPING_FLIP	Отразить
+Mapping.strings::MAPPING_CUBE_SIZE	Размер
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Разрешите доступ к медиатеке в Настройках, чтобы сохранить шаблон. Его также можно экспортировать через «Поделиться».
+Mapping.strings::MAPPING_BEND_COACH	Нажмите на край фигуры, чтобы добавить изгиб
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Настроить
+Mapping.strings::MAPPING_EDGE_HANDLES	Маркеры краёв
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Контур
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Автоматически
+Mapping.strings::MAPPING_DEPTH_CURVE	Кривая глубины
+Mapping.strings::MAPPING_DEPTH_INSET	Отступ от края
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Заменить фон мэппинга?
+Mapping.strings::MAPPING_CUBE_TITLE	3D-куб
+Mapping.strings::MAPPING_SNAP_CORNERS	Привязка углов
+Mapping.strings::MAPPING_TUT_4_TITLE	Реагируйте на музыку
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Нельзя добавить точки к изогнутой фигуре. Для продолжения сбросьте её до четырёхугольника.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Выбрать другую фигуру
+Mapping.strings::MAPPING_ANCHOR_COUNT	Якоря: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Добавьте визуалы и эффекты
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Повторить анализ
+Mapping.strings::April Tag Tracking	Отслеживание AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Создайте опорное изображение для выравнивания проекции.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	По горизонтали
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Размер точек
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Выбрано: %d. Нажмите, чтобы добавить ещё.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Не удалось создать маску главного объекта.
+Mapping.strings::MAPPING_TUT_2_TITLE	Создавайте и подгоняйте фигуры
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Показать границу
+Mapping.strings::MAPPING_CONTOUR_FAST	Быстро
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Шаблон маппинга
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Сфотографируйте проекцию и используйте снимок как фон мэппинга.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Общие настройки
+Mapping.strings::MAPPING_TUT_3_BODY	В режиме воспроизведения заполните фигуры шейдерами, видео и эффектами в реальном времени.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Подробно
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Больше не показывать
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Далеко → Близко. Перетащите кривую или её маркер, чтобы получить один плавный изгиб.
+Mapping.strings::Allow camera access to capture a mapping background.	Разрешите доступ к камере, чтобы снять фон мэппинга.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Вставить из буфера
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	При первом использовании скачивается модель глубины (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Изменить визуал
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Предпросмотр шаблона маппинга
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Большой
+Mapping.strings::MAPPING_DEPTH_PHOTO	Фото
+Mapping.strings::MAPPING_RECTANGLE_NONE	Прямоугольники не найдены.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Распознавание фигуры...
+Mapping.strings::MAPPING_TUT_1_TITLE	Проецируйте на что угодно
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Открыть Настройки
+Mapping.strings::MAPPING_UNHIDE	Показать
+Mapping.strings::MAPPING_ANCHOR_POINT	Якорь
+Mapping.strings::MASK	МАСКА
+Mapping.strings::MAPPING_BEND	Изгиб
+Mapping.strings::MAPPING_POINT	Добавить точку
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Поиск прямоугольников…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Импортируйте изображение с прозрачным фоном
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Перетащите углы по краям поверхности
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Переместить якорь %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Умное распознавание фигур
+Mapping.strings::MAPPING_CONTOUR_FINE	Тонкие
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Время анализа истекло. Попробуйте более простое изображение.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Предпросмотр
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Удалить якорь %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Добавить фигуру
+Mapping.strings::MAPPING_PERSPECTIVE	Перспектива
+Mapping.strings::MAPPING_ROTATE	Повернуть
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Открыть фотогалерею
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Добавить прозрачное изображение
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Ориентация проектора
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Граница %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Фотофон
+Mapping.strings::MAPPING_TUT_COACH_ADD	Нажмите +, чтобы добавить первую фигуру
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Главный объект
+Mapping.strings::MAPPING_EDGES	Края
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Шахматный узор
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Некорректное изображение
+Mapping.strings::MAPPING_EXPORT_SAVED	Сохранено в Фото
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Выберите PNG с прозрачным фоном.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Распознано прямоугольников: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Изменить глубину
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Разрешить сохранение в Фото
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Заменить
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Отменено.
+Mapping.strings::MAPPING_TUT_SKIP	Пропустить обучение
+Mapping.strings::4 (Square)	4 (квадрат)
+Mapping.strings::MAPPING_TRANSFORM	Трансформация
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Нажмите на деталь фото, чтобы закрепить её. Для отмены снова нажмите «Якорь».
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Влево
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Главный объект не найден.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	По вертикали
+Mapping.strings::MAPPING_TUT_2_BODY	Добавьте квадраты, круги, кубы и текст, затем перетащите углы к краям реального предмета.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Здесь не найдена фигура. Нажмите ещё раз.
+Mapping.strings::MAPPING_EXPORT_SHARE	Поделиться
+Mapping.strings::MAPPING_RETURN_HOME	На главный экран
+Mapping.strings::MAPPING_TUT_CONTINUE	Начать создавать
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Вверх ногами
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Средний
+Mapping.strings::MAPPING_EXPORT_SAVING	Сохранение…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Анализ фигур...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Используйте фото как фоновый ориентир.
+Mapping.strings::MAPPING_SHOW_VISUAL	Показать визуал
+Mapping.strings::Corners	Углы
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Шаблон
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	По умолчанию
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Явные фигуры не найдены. Уменьшите «Мин. размер», выберите область «Все» или используйте «Главный объект».
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Нажмите на фигуру, которую хотите извлечь.
+Mapping.strings::MAPPING_TUT_NEXT	Далее
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Переключает между типами «Вырезка», «Глубина» и «Линии».
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Переместить якорь
+Mapping.strings::MAPPING_DELETE	Удалить
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Выберите способ добавления фото в Мэппинг.
+Mapping.strings::MAPPING_SHAPE_TEXT	Текст
+Mapping.strings::Use Template Image	Использовать шаблон
+Mapping.strings::MAPPING_ROUND_CORNER	Скруглить угол
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Многоугольники не поддерживают деформацию входного изображения. Нажмите «Воспроизведение» и переключитесь в режим маски.
+Mapping.strings::MAPPING_CORNER_RADIUS	Радиус угла
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Нет пригодных данных изображения.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Отразить верт.
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Удалить якорь
+Mapping.strings::A camera is required to capture a mapping background.	Для съёмки фона мэппинга нужна камера.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Использовать шаблон
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Параметры
+Mapping.strings::A camera is required for April Tag Tracking.	Для отслеживания AprilTag нужна камера.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Спроецируйте четыре метки AprilTag для автоматической съёмки и выравнивания фона.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Можно использовать только один фон мэппинга. Новый фон заменит текущий.
+Mapping.strings::MAPPING_CUBE_ROLL	Крен
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Контрастные цвета
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Изображение загружено. Поиск прямоугольников…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Чувствительность
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Введите текст
+Mapping.strings::MAPPING_SHAPE_POLYGON	Многоугольник
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Сделайте фото, чтобы автоматически распознать фигуры
+Mapping.strings::MAPPING_REMOVE_WELD	Разъединить углы
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Добавить фон мэппинга
+Mapping.strings::MAPPING_OK	ОК
+Mapping.strings::Camera access needed	Нужен доступ к камере
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Сначала скопируйте изображение в буфер обмена и повторите попытку.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Вручную
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Детализация фигуры
+Mapping.strings::MAPPING_TUT_1_BODY	Мэппинг превращает реальные предметы в экраны. Нарисованные здесь фигуры станут светом от проектора.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Мин. размер
+Mapping.strings::MAPPING_ROTATE_180	Повернуть на 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Выберите способ съёмки поверхности для проекции.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Настройки мэппинга
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Многоугольники доступны только в режиме маски
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Прямоугольная маска
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Проектор на месте
+Onboarding.strings::CONNECTION_PLACE_TITLE	Установите проектор
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Займёт 1–2 минуты
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Подключите оба устройства к одной сети Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Нет, мне нужен проектор
+Onboarding.strings::CONNECTION_LINK_MANUAL	Подключить вручную
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Задайте свои предпочтения
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Создавайте впечатляющие визуальные эффекты, оживляющие ваше пространство.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Кабель подключён
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Создайте свой первый тестовый видеомэппинг
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Нет проектора? Не проблема.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Выберите его в списке AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Проектор подключён
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Проще всего настроить
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Подключите проектор
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Цель
+Onboarding.strings::WELCOME_TITLE	Добро пожаловать в\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Попробовать на этом экране
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link или AirPlay — удобно для пробы.
+Onboarding.strings::CONNECTION_DONE_BODY	Проектор готов. Давайте сделаем мэппинг вашего первого объекта.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Однотонный
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Приглушите свет для лучших цветов
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Подключите конец HDMI к проектору
+Onboarding.strings::CONNECTION_HELP_CABLE	Плотно вставьте кабель с обеих сторон
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Видеомэппинг у вас в кармане
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Использовать AirPlay
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Настройте параметры маппинга
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Нажмите «%@», чтобы добавить фигуру.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Как это работает
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Всё готово!
+Onboarding.strings::CONNECTION_HELP_LENS	Снимите крышку объектива и выведите проектор из режима ожидания
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Откройте Lazy Lighting Link на проекторе
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Подходит для любого проектора
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Включите проектор и выберите HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Ищем кота
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Проектор пока не нужен
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Включите Apple TV или проектор с AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Попробуйте это и проверьте ещё раз.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Приложение открыто
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Они в одной сети Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Верните сместившийся угол на место.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Начните творить сейчас, проектор добавите позже
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Ваш первый видеомэппинг готов
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Подключите кабелем %@–HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Посмотрите рекомендованное оборудование для полноценной системы видеомэппинга.
+Onboarding.strings::ONBOARDING_TAGLINE	Видеомэппинг у вас в кармане.
+Onboarding.strings::CONNECTION_POWER_BODY	Нажмите кнопку питания и снимите крышку объектива, если она есть.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Создайте свой первый видеомэппинг
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Создайте своё первое шоу за считаные минуты
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Мой первый мэппинг
+Onboarding.strings::CONNECTION_CONNECTING	Подключение…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Делайте мэппинг на чём угодно — нужен только телефон.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Подключите проектор, чтобы показать свой видеомэппинг
+Onboarding.strings::CONNECTION_SKIP_SETUP	Пропустить настройку проектора
+Onboarding.strings::CONNECTION_HELP_POWER	Убедитесь, что проектор включён
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Плитка
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Рекомендуемые проекторы\nи аксессуары
+Onboarding.strings::CONNECTION_METHOD_TITLE	Выберите способ подключения
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Начать без проектора
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link превращает проектор в беспроводной экран и может сам воспроизводить готовые видео. Скачайте его из магазина приложений на проекторе.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Посмотрите, как он засветится
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Отлично! Давайте запустим ваш новый видеомэппинг.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Нажмите на выделенный визуал, чтобы он засветился.
+Onboarding.strings::WELCOME_SUBTITLE	Видеомэппинг — это просто
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Соедините порт Lightning на %@ с портом HDMI проектора.
+Onboarding.strings::CONNECTION_METHOD_BODY	Подключите проектор к этому устройству и создайте свой первый видеомэппинг.
+Onboarding.strings::CONNECTION_DONE_TITLE	Всё готово!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Соедините порт USB на %@ с портом HDMI проектора.
+Onboarding.strings::CONNECTION_PLACE_BODY	Поставьте его на стол или штатив и направьте на то, что хотите подсветить.
+Onboarding.strings::WELCOME_START_BUTTON	Начать
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Готовим ваш проект
+Onboarding.strings::CONNECTION_CHECK_NO	Нет, не вижу
+Onboarding.strings::CONNECTION_TV_TITLE	Нет проектора? Не проблема.
+Onboarding.strings::ONBOARDING_PICK_BODY	Выберите шаблон, чтобы начать
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Пока не удаётся найти проектор
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Видеомэппинг готов!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Откройте Live Cast в приложении
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Подключить без проводов
+Onboarding.strings::CONNECTION_CHECK_BODY	Сейчас проектор должен показывать белую сетку с логотипом Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	Если проектор уже есть, поможем подключить его за минуту. Если нет, вы всё равно можете начать творить прямо сейчас.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Подключите кабель к %@
+Onboarding.strings::CONNECTION_HELP_PORT	Попробуйте другой порт HDMI или кабель
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Сохраняем ваш видеомэппинг
+Onboarding.strings::CONNECTION_HELP_RETRY	Проверить ещё раз
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Продолжая, вы принимаете документы «%1$@» и «%2$@»
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Да, даже тот, что пылится в дальнем углу шкафа.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Выберите стиль
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Если у адаптера есть порт зарядки, подключите к нему питание
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Без задержки
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Впервые? Откройте инструкцию
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	%@ и проектор должны быть в одной сети.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Направлен на объект, примерно по центру
+Onboarding.strings::CONNECTION_CABLE	Подключить по кабелю
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	По кабелю или без проводов
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Нужен кабель?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Если проектор не подключается автоматически, выберите на нём вход HDMI.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Включите Apple TV или проектор с AirPlay, затем выберите его в списке.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Загружаем ваши визуалы
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Отключите кабель и подключите его снова
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Выведем изображение на стену
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Примерно в 1–3 м
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Это можно изменить позже.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Ждём проектор…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Нажмите +, чтобы выбрать визуал.
+Onboarding.strings::CONNECTION_POWER_TITLE	Включите проектор
+Onboarding.strings::CONNECTION_HDMI_TITLE	Выберите HDMI на проекторе
+Onboarding.strings::CONNECTION_HELP_INPUT	Выберите на проекторе вход (источник) HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Ищем ваш проектор…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Коробка
+Onboarding.strings::CONNECTION_CHECK_TITLE	Вы видите это на стене?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Подправьте маппинг
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Устройство подключено, так что обычно дело в настройке проектора.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Начать мэппинг
+Onboarding.strings::CONNECTION_TV_BODY	Воспроизводите визуалы прямо на экране и подключите проектор, когда он у вас появится.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Применяем ваш стиль
+Onboarding.strings::WELCOME_TITLE_ALT	Добро пожаловать в\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Ещё один шаг до вашего первого видеомэппинга
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Открыть инструкцию
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Подойдёт любой проектор
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Проектор включён
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Подключить мой проектор
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Создайте свой первый мэппинг
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Выберите шаблон
+Onboarding.strings::CONNECTION_CHECK_YES	Да, вижу
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Создавайте визуальные эффекты прямо сейчас, а проектор подключите позже.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Проектор появится ниже. Коснитесь его, чтобы подключиться.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Всё идеально совпадает.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Создайте свой первый проект
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Подобрать кабели
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Если оно ещё не установлено, скачайте его из магазина приложений проектора.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Делайте мэппинг на чём угодно — нужен только iPad.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	У меня пока нет проектора
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Завихрение
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Мерцание
+Parameters.strings::PARAMETERS_BLOOM	Засветка
+Parameters.strings::PARAMETERS_CHARGE	Заряд
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Дрейф
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Засветка глубины
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Число слоёв
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Наклон граней
+Parameters.strings::PARAMETERS_SHATTER	Раскалывание
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Длина тени
+Parameters.strings::PARAMETERS_VEL_FLOW	Поток скорости
+Parameters.strings::PARAMETERS_GROUP_TIME	Время
+Parameters.strings::PARAMETERS_TRAILS	Следы
+Parameters.strings::PARAMETERS_TILE_SIZE	Размер плиток
+Parameters.strings::PARAMETERS_SMOKE	Дым
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Толщина нитей
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Оттенок плиток
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Контраст краёв
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Завитки пламени
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Теплота лампы
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Прозрачный фон
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Разброс цвета
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Число нитей
+Parameters.strings::PARAMETERS_NODE_COUNT	Число узлов
+Parameters.strings::PARAMETERS_ROTATE_X	Поворот X
+Parameters.strings::PARAMETERS_SLICES	Секторы
+Parameters.strings::PARAMETERS_GROUP_RING	Кольцо
+Parameters.strings::PARAMETERS_GROUP_FX	Эффекты
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Скорость палитры
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Искра пера
+Parameters.strings::PARAMETERS_BRIGHTNESS	Яркость
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Свечение краёв
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Сглаживание
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Дисперсия
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Дрожание линий
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Дыхание точек
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Плотность символов
+Parameters.strings::PARAMETERS_CHAOS	Хаос
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Скорость
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Разрыв
+Parameters.strings::PARAMETERS_SPREAD	Разброс
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Толщина молний
+Parameters.strings::PARAMETERS_VALUE	Значение
+Parameters.strings::PARAMETERS_BORDER_COLOR	Цвет края
+Parameters.strings::PARAMETERS_SWIRL	Вихрь
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Теплота металла
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Скорость туннеля
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Глубина чеканки
+Parameters.strings::PARAMETERS_FLICKER	Мерцание
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Сглаживание капель
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Физика
+Parameters.strings::PARAMETERS_POST_FX	Финальные эффекты
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Комиксовые чернила
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Параллакс глубины
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Дрейф плиток
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Масштаб прожилок
+Parameters.strings::PARAMETERS_TILES	Плитки
+Parameters.strings::PARAMETERS_VIEW_Y	Обзор Y
+Parameters.strings::PARAMETERS_BOUNCE	Отскок
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Разделение цвета
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Высота света
+Parameters.strings::PARAMETERS_NODES	Узлы
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Перемешивание областей
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Частота палитры
+Parameters.strings::PARAMETERS_PHASE_B	Фаза синего
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Ширина бликов
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Колебания капель
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Циклы цвета
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Свечение потёков
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Число эхосигналов
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Слои штриховки
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Угол света
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Интервал эха
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Размер плиток
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Ореол
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Узор
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Число слоёв
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Смена пикселей
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Послесвечение
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Ширина отверстия
+Parameters.strings::PARAMETERS_GROUP_BOX	Коробка
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Цвет пламени
+Parameters.strings::PARAMETERS_POS_Y	Позиция Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Ширина развёртки
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Количество дождя
+Parameters.strings::PARAMETERS_DETAIL	Детализация
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Смещение тона
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Резкость завес
+Parameters.strings::PARAMETERS_OBLIQUE	Наклон
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Движение пластин
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	Разделение RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Порядок штрихов
+Parameters.strings::PARAMETERS_ROTATE	Повернуть
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Глубина рельефа
+Parameters.strings::PARAMETERS_WARMTH	Теплота
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Лоскутный узор
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Число молний
+Parameters.strings::PARAMETERS_COLOR	Цвет
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Блеск капель
+Parameters.strings::PARAMETERS_SMOOTHNESS	Сглаживание
+Parameters.strings::PARAMETERS_VIGNETTE	Виньетка
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Разнообразие трубок
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Размер точек
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Пробег блика
+Parameters.strings::PARAMETERS_DRAW_HUE	Тон рисования
+Parameters.strings::PARAMETERS_WALL_HUE	Тон стен
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Притяжение линий
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Блуждание
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Свет 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Скорость масштаб.
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Частота мерцания
+Parameters.strings::PARAMETERS_FLOW_SPEED	Скорость потока
+Parameters.strings::PARAMETERS_GROUP_COLOR	Цвет
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Ширина импульса
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Красный свет
+Parameters.strings::PARAMETERS_PHASE	Фаза
+Parameters.strings::PARAMETERS_REPETITIONS	Повторения
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Оттенок звёзд
+Parameters.strings::PARAMETERS_BREATHE	Дыхание
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Несовмещение
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Отклик на уклон
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Столкновение
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Каскад
+Parameters.strings::PARAMETERS_HUE_SHIFT	Сдвиг тона
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Разброс глубины
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Толщина линий
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Шаг колец
+Parameters.strings::PARAMETERS_DYE_FLOW	Поток красителя
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Толщина линий
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Свечение швов
+Parameters.strings::PARAMETERS_MODE	Режим
+Parameters.strings::PARAMETERS_RING_WIDTH	Ширина колец
+Parameters.strings::PARAMETERS_DEPTH	Глубина
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Длина мазка
+Parameters.strings::PARAMETERS_GROUP_OPENING	Отверстие
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Контраст штриховки
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Размер кисти
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Свет в центре
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Радиус капель
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Ширина лазера
+Parameters.strings::PARAMETERS_DEPTH_CURL	Завитки
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	След сканирования
+Parameters.strings::PARAMETERS_ERUPTION	Извержение
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Частота цвета
+Parameters.strings::PARAMETERS_VEL_TRAILS	Следы скорости
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Непрозрачность
+Parameters.strings::PARAMETERS_SQUARE	Квадрат
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Блики
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Насыщенность акцента
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Толщина пера
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Деформация текстуры
+Parameters.strings::PARAMETERS_ACCENT_HUE	Тон акцента
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Охват волны
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Спирали
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Количество цвета
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Блеск
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Линии фона
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Полосы / Виньетка
+Parameters.strings::PARAMETERS_EXPONENT	Степень
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Скорость колебаний
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Скорость цикла цвета
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Масштаб отражений
+Parameters.strings::PARAMETERS_RINGS	Кольца
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Засветка
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Затухание
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Альфа слоя
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Размер капель
+Parameters.strings::PARAMETERS_NODE_ORBIT	Орбита узлов
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Жар
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Усиление бликов
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Яркость воды
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Ширина свинца
+Parameters.strings::PARAMETERS_CORE_BIAS	Влияние центра
+Parameters.strings::PARAMETERS_L2_INTENSITY	Интенсивность L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Жемчужный белый
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Высота отверстия
+Parameters.strings::PARAMETERS_SEQUENCE	Последовательность
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Масштаб клеток
+Parameters.strings::PARAMETERS_PALETTE	Палитра
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Ступени цвета
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Заряд глубины
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Насыщенность
+Parameters.strings::PARAMETERS_KALEIDO	Калейдоскоп
+Parameters.strings::PARAMETERS_SPEED	Скорость
+Parameters.strings::PARAMETERS_CURVE	Кривая
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Усиление формы
+Parameters.strings::PARAMETERS_NODE_SIZE	Размер узлов
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Свечение следа
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Контраст
+Parameters.strings::PARAMETERS_GRAVITY	Гравитация
+Parameters.strings::PARAMETERS_HORIZONTAL	По горизонтали
+Parameters.strings::PARAMETERS_ITERATIONS	Итерации
+Parameters.strings::PARAMETERS_LINE_WIDTH	Толщина линий
+Parameters.strings::PARAMETERS_BREAKUP	Распад
+Parameters.strings::PARAMETERS_COLOR_BOOST	Усиление цвета
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Число лент
+Parameters.strings::PARAMETERS_INTENSITY	Интенсивность
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Скорость цикла
+Parameters.strings::PARAMETERS_RAINBOW	Радуга
+Parameters.strings::PARAMETERS_PULSE	Пульсация
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Форма
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Структура
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Яркость ткани
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Толщина стен
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Колыхание ветра
+Parameters.strings::PARAMETERS_BANDS	Полосы
+Parameters.strings::PARAMETERS_WIDTH	Ширина
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Дрожь руки
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Поток
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Путь волны
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Число завес
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Гудение
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Оттенок лазера
+Parameters.strings::PARAMETERS_ROTATE_Y	Поворот Y
+Parameters.strings::PARAMETERS_PETALS	Лепестки
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Разброс радуги
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Цветовой тон A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Яркость фона
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Тепловизор
+Parameters.strings::PARAMETERS_PAN_BASE	Базовый сдвиг
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Сила деформации
+Parameters.strings::PARAMETERS_WAVE_SPEED	Скорость волн
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Строки развёртки
+Parameters.strings::PARAMETERS_OVERSCAN	Вылет за края
+Parameters.strings::PARAMETERS_WARP_SCALE	Масштаб деформации
+Parameters.strings::PARAMETERS_FOV	Поле зрения
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Кривая глубины
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Горящие трубки
+Parameters.strings::PARAMETERS_INK_TRAILS	Следы чернил
+Parameters.strings::PARAMETERS_ROUGHNESS	Шероховатость
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Резкость гребня
+Parameters.strings::PARAMETERS_Z_SPEED	Скорость Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Ширина луча
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Мягкость дыма
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Зелёный / Фиолетовый
+Parameters.strings::PARAMETERS_SCALE	Масштаб
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Цикл цвета
+Parameters.strings::PARAMETERS_GAMMA	Гамма
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Сглаживание калейдо
+Parameters.strings::PARAMETERS_GROUP_BORDER	Край
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Размер роя
+Parameters.strings::PARAMETERS_GROUP_DRAW	Рисование
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Синий свет
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Касание
+Parameters.strings::PARAMETERS_REPEAT	Повторять
+Parameters.strings::PARAMETERS_ROTATE_BASE	Базовый поворот
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Глубина складок
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Свет
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Яркость корки
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Деформация глубины
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Материал
+Parameters.strings::PARAMETERS_LIGHT_MODE	Светлый режим
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Свечение углей
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Скорость стекания
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Зернистость
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Трансформация
+Parameters.strings::PARAMETERS_RADIUS	Радиус
+Parameters.strings::PARAMETERS_TWIST	Скручивание
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Число столбцов
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Скручивание
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Сноп искр
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Хорус
+Parameters.strings::PARAMETERS_WIGGLE	Колебания
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Шаг штриховки
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Ширина колец
+Parameters.strings::PARAMETERS_HUE_SPEED	Скорость тона
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Преломление
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Сцепление с краями
+Parameters.strings::PARAMETERS_FILL_OPACITY	Непрозрачность заливки
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Блеск лака
+Parameters.strings::PARAMETERS_AMPLITUDE	Амплитуда
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Сдвиг разрывов
+Parameters.strings::PARAMETERS_THICKNESS	Толщина
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Источник палитры
+Parameters.strings::PARAMETERS_EMBERS	Угли
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Дыхание
+Parameters.strings::PARAMETERS_GROUP_LOOK	Вид
+Parameters.strings::PARAMETERS_COLOR_FLOW	Поток цвета
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Контраст штрихов
+Parameters.strings::PARAMETERS_VIEW_X	Обзор X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Ответвления
+Parameters.strings::PARAMETERS_BACKGROUND	Фон
+Parameters.strings::PARAMETERS_ALPHA	Альфа
+Parameters.strings::PARAMETERS_PIE_FILL	Заливка сектора
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Поток текстуры
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Шаг точек
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Толщина линий
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Контраст текстуры
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Высота света
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Полоса тона
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Цвет чернил
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Столкновения фигур
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Рельеф поверхности
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Частота колебаний
+Parameters.strings::PARAMETERS_GROUP_POST	Постобработка
+Parameters.strings::PARAMETERS_FADE	Исчезновение
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Зелёный свет
+Parameters.strings::PARAMETERS_MELT	Плавление
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Дальность связей
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Сглаживание складок
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Число складок
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Сила линзы
+Parameters.strings::PARAMETERS_LIGHT	Свет
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Влияние формы
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Охват ударов
+Parameters.strings::PARAMETERS_SHARPNESS	Резкость
+Parameters.strings::PARAMETERS_CORONA	Корона
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Изгиб глубины
+Parameters.strings::PARAMETERS_BRANCHES	Ветви
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Базовый поворот Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Масштаб туманности
+Parameters.strings::PARAMETERS_STRIPES_VIG	Полосы/Виньетка
+Parameters.strings::PARAMETERS_DEPTH_HUE	Цветовой тон
+Parameters.strings::PARAMETERS_FLOW	Поток
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Влияние тона
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Зеркальные блики
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Применить ко всем видео
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Сверкание
+Parameters.strings::PARAMETERS_MOTION	Движение
+Parameters.strings::PARAMETERS_SIZE	Размер
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Ширина лент
+Parameters.strings::PARAMETERS_LAYERS	Слои
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Итерации давления
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Рост масштаба
+Parameters.strings::PARAMETERS_LIQUIFY	Разжижение
+Parameters.strings::PARAMETERS_WARP_SPEED	Скорость деформации
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Тон чернил
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Масштаб текстуры
+Parameters.strings::PARAMETERS_GROUP_MOTION	Движение
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Ветвление
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Детализация цвета
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Частота сбоев
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Яркость
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Спад эха
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Непрозрачность фона
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Сияние звёзд
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Светопропускание
+Parameters.strings::PARAMETERS_GROUP_GLOW	Свечение
+Parameters.strings::PARAMETERS_WARP_AMT	Сила деформации
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Бегуны
+Parameters.strings::PARAMETERS_ROT_X_BASE	Базовый поворот X
+Parameters.strings::PARAMETERS_STYLE	Стиль
+Parameters.strings::PARAMETERS_PALETTE_VAL	Яркость палитры
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Высота пламени
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Дальность
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Сила тонировки
+Parameters.strings::PARAMETERS_FOCAL	Фокусное расстояние
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Мягкая альфа
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Цвет гребня
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Радиус клеток
+Parameters.strings::PARAMETERS_SPIN	Вращение
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Мерцание
+Parameters.strings::PARAMETERS_CURL	Завитки
+Parameters.strings::PARAMETERS_ORBIT	Орбита
+Parameters.strings::PARAMETERS_COVERAGE	Покрытие
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Следовать мазкам
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Детали мазков
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Масштаб фрактала
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Разделение слоёв
+Parameters.strings::PARAMETERS_SPARK	Искра
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Число контуров
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Пауза
+Parameters.strings::PARAMETERS_HUE	Цветовой тон
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Свечение
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Вспышка неба
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Оттенок бегунов
+Parameters.strings::PARAMETERS_FALLOFF	Затухание
+Parameters.strings::PARAMETERS_GROUP_NOISE	Шум
+Parameters.strings::PARAMETERS_BORDER	Край
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Число строк
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Отклик на глубину
+Parameters.strings::PARAMETERS_TORUS_TUBE	Трубка тора
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Свечение светлячков
+Parameters.strings::PARAMETERS_VIEW_Z	Обзор Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Режим Перлина
+Parameters.strings::PARAMETERS_SHAPE	Форма
+Parameters.strings::PARAMETERS_TURBULENCE	Турбулентность
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Угол сканирования
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Растрескивание
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Глубина волн
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Разброс капель
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Поп-контраст
+Parameters.strings::PARAMETERS_OPEN	Открыть
+Parameters.strings::PARAMETERS_WAVE	Волна
+Parameters.strings::PARAMETERS_CLEAR	Очистить
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Туннель
+Parameters.strings::PARAMETERS_ROUNDNESS	Округлость
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Цикл цвета
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Частота ударов
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Скорость вращения
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Вращение растра
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Сила волн
+Parameters.strings::PARAMETERS_GLOW	Свечение
+Parameters.strings::PARAMETERS_INK	Чернила
+Parameters.strings::PARAMETERS_GROUP_BLOB	Капля
+Parameters.strings::PARAMETERS_PALETTE_SAT	Насыщенность палитры
+Parameters.strings::PARAMETERS_EMOJI	Эмодзи
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Отбрасываемые тени
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Ширина швов
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Число колец
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Преломление воды
+Parameters.strings::PARAMETERS_PHASE_R	Фаза красного
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Вращение
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Масштаб призм
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Вращение текстуры
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Фокус на краях
+Parameters.strings::PARAMETERS_WOBBLE	Покачивание
+Parameters.strings::PARAMETERS_LINES	Линии
+Parameters.strings::PARAMETERS_COMPLEXITY	Сложность
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Длина следа
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Масштаб чеканки
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Сила света
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Сдвиг складок
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Освещение
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Температура
+Parameters.strings::PARAMETERS_ECHO	Эхо
+Parameters.strings::PARAMETERS_INK_BRIGHT	Яркость чернил
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Плотность изолиний
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Свет 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Светлота
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Масштаб стёкол
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Радиус тора
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Переливы
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Смешение красок
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Преломление глубины
+Parameters.strings::PARAMETERS_DARKNESS	Затемнение
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Шаг сетки
+Parameters.strings::PARAMETERS_RATE	Темп
+Parameters.strings::PARAMETERS_BEND	Изгиб
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Движение цвета
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Послесвечение
+Parameters.strings::PARAMETERS_FOLD	Складка
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Мерцание
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Яркость туманности
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Жидкость
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Текстура
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Масштаб дыма
+Parameters.strings::PARAMETERS_TINT	Тонирование
+Parameters.strings::PARAMETERS_FILL_COLOR	Цвет заливки
+Parameters.strings::PARAMETERS_EVOLVE	Развитие
+Parameters.strings::PARAMETERS_COLOR_SPEED	Скорость цвета
+Parameters.strings::PARAMETERS_L1_INTENSITY	Интенсивность L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Сдвиг цвета
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Число линий
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Изломанность
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Длина полос
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Степень заливки
+Parameters.strings::PARAMETERS_ROTATION	Вращение
+Parameters.strings::PARAMETERS_ZOOM	Масштабирование
+Parameters.strings::PARAMETERS_BACK_Z	Задняя стенка Z
+Parameters.strings::PARAMETERS_DROP	Падение
+Parameters.strings::PARAMETERS_DARK_MODE	Тёмный режим
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Качание оттенка
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Размер звёзд
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Толщина трубки
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Усиление цвета
+Parameters.strings::PARAMETERS_POS_X	Позиция X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Размер капель
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Заливка полос
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Угол потёков
+Parameters.strings::PARAMETERS_BLOB_COUNT	Число капель
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Импульс связей
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Полупрозрачность
+Parameters.strings::PARAMETERS_FREQUENCY	Частота
+Parameters.strings::PARAMETERS_MORPH	Морфинг
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Фрактал
+Parameters.strings::PARAMETERS_SHINE	Сияние
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Вспышка головы
+Parameters.strings::PARAMETERS_AMOEBAS	Амёбы
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Точка таяния
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Топливо
+Parameters.strings::PARAMETERS_VERTICAL	По вертикали
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Масштаб граней
+Parameters.strings::PARAMETERS_SATURATION	Насыщенность
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Диапазон глубины
+Parameters.strings::PARAMETERS_GROUP_FILL	Заливка
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Хаос столбцов
+Parameters.strings::PARAMETERS_FORCE	Сила
+Parameters.strings::PARAMETERS_CELL_SIZE	Размер ячеек
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Масштаб воды
+Parameters.strings::PARAMETERS_GROUP_FLARE	Вспышка
+Parameters.strings::PARAMETERS_MOVE	Перемещение
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Цвет газа
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Длина потёков
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Вращение
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Размер блоков
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Рябь
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Встречные волны
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Плотность точек
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Число потоков
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Геометрия
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Темп дыхания
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Угол орбиты
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Число звёзд
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Управление
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Сигнал
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Оттенок светлячков
+Parameters.strings::PARAMETERS_ANIM_SPEED	Скорость анимации
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Свечение контуров
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Оттенок тонировки
+Parameters.strings::PARAMETERS_GROUP_VIEW	Обзор
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Турбулентность
+Parameters.strings::PARAMETERS_DRIFT	Дрейф
+Parameters.strings::PARAMETERS_PHASE_G	Фаза зелёного
+Parameters.strings::PARAMETERS_WANDER	Блуждание
+Parameters.strings::PARAMETERS_STRANDS	Нити
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Свечение граней
+Parameters.strings::PARAMETERS_WARP	Деформация
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Яркость вывода
+Parameters.strings::PARAMETERS_OPACITY	Непрозрачность
+Parameters.strings::PARAMETERS_RIPPLE	Рябь
+Parameters.strings::PARAMETERS_AMBIENT	Фоновый свет
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Расположение
+Parameters.strings::PARAMETERS_DOT_RADIUS	Радиус точки
+Parameters.strings::PARAMETERS_SPACING	Интервал
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Число пикселей
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Встречная скорость
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Вывод
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Плазма
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Оттенок молнии
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Запотевание стекла
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Сочность
+Parameters.strings::PARAMETERS_OCTAVES	Октавы
+Parameters.strings::PARAMETERS_CONTRAST	Контраст
+Parameters.strings::PARAMETERS_DENSITY	Плотность
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Плотность звёзд
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Захват цвета
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Хвост кометы
+Parameters.strings::PARAMETERS_VARIATION	Вариация
+Parameters.strings::PARAMETERS_SCROLL	Прокрутка
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Пути
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Ширина прожилок
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Полировка
+Parameters.strings::PARAMETERS_GROUP_RINGS	Кольца
+Parameters.strings::PARAMETERS_TIME_SPEED	Скорость времени
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Ширина лент
+Parameters.strings::PARAMETERS_GROUP_WARP	Деформация
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Цветовой тон B
+Parameters.strings::PARAMETERS_BAND_PUSH	Сдвиг полос
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Непрозрачность края
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Утолщённые линии
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Перезаписать сохранение или создать новую копию?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Плавно совместить одну сцену со следующей
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Видео
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Камеры не найдены. Подключите камеру и нажмите «Обновить».
+Play.strings::PLAY_ALL	Все
+Play.strings::TV_AIRPLAY_PICKER_HELP	Выберите проектор, телевизор или Apple TV для автоматического подключения. Устройства нет в списке? Используйте «Повтор экрана» в Пункте управления.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Откройте Пункт управления
+Play.strings::TV_UPLOAD_MISSING_FILE	Файл записи отсутствует.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Сила впрыска
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	При необходимости идёт загрузка из iCloud. Не закрывайте этот экран или нажмите «Отмена».
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Меньший битрейт и больший запас пропускной способности для стабильного воспроизведения.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Фоновый визуал с маской фигур: единое непрерывное изображение на всех фигурах.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Непрозрачность соседних кадров
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Подключить
+Play.strings::SKETCH_ERASER	Ластик
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Не удалось связаться с телевизором. Убедитесь, что оба устройства в одной сети Wi-Fi, а приложение на ТВ открыто.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Перетаскивайте углы фото, пока белая рамка 16:9 не совпадёт с проекцией. Меняйте масштаб двумя пальцами и перемещайте изображение для точной подгонки.
+Play.strings::TV_WIRELESS_CAST_TITLE	Беспроводное подключение
+Play.strings::TV_LAZY_LINK_TITLE	Подключение через Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — ожидание сигнала…
+Play.strings::TV_PAIR_REJECTED_FORMAT	Телевизор отклонил аутентификацию (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d к
+Play.strings::PLAY_DRAW_EFFECTS	Эффекты рисования
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Выберите, какие эффекты применять до обрезки входного изображения, а какие — после.
+Play.strings::SKETCH_DRAW_IN	Рисовать в
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Тон рисования
+Play.strings::FX_NAME_ZOOM	Масштаб
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Чёт–нечет
+Play.strings::PLAY_SHADERS	Шейдеры
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Обновлено: %@
+Play.strings::PLAY_BANK_HEADING	БАНК
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	ТВ
+Play.strings::Add your first effect	Добавьте первый эффект
+Play.strings::SHADER_PARAM_SPEED	Скорость
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Принимает на всех каналах MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Выберите устройство из списка
+Play.strings::TV_NO_PROJECTORS_FOUND	Проекторы не найдены
+Play.strings::PARAM_INFO_SET_BPM	Задать BPM
+Play.strings::PLAY_SAVE_CANCEL	Отмена
+Play.strings::PLAY_FX_PRE_CROP	До обрезки
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Эффекты накладываются поверх визуала.\nПопробуйте «Калейдоскоп» или «Плитку».
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Разрешите Lazy Lighting доступ к локальной сети в Настройках, чтобы найти телевизор.
+Play.strings::PLAY_FULL_SCREEN	На весь экран
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Восстановить
+Play.strings::PLAY_RECORD_DURATION	Длительность
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Если хотите настроить проектор позже, это можно сделать здесь.
+Play.strings::PLAY_RECORD_TITLE	Записать
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Отмена
+Play.strings::PLAY_DRAW	Рисовать
+Play.strings::PLAY_PREVIEW_EMPTY	Добавьте визуал, чтобы начать
+Play.strings::PLAY_VISIBILITY	Видимость
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Скачайте приложение Lazy Lighting Link на проектор с Android TV или Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Возвращает настройки, обрезку и эффекты визуала к значениям по умолчанию.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Показывает название проекта рядом со значком настроек на верхней панели.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Назначить MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Подвигайте аппаратный регулятор для назначения или введите его номер CC.
+Play.strings::TV_CAST_WIFI_HINT	Убедитесь, что Lazy Lighting Link и ваше устройство подключены к одной сети Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Громкость
+Play.strings::PLAY_SAVE_SAVE_NEW	Сохранить новый
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Подключено к ТВ
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Подсветка
+Play.strings::SKETCH_REGION_OUTSIDE	Снаружи фигур
+Play.strings::SHADER_PARAM_DIAGONAL	Диагональ
+Play.strings::PLAY_VIDEO	Видео
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Не удалось прочитать сохранённое исходное изображение.
+Play.strings::PARAM_MIDI_LEARN	Обучение
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Визуалы: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Вылет за края
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Вывод
+Play.strings::SHADER_PARAM_ENABLED	Включено
+Play.strings::PARAM_MIDI_MORE_INFO	Подробнее
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Не удалось преобразовать исходное изображение в данные.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Добавить параметр
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Откройте «Playback» в приложении Lazy Lighting Link и убедитесь, что оба устройства подключены к одной сети Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Контур фигуры при обрезке
+Play.strings::PLAY_VIDEO_APPLY_ALL	Применить ко всем видео
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Ввести IP-адрес
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Выберите проектор
+Play.strings::PLAY_RECORD_START	Начать
+Play.strings::PLAY_BALL_DROP_CIRCLE	Круг
+Play.strings::PLAY_SAVE_OVERWRITE	Перезаписать
+Play.strings::TV_PLAYBACK_AVAILABLE	Готово к воспроизведению
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Низкие значения снижают нагрузку отрисовки и могут предотвратить падение FPS.
+Play.strings::PARAM_INFO_VALUE_BODY	Ползунок задаёт базовое значение параметра. Назначенный источник модуляции управляет им автоматически, а ползунок диапазона определяет начальное и конечное значения. Перетащите одну ручку за другую, чтобы обратить реакцию. Узкий диапазон даёт лёгкое движение, широкий — выразительное.
+Play.strings::SHADER_PARAM_CENTER_X	Центр X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Кисть-аэрограф
+Play.strings::SKETCH_STROKE_SMOOTHING	Сглаживание штрихов
+Play.strings::PLAY_DRAG_TO_DRAW	Рисуйте перетягиванием
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Ширина края
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Подключите проектор или внешний экран, чтобы увидеть текущую статистику вывода.
+Play.strings::PLAY_MASK_NO_SHAPES	Добавьте фигуру мэппинга, чтобы использовать маску или вырез.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Добавьте первый эффект
+Play.strings::PLAY_SAVE_OK	ОК
+Play.strings::SKETCH_BRUSH_SPRAY	Аэрограф
+Play.strings::PARAM_PREVIEW_RESIZE	Изменить размер просмотра
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Размер
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Недоступно
+Play.strings::PLAY_EDIT_MAPPING	Изменить мэппинг
+Play.strings::TV_MANUAL_ENTRY	Вручную
+Play.strings::PLAY_LOAD	Загрузить
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Эффекты
+Play.strings::TV_STOP_WIRELESS_CAST	Остановить беспроводную трансляцию
+Play.strings::SKETCH_UPDATED_JUST_NOW	Только что
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	На пересечении фигур режим «Чёт–нечет» вырезает общую область, а «Объединить» сохраняет её заполненной.
+Play.strings::SHADER_PARAM_AMOUNT	Интенсивность
+Play.strings::PLAY_VISUAL_UNASSIGNED	Не назначен фигуре
+Play.strings::FX_NAME_FISHEYE	Рыбий глаз
+Play.strings::TV_COULD_NOT_CONNECT	Не удалось подключиться
+Play.strings::PLAY_HIDE	Скрыть
+Play.strings::TV_CONNECT_MANUALLY	Подключить вручную
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Отправить на ТВ
+Play.strings::PLAY_VIDEO_PAUSE	Пауза
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Яркость следа
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Вязкость
+Play.strings::PLAY_RESET_VISUAL	Сбросить визуал
+Play.strings::TV_MANUAL_IP_MESSAGE	Введите IP-адрес телевизора из раздела «Ручное подключение».
+Play.strings::PLAY_UNHIDE_VISUAL	Показать визуал
+Play.strings::TV_AIRPLAY_BODY	Откройте Пункт управления, нажмите «Повтор экрана» и выберите Apple TV или экран AirPlay. Lazy Lighting автоматически обнаружит экран и передаст на него проекцию.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Текущий кадр сохранён в «Фото».
+Play.strings::PLAY_PRESET_DELETE	Удалить пресет
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Сохранённые мэппинги
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Добавьте первый визуал\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Этот проектор не поддерживает %@. Определённая частота обновления: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Повторить
+Play.strings::PLAY_SCENE_TRANSITION	Переход
+Play.strings::PLAY_VISUAL_COVERED	Скрыт за другим визуалом
+Play.strings::PLAY_PERFORMANCE_MODE	Производительность
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Нажмите, чтобы добавить первый визуал
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay может вызывать задержку и снижение качества. По возможности используйте HDMI.
+Play.strings::PLAY_SCENE_COLOR	Цвет сцены
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Показывать искажённый вид
+Play.strings::FX_NAME_KALEIDOSCOPE	Калейдоскоп
+Play.strings::PLAY_SETTINGS_TITLE	Настройки воспроизведения
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Скрывает только список визуалов при прокрутке разделов «Настроить» или «Эффекты».
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Переместите указатель воспроизведения дальше от края клипа.
+Play.strings::SKETCH_CLOSE_TITLE	Закрыть этот эскиз?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Сохранить
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Рендеринг %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	На слой назад
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Мы включим белый свет проектора и откроем камеру. Затем вы сможете совместить углы фотографии перед покадровым рисованием.
+Play.strings::SKETCH_DEVICE_PHOTO	Фото на устройстве
+Play.strings::FX_NAME_VINTAGE	Ретро
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Импортировать аудиофайл
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Сила свечения
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — не назначено
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Сцена %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Разрешите доступ к «Фото» в Настройках, чтобы сохранить экспортированное видео.
+Play.strings::TV_HAVING_ISSUES	Не находите проектор?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Отправить на ТВ
+Play.strings::PARAM_INFO_FACE_TITLE	Отслеживание лица
+Play.strings::PLAY_SCENES_INFO_BODY	Сцена — полный снимок ваших визуалов: все назначения, эффекты и настройки. Создайте сцену для каждого момента шоу (разогрев, дроп, эмбиент…) и переключайтесь одним нажатием во время выступления; маппинг остаётся на месте. Изменения всегда сохраняются в активную сцену.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Введите номер CC аппаратного регулятора, который хотите назначить.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Затухание следа
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Перед экспортом добавьте хотя бы одну сцену.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Здесь нельзя разделить
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Расставить сцены под музыку
+Play.strings::TV_RECOMMENDED_BADGE	Рекомендуем
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Совместите область проекции с внутренним прямоугольником. Поля вокруг сохранятся.
+Play.strings::SKETCH_BRUSH_SIZE	Размер кисти
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Доступ к локальной сети отключён
+Play.strings::PLAY_TRANSITION_DISSOLVE	Наплыв
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Гамма
+Play.strings::PLAY_INVERSE_MASK	Обратная маска
+Play.strings::TV_PROJECTORS_SECTION	Доступные проекторы
+Play.strings::PLAY_TIMELINE_MUSIC	Музыка
+Play.strings::TV_MANUAL_SCAN_QR	Сканировать QR-код
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Выбрать камеру
+Play.strings::PLAY_CUTOUT	Вырез
+Play.strings::PLAY_HIDE_ON_PAUSE	Скрывать на паузе
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Выключать звук импортированных видео
+Play.strings::PLAY_ABOUT_MASKS	О масках
+Play.strings::PLAY_FADE	Исчезновение
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Выберите длительность и начните запись
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Сбросить визуал?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Открыть инструкцию
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Оттенок края
+Play.strings::TV_PAIR_INVALID_RESPONSE	Телевизор вернул некорректный ответ аутентификации.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Сохраняет верхнюю панель и список визуалов видимыми при прокрутке.
+Play.strings::PLAY_NONE	Очистить
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Не удалось отправить
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	На слой вперёд
+Play.strings::TV_CAST_REJECTED	Телевизор отклонил подключение. Повторите попытку.
+Play.strings::PLAY_CROP_UNIFORM	Равномерно
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Теперь можно закрыть приложение. Визуал продолжит воспроизводиться на телевизоре.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Ввести вручную
+Play.strings::PLAY_TUT_TAP_SHAPES	Нажимайте на фигуры, чтобы применить визуалы
+Play.strings::PARAM_INFO_FACE_BODY	Управляйте параметром движениями головы через камеру: X и Y следуют положению лица, Поворот — его наклону. Сначала включите отслеживание в меню «Аудиореактивный».
+Play.strings::PLAY_IMPORT_IMAGE	Импорт изображения
+Play.strings::TV_CAST_BUFFER_SECTION	Буфер трансляции
+Play.strings::PLAY_DELETE	Удалить
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Не удалось загрузить фото
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Разрешите доступ к «Фото», чтобы сохранить экспортированное видео.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Скрывает верхнюю панель и список визуалов при прокрутке «Настроить».
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Резкость бликов
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Визуалы: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Общие настройки
+Play.strings::TV_PLAYBACK_SENDING	Отправка на %@…
+Play.strings::PLAY_REMOTE_VIDEO	Удалённое видео
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d кадр/с
+Play.strings::PARAM_INFO_MIDI_BODY	Управляйте параметром аппаратной ручкой или фейдером. Откройте MIDI, выберите «Обучение» и подвигайте регулятором либо введите его номер CC вручную. Назначения параметров принимают этот CC на всех каналах MIDI. Подключайте контроллеры в меню «Аудиореактивный».
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Не удалось загрузить фото. Восстановлена форма «Круг».
+Play.strings::PLAY_IMPORT_VIDEO	Импорт видео
+Play.strings::PLAY_FULLSCREEN	На весь экран
+Play.strings::PARAM_INFO_AUDIO_BODY	Пусть визуал реагирует на музыку через микрофон. Басы, Средние и Высокие следуют своим частотным полосам: басы пульсируют с бочкой, высокие — с хай-хэтом. Громкость следует общему уровню звука. Нажмите источник для назначения и задайте силу реакции диапазоном. Совет: басы на размере или яркости дают классическую пульсацию в такт.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Выбранный телевизор больше недоступен.
+Play.strings::PLAY_SEND_TO_BACK	На задний план
+Play.strings::PLAY_VIDEO_PLAY	Воспроизвести
+Play.strings::PARAM_MIDI_ASSIGN	Назначить
+Play.strings::PLAY_SOLID_COLOR_MASK	Одноцветная маска
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Нужен доступ к «Фото»
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Фигуры: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Переключиться на прямую трансляцию
+Play.strings::SHADER_PARAM_SLICES	Секторы
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Тело %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Турбулентность
+Play.strings::PLAY_TAP_TO_ADD_FX	Нажмите, чтобы добавить эффект
+Play.strings::TV_CAST_BUSY	Другое устройство уже транслирует на этот телевизор. Остановите эту трансляцию и повторите попытку.
+Play.strings::SKETCH_REGION_INSIDE	Внутри фигур
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Не удалось подготовить загрузку.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Маска показывает визуал только внутри выбранных фигур. Вырез удаляет эти фигуры из визуала.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Кадр %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Значение и диапазон
+Play.strings::PLAY_RECORD_CLOSE	Закрыть
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Не удалось сохранить текущий кадр.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Скорость цикла
+Play.strings::PLAY_LEARN_MORE	Подробнее
+Play.strings::PLAY_SAVE_UPDATED_DATE	Обновлено 
+Play.strings::PARAM_INFO_HAND_TITLE	Отслеживание руки
+Play.strings::PLAY_BALL_DROP_GRAVITY	Гравитация
+Play.strings::PLAY_REORDER_INPUT	Порядок входов
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Уже существует
+Play.strings::PLAY_SAVE_SAVED	Сохранено
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Добавление звука...
+Play.strings::PLAY_VISUAL_HIDDEN	Визуал скрыт
+Play.strings::SHADER_PARAM_CENTER_Y	Центр Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Не удалось загрузить визуал
+Play.strings::PLAY_EDIT_CROP	Изменить обрезку
+Play.strings::PLAY_VISUALS_SEE_ALL	Показать все
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Эффекты и обрезка
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Нота %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Отскок
+Play.strings::PLAY_FIRST_EFFECT_BODY	Эффекты накладываются поверх визуала.\nПопробуйте «Калейдоскоп» или «Плитку».
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Держите телефон как можно ближе к объективу проектора.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Направление
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Сразу перейти к следующей сцене
+Play.strings::TV_CONNECTING	Подключение…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Показывает небольшой счётчик текущего FPS в заголовке «Воспроизведения».
+Play.strings::PLAY_NEON	Неон
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Направьте проектор на поверхность, которую хотите обвести.
+Play.strings::PLAY_ABOUT_EFFECTS	Об эффектах
+Play.strings::PLAY_SAVE_UPDATED	Обновлено
+Play.strings::TV_PAIR_PIN_TITLE	Введите PIN телевизора
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f кадр/с
+Play.strings::FX_NAME_ROTATE	Поворот
+Play.strings::PARAM_INFO_MOD_BODY	LFO циклически повышают и понижают параметр без входного сигнала. Синхронизированные LFO следуют общему BPM. Огибающие поднимаются и опускаются один раз при каждом запуске. Доступно по четыре каждого типа; скорость и форму настройте в меню «Аудиореактивный». Один LFO может управлять несколькими параметрами сразу.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Разрешение
+Play.strings::TV_AIRPLAY_NOTE	У AirPlay задержка выше, чем у Lazy Lighting Link. Для живых выступлений рекомендуем Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Нажмите «Повтор экрана»
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Средний буфер. Подходит для трансляции в локальной сети.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Сила сгустков
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	При прокрутке
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Совместите рамку.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Визуал виден только на выбранных фигурах.
+Play.strings::PLAY_PLAYBACK_REPEAT	Повторять
+Play.strings::PLAY_SAVE_FAILED	Не удалось сохранить
+Play.strings::PLAY_SCENE_OPEN	Открыть
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Показывает в разделе «Подгонка» последнюю выбранную фигуру, кроме прямоугольника.
+Play.strings::SKETCH_REGION_INVERSE	Обратная
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Небольшой буфер. Минимальная задержка, но нужен стабильный Wi-Fi.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Удалить «%@»?
+Play.strings::SKETCH_REGION_EVERYWHERE	Везде
+Play.strings::PLAY_PLAYBACK_ONCE	Один раз
+Play.strings::TV_READ_CONNECTION_GUIDE	Руководство по подключению
+Play.strings::PARAM_INFO_MOD_TITLE	LFO и огибающая
+Play.strings::Adjust audio to new scene length	Подогнать звук под новую длительность сцены
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Обратный порядок слоёв
+Play.strings::SKETCH_NAME_PLACEHOLDER	Название эскиза
+Play.strings::PLAY_CUTOUT_APPLIED	Вырез применён
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Проектор, добавленный вручную
+Play.strings::PLAY_FX_POST_CROP	После обрезки
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Открыть Настройки
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Отключает звук видео, импортируемых в «Воспроизведение».
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Переход через чёрный экран
+Play.strings::PLAY_VIDEO_RESTART	С начала
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Восстановить все пресеты?
+Play.strings::SKETCH_DELETE_MESSAGE	Все её кадры будут удалены. Это действие нельзя отменить.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Глубины пока нет. Добавьте её через «Параметры» в Мэппинге.
+Play.strings::SKETCH_SMOOTH_STROKES	Сглаживать
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Это заменит текущий мэппинг.
+Play.strings::TV_SCANNER_CONNECTING	Подключение…
+Play.strings::PLAY_SCENES_INFO_TITLE	Сцены
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Нет сохранённых мэппингов
+Play.strings::SKETCH_RENAME_TITLE	Переименовать эскиз
+Play.strings::PLAY_REPLACE_VISUAL	Заменить визуал
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Введите IP-адрес, указанный в разделе «Manual Connection» приложения на ТВ.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Управляет отрисовкой на проекторе в реальном времени. Высокие настройки могут расходовать больше энергии.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Сглаживать
+Play.strings::PLAY_BALL_DROP_RESET	Сбросить
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Рисовать
+Play.strings::PLAY_PRESET_UPDATE	Обновить пресет
+Play.strings::TV_CONNECT_WITH_CABLE	Подключить кабелем
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Огиб. %1$d
+Play.strings::PARAM_INFO_SET_UP	Настроить отслеживание
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Сдвиг
+Play.strings::PLAY_PLAYBACK_LOOP	Цикл
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Редактор
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Основное затухание
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Нет
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Скрыто за другим визуалом — нажмите, чтобы переместить вперёд
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Рисунок %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Баланс
+Play.strings::PLAY_HIDE_VISUAL	Скрыть визуал
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Восстановить все пресеты
+Play.strings::TV_CAST_SEARCHING_DETAIL	Убедитесь, что на проекторе открыта вкладка «Live Cast» и он подключён к той же сети Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Камера недоступна
+Play.strings::FX_NAME_BLUR	Размытие
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Загрузить изображение
+Play.strings::PLAY_ADD_SHAPES_HINT	Добавить фигуры
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Сохранить мэппинг
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Управляйте воспроизведением, перезапуском и поворотом вместе.
+Play.strings::SHADER_PARAM_BLUR	Размытие
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — время истекло
+Play.strings::TV_PAIR_PIN_MESSAGE	Введите четырёхзначный PIN-код, показанный на телевизоре.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	«Отправить на ТВ» работает по Wi-Fi с приложением Lazy Lighting Link на проекторе с Android TV или Google TV. Или нажмите «Скачать», скопируйте видео на USB-накопитель и воспроизведите его прямо на проекторе.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	текущий проектор
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Анализ музыки...
+Play.strings::PLAY_TIMELINE_SPLIT	Разделить
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Бесплатные
+Play.strings::PLAY_VIDEO_MUTE	Выключить звук
+Play.strings::PARAM_MIDI_CC_PROMPT	Введите номер CC от 0 до 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Сделайте фото, совместите изображение и рисуйте поверх него кадры анимации.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 фигура
+Play.strings::SKETCH_BRUSH_MARKER	Маркер
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Видеовход в реальном времени
+Play.strings::PLAY_SHOW_PROJECT_NAME	Показывать название проекта
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Вид
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Очистить
+Play.strings::SKETCH_DELETE_TITLE	Удалить этот эскиз?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	ЖИВОЕ ВИДЕО
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Выберите имя
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Шкала времени
+Play.strings::PARAM_INFO_HAND_BODY	Управляйте параметром рукой через камеру: X и Y следуют положению руки, Поворот — её углу, Расстояние — близости. Сначала включите отслеживание в меню «Аудиореактивный».
+Play.strings::PLAY_TIMELINE_FLATTEN	Выровнять
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Скрывать панели при прокрутке
+Play.strings::FX_NAME_COLOR_CYCLE	Цикл цветов
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Сначала выполняется обрезка, затем эффекты применяются только к обрезанной части, поэтому эффект остаётся внутри обрезки.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Скорость потока
+Play.strings::PLAY_SCENES_INFO_WATCH	Смотреть урок
+Play.strings::PLAY_VIDEO_SCOPE	Область действия
+Play.strings::TV_PAIR_BUSY	Телевизор занят. Вернитесь на его экран «Home» или «Live Cast» и повторите попытку.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Текущий BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Миниатюры мини-карты
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Скрывать список визуалов
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Сохранено в «Фото»
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Визуал заполняет поверхность, а выбранные фигуры вырезаются и остаются тёмными.
+Play.strings::SHADER_PARAM_TILES	Число плиток
+Play.strings::PLAY_EXPORT_FINISHING	Завершение видео...
+Play.strings::TV_OPEN_AIRPLAY	Открыть AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Не удалось захватить кадр с таймлайна.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Новые слои появляются слева или сверху в списках, а не в конце.
+Play.strings::PLAY_SAVE_SAVE_COPY	Сохранить копию
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 параметр
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Доступные ТВ-приложения
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Пресет %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Не удалось подключиться к телевизору. Оставьте приложение на телевизоре открытым, подключите оба устройства к одной сети Wi-Fi и разрешите Lazy Lighting доступ к локальной сети в Настройках. Гостевая сеть Wi-Fi или VPN могут блокировать подключение.
+Play.strings::TV_SCANNER_INSTRUCTION	Отсканируйте QR-код на телевизоре
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Кисть-перо
+Play.strings::TV_AIRPLAY_TITLE	Подключение через AirPlay
+Play.strings::PLAY_ENABLE	Включить
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Ленточная кисть
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Объединить
+Play.strings::PLAY_UNHIDE	Показать
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Чёрно-белое
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Перезаписать сохранение «%@»?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Кисть-маркер
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Найдите кнопку повтора экрана
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Подключение вручную
+Play.strings::TV_SWITCH_TO_PLAYBACK	Переключиться на воспроизведение
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d с
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Не удалось скачать видео. Проверьте подключение.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Не удалось создать изображение PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	«%@» уже существует
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Сила бликов
+Play.strings::SKETCH_CAPTURE_INTRO	Сфотографируйте проекцию и рисуйте анимацию прямо поверх неё.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Следующий визуал
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Удаляет все сохранённые пресеты этого визуала и возвращает к Пресету A.
+Play.strings::PLAY_SHOW_FPS	Показывать FPS
+Play.strings::PLAY_VISUALS	Визуалы
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Снимайте с точки как можно ближе к проектору.
+Play.strings::PLAY_ADD_FX	Добавить эффект
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Не удалось сохранить
+Play.strings::PLAY_BALL_DROP_EMOJI	Эмодзи
+Play.strings::PLAY_FXS	Эффекты
+Play.strings::SKETCH_BRUSH_GLOW	Свечение
+Play.strings::PLAY_MASK	Маска
+Play.strings::TV_SEARCHING	Поиск Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Отрендерить сцены в видео
+Play.strings::PLAY_VIDEO_VOLUME	Громкость
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Не удалось начать экспорт видео.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Сила толчка
+Play.strings::SKETCH_PROJECTOR_PHOTO	Фото на проекторе
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Вперёд
+Play.strings::SKETCH_ERASER_SIZE	Размер ластика
+Play.strings::PLAY_PERFORMANCE_EMPTY	Добавьте визуал для управления
+Play.strings::PLAY_DELETE_FAILED	Не удалось удалить
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Предыдущий визуал
+Play.strings::PLAY_ADD_TO_TIMELINE	Добавить на шкалу времени
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Вся освещённая область должна попасть в область фотографии.
+Play.strings::PARAM_OUTPUT_RANGE	Выходной диапазон
+Play.strings::PLAY_MASK_APPLIED	Маска применена
+Play.strings::PLAY_FIRST_VISUAL_BODY	Визуалы воспроизводятся внутри фигур маппинга. Начните с шейдера, видео или изображения.
+Play.strings::TV_CAST_PROFILE_LIVE	Прямой эфир
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Проектор не подключён
+Play.strings::PLAY_REORDER	Изменить порядок
+Play.strings::PLAY_VIDEO_UNMUTE	Включить звук
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Кисть заливки
+Play.strings::SKETCH_CLOSE_MESSAGE	Работа закроется и не будет добавлена в шоу. Нажмите «Готово», если хотите сначала сохранить её.
+Play.strings::PLAY_CROP_ASPECT	Пропорции
+Play.strings::PLAY_SELECT_INPUT	Выбрать визуал
+Play.strings::PLAY_PLAYBACK_PING_PONG	Туда-обратно
+Play.strings::FX_NAME_TILE	Плитка
+Play.strings::PLAY_SAVE_NEXT	Далее
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Цикл оттенка
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Параметры: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	Телевизор отклонил загрузку (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Текущий визуал продолжает воспроизводиться. Попробуйте снова выбрать следующий визуал.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Простой экспорт
+Play.strings::SKETCH_DRAFT_SAVED	Черновик сохранён
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Нет доступа к Фото: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Не удалось загрузить фото. Предыдущее изображение сохранено.
+Play.strings::PLAY_FILL	Фон
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Диффузия
+Play.strings::TV_UPLOAD_NO_RESPONSE	Телевизор не ответил.
+Play.strings::SKETCH_BRUSH_PEN	Перо
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 визуал
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Не удалось экспортировать видео.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Определённое разрешение проектора — %@, поэтому вывод в %@ недоступен.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Загрузить «%@»?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Реакция на звук
+Play.strings::PLAY_SEND_TO_FRONT	На передний план
+Play.strings::TV_PLAYBACK_SENT	Отправлено на ТВ
+Play.strings::PLAY_VIDEO_ROTATE	Повернуть на 90°
+Play.strings::PLAY_TROUBLESHOOT	Устранение неполадок
+Play.strings::PLAY_BALL_DROP_IMAGE	Изображение
+Play.strings::SKETCH_ANIMATION_STYLE	Стиль анимации
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	При маске из перекрывающихся фигур визуал виден только в их пересечении.
+Play.strings::PLAY_VIDEO_AUDIO	Аудио
+Play.strings::SKETCH_ANIMATIONS_BODY	Создавайте покадровые анимации и проецируйте их в цикле. Используйте «Фигуры», чтобы рисовать внутри или снаружи фигур маппинга.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Сначала эффекты применяются ко всему визуалу, затем обрезка вырезает вашу часть, поэтому эффект может обрываться по краям обрезки.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Проектор подключён
+Play.strings::PLAY_TIMELINE	Шкала времени
+Play.strings::SKETCH_ALIGN	Совместить
+Play.strings::PLAY_VIDEO_PLAYBACK	Воспроизведение
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Смахните вниз от правого верхнего угла
+Play.strings::TV_MANUAL_ENTER_CODE	Ввести IP-адрес
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Готово к рендерингу %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Визуалы не найдены
+Play.strings::PLAY_SCENES_TITLE	Сцены
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Повторите попытку на экране экспорта.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Автоназначение новых визуалов
+Play.strings::About Effects	Об эффектах
+Play.strings::PARAM_ASSIGNED_BADGE	Назначено
+Play.strings::PLAY_LIQUID_DRAW_SIM	Симуляция
+Play.strings::PLAY_ADD_SCENE	Добавить сцену
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Светящаяся кисть
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f с
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Поиск визуалов
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Переместите указатель воспроизведения дальше от края сегмента.
+Play.strings::PLAY_TUT_SCENES_HERE	Ваши сцены здесь
+Play.strings::FX_NAME_INVERT	Инверсия
+Play.strings::PLAY_MASK_INFO_TITLE	Маски и вырезы
+Play.strings::PLAY_SEND_FORWARD	На слой вперёд
+Play.strings::SKETCH_ANIMATIONS_TITLE	Рисованные анимации
+Play.strings::SKETCH_ERROR_TITLE	Ошибка эскиза
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ готово
+Play.strings::PLAY_BALL_DROP_SPACE	Космос
+Play.strings::PLAY_INPUT_CROP_LOCATION	Позиция обрезки входа
+Play.strings::SKETCH_BRUSH_RIBBON	Лента
+Play.strings::TV_LAZY_LINK_BODY	Откройте приложение Lazy Lighting TV на проекторе или телевизоре и выберите устройство в списке ниже. Оба устройства должны быть в одной сети Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Слишком много попыток создать пару. Подождите немного и повторите попытку.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Вы можете снова открыть её с экрана камеры для рисунков; она откроется на этапе совмещения.
+Play.strings::PLAY_EXPORT_TIMELINE	Экспорт шкалы времени
+Play.strings::TV_LAZY_LINK_SUBTITLE	Скачайте приложение на проектор с Android TV или Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	На слой назад
+Settings.strings::SETTINGS_REMOTE_VIDEO	Использовать как удалённый видеоисточник
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Кэш очищен
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Сообщение
+Settings.strings::SETTINGS_GUIDE	Руководство
+Settings.strings::DOWNLOAD_VISUALS_ALL	Скачать все
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Указаны примерные размеры видеофайлов. Скачанные лупы доступны, пока приложение открыто; позже iOS может удалить их при нехватке места.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	Визуалы: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Скачивание остановлено. Уже скачанные визуалы готовы к использованию.
+Settings.strings::SETTINGS_FAQ	Частые вопросы
+Settings.strings::SETTINGS_VERSION_FORMAT	Версия %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Светлое
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Нужно скачать
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Оставить отзыв
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Подписка Lazy Lighting Pro активна
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Эти видео загрузятся снова при следующем использовании.
+Settings.strings::DOWNLOAD_VISUALS	Скачать визуалы
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Подписка Lazy Lighting Pro активна
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 МБ
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Кэш видео
+Settings.strings::SETTINGS_CONTACT_US	Связаться с нами
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	Осталось скачать: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Язык приложения
+Settings.strings::SETTINGS_APPEARANCE	Оформление
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Не удалось скачать визуалы: %d. Нажмите на категорию, чтобы повторить.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Скачивание визуалов…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Все выбранные визуалы скачаны.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Скачано
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Визуалы шейдеров, рисования и глубины уже встроены. Скачайте видеолупы по категориям или все сразу.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	Эл. почта (необязательно)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Восстановить покупки
+Settings.strings::SETTINGS_TITLE	Настройки
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Загруженные VJ-лупы будут удалены. Сохранённые проекты и импортированные видео останутся без изменений.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Удалить загруженные видео?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Тёмное
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Подсчёт…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Удобнее платить помесячно?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Этот визуал доступен в Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Бесплатно 7 дней
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7 дней бесплатно. До конца пробного периода ничего не списывается.
+Subscription.strings::SPECIAL_OFFER_TITLE	Откройте 30 дней Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Через 7 дней
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Открыть все визуалы
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Начать бесплатную неделю
+Subscription.strings::SETUP_OFFER_START	Начать 30 дней бесплатно
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Убрать водяной знак
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Продлевается ежегодно за %@. Отмена в любой момент.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Через 5 дней
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Пробный период закончится через 2 дня.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Продолжить
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Без водяного знака · Безлимит проектов · Все визуалы
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Нажмите, чтобы подписаться
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Единоразовая покупка
+Subscription.strings::SUBSCRIPTION_YEAR	Год
+Subscription.strings::SPECIAL_OFFER_CTA	Начать 30 дней бесплатно
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Или оформите Lazy Lighting Pro за %@. Отмена в любой момент.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Экспорт видео доступен в Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Пробный период
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	С вас будет списываться %@ каждый год до отмены.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Ежемесячная оплата, отмена в любой момент
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Подписаться
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	Первые 7 дней бесплатно, затем %1$@ (%2$@/мес.)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 дней бесплатно
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	Первые 7 дней бесплатно, затем %@/мес
+Subscription.strings::SURVEY_REVIEW_01	Приложение работает отлично. Эффекты мгновенно превращают любую поверхность в площадку для фантазии.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Реакция на звук
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Полный доступ к приложению, сохранение проектов, без водяного знака
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Умные фигуры доступны в Pro
+Subscription.strings::SURVEY_REVIEW_02	Приложение очень классное и интуитивное, особенно если вы только начинаете с проекционного мэппинга. Очень рекомендую!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Уберите водяной знак, сохраняйте проекты и получите все функции Pro.
+Subscription.strings::SETUP_OFFER_BODY	Начните с 30 бесплатных дней и откройте премиум-визуалы, инструменты Pro и неограниченные творческие сессии.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Открывает полный доступ к приложению
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Самый выгодный
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Прозрачные изображения доступны в Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Реакция на звук доступна в Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Все визуалы, свои мэппинги, сохранение и экспорт. Без водяного знака.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Попробовать 7 дней
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Покупка
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Открыть пожизненный доступ
+Subscription.strings::SURVEY_REVIEW_03	Я использую это, чтобы делать световые дизайны в гостиной для праздничных украшений — очень весело и легко настроить. Мы с детьми в восторге!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Посмотреть планы
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Подписаться
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Сохраняйте свой проект
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Бесплатно
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Создавайте свои мэппинги
+Subscription.strings::SPECIAL_OFFER_DECLINE	Нет, спасибо
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	После 7-дневного пробного периода будет списываться %@ в месяц, если вы не отмените подписку.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Камера в реальном времени доступна в Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Удаление водяного знака доступно в Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Перейти на Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Этот шаблон — функция Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Попробовать бесплатно
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Превратите любую поверхность в шоу
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Попробовать за %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Перетащите каждый угол на куб · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Все функции Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	После 7-дневного пробного периода будет списываться %@ в год, если вы не отмените подписку.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/год
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Сохранить мэппинги
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Откройте Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Скидка %lld%%
+Subscription.strings::SURVEY_REVIEW_04	Если вы DJ или просто хотите поэкспериментировать с проектором и iPad дома и повеселиться — дальше искать не нужно!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/мес.
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Выбрать ежемесячный
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Создание мэппингов
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Разовая
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 дней бесплатно
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Сделайте мэппинг куба, чтобы открыть ваше специальное предложение
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Один платёж %@ — навсегда ваше.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Модуляция доступна в Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Мы напомним, что пробный период скоро закончится.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Скидка 48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Отмена в любой момент до конца пробного периода
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Импорт изображений доступен в Pro
+Subscription.strings::SURVEY_REVIEW_05	Давно хотелось найти простой способ делать проекционный мэппинг. Работать с iPad и передавать изображение на проектор через AirPlay — потрясающе!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	Первые 7 дней бесплатно
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Подключите Lazy Lighting Pro сегодня
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Загрузка видео и изображений
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Нет, спасибо
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Отмена в любой момент.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Вывод на проектор
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Начать бесплатный период
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Откройте Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Встроенные визуалы
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	Первые 7 дней бесплатно, затем %@. Отмена в любой момент.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Удаление водяных знаков
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Мне нравится, что я могу использовать портативный проектор и iPad, чтобы делать крутые эффекты на ходу!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Еженедельно
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Отменить можно в любой момент в настройках App Store.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Перейти на Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/мес
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Ежегодно
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Ввод живого видео доступен в Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Фон мэппинга доступен в Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Функции Pro, подобранные для вас
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Фигуры из изображений доступны в Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Этот эффект доступен в Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Сохраняйте и загружайте проекты с Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	С вас будет списываться %@ каждый месяц до отмены.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Спишется оплата — отмените в любой момент до этого.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Мэппинг готов!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Сохранение и экспорт
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Выберите план
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Экспорт проекта
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Ввод живого видео
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Безлимит проектов доступен в Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Импорт видео доступен в Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Попробовать бесплатно
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Используйте этот шаблон с полным доступом к приложению
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Все планы
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Продлевается ежемесячно за %@. Отмена в любой момент.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Пожизненно
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Затем %@ в месяц. Отмена в любой момент.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Мы напомним вам за 2 дня до окончания пробного периода
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Начать бесплатную неделю
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Единоразовое предложение
+Subscription.strings::SUBSCRIPTION_LETS_GO	Поехали
+Subscription.strings::SETUP_OFFER_SKIP	Пропустить предложение
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Уберите водяной знак
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Ежемесячно
+Subscription.strings::SUBSCRIPTION_MONTH	Месяц
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Ежегодная оплата, всего %@/мес.
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Сегодня
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Превратите любую поверхность в творческий холст.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Уроки
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Средний уровень
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Сейчас он выводится на проектор.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Немного пробую. Знаю только основы.
+Survey.strings::SURVEY_TARGET_HOUSE	Фасад моего дома
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Вы можете начать творить прямо сейчас.
+Survey.strings::SURVEY_WISH_LOOKING	Пока просто смотрю
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Добавьте проектор, когда будете готовы
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Экспорт видео
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Фон мэппинга
+Survey.strings::SURVEY_BEFORE_LABEL	До
+Survey.strings::SURVEY_TIME_TITLE	Большинство людей создают свой первый видеомэппинг меньше чем за 3 минуты
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Просто хочу попробовать
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Готовые проекты
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Присоединяйтесь к более чем %@ пользователям Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Сохраняйте сколько угодно проектов
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Этот шаг можно пропустить
+Survey.strings::SURVEY_WISH_MUSIC	Визуалы в такт музыке
+Survey.strings::SURVEY_TASTE_NEON	Неоновые огни
+Survey.strings::SURVEY_FAVORITES_TITLE	Выберите понравившиеся мэппинги
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Проецируйте изображение с камеры в реальном времени
+Survey.strings::SURVEY_TASTE_OPTICAL	Чёрно-белая иллюзия
+Survey.strings::SURVEY_WISH_PROJECTS	Несколько проектов
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Это мой первый опыт видеомэппинга.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Предметы дома
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Пока не знаю
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Запишите шоу на видео, чтобы поделиться
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Уличные поверхности
+Survey.strings::SURVEY_GENDER_MALE	Мужской
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Без водяного знака
+Survey.strings::SURVEY_USE_CASE_HOME	Оформление дома и праздников
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Реферальный код
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Да, вижу
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Начните с дизайнов для домов, подарков и не только
+Survey.strings::SURVEY_PROJECTOR_TITLE	У вас есть проектор?
+Survey.strings::SURVEY_TIME_BODY	Опыт не нужен.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Не видно на проекторе?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Эксперт
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Все анимированные визуалы и зацикленные видео
+Survey.strings::SURVEY_WISH_HOLIDAY	Праздничные визуалы
+Survey.strings::SURVEY_PICKS_BODY	Инструменты Pro под то, как вы хотите использовать Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Ничего страшного, если нет — можно начать прямо на iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	Показывайте его на телевизоре через AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Ничего страшного! Настроим его позже.
+Survey.strings::SURVEY_TARGET_WALL	Стена или комната
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Перетаскивайте углы фигуры, чтобы подогнать её под любой предмет
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Камера в реальном времени
+Survey.strings::SURVEY_CORNER_CANT_SEE	Не вижу на проекторе
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Посмотрите на устройство, чтобы продолжить
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Сообщество
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Какой контент вам интересен?
+Survey.strings::SURVEY_REFERRAL_TITLE	Как вы узнали о нас?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Нет опыта
+Survey.strings::SURVEY_REFERRAL_OTHER	Другой
+Survey.strings::SURVEY_PICKS_TITLE	Подобрано для вас
+Survey.strings::SURVEY_WISHES_TITLE	Отлично!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Добавьте свечение, цвет и движение к любому визуалу
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Друзья или семья
+Survey.strings::SURVEY_PICKS_BASED_ON	Для:
+Survey.strings::SURVEY_GENDER_TITLE	Какой у вас пол?
+Survey.strings::SURVEY_TARGET_OBJECT	Предмет, например коробка или статуя
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Без водяного знака
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Начинающий
+Survey.strings::SURVEY_TASTE_ORGANIC	Мягкий и органичный
+Survey.strings::SURVEY_PHONE_BODY	Сначала всё работает прямо на этом экране.
+Survey.strings::SURVEY_CONTENT_GEAR	Рекомендации оборудования
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Подключите проектор, когда будете готовы
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Мы поможем подключить его за минуту
+Survey.strings::SURVEY_CORNER_DONE	Отлично! Это и есть видеомэппинг.
+Survey.strings::SURVEY_TASTE_PATTERN	Яркие фигуры
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Не проблема!
+Survey.strings::SURVEY_ANALYZING_TITLE	Персонализируем ваш опыт
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Да, даже тот, что пылится в дальнем углу шкафа.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Безлимит проектов
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Отправить
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Женский
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Визуалы пульсируют и двигаются под вашу музыку
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	Управление по MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Реакция на звук
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Превратите любое пространство в световое шоу с Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Сколько вам лет?
+Survey.strings::SURVEY_CORNER_BODY	Смотрите на проекцию, пока перетаскиваете.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Просматривайте все визуалы и создавайте полноценные мэппинги с одним лишь телефоном
+Survey.strings::SURVEY_FEATURES_TITLE	Превратите что угодно в световое шоу
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Рейтинг %@ в App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Эфиры в соцсетях
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Я уже профессионал в видеомэппинге.
+Survey.strings::SURVEY_PROJECTOR_NO	Пока нет
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Это поможет нам создать функции для будущих обновлений.
+Survey.strings::SURVEY_USE_CASE_PARTY	Я устраиваю вечеринку
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	На что вы планируете проецировать?
+Survey.strings::SURVEY_VISUALS_BODY	Для любой стены, предмета и сезона.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Какой у вас опыт в видеомэппинге?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Просматривайте все визуалы и создавайте полноценные мэппинги с одним лишь iPad
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Заполните её анимированной графикой, видео или своими фото
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Какой визуал вам нравится больше всего?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Музыкальные VJ-выступления
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Умные фигуры
+Survey.strings::SURVEY_AGE_UNDER_18	Младше 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Анализируем ваши ответы
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Нет, не вижу
+Survey.strings::SURVEY_TARGET_TITLE	Что вы осветите первым?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Начните творить на телефоне прямо сейчас
+Survey.strings::SURVEY_VISUALS_TITLE	Выбирайте из 100+ визуалов или создавайте свои
+Survey.strings::SURVEY_PHONE_TITLE	Ещё нет проектора? Начните на телефоне
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting проецирует свет на реальные предметы — от подарочной коробки до целого дома.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Начните творить, а проектор подключите позже
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Уже есть реальные проекты, но я ещё учусь.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Подойдёт любой проектор
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Подбираем визуалы под ваше пространство
+Survey.strings::SURVEY_GENDER_OTHER	Другой
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Создавайте и просматривайте свой мэппинг прямо здесь
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Введите реферальный код\n(необязательно)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Все эффекты
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Проектор показывает логотип Lazy Lighting?
+Survey.strings::SURVEY_WISHES_BODY	Какие функции вы хотели бы использовать?
+Survey.strings::SURVEY_CORNER_TITLE	Перетащите угол, чтобы заполнить проекцию
+Survey.strings::SURVEY_AFTER_LABEL	После
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Использовать свои фото и видео
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Чистое изображение на проекторе
+Survey.strings::SURVEY_FAVORITES_BODY	Это поможет нам персонализировать ваш опыт.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Управляйте шоу вживую с MIDI-контроллера
+Survey.strings::SURVEY_PROJECTOR_YES	Да, есть
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Пусть она двигается под вашу музыку
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Готовые шаблоны
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Все визуалы
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Выбираем идеи для вас
+Survey.strings::SURVEY_PROJECTOR_BODY	Ничего страшного, если нет — можно начать прямо на телефоне.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Планируйте мэппинг поверх фото вашего пространства
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Профессиональные инсталляции
+Survey.strings::SURVEY_USE_CASE_SHOWS	Шоу, мероприятия и инсталляции
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Сфотографируйте предмет и вырежьте его как фигуру
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Генератор
+UI.strings::General	Общие
+UI.strings::Static	Статика
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Перекрёстная штриховка
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Поиск объектов…
+UI.strings::Listening for MIDI	Ожидание MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Разбитая мозаика
+UI.strings::Fill Color	Цвет заливки
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Призматическое стекло
+UI.strings::Color Drift	Дрейф цвета
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Спектральное сканирование высвечивает чёткие контуры глубины.
+UI.strings::Settings	Настройки
+UI.strings::Smooth Squiggle Contours	Плавные извилистые контуры
+UI.strings::Neon Grid	Неоновая сетка
+UI.strings::Time to fall back to zero.	Время спада до нуля.
+UI.strings::Reveal	Проявление
+UI.strings::Abstract Crystal Soup	Абстрактная кристальная смесь
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Выбрать шейдер
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Это можно изменить позже.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Проигрывает всю форму при каждом срабатывании, каким бы коротким ни был удар.
+UI.strings::Done	Готово
+UI.strings::Accent Color	Акцентный цвет
+UI.strings::Abstract Liquid Wire	Абстрактная жидкая нить
+UI.strings::Fill	Заливка
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Стереть
+UI.strings::Adjust bands until the meter follows the music	Настраивайте полосы, пока индикатор не будет следовать музыке
+UI.strings::Next	Далее
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Пульс стеклянных слоёв
+UI.strings::Timing	Синхронизация
+UI.strings::Audio reactive	Аудиореактивный
+UI.strings::UI_UNDO	Отменить
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Волна тонов
+UI.strings::Border and Pin Color	Цвет рамки и точек
+UI.strings::Corner	Угол
+UI.strings::Soft Blob	Мягкий сгусток
+UI.strings::Gift Ribbon	Подарочная лента
+UI.strings::Line Drop	Падающие линии
+UI.strings::DEPTH_CUTOUT_TITLE	Проверка выреза
+UI.strings::Pom Bow	Бант-помпон
+UI.strings::Sketch	Эскиз
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Ветвистые молнии потрескивают вдоль контуров.
+UI.strings::DEPTH_FINISHING	Подготовка фигуры…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Проигрывает форму на этом параметре при каждом срабатывании — от удара в музыке или MIDI-ноты.
+UI.strings::Draw frame-by-frame animations for your projection.	Рисуйте покадровую анимацию для проекции.
+UI.strings::Center	Центр
+UI.strings::Signal Square Tunnel	Квадратный сигнальный тоннель
+UI.strings::Fader (pitch bend)	Фейдер (питч-бенд)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Светящиеся потоки текут по склонам поверхности глубины.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Вращающийся луч проявляет кольца дальности и эхосигналы по форме глубины.
+UI.strings::Play music in the room	Включите музыку в комнате
+UI.strings::Gift Bow	Подарочный бант
+UI.strings::Adjustment	Настройка
+UI.strings::Last Control	Последний элемент управления
+UI.strings::Looking for 4 tags	Поиск 4 маркеров
+UI.strings::Show visuals in mapping	Показывать визуалы при мэппинге
+UI.strings::Autosave and Return Home	Автосохранение и возврат на главный экран
+UI.strings::Telephoto	Телекамера
+UI.strings::BuiltInUltraWideCamera	Сверхширокоугольная камера
+UI.strings::Prismatic Reef	Призматический риф
+UI.strings::Hand Control	Управление рукой
+UI.strings::Assign to Buttons	Назначение кнопок
+UI.strings::Amoeba Walk	Движущаяся амёба
+UI.strings::Gain	Усиление
+UI.strings::MIDI_MONITOR_NOTE_OFF	выкл
+UI.strings::No visuals yet	Пока нет визуалов
+UI.strings::ENV	ОГИБ.
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Витраж
+UI.strings::DEPTH_RETAKE	Переснять фото
+UI.strings::Wired MIDI	Проводной MIDI
+UI.strings::4 tags locked	Зафиксировано 4 маркера
+UI.strings::Save Draft	Сохранить черновик
+UI.strings::Color Spread	Разброс цветов
+UI.strings::Terms of Use	Условия использования
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Встречные волны сканирования сталкиваются на контурах глубины.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Созвездия
+UI.strings::Primary Color	Основной цвет
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Цифровой дождь
+UI.strings::Eyes	Глаза
+UI.strings::Grid Sections	Секции сетки
+UI.strings::Blob Jello	Желейный сгусток
+UI.strings::Pixel Kaleido Burst	Всплеск пиксельного калейдоскопа
+UI.strings::Preparing camera	Подготовка камеры
+UI.strings::Remove	Удалить
+UI.strings::This resets the colors and pattern on this page to their defaults.	Цвета и узор на этой странице вернутся к настройкам по умолчанию.
+UI.strings::Unassigned	Не назначено
+UI.strings::Camera	Камера
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Пульс эха
+UI.strings::UI_REDO	Повторить
+UI.strings::Neon Ember	Неоновые угли
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Пусть свет реагирует на живой звук, микрофон, линейный вход или системный выход.
+UI.strings::Full	Полное разрешение
+UI.strings::Restore to Defaults	Вернуть настройки по умолчанию
+UI.strings::Simplex	Симплекс
+UI.strings::Edit	Изменить
+UI.strings::0.5x Ultra Wide	Сверхширокоугольная 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Отменить
+UI.strings::Color	Цвет
+UI.strings::Skip	Пропустить
+UI.strings::1x Wide	Широкоугольная 1×
+UI.strings::Oil Swirl	Масляный вихрь
+UI.strings::Configure Audio	Настроить аудио
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Пульс параллакс-плетения
+UI.strings::Pick an input source. You can change this any time in Settings.	Выберите источник входа. Его можно изменить в настройках в любое время.
+UI.strings::Adjust Bass, Mid, and Treble bands	Настройте басы, середину и верха
+UI.strings::Unused	Не используется
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Рябь расходится от каждого контура и преломляет цвета, как вода.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Коснитесь объекта, чтобы оставить или убрать его.
+UI.strings::Bubbles	Пузырьки
+UI.strings::Connections	Подключения
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Неоновая вывеска
+UI.strings::Please try again.	Попробуйте ещё раз.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Только для фигур «Линии фото».
+UI.strings::Style	Стиль
+UI.strings::Device	Устройство
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Следует за ударом: держится, пока звук выше линии, затем спадает.
+UI.strings::Pad or key	Пэд или клавиша
+UI.strings::Receive wireless video from another device.	Приём видео с другого устройства без проводов.
+UI.strings::Add Background Image	Добавить фоновое изображение
+UI.strings::No controllable input selected	Не выбран управляемый вход
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Радуга
+UI.strings::Enable Mask Mode	Включить режим маски
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Рваные линии глубины меняют цвет и ползут по фигуре.
+UI.strings::Grid Line Color	Цвет линий сетки
+UI.strings::Shape	Форма
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Размер кисти
+UI.strings::Front Camera	Фронтальная камера
+UI.strings::How will you drive the show?	Как вы будете управлять шоу?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Выберите источник для анализа аудиореактивных эффектов.
+UI.strings::Neon	Неон
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Радужные линии глубины движутся и пульсируют в унисон.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Тёплый чеканный металл в медленно скользящем свете.
+UI.strings::PHOTO_DEPTH_LOADING	Загрузка фото…
+UI.strings::Switch Scene (Backward)	Сменить сцену (назад)
+UI.strings::Connected: %@	Подключено: %@
+UI.strings::Abstract Ink Vortex	Абстрактный чернильный вихрь
+UI.strings::UI_IMPORT_FROM_PHOTOS	Импорт из Фото
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Преломляющее радужное стекло с бегущими бликами на поверхности.
+UI.strings::Recommended	Рекомендуем
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Движущийся свет проявляет высоту бликами и отбрасываемыми тенями.
+UI.strings::Filled	С заливкой
+UI.strings::Text	Текст
+UI.strings::Live VJ	Live VJ
+UI.strings::Overlay Accent	Акцент перекрытий
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Светящиеся стёкла цвета самоцветов изгибаются по глубине объекта.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Цветовая граница раз за разом проходит по глубине в одном направлении.
+UI.strings::Shader	Шейдер
+UI.strings::Adjust	Настроить
+UI.strings::Controls the local mapping editor shape design.	Управляет видом фигур в локальном редакторе мэппинга.
+UI.strings::DEPTH_CROP_GUIDE	Перетащите углы, чтобы изменить размер, или перетащите область внутри, чтобы переместить. «Прямоугольник» сохраняет прямые края, «Свободно» двигает каждый угол отдельно.
+UI.strings::Pie Shape	Сектор круга
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Разрешите доступ к камере в Настройках, чтобы использовать отслеживание рук и лица.
+UI.strings::Timeline	Шкала времени
+UI.strings::Squiggle Contours	Извилистые контуры
+UI.strings::Interference	Интерференция
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Кристальные грани
+UI.strings::DEPTH_DETECTION_SUBTITLE	Превратите фото в фигуру с визуалами, реагирующими на глубину.
+UI.strings::Monthly	Ежемесячно
+UI.strings::No HomeKit light bulbs found.	Лампы HomeKit не найдены.
+UI.strings::External	Внешний
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Ветвистые молнии повторяют рельеф, оставляя мягкое послесвечение.
+UI.strings::Sine Warp Thing	Синусоидальное искажение
+UI.strings::%.2f Hz	%.2f Гц
+UI.strings::Abstract Plasma Fog	Абстрактный плазменный туман
+UI.strings::Any	Любая
+UI.strings::Brush Cycle	Цикл кисти
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Пульс облака точек
+UI.strings::Vhs Tape Contour	Контуры VHS-ленты
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Холодная обратная развёртка проявляет тонкие уступы глубины.
+UI.strings::Abstract Pulse Veins	Абстрактные пульсирующие вены
+UI.strings::Listening for Note	Ожидание ноты
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Пульс разлома: цикл
+UI.strings::No device connected	Устройство не подключено
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Следует за клавишей: держится, пока она нажата, и спадает, когда её отпускают.
+UI.strings::Recent	Недавние
+UI.strings::Get notified	Получать уведомления
+UI.strings::Play All Visuals	Воспроизвести все визуалы
+UI.strings::Play Once	Воспроизвести один раз
+UI.strings::Restore Purchases	Восстановить покупки
+UI.strings::Synthwave Chrome Road	Синтвейв: хромовая дорога
+UI.strings::Delete	Удалить
+UI.strings::Tags locked. Capturing...	Маркеры зафиксированы. Съёмка…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Изображение распадается на плывущие кусочки витража.
+UI.strings::PULSE_VISUALS	Пульс
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Сделайте или выберите фото. Мы удалим фон и рассчитаем глубину прямо на устройстве.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Настройки синхронизации аудио общие для всего проекта и всех визуалов.
+UI.strings::Bend	Бенд
+UI.strings::Kaleido2	Калейдоскоп 2
+UI.strings::Chrome Weave	Хромовое плетение
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Пламя контуров
+UI.strings::Psychedelic Velvet Star	Психоделическая бархатная звезда
+UI.strings::DEPTH_CROP_RESET	Сбросить обрезку
+UI.strings::Get Started	Начать
+UI.strings::Sky	Небесно-голубой
+UI.strings::Bend ch %d	Бенд кан. %d
+UI.strings::Would you like push notifications?	Включить push-уведомления?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Пульс течений склонов
+UI.strings::Mapping Design	Дизайн мэппинга
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Задайте вопрос или расскажите, как улучшить Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Откройте Audio MIDI Setup на Mac
+UI.strings::DEPTH_REVIEW_GUIDE	Светлее — значит ближе. «Далее» добавит фигуру там, где она на фото; переместите и деформируйте её, чтобы выровнять.
+UI.strings::Smart Bulb	Умная лампа
+UI.strings::Template Image Opacity	Непрозрачность изображения шаблона
+UI.strings::Draw	Рисовать
+UI.strings::Bank Controls	Управление банком
+UI.strings::Ambient Glow	Фоновое свечение
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Изолинии света и тени плывут по изображению.
+UI.strings::BuiltInTrueDepthCamera	Камера TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	Используйте встроенную камеру или добавьте внешний источник.
+UI.strings::Laser Lattice	Лазерная решётка
+UI.strings::Brush Speed	Скорость кисти
+UI.strings::Face Tracking adds eye circle controls here.	Отслеживание лица добавляет сюда настройки кругов вокруг глаз.
+UI.strings::Onion Skin Frames	Кадры кальки
+UI.strings::Large-scale mapping	Крупномасштабный мэппинг
+UI.strings::Accent	Акцентный цвет
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Мягкие перламутровые оттенки переливаются по контурам поверхности.
+UI.strings::PHOTO_LINES_SUBTITLE	Превратите картину или фото в фигуру с визуалами, которые следуют её линиям.
+UI.strings::Clear	Очистить
+UI.strings::Window	Окно
+UI.strings::Free	Свободно
+UI.strings::DEPTH_USE_PHOTO	Использовать фото
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	На основном устройстве выберите «Видеовход в реальном времени», затем «Найти удалённое видео».
+UI.strings::Ready	Готово
+UI.strings::BEST SIGNAL	ЛУЧШИЙ СИГНАЛ
+UI.strings::Privacy Policy	Политика конфиденциальности
+UI.strings::Psychedelic	Психоделика
+UI.strings::Saved	Сохранено
+UI.strings::Not assigned	Не назначено
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Пластины глубины дышат и загораются каскадом.
+UI.strings::Info	Информация
+UI.strings::Stop Cast	Остановить трансляцию
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Спиральные линии глубины вращаются по поверхности.
+UI.strings::Sketch Animation	Скетч-анимация
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Световые кометы мчатся вдоль каждой линии на фото.
+UI.strings::Speed	Скорость
+UI.strings::Special Offer	Специальное предложение
+UI.strings::React to your mapped shapes	Реагируют на фигуры мэппинга
+UI.strings::Fade	Исчезновение
+UI.strings::Looking for body	Поиск тела
+UI.strings::Neon Ribbons	Неоновые ленты
+UI.strings::No saved sketches yet.	Пока нет сохранённых скетчей.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Проводите пальцем, чтобы стереть области или вернуть их. Двумя пальцами — сдвиг и масштаб.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Ошибка: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Бархатные волны
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Раскалённые кольца глубины плывут и мерцают, как горячие угли.
+UI.strings::Density	Плотность
+UI.strings::Your project will be auto-saved.	Проект сохранится автоматически.
+UI.strings::Psychedelic Candy Warp	Психоделические кривые конфеты
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Не удалось скачать модель глубины. Проверьте подключение и нажмите «Повторить».
+UI.strings::Warp	Деформация
+UI.strings::Triangle	Треугольная волна
+UI.strings::White	Белый
+UI.strings::Auto	Авто
+UI.strings::Switch Scene (Forward)	Сменить сцену (вперёд)
+UI.strings::Shaders	Шейдеры
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Пульсирующие светящиеся клетки дрейфуют по сфотографированной поверхности.
+UI.strings::External Watermark	Внешний водяной знак
+UI.strings::App animations can cause visuals to lag or drop frames.	Анимация интерфейса может вызывать задержки и пропуск кадров.
+UI.strings::Border Color	Цвет края
+UI.strings::PHOTO_LINES_FEWER	Меньше линий
+UI.strings::Your current session will close.	Текущий сеанс будет закрыт.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Горячий фронт оставляет за собой раскалённые слои.
+UI.strings::Camera access is needed	Нужен доступ к камере
+UI.strings::Microphone	Микрофон
+UI.strings::PHOTO_DEPTH_FAILED	Не удалось обработать это изображение. Повторите попытку или вернитесь и выберите другое фото.
+UI.strings::PHOTO_DEPTH_CLOSE	Закрыть
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Океанские блики
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Объект на переднем плане не найден. Вернитесь и попробуйте фото, где объект чётче отделён от фона.
+UI.strings::Line-in or System Output	Линейный вход или системный выход
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Дважды щёлкните Network в MIDI Studio
+UI.strings::Reset	Сбросить
+UI.strings::Oscillo Ring	Колеблющееся кольцо
+UI.strings::Synthwave Glow Rain	Синтвейв: светящийся дождь
+UI.strings::UI_SAVE	Сохранить
+UI.strings::Amoeba Smooth	Плавная амёба
+UI.strings::Ring	Кольцо
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Изображение собирается заново из плывущих комиксовых точек.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Включите уведомления о новых функциях и полезных напоминаниях.
+UI.strings::UI_OPEN	Открыть
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Пульс льда (оригинал)
+UI.strings::Sine	Синусоида
+UI.strings::Mint	Мятный
+UI.strings::PHOTO_LINES_TRACING	Поиск линий…
+UI.strings::Choose Parameter	Выбрать параметр
+UI.strings::DEPTH_CROP_FREE	Свободно
+UI.strings::Disable app animations	Отключить анимацию интерфейса
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Настройте индикаторы текущих значений и маркеры отслеживания на изображении камеры.
+UI.strings::Previous Sketches	Предыдущие скетчи
+UI.strings::UI_CAMERA	Камера
+UI.strings::Pixel Acid Checker	Кислотная пиксельная шахматка
+UI.strings::Enable audio reactive	Включить аудиореакцию
+UI.strings::Liquid	Жидкость
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Реакция на фигуры
+UI.strings::Square Sequence Tiles	Плитки с рядами квадратов
+UI.strings::Output	Вывод
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Плазменные ленты
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Нажмите «Обучение», а затем кнопку на контроллере. Назначение сохраняется на этом устройстве для всех проектов.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Выберите вариант для вашего контроллера, компьютера или оборудования.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Серии из трёх затухающих эхо-волн проходят через каждый слой глубины.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Скользящий свет
+UI.strings::Redo	Повторить
+UI.strings::Bass	Басы
+UI.strings::Keep Editing	Продолжить редактирование
+UI.strings::Show Visual	Показать визуал
+UI.strings::Checkerboard Sections	Секции шахматной сетки
+UI.strings::AUD	АУД
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Разрешите доступ к микрофону и используйте звук комнаты для управления визуалами.
+UI.strings::Connect the controller with USB or an adapter	Подключите контроллер через USB или адаптер
+UI.strings::Time to rise to the top.	Время подъёма до пика.
+UI.strings::Pair controller	Сопрячь контроллер
+UI.strings::Got feedback?	Есть отзыв?
+UI.strings::UI_RESET	Сбросить
+UI.strings::Audio • Treble	Аудио • Высокие
+UI.strings::DEPTH_REMOVING_BACKGROUND	Удаление фона…
+UI.strings::Pixel Square Tunnel	Пиксельный квадратный тоннель
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Пульс маяка рельефа
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Спереди • %@
+UI.strings::Configure	Настроить
+UI.strings::Return Home?	Вернуться на главный экран?
+UI.strings::Cloudscape Drift	Плывущие облака
+UI.strings::Pick the tool that feels closest to your current workflow.	Выберите инструмент, наиболее близкий к вашему процессу.
+UI.strings::Recent Messages	Последние сообщения
+UI.strings::Medium	Средний
+UI.strings::Warp Plasma	Искажённая плазма
+UI.strings::Level it holds at while the trigger is on.	Уровень, который удерживается, пока триггер активен.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Чеканное золото вспыхивает, когда мягкая волна достигает каждого слоя глубины.
+UI.strings::What audio should it follow?	За каким звуком следовать?
+UI.strings::MIDI Monitor	MIDI-монитор
+UI.strings::BEST FOR COMPUTER SETUPS	Для работы с компьютером
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Импульс сонара
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Тающая краска
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Рой светлячков
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Пульс ступеней
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Используйте аудиоинтерфейс, микшер или маршрутизированный выход для более чистого сигнала.
+UI.strings::Ready-made video loops	Готовые видеопетли
+UI.strings::Tap to learn	Нажмите для назначения
+UI.strings::Off	Выкл.
+UI.strings::UI_SELECT_PHOTO	Выбрать фото
+UI.strings::Time to fall back to zero once the trigger ends.	Время спада до нуля после окончания триггера.
+UI.strings::Audio	Аудио
+UI.strings::Grid	Сетка
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Два встречных поля линий создают яркие столкновения.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Плавные цвета радуги сменяются по всему диапазону глубины.
+UI.strings::Mid	Средние
+UI.strings::Ready. Tags found.	Готово. Маркеры найдены.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Раскалённые прожилки лавы текут по поверхности, сформированной глубиной.
+UI.strings::%@ active	Активный источник: %@
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Рябь контуров
+UI.strings::Perfect for animating via timeline or reacting to audio	Для анимации на таймлайне и реакции на звук
+UI.strings::Neon Runner	Неоновая гонка
+UI.strings::Hand Tracking	Отслеживание рук
+UI.strings::NO CABLES	БЕЗ КАБЕЛЕЙ
+UI.strings::Targets	Цели
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Луч радара
+UI.strings::LOW LATENCY	НИЗКАЯ ЗАДЕРЖКА
+UI.strings::PHOTO_DEPTH_OK	ОК
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Покрутите ручку, подвигайте фейдер или нажмите пэд — всё, что отправляет контроллер, появится здесь.
+UI.strings::Neon Strands	Неоновые нити
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Пульс северного сияния
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Неоновые контуры
+UI.strings::Synthwave Wire Tunnel	Синтвейв: каркасный тоннель
+UI.strings::Ready. Hold still.	Готово. Не двигайтесь.
+UI.strings::Cycle Speed	Скорость цикла
+UI.strings::Live Performances	Живые выступления
+UI.strings::PHOTO_DEPTH_LIBRARY	Выбрать фото
+UI.strings::All	Все
+UI.strings::Modulation settings are project-wide on all visuals.	Настройки модуляции общие для всего проекта и всех визуалов.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Изображение внезапными вспышками рвётся на блоки и расслоённые цвета.
+UI.strings::UI_ADD	Добавить
+UI.strings::Box Grid	Сетка кубов
+UI.strings::DEPTH_DOWNLOADING	Скачивание модели глубины…
+UI.strings::Live	В реальном времени
+UI.strings::UI_BACKGROUND	Фон
+UI.strings::Rotation	Вращение
+UI.strings::Spin	Вращение
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Отдельных объектов не найдено. Уберите лишнее инструментом «Стереть».
+UI.strings::Nothing received yet	Пока ничего не получено
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Растрескавшиеся ледяные линии скользят и искрятся по глубине.
+UI.strings::OK	ОК
+UI.strings::Applies to the external display output.	Применяется к выводу на внешний экран.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Мы можем сообщать о новых шаблонах, функциях и полезных напоминаниях.
+UI.strings::Power	Питание
+UI.strings::Note	Нота
+UI.strings::Restore	Восстановить
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Разрешите Lazy Lighting доступ к камере в Настройках или выберите фото ниже.
+UI.strings::Synthwave	Синтвейв
+UI.strings::Abstract Pulse Web	Абстрактная пульсирующая сеть
+UI.strings::Microphone access denied	Доступ к микрофону запрещён
+UI.strings::Geometric	Геометрия
+UI.strings::Min	Мин.
+UI.strings::Open MIDI settings and confirm it appears	Откройте настройки MIDI и убедитесь, что он появился
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Светлая краска стекает полосами, пока её не остановит край.
+UI.strings::Press a button…	Ожидание…
+UI.strings::DEPTH_REVIEW_TITLE	Проверка глубины
+UI.strings::Neon Boxes	Неоновые кубы
+UI.strings::Projection Mapping	Проекционный мэппинг
+UI.strings::Source	Источник
+UI.strings::Flow Gradient	Текучий градиент
+UI.strings::Sketch Flow	Создание эскиза
+UI.strings::Brightness	Яркость
+UI.strings::Fit	Подгонка
+UI.strings::Turbo Lence	Турбулентность
+UI.strings::CAMERAS	Камеры
+UI.strings::Frames Per Second	Кадров в секунду
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Углы и пересечения становятся мерцающими звёздами, соединёнными в созвездия.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Космическая пыль
+UI.strings::Photo Library	Медиатека
+UI.strings::MIDI_MONITOR_NOTE_ON	вкл
+UI.strings::UI_DOWNLOAD	Скачать
+UI.strings::PHOTO_DEPTH_CAMERA	Сделать фото
+UI.strings::Controller	Контроллер
+UI.strings::CC	CC
+UI.strings::Annual	Ежегодно
+UI.strings::DEPTH_RETRY	Повторить
+UI.strings::Incoming MIDI ready	Вход MIDI готов
+UI.strings::Undo	Отменить
+UI.strings::Ball Drop	Падающие шары
+UI.strings::Holiday	Праздники
+UI.strings::%.1f Hz	%.1f Гц
+UI.strings::Treble	Высокие
+UI.strings::DEPTH_SETTING_UP	Подготовка определения глубины…
+UI.strings::Input	Вход
+UI.strings::Open Settings	Открыть Настройки
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Подключение к %@…
+UI.strings::Choose the input source	Выберите источник входа
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Лазерное сканирование
+UI.strings::How is MIDI connected?	Как подключён MIDI?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume или другое приложение, отправляющее Network MIDI.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Растровый поп-арт
+UI.strings::Brush Size	Размер кисти
+UI.strings::Visuals & Motion	Визуалы и движение
+UI.strings::Connect an interface or routed system output, then choose the source.	Подключите интерфейс или маршрутизированный системный выход, затем выберите источник.
+UI.strings::Custom	Вручную
+UI.strings::Shapes	Фигуры
+UI.strings::FOUND	НАЙДЕНО
+UI.strings::Move	Перемещать
+UI.strings::Play	Воспроизвести
+UI.strings::Pop-up events	Поп-ап события
+UI.strings::Hue	Цветовой тон
+UI.strings::UI_SEND	Отправить
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Грани цвета драгоценных камней ловят движущийся свет на карте глубины.
+UI.strings::Psychedelic Oil	Психоделическое масло
+UI.strings::BuiltInWideAngleCamera	Широкоугольная камера
+UI.strings::Brand new to this	Совсем новичок
+UI.strings::Exporting...	Экспорт...
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Зелёные и фиолетовые завесы изгибаются и плывут вслед за глубиной.
+UI.strings::PHOTO_DEPTH_TITLE	Определение глубины
+UI.strings::Dot	Точка
+UI.strings::Return Rate	Скорость возврата
+UI.strings::Solid Color	Сплошной цвет
+UI.strings::Video	Видео
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Всё фото
+UI.strings::Band	Полоса
+UI.strings::DEPTH_VISUALS_SUBTITLE	Только для фигур с картой глубины.
+UI.strings::Neon Contour Field	Поле неоновых контуров
+UI.strings::Pixel Plasma Tiles	Пиксельные плитки плазмы
+UI.strings::Random	Случайно
+UI.strings::Audio Bands	Аудиополосы
+UI.strings::Abstract Matter Bloom	Абстрактное цветение материи
+UI.strings::Mask	Маска
+UI.strings::Resume Last Drawing	Продолжить последний рисунок
+UI.strings::Importing video	Импорт видео
+UI.strings::Save Current Frame to Photos	Сохранить текущий кадр в Фото
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Пульс эха (оригинал)
+UI.strings::Watermark	Водяной знак
+UI.strings::Modulation	Модуляция
+UI.strings::Tracked Parameters	Отслеживаемые параметры
+UI.strings::Eye Indicators	Индикаторы глаз
+UI.strings::One Shot	Однократно
+UI.strings::Watermark Settings	Настройки водяного знака
+UI.strings::Abstract Ribbon Storm	Абстрактная буря лент
+UI.strings::Turn one control at a time.	Поворачивайте только один регулятор за раз.
+UI.strings::Attack	Атака
+UI.strings::GREAT FOR AMBIENT ROOMS	Для атмосферного освещения
+UI.strings::PHOTO_SHAPE_TITLE	Вырезка объекта
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Нет параметров, связанных с лицом
+UI.strings::Lavender	Лавандовый
+UI.strings::DEPTH_DETECTION_TITLE	Определение глубины
+UI.strings::Treb	Высокие
+UI.strings::CTRL	УПР.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Несколько ярких эхо-волн проходят сквозь слои глубины.
+UI.strings::Listening for CC	Ожидание CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Пульс ступеней (оригинал)
+UI.strings::Allow microphone access when prompted	Разрешите доступ к микрофону при запросе
+UI.strings::Rot	Вращ.
+UI.strings::Bubble Edge	Край пузырьков
+UI.strings::Opacity (All)	Непрозрачность (всё)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Низкая лампа кружит вокруг изображения и вырезает его мазки рельефом.
+UI.strings::Value Indicators	Индикаторы значений
+UI.strings::Abstract Square Tunnel	Абстрактный квадратный тоннель
+UI.strings::Sides	Стороны
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Пульс разлома (оригинал)
+UI.strings::Turbulence	Турбулентность
+UI.strings::Trigger	Триггер
+UI.strings::PHOTO_LINES_ADD_SHAPE	Добавить фигуру
+UI.strings::ch %d	кан. %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Рельефные бархатные складки ловят мягкий цветной свет.
+UI.strings::Connect your audio interface or mixer	Подключите аудиоинтерфейс или микшер
+UI.strings::Overlay Indicators	Индикаторы поверх видео
+UI.strings::MIDI controller connected	MIDI-контроллер подключён
+UI.strings::Missing Visual	Визуал отсутствует
+UI.strings::How to set up Network MIDI in Ableton / Logic	Как настроить Network MIDI в Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Пульс радуги
+UI.strings::Position	Положение
+UI.strings::No parameters available	Нет доступных параметров
+UI.strings::PHOTO_LINES_MORE	Больше линий
+UI.strings::Plasma Glow	Свечение плазмы
+UI.strings::Visuals	Визуалы
+UI.strings::LIVE VIDEO	Видео в реальном времени
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Поддерживает визуалы глубины
+UI.strings::Synth Tiles	Синт-плитки
+UI.strings::Not Now	Не сейчас
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Пульс расплавленного золота
+UI.strings::USB MIDI Device	USB MIDI-устройство
+UI.strings::Audio • Total	Аудио • Общий
+UI.strings::No active visual	Нет активного визуала
+UI.strings::Switching camera	Переключение камеры
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Зеркальный хром проступает, пока мягкая волна проходит через каждый слой глубины.
+UI.strings::Background Image	Фоновое изображение
+UI.strings::Neon Pulse	Неоновый пульс
+UI.strings::Wireless MIDI	Беспроводной MIDI
+UI.strings::Try again	Повторить
+UI.strings::Taking photo	Съёмка фото
+UI.strings::Split Canvas	Разделить холст
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Ваша вырезка
+UI.strings::Professional Install	Профессиональная инсталляция
+UI.strings::Enable this iPhone in the Directory list	Включите этот iPhone в списке Directory
+UI.strings::Pause All Visuals	Приостановить все визуалы
+UI.strings::Customize	Настроить
+UI.strings::Close Sketch	Закрыть скетч
+UI.strings::Dual Wide	Двойная широкоугольная камера
+UI.strings::Network Session 1	Сетевая сессия 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Биолюминесценция
+UI.strings::4 tags found	Найдено 4 маркера
+UI.strings::Neon Aurora	Неоновое сияние
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Каждая цветовая область медленно меняет оттенок в своём ритме.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Пульс радуги (оригинал)
+UI.strings::Sine Warp	Синусоидальное искажение
+UI.strings::Videos	Видео
+UI.strings::UI_SELECT_ALL	Выбрать всё
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Яркие неоновые ленты вьются вокруг сфотографированной поверхности.
+UI.strings::PHOTO_LINE_VISUALS	Линии фото
+UI.strings::Watch · 2 min	Смотреть · 2 мин
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Сплетённые нити света смещаются с разной скоростью по поверхности глубины.
+UI.strings::No Source	Нет источника
+UI.strings::Start	Начать
+UI.strings::Turn on Bluetooth for this device	Включите Bluetooth на устройстве
+UI.strings::Menu	Меню
+UI.strings::Crop	Обрезка
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Мягкая дымка северного сияния пульсирует в глубине фото.
+UI.strings::Visual	Визуал
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Живая палитра
+UI.strings::Synthwave Neon Sun Bands	Синтвейв: полосатое неоновое солнце
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Цифровой сбой
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Диапазон: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Пульс интерференции (оригинал)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Чувствительность линий
+UI.strings::Channel %d	Канал %d
+UI.strings::BuiltInTripleCamera	Тройная камера
+UI.strings::Ready. Looking for 4 tags.	Готово. Поиск 4 маркеров.
+UI.strings::Tap to enable microphone	Нажмите, чтобы включить микрофон
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Штрихи света следуют мазкам и заново рисуют изображение.
+UI.strings::Audio Reactive	Аудиореактивный
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Пульс льда
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Светящаяся волна сканирования идёт от дальних поверхностей к ближним.
+UI.strings::Time to settle from the top down to the sustain level.	Время спада от пика до уровня удержания.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Глубина
+UI.strings::UI_PAIR	Создать пару
+UI.strings::Hand	Рука
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Каждый контур превращается в гудящую мерцающую неоновую трубку.
+UI.strings::Pixel	Пиксели
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Линии
+UI.strings::Searching for main device...	Поиск основного устройства…
+UI.strings::UI_RENAME	Переименовать
+UI.strings::Icon	Значок
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Включите Network Session 1 на Mac и направьте её на этот iPhone.
+UI.strings::Parameter	Параметр
+UI.strings::VJ Loops	VJ-лупы
+UI.strings::Music & DAWs	Музыка и DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Электрическая буря
+UI.strings::Waveform	Форма волны
+UI.strings::FASTEST SETUP	САМЫЙ БЫСТРЫЙ СЕТАП
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Пульс орбиты
+UI.strings::Large	Большой
+UI.strings::Connect your DAW	Подключите DAW
+UI.strings::DEPTH_RETRY_GUIDE	Повторите попытку или переснимите фото.
+UI.strings::Distance	Расстояние
+UI.strings::Loading HomeKit bulbs...	Загрузка ламп HomeKit...
+UI.strings::Contours	Контуры
+UI.strings::Release	Отпускание
+UI.strings::Search for Remote Video	Найти удалённое видео
+UI.strings::Body tracking test	Тест отслеживания тела
+UI.strings::Effects	Эффекты
+UI.strings::Live Video	Живое видео
+UI.strings::Connect input	Подключить вход
+UI.strings::Back	Назад
+UI.strings::PHOTO_LINES_NONE_FOUND	Линии не найдены. Сдвиньте ползунок к «Больше линий».
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Капли собираются и стекают по стеклу, преломляя цвета за ним.
+UI.strings::Abstract Shape Rift	Абстрактный разлом форм
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Краска течёт вдоль собственных мазков.
+UI.strings::Use as Remote Video	Использовать как удалённый видеоисточник
+UI.strings::Color Explosion	Взрыв цвета
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Столбцы светящихся символов падают по рельефу поверхности.
+UI.strings::Secondary Color	Вторичный цвет
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Мерцающие блики бассейна скользят по рельефу вашего объекта.
+UI.strings::Levels Squares	Квадраты по уровням
+UI.strings::Bands	Полосы
+UI.strings::Neon Polys	Неоновые многоугольники
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Масштабируйте жестом или двойным нажатием, чтобы рассмотреть края. Шахматный фон — это прозрачность.
+UI.strings::Circle Sequence Static	Статичный ряд кругов
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Светящиеся контурные линии бегут по поверхностям равной глубины.
+UI.strings::Welcome to Lazy Lighting	Добро пожаловать в Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Абстрактный тоннель облаков
+UI.strings::Wireless Cast	Беспроводная трансляция
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Двойная камера
+UI.strings::DEPTH_CROP_RECTANGLE	Прямоугольник
+UI.strings::Square	Прямоугольная волна
+UI.strings::Torch	Фонарик
+UI.strings::Camera output unavailable	Изображение камеры недоступно
+UI.strings::Hardware input	Аппаратный вход
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Расплавленное золото
+UI.strings::Audio • Mid	Аудио • Средние
+UI.strings::Audio Input	Аудиовход
+UI.strings::Close	Закрыть
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Вырез пуст. Понизьте порог, расширьте край или сбросьте настройки.
+UI.strings::Decay	Спад
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Режим глубины
+UI.strings::Connect Parameter	Подключить параметр
+UI.strings::Return Home	На главный экран
+UI.strings::Map	Мэппинг
+UI.strings::Take a Picture	Сделать фото
+UI.strings::Face	Лицо
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Телекамера
+UI.strings::Halloween	Хэллоуин
+UI.strings::Hue Cycle	Цикл оттенка
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Цветные стеклянные слои расходятся и преломляют свет в движении.
+UI.strings::Press a key on your MIDI device…	Нажмите MIDI-клавишу…
+UI.strings::Tunnel	Туннель
+UI.strings::Oil Flow	Течение масла
+UI.strings::Flow	Поток
+UI.strings::Audio • Bass	Аудио • Басы
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Показывает маску и вырезание на вкладке «Подгонка».
+UI.strings::Size	Размер
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Течение мазков
+UI.strings::DEPTH_NEXT	Далее · Добавить фигуру
+UI.strings::Kaleido 2	Калейдоскоп 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Жидкий хром
+UI.strings::Controls	Управление
+UI.strings::Reactive	Реакция
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Переливчатый жемчуг
+UI.strings::Select a bulb, then adjust the controls.	Выберите лампу и настройте её параметры.
+UI.strings::Tap	Задать темп
+UI.strings::Neon Smoke	Неоновый дым
+UI.strings::Onion Skin	Калька кадров
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Голограмма
+UI.strings::Things at home	Предметы дома
+UI.strings::Draw your own flowing visuals	Рисуйте плавно движущиеся визуалы
+UI.strings::Box Ray	Лучи кубов
+UI.strings::Fairy Lights	Гирлянда
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Поддерживает обычные визуалы и видео
+UI.strings::Glow	Свечение
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDI-клавиатуры, пэды, интерфейсы и аппаратные контроллеры.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Проект будет сохранён автоматически.
+UI.strings::Tap a lighting control and move a knob or key	Выберите параметр света и поверните регулятор или нажмите клавишу
+UI.strings::Max	Макс.
+UI.strings::FX	Эффекты
+UI.strings::Export	Экспорт
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Отправка видео на %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Линии молний
+UI.strings::Save Failed	Не удалось сохранить
+UI.strings::TRACKING VALUE	Значение отслеживания
+UI.strings::Liquid Bubbles	Жидкие пузырьки
+UI.strings::Look	Вид
+UI.strings::How do you plan to use Lazy Lighting?	Как вы планируете использовать Lazy Lighting?
+UI.strings::Saw	Пила
+UI.strings::Dist	Расст.
+UI.strings::Triple Camera	Тройная камера
+UI.strings::iPhone Microphone	Микрофон iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Тестовый проект – Изменения не сохраняются
+UI.strings::Preview	Предпросмотр
+UI.strings::Purchase Failed	Покупка не удалась
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Световые бегуны
+UI.strings::DEPTH_CUTOUT_GUIDE	Используйте этот вырез для расчёта глубины.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Пламя поднимается и колышется над каждым контуром.
+UI.strings::Opacity	Непрозрачность
+UI.strings::DEPTH_EDIT_CROP	Изменить обрезку
+UI.strings::Show Watermark	Показывать водяной знак
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Добавить
+UI.strings::VHS Tape Contour	Контуры VHS-ленты
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Поток лавы
+UI.strings::Abstract Pulse Core	Абстрактное пульсирующее ядро
+UI.strings::Envelope	Огибающая
+UI.strings::Add visuals on the play screen first	Сначала добавьте визуалы на экране воспроизведения
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Голубые линии развёртки и светящиеся края проявляют рельеф поверхности.
+UI.strings::Image	Изображение
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Фигура превращается в расставленные по глубине точки, которые вращаются в пространстве.
+UI.strings::ADJUSTMENT	Настройка
+UI.strings::UI_SHAPE	Форма
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Движущаяся граница меняет цвета ступеней глубины.
+UI.strings::Hobby	Хобби
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Пульс интерференции
+UI.strings::Display visual on creation	Показывать визуал при создании
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Изогнутые фронты сканирования кружат над неподвижными линиями глубины.
+UI.strings::RECOMMENDED FOR LIVE SETS	РЕКОМЕНДУЕТСЯ ДЛЯ LIVE-СЕТОВ
+UI.strings::Pixel Rainbow Spiral	Пиксельная радужная спираль
+UI.strings::Body Tracking	Отслеживание тела
+UI.strings::Import	Импорт
+UI.strings::Move a knob or key to test incoming MIDI	Поверните регулятор или нажмите клавишу для проверки MIDI
+UI.strings::Capturing without tags	Съёмка без маркеров
+UI.strings::Fires each time the volume rises past the line below.	Срабатывает каждый раз, когда громкость превышает уровень линии ниже.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Сфотографируйте предмет или картину.
+UI.strings::Secondary	Дополнительный цвет
+UI.strings::Checkerboard	Шахматная сетка
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Пульс углей (оригинал)
+UI.strings::Wireless Controller	Беспроводной контроллер
+UI.strings::Connect	Подключить
+UI.strings::BuiltInDualWideCamera	Двойная широкоугольная камера
+UI.strings::Restore Defaults?	Вернуть настройки по умолчанию?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Светлячки бродят, мерцают и садятся на линии.
+UI.strings::Indicators	Индикаторы
+UI.strings::Abstract	Абстракция
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Изолинии
+UI.strings::Frame Options	Параметры кадра
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Пульс жидкого хрома
+UI.strings::Pattern	Узор
+UI.strings::DEPTH_VISUALS	Визуалы глубины
+UI.strings::Camera unavailable	Камера недоступна
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Срабатывает каждый раз, когда полоса «%@» превышает уровень линии ниже.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Свет поднимается от самых тёмных тонов к самым ярким бликам.
+UI.strings::Mode	Режим
+UI.strings::UI_DUPLICATE	Дублировать
+UI.strings::UI_EDIT	Изменить
+UI.strings::Gate	Гейт
+UI.strings::No hand-linked parameters yet	Нет параметров, связанных с рукой
+UI.strings::Not sure yet	Пока не уверен
+UI.strings::Oscillator	Осциллятор
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Переведите контроллер в режим сопряжения и подключите через Bluetooth MIDI.
+UI.strings::DEPTH_CALCULATING	Расчёт глубины…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Проявление эскиза
+UI.strings::Connect audio input	Подключить аудиовход
+UI.strings::PHOTO_SHAPE_TAG_LINES	Трассировка линий
+UI.strings::Surface Pull	Поверхностное натяжение
+UI.strings::Trigger Point	Точка срабатывания
+UI.strings::Open Bluetooth MIDI and pair your controller	Откройте Bluetooth MIDI и сопрягите контроллер
+UI.strings::Dynamics	Динамика
+UI.strings::Use	Применить
+UI.strings::Cancel	Отмена
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Поддерживает линейные визуалы
+UI.strings::VJ Loop %@	VJ-луп %@
+UI.strings::Channel	Канал
+UI.strings::Connect wired MIDI	Подключить проводной MIDI
+UI.strings::Outdoor mapping	Уличные поверхности
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Объекты
+UI.strings::Thickness	Толщина
+UI.strings::Smart Select	Умный выбор
+UI.strings::Sustain	Удержание
+UI.strings::DEPTH_SOURCE_SUBJECT	Объект
+UI.strings::Audio Sync	Синхронизация аудио
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Плавные затенённые террасы глубины светятся, когда по ним проходит свет.
+UI.strings::Export Failed	Ошибка экспорта
+UI.strings::Tracking	Отслеживание
+UI.strings::Sync to BPM	Синхронизировать с BPM
+UI.strings::Select your first visual	Выберите первый визуал
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Пульс разлома
+UI.strings::Continue	Продолжить
+UI.strings::Something else	Что-то другое
+UI.strings::Use the device mic for room audio and ambient sound.	Используйте микрофон устройства для звука комнаты и окружения.
+UI.strings::Parameters	Параметры
+UI.strings::Learn	Обучение
+UI.strings::Manual & Modulators	Ручное и модуляторы
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Пульс углей
+UI.strings::Network MIDI	Сетевой MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Пульс орбиты (оригинал)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Связь с %@ потеряна. Поиск…
+UI.strings::Saturation	Насыщенность
+UI.strings::New Preset	Новый пресет
+UI.strings::Save Drawing	Сохранить рисунок
+UI.strings::Bluetooth MIDI Controller	Bluetooth MIDI-контроллер
+UI.strings::UI_SETTINGS	Настройки
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Линии рисуются штрих за штрихом, а затем исчезают.
+UI.strings::New visuals appear immediately when created.	Новые визуалы появляются сразу после создания.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Северное сияние
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Вырезка
+UI.strings::Pixel Solar Flare	Пиксельная солнечная вспышка
+UI.strings::Let us know how we can improve Lazy Lighting.	Расскажите, как улучшить Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Мерцающие звёзды парят над туманностью, которую формирует глубина.
+UI.strings::Rainbow	Радуга
+UI.strings::Art gallery	Художественная галерея
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Двигайте ползунок, пока не появятся линии, по которым должен идти свет.
+UI.strings::Configure Modulation	Настроить модуляцию
+UI.strings::Fractal Ribbons	Фрактальные ленты
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Запускайте сцены и модулируйте параметры с контроллера, DAW или оборудования.
+UI.strings::Add Frame	Добавить кадр
+UI.strings::Motion	Движение
+UI.strings::What software have you used?	Какими программами вы пользовались?
+UI.strings::Face Tracking	Отслеживание лица
+UI.strings::Mapping Style	Стиль мэппинга
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	На этом устройстве нет доступной камеры. Выберите фото, чтобы пройти те же шаги.
+UI.strings::MIDI Learn	Обучение MIDI
+UI.strings::Remote Video	Удалённое видео
+UI.strings::CAMERA_BACK_NAME_FORMAT	Сзади • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Лазер проходит по изображению и искрит на каждой пересечённой линии.
+UI.strings::New Sketch	Новый скетч
+UI.strings::Device Display	Экран устройства
+UI.strings::Liquid Draw	Жидкое рисование
+UI.strings::Spectrum	Спектр
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Движущиеся отражения лепят полированную металлическую поверхность.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Дождь на стекле
+UI.strings::Animated procedural visuals	Процедурная анимация
+UI.strings::BuiltInDualCamera	Двойная камера
+UI.strings::Crop Clip	Обрезать клип
+UI.strings::Tempo	Темп
+UI.strings::Knob or fader	Ручка или фейдер
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth MIDI-контроллеры и ближайшее беспроводное оборудование.
+UI.strings::Glow Border	Светящаяся рамка
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Подключите контроллер или MIDI-интерфейс, затем выберите его в настройках MIDI.
+UI.strings::Psychedelic Petal Tunnel	Психоделический тоннель лепестков
+UI.strings::Blobs	Капли
+UI.strings::Disco Texture	Диско-текстура
+UI.strings::No MIDI controller connected	MIDI-контроллер не подключён
+UI.strings::Small	Малый

@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	กู้คืนแล้ว
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	กู้คืนไม่สำเร็จ
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	กู้คืนรายการซื้อของคุณแล้ว
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	ขอบคุณ
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	ไม่สามารถดำเนินการซื้อให้เสร็จได้ โปรดลองอีกครั้ง
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	ไม่สามารถส่งความคิดเห็นได้ ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	ยังไม่ได้ส่งความคิดเห็น
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	ส่งความคิดเห็นของคุณแล้ว
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	ซื้อไม่สำเร็จ
+Alert.strings::ALERT_NETWORK_TITLE	ไม่มีเครือข่าย
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	ไม่สามารถกู้คืนรายการซื้อได้ โปรดลองอีกครั้ง
+Alert.strings::ALERT_OK	ตกลง
+Alert.strings::ALERT_NETWORK_MESSAGE	ตรวจสอบการเชื่อมต่อเครือข่ายแล้วลองอีกครั้ง
+Audio.strings::AUDIO_ROTATION	การหมุน
+Audio.strings::GENERATOR_INFO_TRIGGER	สิ่งที่ทำให้ตัวสร้างเริ่มทำงาน เมื่อเลือก “เสียง” ตัวสร้างจะทริกเกอร์ทุกครั้งที่ย่านที่เลือก (หรือความดังรวม เมื่อเลือก “ระดับเสียง”) สูงเกินเส้นบนมิเตอร์ ลากแถบเลื่อนเพื่อกำหนดตำแหน่งของเส้น เมื่อเลือก MIDI ตัวสร้างจะทริกเกอร์จากโน้ต: โน้ตใดก็ได้ หรือโน้ตที่คุณเลือกเอง หรือให้เรียนรู้โดยกดคีย์บนคอนโทรลเลอร์ ทริกเกอร์นี้เป็นของตัวสร้างเอง ไม่ได้ใช้การตั้งค่าในหน้า “ซิงก์เสียง”
+Audio.strings::AUDIO_MIN	ต่ำสุด
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	บันทึกแล้ว: ช่อง %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • ช่อง %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	ทุกการทริกเกอร์จะเล่นรูปทรงทั้งหมดตั้งแต่ต้นจนจบ ไม่ว่าจังหวะหรือการกดจะสั้นแค่ไหน เหมาะที่สุดสำหรับบีต
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	แชร์อุปกรณ์นี้ผ่าน Bluetooth เพื่อให้อุปกรณ์ใกล้เคียงค้นพบได้
+Audio.strings::AUDIO_BASS	ทุ้ม
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	อินพุตแบงก์ %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	พารามิเตอร์แบงก์ %@
+Audio.strings::AUDIO_MIDI_LEARN	เรียนรู้ MIDI
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • โน้ต %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	การตั้งค่าของแต่ละย่านจะพับรวมอยู่ใต้แถว “การตั้งค่า” แถวเดียว ซึ่งจะแสดง “อัตโนมัติ” ขณะที่ทุกค่ายังใช้ค่าในตัวของย่าน แตะแถวนี้เพื่อเปิด แต่ละค่าจะแสดงค่าปัจจุบันพร้อมปุ่ม “อัตโนมัติ” ข้าง ๆ แตะปุ่ม (หรือแถว) เพื่อควบคุมค่านั้นเอง แล้วแถบเลื่อนจะกางออกมา แตะปุ่มอีกครั้งเพื่อคืนให้เป็นอัตโนมัติ แถวจะแสดง “กำหนดเอง” ทันทีที่คุณตั้งค่าใดค่าหนึ่งเอง สำหรับ “เกต” โหมดอัตโนมัติยังคอยฟังเพลงและวางเกตไว้ระหว่างระดับต่ำสุดกับจุดสูงสุดของย่าน เพื่อให้ยังทริกเกอร์ตรงจังหวะแม้เพลงจะเปลี่ยนไป และจะอยู่นิ่งในช่วงที่ไม่มีจังหวะ
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	โน้ต: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	ติดตาม %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	เวลาที่ย่านใช้ขึ้นไปถึงจุดสูงสุดหลังถูกทริกเกอร์ ค่าสั้นจะกระแทกตรงจังหวะทันที ค่ายาวจะค่อย ๆ ไล่ขึ้น
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	แบ่งจังหวะ %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	ความถี่ %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • โน้ต %ld
+Audio.strings::AUDIO_DISTANCE	ระยะห่าง
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	ย่านจะค้างระดับไว้ระหว่างจังหวะมากแค่ไหน ค่านี้ตามระดับของย่านเอง: เบสไลน์ที่สม่ำเสมอจะทำให้ภาพค้างอยู่ระดับหนึ่ง โดยกลองกระเดื่องยังกระแทกขึ้นถึง 100 ด้านบน ส่วนช่วงที่ไม่มีเบสจะปล่อยให้ลดลงถึงศูนย์ ที่ 0 ย่านจะตอบสนองเฉพาะจังหวะเท่านั้น
+Audio.strings::AUDIO_BANDS_INFO_BAND	ความถี่กลางของแต่ละย่านคือจุดจับใต้เส้นของย่านนั้นบนสเปกตรัม ลากไปทางซ้ายหรือขวาเพื่อย้ายย่าน ย่านทุ้ม กลาง และแหลมต่างมีช่วงความถี่ของตัวเอง
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	ตัวควบคุม %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI ผ่าน Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	เวลาที่ย่านใช้ลดกลับลงหลังแต่ละจังหวะ ค่าสั้นให้ความกระชับหนักแน่น ค่ายาวจะค่อย ๆ จางหายไป
+Audio.strings::AUDIO_BANDS_INFO_GAIN	ขยายสัญญาณไมโครโฟน สเปกตรัมทั้งหมดจะขยายหรือย่อตาม ขณะที่จุดเกตอยู่ที่เดิม เมื่อเปิด “อัตโนมัติ” (ค่าเริ่มต้น) เกนจะปรับตามเพลงเอง: ลดลงอย่างรวดเร็วเมื่อเสียงดัง ค่อย ๆ เพิ่มขึ้นเมื่อเสียงเบา และจะไม่เพิ่มขึ้นเลยเมื่อเงียบสนิท แตะ “อัตโนมัติ” เพื่อปิดและตั้งค่าเอง เพิ่มเกนถ้าแท่งแทบไม่ขยับ และลดเกนถ้าทุกแท่งค้างอยู่ด้านบนสุด
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	เชื่อมต่อคอนโทรลเลอร์ MIDI ผ่าน USB แล้วใช้งานได้ทันทีโดยไม่ต้องตั้งค่า
+Audio.strings::AUDIO_MAX	สูงสุด
+Audio.strings::AUDIO_CLEAR	ล้าง
+Audio.strings::GENERATOR_INFO_GATE	รูปทรงจะตามทริกเกอร์: ขึ้นไป ลดลงมาที่ระดับซัสเทน แล้วค้างไว้ตราบที่เสียงยังอยู่เหนือเส้นหรือยังกดคีย์ค้างไว้ จากนั้นจึงปล่อยลงเมื่อสิ้นสุด
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	เปิดให้ค้นหาอุปกรณ์ MIDI
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	ค้นหาอุปกรณ์ที่พร้อมใช้งานบนเครือข่าย MIDI ภายใน
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	เล่นรูปทรงคงที่บนพารามิเตอร์ทุกครั้งที่ถูกทริกเกอร์ แทนที่จะตามความดังของเสียงโดยตรง แต่ละพารามิเตอร์มีตัวสร้างของตัวเอง พารามิเตอร์หนึ่งจึงค่อย ๆ เบ่งบานช้า ๆ ได้ ขณะที่อีกตัวสะบัดอย่างฉับไว
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	กำหนดแบบมีคำแนะนำ — แบงก์ %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	ความดังของแต่ละจังหวะมีผลต่อจุดสูงสุดของย่านมากแค่ไหน ที่ 0 ทุกจังหวะจะขึ้นไปถึง 100 เต็ม เมื่อเพิ่มค่านี้ จุดสูงสุดจะเป็นไปตามแต่ละจังหวะ: จังหวะที่ดังพอ ๆ กับจังหวะล่าสุดของย่านจะหยุดต่ำกว่า 100 เล็กน้อย จังหวะที่ดังกว่ามาก เช่น จังหวะเน้น หรือกลองกระเดื่องชุดแรกของดรอป จะขึ้นถึง 100 ส่วนจังหวะที่เบากว่าจะหยุดต่ำลง ย่านจะเรียนรู้ใหม่ภายในไม่กี่จังหวะว่าแค่ไหนจึงนับว่าดัง ในช่วงที่เบาลง จุดสูงสุดจึงกลับขึ้นมาได้อีกหลังผ่านไปครู่หนึ่ง
+Audio.strings::AUDIO_LEARN_HELP	ใช้การเรียนรู้ หรือป้อนช่องและ CC เอง
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	ขยับตัวควบคุมสำหรับอินพุต %ld
+Audio.strings::AUDIO_SETUP_MIDI	ตั้งค่า MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	เวลาตั้งแต่ทริกเกอร์จนถึงจุดสูงสุดของรูปทรง
+Audio.strings::GENERATOR_INFO_RELEASE	เวลาที่ใช้ลดกลับลงเป็นศูนย์หลังทริกเกอร์สิ้นสุด เฉพาะโหมด “เกต”
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	อินพุต %ld
+Audio.strings::AUDIO_MIDDLE	กลาง
+Audio.strings::AUDIO_VERTICAL	แนวตั้ง
+Audio.strings::AUDIO_TREBLE	แหลม
+Audio.strings::GENERATOR_INFO_SUSTAIN	ระดับที่รูปทรงค้างไว้ขณะทริกเกอร์ยังทำงานอยู่ เฉพาะโหมด “เกต”
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	ช่อง %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	ขยับตัวควบคุมสำหรับพารามิเตอร์ %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	เสียง • %@
+Audio.strings::AUDIO_HAND_TRACKING	ติดตามมือ
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	โน้ต %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	บันทึกแล้ว: ช่อง %ld • โน้ต %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	ระดับทริกเกอร์ของย่านนี้ ซึ่งก็คือจุดบนเส้นของย่าน เมื่อสัญญาณของย่านสูงเกินจุดนี้ ย่านจะขึ้นไปที่ 100 และเมื่อต่ำกว่าจุดก็จะกลับไปที่ 0 จุดจะเป็นสีทึบขณะที่ย่านถูกทริกเกอร์
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	เวลาที่ใช้ลดจากจุดสูงสุดลงมาถึงระดับซัสเทน ในโหมด “วันช็อต” ไม่มีซัสเทน จึงเป็นเวลาที่ใช้ลดลงจนกลับไปถึงศูนย์
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld มิลลิวินาที
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	ช่อง %ld • โน้ต %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f วินาที
+Audio.strings::AUDIO_RANGE	ช่วง
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • ช่อง %ld โน้ต %ld
+Audio.strings::AUDIO_TOTAL	รวม
+Audio.strings::AUDIO_AUDIO	เสียง
+Audio.strings::AUDIO_ENABLE_MIC	เปิดไมโครโฟน
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	ค้นหาอุปกรณ์ MIDI
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	ย่าน %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	กำลังรอสัญญาณ… หมุนปุ่มหรือเลื่อนเฟเดอร์
+Home.strings::HOME_ADVENT_REMINDER_BODY	เปิดเพื่อปลดล็อกวิชวลคริสต์มาสของวันนี้ แล้วเก็บไว้ได้ตลอดไป
+Home.strings::HOME_SORT_ALPHABETICAL	ตามตัวอักษร
+Home.strings::HOME_CATEGORY_ALL	แนะนำ
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	เปิดของขวัญวันนี้ได้แล้ว!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	ตรวจพบ: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	ป้อนที่อยู่ IP ของทีวีที่แสดงใน “Manual Connection”
+Home.strings::HOME_NEW_MAPPING	โปรเจ็กต์ใหม่
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	ลายเส้นเบอร์รี
+Home.strings::HOME_CONNECT_WIRED	มีสาย
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	จะกู้คืนโปรเจ็กต์นี้ไม่ได้
+Home.strings::HOME_IDEA_COZY_CABIN	กระท่อมแสนอบอุ่น
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	สำหรับ AirPlay ให้เปิดศูนย์ควบคุม แตะการสะท้อนหน้าจอ แล้วแตะหยุดสะท้อนหน้าจอ หากใช้สาย ให้ถอดอะแดปเตอร์
+Home.strings::HOME_IDEA_RETRO_DRIVE	ขับรถย้อนยุค
+Home.strings::HOME_STEP_ONE	ขั้นตอนที่ 1
+Home.strings::CAST_STARTED_MESSAGE	กำลังสตรีมไปยังแอป Lazy Lighting Link บนโปรเจ็กเตอร์ของคุณ
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	กระดิ่งน้ำแข็ง
+Home.strings::HOME_FULL_DOCUMENTATION	เอกสารฉบับเต็ม
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	วัด %d เฟรมต่อเชดเดอร์ที่ %@ หลังอุ่นเครื่อง
+Home.strings::HOME_ADVENT_SUBSCRIBE	รับ Lazy Lighting Pro เพื่อเปิดของขวัญทั้งหมดได้ทันที
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	ของขวัญที่คุณปลดล็อกจะใช้ฟรีได้จนถึง %@ หรือตลอดไปด้วย Lazy Lighting Pro
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	เปิดได้ในอีก %@
+Home.strings::HOME_TEMPLATES	เริ่มจากเทมเพลต
+Home.strings::CAST_PAIRING_PIN_MESSAGE	ป้อน PIN สี่หลักที่แสดงบนทีวี
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	ลายเที่ยงคืน
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	สตรีมภาพจากโปรเจ็กเตอร์ไปยัง Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	เซสชันที่บันทึกไว้
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	แสงฟักทอง
+Home.strings::HOME_ADVENT_REMINDERS	การแจ้งเตือนของขวัญ
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	รับการแจ้งเตือนของขวัญทุกวัน
+Home.strings::HOME_THIS_SESSION	เซสชันนี้
+Home.strings::SHADER_AUDIT_MAX_FORMAT	สูงสุด %.2f ms
+Home.strings::HOME_MAPPING_TITLE	สร้างแมปปิง
+Home.strings::HOME_FREE_SLOT_REPLACE	เริ่มโปรเจ็กต์ใหม่
+Home.strings::HOME_PROJECTS	โปรเจ็กต์
+Home.strings::HOME_SECTION_PROJECTOR	โปรเจ็กเตอร์
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	เชื่อมต่อแล้ว
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	เสร็จแล้ว • เชดเดอร์: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	หน้าต่างผีสิง
+Home.strings::HOME_PROJECT_BADGE	รูปทรง: %d · ภาพ: %d
+Home.strings::HOME_OPEN_WARNING	การเปลี่ยนแปลงแมปปิงปัจจุบันจะไม่ถูกบันทึก ดำเนินการต่อหรือไม่?
+Home.strings::HOME_PROJECTOR_OUTPUT	เอาต์พุต
+Home.strings::HOME_OPEN_PROJECT_FORMAT	เปิด “%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	เทศกาล
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	สเวตเตอร์ลายตุ๊กตาหิมะโบกมือ
+Home.strings::HOME_CONNECT_NO_PROJECTOR	ฉันไม่มีโปรเจ็กเตอร์
+Home.strings::EXTERNAL_DISPLAY_TITLE	จอภาพภายนอก
+Home.strings::HOME_RENAME_TAKEN	มีโปรเจ็กต์ชื่อนี้อยู่แล้ว
+Home.strings::HOME_START_NEW_PROJECT_TITLE	โปรเจ็กต์ใหม่
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	เร็วๆ นี้
+Home.strings::HOME_FREE_SLOT_GET_PRO	รับ Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	ต้องการเขียนทับไฟล์ที่บันทึกไว้นี้หรือไม่?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	ลายเส้นป่าสน
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	บัญชีฟรีเก็บได้หนึ่งโปรเจ็กต์ การเริ่มโปรเจ็กต์ใหม่จะลบ “%@” อย่างถาวร
+Home.strings::HOME_GALLERY_COMING_SOON	เร็วๆ นี้
+Home.strings::HOME_SHADER_AUDIT_TITLE	ตรวจสอบเชดเดอร์
+Home.strings::HOME_CREATE_BLANK_PROJECT	เริ่มจากว่างเปล่า
+Home.strings::HOME_START_NEW_MAPPING	โปรเจ็กต์ว่างใหม่
+Home.strings::HOME_TEMPLATE_CUBE	ลูกบาศก์
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	ยังไม่มีผลลัพธ์
+Home.strings::SHADER_AUDIT_CPU_TIMING	เวลารอ CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	เสร็จ
+Home.strings::HOME_FREE_SLOT_GO_PRO	โปรเจ็กต์ไม่จำกัด
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	กำลังตรวจสอบ %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	ของขวัญสีเขียวสน
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	เปิดการแจ้งเตือน
+Home.strings::HOME_FREE_SLOT_START_TITLE	เริ่มโปรเจ็กต์ใหม่ไหม
+Home.strings::HOME_LOAD_PROJECT	โหลดโปรเจ็กต์
+Home.strings::HOME_ADVENT_INTRO_TITLE	ปลดล็อกวิชวลเทศกาลฟรีทุกวัน!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	สเวตเตอร์ลายถักนอร์ดิก
+Home.strings::HOME_IDEA_FREE	ฟรี
+Home.strings::HOME_IDEA_USE	ใช้
+Home.strings::HOME_RESTORE_SESSION	กู้คืนเซสชันก่อนหน้า
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	วันที่ %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	ลูกบาศก์ตามจังหวะ
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	เชื่อมต่อโปรเจ็กเตอร์แล้ว
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	กิจกรรมจะสิ้นสุดในอีก %@
+Home.strings::HOME_CONNECT_PROJECTOR	เชื่อมต่อโปรเจ็กเตอร์
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	เฉลี่ย %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	ไม่ใช่ตอนนี้
+Home.strings::HOME_QUICK_START_GUIDE	คู่มือเริ่มต้นใช้งาน
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	ของขวัญชิ้นสุดท้ายรอคุณอยู่ เปิดเพื่อปลดล็อกวิชวลคริสต์มาสของวันนี้
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld วันแห่งของขวัญ
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	ของขวัญชิ้นถัดไปในอีก
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link หรือ AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	บัญชีฟรีเก็บได้หนึ่งโปรเจ็กต์ การเริ่มโปรเจ็กต์ใหม่จะย้าย “%@” ไปที่ถังขยะ
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	คุณภาพดีที่สุด เสถียร ไม่มีดีเลย์
+Home.strings::HOME_CATEGORY_CUTE	น่ารัก
+Home.strings::HOME_PROJECTOR_LAG_TIP	หากพบความหน่วง ให้ลองเชื่อมต่อแบบใช้สายแทน
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	กำแพงจังหวะเบส
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	สเวตเตอร์ลายปาร์ตี้เพนกวิน
+Home.strings::HOME_CONNECT_WIRELESS	ไร้สาย
+Home.strings::HOME_IDEA_BUBBLE_PARTY	ปาร์ตี้ฟองสบู่
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	สเวตเตอร์โฮ่ โฮ่ โฮ่
+Home.strings::HOME_ADVENT_REMINDER_TITLE	ของขวัญประจำวันของคุณมาแล้ว 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	การเชื่อมต่อ
+Home.strings::HOME_DUPLICATE	ทำสำเนา
+Home.strings::HOME_PROJECT_NAME_BASE	โปรเจ็กต์
+Home.strings::HOME_IDEA_NEON_HORIZON	ขอบฟ้านีออน
+Home.strings::HOME_RENAME_TITLE	เปลี่ยนชื่อโปรเจ็กต์
+Home.strings::HOME_ADVENT_OPEN	เปิด
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	ปลดล็อกของขวัญทั้งหมดแล้ว!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	วัดเวลาเรนเดอร์ของแต่ละเชดเดอร์
+Home.strings::HOME_FILTER_ALL	ทั้งหมด
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	กระดิ่งและต้นไม้สีเขียวเสจ
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	ของขวัญสีแครนเบอร์รี
+Home.strings::HOME_SAVE_PROJECT	บันทึกโปรเจ็กต์
+Home.strings::HOME_AUTOSAVED	บันทึกอัตโนมัติแล้ว
+Home.strings::HOME_ADVENT_OPEN_ALL	เปิดทั้งหมด
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	ลายตุ๊กตาหิมะ
+Home.strings::HOME_CONTINUE	ดำเนินการต่อ
+Home.strings::HOME_IDEAS_ZONE	เริ่มจากไอเดีย
+Home.strings::HOME_SAVED_PROJECTS	โปรเจ็กต์ที่บันทึกไว้
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	ลายลูกอมเปปเปอร์มินต์
+Home.strings::SHADER_AUDIT_FAILED_ROW	ไม่สำเร็จ
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	ยังไม่เชื่อมต่อโปรเจ็กเตอร์
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	เวอร์ชันฟรีมีโปรเจ็กต์ที่ใช้งานได้เพียงหนึ่งโปรเจ็กต์\n“%@” จะถูกลบ
+Home.strings::HOME_ADVENT_REVEAL_TITLE	ปลดล็อกวิชวลแล้ว!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	บันทึกอัตโนมัติแล้ว · %@
+Home.strings::HOME_TAB_IDEAS	ไอเดีย
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	เลื่อนของซานต้า
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	ลากมุมที่หลุดให้เข้าที่
+Home.strings::HOME_SECTION_DESIGNS	งานออกแบบ
+Home.strings::HOME_IDEA_PASTEL_DRIFT	พาสเทลไหลล่อง
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	ลายเส้นต้นสน
+Home.strings::HOME_SECTION_GET_STARTED	เริ่มใช้งาน
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	สุขสันต์วันคริสต์มาส! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	แตะที่ของขวัญเพื่อเปิด
+Home.strings::HOME_SORT_LAST_EDITED	แก้ไขล่าสุด
+Home.strings::HOME_END_CONNECTION_SUBTITLE	ตัดการเชื่อมต่อ Lazy Lighting Link หรือ AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	ปลดล็อกวิชวลแล้ว %ld รายการ!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	ต้นไม้ไฟเกลียว
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	วันที่สร้าง
+Home.strings::CAST_STARTED_TITLE	เชื่อมต่อสำเร็จ
+Home.strings::HOME_DEFAULT_PROJECT_NAME	แมปปิง
+Home.strings::HOME_END_CONNECTION	ยุติการเชื่อมต่อ
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	สเวตเตอร์ลายต้นคริสต์มาสประดับไฟ
+Home.strings::HOME_MY_PROJECTS	โปรเจ็กต์ของฉัน
+Home.strings::HOME_IDEA_COMING_SOON_BODY	โปรเจ็กต์สำเร็จรูปจะมาในการอัปเดตครั้งต่อไป นี่เป็นเพียงตัวอย่าง
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	แสงริมหน้าต่าง
+Home.strings::HOME_WIRELESS_CONNECTION	การเชื่อมต่อไร้สาย
+Home.strings::CAST_STOPPED_TITLE	หยุดส่งภาพไร้สายแล้ว
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	ลายต้นสน
+Home.strings::HOME_ADVENT_CARD_TODAY	ของขวัญวันนี้พร้อมให้เปิดแล้ว
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	ยังไม่เชื่อมต่อ
+Home.strings::HOME_LAST_SESSION	เซสชันล่าสุด
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	ลายต้นไม้
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	ลายเส้นยามเที่ยงคืน
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	หิมะโปรยปรายเบาๆ
+Home.strings::CAST_FAILED_TITLE	ส่งภาพไร้สายไม่สำเร็จ
+Home.strings::HOME_TEMPLATE_CIRCLE	วงกลม
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	พาเหรดขนมปังขิง
+Home.strings::HOME_TEMPLATE_SQUARE	สี่เหลี่ยมจัตุรัส
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	ทัวร์
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	ลายกล่องของขวัญ
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	ตัวอย่าง: %d • จับเวลา %@
+Home.strings::HOME_GALLERY	แกลเลอรี Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	โปรเจ็กต์ล่าสุดของคุณจะปรากฏที่นี่
+Home.strings::HOME_FREE_SLOT_TITLE	แทนที่โปรเจ็กต์ของคุณไหม
+Home.strings::HOME_RESUME	ทำต่อ
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	สเวตเตอร์ลายไม้เท้าลูกกวาด
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	ของขวัญที่คุณปลดล็อกจะใช้ฟรีได้จนถึง %@
+Home.strings::HOME_CATEGORY_HALLOWEEN	ฮาโลวีน
+Home.strings::HOME_LAZY_LINK_SUBTITLE	เชื่อมต่อไร้สาย
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	ลายทางไม้เท้าลูกกวาด
+Home.strings::HOME_PRESET_LOAD_FAILED	โหลดพรีเซ็ตนี้ไม่ได้
+Home.strings::HOME_ADVENT_INTRO_OK	เข้าใจแล้ว
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting ใช้ HomeKit เพื่อควบคุมสีและความสว่างของไฟอัจฉริยะที่เลือก
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting ใช้กล้องเพื่อตรวจจับรูปทรง แสดงภาพจากกล้องสด ติดตามการเคลื่อนไหว และสแกนรหัสจับคู่
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting ใช้เครือข่ายภายในของคุณเพื่อส่งวิดีโอระหว่างอุปกรณ์ของคุณกับตัวรับสัญญาณทีวี
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	ใช้ Bluetooth เพื่อเชื่อมต่อกับอุปกรณ์ MIDI
+InfoPlist.strings::NSUserTrackingUsageDescription	เราใช้การติดตามเพื่อดูว่าผู้ใช้พบแอปของเราได้อย่างไร
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting จะบันทึกรูปภาพและวิดีโอที่ส่งออกไว้ในคลังรูปภาพของคุณ
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting ใช้ไมโครโฟนเพื่อให้วิชวลของคุณตอบสนองต่อเพลงและเสียงได้
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	เชื่อมต่อโปรเจ็กเตอร์หรือจอภายนอกก่อนเริ่มติดตาม AprilTag
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	เลือกรูปร่างที่ต้องการแก้ไข
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	พบวัตถุหลักแล้ว แตะเสร็จสิ้น หรือเปลี่ยนไปที่รูปร่างเพื่อกำหนดเส้นรอบรูปเอง
+Mapping.strings::MAPPING_SHAPE_BOX	ทรงสี่เหลี่ยม
+Mapping.strings::MAPPING_DUPLICATE	ทำสำเนา
+Mapping.strings::MAPPING_SHAPE_CIRCLE	วงกลม
+Mapping.strings::MAPPING_BACKGROUND_TITLE	พื้นหลังแมปปิง
+Mapping.strings::MAPPING_SHAPE_SQUARE	สี่เหลี่ยมจัตุรัส
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	บันทึกลงคลังรูปภาพ
+Mapping.strings::MAPPING_RESET	รีเซ็ต
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	ไม่สามารถดัดรูปร่างที่มีหลายจุดได้ โปรดรีเซ็ตเป็นรูปสี่เหลี่ยมเพื่อดำเนินการต่อ
+Mapping.strings::MAPPING_SHAPE_IMAGE	ภาพ
+Mapping.strings::Allow camera access to detect shapes with the camera.	อนุญาตการเข้าถึงกล้องเพื่อตรวจจับรูปทรงด้วยกล้อง
+Mapping.strings::MAPPING_CONTOUR_NORMAL	ปกติ
+Mapping.strings::MAPPING_HIDE	ซ่อน
+Mapping.strings::MAPPING_SHAPE_CUBE	ลูกบาศก์
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	การตั้งค่านี้ไม่เหลือพื้นที่ความลึกเลย ลดระยะร่นขอบหรือปรับเส้นแบ่ง
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	เพิ่มจุดยึดที่สอง
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	ชัดเจน
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	เลือกแหล่งภาพ
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	เลือกภาพถ่าย สี่เหลี่ยมผืนผ้าที่ตรวจพบจะมีเส้นขอบสีดำ
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	กำลังค้นหาวัตถุหลัก...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	แนวตั้งซ้าย
+Mapping.strings::MAPPING_TAB	แมปปิง
+Mapping.strings::MAPPING_CONTOUR_DETAIL	ความละเอียด
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	ข้อผิดพลาดในการตรวจจับสี่เหลี่ยมผืนผ้า: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	ส่งออกเทมเพลตไม่สำเร็จ
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	วาดเส้นรอบรูปให้ใหญ่ขึ้น
+Mapping.strings::MAPPING_ANCHOR_LOCKED	ล็อกแล้ว
+Mapping.strings::MAPPING_CONTOUR_MODE	โหมด
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	วาดเส้นรอบรูปต่อเนื่องเส้นเดียว
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	แนวตั้งขวา
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	ไม่มีภาพให้วาง
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	ขวา
+Mapping.strings::MAPPING_CONTOUR_CLEAN	เรียบ
+Mapping.strings::MAPPING_CONTOUR_FOCUS	ขอบเขต
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	แตะรูปร่าง
+Mapping.strings::Import from Photos	นำเข้าจากรูปภาพ
+Mapping.strings::MAPPING_TUT_4_BODY	เชื่อมเสียง MIDI และการเคลื่อนไหวกับพารามิเตอร์ใดก็ได้ เพื่อให้แสงขยับตามจังหวะ
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	แยกออก
+Mapping.strings::MAPPING_CURVE	เส้นโค้ง
+Mapping.strings::MAPPING_CONTOUR_TITLE	ตัดภาพด้วย Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	ความทึบ
+Mapping.strings::Allow camera access for April Tag Tracking.	อนุญาตการเข้าถึงกล้องเพื่อติดตาม AprilTag
+Mapping.strings::Camera	กล้อง
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	พลิกแนวนอน
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	โปรดลองบันทึกหรือแชร์เทมเพลตอีกครั้ง
+Mapping.strings::MAPPING_WIDTH	ความกว้าง
+Mapping.strings::MAPPING_RESET_TO_POLYGON	รีเซ็ตเป็นรูปหลายเหลี่ยม
+Mapping.strings::MAPPING_SPHERE	ทรงกลม
+Mapping.strings::MAPPING_TUT_COACH_PLAY	เมื่อแมปปิงเสร็จแล้ว ให้ไปที่โหมดเล่นเพื่อเพิ่มภาพ
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	ปกติ
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	กำลังวิเคราะห์ภาพ…
+Mapping.strings::MAPPING_NEW_SHAPE	รูปร่างใหม่
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	เปิดการดูดติด
+Mapping.strings::Mini-map Thumbnails	ภาพย่อในแผนผังย่อ
+Mapping.strings::MAPPING_EDIT	แก้ไข
+Mapping.strings::MAPPING_RADIUS	มุมมน
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	รีเซ็ตเป็นรูปหลายเหลี่ยมไหม
+Mapping.strings::MAPPING_DEPTH	ความลึก
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	พบ %1$d รูปร่าง เลือกด้วยปุ่มแล้วแตะเสร็จสิ้น
+Mapping.strings::MAPPING_HEIGHT	ความสูง
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	PNG โปร่งใส
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	เล็ก
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	ลบรูปร่างที่เลือก
+Mapping.strings::MAPPING_FLIP	พลิก
+Mapping.strings::MAPPING_CUBE_SIZE	ขนาด
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	อนุญาตการเข้าถึงคลังรูปภาพในการตั้งค่าเพื่อบันทึกเทมเพลตนี้ หรือใช้แชร์เพื่อส่งออกก็ได้
+Mapping.strings::MAPPING_BEND_COACH	แตะขอบรูปร่างเพื่อเพิ่มส่วนโค้ง
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	ปรับ
+Mapping.strings::MAPPING_EDGE_HANDLES	จุดจับขอบ
+Mapping.strings::MAPPING_SHAPE_OUTLINE	เส้นรอบรูป
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	อัตโนมัติ
+Mapping.strings::MAPPING_DEPTH_CURVE	เส้นโค้งความลึก
+Mapping.strings::MAPPING_DEPTH_INSET	ระยะร่นขอบ
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	แทนที่พื้นหลังแมปปิงไหม
+Mapping.strings::MAPPING_CUBE_TITLE	ลูกบาศก์ 3 มิติ
+Mapping.strings::MAPPING_SNAP_CORNERS	ดูดติดมุม
+Mapping.strings::MAPPING_TUT_4_TITLE	ตอบสนองตามเพลง
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	ไม่สามารถเพิ่มจุดในรูปร่างโค้งได้ โปรดรีเซ็ตเป็นรูปสี่เหลี่ยมเพื่อดำเนินการต่อ
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	เลือกรูปร่างอื่น
+Mapping.strings::MAPPING_ANCHOR_COUNT	จุดยึด: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	เพิ่มภาพและเอฟเฟ็กต์
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	วิเคราะห์อีกครั้ง
+Mapping.strings::April Tag Tracking	การติดตาม AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	สร้างภาพอ้างอิงเพื่อจัดแนวภาพฉาย
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	แนวนอน
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	ขนาดจุดควบคุม
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	เลือกแล้ว %d รูปร่าง แตะเพื่อเพิ่ม
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	สร้างมาสก์ของวัตถุหลักไม่ได้
+Mapping.strings::MAPPING_TUT_2_TITLE	สร้างและปรับรูปทรง
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	แสดงขอบ
+Mapping.strings::MAPPING_CONTOUR_FAST	เร็ว
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	เทมเพลตแมปปิง
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	ถ่ายภาพการฉายแล้วใช้เป็นพื้นหลังแมปปิง
+Mapping.strings::MAPPING_GENERAL_SETTINGS	การตั้งค่าทั่วไป
+Mapping.strings::MAPPING_TUT_3_BODY	ในโหมดเล่น เติมรูปร่างด้วยเชดเดอร์แบบเรียลไทม์ วิดีโอ และเอฟเฟ็กต์
+Mapping.strings::MAPPING_CONTOUR_DETAILED	ละเอียดสูง
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	ไม่ต้องแสดงอีก
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	ไกล → ใกล้ ลากเส้นโค้งหรือจุดจับเพื่อสร้างส่วนโค้งที่ราบรื่นเพียงจุดเดียว
+Mapping.strings::Allow camera access to capture a mapping background.	อนุญาตการเข้าถึงกล้องเพื่อถ่ายพื้นหลังแมปปิง
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	วางจากคลิปบอร์ด
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	การใช้งานครั้งแรกจะดาวน์โหลดโมเดลความลึก (%@)
+Mapping.strings::MAPPING_EDIT_VISUAL	แก้ไขภาพ
+Mapping.strings::MAPPING_EXPORT_PREVIEW	ตัวอย่างเทมเพลตแมปปิง
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	ใหญ่
+Mapping.strings::MAPPING_DEPTH_PHOTO	ภาพถ่าย
+Mapping.strings::MAPPING_RECTANGLE_NONE	ไม่พบสี่เหลี่ยมผืนผ้า
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	กำลังระบุรูปร่าง...
+Mapping.strings::MAPPING_TUT_1_TITLE	ฉายภาพลงบนอะไรก็ได้
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	เปิดการตั้งค่า
+Mapping.strings::MAPPING_UNHIDE	เลิกซ่อน
+Mapping.strings::MAPPING_ANCHOR_POINT	จุดยึด
+Mapping.strings::MASK	มาสก์
+Mapping.strings::MAPPING_BEND	ดัด
+Mapping.strings::MAPPING_POINT	เพิ่มจุด
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	กำลังตรวจจับสี่เหลี่ยมผืนผ้า…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	นำเข้าภาพที่มีพื้นหลังโปร่งใส
+Mapping.strings::MAPPING_TUT_COACH_DRAG	ลากมุมให้พอดีกับพื้นผิว
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	ย้ายจุดยึด %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	ตรวจจับรูปร่างอัจฉริยะ
+Mapping.strings::MAPPING_CONTOUR_FINE	ละเอียด
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	การวิเคราะห์ใช้เวลานานเกินไป ลองใช้ภาพที่เรียบง่ายกว่านี้
+Mapping.strings::MAPPING_DEPTH_PREVIEW	ตัวอย่าง
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	ลบจุดยึด %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	เพิ่มรูปร่าง
+Mapping.strings::MAPPING_PERSPECTIVE	เพอร์สเปกทีฟ
+Mapping.strings::MAPPING_ROTATE	หมุน
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	เปิดคลังภาพ
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	เพิ่มภาพโปร่งใส
+Mapping.strings::MAPPING_ORIENTATION_TITLE	แนวโปรเจ็กเตอร์
+Mapping.strings::MAPPING_DEPTH_DIVIDER	เส้นแบ่ง %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	พื้นหลังภาพถ่าย
+Mapping.strings::MAPPING_TUT_COACH_ADD	แตะ + เพื่อเพิ่มรูปร่างแรก
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	วัตถุหลัก
+Mapping.strings::MAPPING_EDGES	ขอบ
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	ลายหมากรุก
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	ภาพไม่ถูกต้อง
+Mapping.strings::MAPPING_EXPORT_SAVED	บันทึกลงคลังรูปภาพแล้ว
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	โปรดเลือกภาพ PNG ที่มีพื้นหลังโปร่งใส
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	ตรวจพบสี่เหลี่ยมผืนผ้า %1$d รูป
+Mapping.strings::MAPPING_DEPTH_EDIT	แก้ไขความลึก
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	อนุญาตให้บันทึกลงรูปภาพ
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	แทนที่
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	ยกเลิกแล้ว
+Mapping.strings::MAPPING_TUT_SKIP	ข้ามบทแนะนำ
+Mapping.strings::4 (Square)	4 (สี่เหลี่ยม)
+Mapping.strings::MAPPING_TRANSFORM	แปลงรูป
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	แตะรายละเอียดในภาพถ่ายเพื่อล็อกไว้ แตะ “จุดยึด” อีกครั้งเพื่อยกเลิก
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	ซ้าย
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	ไม่พบวัตถุหลัก
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	แนวตั้ง
+Mapping.strings::MAPPING_TUT_2_BODY	เพิ่มสี่เหลี่ยม วงกลม ลูกบาศก์ และข้อความ แล้วลากมุมให้พอดีกับวัตถุจริง
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	ไม่พบรูปร่างตรงจุดนี้ ลองแตะอีกครั้ง
+Mapping.strings::MAPPING_EXPORT_SHARE	แชร์
+Mapping.strings::MAPPING_RETURN_HOME	กลับหน้าหลัก
+Mapping.strings::MAPPING_TUT_CONTINUE	เริ่มสร้าง
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	กลับหัว
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	กลาง
+Mapping.strings::MAPPING_EXPORT_SAVING	กำลังบันทึก…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	กำลังวิเคราะห์รูปร่าง...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	ใช้ภาพถ่ายเป็นพื้นหลังอ้างอิง
+Mapping.strings::MAPPING_SHOW_VISUAL	แสดงภาพ
+Mapping.strings::Corners	มุม
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	แม่แบบ
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	ค่าเริ่มต้น
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	ไม่พบรูปร่างที่ชัดเจน ลดขนาดต่ำสุด ตั้งขอบเขตเป็นทั้งหมด หรือใช้วัตถุหลัก
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	แตะรูปร่างที่ต้องการแยกออก
+Mapping.strings::MAPPING_TUT_NEXT	ถัดไป
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	สลับระหว่างตัดภาพ ความลึก และเส้น
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	ย้ายจุดยึด
+Mapping.strings::MAPPING_DELETE	ลบ
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	เลือกวิธีใช้ภาพถ่ายในแมปปิง
+Mapping.strings::MAPPING_SHAPE_TEXT	ข้อความ
+Mapping.strings::Use Template Image	ใช้ภาพแม่แบบ
+Mapping.strings::MAPPING_ROUND_CORNER	ทำมุมมน
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	รูปหลายเหลี่ยมไม่สามารถบิดภาพต้นทางได้ แตะเล่นแล้วเปลี่ยนเป็นโหมดมาสก์เพื่อแสดงภาพ
+Mapping.strings::MAPPING_CORNER_RADIUS	รัศมีมุม
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	ไม่มีข้อมูลภาพที่ใช้งานได้
+Mapping.strings::MAPPING_FLIP_VERTICAL	พลิกแนวตั้ง
+Mapping.strings::MAPPING_ANCHOR_REMOVE	ลบจุดยึด
+Mapping.strings::A camera is required to capture a mapping background.	ต้องใช้กล้องเพื่อถ่ายพื้นหลังแมปปิง
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	ใช้ภาพแม่แบบ
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	ตัวเลือก
+Mapping.strings::A camera is required for April Tag Tracking.	ต้องใช้กล้องเพื่อติดตาม AprilTag
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	ฉาย AprilTag สี่ตัวเพื่อถ่ายภาพและจัดแนวพื้นหลังโดยอัตโนมัติ
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	ใช้พื้นหลังแมปปิงได้เพียงภาพเดียว การเพิ่มพื้นหลังใหม่จะแทนที่ภาพปัจจุบัน
+Mapping.strings::MAPPING_CUBE_ROLL	เอียงรอบแกน
+Mapping.strings::MAPPING_EXPORT_CONTRAST	สีตัดกัน
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	โหลดภาพแล้ว กำลังตรวจจับสี่เหลี่ยมผืนผ้า…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	ความไว
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	ป้อนข้อความ
+Mapping.strings::MAPPING_SHAPE_POLYGON	รูปหลายเหลี่ยม
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	ถ่ายภาพและระบุรูปร่างโดยอัตโนมัติ
+Mapping.strings::MAPPING_REMOVE_WELD	แยกมุมที่เชื่อม
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	เพิ่มพื้นหลังแมปปิง
+Mapping.strings::MAPPING_OK	ตกลง
+Mapping.strings::Camera access needed	ต้องอนุญาตให้เข้าถึงกล้อง
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	คัดลอกภาพไปยังคลิปบอร์ดก่อน แล้วลองอีกครั้ง
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	ด้วยตนเอง
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	ความละเอียดรูปร่าง
+Mapping.strings::MAPPING_TUT_1_BODY	แมปปิงเปลี่ยนวัตถุจริงให้เป็นจอ รูปร่างที่คุณวาดที่นี่จะกลายเป็นแสงจากโปรเจ็กเตอร์
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	ขนาดต่ำสุด
+Mapping.strings::MAPPING_ROTATE_180	หมุน 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	เลือกวิธีถ่ายภาพพื้นผิวฉาย
+Mapping.strings::MAPPING_SETTINGS_TITLE	การตั้งค่าแมปปิง
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	รูปหลายเหลี่ยมใช้ได้เฉพาะในโหมดมาสก์
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	มาสก์สี่เหลี่ยมผืนผ้า
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	วางเรียบร้อยแล้ว
+Onboarding.strings::CONNECTION_PLACE_TITLE	วางโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	ใช้เวลา 1–2 นาที
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	เชื่อมต่อทั้งสองเครื่องกับ Wi-Fi เดียวกัน
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	ยังไม่มี ฉันต้องการโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_LINK_MANUAL	เชื่อมต่อด้วยตนเอง
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	ตั้งค่าตามที่คุณชอบ
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	สร้างภาพอันน่าทึ่งที่เติมชีวิตให้พื้นที่ของคุณ
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	เสียบแล้ว
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	สร้างงานแมปปิงทดลองแรกของคุณ
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	ไม่มีโปรเจ็กเตอร์? ไม่เป็นไร
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	เลือกจากรายการ AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	เชื่อมต่อโปรเจกเตอร์แล้ว
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	ตั้งค่าง่ายที่สุด
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	เชื่อมต่อโปรเจ็กเตอร์
+Onboarding.strings::ONBOARDING_INTRO_GOAL	เป้าหมาย
+Onboarding.strings::WELCOME_TITLE	ยินดีต้อนรับสู่\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	ลองบนหน้าจอนี้
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link หรือ AirPlay เหมาะสำหรับทดลองใช้งาน
+Onboarding.strings::CONNECTION_DONE_BODY	โปรเจ็กเตอร์ของคุณพร้อมแล้ว มาแมปวัตถุชิ้นแรกกัน
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	สีพื้น
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	หรี่ไฟเพื่อให้สีสวยที่สุด
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	เสียบปลาย HDMI เข้ากับโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_HELP_CABLE	เสียบสายให้แน่นทั้งสองด้าน
+Onboarding.strings::WELCOME_POCKET_TAGLINE	โปรเจกชันแมปปิงในกระเป๋าคุณ
+Onboarding.strings::CONNECTION_USE_AIRPLAY	ใช้ AirPlay แทน
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	ปรับแต่งการตั้งค่าแมปปิงของคุณ
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	แตะ %@ เพื่อเพิ่มรูปร่าง
+Onboarding.strings::ONBOARDING_INTRO_HOW	วิธีการทำงาน
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	เรียบร้อยแล้ว!
+Onboarding.strings::CONNECTION_HELP_LENS	เปิดฝาปิดเลนส์และปลุกโปรเจ็กเตอร์จากโหมดสแตนด์บาย
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	เปิด Lazy Lighting Link บนโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	ใช้ได้กับโปรเจ็กเตอร์ทุกรุ่น
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	เปิดโปรเจ็กเตอร์และเลือก HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	กำลังตามหาแมว
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	ยังไม่ต้องใช้โปรเจกเตอร์
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	เปิด Apple TV หรือโปรเจ็กเตอร์ที่รองรับ AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	ลองทำตามนี้ แล้วตรวจสอบอีกครั้ง
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	เปิดแล้ว
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	อยู่ใน Wi-Fi เดียวกันแล้ว
+Onboarding.strings::ONBOARDING_DESIGN_BODY	ลากมุมที่หลุดกลับเข้าที่
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	เริ่มสร้างสรรค์ตอนนี้ เพิ่มโปรเจกเตอร์ทีหลัง
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	งานแมปปิงแรกของคุณพร้อมแล้ว
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	เชื่อมต่อด้วยสาย %@ เป็น HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	ดูอุปกรณ์ที่เราแนะนำสำหรับชุดโปรเจกชันแมปปิงครบชุด
+Onboarding.strings::ONBOARDING_TAGLINE	โปรเจกชันแมปปิงในกระเป๋าคุณ
+Onboarding.strings::CONNECTION_POWER_BODY	กดปุ่มเปิดเครื่อง และเปิดฝาครอบเลนส์ถ้ามี
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	ออกแบบงานแมปปิงแรกของคุณ
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	สร้างโชว์แรกของคุณได้ในไม่กี่นาที
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	งานแมปปิงแรกของฉัน
+Onboarding.strings::CONNECTION_CONNECTING	กำลังเชื่อมต่อ…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	แมปปิงได้ทุกอย่าง แค่ใช้โทรศัพท์ของคุณ
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	เชื่อมต่อโปรเจ็กเตอร์เพื่อแสดงงานแมปปิงของคุณ
+Onboarding.strings::CONNECTION_SKIP_SETUP	ข้ามการตั้งค่าโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_HELP_POWER	ตรวจสอบว่าเปิดโปรเจ็กเตอร์แล้ว
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	กระเบื้อง
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	ดูโปรเจ็กเตอร์และ\nอุปกรณ์เสริมที่แนะนำ
+Onboarding.strings::CONNECTION_METHOD_TITLE	เลือกวิธีเชื่อมต่อ
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	เริ่มโดยไม่ใช้โปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link เปลี่ยนโปรเจ็กเตอร์เป็นจอไร้สายและเล่นวิดีโอที่ทำเสร็จแล้วได้เอง ดาวน์โหลดได้จากแอปสโตร์ของโปรเจ็กเตอร์
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	ดูมันเปล่งแสง
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	เยี่ยม! มาเล่นงานแมปปิงใหม่ของคุณกัน
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	แตะภาพที่ไฮไลต์ไว้เพื่อให้สว่างขึ้น
+Onboarding.strings::WELCOME_SUBTITLE	ทำโปรเจกชันแมปปิงได้ง่ายๆ
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	เชื่อมต่อพอร์ต Lightning ของ %@ กับพอร์ต HDMI ของโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_METHOD_BODY	เชื่อมต่อโปรเจ็กเตอร์กับอุปกรณ์นี้เพื่อสร้างงานแมปปิงแรกของคุณ
+Onboarding.strings::CONNECTION_DONE_TITLE	พร้อมแล้ว!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	เชื่อมต่อพอร์ต USB ของ %@ กับพอร์ต HDMI ของโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_PLACE_BODY	วางบนโต๊ะหรือขาตั้ง แล้วหันไปยังสิ่งที่คุณอยากส่องแสง
+Onboarding.strings::WELCOME_START_BUTTON	เริ่มใช้งาน
+Onboarding.strings::ONBOARDING_SETUP_TITLE	กำลังเตรียมโปรเจกต์ของคุณ
+Onboarding.strings::CONNECTION_CHECK_NO	ไม่ ไม่เห็น
+Onboarding.strings::CONNECTION_TV_TITLE	ไม่มีโปรเจ็กเตอร์? ไม่เป็นไร
+Onboarding.strings::ONBOARDING_PICK_BODY	เลือกเทมเพลตเพื่อเริ่มต้น
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	เรายังหาโปรเจ็กเตอร์ของคุณไม่เจอ
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	แมปปิงเสร็จแล้ว!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	เปิด Live Cast ในแอป
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	เปลี่ยนเป็นเชื่อมต่อไร้สาย
+Onboarding.strings::CONNECTION_CHECK_BODY	ตอนนี้โปรเจ็กเตอร์ควรแสดงตารางสีขาวพร้อมโลโก้ Lazy Lighting
+Onboarding.strings::CONNECTION_READY_BODY	ถ้าคุณมีโปรเจ็กเตอร์แล้ว เราจะช่วยให้เชื่อมต่อได้ในไม่กี่ขั้นตอน ถ้ายังไม่มี ก็เริ่มสร้างผลงานได้ทันที
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	เสียบสายเข้ากับ %@ ของคุณ
+Onboarding.strings::CONNECTION_HELP_PORT	ลองพอร์ต HDMI หรือสายเส้นอื่น
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	กำลังบันทึกงานแมปปิง
+Onboarding.strings::CONNECTION_HELP_RETRY	ตรวจสอบอีกครั้ง
+Onboarding.strings::WELCOME_LEGAL_FORMAT	เมื่อดำเนินการต่อ คุณยอมรับ%1$@และ%2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	ใช่ แม้แต่เครื่องที่เก็บอยู่ก้นตู้ก็ได้
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	เลือกลุค
+Onboarding.strings::CONNECTION_HELP_ADAPTER	ถ้าอะแดปเตอร์มีพอร์ตชาร์จ ให้ต่อไฟเข้าด้วย
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	ไม่มีการหน่วง
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	ครั้งแรกใช่ไหม? เปิดคู่มือตั้งค่า
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	%@ และโปรเจ็กเตอร์ต้องอยู่ในเครือข่ายเดียวกัน
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	หันไปที่วัตถุ ให้อยู่ราวๆ ตรงกลาง
+Onboarding.strings::CONNECTION_CABLE	เชื่อมต่อด้วยสาย
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	ใช้ได้ทั้งแบบมีสายและไร้สาย
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	ต้องการสายไหม?
+Onboarding.strings::CONNECTION_HDMI_INPUT	เปลี่ยนอินพุตโปรเจ็กเตอร์เป็น HDMI หากไม่เชื่อมต่อโดยอัตโนมัติ
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	เปิด Apple TV หรือโปรเจ็กเตอร์ที่รองรับ AirPlay แล้วเลือกจากรายการ
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	กำลังโหลดภาพของคุณ
+Onboarding.strings::CONNECTION_HELP_RECONNECT	ถอดสายแล้วเสียบใหม่
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	มาฉายภาพขึ้นผนังกัน
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	ห่างประมาณ 1–3 ม.
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	คุณเปลี่ยนได้ภายหลัง
+Onboarding.strings::CONNECTION_PLUG_WAITING	กำลังรอโปรเจ็กเตอร์…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	แตะ + เพื่อเลือกภาพ
+Onboarding.strings::CONNECTION_POWER_TITLE	เปิดโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_HDMI_TITLE	เลือก HDMI บนโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_HELP_INPUT	ตั้งอินพุต (แหล่งสัญญาณ) ของโปรเจ็กเตอร์เป็น HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	กำลังค้นหาโปรเจ็กเตอร์ของคุณ…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	กล่อง
+Onboarding.strings::CONNECTION_CHECK_TITLE	คุณเห็นภาพนี้บนผนังไหม?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	ปรับแต่งการแมปปิง
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	อุปกรณ์ของคุณเชื่อมต่อแล้ว จึงมักเป็นที่การตั้งค่าของโปรเจ็กเตอร์
+Onboarding.strings::CONNECTION_DONE_CONFIRM	เริ่มแมปปิง
+Onboarding.strings::CONNECTION_TV_BODY	เล่นวิชวลบนหน้าจอนี้ได้เลย แล้วค่อยเชื่อมต่อโปรเจกเตอร์เมื่อคุณมี
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	กำลังใช้สไตล์ของคุณ
+Onboarding.strings::WELCOME_TITLE_ALT	ยินดีต้อนรับสู่\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	อีกขั้นเดียวก็ถึงงานแมปปิงแรกของคุณ
+Onboarding.strings::CONNECTION_VIEW_GUIDE	ดูคู่มือการเชื่อมต่อ
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	ใช้โปรเจกเตอร์รุ่นไหนก็ได้
+Onboarding.strings::CONNECTION_POWER_CONFIRM	เปิดแล้ว
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	เชื่อมต่อโปรเจ็กเตอร์ของฉัน
+Onboarding.strings::ONBOARDING_INTRO_TITLE	สร้างงานแมปปิงแรกของคุณ
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	เลือกเทมเพลต
+Onboarding.strings::CONNECTION_CHECK_YES	ใช่ เห็นแล้ว
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	เริ่มสร้างภาพได้ทันที แล้วค่อยเชื่อมต่อโปรเจ็กเตอร์ภายหลัง
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	โปรเจ็กเตอร์จะแสดงด้านล่าง แตะเพื่อเชื่อมต่อ
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	ทุกอย่างพอดีเป๊ะ
+Onboarding.strings::ONBOARDING_PICK_TITLE	สร้างโปรเจกต์แรกของคุณ
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	ดูสายที่ใช้ร่วมกันได้
+Onboarding.strings::CONNECTION_LINK_APP_BODY	หากยังไม่ได้ติดตั้ง ให้ดาวน์โหลดจากร้านแอปของโปรเจ็กเตอร์
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	แมปปิงได้ทุกอย่าง แค่ใช้ iPad ของคุณ
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	ฉันยังไม่มีโปรเจ็กเตอร์
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	การหมุนวน
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	การระยิบระยับ
+Parameters.strings::PARAMETERS_BLOOM	แสงฟุ้ง
+Parameters.strings::PARAMETERS_CHARGE	ประจุ
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	การลอย
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	แสงฟุ้งตามความลึก
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	จำนวนเลเยอร์
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	ความเอียงเหลี่ยม
+Parameters.strings::PARAMETERS_SHATTER	แตกกระจาย
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	ระยะเงา
+Parameters.strings::PARAMETERS_VEL_FLOW	การไหลของความเร็ว
+Parameters.strings::PARAMETERS_GROUP_TIME	เวลา
+Parameters.strings::PARAMETERS_TRAILS	รอยลาก
+Parameters.strings::PARAMETERS_TILE_SIZE	ขนาดไทล์
+Parameters.strings::PARAMETERS_SMOKE	ควัน
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	ความกว้างเส้นด้าย
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	โทนสีกระเบื้อง
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	คอนทราสต์ขอบ
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	การม้วนของเปลวไฟ
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	ความอุ่นของโคมไฟ
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	พื้นหลังโปร่งใส
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	การกระจายสี
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	จำนวนเส้นด้าย
+Parameters.strings::PARAMETERS_NODE_COUNT	จำนวนโหนด
+Parameters.strings::PARAMETERS_ROTATE_X	หมุน X
+Parameters.strings::PARAMETERS_SLICES	ส่วนแบ่ง
+Parameters.strings::PARAMETERS_GROUP_RING	วงแหวน
+Parameters.strings::PARAMETERS_GROUP_FX	เอฟเฟ็กต์
+Parameters.strings::PARAMETERS_PALETTE_SPEED	ความเร็วพาเลต
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	ประกายปากกา
+Parameters.strings::PARAMETERS_BRIGHTNESS	ความสว่าง
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	แสงเรืองขอบ
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	ความเรียบ
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	การกระจายแสง
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	เส้นสั่น
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	จุดหายใจ
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	ความหนาแน่นอักขระ
+Parameters.strings::PARAMETERS_CHAOS	ความโกลาหล
+Parameters.strings::PARAMETERS_DEPTH_SPEED	ความเร็ว
+Parameters.strings::PARAMETERS_DEPTH_TEAR	การฉีกขาด
+Parameters.strings::PARAMETERS_SPREAD	การกระจาย
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	ความกว้างสายฟ้า
+Parameters.strings::PARAMETERS_VALUE	ค่า
+Parameters.strings::PARAMETERS_BORDER_COLOR	สีขอบ
+Parameters.strings::PARAMETERS_SWIRL	วังวน
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	ความอุ่นของโลหะ
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	ความเร็วอุโมงค์
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	ความลึกรอยค้อน
+Parameters.strings::PARAMETERS_FLICKER	การกะพริบ
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	ความเรียบของก้อน
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	ฟิสิกส์
+Parameters.strings::PARAMETERS_POST_FX	เอฟเฟ็กต์ขั้นท้าย
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	หมึกการ์ตูน
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	พารัลแลกซ์ความลึก
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	การเลื่อนของกระเบื้อง
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	สเกลสายลาวา
+Parameters.strings::PARAMETERS_TILES	ไทล์
+Parameters.strings::PARAMETERS_VIEW_Y	มุมมอง Y
+Parameters.strings::PARAMETERS_BOUNCE	การเด้ง
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	การแยกสี
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	ความสูงของแสง
+Parameters.strings::PARAMETERS_NODES	โหนด
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	สลับพื้นที่
+Parameters.strings::PARAMETERS_PALETTE_FREQ	ความถี่พาเลต
+Parameters.strings::PARAMETERS_PHASE_B	เฟสสีน้ำเงิน
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	ความกว้างแสง
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	การแกว่งของก้อน
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	จำนวนรอบสี
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	แสงเรืองของหยด
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	จำนวนคลื่นสะท้อน
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	ชั้นเส้นแรเงา
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	มุมแสง
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	ระยะห่างคลื่นสะท้อน
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	ขนาดกระเบื้อง
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	รัศมี
+Parameters.strings::PARAMETERS_GROUP_PATTERN	ลวดลาย
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	จำนวนเลเยอร์
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	การเปลี่ยนพิกเซล
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	แสงตกค้าง
+Parameters.strings::PARAMETERS_OPEN_WIDTH	ความกว้างช่องเปิด
+Parameters.strings::PARAMETERS_GROUP_BOX	กล่อง
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	สีเปลวไฟ
+Parameters.strings::PARAMETERS_POS_Y	ตำแหน่ง Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	ความกว้างการกวาด
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	ปริมาณฝน
+Parameters.strings::PARAMETERS_DETAIL	รายละเอียด
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	การเลื่อนเฉดสี
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	ความคมม่านแสง
+Parameters.strings::PARAMETERS_OBLIQUE	ความเอียง
+Parameters.strings::PARAMETERS_DEPTH_HOLD	การเคลื่อนของแผ่น
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	การแยก RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	ลำดับการวาด
+Parameters.strings::PARAMETERS_ROTATE	หมุน
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	ความลึกของนูน
+Parameters.strings::PARAMETERS_WARMTH	ความอุ่น
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	ลายปะติด
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	จำนวนสายฟ้า
+Parameters.strings::PARAMETERS_COLOR	สี
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	ความแวววาวของหยด
+Parameters.strings::PARAMETERS_SMOOTHNESS	ความเรียบ
+Parameters.strings::PARAMETERS_VIGNETTE	ขอบมืด
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	ความหลากหลายของหลอด
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	ขนาดจุด
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	แสงวาบที่กวาดผ่าน
+Parameters.strings::PARAMETERS_DRAW_HUE	เฉดสีวาด
+Parameters.strings::PARAMETERS_WALL_HUE	เฉดสีผนัง
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	แรงดึงของเส้น
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	การล่องลอย
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	แสง 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	ความเร็วซูม
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	อัตรากะพริบ
+Parameters.strings::PARAMETERS_FLOW_SPEED	ความเร็วการไหล
+Parameters.strings::PARAMETERS_GROUP_COLOR	สี
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	ความกว้างพัลส์
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	แสงสีแดง
+Parameters.strings::PARAMETERS_PHASE	เฟส
+Parameters.strings::PARAMETERS_REPETITIONS	จำนวนครั้งที่ซ้ำ
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	เฉดสีดาว
+Parameters.strings::PARAMETERS_BREATHE	การหายใจ
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	การพิมพ์เหลื่อม
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	การตอบสนองความลาด
+Parameters.strings::PARAMETERS_DEPTH_BEAT	การปะทะ
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	ลดหลั่น
+Parameters.strings::PARAMETERS_HUE_SHIFT	การเลื่อนเฉดสี
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	การกระจายความลึก
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	ความกว้างเส้นสแกน
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	ระยะห่างวง
+Parameters.strings::PARAMETERS_DYE_FLOW	การไหลของสีย้อม
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	ความกว้างเส้น
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	แสงร่องยาแนว
+Parameters.strings::PARAMETERS_MODE	โหมด
+Parameters.strings::PARAMETERS_RING_WIDTH	ความกว้างวงแหวน
+Parameters.strings::PARAMETERS_DEPTH	ความลึก
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	ความยาวฝีแปรง
+Parameters.strings::PARAMETERS_GROUP_OPENING	ช่องเปิด
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	คอนทราสต์เส้นแรเงา
+Parameters.strings::PARAMETERS_BRUSH_SIZE	ขนาดแปรง
+Parameters.strings::PARAMETERS_CENTER_LIGHT	แสงตรงกลาง
+Parameters.strings::PARAMETERS_BLOB_RADIUS	รัศมีก้อน
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	ความกว้างเลเซอร์
+Parameters.strings::PARAMETERS_DEPTH_CURL	การม้วน
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	ร่องรอยการสแกน
+Parameters.strings::PARAMETERS_ERUPTION	การปะทุ
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	ความถี่สี
+Parameters.strings::PARAMETERS_VEL_TRAILS	รอยความเร็ว
+Parameters.strings::PARAMETERS_GROUP_OPACITY	ความทึบ
+Parameters.strings::PARAMETERS_SQUARE	สี่เหลี่ยมจัตุรัส
+Parameters.strings::PARAMETERS_DEPTH_GLINT	ประกายแสง
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	ความอิ่มสีเน้น
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	ความกว้างปากกา
+Parameters.strings::PARAMETERS_TEXTURE_WARP	การบิดพื้นผิว
+Parameters.strings::PARAMETERS_ACCENT_HUE	เฉดสีเน้น
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	ระยะคลื่น
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	จำนวนเกลียว
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	ปริมาณสี
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	ความเงา
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	เส้นพื้นหลัง
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	ลายเส้น / ขอบมืด
+Parameters.strings::PARAMETERS_EXPONENT	เลขชี้กำลัง
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	ความเร็วการสั่น
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	ความเร็ววงจรสี
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	สเกลการสะท้อน
+Parameters.strings::PARAMETERS_RINGS	วงแหวนหลายวง
+Parameters.strings::PARAMETERS_GROUP_BLOOM	แสงฟุ้ง
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	การลดทอน
+Parameters.strings::PARAMETERS_LAYER_ALPHA	อัลฟาเลเยอร์
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	ขนาดหยดน้ำ
+Parameters.strings::PARAMETERS_NODE_ORBIT	วงโคจรโหนด
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	ความร้อนแรง
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	เพิ่มไฮไลต์
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	แสงน้ำ
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	ความกว้างเส้นตะกั่ว
+Parameters.strings::PARAMETERS_CORE_BIAS	น้ำหนักจุดกลาง
+Parameters.strings::PARAMETERS_L2_INTENSITY	ความเข้ม L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	สีขาวมุก
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	ความสูงช่องเปิด
+Parameters.strings::PARAMETERS_SEQUENCE	ลำดับ
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	สเกลเซลล์
+Parameters.strings::PARAMETERS_PALETTE	พาเลต
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	ระดับสี
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	ประจุตามความลึก
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	ความอิ่มสี
+Parameters.strings::PARAMETERS_KALEIDO	คาไลโดสโคป
+Parameters.strings::PARAMETERS_SPEED	ความเร็ว
+Parameters.strings::PARAMETERS_CURVE	เส้นโค้ง
+Parameters.strings::PARAMETERS_SHAPE_GAIN	การขยายรูปทรง
+Parameters.strings::PARAMETERS_NODE_SIZE	ขนาดโหนด
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	แสงเรืองรอยลาก
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	คอนทราสต์
+Parameters.strings::PARAMETERS_GRAVITY	แรงโน้มถ่วง
+Parameters.strings::PARAMETERS_HORIZONTAL	แนวนอน
+Parameters.strings::PARAMETERS_ITERATIONS	จำนวนรอบ
+Parameters.strings::PARAMETERS_LINE_WIDTH	ความกว้างเส้น
+Parameters.strings::PARAMETERS_BREAKUP	การแตกตัว
+Parameters.strings::PARAMETERS_COLOR_BOOST	เพิ่มความเข้มสี
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	จำนวนริบบิ้น
+Parameters.strings::PARAMETERS_INTENSITY	ความเข้ม
+Parameters.strings::PARAMETERS_CYCLE_SPEED	ความเร็ววงจร
+Parameters.strings::PARAMETERS_RAINBOW	สายรุ้ง
+Parameters.strings::PARAMETERS_PULSE	การเต้น
+Parameters.strings::PARAMETERS_GROUP_SHAPE	รูปทรง
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	โครงสร้าง
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	แสงบนผ้า
+Parameters.strings::PARAMETERS_WALL_THICKNESS	ความหนาผนัง
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	การโยกตามลม
+Parameters.strings::PARAMETERS_BANDS	แถบ
+Parameters.strings::PARAMETERS_WIDTH	ความกว้าง
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	มือสั่น
+Parameters.strings::PARAMETERS_DEPTH_FLOW	การไหล
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	ทิศทางการกวาด
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	จำนวนม่านแสง
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	เสียงหึ่ง
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	เฉดสีเลเซอร์
+Parameters.strings::PARAMETERS_ROTATE_Y	หมุน Y
+Parameters.strings::PARAMETERS_PETALS	กลีบดอก
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	การกระจายสีรุ้ง
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	เฉดสี A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	แสงพื้นหลัง
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	ความร้อน
+Parameters.strings::PARAMETERS_PAN_BASE	การเลื่อนพื้นฐาน
+Parameters.strings::PARAMETERS_WARP_AMOUNT	ระดับการบิด
+Parameters.strings::PARAMETERS_WAVE_SPEED	ความเร็วคลื่น
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	เส้นสแกน
+Parameters.strings::PARAMETERS_OVERSCAN	โอเวอร์สแกน
+Parameters.strings::PARAMETERS_WARP_SCALE	สเกลการบิด
+Parameters.strings::PARAMETERS_FOV	มุมมองภาพ
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	เส้นโค้งความลึก
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	หลอดที่ติด
+Parameters.strings::PARAMETERS_INK_TRAILS	รอยหมึก
+Parameters.strings::PARAMETERS_ROUGHNESS	ความหยาบ
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	ความคมของยอดคลื่น
+Parameters.strings::PARAMETERS_Z_SPEED	ความเร็ว Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	ความกว้างลำแสง
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	ความนุ่มของควัน
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	เขียว / ม่วง
+Parameters.strings::PARAMETERS_SCALE	สเกล
+Parameters.strings::PARAMETERS_COLOR_CYCLE	วงจรสี
+Parameters.strings::PARAMETERS_GAMMA	แกมมา
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	ความนุ่มคาไลโด
+Parameters.strings::PARAMETERS_GROUP_BORDER	ขอบ
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	ขนาดฝูง
+Parameters.strings::PARAMETERS_GROUP_DRAW	การวาด
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	แสงสีน้ำเงิน
+Parameters.strings::PARAMETERS_GROUP_TOUCH	สัมผัส
+Parameters.strings::PARAMETERS_REPEAT	ทำซ้ำ
+Parameters.strings::PARAMETERS_ROTATE_BASE	การหมุนพื้นฐาน
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	ความลึกรอยพับ
+Parameters.strings::PARAMETERS_GROUP_LIGHT	แสง
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	แสงเปลือกลาวา
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	การบิดตามความลึก
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	วัสดุ
+Parameters.strings::PARAMETERS_LIGHT_MODE	โหมดสว่าง
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	แสงถ่านคุ
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	ความเร็วการไหล
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	ความหยาบ
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	แปลงรูป
+Parameters.strings::PARAMETERS_RADIUS	รัศมี
+Parameters.strings::PARAMETERS_TWIST	การบิด
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	จำนวนคอลัมน์
+Parameters.strings::PARAMETERS_DEPTH_TWIST	การบิด
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	ประกายระเบิด
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	คอรัส
+Parameters.strings::PARAMETERS_WIGGLE	การสั่น
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	ระยะห่างเส้นแรเงา
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	ความกว้างวงแหวน
+Parameters.strings::PARAMETERS_HUE_SPEED	ความเร็วเฉดสี
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	การหักเหแสง
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	การยึดขอบ
+Parameters.strings::PARAMETERS_FILL_OPACITY	ความทึบสีเติม
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	ความเงาวาร์นิช
+Parameters.strings::PARAMETERS_AMPLITUDE	แอมพลิจูด
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	การเลื่อนของรอยฉีก
+Parameters.strings::PARAMETERS_THICKNESS	ความหนา
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	แหล่งพาเลต
+Parameters.strings::PARAMETERS_EMBERS	ถ่านคุ
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	การหายใจ
+Parameters.strings::PARAMETERS_GROUP_LOOK	ลักษณะ
+Parameters.strings::PARAMETERS_COLOR_FLOW	การไหลของสี
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	ความต่างของริ้ว
+Parameters.strings::PARAMETERS_VIEW_X	มุมมอง X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	การแตกแขนง
+Parameters.strings::PARAMETERS_BACKGROUND	พื้นหลัง
+Parameters.strings::PARAMETERS_ALPHA	อัลฟา
+Parameters.strings::PARAMETERS_PIE_FILL	เติมส่วนวงกลม
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	การไหลพื้นผิว
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	ระยะห่างจุด
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	ความหนาหมึก
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	คอนทราสต์พื้นผิว
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	ความสูงแสง
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	ช่วงโทน
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	สีหมึก
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	การชนของรูปทรง
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	ความนูนของพื้นผิว
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	ความถี่การสั่น
+Parameters.strings::PARAMETERS_GROUP_POST	ปรับแต่งขั้นท้าย
+Parameters.strings::PARAMETERS_FADE	การจาง
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	แสงสีเขียว
+Parameters.strings::PARAMETERS_MELT	การละลาย
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	ระยะเชื่อมโยง
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	ความเรียบรอยพับ
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	จำนวนรอยพับ
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	ความแรงของเลนส์
+Parameters.strings::PARAMETERS_LIGHT	แสง
+Parameters.strings::PARAMETERS_SHAPE_BIAS	น้ำหนักรูปทรง
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	การกระจายฟ้าผ่า
+Parameters.strings::PARAMETERS_SHARPNESS	ความคมชัด
+Parameters.strings::PARAMETERS_CORONA	วงแสง
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	การโค้งตามความลึก
+Parameters.strings::PARAMETERS_BRANCHES	กิ่งก้าน
+Parameters.strings::PARAMETERS_ROT_Y_BASE	หมุนพื้นฐาน Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	สเกลเนบิวลา
+Parameters.strings::PARAMETERS_STRIPES_VIG	ลายเส้น/ขอบมืด
+Parameters.strings::PARAMETERS_DEPTH_HUE	เฉดสี
+Parameters.strings::PARAMETERS_FLOW	การไหล
+Parameters.strings::PARAMETERS_HUE_AMOUNT	ปริมาณเฉดสี
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	ไฮไลต์สะท้อน
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	ใช้กับวิดีโอทั้งหมด
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	ความวาววับ
+Parameters.strings::PARAMETERS_MOTION	การเคลื่อนไหว
+Parameters.strings::PARAMETERS_SIZE	ขนาด
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	ความกว้างริบบิ้น
+Parameters.strings::PARAMETERS_LAYERS	เลเยอร์
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	รอบคำนวณแรงดัน
+Parameters.strings::PARAMETERS_SCALE_GROWTH	การเพิ่มสเกล
+Parameters.strings::PARAMETERS_LIQUIFY	ทำให้เหลว
+Parameters.strings::PARAMETERS_WARP_SPEED	ความเร็วการบิด
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	โทนหมึก
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	สเกลพื้นผิว
+Parameters.strings::PARAMETERS_GROUP_MOTION	การเคลื่อนไหว
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	การกระจายกิ่ง
+Parameters.strings::PARAMETERS_COLOR_DETAIL	รายละเอียดสี
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	ความถี่การรวน
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	ความสว่าง
+Parameters.strings::PARAMETERS_DEPTH_DECAY	การจางของคลื่นสะท้อน
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	ความทึบพื้นหลัง
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	แสงดาว
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	แสงทะลุผ่าน
+Parameters.strings::PARAMETERS_GROUP_GLOW	เรืองแสง
+Parameters.strings::PARAMETERS_WARP_AMT	ระดับการบิด
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	จำนวนแสงวิ่ง
+Parameters.strings::PARAMETERS_ROT_X_BASE	หมุนพื้นฐาน X
+Parameters.strings::PARAMETERS_STYLE	สไตล์
+Parameters.strings::PARAMETERS_PALETTE_VAL	ค่าพาเลต
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	ความสูงเปลวไฟ
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	ระยะ
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	ปริมาณสีย้อม
+Parameters.strings::PARAMETERS_FOCAL	ระยะโฟกัส
+Parameters.strings::PARAMETERS_ALPHA_SOFT	อัลฟาแบบนุ่ม
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	สียอดคลื่น
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	รัศมีเซลล์
+Parameters.strings::PARAMETERS_SPIN	การปั่น
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	ประกายระยิบ
+Parameters.strings::PARAMETERS_CURL	การม้วน
+Parameters.strings::PARAMETERS_ORBIT	วงโคจร
+Parameters.strings::PARAMETERS_COVERAGE	การปกคลุม
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	ตามฝีแปรง
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	รายละเอียดฝีแปรง
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	สเกลแฟร็กทัล
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	ระยะห่างเลเยอร์
+Parameters.strings::PARAMETERS_SPARK	ประกายไฟ
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	จำนวนเส้นชั้น
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	ค้างไว้
+Parameters.strings::PARAMETERS_HUE	เฉดสี
+Parameters.strings::PARAMETERS_DEPTH_GLOW	เรืองแสง
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	แสงวาบบนฟ้า
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	เฉดแสงวิ่ง
+Parameters.strings::PARAMETERS_FALLOFF	การลดทอน
+Parameters.strings::PARAMETERS_GROUP_NOISE	นอยส์
+Parameters.strings::PARAMETERS_BORDER	ขอบ
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	จำนวนแถว
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	การตอบสนองความลึก
+Parameters.strings::PARAMETERS_TORUS_TUBE	ท่อทอรัส
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	แสงหิ่งห้อย
+Parameters.strings::PARAMETERS_VIEW_Z	มุมมอง Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	โหมด Perlin
+Parameters.strings::PARAMETERS_SHAPE	รูปทรง
+Parameters.strings::PARAMETERS_TURBULENCE	ความปั่นป่วน
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	มุมสแกน
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	รอยร้าว
+Parameters.strings::PARAMETERS_WAVE_DEPTH	ความลึกคลื่น
+Parameters.strings::PARAMETERS_BLOB_SPREAD	การกระจายก้อน
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	คอนทราสต์ป๊อป
+Parameters.strings::PARAMETERS_OPEN	เปิด
+Parameters.strings::PARAMETERS_WAVE	คลื่น
+Parameters.strings::PARAMETERS_CLEAR	ล้าง
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	อุโมงค์
+Parameters.strings::PARAMETERS_ROUNDNESS	ความมน
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	วงจรสี
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	อัตราฟ้าผ่า
+Parameters.strings::PARAMETERS_ROTATE_SPEED	ความเร็วหมุน
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	การหมุนตะแกรง
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	ความแรงคลื่น
+Parameters.strings::PARAMETERS_GLOW	เรืองแสง
+Parameters.strings::PARAMETERS_INK	หมึก
+Parameters.strings::PARAMETERS_GROUP_BLOB	ก้อน
+Parameters.strings::PARAMETERS_PALETTE_SAT	ความอิ่มสีพาเลต
+Parameters.strings::PARAMETERS_EMOJI	อีโมจิ
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	เงาตกกระทบ
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	ความกว้างร่องยาแนว
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	จำนวนวงแหวน
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	การหักเหของน้ำ
+Parameters.strings::PARAMETERS_PHASE_R	เฟสสีแดง
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	การหมุน
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	สเกลปริซึม
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	การหมุนพื้นผิว
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	เน้นขอบ
+Parameters.strings::PARAMETERS_WOBBLE	การโยก
+Parameters.strings::PARAMETERS_LINES	เส้น
+Parameters.strings::PARAMETERS_COMPLEXITY	ความซับซ้อน
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	ความยาวรอยลาก
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	สเกลรอยค้อน
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	ความแรงแสง
+Parameters.strings::PARAMETERS_FOLD_OFFSET	การเลื่อนรอยพับ
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	การจัดแสง
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	อุณหภูมิ
+Parameters.strings::PARAMETERS_ECHO	ภาพซ้อน
+Parameters.strings::PARAMETERS_INK_BRIGHT	ความสว่างหมึก
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	ความถี่เส้นชั้น
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	แสง 1
+Parameters.strings::PARAMETERS_LIGHTNESS	ความสว่างสี
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	สเกลแผ่นกระจก
+Parameters.strings::PARAMETERS_TORUS_RADIUS	รัศมีทอรัส
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	เหลือบสีรุ้ง
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	ผสมสี
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	การหักเหตามความลึก
+Parameters.strings::PARAMETERS_DARKNESS	ความมืด
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	ระยะห่างตาราง
+Parameters.strings::PARAMETERS_RATE	อัตรา
+Parameters.strings::PARAMETERS_BEND	การโค้งงอ
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	การเคลื่อนสี
+Parameters.strings::PARAMETERS_DEPTH_LINGER	การค้าง
+Parameters.strings::PARAMETERS_FOLD	รอยพับ
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	การกะพริบ
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	ความสว่างเนบิวลา
+Parameters.strings::PARAMETERS_GROUP_LIQUID	ของเหลว
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	พื้นผิว
+Parameters.strings::PARAMETERS_SMOKE_SCALE	สเกลควัน
+Parameters.strings::PARAMETERS_TINT	ย้อมสี
+Parameters.strings::PARAMETERS_FILL_COLOR	สีเติม
+Parameters.strings::PARAMETERS_EVOLVE	การเปลี่ยนแปลง
+Parameters.strings::PARAMETERS_COLOR_SPEED	ความเร็วสี
+Parameters.strings::PARAMETERS_L1_INTENSITY	ความเข้ม L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	การเลื่อนสี
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	จำนวนเส้นสแกน
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	ความหยัก
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	ความยาวแนวแสง
+Parameters.strings::PARAMETERS_FILL_AMOUNT	ปริมาณการเติม
+Parameters.strings::PARAMETERS_ROTATION	การหมุน
+Parameters.strings::PARAMETERS_ZOOM	ซูม
+Parameters.strings::PARAMETERS_BACK_Z	ผนังหลัง Z
+Parameters.strings::PARAMETERS_DROP	การตก
+Parameters.strings::PARAMETERS_DARK_MODE	โหมดมืด
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	การแกว่งของเฉดสี
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	ขนาดดาว
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	ขนาดหลอด
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	เพิ่มสีสัน
+Parameters.strings::PARAMETERS_POS_X	ตำแหน่ง X
+Parameters.strings::PARAMETERS_BLOB_SIZE	ขนาดก้อน
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	เติมแถบสี
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	มุมหยด
+Parameters.strings::PARAMETERS_BLOB_COUNT	จำนวนก้อน
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	ชีพจรของเส้นเชื่อม
+Parameters.strings::PARAMETERS_TRANSLUCENCY	ความโปร่งแสง
+Parameters.strings::PARAMETERS_FREQUENCY	ความถี่
+Parameters.strings::PARAMETERS_MORPH	เปลี่ยนรูปทรง
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	แฟร็กทัล
+Parameters.strings::PARAMETERS_SHINE	ความแวววาว
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	แสงที่หัว
+Parameters.strings::PARAMETERS_AMOEBAS	อะมีบา
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	จุดหลอมละลาย
+Parameters.strings::PARAMETERS_DEPTH_FUEL	เชื้อเพลิง
+Parameters.strings::PARAMETERS_VERTICAL	แนวตั้ง
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	สเกลเหลี่ยม
+Parameters.strings::PARAMETERS_SATURATION	ความอิ่มสี
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	ช่วงความลึก
+Parameters.strings::PARAMETERS_GROUP_FILL	การเติม
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	ความโกลาหลของคอลัมน์
+Parameters.strings::PARAMETERS_FORCE	แรง
+Parameters.strings::PARAMETERS_CELL_SIZE	ขนาดเซลล์
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	สเกลน้ำ
+Parameters.strings::PARAMETERS_GROUP_FLARE	แสงจ้า
+Parameters.strings::PARAMETERS_MOVE	การย้าย
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	สีแก๊ส
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	ความยาวหยด
+Parameters.strings::PARAMETERS_GROUP_ROTATION	การหมุน
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	ขนาดบล็อก
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	ระลอกคลื่น
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	คลื่นตัดกัน
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	ความหนาแน่นของจุด
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	จำนวนกระแส
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	เรขาคณิต
+Parameters.strings::PARAMETERS_BREATHE_SPEED	จังหวะหายใจ
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	มุมวงโคจร
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	จำนวนดาว
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	ตัวควบคุม
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	สัญญาณ
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	เฉดสีหิ่งห้อย
+Parameters.strings::PARAMETERS_ANIM_SPEED	ความเร็วแอนิเมชัน
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	เรืองแสงเส้นขอบ
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	เฉดสีย้อม
+Parameters.strings::PARAMETERS_GROUP_VIEW	มุมมอง
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	ความปั่นป่วน
+Parameters.strings::PARAMETERS_DRIFT	การลอย
+Parameters.strings::PARAMETERS_PHASE_G	เฟสสีเขียว
+Parameters.strings::PARAMETERS_WANDER	การเคลื่อนสุ่ม
+Parameters.strings::PARAMETERS_STRANDS	เส้นสาย
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	แสงเรืองขอบ
+Parameters.strings::PARAMETERS_WARP	บิดเบือน
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	ความสว่างเอาต์พุต
+Parameters.strings::PARAMETERS_OPACITY	ความทึบ
+Parameters.strings::PARAMETERS_RIPPLE	ระลอกคลื่น
+Parameters.strings::PARAMETERS_AMBIENT	แสงแวดล้อม
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	การจัดวาง
+Parameters.strings::PARAMETERS_DOT_RADIUS	รัศมีจุด
+Parameters.strings::PARAMETERS_SPACING	ระยะห่าง
+Parameters.strings::PARAMETERS_PIXEL_COUNT	จำนวนพิกเซล
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	ความเร็วสวนทาง
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	เอาต์พุต
+Parameters.strings::PARAMETERS_GROUP_PLASMA	พลาสมา
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	เฉดสีสายฟ้า
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	ฝ้าบนกระจก
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	ความสดใส
+Parameters.strings::PARAMETERS_OCTAVES	อ็อกเทฟ
+Parameters.strings::PARAMETERS_CONTRAST	คอนทราสต์
+Parameters.strings::PARAMETERS_DENSITY	ความหนาแน่น
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	ความหนาแน่นของดาว
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	ดึงสีจากภาพ
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	หางดาวหาง
+Parameters.strings::PARAMETERS_VARIATION	ความแปรผัน
+Parameters.strings::PARAMETERS_SCROLL	การเลื่อน
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	เส้นทาง
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	ความกว้างสายลาวา
+Parameters.strings::PARAMETERS_DEPTH_POLISH	การขัดเงา
+Parameters.strings::PARAMETERS_GROUP_RINGS	วงแหวนหลายวง
+Parameters.strings::PARAMETERS_TIME_SPEED	ความเร็วเวลา
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	ความกว้างริบบิ้น
+Parameters.strings::PARAMETERS_GROUP_WARP	บิดเบือน
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	เฉดสี B
+Parameters.strings::PARAMETERS_BAND_PUSH	แรงผลักแถบ
+Parameters.strings::PARAMETERS_BORDER_OPACITY	ความทึบขอบ
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	เส้นหลัก
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	ต้องการเขียนทับหรือบันทึกสำเนาใหม่
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	ครอสเฟดจากฉากหนึ่งไปอีกฉาก
+Play.strings::PLAY_VIDEO_SECTION_TITLE	วิดีโอ
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	ไม่พบกล้อง เชื่อมต่อกล้องแล้วแตะรีเฟรช
+Play.strings::PLAY_ALL	ทั้งหมด
+Play.strings::TV_AIRPLAY_PICKER_HELP	เลือกโปรเจ็กเตอร์ ทีวี หรือ Apple TV เพื่อเชื่อมต่ออัตโนมัติ หากไม่พบ ให้ใช้การสะท้อนหน้าจอในศูนย์ควบคุม
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	เปิดศูนย์ควบคุม
+Play.strings::TV_UPLOAD_MISSING_FILE	ไม่พบไฟล์บันทึก
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	แรงฉีด
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	กำลังดาวน์โหลดจาก iCloud หากจำเป็น เปิดหน้านี้ไว้หรือแตะยกเลิก
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	ลดบิตเรตและเผื่อความจุในการส่งเพื่อให้เล่นได้เสถียรขึ้น
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	ภาพพื้นหลังที่ใช้รูปทรงเป็นมาสก์: ภาพเดียวต่อเนื่องครอบคลุมทุกรูปทรง
+Play.strings::SKETCH_ONION_SKIN_OPACITY	ความทึบของ Onion Skin
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	เชื่อมต่อ
+Play.strings::SKETCH_ERASER	ยางลบ
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	ติดต่อทีวีไม่ได้ ตรวจสอบว่าอุปกรณ์ทั้งสองเชื่อมต่อ Wi-Fi เดียวกันและเปิดแอปทีวีไว้
+Play.strings::SKETCH_ALIGN_HELP_BODY	ลากมุมภาพจนกรอบสีขาว 16:9 ตรงกับการฉาย ใช้สองนิ้วซูมและเลื่อนภาพเพื่อปรับให้ละเอียดขึ้น
+Play.strings::TV_WIRELESS_CAST_TITLE	การเชื่อมต่อไร้สาย
+Play.strings::TV_LAZY_LINK_TITLE	เชื่อมต่อด้วย Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — กำลังรอสัญญาณ…
+Play.strings::TV_PAIR_REJECTED_FORMAT	ทีวีปฏิเสธการยืนยันตัวตน (%1$d)
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d ฟ
+Play.strings::PLAY_DRAW_EFFECTS	เอฟเฟ็กต์การวาด
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	เลือกเอฟเฟ็กต์ที่จะใช้ก่อนและหลังครอปอินพุต
+Play.strings::SKETCH_DRAW_IN	วาดใน
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	เฉดสีวาด
+Play.strings::FX_NAME_ZOOM	ซูม
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	คู่-คี่
+Play.strings::PLAY_SHADERS	เชดเดอร์
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	อัปเดต: %@
+Play.strings::PLAY_BANK_HEADING	แบงก์
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	ทีวี
+Play.strings::Add your first effect	เพิ่มเอฟเฟ็กต์แรก
+Play.strings::SHADER_PARAM_SPEED	ความเร็ว
+Play.strings::PARAM_MIDI_ALL_CHANNELS	รับสัญญาณจากทุกช่อง MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	เลือกอุปกรณ์จากรายการ
+Play.strings::TV_NO_PROJECTORS_FOUND	ไม่พบโปรเจ็กเตอร์
+Play.strings::PARAM_INFO_SET_BPM	ตั้งค่า BPM
+Play.strings::PLAY_SAVE_CANCEL	ยกเลิก
+Play.strings::PLAY_FX_PRE_CROP	ก่อนครอบตัด
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	เอฟเฟ็กต์จะซ้อนทับบนภาพ\nลองคาไลโดสโคปหรือเรียงกระเบื้อง
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	อนุญาตให้ Lazy Lighting เข้าถึงเครือข่ายภายในในการตั้งค่าเพื่อค้นหาทีวีของคุณ
+Play.strings::PLAY_FULL_SCREEN	เต็มหน้าจอ
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	กู้คืน
+Play.strings::PLAY_RECORD_DURATION	ระยะเวลา
+Play.strings::PLAY_PROJECTOR_LATER_HINT	หากต้องการตั้งค่าโปรเจ็กเตอร์ภายหลัง ทำได้ที่นี่
+Play.strings::PLAY_RECORD_TITLE	บันทึก
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	ยกเลิก
+Play.strings::PLAY_DRAW	วาด
+Play.strings::PLAY_PREVIEW_EMPTY	เพิ่มภาพเพื่อเริ่มต้น
+Play.strings::PLAY_VISIBILITY	การมองเห็น
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	ดาวน์โหลดแอป Lazy Lighting Link บนโปรเจ็กเตอร์ที่มี Android TV หรือ Google TV
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	คืนการตั้งค่า การครอป และเอฟเฟ็กต์ของภาพเป็นค่าเริ่มต้น
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	แสดงชื่อโปรเจ็กต์ถัดจากไอคอนการตั้งค่าในแถบด้านบน
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	กำหนด MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	ขยับตัวควบคุมฮาร์ดแวร์เพื่อกำหนด หรือป้อนหมายเลข CC
+Play.strings::TV_CAST_WIFI_HINT	ตรวจสอบว่า Lazy Lighting Link และอุปกรณ์ของคุณเชื่อมต่อ Wi-Fi เดียวกัน
+Play.strings::PARAM_AUDIO_VOLUME	ระดับเสียง
+Play.strings::PLAY_SAVE_SAVE_NEW	บันทึกใหม่
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	เชื่อมต่อกับทีวีแล้ว
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	แสงด้านหลัง
+Play.strings::SKETCH_REGION_OUTSIDE	ภายนอกรูปทรง
+Play.strings::SHADER_PARAM_DIAGONAL	แนวทแยง
+Play.strings::PLAY_VIDEO	วิดีโอ
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	ไม่สามารถอ่านภาพต้นฉบับที่บันทึกไว้ได้
+Play.strings::PARAM_MIDI_LEARN	เรียนรู้
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	ภาพ: %d
+Play.strings::SHADER_PARAM_OVERSCAN	โอเวอร์สแกน
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	เอาต์พุต
+Play.strings::SHADER_PARAM_ENABLED	เปิดใช้แล้ว
+Play.strings::PARAM_MIDI_MORE_INFO	ข้อมูลเพิ่มเติม
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	ไม่สามารถแปลงภาพต้นฉบับเป็นข้อมูลได้
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	เพิ่มพารามิเตอร์
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	เปิด “Playback” ในแอป Lazy Lighting Link และตรวจสอบว่าอุปกรณ์ทั้งสองเชื่อมต่อ Wi-Fi เดียวกัน
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	แสดงเส้นขอบรูปทรงในหน้าครอบตัด
+Play.strings::PLAY_VIDEO_APPLY_ALL	ใช้กับวิดีโอทั้งหมด
+Play.strings::TV_SCANNER_MANUAL_ENTRY	ป้อนที่อยู่ IP
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	เลือกโปรเจ็กเตอร์
+Play.strings::PLAY_RECORD_START	เริ่ม
+Play.strings::PLAY_BALL_DROP_CIRCLE	วงกลม
+Play.strings::PLAY_SAVE_OVERWRITE	เขียนทับ
+Play.strings::TV_PLAYBACK_AVAILABLE	พร้อมเล่น
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	ค่าที่ต่ำลงลดภาระการเรนเดอร์และอาจช่วยป้องกัน FPS ตก
+Play.strings::PARAM_INFO_VALUE_BODY	แถบเลื่อนตั้งค่าพื้นฐานของพารามิเตอร์ เมื่อกำหนดแหล่งมอดูเลชัน แหล่งนั้นจะควบคุมพารามิเตอร์อัตโนมัติ และแถบช่วงกำหนดค่าเริ่มต้นกับค่าสิ้นสุด ลากจุดจับข้ามกันเพื่อกลับทิศการตอบสนอง ช่วงแคบให้การเคลื่อนไหวเบา ๆ ช่วงกว้างให้การเคลื่อนไหวเด่นชัด
+Play.strings::SHADER_PARAM_CENTER_X	จุดศูนย์กลาง X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	แปรงสเปรย์
+Play.strings::SKETCH_STROKE_SMOOTHING	ปรับเส้นให้เรียบ
+Play.strings::PLAY_DRAG_TO_DRAW	ลากเพื่อวาด
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	ความกว้างขอบ
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	เชื่อมต่อโปรเจ็กเตอร์หรือจอภายนอกเพื่อดูสถิติเอาต์พุตสด
+Play.strings::PLAY_MASK_NO_SHAPES	เพิ่มรูปทรงแมปปิงเพื่อเริ่มใช้มาสก์หรือส่วนตัดออก
+Play.strings::PLAY_FIRST_EFFECT_TITLE	เพิ่มเอฟเฟ็กต์แรก
+Play.strings::PLAY_SAVE_OK	ตกลง
+Play.strings::SKETCH_BRUSH_SPRAY	สเปรย์
+Play.strings::PARAM_PREVIEW_RESIZE	ปรับขนาดตัวอย่าง
+Play.strings::PLAY_LIQUID_DRAW_SIZE	ขนาด
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	ไม่พร้อมใช้งาน
+Play.strings::PLAY_EDIT_MAPPING	แก้ไขแมปปิง
+Play.strings::TV_MANUAL_ENTRY	ด้วยตนเอง
+Play.strings::PLAY_LOAD	โหลด
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	เอฟเฟ็กต์
+Play.strings::TV_STOP_WIRELESS_CAST	หยุดส่งภาพไร้สาย
+Play.strings::SKETCH_UPDATED_JUST_NOW	เมื่อสักครู่
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	ตรงที่รูปทรงมาสก์ซ้อนกัน โหมดคู่-คี่จะตัดส่วนซ้อนทับออก ส่วนรวมจะคงพื้นที่นั้นไว้
+Play.strings::SHADER_PARAM_AMOUNT	ปริมาณ
+Play.strings::PLAY_VISUAL_UNASSIGNED	ไม่ได้เชื่อมกับรูปทรง
+Play.strings::FX_NAME_FISHEYE	ฟิชอาย
+Play.strings::TV_COULD_NOT_CONNECT	เชื่อมต่อไม่ได้
+Play.strings::PLAY_HIDE	ซ่อน
+Play.strings::TV_CONNECT_MANUALLY	เชื่อมต่อด้วยตนเอง
+Play.strings::TV_PLAYBACK_PICKER_TITLE	ส่งไปยังทีวี
+Play.strings::PLAY_VIDEO_PAUSE	หยุดชั่วคราว
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	ความเข้มแสงตกค้าง
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	ความหนืด
+Play.strings::PLAY_RESET_VISUAL	รีเซ็ตภาพ
+Play.strings::TV_MANUAL_IP_MESSAGE	ป้อนที่อยู่ IP ของทีวีที่แสดงใต้การเชื่อมต่อด้วยตนเอง
+Play.strings::PLAY_UNHIDE_VISUAL	แสดงภาพ
+Play.strings::TV_AIRPLAY_BODY	เปิดศูนย์ควบคุม แตะการสะท้อนหน้าจอ แล้วเลือก Apple TV หรือจอแสดงผล AirPlay ของคุณ Lazy Lighting จะตรวจพบหน้าจอและส่งภาพฉายไปให้โดยอัตโนมัติ
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	บันทึกเฟรมปัจจุบันในรูปภาพแล้ว
+Play.strings::PLAY_PRESET_DELETE	ลบพรีเซ็ต
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	แมปปิงที่บันทึกไว้
+Play.strings::PLAY_FIRST_VISUAL_TITLE	เพิ่มภาพแรกของคุณ\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	โปรเจ็กเตอร์นี้ไม่รองรับ %@ อัตรารีเฟรชที่ตรวจพบ: %@
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	ลองอีกครั้ง
+Play.strings::PLAY_SCENE_TRANSITION	การเปลี่ยนฉาก
+Play.strings::PLAY_VISUAL_COVERED	ถูกภาพอื่นบังอยู่
+Play.strings::PLAY_PERFORMANCE_MODE	ประสิทธิภาพ
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	แตะเพื่อเพิ่มภาพแรก
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay อาจทำให้หน่วงและคุณภาพลดลง ใช้ HDMI หากทำได้
+Play.strings::PLAY_SCENE_COLOR	สีฉาก
+Play.strings::SKETCH_SHOW_WARPED_VIEW	แสดงมุมมองที่บิดรูป
+Play.strings::FX_NAME_KALEIDOSCOPE	คาไลโดสโคป
+Play.strings::PLAY_SETTINGS_TITLE	การตั้งค่าการเล่น
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	ซ่อนเฉพาะรายการภาพขณะเลื่อนในปรับหรือเอฟเฟ็กต์
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	เลื่อนหัวเล่นให้ห่างจากขอบคลิปมากขึ้น
+Play.strings::SKETCH_CLOSE_TITLE	ปิดสเก็ตช์นี้หรือไม่?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	บันทึก
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	กำลังเรนเดอร์ %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	เลื่อนถอยหลัง
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	เราจะฉายแสงสีขาวและเปิดกล้อง จากนั้นคุณปรับมุมภาพให้ตรงก่อนวาดทีละเฟรมได้
+Play.strings::SKETCH_DEVICE_PHOTO	รูปบนอุปกรณ์
+Play.strings::FX_NAME_VINTAGE	วินเทจ
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	นำเข้าไฟล์เสียง
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	ความเข้มเรืองแสง
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — ยังไม่ได้กำหนด
+Play.strings::PLAY_SCENE_TITLE_FORMAT	ฉาก %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	อนุญาตให้เข้าถึงรูปภาพในการตั้งค่าเพื่อบันทึกวิดีโอที่ส่งออก
+Play.strings::TV_HAVING_ISSUES	หากไม่พบโปรเจ็กเตอร์
+Play.strings::PLAY_EXPORT_SEND_TO_TV	ส่งไปยังทีวี
+Play.strings::PARAM_INFO_FACE_TITLE	ติดตามใบหน้า
+Play.strings::PLAY_SCENES_INFO_BODY	ฉากคือภาพรวมครบถ้วนของภาพที่ใช้ ทั้งการกำหนด เอฟเฟ็กต์ และการตั้งค่า สร้างฉากสำหรับแต่ละช่วงของโชว์ (เปิดตัว ดรอป สร้างบรรยากาศ…) แล้วสลับด้วยการแตะครั้งเดียวระหว่างแสดง ตำแหน่งแมปปิงจะคงเดิม การเปลี่ยนแปลงจะบันทึกในฉากที่ใช้อยู่เสมอ
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	ป้อนหมายเลข CC ของตัวควบคุมฮาร์ดแวร์ที่ต้องการกำหนด
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	การจางของแสงตกค้าง
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	เพิ่มอย่างน้อยหนึ่งฉากก่อนส่งออก
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	แบ่งตรงนี้ไม่ได้
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	เรียงฉากตามเพลง
+Play.strings::TV_RECOMMENDED_BADGE	แนะนำ
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	จัดพื้นที่ฉายให้ตรงกับสี่เหลี่ยมด้านใน พื้นที่ว่างรอบ ๆ จะยังคงอยู่
+Play.strings::SKETCH_BRUSH_SIZE	ขนาดแปรง
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	การเข้าถึงเครือข่ายภายในปิดอยู่
+Play.strings::PLAY_TRANSITION_DISSOLVE	ละลายภาพ
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	แกมมา
+Play.strings::PLAY_INVERSE_MASK	มาสก์กลับด้าน
+Play.strings::TV_PROJECTORS_SECTION	โปรเจ็กเตอร์ที่พร้อมใช้งาน
+Play.strings::PLAY_TIMELINE_MUSIC	เพลง
+Play.strings::TV_MANUAL_SCAN_QR	สแกนโค้ด QR
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	เลือกกล้อง
+Play.strings::PLAY_CUTOUT	ตัดออก
+Play.strings::PLAY_HIDE_ON_PAUSE	ซ่อนเมื่อหยุดชั่วคราว
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	ปิดเสียงวิดีโอที่นำเข้า
+Play.strings::PLAY_ABOUT_MASKS	เกี่ยวกับมาสก์
+Play.strings::PLAY_FADE	การจาง
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	เลือกระยะเวลา แล้วเริ่มบันทึก
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	รีเซ็ตภาพหรือไม่?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	ดูคู่มือการเชื่อมต่อ
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	สีขอบ
+Play.strings::TV_PAIR_INVALID_RESPONSE	ทีวีส่งคำตอบการยืนยันตัวตนที่ไม่ถูกต้อง
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	แสดงแถบด้านบนและรายการภาพไว้ขณะเลื่อน
+Play.strings::PLAY_NONE	ล้าง
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	ส่งไม่ได้
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	เลื่อนมาข้างหน้า
+Play.strings::TV_CAST_REJECTED	ทีวีปฏิเสธการเชื่อมต่อ ลองอีกครั้ง
+Play.strings::PLAY_CROP_UNIFORM	เท่ากัน
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	ตอนนี้คุณปิดแอปได้แล้ว ภาพเอฟเฟ็กต์จะยังเล่นต่อบนทีวี
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	ป้อนด้วยตนเอง
+Play.strings::PLAY_TUT_TAP_SHAPES	แตะรูปร่างเพื่อใช้ภาพ
+Play.strings::PARAM_INFO_FACE_BODY	ควบคุมพารามิเตอร์ด้วยศีรษะผ่านกล้อง: X และ Y ติดตามตำแหน่งใบหน้า ส่วนการหมุนติดตามการเอียง เปิดการติดตามในเมนูตอบสนองต่อเสียงก่อน
+Play.strings::PLAY_IMPORT_IMAGE	นำเข้ารูปภาพ
+Play.strings::TV_CAST_BUFFER_SECTION	บัฟเฟอร์การส่งภาพ
+Play.strings::PLAY_DELETE	ลบ
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	โหลดรูปภาพไม่ได้
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	อนุญาตให้เข้าถึงรูปภาพเพื่อบันทึกวิดีโอที่ส่งออก
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	ซ่อนแถบด้านบนและรายการภาพขณะเลื่อนในปรับ
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	ความคมของแสงสะท้อน
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - ภาพ: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	การตั้งค่าทั่วไป
+Play.strings::TV_PLAYBACK_SENDING	กำลังส่งไปยัง %@…
+Play.strings::PLAY_REMOTE_VIDEO	วิดีโอระยะไกล
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	ควบคุมพารามิเตอร์ด้วยปุ่มหมุนหรือเฟเดอร์ฮาร์ดแวร์ เปิด MIDI เลือกเรียนรู้แล้วขยับตัวควบคุม หรือป้อนหมายเลข CC เอง การกำหนดพารามิเตอร์จะรับหมายเลข CC นั้นจากทุกช่อง MIDI เชื่อมต่อตัวควบคุมในเมนูตอบสนองต่อเสียง
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	โหลดรูปภาพนั้นไม่ได้ เปลี่ยนกลับเป็นวงกลมแล้ว
+Play.strings::PLAY_IMPORT_VIDEO	นำเข้าวิดีโอ
+Play.strings::PLAY_FULLSCREEN	เต็มหน้าจอ
+Play.strings::PARAM_INFO_AUDIO_BODY	ให้ภาพตอบสนองต่อเพลงผ่านไมโครโฟน เบส เสียงกลาง และเสียงแหลมจะติดตามย่านความถี่แยกกัน: เบสเต้นตามกลองกระเดื่อง เสียงแหลมตามไฮแฮต ส่วนระดับเสียงติดตามความดังรวม แตะเพื่อกำหนดแหล่งสัญญาณ แล้วปรับช่วงเพื่อกำหนดความแรง เคล็ดลับ: ใช้เบสกับขนาดหรือความสว่างเพื่อให้ภาพเต้นตามจังหวะ
+Play.strings::TV_UPLOAD_UNAVAILABLE	ทีวีที่เลือกไม่พร้อมใช้งานแล้ว
+Play.strings::PLAY_SEND_TO_BACK	ส่งไปหลังสุด
+Play.strings::PLAY_VIDEO_PLAY	เล่น
+Play.strings::PARAM_MIDI_ASSIGN	กำหนด
+Play.strings::PLAY_SOLID_COLOR_MASK	มาสก์สีทึบ
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	ต้องเข้าถึงรูปภาพ
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	รูปทรง: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	สลับไปโหมดไลฟ์แคสต์
+Play.strings::SHADER_PARAM_SLICES	ส่วนแบ่ง
+Play.strings::PARAM_BODY_NUMBER_FORMAT	ร่างกาย %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	ความปั่นป่วน
+Play.strings::PLAY_TAP_TO_ADD_FX	แตะเพื่อเพิ่มเอฟเฟ็กต์
+Play.strings::TV_CAST_BUSY	อุปกรณ์อื่นกำลังส่งภาพไปยังทีวีนี้อยู่แล้ว หยุดการส่งภาพนั้นแล้วลองอีกครั้ง
+Play.strings::SKETCH_REGION_INSIDE	ภายในรูปทรง
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	เตรียมอัปโหลดไม่ได้
+Play.strings::PLAY_MASK_EDUCATION_BODY	มาสก์แสดงภาพเฉพาะภายในรูปทรงที่เลือก ส่วนตัดออกจะนำรูปทรงที่เลือกออกจากภาพ
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	เฟรม %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	ค่าและช่วง
+Play.strings::PLAY_RECORD_CLOSE	ปิด
+Play.strings::SKETCH_FRAME_SAVE_FAILED	ไม่สามารถบันทึกเฟรมปัจจุบันได้
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	ความเร็ววงจร
+Play.strings::PLAY_LEARN_MORE	ดูเพิ่มเติม
+Play.strings::PLAY_SAVE_UPDATED_DATE	อัปเดต 
+Play.strings::PARAM_INFO_HAND_TITLE	ติดตามมือ
+Play.strings::PLAY_BALL_DROP_GRAVITY	แรงโน้มถ่วง
+Play.strings::PLAY_REORDER_INPUT	จัดลำดับอินพุตใหม่
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	มีอยู่แล้ว
+Play.strings::PLAY_SAVE_SAVED	บันทึกแล้ว
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	กำลังเพิ่มเสียง...
+Play.strings::PLAY_VISUAL_HIDDEN	ซ่อนภาพอยู่
+Play.strings::SHADER_PARAM_CENTER_Y	จุดศูนย์กลาง Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	โหลดภาพไม่ได้
+Play.strings::PLAY_EDIT_CROP	แก้ไขการครอบตัด
+Play.strings::PLAY_VISUALS_SEE_ALL	ดูทั้งหมด
+Play.strings::PLAY_FX_CROP_INFO_TITLE	เอฟเฟ็กต์และครอบตัด
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	โน้ต %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	การเด้ง
+Play.strings::PLAY_FIRST_EFFECT_BODY	เอฟเฟ็กต์จะซ้อนทับบนภาพ\nลองคาไลโดสโคปหรือเรียงกระเบื้อง
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	ถือโทรศัพท์ให้ใกล้เลนส์โปรเจ็กเตอร์มากที่สุด
+Play.strings::PLAY_PLAYBACK_DIRECTION	ทิศทาง
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	ตัดไปยังฉากถัดไปทันที
+Play.strings::TV_CONNECTING	กำลังเชื่อมต่อ…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	แสดงมาตรวัด FPS สดขนาดเล็กในส่วนหัวของเล่น
+Play.strings::PLAY_NEON	นีออน
+Play.strings::SKETCH_CAPTURE_STEP_AIM	หันโปรเจ็กเตอร์ไปยังพื้นผิวที่ต้องการวาดตาม
+Play.strings::PLAY_ABOUT_EFFECTS	เกี่ยวกับเอฟเฟ็กต์
+Play.strings::PLAY_SAVE_UPDATED	อัปเดตแล้ว
+Play.strings::TV_PAIR_PIN_TITLE	ป้อน PIN ของทีวี
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	หมุน
+Play.strings::PARAM_INFO_MOD_BODY	LFO ทำให้พารามิเตอร์ขึ้นลงเป็นคลื่นซ้ำโดยไม่ต้องมีอินพุต LFO ที่ซิงค์จะตาม BPM กลาง ส่วนเอนเวโลปจะขึ้นลงหนึ่งรอบทุกครั้งที่ถูกทริกเกอร์ มีอย่างละสี่ตัว ตั้งความเร็วและรูปทรงได้ในเมนูตอบสนองต่อเสียง LFO ตัวเดียวควบคุมหลายพารามิเตอร์พร้อมกันได้
+Play.strings::PLAY_OUTPUT_RESOLUTION	ความละเอียด
+Play.strings::TV_AIRPLAY_NOTE	AirPlay มีความหน่วงมากกว่า Lazy Lighting Link สำหรับการแสดงสด เราแนะนำ Lazy Lighting Link
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	แตะการสะท้อนหน้าจอ
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	บัฟเฟอร์ขนาดกลาง เป็นค่าเริ่มต้นที่เหมาะกับการส่งภาพในเครือข่ายเดียวกัน
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	ความแรงของก้อน
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	ขณะเลื่อน
+Play.strings::SKETCH_ALIGN_HELP_TITLE	จัดกรอบให้ตรงกัน
+Play.strings::PLAY_MASK_INFO_MASK_BODY	ภาพจะแสดงเฉพาะบนรูปทรงที่เลือก
+Play.strings::PLAY_PLAYBACK_REPEAT	ทำซ้ำ
+Play.strings::PLAY_SAVE_FAILED	บันทึกไม่สำเร็จ
+Play.strings::PLAY_SCENE_OPEN	เปิด
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	แสดงรูปร่างล่าสุดที่เลือกซึ่งไม่ใช่สี่เหลี่ยมในปรับให้พอดี
+Play.strings::SKETCH_REGION_INVERSE	กลับด้าน
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	บัฟเฟอร์เล็ก หน่วงน้อยที่สุด แต่ต้องใช้ Wi-Fi ที่เสถียร
+Play.strings::PLAY_DELETE_NAME_FORMAT	ลบ “%@” หรือไม่
+Play.strings::SKETCH_REGION_EVERYWHERE	ทุกที่
+Play.strings::PLAY_PLAYBACK_ONCE	ครั้งเดียว
+Play.strings::TV_READ_CONNECTION_GUIDE	อ่านคู่มือการเชื่อมต่อ
+Play.strings::PARAM_INFO_MOD_TITLE	LFO และเอนเวโลป
+Play.strings::Adjust audio to new scene length	ปรับเสียงให้พอดีกับความยาวฉากใหม่
+Play.strings::PLAY_INVERTED_LAYER_ORDER	กลับลำดับเลเยอร์
+Play.strings::SKETCH_NAME_PLACEHOLDER	ชื่อสเก็ตช์
+Play.strings::PLAY_CUTOUT_APPLIED	ใช้ส่วนตัดออกแล้ว
+Play.strings::TV_MANUAL_PROJECTOR_NAME	โปรเจ็กเตอร์ที่เพิ่มเอง
+Play.strings::PLAY_FX_POST_CROP	หลังครอบตัด
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	เปิดการตั้งค่า
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	ปิดเสียงวิดีโอที่นำเข้าไปยังเล่น
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	เฟดผ่านสีดำระหว่างฉาก
+Play.strings::PLAY_VIDEO_RESTART	เริ่มใหม่
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	คืนค่าพรีเซ็ตทั้งหมดหรือไม่?
+Play.strings::SKETCH_DELETE_MESSAGE	เฟรมทั้งหมดจะถูกลบ การดำเนินการนี้ย้อนกลับไม่ได้
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	ยังไม่มีความลึก เพิ่มได้จากตัวเลือกในแมปปิง
+Play.strings::SKETCH_SMOOTH_STROKES	เรียบ
+Play.strings::PLAY_LOAD_REPLACE_WARNING	การดำเนินการนี้จะแทนที่แมปปิงปัจจุบัน
+Play.strings::TV_SCANNER_CONNECTING	กำลังเชื่อมต่อ…
+Play.strings::PLAY_SCENES_INFO_TITLE	ฉาก
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	ไม่มีแมปปิงที่บันทึกไว้
+Play.strings::SKETCH_RENAME_TITLE	เปลี่ยนชื่อสเก็ตช์
+Play.strings::PLAY_REPLACE_VISUAL	แทนที่ภาพ
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	ป้อนที่อยู่ IP ที่แสดงใน “Manual Connection” บนแอปทีวี
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	ควบคุมการเรนเดอร์สดของโปรเจ็กเตอร์ การตั้งค่าสูงอาจใช้พลังงานมากขึ้น
+Play.strings::TV_CAST_PROFILE_SMOOTH	เรียบ
+Play.strings::PLAY_BALL_DROP_RESET	รีเซ็ต
+Play.strings::PLAY_LIQUID_DRAW_DRAW	วาด
+Play.strings::PLAY_PRESET_UPDATE	อัปเดตพรีเซ็ต
+Play.strings::TV_CONNECT_WITH_CABLE	เชื่อมต่อด้วยสายแทน
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Env %1$d
+Play.strings::PARAM_INFO_SET_UP	ตั้งค่าการติดตาม
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	เลื่อน
+Play.strings::PLAY_PLAYBACK_LOOP	วนซ้ำ
+Play.strings::PLAY_EDITOR_SECTION_TITLE	ตัวแก้ไข
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	การจางหลัก
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	ไม่มี
+Play.strings::PLAY_VISUAL_COVERED_ACTION	ซ่อนอยู่หลังภาพอื่น — แตะเพื่อเลื่อนมาข้างหน้า
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	ภาพวาด %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	สมดุล
+Play.strings::PLAY_HIDE_VISUAL	ซ่อนภาพ
+Play.strings::PLAY_PRESETS_RESTORE_ALL	คืนค่าพรีเซ็ตทั้งหมด
+Play.strings::TV_CAST_SEARCHING_DETAIL	ตรวจสอบว่าโปรเจ็กเตอร์อยู่ที่แท็บ “Live Cast” และเชื่อมต่อ Wi-Fi เดียวกัน
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	กล้องไม่พร้อมใช้งาน
+Play.strings::FX_NAME_BLUR	เบลอ
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	อัปโหลดรูปภาพ
+Play.strings::PLAY_ADD_SHAPES_HINT	เพิ่มรูปทรง
+Play.strings::PLAY_SAVE_SAVE_MAPPING	บันทึกแมปปิง
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	ควบคุมการเล่น เริ่มใหม่ และหมุนพร้อมกัน
+Play.strings::SHADER_PARAM_BLUR	เบลอ
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — หมดเวลา
+Play.strings::TV_PAIR_PIN_MESSAGE	ป้อน PIN สี่หลักที่แสดงบนทีวี
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	“ส่งไปยังทีวี” ใช้งานผ่าน Wi-Fi กับแอป Lazy Lighting Link บนโปรเจ็กเตอร์ที่รองรับ Android TV หรือ Google TV หรือแตะ “ดาวน์โหลด” คัดลอกวิดีโอลงไดรฟ์ USB แล้วเล่นจากโปรเจ็กเตอร์ได้โดยตรง
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	โปรเจกเตอร์ปัจจุบัน
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	กำลังวิเคราะห์เพลง...
+Play.strings::PLAY_TIMELINE_SPLIT	แบ่ง
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	ฟรี
+Play.strings::PLAY_VIDEO_MUTE	ปิดเสียง
+Play.strings::PARAM_MIDI_CC_PROMPT	ป้อนหมายเลข CC ตั้งแต่ 0 ถึง 127
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	ถ่ายภาพ จัดภาพให้ตรง แล้ววาดเฟรมแอนิเมชันทับลงไป
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 รูปทรง
+Play.strings::SKETCH_BRUSH_MARKER	มาร์กเกอร์
+Play.strings::LIVE_VIDEO_INPUT_TITLE	อินพุตวิดีโอสด
+Play.strings::PLAY_SHOW_PROJECT_NAME	แสดงชื่อโปรเจ็กต์
+Play.strings::PLAY_LIQUID_DRAW_LOOK	ลักษณะ
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	ล้าง
+Play.strings::SKETCH_DELETE_TITLE	ลบสเก็ตช์นี้หรือไม่?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	วิดีโอสด
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	เลือกชื่อ
+Play.strings::PLAY_SCENES_TIMELINE_MODE	ไทม์ไลน์
+Play.strings::PARAM_INFO_HAND_BODY	ควบคุมพารามิเตอร์ด้วยมือผ่านกล้อง: X และ Y ติดตามตำแหน่งมือ การหมุนติดตามมุม และระยะทางติดตามความใกล้ เปิดการติดตามในเมนูตอบสนองต่อเสียงก่อน
+Play.strings::PLAY_TIMELINE_FLATTEN	ปรับให้เรียบ
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	ซ่อนแถบขณะเลื่อน
+Play.strings::FX_NAME_COLOR_CYCLE	วนสี
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	ครอปก่อน แล้วจึงใช้เอฟเฟ็กต์เฉพาะกับส่วนที่ครอป เอฟเฟ็กต์จึงอยู่ภายในกรอบครอป
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	ความเร็วการไหล
+Play.strings::PLAY_SCENES_INFO_WATCH	ดูบทสอน
+Play.strings::PLAY_VIDEO_SCOPE	ขอบเขต
+Play.strings::TV_PAIR_BUSY	ทีวีกำลังใช้งานอยู่ กลับไปที่หน้า “Home” หรือ “Live Cast” บนทีวี แล้วลองอีกครั้ง
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	BPM ปัจจุบัน: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	ภาพย่อในแผนผังย่อ
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	ซ่อนรายการภาพ
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	บันทึกในรูปภาพแล้ว
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	ภาพเต็มพื้นผิว โดยรูปทรงที่เลือกถูกตัดออกและยังคงมืด
+Play.strings::SHADER_PARAM_TILES	จำนวนกระเบื้อง
+Play.strings::PLAY_EXPORT_FINISHING	กำลังจัดทำวิดีโอให้เสร็จ...
+Play.strings::TV_OPEN_AIRPLAY	เปิด AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	จับภาพเฟรมจากไทม์ไลน์ไม่ได้
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	เลเยอร์ใหม่จะแสดงทางซ้ายหรือด้านบนของรายการแทนท้ายรายการ
+Play.strings::PLAY_SAVE_SAVE_COPY	บันทึกสำเนา
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 พารามิเตอร์
+Play.strings::TV_PLAYBACK_PICKER_SECTION	แอปทีวีที่พร้อมใช้งาน
+Play.strings::PLAY_PRESET_LETTER_FORMAT	พรีเซ็ต %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	เชื่อมต่อกับทีวีไม่ได้ เปิดแอปบนทีวีค้างไว้ เชื่อมต่อทั้งสองอุปกรณ์เข้ากับ Wi-Fi เดียวกัน และอนุญาตการเข้าถึงเครือข่ายภายในสำหรับ Lazy Lighting ในการตั้งค่า Wi-Fi สำหรับผู้เยี่ยมชมหรือ VPN อาจบล็อกการเชื่อมต่อ
+Play.strings::TV_SCANNER_INSTRUCTION	สแกนโค้ด QR บนทีวี
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	แปรงปากกา
+Play.strings::TV_AIRPLAY_TITLE	เชื่อมต่อด้วย AirPlay
+Play.strings::PLAY_ENABLE	เปิดใช้
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	แปรงริบบิ้น
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	รวม
+Play.strings::PLAY_UNHIDE	เลิกซ่อน
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	ขาวดำ
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	เขียนทับไฟล์ที่บันทึกไว้ “%@” หรือไม่
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	แปรงมาร์กเกอร์
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	หาปุ่มสะท้อนหน้าจอ
+Play.strings::TV_MANUAL_CONNECTION_TITLE	การเชื่อมต่อด้วยตนเอง
+Play.strings::TV_SWITCH_TO_PLAYBACK	สลับไปโหมดเล่นวิดีโอ
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d วิ
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	ดาวน์โหลดวิดีโอไม่ได้ ตรวจสอบการเชื่อมต่อ
+Play.strings::SKETCH_PNG_ENCODING_FAILED	สร้างรูปภาพ PNG ไม่ได้
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	มี “%@” อยู่แล้ว
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	ความเข้มแสงสะท้อน
+Play.strings::SKETCH_CAPTURE_INTRO	ถ่ายภาพการฉาย แล้ววาดแอนิเมชันทับลงไปได้เลย
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	ภาพถัดไป
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	ลบพรีเซ็ตที่บันทึกทั้งหมดของภาพนี้และกลับไปที่พรีเซ็ต A
+Play.strings::PLAY_SHOW_FPS	แสดง FPS
+Play.strings::PLAY_VISUALS	ภาพ
+Play.strings::SKETCH_PHOTO_POSITION_HELP	ถ่ายภาพจากตำแหน่งที่ใกล้โปรเจ็กเตอร์มากที่สุด
+Play.strings::PLAY_ADD_FX	เพิ่มเอฟเฟ็กต์
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	บันทึกไม่ได้
+Play.strings::PLAY_BALL_DROP_EMOJI	อีโมจิ
+Play.strings::PLAY_FXS	เอฟเฟ็กต์
+Play.strings::SKETCH_BRUSH_GLOW	เรืองแสง
+Play.strings::PLAY_MASK	มาสก์
+Play.strings::TV_SEARCHING	กำลังค้นหา Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	เรนเดอร์ฉากเป็นวิดีโอ
+Play.strings::PLAY_VIDEO_VOLUME	ระดับเสียง
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	เริ่มส่งออกวิดีโอไม่ได้
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	แรงผลัก
+Play.strings::SKETCH_PROJECTOR_PHOTO	รูปบนโปรเจกเตอร์
+Play.strings::PLAY_PLAYBACK_STRAIGHT	ไปข้างหน้า
+Play.strings::SKETCH_ERASER_SIZE	ขนาดยางลบ
+Play.strings::PLAY_PERFORMANCE_EMPTY	เพิ่มภาพเพื่อเริ่มควบคุม
+Play.strings::PLAY_DELETE_FAILED	ลบไม่สำเร็จ
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	ภาพก่อนหน้า
+Play.strings::PLAY_ADD_TO_TIMELINE	เพิ่มในไทม์ไลน์
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	เก็บพื้นที่สว่างทั้งหมดให้อยู่ในบริเวณภาพถ่าย
+Play.strings::PARAM_OUTPUT_RANGE	ช่วงเอาต์พุต
+Play.strings::PLAY_MASK_APPLIED	ใช้มาสก์แล้ว
+Play.strings::PLAY_FIRST_VISUAL_BODY	ภาพเล่นภายในรูปร่างที่แมปไว้ เริ่มด้วยเชดเดอร์ วิดีโอ หรือรูปภาพ
+Play.strings::TV_CAST_PROFILE_LIVE	สด
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	ยังไม่เชื่อมต่อโปรเจ็กเตอร์
+Play.strings::PLAY_REORDER	จัดลำดับใหม่
+Play.strings::PLAY_VIDEO_UNMUTE	เปิดเสียง
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	แปรงเติมสี
+Play.strings::SKETCH_CLOSE_MESSAGE	ผลงานจะปิดและจะไม่ถูกเพิ่มในโชว์ แตะเสร็จหากต้องการบันทึกก่อน
+Play.strings::PLAY_CROP_ASPECT	อัตราส่วน
+Play.strings::PLAY_SELECT_INPUT	เลือกภาพ
+Play.strings::PLAY_PLAYBACK_PING_PONG	ไปกลับ
+Play.strings::FX_NAME_TILE	เรียงกระเบื้อง
+Play.strings::PLAY_SAVE_NEXT	ถัดไป
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	วนเฉดสี
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	พารามิเตอร์: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	ทีวีปฏิเสธการอัปโหลด (%1$d)
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	ภาพปัจจุบันของคุณยังเล่นอยู่ ลองเลือกภาพถัดไปอีกครั้ง
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	ส่งออกแบบง่าย
+Play.strings::SKETCH_DRAFT_SAVED	บันทึกฉบับร่างแล้ว
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	ไม่ได้รับสิทธิ์เข้าถึงรูปภาพ: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	โหลดรูปภาพนั้นไม่ได้ เก็บรูปภาพเดิมของคุณไว้แล้ว
+Play.strings::PLAY_FILL	พื้นหลัง
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	การแพร่
+Play.strings::TV_UPLOAD_NO_RESPONSE	ทีวีไม่ตอบสนอง
+Play.strings::SKETCH_BRUSH_PEN	ปากกา
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 ภาพ
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	ส่งออกวิดีโอไม่สำเร็จ
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	ตรวจพบความละเอียดโปรเจ็กเตอร์ที่ %@ จึงไม่สามารถส่งออกที่ %@ ได้
+Play.strings::PLAY_LOAD_NAME_FORMAT	โหลด “%@” หรือไม่
+Play.strings::PARAM_INFO_AUDIO_TITLE	ตอบสนองต่อเสียง
+Play.strings::PLAY_SEND_TO_FRONT	นำมาหน้าสุด
+Play.strings::TV_PLAYBACK_SENT	ส่งไปยังทีวีแล้ว
+Play.strings::PLAY_VIDEO_ROTATE	หมุน 90°
+Play.strings::PLAY_TROUBLESHOOT	แก้ไขปัญหา
+Play.strings::PLAY_BALL_DROP_IMAGE	ภาพ
+Play.strings::SKETCH_ANIMATION_STYLE	รูปแบบแอนิเมชัน
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	เมื่อใช้รูปทรงซ้อนทับเป็นมาสก์ ภาพจะแสดงเฉพาะบริเวณที่ตัดกัน
+Play.strings::PLAY_VIDEO_AUDIO	เสียง
+Play.strings::SKETCH_ANIMATIONS_BODY	สร้างแอนิเมชันทีละเฟรมแล้วฉายแบบวนซ้ำ ใช้รูปทรงเพื่อวาดด้านในหรือด้านนอกรูปร่างที่แมปไว้
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	เอฟเฟ็กต์จะถูกใช้กับภาพทั้งหมดก่อน แล้วจึงครอปเฉพาะส่วนของคุณ เอฟเฟ็กต์จึงอาจถูกตัดที่ขอบของการครอป
+Play.strings::PLAY_PROJECTOR_CONNECTED	เชื่อมต่อโปรเจ็กเตอร์แล้ว
+Play.strings::PLAY_TIMELINE	ไทม์ไลน์
+Play.strings::SKETCH_ALIGN	จัดแนว
+Play.strings::PLAY_VIDEO_PLAYBACK	การเล่น
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	ปัดลงจากมุมขวาบน
+Play.strings::TV_MANUAL_ENTER_CODE	ป้อนที่อยู่ IP
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	พร้อมเรนเดอร์ %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	ไม่พบภาพ
+Play.strings::PLAY_SCENES_TITLE	ฉาก
+Play.strings::PLAY_EXPORT_TRY_AGAIN	ลองอีกครั้งจากหน้าส่งออก
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	กำหนดภาพใหม่อัตโนมัติ
+Play.strings::About Effects	เกี่ยวกับเอฟเฟ็กต์
+Play.strings::PARAM_ASSIGNED_BADGE	กำหนดแล้ว
+Play.strings::PLAY_LIQUID_DRAW_SIM	การจำลอง
+Play.strings::PLAY_ADD_SCENE	เพิ่มฉาก
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	แปรงเรืองแสง
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f วิ
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	ค้นหาภาพ
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	เลื่อนหัวเล่นให้ห่างจากขอบช่วงมากขึ้น
+Play.strings::PLAY_TUT_SCENES_HERE	เข้าถึงฉากของคุณได้ที่นี่
+Play.strings::FX_NAME_INVERT	กลับสี
+Play.strings::PLAY_MASK_INFO_TITLE	มาสก์และส่วนตัดออก
+Play.strings::PLAY_SEND_FORWARD	เลื่อนมาข้างหน้า
+Play.strings::SKETCH_ANIMATIONS_TITLE	แอนิเมชันสเก็ตช์
+Play.strings::SKETCH_ERROR_TITLE	ข้อผิดพลาดสเก็ตช์
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ พร้อมแล้ว
+Play.strings::PLAY_BALL_DROP_SPACE	อวกาศ
+Play.strings::PLAY_INPUT_CROP_LOCATION	ตำแหน่งครอบตัดอินพุต
+Play.strings::SKETCH_BRUSH_RIBBON	ริบบิ้น
+Play.strings::TV_LAZY_LINK_BODY	เปิดแอป Lazy Lighting TV บนโปรเจ็กเตอร์หรือทีวี แล้วเลือกอุปกรณ์จากรายการด้านล่าง อุปกรณ์ทั้งสองต้องเชื่อมต่อ Wi-Fi เดียวกัน
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	พยายามจับคู่มากเกินไป รอสักครู่แล้วลองอีกครั้ง
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	เปิดอีกครั้งได้จากหน้ากล้องสเก็ตช์ โดยจะเริ่มที่ขั้นตอนจัดแนว
+Play.strings::PLAY_EXPORT_TIMELINE	ส่งออกไทม์ไลน์
+Play.strings::TV_LAZY_LINK_SUBTITLE	ดาวน์โหลดแอปบนโปรเจ็กเตอร์ที่รองรับ Android TV หรือ Google TV
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	เลื่อนถอยหลัง
+Settings.strings::SETTINGS_REMOTE_VIDEO	ใช้เป็นแหล่งวิดีโอระยะไกล
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	ล้างแคชแล้ว
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	ข้อความ
+Settings.strings::SETTINGS_GUIDE	คู่มือ
+Settings.strings::DOWNLOAD_VISUALS_ALL	ดาวน์โหลดทั้งหมด
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	ขนาดที่แสดงเป็นขนาดไฟล์วิดีโอโดยประมาณ ลูปที่ดาวน์โหลดแล้วจะใช้ได้ขณะที่แอปเปิดอยู่ แต่ iOS อาจลบออกภายหลังเมื่อพื้นที่จัดเก็บเหลือน้อย
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d วิชวล · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	หยุดดาวน์โหลดแล้ว วิชวลที่ดาวน์โหลดเสร็จพร้อมใช้งาน
+Settings.strings::SETTINGS_FAQ	คำถามที่พบบ่อย
+Settings.strings::SETTINGS_VERSION_FORMAT	เวอร์ชัน %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	สว่าง
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	ต้องดาวน์โหลด
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	ส่งความคิดเห็น
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	สมัครใช้ Lazy Lighting Pro แล้ว
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	วิดีโอเหล่านี้จะดาวน์โหลดใหม่เมื่อใช้งานครั้งถัดไป
+Settings.strings::DOWNLOAD_VISUALS	ดาวน์โหลดวิชวล
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	สมัครใช้ Lazy Lighting Pro แล้ว
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	แคชวิดีโอที่ดาวน์โหลด
+Settings.strings::SETTINGS_CONTACT_US	ติดต่อเรา
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	รอดาวน์โหลด %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	ภาษาของแอป
+Settings.strings::SETTINGS_APPEARANCE	ลักษณะที่ปรากฏ
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	ดาวน์โหลดวิชวล %d รายการไม่สำเร็จ แตะหมวดหมู่เพื่อลองอีกครั้ง
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	กำลังดาวน์โหลดวิชวล…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	ดาวน์โหลดวิชวลที่เลือกครบแล้ว
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	ดาวน์โหลดแล้ว
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	วิชวลประเภทเชดเดอร์ การวาด และความลึกมีมาให้แล้ว ดาวน์โหลดวิดีโอลูปตามหมวดหมู่หรือดาวน์โหลดทั้งหมด
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	อีเมล (ไม่บังคับ)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	กู้คืนรายการซื้อ
+Settings.strings::SETTINGS_TITLE	การตั้งค่า
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	ลูป VJ ที่ดาวน์โหลดจะถูกลบ โปรเจ็กต์ที่บันทึกไว้และวิดีโอที่นำเข้าจะไม่ได้รับผลกระทบ
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	ลบวิดีโอที่ดาวน์โหลดไว้หรือไม่?
+Settings.strings::SETTINGS_APPEARANCE_DARK	มืด
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	กำลังคำนวณ…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	อยากจ่ายรายเดือนมากกว่าไหม
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	ภาพวิชวลนี้ต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	ฟรี 7 วัน
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	ฟรี 7 วัน ไม่มีการเรียกเก็บเงินจนกว่าช่วงทดลองจะสิ้นสุด
+Subscription.strings::SPECIAL_OFFER_TITLE	ปลดล็อก Lazy Lighting Pro 30 วัน
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	ในอีก 7 วัน
+Subscription.strings::SUBSCRIPTION_FEATURE_2	ปลดล็อกวิชวลทั้งหมด
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	เริ่มฟรี 1 สัปดาห์
+Subscription.strings::SETUP_OFFER_START	เริ่มฟรี 30 วัน
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	ลบลายน้ำ
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	ต่ออายุรายปีที่ %@ ยกเลิกได้ทุกเมื่อ
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	ในอีก 5 วัน
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	ช่วงทดลองใช้ของคุณจะสิ้นสุดในอีก 2 วัน
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	ดำเนินการต่อ
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	ไม่มีลายน้ำ · โปรเจกต์ไม่จำกัด · วิชวลทั้งหมด
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	แตะเพื่อสมัครสมาชิก
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	ซื้อครั้งเดียว
+Subscription.strings::SUBSCRIPTION_YEAR	ปี
+Subscription.strings::SPECIAL_OFFER_CTA	เริ่มฟรี 30 วัน
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	หรือรับ Lazy Lighting Pro ในราคา %@ แทน ยกเลิกได้ทุกเมื่อ
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	การส่งออกวิดีโอต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	ทดลองใช้ฟรี
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	คุณจะถูกเรียกเก็บ %@ ทุกปีจนกว่าจะยกเลิก
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	เรียกเก็บรายเดือน ยกเลิกได้ทุกเมื่อ
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	สมัครเลย
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	ฟรี 7 วันแรก จากนั้น %1$@ (%2$@/เดือน)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	ฟรี 30 วัน
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	ฟรี 7 วันแรก จากนั้น %@/เดือน
+Subscription.strings::SURVEY_REVIEW_01	แอปนี้ใช้งานได้ดีมาก เอฟเฟกต์เปลี่ยนทุกพื้นผิวให้เป็นพื้นที่เล่นสนุกกับจินตนาการได้ทันที
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	ตอบสนองตามเสียง
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	ปลดล็อกการเข้าถึงเต็มรูปแบบ บันทึกโปรเจกต์ ลบลายน้ำ
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	รูปทรงอัจฉริยะต้องใช้ Pro
+Subscription.strings::SURVEY_REVIEW_02	แอปนี้สนุกและใช้งานง่ายมาก โดยเฉพาะถ้าคุณเพิ่งเริ่มทำโปรเจกเตอร์แมปปิง แนะนำมาก!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	ลบลายน้ำ บันทึกโปรเจกต์ และเข้าถึงฟีเจอร์ Pro ทั้งหมด
+Subscription.strings::SETUP_OFFER_BODY	เริ่มฟรี 30 วัน พร้อมปลดล็อกภาพวิชวลพรีเมียม เครื่องมือ Pro และสร้างสรรค์ได้ไม่จำกัดครั้ง
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	ปลดล็อกการเข้าถึงแอปเต็มรูปแบบ
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	คุ้มค่าที่สุด
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	รูปภาพโปร่งใสต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	การตอบสนองตามเสียงต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	วิชวลทั้งหมด การแมปแบบกำหนดเอง บันทึกและส่งออก ไม่มีลายน้ำ
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	เริ่มทดลองใช้ 7 วัน
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	ซื้อ
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	ปลดล็อกการเข้าถึงตลอดชีพ
+Subscription.strings::SURVEY_REVIEW_03	ฉันใช้แอปนี้ออกแบบแสงในห้องนั่งเล่นสำหรับตกแต่งช่วงเทศกาล สนุกมากและตั้งค่าง่าย ลูกๆ กับฉันเพลิดเพลินสุดๆ!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	ดูแผน
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	สมัครสมาชิก
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	บันทึกโปรเจกต์ของคุณ
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	ฟรี
+Subscription.strings::SUBSCRIPTION_FEATURE_3	สร้างแมปปิงแบบกำหนดเอง
+Subscription.strings::SPECIAL_OFFER_DECLINE	ไม่ล่ะ ขอบคุณ
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	หลังทดลองใช้ฟรี 7 วัน คุณจะถูกเรียกเก็บ %@ ทุกเดือน เว้นแต่จะยกเลิก
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	กล้องสดต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	การลบลายน้ำต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	อัปเกรดเป็น Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	พรีเซ็ตนี้เป็นฟีเจอร์ Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	ทดลองใช้ฟรี
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	เปลี่ยนทุกพื้นผิวให้เป็นโชว์
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	ทดลองใช้ในราคา %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	ลากแต่ละมุมไปวางบนลูกบาศก์ · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	เข้าถึงฟีเจอร์ Pro ทั้งหมด
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	หลังทดลองใช้ฟรี 7 วัน คุณจะถูกเรียกเก็บ %@ ทุกปี เว้นแต่จะยกเลิก
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/ปี
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	บันทึกงานแมปปิง
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	ปลดล็อก Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	ประหยัด %lld%%
+Subscription.strings::SURVEY_REVIEW_04	ถ้าคุณเป็นดีเจ หรือแค่อยากสนุกและลองเล่นกับโปรเจกเตอร์และ iPad ที่บ้าน ไม่ต้องมองหาอะไรอีกแล้ว!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/เดือน
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	เลือกรายเดือน
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	สร้างงานแมปปิง
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	ครั้งเดียว
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	ฟรี 7 วัน
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	แมปลูกบาศก์เพื่อปลดล็อกข้อเสนอพิเศษของคุณ
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	จ่ายครั้งเดียว %@ — เป็นของคุณตลอดไป
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	การมอดูเลตต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	เราจะแจ้งเตือนเมื่อช่วงทดลองใช้ใกล้สิ้นสุด
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	ประหยัด 48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	ยกเลิกได้ทุกเมื่อก่อนสิ้นสุดการทดลองใช้
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	การนำเข้ารูปภาพต้องใช้ Pro
+Subscription.strings::SURVEY_REVIEW_05	ฉันมองหาวิธีทำโปรเจกชันแมปปิงแบบง่ายๆ แต่การที่สามารถ AirPlay ไปยังโปรเจกเตอร์และทำจาก iPad ได้คือสุดยอดมาก!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	ฟรี 7 วันแรก
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	สมัคร Lazy Lighting Pro วันนี้
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	อัปโหลดวิดีโอและรูปภาพ
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	ไม่เป็นไร ขอบคุณ
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	ยกเลิกได้ทุกเมื่อ
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	เอาต์พุตโปรเจกเตอร์
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	เริ่มทดลองใช้ฟรี
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	ปลดล็อก Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	วิชวลในตัว
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	ฟรี 7 วันแรก จากนั้น %@ ยกเลิกได้ทุกเมื่อ
+Subscription.strings::SUBSCRIPTION_FEATURE_1	ลบลายน้ำ
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	ฉันชอบที่ใช้โปรเจกเตอร์พกพาและ iPad เพื่อสร้างเอฟเฟกต์เจ๋งๆ ได้ทุกที่!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	รายสัปดาห์
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	ยกเลิกได้ทุกเมื่อจากการตั้งค่า App Store
+Subscription.strings::SUBSCRIPTION_GO_PRO	อัปเป็น Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/เดือน
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	รายปี
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	อินพุตวิดีโอสดต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	พื้นหลังงานแมปปิงต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	ฟีเจอร์ Pro ที่เลือกมาเพื่อคุณ
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	รูปทรงจากภาพต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	เอฟเฟกต์นี้ต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	บันทึกและโหลดโปรเจ็กต์ด้วย Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	คุณจะถูกเรียกเก็บ %@ ทุกเดือนจนกว่าจะยกเลิก
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	คุณจะถูกเรียกเก็บเงิน ยกเลิกได้ทุกเมื่อก่อนถึงวันดังกล่าว
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	แมปแล้ว!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	บันทึกและส่งออก
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	เลือกแผนของคุณ
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	ส่งออกโปรเจกต์
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	อินพุตวิดีโอสด
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	โปรเจกต์ไม่จำกัดต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	การนำเข้าวิดีโอต้องใช้ Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	เริ่มทดลองใช้ฟรี
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	ใช้เทมเพลตนี้พร้อมสิทธิ์เข้าถึงแอปเต็มรูปแบบ
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	ดูแผนทั้งหมด
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	ต่ออายุรายเดือนที่ %@ ยกเลิกได้ทุกเมื่อ
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	ตลอดชีพ
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	จากนั้น %@ ต่อเดือน ยกเลิกได้ทุกเมื่อ
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	เราจะแจ้งเตือนคุณ 2 วันก่อนช่วงทดลองสิ้นสุด
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	เริ่มฟรี 1 สัปดาห์
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	ข้อเสนอครั้งเดียวเท่านั้น
+Subscription.strings::SUBSCRIPTION_LETS_GO	เริ่มเลย
+Subscription.strings::SETUP_OFFER_SKIP	ข้ามข้อเสนอนี้
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	ลบลายน้ำ
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	รายเดือน
+Subscription.strings::SUBSCRIPTION_MONTH	เดือน
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	เรียกเก็บรายปี เพียง %@/เดือน
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	วันนี้
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	เปลี่ยนทุกพื้นผิวให้เป็นผืนผ้าใบสร้างสรรค์
+Survey.strings::SURVEY_CONTENT_TUTORIALS	บทสอน
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	ระดับกลาง
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	ตอนนี้กำลังแสดงอยู่บนโปรเจกเตอร์ของคุณ
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	เคยลองมาบ้าง รู้แค่พื้นฐาน
+Survey.strings::SURVEY_TARGET_HOUSE	ด้านนอกบ้านของฉัน
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	คุณเริ่มสร้างสรรค์ได้ทันที
+Survey.strings::SURVEY_WISH_LOOKING	แค่ดูไปเรื่อยๆ
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	เพิ่มโปรเจกเตอร์เมื่อคุณพร้อม
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	ส่งออกวิดีโอ
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	พื้นหลังแมปปิง
+Survey.strings::SURVEY_BEFORE_LABEL	ก่อน
+Survey.strings::SURVEY_TIME_TITLE	คนส่วนใหญ่สร้างงานแมปปิงแรกได้ในเวลาไม่ถึง 3 นาที
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	แค่อยากลองดู
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	โปรเจกต์สำเร็จรูป
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	ร่วมเป็นหนึ่งในผู้ใช้ Lazy Lighting กว่า %@ คน
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	บันทึกโปรเจกต์ได้มากเท่าที่ต้องการ
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	คุณข้ามขั้นตอนนี้ได้
+Survey.strings::SURVEY_WISH_MUSIC	วิชวลที่ซิงก์ตามเพลง
+Survey.strings::SURVEY_TASTE_NEON	แสงนีออน
+Survey.strings::SURVEY_FAVORITES_TITLE	เลือกงานแมปปิงที่คุณชอบ
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	ฉายภาพสดจากกล้อง
+Survey.strings::SURVEY_TASTE_OPTICAL	ภาพลวงตาขาวดำ
+Survey.strings::SURVEY_WISH_PROJECTS	หลายโปรเจกต์
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	นี่เป็นครั้งแรกที่ฉันลองโปรเจกชันแมปปิง
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	สิ่งของในบ้าน
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	ยังไม่แน่ใจ
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	บันทึกโชว์ของคุณเป็นวิดีโอเพื่อแชร์
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	พื้นที่กลางแจ้ง
+Survey.strings::SURVEY_GENDER_MALE	ชาย
+Survey.strings::SURVEY_WISH_NO_WATERMARK	ไม่มีลายน้ำ
+Survey.strings::SURVEY_USE_CASE_HOME	ตกแต่งบ้านและเทศกาล
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	รหัสแนะนำ
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	ใช่ เห็นแล้ว
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	เริ่มจากดีไซน์สำหรับบ้าน ของขวัญ และอื่นๆ
+Survey.strings::SURVEY_PROJECTOR_TITLE	คุณมีโปรเจกเตอร์ไหม
+Survey.strings::SURVEY_TIME_BODY	ไม่ต้องมีประสบการณ์มาก่อน
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	ไม่เห็นบนโปรเจกเตอร์ใช่ไหม
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	เชี่ยวชาญ
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	วิชวลแอนิเมชันและวิดีโอวนซ้ำทั้งหมด
+Survey.strings::SURVEY_WISH_HOLIDAY	วิชวลธีมเทศกาล
+Survey.strings::SURVEY_PICKS_BODY	เครื่องมือ Pro ที่เหมาะกับวิธีใช้ Lazy Lighting ของคุณ
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	ไม่มีก็ไม่เป็นไร คุณเริ่มบน iPad ได้เลย
+Survey.strings::SURVEY_PHONE_POINT_TV	แสดงบนทีวีด้วย AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	ไม่เป็นไร! เราตั้งค่าทีหลังได้
+Survey.strings::SURVEY_TARGET_WALL	ผนังหรือห้อง
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	ลากมุมของรูปทรงให้พอดีกับวัตถุใดก็ได้
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	กล้องสด
+Survey.strings::SURVEY_CORNER_CANT_SEE	ไม่เห็นบนโปรเจกเตอร์
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	ดูที่อุปกรณ์ของคุณเพื่อดำเนินการต่อ
+Survey.strings::SURVEY_CONTENT_COMMUNITY	ชุมชน
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	คุณสนใจเนื้อหาแบบไหน?
+Survey.strings::SURVEY_REFERRAL_TITLE	คุณรู้จักเราจากที่ไหน?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	ไม่มีประสบการณ์
+Survey.strings::SURVEY_REFERRAL_OTHER	อื่นๆ
+Survey.strings::SURVEY_PICKS_TITLE	คัดมาเพื่อคุณ
+Survey.strings::SURVEY_WISHES_TITLE	เยี่ยมเลย!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	เพิ่มแสงเรือง สี และการเคลื่อนไหวบนวิชวลใดก็ได้
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	เพื่อนหรือครอบครัว
+Survey.strings::SURVEY_PICKS_BASED_ON	สำหรับ:
+Survey.strings::SURVEY_GENDER_TITLE	เพศของคุณคืออะไร?
+Survey.strings::SURVEY_TARGET_OBJECT	วัตถุ เช่น กล่องหรือรูปปั้น
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	ไม่มีลายน้ำ
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	มือใหม่
+Survey.strings::SURVEY_TASTE_ORGANIC	นุ่มนวลและเป็นธรรมชาติ
+Survey.strings::SURVEY_PHONE_BODY	ทุกอย่างใช้งานบนหน้าจอนี้ได้ก่อน
+Survey.strings::SURVEY_CONTENT_GEAR	คำแนะนำอุปกรณ์
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	เชื่อมต่อโปรเจกเตอร์เมื่อคุณพร้อม
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	เราจะช่วยคุณเชื่อมต่อภายในหนึ่งนาที
+Survey.strings::SURVEY_CORNER_DONE	เยี่ยมเลย! นี่แหละโปรเจกชันแมปปิง
+Survey.strings::SURVEY_TASTE_PATTERN	รูปทรงหลากสี
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	ไม่มีปัญหา!
+Survey.strings::SURVEY_ANALYZING_TITLE	กำลังปรับประสบการณ์ให้เหมาะกับคุณ
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	ใช่ แม้แต่เครื่องที่เก็บไว้หลังตู้ก็ได้
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	โปรเจกต์ไม่จำกัด
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	ส่ง
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	หญิง
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	วิชวลเต้นเป็นจังหวะและเคลื่อนไหวตามเพลงของคุณ
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	ควบคุมด้วย MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	ตอบสนองตามเสียง
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	เปลี่ยนทุกพื้นที่ให้เป็นโชว์แสงสีด้วย Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	คุณอายุเท่าไร?
+Survey.strings::SURVEY_CORNER_BODY	ดูที่โปรเจกเตอร์ขณะที่ลาก
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	ดูตัวอย่างวิชวลทั้งหมดและสร้างงานแมปปิงได้ครบถ้วนด้วยโทรศัพท์เครื่องเดียว
+Survey.strings::SURVEY_FEATURES_TITLE	เปลี่ยนทุกอย่างให้เป็นการแสดงแสงสี
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	คะแนน %@ บน App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	ไลฟ์บนโซเชียลมีเดีย
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	ฉันทำโปรเจกชันแมปปิงในระดับมืออาชีพแล้ว
+Survey.strings::SURVEY_PROJECTOR_NO	ยังไม่มี
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	ช่วยให้เราพัฒนาฟีเจอร์สำหรับการอัปเดตครั้งต่อไป
+Survey.strings::SURVEY_USE_CASE_PARTY	ฉันกำลังจะจัดปาร์ตี้
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	คุณวางแผนจะฉายภาพบนอะไร?
+Survey.strings::SURVEY_VISUALS_BODY	มีให้เลือกสำหรับทุกผนัง ทุกวัตถุ และทุกฤดูกาล
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	คุณมีประสบการณ์โปรเจกชันแมปปิงมากแค่ไหน?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	ดูตัวอย่างวิชวลทั้งหมดและสร้างงานแมปปิงได้ครบถ้วนด้วย iPad เครื่องเดียว
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	เติมด้วยภาพเคลื่อนไหว วิดีโอ หรือรูปภาพของคุณเอง
+Survey.strings::SURVEY_TASTE_PICK_TITLE	คุณชอบภาพไหนมากที่สุด?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	การแสดงดนตรี VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	รูปทรงอัจฉริยะ
+Survey.strings::SURVEY_AGE_UNDER_18	ต่ำกว่า 18 ปี
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	กำลังวิเคราะห์คำตอบของคุณ
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	ไม่ ไม่เห็นเลย
+Survey.strings::SURVEY_TARGET_TITLE	คุณอยากฉายแสงบนอะไรเป็นอย่างแรก?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	เริ่มสร้างสรรค์บนโทรศัพท์ของคุณตอนนี้
+Survey.strings::SURVEY_VISUALS_TITLE	เลือกจากภาพกว่า 100 แบบ หรือสร้างเอง
+Survey.strings::SURVEY_PHONE_TITLE	ยังไม่มีโปรเจกเตอร์? เริ่มบนโทรศัพท์ได้เลย
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting ฉายแสงลงบนวัตถุจริง ตั้งแต่กล่องของขวัญไปจนถึงทั้งบ้านของคุณ
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	เริ่มสร้างสรรค์ได้เลย แล้วค่อยเชื่อมต่อโปรเจกเตอร์ทีหลัง
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	เคยทำโปรเจ็กต์จริงแล้ว แต่ยังเรียนรู้อยู่
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	ใช้โปรเจกเตอร์รุ่นไหนก็ได้
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	กำลังจับคู่ภาพกับพื้นที่ของคุณ
+Survey.strings::SURVEY_GENDER_OTHER	อื่นๆ
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	ออกแบบและดูตัวอย่างการแมปปิงได้ที่นี่เลย
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	ใส่รหัสแนะนำ\n(ไม่บังคับ)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	เอฟเฟ็กต์ทั้งหมด
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	คุณเห็นโลโก้ Lazy Lighting บนโปรเจกเตอร์ไหม
+Survey.strings::SURVEY_WISHES_BODY	คุณอยากใช้ฟีเจอร์แบบไหนบ้าง
+Survey.strings::SURVEY_CORNER_TITLE	ลากมุมให้เต็มภาพจากโปรเจกเตอร์
+Survey.strings::SURVEY_AFTER_LABEL	หลัง
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	ใช้รูปภาพและวิดีโอของฉันเอง
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	ภาพบนโปรเจกเตอร์สะอาดตา
+Survey.strings::SURVEY_FAVORITES_BODY	ข้อมูลนี้จะช่วยให้เราปรับประสบการณ์ให้เหมาะกับคุณ
+Survey.strings::SURVEY_PICKS_MIDI_BODY	เล่นโชว์สดจากคอนโทรลเลอร์ MIDI
+Survey.strings::SURVEY_PROJECTOR_YES	มี
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	ให้เคลื่อนไหวตามจังหวะเพลงของคุณ
+Survey.strings::SURVEY_CONTENT_TEMPLATES	เทมเพลตสำเร็จรูป
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	วิชวลทั้งหมด
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	กำลังเลือกไอเดียสำหรับคุณ
+Survey.strings::SURVEY_PROJECTOR_BODY	ไม่มีก็ไม่เป็นไร คุณเริ่มบนโทรศัพท์ได้เลย
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	วางแผนการแมปปิงบนรูปถ่ายพื้นที่ของคุณ
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	งานติดตั้งระดับมืออาชีพ
+Survey.strings::SURVEY_USE_CASE_SHOWS	โชว์ อีเวนต์ และงานจัดแสดง
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	ถ่ายรูปแล้วตัดวัตถุของคุณออกมาเป็นรูปทรง
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	ตัวสร้าง
+UI.strings::General	ทั่วไป
+UI.strings::Static	ภาพนิ่ง
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	เส้นแรเงาไขว้
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	กำลังค้นหาวัตถุ…
+UI.strings::Listening for MIDI	กำลังรอ MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	โมเสกแตก
+UI.strings::Fill Color	สีเติม
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	กระจกปริซึม
+UI.strings::Color Drift	การเปลี่ยนสี
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	แสงสแกนสเปกตรัมส่องเส้นชั้นความลึกให้คมชัด
+UI.strings::Settings	การตั้งค่า
+UI.strings::Smooth Squiggle Contours	เส้นคดเคี้ยวนุ่มนวล
+UI.strings::Neon Grid	ตารางนีออน
+UI.strings::Time to fall back to zero.	เวลาที่ใช้ลดกลับลงเป็นศูนย์
+UI.strings::Reveal	เผยภาพ
+UI.strings::Abstract Crystal Soup	ซุปผลึกนามธรรม
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	เลือกเชดเดอร์
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	คุณเปลี่ยนได้ภายหลัง
+UI.strings::Plays the whole shape on every trigger, however short the hit.	เล่นรูปทรงจนจบทุกครั้งที่ทริกเกอร์ ไม่ว่าจังหวะจะสั้นแค่ไหน
+UI.strings::Done	เสร็จ
+UI.strings::Accent Color	สีเน้น
+UI.strings::Abstract Liquid Wire	ลวดเหลวนามธรรม
+UI.strings::Fill	การเติม
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	ลบ
+UI.strings::Adjust bands until the meter follows the music	ปรับย่านจนมิเตอร์ตามเพลง
+UI.strings::Next	ถัดไป
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	พัลส์ชั้นกระจก
+UI.strings::Timing	จังหวะเวลา
+UI.strings::Audio reactive	ตอบสนองต่อเสียง
+UI.strings::UI_UNDO	เลิกทำ
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	การกวาดโทน
+UI.strings::Border and Pin Color	สีขอบและหมุด
+UI.strings::Corner	มุม
+UI.strings::Soft Blob	ก้อนนุ่ม
+UI.strings::Gift Ribbon	ริบบิ้นของขวัญ
+UI.strings::Line Drop	เส้นร่วงหล่น
+UI.strings::DEPTH_CUTOUT_TITLE	ตรวจสอบภาพที่ตัดแล้ว
+UI.strings::Pom Bow	โบว์ปอมปอม
+UI.strings::Sketch	สเก็ตช์
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	สายฟ้าแตกแขนงแลบแปลบปลาบไปตามเส้นขอบ
+UI.strings::DEPTH_FINISHING	กำลังเตรียมรูปทรงของคุณ…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	เล่นรูปทรงบนพารามิเตอร์นี้ทุกครั้งที่ถูกทริกเกอร์ — จากจังหวะในเพลงหรือโน้ต MIDI
+UI.strings::Draw frame-by-frame animations for your projection.	วาดแอนิเมชันทีละเฟรมสำหรับการฉายของคุณ
+UI.strings::Center	กลาง
+UI.strings::Signal Square Tunnel	อุโมงค์สัญญาณสี่เหลี่ยม
+UI.strings::Fader (pitch bend)	เฟเดอร์ (พิตช์เบนด์)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	กระแสเรืองแสงไหลไปตามความลาดของพื้นผิวความลึก
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	ลำแสงหมุนเผยวงแหวนระยะและคลื่นสะท้อนที่ก่อตัวตามความลึก
+UI.strings::Play music in the room	เปิดเพลงในห้อง
+UI.strings::Gift Bow	โบว์ของขวัญ
+UI.strings::Adjustment	การปรับค่า
+UI.strings::Last Control	ตัวควบคุมล่าสุด
+UI.strings::Looking for 4 tags	กำลังหามาร์กเกอร์ 4 จุด
+UI.strings::Show visuals in mapping	แสดงภาพขณะทำแมปปิง
+UI.strings::Autosave and Return Home	บันทึกอัตโนมัติและกลับหน้าหลัก
+UI.strings::Telephoto	กล้องเทเลโฟโต้
+UI.strings::BuiltInUltraWideCamera	กล้องอัลตร้าไวด์
+UI.strings::Prismatic Reef	แนวปะการังปริซึม
+UI.strings::Hand Control	ควบคุมด้วยมือ
+UI.strings::Assign to Buttons	กำหนดให้ปุ่ม
+UI.strings::Amoeba Walk	อะมีบาเคลื่อนไหว
+UI.strings::Gain	เกน
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	ยังไม่มีภาพ
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	กระจกสี
+UI.strings::DEPTH_RETAKE	ถ่ายภาพใหม่
+UI.strings::Wired MIDI	MIDI แบบมีสาย
+UI.strings::4 tags locked	ล็อกมาร์กเกอร์ 4 จุดแล้ว
+UI.strings::Save Draft	บันทึกฉบับร่าง
+UI.strings::Color Spread	การกระจายสี
+UI.strings::Terms of Use	ข้อกำหนดการใช้งาน
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	การสแกนสวนทางกันปะทะกันบนเส้นชั้นความลึก
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	กลุ่มดาว
+UI.strings::Primary Color	สีหลัก
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	ฝนดิจิทัล
+UI.strings::Eyes	ดวงตา
+UI.strings::Grid Sections	จำนวนช่องตาราง
+UI.strings::Blob Jello	ก้อนเยลลี่
+UI.strings::Pixel Kaleido Burst	ระเบิดคาไลโดพิกเซล
+UI.strings::Preparing camera	กำลังเตรียมกล้อง
+UI.strings::Remove	นำออก
+UI.strings::This resets the colors and pattern on this page to their defaults.	สีและลวดลายในหน้านี้จะกลับเป็นค่าเริ่มต้น
+UI.strings::Unassigned	ยังไม่กำหนด
+UI.strings::Camera	กล้อง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	พัลส์คลื่นสะท้อน
+UI.strings::UI_REDO	ทำซ้ำ
+UI.strings::Neon Ember	ถ่านคุนีออน
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	ให้ไฟตามเสียงสด ไมค์ ไลน์อิน หรือเอาต์พุตระบบ
+UI.strings::Full	ความละเอียดเต็ม
+UI.strings::Restore to Defaults	คืนค่าเริ่มต้น
+UI.strings::Simplex	ซิมเพล็กซ์
+UI.strings::Edit	แก้ไข
+UI.strings::0.5x Ultra Wide	อัลตร้าไวด์ 0.5×
+UI.strings::PHOTO_SHAPE_UNDO	เลิกทำ
+UI.strings::Color	สี
+UI.strings::Skip	ข้าม
+UI.strings::1x Wide	ไวด์ 1×
+UI.strings::Oil Swirl	วังวนน้ำมัน
+UI.strings::Configure Audio	กำหนดค่าเสียง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	พัลส์ลายสานพารัลแลกซ์
+UI.strings::Pick an input source. You can change this any time in Settings.	เลือกแหล่งอินพุต คุณเปลี่ยนได้ทุกเมื่อในการตั้งค่า
+UI.strings::Adjust Bass, Mid, and Treble bands	ปรับย่านเสียงทุ้ม กลาง และแหลม
+UI.strings::Unused	ไม่ได้ใช้งาน
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	ระลอกคลื่นแผ่ออกจากทุกเส้นขอบและหักเหสีเหมือนน้ำ
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	แตะวัตถุเพื่อเก็บไว้หรือนำออก
+UI.strings::Bubbles	ฟอง
+UI.strings::Connections	การเชื่อมต่อ
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	ป้ายนีออน
+UI.strings::Please try again.	โปรดลองอีกครั้ง
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	ใช้ได้กับรูปทรงเส้นจากภาพถ่ายเท่านั้น
+UI.strings::Style	สไตล์
+UI.strings::Device	อุปกรณ์
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	ตามจังหวะ: ค้างไว้ขณะเสียงยังอยู่เหนือเส้น แล้วจึงลดลง
+UI.strings::Pad or key	แพดหรือคีย์
+UI.strings::Receive wireless video from another device.	รับวิดีโอไร้สายจากอุปกรณ์อื่น
+UI.strings::Add Background Image	เพิ่มภาพพื้นหลัง
+UI.strings::No controllable input selected	ยังไม่ได้เลือกอินพุตที่ควบคุมได้
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	สายรุ้ง
+UI.strings::Enable Mask Mode	เปิดโหมดมาสก์
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	เส้นความลึกขาดวิ่นที่เปลี่ยนสีได้คืบคลานไปทั่วรูปทรง
+UI.strings::Grid Line Color	สีเส้นตาราง
+UI.strings::Shape	รูปทรง
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	ขนาดแปรง
+UI.strings::Front Camera	กล้องหน้า
+UI.strings::How will you drive the show?	คุณจะขับเคลื่อนโชว์อย่างไร
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	เลือกแหล่งเสียงสำหรับวิเคราะห์เอฟเฟกต์ตอบสนองเสียงสด
+UI.strings::Neon	นีออน
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	เส้นความลึกสีรุ้งเคลื่อนที่และเต้นเป็นจังหวะไปพร้อมกัน
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	โลหะตีขึ้นรูปโทนอุ่นใต้แสงที่ค่อย ๆ เคลื่อนผ่าน
+UI.strings::PHOTO_DEPTH_LOADING	กำลังโหลดภาพถ่าย…
+UI.strings::Switch Scene (Backward)	สลับฉาก (ย้อนกลับ)
+UI.strings::Connected: %@	เชื่อมต่อแล้ว: %@
+UI.strings::Abstract Ink Vortex	วังวนหมึกนามธรรม
+UI.strings::UI_IMPORT_FROM_PHOTOS	นำเข้าจากรูปภาพ
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	กระจกสีรุ้งหักเหแสงพร้อมไฮไลต์ที่เคลื่อนไหวบนพื้นผิว
+UI.strings::Recommended	แนะนำ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	แสงที่เคลื่อนไหวเผยความสูงผ่านไฮไลต์และเงาที่ทอดลง
+UI.strings::Filled	ทึบ
+UI.strings::Text	ข้อความ
+UI.strings::Live VJ	VJ สด
+UI.strings::Overlay Accent	เน้นสีส่วนซ้อนทับ
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	แผ่นกระจกสีอัญมณีเรืองแสงโค้งไปตามความลึกของวัตถุ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	เส้นแบ่งสีกวาดผ่านความลึกซ้ำ ๆ ในทิศทางเดียว
+UI.strings::Shader	เชดเดอร์
+UI.strings::Adjust	ปรับ
+UI.strings::Controls the local mapping editor shape design.	ควบคุมดีไซน์รูปทรงในตัวแก้ไขแมปปิงบนอุปกรณ์
+UI.strings::DEPTH_CROP_GUIDE	ลากมุมเพื่อปรับขนาด หรือลากด้านในเพื่อย้าย “สี่เหลี่ยมผืนผ้า” จะคงขอบให้ตรง ส่วน “อิสระ” จะย้ายแต่ละมุมได้แยกกัน
+UI.strings::Pie Shape	ส่วนของวงกลม
+UI.strings::Allow camera access in Settings to use hand and face tracking.	อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อใช้การติดตามมือและใบหน้า
+UI.strings::Timeline	ไทม์ไลน์
+UI.strings::Squiggle Contours	เส้นคดเคี้ยว
+UI.strings::Interference	ลายแทรกสอด
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	เหลี่ยมคริสตัล
+UI.strings::DEPTH_DETECTION_SUBTITLE	เปลี่ยนภาพถ่ายเป็นรูปทรงพร้อมเอฟเฟ็กต์ตามความลึก
+UI.strings::Monthly	รายเดือน
+UI.strings::No HomeKit light bulbs found.	ไม่พบหลอดไฟ HomeKit
+UI.strings::External	ภายนอก
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	สายฟ้าแตกกิ่งไล่ตามความนูนพร้อมแสงตกค้างนุ่มนวล
+UI.strings::Sine Warp Thing	บิดรูปคลื่นไซน์
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	หมอกพลาสมานามธรรม
+UI.strings::Any	ทุกโน้ต
+UI.strings::Brush Cycle	วนสีแปรง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	พัลส์กลุ่มจุด
+UI.strings::Vhs Tape Contour	ลายเส้นเทป VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	การกวาดย้อนกลับอันเย็นเยียบเผยขั้นความลึกที่ละเอียด
+UI.strings::Abstract Pulse Veins	เส้นเลือดเต้นนามธรรม
+UI.strings::Listening for Note	กำลังรอโน้ต
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	พัลส์รอยแยกวนซ้ำ
+UI.strings::No device connected	ไม่มีอุปกรณ์เชื่อมต่อ
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	ตามคีย์: ค้างไว้ขณะกดอยู่ และลดลงเมื่อปล่อย
+UI.strings::Recent	ล่าสุด
+UI.strings::Get notified	รับการแจ้งเตือน
+UI.strings::Play All Visuals	เล่นวิชวลทั้งหมด
+UI.strings::Play Once	เล่นครั้งเดียว
+UI.strings::Restore Purchases	กู้คืนการซื้อ
+UI.strings::Synthwave Chrome Road	ถนนโครมซินธ์เวฟ
+UI.strings::Delete	ลบ
+UI.strings::Tags locked. Capturing...	ล็อกมาร์กเกอร์แล้ว กำลังถ่าย…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	ภาพแตกออกเป็นชิ้นกระจกสีที่ลอยเลื่อน
+UI.strings::PULSE_VISUALS	พัลส์
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	ถ่ายหรือเลือกภาพถ่าย เราจะลบพื้นหลังและคำนวณความลึกบนอุปกรณ์ของคุณ
+UI.strings::Audio Sync settings are project-wide on all visuals.	การตั้งค่าซิงก์เสียงใช้กับวิชวลทั้งหมดในโปรเจกต์
+UI.strings::Bend	เบนด์
+UI.strings::Kaleido2	คาไลโดสโคป 2
+UI.strings::Chrome Weave	ลายสานโครม
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	เปลวไฟตามขอบ
+UI.strings::Psychedelic Velvet Star	ดาวกำมะหยี่ไซเคเดลิก
+UI.strings::DEPTH_CROP_RESET	รีเซ็ตการครอบตัด
+UI.strings::Get Started	เริ่มใช้งาน
+UI.strings::Sky	ฟ้า
+UI.strings::Bend ch %d	เบนด์ ช่อง %d
+UI.strings::Would you like push notifications?	ต้องการรับการแจ้งเตือนไหม
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	พัลส์กระแสตามลาด
+UI.strings::Mapping Design	ดีไซน์แมปปิง
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	ถามคำถามหรือบอกเราได้ว่าจะปรับปรุง Lazy Lighting อย่างไร
+UI.strings::Open Audio MIDI Setup on your Mac	เปิด Audio MIDI Setup บน Mac
+UI.strings::DEPTH_REVIEW_GUIDE	ส่วนที่สว่างกว่าคือส่วนที่ใกล้กว่า “ถัดไป” จะเพิ่มรูปทรงนี้ที่ตำแหน่งเดียวกับในภาพถ่าย จากนั้นย้ายและบิดรูปทรงเพื่อจัดแนว
+UI.strings::Smart Bulb	หลอดไฟอัจฉริยะ
+UI.strings::Template Image Opacity	ความทึบของภาพเทมเพลต
+UI.strings::Draw	วาด
+UI.strings::Bank Controls	ตัวควบคุมแบงก์
+UI.strings::Ambient Glow	เรืองแสงสร้างบรรยากาศ
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	เส้นชั้นที่ลากจากแสงและเงาเลื่อนไหลไปทั่วภาพ
+UI.strings::BuiltInTrueDepthCamera	กล้อง TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	ใช้กล้องในตัวหรือเพิ่มสัญญาณภายนอก
+UI.strings::Laser Lattice	ตาข่ายเลเซอร์
+UI.strings::Brush Speed	ความเร็วสีแปรง
+UI.strings::Face Tracking adds eye circle controls here.	การติดตามใบหน้าจะเพิ่มตัวควบคุมวงกลมรอบดวงตาที่นี่
+UI.strings::Onion Skin Frames	จำนวนเฟรมอ้างอิง
+UI.strings::Large-scale mapping	แมปปิงขนาดใหญ่
+UI.strings::Accent	สีเน้น
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	สีมุกนุ่มนวลระยิบระยับไปตามส่วนโค้งของพื้นผิว
+UI.strings::PHOTO_LINES_SUBTITLE	เปลี่ยนภาพวาดหรือภาพถ่ายให้เป็นรูปทรงที่มีภาพเคลื่อนไหวตามเส้นของมัน
+UI.strings::Clear	ล้าง
+UI.strings::Window	หน้าต่าง
+UI.strings::Free	ไม่ซิงค์
+UI.strings::DEPTH_USE_PHOTO	ใช้ภาพถ่ายนี้
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	บนอุปกรณ์หลัก ให้เลือก “อินพุตวิดีโอสด” แล้วเลือก “ค้นหาวิดีโอระยะไกล”
+UI.strings::Ready	พร้อม
+UI.strings::BEST SIGNAL	สัญญาณดีที่สุด
+UI.strings::Privacy Policy	นโยบายความเป็นส่วนตัว
+UI.strings::Psychedelic	ไซเคเดลิก
+UI.strings::Saved	บันทึกแล้ว
+UI.strings::Not assigned	ยังไม่ได้กำหนด
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	แผ่นความลึกขยับเหมือนหายใจและสว่างขึ้นต่อกันเป็นทอด ๆ
+UI.strings::Info	ข้อมูล
+UI.strings::Stop Cast	หยุดแคสต์
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	เส้นความลึกแบบเกลียวหมุนไปทั่วพื้นผิว
+UI.strings::Sketch Animation	แอนิเมชันสเก็ตช์
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	ดาวหางแห่งแสงพุ่งไปตามทุกเส้นในภาพถ่าย
+UI.strings::Speed	ความเร็ว
+UI.strings::Special Offer	ข้อเสนอพิเศษ
+UI.strings::React to your mapped shapes	ตอบสนองต่อรูปทรงที่แมปไว้
+UI.strings::Fade	การจาง
+UI.strings::Looking for body	กำลังหาร่างกาย
+UI.strings::Neon Ribbons	ริบบิ้นนีออน
+UI.strings::No saved sketches yet.	ยังไม่มีสเก็ตช์ที่บันทึกไว้
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	ระบายเพื่อลบบางส่วนหรือเพิ่มกลับเข้าไป ใช้สองนิ้วเพื่อเลื่อนและซูม
+UI.strings::UI_ERROR_MESSAGE_FORMAT	ข้อผิดพลาด: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	คลื่นกำมะหยี่
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	วงแหวนความลึกเรืองแสงลอยและกะพริบเหมือนถ่านร้อน
+UI.strings::Density	ความหนาแน่น
+UI.strings::Your project will be auto-saved.	โปรเจกต์จะบันทึกโดยอัตโนมัติ
+UI.strings::Psychedelic Candy Warp	ลูกกวาดบิดเบี้ยวไซเคเดลิก
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	ดาวน์โหลดโมเดลความลึกไม่ได้ ตรวจสอบการเชื่อมต่อแล้วแตะ “ลองอีกครั้ง”
+UI.strings::Warp	บิดเบือน
+UI.strings::Triangle	คลื่นสามเหลี่ยม
+UI.strings::White	ขาว
+UI.strings::Auto	อัตโนมัติ
+UI.strings::Switch Scene (Forward)	สลับฉาก (ไปข้างหน้า)
+UI.strings::Shaders	เชดเดอร์
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	เซลล์เรืองแสงที่เต้นเป็นจังหวะลอยไปตามพื้นผิวในภาพถ่าย
+UI.strings::External Watermark	ลายน้ำภายนอก
+UI.strings::App animations can cause visuals to lag or drop frames.	แอนิเมชันของแอปอาจทำให้วิชวลล่าช้าหรือเฟรมตก
+UI.strings::Border Color	สีขอบ
+UI.strings::PHOTO_LINES_FEWER	เส้นน้อยลง
+UI.strings::Your current session will close.	เซสชันปัจจุบันจะปิดลง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	แนวความร้อนทิ้งชั้นที่เรืองแสงไว้เบื้องหลัง
+UI.strings::Camera access is needed	ต้องอนุญาตให้เข้าถึงกล้อง
+UI.strings::Microphone	ไมโครโฟน
+UI.strings::PHOTO_DEPTH_FAILED	ประมวลผลภาพนี้ไม่ได้ ลองอีกครั้ง หรือย้อนกลับไปเลือกภาพถ่ายอื่น
+UI.strings::PHOTO_DEPTH_CLOSE	ปิด
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	แสงใต้ทะเล
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	ไม่พบวัตถุหลักด้านหน้า ย้อนกลับไปแล้วลองใช้ภาพถ่ายที่วัตถุแยกจากพื้นหลังได้ชัดเจนกว่านี้
+UI.strings::Line-in or System Output	ไลน์อินหรือเอาต์พุตระบบ
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	ดับเบิลคลิก Network ใน MIDI Studio
+UI.strings::Reset	รีเซ็ต
+UI.strings::Oscillo Ring	วงแหวนสั่น
+UI.strings::Synthwave Glow Rain	ฝนเรืองแสงซินธ์เวฟ
+UI.strings::UI_SAVE	บันทึก
+UI.strings::Amoeba Smooth	อะมีบานุ่มนวล
+UI.strings::Ring	วงแหวน
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	ภาพถูกสร้างใหม่จากจุดแบบการ์ตูนที่ลอยเลื่อน
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	เปิดการแจ้งเตือนเพื่อรับข่าวฟีเจอร์ใหม่และการเตือนที่มีประโยชน์
+UI.strings::UI_OPEN	เปิด
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	พัลส์น้ำแข็ง (ต้นฉบับ)
+UI.strings::Sine	คลื่นไซน์
+UI.strings::Mint	มิ้นต์
+UI.strings::PHOTO_LINES_TRACING	กำลังหาเส้น…
+UI.strings::Choose Parameter	เลือกพารามิเตอร์
+UI.strings::DEPTH_CROP_FREE	อิสระ
+UI.strings::Disable app animations	ปิดแอนิเมชันของแอป
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	ปรับการแสดงค่าสดและเครื่องหมายติดตามบนภาพกล้อง
+UI.strings::Previous Sketches	สเก็ตช์ก่อนหน้า
+UI.strings::UI_CAMERA	กล้อง
+UI.strings::Pixel Acid Checker	ตารางหมากรุกพิกเซลสีจัด
+UI.strings::Enable audio reactive	เปิดการตอบสนองต่อเสียง
+UI.strings::Liquid	ของเหลว
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	ตอบสนองต่อรูปทรง
+UI.strings::Square Sequence Tiles	กระเบื้องสี่เหลี่ยมเรียงลำดับ
+UI.strings::Output	เอาต์พุต
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	ริบบิ้นพลาสมา
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	แตะเรียนรู้ แล้วกดปุ่มบนคอนโทรลเลอร์ของคุณ ระบบจะบันทึกไว้ในอุปกรณ์นี้สำหรับทุกโปรเจกต์
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	เลือกการตั้งค่าที่ตรงกับคอนโทรลเลอร์ คอมพิวเตอร์ หรือฮาร์ดแวร์ของคุณ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	คลื่นสะท้อนที่ค่อย ๆ จางชุดละสามลูกเคลื่อนผ่านทุกชั้นความลึก
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	แสงเฉียง
+UI.strings::Redo	ทำซ้ำ
+UI.strings::Bass	เบส
+UI.strings::Keep Editing	แก้ไขต่อ
+UI.strings::Show Visual	แสดงภาพ
+UI.strings::Checkerboard Sections	จำนวนช่องลายหมากรุก
+UI.strings::AUD	เสียง
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	อนุญาตไมโครโฟนแล้วใช้เสียงในห้องควบคุมวิชวล
+UI.strings::Connect the controller with USB or an adapter	เชื่อมต่อคอนโทรลเลอร์ด้วย USB หรืออะแดปเตอร์
+UI.strings::Time to rise to the top.	เวลาที่ใช้ขึ้นไปถึงจุดสูงสุด
+UI.strings::Pair controller	จับคู่คอนโทรลเลอร์
+UI.strings::Got feedback?	มีข้อเสนอแนะไหม
+UI.strings::UI_RESET	รีเซ็ต
+UI.strings::Audio • Treble	เสียง • แหลม
+UI.strings::DEPTH_REMOVING_BACKGROUND	กำลังลบพื้นหลัง…
+UI.strings::Pixel Square Tunnel	อุโมงค์สี่เหลี่ยมพิกเซล
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	พัลส์แสงส่องความนูน
+UI.strings::CAMERA_FRONT_NAME_FORMAT	ด้านหน้า • %@
+UI.strings::Configure	กำหนดค่า
+UI.strings::Return Home?	กลับไปหน้าหลักไหม
+UI.strings::Cloudscape Drift	เมฆล่องลอย
+UI.strings::Pick the tool that feels closest to your current workflow.	เลือกเครื่องมือที่ใกล้เคียงกับเวิร์กโฟลว์ของคุณที่สุด
+UI.strings::Recent Messages	ข้อความล่าสุด
+UI.strings::Medium	กลาง
+UI.strings::Warp Plasma	พลาสมาบิดเบี้ยว
+UI.strings::Level it holds at while the trigger is on.	ระดับที่คงไว้ขณะทริกเกอร์ยังทำงานอยู่
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	ทองตีขึ้นรูปเรืองแสงเมื่อคลื่นนุ่มนวลไปถึงแต่ละชั้นความลึก
+UI.strings::What audio should it follow?	ควรตามเสียงใด
+UI.strings::MIDI Monitor	มอนิเตอร์ MIDI
+UI.strings::BEST FOR COMPUTER SETUPS	เหมาะกับชุดคอมพิวเตอร์
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	พัลส์โซนาร์
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	สีละลาย
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	ฝูงหิ่งห้อย
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	พัลส์ขั้นบันได
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	ใช้อินเทอร์เฟซเสียง มิกเซอร์ หรือเอาต์พุตที่รูตไว้เพื่อสัญญาณที่สะอาดขึ้น
+UI.strings::Ready-made video loops	วิดีโอวนลูปพร้อมใช้
+UI.strings::Tap to learn	แตะเพื่อกำหนด
+UI.strings::Off	ปิด
+UI.strings::UI_SELECT_PHOTO	เลือกรูปภาพ
+UI.strings::Time to fall back to zero once the trigger ends.	เวลาที่ใช้ลดกลับลงเป็นศูนย์หลังทริกเกอร์สิ้นสุด
+UI.strings::Audio	เสียง
+UI.strings::Grid	ตาราง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	สนามเส้นสองชุดที่สวนทางกันสร้างจุดปะทะสว่างไสว
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	สีรุ้งนุ่มนวลวนเปลี่ยนไปตามช่วงความลึก
+UI.strings::Mid	กลาง
+UI.strings::Ready. Tags found.	พร้อม พบมาร์กเกอร์แล้ว
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	สายลาวาหลอมเหลวเรืองแสงไหลผ่านพื้นผิวที่ก่อตัวตามความลึก
+UI.strings::%@ active	%@ ทำงานอยู่
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	ระลอกเส้นขอบ
+UI.strings::Perfect for animating via timeline or reacting to audio	เหมาะกับการทำแอนิเมชันบนไทม์ไลน์หรือให้ตอบสนองต่อเสียง
+UI.strings::Neon Runner	นีออนวิ่ง
+UI.strings::Hand Tracking	ติดตามมือ
+UI.strings::NO CABLES	ไม่ต้องใช้สาย
+UI.strings::Targets	เป้าหมาย
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	เรดาร์กวาด
+UI.strings::LOW LATENCY	ความหน่วงต่ำ
+UI.strings::PHOTO_DEPTH_OK	ตกลง
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	หมุนปุ่ม เลื่อนเฟเดอร์ หรือกดแพด — ทุกอย่างที่คอนโทรลเลอร์ส่งมาจะแสดงที่นี่
+UI.strings::Neon Strands	เส้นใยนีออน
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	พัลส์ออโรรา
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	เส้นชั้นนีออน
+UI.strings::Synthwave Wire Tunnel	อุโมงค์โครงลวดซินธ์เวฟ
+UI.strings::Ready. Hold still.	พร้อม อยู่นิ่งๆ
+UI.strings::Cycle Speed	ความเร็ววงจร
+UI.strings::Live Performances	การแสดงสด
+UI.strings::PHOTO_DEPTH_LIBRARY	เลือกภาพถ่าย
+UI.strings::All	ทั้งหมด
+UI.strings::Modulation settings are project-wide on all visuals.	การตั้งค่ามอดูเลชันใช้กับวิชวลทั้งหมดในโปรเจกต์
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	ภาพฉีกเป็นบล็อกและสีที่แยกออกเป็นช่วง ๆ อย่างกะทันหัน
+UI.strings::UI_ADD	เพิ่ม
+UI.strings::Box Grid	ตารางลูกบาศก์
+UI.strings::DEPTH_DOWNLOADING	กำลังดาวน์โหลดโมเดลความลึก…
+UI.strings::Live	สด
+UI.strings::UI_BACKGROUND	พื้นหลัง
+UI.strings::Rotation	การหมุน
+UI.strings::Spin	การปั่น
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	ไม่พบวัตถุที่แยกกัน ใช้ลบเพื่อนำบางส่วนออก
+UI.strings::Nothing received yet	ยังไม่ได้รับสัญญาณ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	เส้นน้ำแข็งแตกร้าวเลื่อนไหลและระยิบระยับไปตามความลึก
+UI.strings::OK	ตกลง
+UI.strings::Applies to the external display output.	ใช้กับเอาต์พุตจอภายนอก
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	เราจะแจ้งเรื่องเทมเพลตใหม่ ฟีเจอร์ใหม่ และเตือนความจำที่เป็นประโยชน์
+UI.strings::Power	เปิด/ปิด
+UI.strings::Note	โน้ต
+UI.strings::Restore	คืนค่า
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	เปิดการเข้าถึงกล้องสำหรับ Lazy Lighting ในการตั้งค่า หรือเลือกภาพถ่ายด้านล่าง
+UI.strings::Synthwave	ซินธ์เวฟ
+UI.strings::Abstract Pulse Web	ใยเต้นเป็นจังหวะนามธรรม
+UI.strings::Microphone access denied	การเข้าถึงไมโครโฟนถูกปฏิเสธ
+UI.strings::Geometric	เรขาคณิต
+UI.strings::Min	ต่ำสุด
+UI.strings::Open MIDI settings and confirm it appears	เปิดการตั้งค่า MIDI และยืนยันว่าแสดงขึ้น
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	สีสว่างหยดไหลเป็นริ้วจนกว่าขอบจะหยุดมันไว้
+UI.strings::Press a button…	กดปุ่ม…
+UI.strings::DEPTH_REVIEW_TITLE	ตรวจสอบความลึก
+UI.strings::Neon Boxes	ลูกบาศก์นีออน
+UI.strings::Projection Mapping	โปรเจกชันแมปปิง
+UI.strings::Source	แหล่งที่มา
+UI.strings::Flow Gradient	ไล่สีไหลลื่น
+UI.strings::Sketch Flow	โฟลว์สเก็ตช์
+UI.strings::Brightness	ความสว่าง
+UI.strings::Fit	ปรับให้พอดี
+UI.strings::Turbo Lence	ความปั่นป่วน
+UI.strings::CAMERAS	กล้อง
+UI.strings::Frames Per Second	เฟรมต่อวินาที
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	มุมและจุดตัดกลายเป็นดาวระยิบระยับที่เชื่อมกันเป็นกลุ่มดาว
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	ฝุ่นจักรวาล
+UI.strings::Photo Library	คลังรูปภาพ
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	ดาวน์โหลด
+UI.strings::PHOTO_DEPTH_CAMERA	ถ่ายภาพ
+UI.strings::Controller	คอนโทรลเลอร์
+UI.strings::CC	CC
+UI.strings::Annual	รายปี
+UI.strings::DEPTH_RETRY	ลองอีกครั้ง
+UI.strings::Incoming MIDI ready	อินพุต MIDI พร้อมแล้ว
+UI.strings::Undo	เลิกทำ
+UI.strings::Ball Drop	ลูกบอลตก
+UI.strings::Holiday	เทศกาล
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	แหลม
+UI.strings::DEPTH_SETTING_UP	กำลังตั้งค่าการตรวจจับความลึก…
+UI.strings::Input	อินพุต
+UI.strings::Open Settings	เปิดการตั้งค่า
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	กำลังเชื่อมต่อกับ %@…
+UI.strings::Choose the input source	เลือกแหล่งอินพุต
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	เลเซอร์สแกน
+UI.strings::How is MIDI connected?	MIDI เชื่อมต่ออย่างไร
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume หรือแอปอื่นที่ส่ง Network MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	ฮาล์ฟโทนป๊อป
+UI.strings::Brush Size	ขนาดแปรง
+UI.strings::Visuals & Motion	ภาพและการเคลื่อนไหว
+UI.strings::Connect an interface or routed system output, then choose the source.	เชื่อมต่ออินเทอร์เฟซหรือเอาต์พุตระบบที่รูตแล้ว จากนั้นเลือกแหล่งเสียง
+UI.strings::Custom	กำหนดเอง
+UI.strings::Shapes	รูปทรง
+UI.strings::FOUND	พบแล้ว
+UI.strings::Move	เคลื่อนที่
+UI.strings::Play	เล่น
+UI.strings::Pop-up events	อีเวนต์ป๊อปอัป
+UI.strings::Hue	เฉดสี
+UI.strings::UI_SEND	ส่ง
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	เหลี่ยมสีอัญมณีรับแสงที่เคลื่อนผ่านแผนที่ความลึก
+UI.strings::Psychedelic Oil	น้ำมันไซเคเดลิก
+UI.strings::BuiltInWideAngleCamera	กล้องมุมกว้าง
+UI.strings::Brand new to this	เพิ่งเริ่มต้น
+UI.strings::Exporting...	กำลังส่งออก...
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	ม่านแสงสีเขียวและม่วงโค้งงอและลอยไปตามความลึก
+UI.strings::PHOTO_DEPTH_TITLE	ตรวจจับความลึก
+UI.strings::Dot	จุด
+UI.strings::Return Rate	ความเร็วคืนตัว
+UI.strings::Solid Color	สีทึบ
+UI.strings::Video	วิดีโอ
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	ทั้งภาพ
+UI.strings::Band	ย่าน
+UI.strings::DEPTH_VISUALS_SUBTITLE	ใช้ได้กับรูปทรงความลึกเท่านั้น
+UI.strings::Neon Contour Field	สนามเส้นชั้นนีออน
+UI.strings::Pixel Plasma Tiles	กระเบื้องพลาสมาพิกเซล
+UI.strings::Random	สุ่ม
+UI.strings::Audio Bands	ย่านเสียง
+UI.strings::Abstract Matter Bloom	สสารผลิบานนามธรรม
+UI.strings::Mask	มาสก์
+UI.strings::Resume Last Drawing	วาดต่อจากครั้งล่าสุด
+UI.strings::Importing video	กำลังนำเข้าวิดีโอ
+UI.strings::Save Current Frame to Photos	บันทึกเฟรมปัจจุบันไปยังรูปภาพ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	พัลส์คลื่นสะท้อน (ต้นฉบับ)
+UI.strings::Watermark	ลายน้ำ
+UI.strings::Modulation	มอดูเลชัน
+UI.strings::Tracked Parameters	พารามิเตอร์ที่ติดตาม
+UI.strings::Eye Indicators	ตัวบ่งชี้ดวงตา
+UI.strings::One Shot	วันช็อต
+UI.strings::Watermark Settings	การตั้งค่าลายน้ำ
+UI.strings::Abstract Ribbon Storm	พายุริบบิ้นนามธรรม
+UI.strings::Turn one control at a time.	หมุนตัวควบคุมทีละตัว
+UI.strings::Attack	แอทแทค
+UI.strings::GREAT FOR AMBIENT ROOMS	เหมาะสำหรับสร้างบรรยากาศ
+UI.strings::PHOTO_SHAPE_TITLE	ตัดวัตถุ
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	ยังไม่มีพารามิเตอร์ที่เชื่อมกับใบหน้า
+UI.strings::Lavender	ลาเวนเดอร์
+UI.strings::DEPTH_DETECTION_TITLE	ตรวจจับความลึก
+UI.strings::Treb	แหลม
+UI.strings::CTRL	ควบคุม
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	คลื่นสะท้อนสว่างหลายลูกเคลื่อนผ่านชั้นความลึก
+UI.strings::Listening for CC	กำลังรอ CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	พัลส์ขั้นบันได (ต้นฉบับ)
+UI.strings::Allow microphone access when prompted	อนุญาตไมโครโฟนเมื่อระบบถาม
+UI.strings::Rot	หมุน
+UI.strings::Bubble Edge	ขอบฟอง
+UI.strings::Opacity (All)	ความทึบ (ทั้งหมด)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	โคมไฟระดับต่ำโคจรรอบภาพและแกะฝีแปรงให้นูนเด่น
+UI.strings::Value Indicators	ตัวบ่งชี้ค่า
+UI.strings::Abstract Square Tunnel	อุโมงค์สี่เหลี่ยมนามธรรม
+UI.strings::Sides	จำนวนด้าน
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	พัลส์รอยแยก (ต้นฉบับ)
+UI.strings::Turbulence	ความปั่นป่วน
+UI.strings::Trigger	ทริกเกอร์
+UI.strings::PHOTO_LINES_ADD_SHAPE	เพิ่มรูปร่าง
+UI.strings::ch %d	ช่อง %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	รอยพับกำมะหยี่ที่ปั้นแต่งรับแสงสีนุ่มนวล
+UI.strings::Connect your audio interface or mixer	เชื่อมต่ออินเทอร์เฟซเสียงหรือมิกเซอร์
+UI.strings::Overlay Indicators	ตัวบ่งชี้ซ้อนภาพ
+UI.strings::MIDI controller connected	เชื่อมต่อคอนโทรลเลอร์ MIDI แล้ว
+UI.strings::Missing Visual	ไม่มีภาพ
+UI.strings::How to set up Network MIDI in Ableton / Logic	วิธีตั้งค่า Network MIDI ใน Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	พัลส์สายรุ้ง
+UI.strings::Position	ตำแหน่ง
+UI.strings::No parameters available	ไม่มีพารามิเตอร์
+UI.strings::PHOTO_LINES_MORE	เส้นมากขึ้น
+UI.strings::Plasma Glow	พลาสมาเรืองแสง
+UI.strings::Visuals	ภาพ
+UI.strings::LIVE VIDEO	วิดีโอสด
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	รองรับภาพเคลื่อนไหวแบบความลึก
+UI.strings::Synth Tiles	กระเบื้องซินธ์
+UI.strings::Not Now	ไม่ใช่ตอนนี้
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	พัลส์ทองหลอมเหลว
+UI.strings::USB MIDI Device	อุปกรณ์ USB MIDI
+UI.strings::Audio • Total	เสียง • รวม
+UI.strings::No active visual	ไม่มีภาพเอฟเฟ็กต์ที่ใช้งาน
+UI.strings::Switching camera	กำลังเปลี่ยนกล้อง
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	โครมสะท้อนแสงปรากฏขึ้นเมื่อคลื่นนุ่มนวลเคลื่อนผ่านแต่ละชั้นความลึก
+UI.strings::Background Image	ภาพพื้นหลัง
+UI.strings::Neon Pulse	นีออนเต้นเป็นจังหวะ
+UI.strings::Wireless MIDI	MIDI ไร้สาย
+UI.strings::Try again	ลองอีกครั้ง
+UI.strings::Taking photo	กำลังถ่ายภาพ
+UI.strings::Split Canvas	แยกแคนวาส
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	ภาพที่ตัดแล้ว
+UI.strings::Professional Install	ติดตั้งระดับมืออาชีพ
+UI.strings::Enable this iPhone in the Directory list	เปิดใช้ iPhone เครื่องนี้ในรายการ Directory
+UI.strings::Pause All Visuals	หยุดวิชวลทั้งหมดชั่วคราว
+UI.strings::Customize	ปรับแต่ง
+UI.strings::Close Sketch	ปิดสเก็ตช์
+UI.strings::Dual Wide	กล้องคู่มุมกว้าง
+UI.strings::Network Session 1	เซสชันเครือข่าย 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	เรืองแสงชีวภาพ
+UI.strings::4 tags found	พบมาร์กเกอร์ 4 จุด
+UI.strings::Neon Aurora	ออโรรานีออน
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	แต่ละพื้นที่สีค่อย ๆ เปลี่ยนเฉดตามจังหวะของตัวเอง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	พัลส์สายรุ้ง (ต้นฉบับ)
+UI.strings::Sine Warp	บิดรูปคลื่นไซน์
+UI.strings::Videos	วิดีโอ
+UI.strings::UI_SELECT_ALL	เลือกทั้งหมด
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	ริบบิ้นนีออนสว่างม้วนพันรอบพื้นผิวในภาพถ่าย
+UI.strings::PHOTO_LINE_VISUALS	เส้นจากภาพถ่าย
+UI.strings::Watch · 2 min	ดู · 2 นาที
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	เส้นแสงที่สานกันเลื่อนด้วยความเร็วต่างกันไปทั่วพื้นผิวความลึก
+UI.strings::No Source	ไม่มีแหล่งที่มา
+UI.strings::Start	เริ่ม
+UI.strings::Turn on Bluetooth for this device	เปิด Bluetooth สำหรับอุปกรณ์นี้
+UI.strings::Menu	เมนู
+UI.strings::Crop	ครอบตัด
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	ควันออโรรานุ่มนวลเต้นเป็นจังหวะไปตามความลึกของภาพถ่าย
+UI.strings::Visual	วิชวล
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	จานสีมีชีวิต
+UI.strings::Synthwave Neon Sun Bands	อาทิตย์นีออนลายแถบซินธ์เวฟ
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	ข้อมูลรวน
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	ช่วง: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	พัลส์ลายแทรกสอด (ต้นฉบับ)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	ความไวของเส้น
+UI.strings::Channel %d	ช่อง %d
+UI.strings::BuiltInTripleCamera	กล้องสามตัว
+UI.strings::Ready. Looking for 4 tags.	พร้อม กำลังหามาร์กเกอร์ 4 จุด
+UI.strings::Tap to enable microphone	แตะเพื่อเปิดไมโครโฟน
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	เส้นปากกาแห่งแสงลากตามฝีแปรงและวาดภาพขึ้นใหม่
+UI.strings::Audio Reactive	ตอบสนองต่อเสียง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	พัลส์น้ำแข็ง
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	แสงสแกนเรืองกวาดจากพื้นผิวไกลมายังพื้นผิวใกล้
+UI.strings::Time to settle from the top down to the sustain level.	เวลาที่ใช้ลดจากจุดสูงสุดลงมาถึงระดับซัสเทน
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	ความลึก
+UI.strings::UI_PAIR	จับคู่
+UI.strings::Hand	มือ
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	ทุกเส้นขอบกลายเป็นหลอดนีออนที่ส่งเสียงหึ่งและกะพริบ
+UI.strings::Pixel	พิกเซล
+UI.strings::PHOTO_SHAPE_TYPE_LINES	เส้น
+UI.strings::Searching for main device...	กำลังค้นหาอุปกรณ์หลัก…
+UI.strings::UI_RENAME	เปลี่ยนชื่อ
+UI.strings::Icon	ไอคอน
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	เปิด Network Session 1 บน Mac แล้วชี้มายัง iPhone เครื่องนี้
+UI.strings::Parameter	พารามิเตอร์
+UI.strings::VJ Loops	ลูป VJ
+UI.strings::Music & DAWs	เพลงและ DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	พายุไฟฟ้า
+UI.strings::Waveform	รูปคลื่น
+UI.strings::FASTEST SETUP	ตั้งค่าเร็วที่สุด
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	พัลส์วงโคจร
+UI.strings::Large	ใหญ่
+UI.strings::Connect your DAW	เชื่อมต่อ DAW ของคุณ
+UI.strings::DEPTH_RETRY_GUIDE	ลองอีกครั้ง หรือถ่ายภาพใหม่
+UI.strings::Distance	ระยะห่าง
+UI.strings::Loading HomeKit bulbs...	กำลังโหลดหลอดไฟ HomeKit...
+UI.strings::Contours	เส้นขอบ
+UI.strings::Release	รีลีส
+UI.strings::Search for Remote Video	ค้นหาวิดีโอระยะไกล
+UI.strings::Body tracking test	ทดสอบติดตามร่างกาย
+UI.strings::Effects	เอฟเฟ็กต์
+UI.strings::Live Video	วิดีโอสด
+UI.strings::Connect input	เชื่อมต่ออินพุต
+UI.strings::Back	กลับ
+UI.strings::PHOTO_LINES_NONE_FOUND	ไม่พบเส้น เลื่อนไปทาง "เส้นมากขึ้น"
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	หยดฝนเกาะและไหลลงบนกระจก หักเหสีที่อยู่ด้านหลัง
+UI.strings::Abstract Shape Rift	รอยแยกรูปทรงนามธรรม
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	สีไหลไปตามฝีแปรงของมันเอง
+UI.strings::Use as Remote Video	ใช้เป็นแหล่งวิดีโอระยะไกล
+UI.strings::Color Explosion	ระเบิดสี
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	แถวอักขระเรืองแสงร่วงหล่นบนความนูนของพื้นผิว
+UI.strings::Secondary Color	สีรอง
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	แสงระยิบระยับแบบในสระน้ำไหลไปตามความลึกของวัตถุ
+UI.strings::Levels Squares	สี่เหลี่ยมซ้อนชั้น
+UI.strings::Bands	ย่าน
+UI.strings::Neon Polys	รูปหลายเหลี่ยมนีออน
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	จีบนิ้วหรือแตะสองครั้งเพื่อดูขอบอย่างละเอียด ลายตารางหมากรุกคือส่วนที่โปร่งใส
+UI.strings::Circle Sequence Static	ลำดับวงกลมคงที่
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	เส้นชั้นเรืองแสงเคลื่อนไปบนพื้นผิวที่มีความลึกเท่ากัน
+UI.strings::Welcome to Lazy Lighting	ยินดีต้อนรับสู่ Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	อุโมงค์เมฆนามธรรม
+UI.strings::Wireless Cast	แคสต์ไร้สาย
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	กล้องคู่
+UI.strings::DEPTH_CROP_RECTANGLE	สี่เหลี่ยมผืนผ้า
+UI.strings::Square	คลื่นสี่เหลี่ยม
+UI.strings::Torch	ไฟฉาย
+UI.strings::Camera output unavailable	เอาต์พุตกล้องไม่พร้อมใช้งาน
+UI.strings::Hardware input	อินพุตฮาร์ดแวร์
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	ทองหลอมเหลว
+UI.strings::Audio • Mid	เสียง • กลาง
+UI.strings::Audio Input	อินพุตเสียง
+UI.strings::Close	ปิด
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	ภาพที่ตัดว่างเปล่า ลดค่าเกณฑ์ ขยายขอบ หรือรีเซ็ตการปรับแต่ง
+UI.strings::Decay	ดีเคย์
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	โหมดความลึก
+UI.strings::Connect Parameter	เชื่อมต่อพารามิเตอร์
+UI.strings::Return Home	กลับหน้าหลัก
+UI.strings::Map	แมป
+UI.strings::Take a Picture	ถ่ายภาพ
+UI.strings::Face	ใบหน้า
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	กล้องเทเลโฟโต้
+UI.strings::Halloween	ฮาโลวีน
+UI.strings::Hue Cycle	วนเฉดสี
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	ชั้นกระจกสีแยกตัวและหักเหแสงขณะเคลื่อนที่
+UI.strings::Press a key on your MIDI device…	กดคีย์บนอุปกรณ์ MIDI ของคุณ…
+UI.strings::Tunnel	อุโมงค์
+UI.strings::Oil Flow	การไหลของน้ำมัน
+UI.strings::Flow	การไหล
+UI.strings::Audio • Bass	เสียง • เบส
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	แสดงตัวควบคุมมาสก์และตัดออกในแท็บปรับให้พอดี
+UI.strings::Size	ขนาด
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	การไหลของฝีแปรง
+UI.strings::DEPTH_NEXT	ถัดไป · เพิ่มรูปทรง
+UI.strings::Kaleido 2	คาไลโดสโคป 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	โครมเหลว
+UI.strings::Controls	ตัวควบคุม
+UI.strings::Reactive	รีแอ็กทีฟ
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	มุกเหลือบรุ้ง
+UI.strings::Select a bulb, then adjust the controls.	เลือกหลอดไฟ แล้วปรับตัวควบคุม
+UI.strings::Tap	เคาะจังหวะ
+UI.strings::Neon Smoke	ควันนีออน
+UI.strings::Onion Skin	ภาพซ้อนอ้างอิง
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	โฮโลแกรม
+UI.strings::Things at home	ของในบ้าน
+UI.strings::Draw your own flowing visuals	วาดวิชวลที่ไหลลื่นในแบบคุณ
+UI.strings::Box Ray	รังสีลูกบาศก์
+UI.strings::Fairy Lights	ไฟประดับ
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	รองรับภาพเคลื่อนไหวทั่วไปและวิดีโอ
+UI.strings::Glow	เรืองแสง
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	คีย์บอร์ด USB MIDI ดรัมแพด อินเทอร์เฟซ และคอนโทรลเลอร์ฮาร์ดแวร์
+UI.strings::UI_RETURN_HOME_AUTOSAVED	โปรเจ็กต์ของคุณจะถูกบันทึกอัตโนมัติ
+UI.strings::Tap a lighting control and move a knob or key	แตะคอนโทรลไฟแล้วหมุนปุ่มหรือกดคีย์
+UI.strings::Max	สูงสุด
+UI.strings::FX	เอฟเฟ็กต์
+UI.strings::Export	ส่งออก
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	กำลังส่งวิดีโอไปยัง %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	เส้นสายฟ้า
+UI.strings::Save Failed	บันทึกไม่สำเร็จ
+UI.strings::TRACKING VALUE	ค่าการติดตาม
+UI.strings::Liquid Bubbles	ฟองของเหลว
+UI.strings::Look	ลักษณะ
+UI.strings::How do you plan to use Lazy Lighting?	คุณวางแผนใช้ Lazy Lighting อย่างไร
+UI.strings::Saw	คลื่นฟันเลื่อย
+UI.strings::Dist	ระยะ
+UI.strings::Triple Camera	กล้องสามตัว
+UI.strings::iPhone Microphone	ไมโครโฟน iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	โปรเจ็กต์ทดลอง – การเปลี่ยนแปลงจะไม่ถูกบันทึก
+UI.strings::Preview	ดูตัวอย่าง
+UI.strings::Purchase Failed	ซื้อไม่สำเร็จ
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	แสงวิ่ง
+UI.strings::DEPTH_CUTOUT_GUIDE	ใช้ภาพที่ตัดแล้วนี้เพื่อคำนวณความลึก
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	เปลวไฟลุกโชนและพลิ้วไหวจากทุกเส้นขอบ
+UI.strings::Opacity	ความทึบ
+UI.strings::DEPTH_EDIT_CROP	แก้ไขการครอบตัด
+UI.strings::Show Watermark	แสดงลายน้ำ
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	เพิ่ม
+UI.strings::VHS Tape Contour	ลายเส้นเทป VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	ลาวาไหล
+UI.strings::Abstract Pulse Core	แกนเต้นเป็นจังหวะนามธรรม
+UI.strings::Envelope	เอนเวโลป
+UI.strings::Add visuals on the play screen first	เพิ่มวิชวลในหน้าจอเล่นก่อน
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	เส้นสแกนสีฟ้าอมเขียวและขอบเรืองแสงเผยความนูนของพื้นผิว
+UI.strings::Image	ภาพ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	รูปทรงกลายเป็นจุดที่วางตามความลึกและหมุนอยู่ในพื้นที่สามมิติ
+UI.strings::ADJUSTMENT	การปรับค่า
+UI.strings::UI_SHAPE	รูปทรง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	เส้นแบ่งที่เคลื่อนไหวสลับสีของขั้นความลึก
+UI.strings::Hobby	งานอดิเรก
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	พัลส์ลายแทรกสอด
+UI.strings::Display visual on creation	แสดงภาพเมื่อสร้าง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	แนวสแกนโค้งโคจรอยู่เหนือเส้นความลึกที่อยู่กับที่
+UI.strings::RECOMMENDED FOR LIVE SETS	แนะนำสำหรับไลฟ์เซ็ต
+UI.strings::Pixel Rainbow Spiral	เกลียวรุ้งพิกเซล
+UI.strings::Body Tracking	ติดตามร่างกาย
+UI.strings::Import	นำเข้า
+UI.strings::Move a knob or key to test incoming MIDI	หมุนปุ่มหรือกดคีย์เพื่อทดสอบ MIDI ขาเข้า
+UI.strings::Capturing without tags	กำลังถ่ายโดยไม่มีมาร์กเกอร์
+UI.strings::Fires each time the volume rises past the line below.	ทริกเกอร์ทุกครั้งที่ระดับเสียงสูงเกินเส้นด้านล่าง
+UI.strings::PHOTO_SHAPE_SUBTITLE	ถ่ายภาพวัตถุหรือภาพวาด
+UI.strings::Secondary	สีรอง
+UI.strings::Checkerboard	ลายตารางหมากรุก
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	พัลส์ถ่านคุ (ต้นฉบับ)
+UI.strings::Wireless Controller	คอนโทรลเลอร์ไร้สาย
+UI.strings::Connect	เชื่อมต่อ
+UI.strings::BuiltInDualWideCamera	กล้องคู่มุมกว้าง
+UI.strings::Restore Defaults?	คืนค่าเริ่มต้นหรือไม่?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	หิ่งห้อยล่องลอย กะพริบ และเกาะลงบนเส้น
+UI.strings::Indicators	ตัวบ่งชี้
+UI.strings::Abstract	นามธรรม
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	เส้นชั้นความสูง
+UI.strings::Frame Options	ตัวเลือกเฟรม
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	พัลส์โครมเหลว
+UI.strings::Pattern	ลวดลาย
+UI.strings::DEPTH_VISUALS	เอฟเฟ็กต์ความลึก
+UI.strings::Camera unavailable	กล้องไม่พร้อมใช้งาน
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	ทริกเกอร์ทุกครั้งที่ย่าน%@สูงเกินเส้นด้านล่าง
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	แสงไต่จากเฉดที่มืดที่สุดไปยังส่วนที่สว่างที่สุด
+UI.strings::Mode	โหมด
+UI.strings::UI_DUPLICATE	ทำสำเนา
+UI.strings::UI_EDIT	แก้ไข
+UI.strings::Gate	เกต
+UI.strings::No hand-linked parameters yet	ยังไม่มีพารามิเตอร์ที่เชื่อมกับมือ
+UI.strings::Not sure yet	ยังไม่แน่ใจ
+UI.strings::Oscillator	ออสซิลเลเตอร์
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	ตั้งคอนโทรลเลอร์เป็นโหมดจับคู่แล้วเชื่อมต่อผ่าน Bluetooth MIDI
+UI.strings::DEPTH_CALCULATING	กำลังคำนวณความลึก…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	ภาพร่างปรากฏ
+UI.strings::Connect audio input	เชื่อมต่ออินพุตเสียง
+UI.strings::PHOTO_SHAPE_TAG_LINES	ลากตามเส้น
+UI.strings::Surface Pull	แรงตึงผิว
+UI.strings::Trigger Point	จุดทริกเกอร์
+UI.strings::Open Bluetooth MIDI and pair your controller	เปิด Bluetooth MIDI แล้วจับคู่คอนโทรลเลอร์
+UI.strings::Dynamics	ไดนามิก
+UI.strings::Use	ใช้
+UI.strings::Cancel	ยกเลิก
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	รองรับภาพเคลื่อนไหวแบบเส้น
+UI.strings::VJ Loop %@	ลูป VJ %@
+UI.strings::Channel	ช่อง
+UI.strings::Connect wired MIDI	เชื่อมต่อ MIDI แบบมีสาย
+UI.strings::Outdoor mapping	พื้นที่กลางแจ้ง
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	วัตถุ
+UI.strings::Thickness	ความหนา
+UI.strings::Smart Select	เลือกอัจฉริยะ
+UI.strings::Sustain	ซัสเทน
+UI.strings::DEPTH_SOURCE_SUBJECT	วัตถุหลัก
+UI.strings::Audio Sync	ซิงก์เสียง
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	ขั้นความลึกที่เรียบและมีเงาเรืองแสงเมื่อแสงเคลื่อนผ่าน
+UI.strings::Export Failed	ส่งออกไม่สำเร็จ
+UI.strings::Tracking	การติดตาม
+UI.strings::Sync to BPM	ซิงก์กับ BPM
+UI.strings::Select your first visual	เลือกภาพแรกของคุณ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	พัลส์รอยแยก
+UI.strings::Continue	ดำเนินการต่อ
+UI.strings::Something else	อย่างอื่น
+UI.strings::Use the device mic for room audio and ambient sound.	ใช้ไมค์ของอุปกรณ์สำหรับเสียงในห้องและเสียงแวดล้อม
+UI.strings::Parameters	พารามิเตอร์
+UI.strings::Learn	เรียนรู้
+UI.strings::Manual & Modulators	แมนนวลและโมดูเลเตอร์
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	พัลส์ถ่านคุ
+UI.strings::Network MIDI	MIDI เครือข่าย
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	พัลส์วงโคจร (ต้นฉบับ)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	ขาดการเชื่อมต่อกับ %@ กำลังค้นหา…
+UI.strings::Saturation	ความอิ่มสี
+UI.strings::New Preset	พรีเซ็ตใหม่
+UI.strings::Save Drawing	บันทึกภาพวาด
+UI.strings::Bluetooth MIDI Controller	คอนโทรลเลอร์ Bluetooth MIDI
+UI.strings::UI_SETTINGS	การตั้งค่า
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	เส้นวาดตัวเองทีละเส้น แล้วค่อย ๆ จางหายไป
+UI.strings::New visuals appear immediately when created.	ภาพใหม่จะแสดงทันทีเมื่อสร้าง
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	ออโรรา
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	ตัดภาพ
+UI.strings::Pixel Solar Flare	เปลวสุริยะพิกเซล
+UI.strings::Let us know how we can improve Lazy Lighting.	บอกเราว่าเราจะปรับปรุง Lazy Lighting ให้ดีขึ้นได้อย่างไร
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	ดาวระยิบระยับลอยอยู่เหนือเนบิวลาที่ก่อตัวตามความลึก
+UI.strings::Rainbow	สายรุ้ง
+UI.strings::Art gallery	แกลเลอรีศิลปะ
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	เลื่อนแถบจนกว่าเส้นที่ต้องการให้แสงวิ่งตามจะปรากฏขึ้น
+UI.strings::Configure Modulation	ตั้งค่ามอดูเลชัน
+UI.strings::Fractal Ribbons	ริบบิ้นแฟร็กทัล
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	ทริกเกอร์ซีนและมอดูเลตพารามิเตอร์จากคอนโทรลเลอร์ DAW หรือฮาร์ดแวร์
+UI.strings::Add Frame	เพิ่มเฟรม
+UI.strings::Motion	การเคลื่อนไหว
+UI.strings::What software have you used?	เคยใช้ซอฟต์แวร์อะไรบ้าง
+UI.strings::Face Tracking	ติดตามใบหน้า
+UI.strings::Mapping Style	สไตล์แมปปิง
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	อุปกรณ์นี้ไม่มีกล้องที่ใช้ได้ เลือกภาพถ่ายเพื่อลองขั้นตอนเดียวกัน
+UI.strings::MIDI Learn	เรียนรู้ MIDI
+UI.strings::Remote Video	วิดีโอระยะไกล
+UI.strings::CAMERA_BACK_NAME_FORMAT	ด้านหลัง • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	เลเซอร์กวาดผ่านและเกิดประกายทุกเส้นที่ตัดผ่าน
+UI.strings::New Sketch	สเก็ตช์ใหม่
+UI.strings::Device Display	การแสดงผลบนอุปกรณ์
+UI.strings::Liquid Draw	วาดเส้นของเหลว
+UI.strings::Spectrum	สเปกตรัม
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	แสงสะท้อนที่เคลื่อนไหวปั้นพื้นผิวโลหะขัดเงา
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	กระจกสายฝน
+UI.strings::Animated procedural visuals	วิชวลเคลื่อนไหวที่สร้างด้วยอัลกอริทึม
+UI.strings::BuiltInDualCamera	กล้องคู่
+UI.strings::Crop Clip	ครอปคลิป
+UI.strings::Tempo	เทมโป
+UI.strings::Knob or fader	ปุ่มหมุนหรือเฟเดอร์
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	คอนโทรลเลอร์ Bluetooth MIDI และฮาร์ดแวร์ไร้สายใกล้เคียง
+UI.strings::Glow Border	ขอบเรืองแสง
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	เสียบคอนโทรลเลอร์หรืออินเทอร์เฟซ MIDI แล้วเลือกในการตั้งค่า MIDI
+UI.strings::Psychedelic Petal Tunnel	อุโมงค์กลีบดอกไซเคเดลิก
+UI.strings::Blobs	บล็อบ
+UI.strings::Disco Texture	พื้นผิวดิสโก้
+UI.strings::No MIDI controller connected	ไม่มีคอนโทรลเลอร์ MIDI เชื่อมต่อ
+UI.strings::Small	เล็ก

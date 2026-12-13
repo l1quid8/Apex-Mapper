@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Obnoveno
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Obnovení se nezdařilo
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Vaše nákupy byly úspěšně obnoveny.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Děkujeme
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Nákup se nepodařilo dokončit. Zkuste to znovu.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Zpětnou vazbu se nepodařilo odeslat. Zkontrolujte připojení k internetu a zkuste to znovu.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Zpětná vazba neodeslána
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Zpětná vazba byla úspěšně odeslána.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Nákup se nezdařil
+Alert.strings::ALERT_NETWORK_TITLE	Bez připojení
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Nákupy se nepodařilo obnovit. Zkuste to znovu.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Zkontrolujte připojení k síti a zkuste to znovu.
+Audio.strings::AUDIO_ROTATION	Otočení
+Audio.strings::GENERATOR_INFO_TRIGGER	Co ho spouští. Při volbě „Zvuk“ se spustí pokaždé, když zvolené pásmo – nebo celková úroveň, pokud zvolíte „Hlasitost“ – překročí čáru na měřiči; přetažením posuvníku nastavíte, kde čára leží. Při volbě „MIDI“ ho spustí nota: jakákoli, nebo ta, kterou vyberete či naučíte stiskem klávesy na ovladači. Tento spouštěč patří jen generátoru; nepoužívá nastavení z obrazovky „Zvuk“.
+Audio.strings::AUDIO_MIN	Min.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Uloženo: kanál %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Kanál %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Každé spuštění přehraje celý tvar od začátku do konce, ať je úder nebo stisk jakkoli krátký. Přirozená volba pro beaty.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Zpřístupněte toto zařízení přes Bluetooth, aby ho mohla najít okolní zařízení.
+Audio.strings::AUDIO_BASS	Basy
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Vstupy banky %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Parametry banky %@
+Audio.strings::AUDIO_MIDI_LEARN	MIDI učení
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Nota %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Nastavení pásma jsou sbalená pod jedním řádkem „Nastavení“, který ukazuje „Auto“, dokud všechna používají výchozí hodnoty pásma. Klepnutím na řádek je rozbalíte: každé nastavení ukazuje aktuální hodnotu a vedle ní „Auto“. Klepnutím na „Auto“ (nebo na jeho řádek) nastavení převezmete a rozbalí se jeho posuvník; dalším klepnutím na „Auto“ ho vrátíte automatice. Jakmile některé nastavení převezmete, řádek „Nastavení“ ukáže „Vlastní“. U Gate navíc „Auto“ průběžně sleduje hudbu a umisťuje práh mezi spodní úroveň pásma a jeho špičky, takže pásmo spouští do rytmu, i když se skladba mění; v pasážích bez beatu práh zůstává na místě.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Nota: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Sledování %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Jak dlouho pásmu po spuštění trvá, než dosáhne vrcholu. Krátký náběh udeří přesně do rytmu, delší nastoupí pozvolna.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Dělení %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Frekv. %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Nota %ld
+Audio.strings::AUDIO_DISTANCE	Vzdálenost
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Jak moc pásmo drží nahoře mezi údery. Řídí se vlastní úrovní pásma: stálá basová linka drží vizuál částečně nahoře a kopáky přesto vyskočí až na 100, zatímco pasáž bez basů ho nechá klesnout na nulu. Při hodnotě 0 pásmo reaguje jen na údery.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Středová frekvence každého pásma je úchyt pod jeho čarou ve spektru – přetažením do stran pásmo posunete. Pásma Basy, Středy a Výšky mají každé svůj vlastní rozsah.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Ovladač %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Jak dlouho pásmu po úderu trvá, než znovu klesne. Krátký doběh je úderný, delší pozvolna dozní.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Zesiluje signál z mikrofonu. Celé spektrum se s ním zvětšuje či zmenšuje, tečky Gate ale zůstávají na místě. Když je zapnuté „Auto“ (výchozí stav), řídí se zesílení hudbou samo: při hlasitých pasážích rychle ubere, při slabších pomalu přidává a v úplném tichu nepřidá nikdy. Klepnutím na „Auto“ automatiku vypnete a zesílení nastavíte ručně – zvyšte ho, když se sloupce skoro nehýbou, a snižte, když je všechno až nahoře.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Připojte MIDI ovladač přes USB a rovnou ho používejte, bez nastavování.
+Audio.strings::AUDIO_MAX	Max.
+Audio.strings::AUDIO_CLEAR	Vymazat
+Audio.strings::GENERATOR_INFO_GATE	Tvar sleduje spouštěč: vystoupá, ustálí se na úrovni držení a drží ji, dokud zvuk zůstává nad čárou nebo je klávesa stisknutá; pak přejde do doběhu.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Zviditelnit MIDI zařízení
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Vyhledejte dostupná zařízení v místní MIDI síti.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Při každém spuštění přehraje na parametru pevně daný tvar, místo aby přímo sledoval úroveň zvuku. Každý parametr má vlastní generátor, takže pomalý nástup na jednom může běžet vedle ostrého cuknutí na jiném.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Průvodce přiřazením — Banka %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Jak moc síla každého úderu ovlivňuje vrchol pásma. Při hodnotě 0 jde každý úder až na 100. Když ji zvýšíte, vrchol se řídí úderem: úder stejně silný jako nedávné údery pásma skončí kousek pod 100, mnohem silnější – akcent nebo první kopáky dropu – dosáhne 100 a slabší údery skončí níž. Pásmo se během několika úderů znovu naučí, co je silné, takže v tišší pasáži se vrcholy po chvíli zase zvednou.
+Audio.strings::AUDIO_LEARN_HELP	Použijte učení nebo zadejte kanál a CC ručně.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Pohněte ovladačem pro vstup %ld
+Audio.strings::AUDIO_SETUP_MIDI	Nastavit MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Doba od spuštění po vrchol tvaru.
+Audio.strings::GENERATOR_INFO_RELEASE	Doba poklesu zpět na nulu, když spouštěč skončí. Jen v režimu Gate.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Vstup %ld
+Audio.strings::AUDIO_MIDDLE	Středy
+Audio.strings::AUDIO_VERTICAL	Svisle
+Audio.strings::AUDIO_TREBLE	Výšky
+Audio.strings::GENERATOR_INFO_SUSTAIN	Úroveň, na které tvar drží, dokud je spouštěč stále aktivní. Jen v režimu Gate.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Kanál %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Pohněte ovladačem pro parametr %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Zvuk • %@
+Audio.strings::AUDIO_HAND_TRACKING	Sledování rukou
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Nota %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Uloženo: kanál %ld • nota %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Práh spuštění tohoto pásma – tečka na jeho čáře. Když signál pásma stoupne nad tečku, pásmo skočí na 100; když klesne pod ni, vrátí se na 0. Dokud je pásmo spuštěné, tečka je vyplněná.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Doba poklesu z vrcholu na úroveň držení. V režimu One Shot žádné držení není, takže jde o dobu poklesu až zpět na nulu.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Kanál %ld • Nota %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Rozsah
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Kanál %ld Nota %ld
+Audio.strings::AUDIO_TOTAL	Celkem
+Audio.strings::AUDIO_AUDIO	Zvuk
+Audio.strings::AUDIO_ENABLE_MIC	Zapnout mikrofon
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Najít MIDI zařízení
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Pásmo %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Čekání na signál… pohněte knoflíkem nebo faderem
+Home.strings::HOME_ADVENT_REMINDER_BODY	Otevřete ho a odemkněte dnešní vánoční vizuál. Zůstane vám navždy.
+Home.strings::HOME_SORT_ALPHABETICAL	Abecedně
+Home.strings::HOME_CATEGORY_ALL	Vybrané
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Můžete otevřít dnešní dárek!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Zjištěno: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Zadejte IP adresu televizoru uvedenou v části „Manual Connection“.
+Home.strings::HOME_NEW_MAPPING	Nový projekt
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Bobulové linky
+Home.strings::HOME_CONNECT_WIRED	Kabelem
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Tento projekt nepůjde obnovit.
+Home.strings::HOME_IDEA_COZY_CABIN	Útulná chata
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Pro AirPlay otevřete Ovládací centrum, klepněte na Zrcadlení obrazovky a potom na Zastavit zrcadlení. U kabelového připojení odpojte adaptér.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Retro jízda
+Home.strings::HOME_STEP_ONE	Krok 1
+Home.strings::CAST_STARTED_MESSAGE	Nyní streamujete do aplikace Lazy Lighting Link na projektoru.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Mrazivé zvonky
+Home.strings::HOME_FULL_DOCUMENTATION	Úplná dokumentace
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Počet měřených snímků na shader po zahřátí: %d při %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Získejte Lazy Lighting Pro a otevřete všechny dárky hned
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Odemčené dárky zůstanou zdarma do %@, nebo navždy s Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Otevře se za %@
+Home.strings::HOME_TEMPLATES	Začněte šablonou
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Zadejte čtyřmístný PIN zobrazený na televizoru.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Půlnoční vzor
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Streamovat výstup projektoru do Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Uložené relace
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Dýňová záře
+Home.strings::HOME_ADVENT_REMINDERS	Připomenutí dárků
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Dostávejte oznámení o denních dárcích
+Home.strings::HOME_THIS_SESSION	Tato relace
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Max. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Vytvořit videomapping
+Home.strings::HOME_FREE_SLOT_REPLACE	Začít nový projekt
+Home.strings::HOME_PROJECTS	Projekty
+Home.strings::HOME_SECTION_PROJECTOR	Projektor
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Připojeno
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Hotovo • Shadery: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Strašidelné okno
+Home.strings::HOME_PROJECT_BADGE	Tvary: %d · Vizuály: %d
+Home.strings::HOME_OPEN_WARNING	Změny aktuálního videomappingu se neuloží. Pokračovat?
+Home.strings::HOME_PROJECTOR_OUTPUT	Výstup
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Otevřít „%@“
+Home.strings::HOME_CATEGORY_HOLIDAYS	Svátky
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Svetr s mávajícím sněhulákem
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Nemám projektor
+Home.strings::EXTERNAL_DISPLAY_TITLE	Externí displej
+Home.strings::HOME_RENAME_TAKEN	Projekt s tímto názvem už existuje.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Nový projekt
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Již brzy
+Home.strings::HOME_FREE_SLOT_GET_PRO	Získat Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Opravdu chcete přepsat tento uložený soubor?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Lesní linky
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Bezplatné účty mají jeden projekt. Založením nového se „%@“ trvale smaže.
+Home.strings::HOME_GALLERY_COMING_SOON	Již brzy
+Home.strings::HOME_SHADER_AUDIT_TITLE	Kontrola shaderů
+Home.strings::HOME_CREATE_BLANK_PROJECT	Začít od nuly
+Home.strings::HOME_START_NEW_MAPPING	Nový prázdný projekt
+Home.strings::HOME_TEMPLATE_CUBE	Krychle
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Zatím žádné výsledky
+Home.strings::SHADER_AUDIT_CPU_TIMING	Čekání CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	Hotovo
+Home.strings::HOME_FREE_SLOT_GO_PRO	Neomezené projekty
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Kontrola %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Borovicové dárky
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Zapnout oznámení
+Home.strings::HOME_FREE_SLOT_START_TITLE	Začít nový projekt?
+Home.strings::HOME_LOAD_PROJECT	Načíst projekt
+Home.strings::HOME_ADVENT_INTRO_TITLE	Každý den odemkněte sváteční vizuál zdarma!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Svetr se severským vzorem
+Home.strings::HOME_IDEA_FREE	ZDARMA
+Home.strings::HOME_IDEA_USE	Použít
+Home.strings::HOME_RESTORE_SESSION	Obnovit předchozí relaci
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Den %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Rytmická kostka
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projektor připojen
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Akce končí za %@
+Home.strings::HOME_CONNECT_PROJECTOR	Připojit projektor
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Prům. %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Teď ne
+Home.strings::HOME_QUICK_START_GUIDE	Rychlý průvodce
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Čeká na vás poslední adventní dárek. Otevřete ho a odemkněte dnešní vánoční vizuál.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld dní dárků
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Další dárek za
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link nebo AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Bezplatné účty mají jeden projekt. Založením nového se „%@“ přesune do Koše.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Nejlepší kvalita, stabilní a bez zpoždění
+Home.strings::HOME_CATEGORY_CUTE	Roztomilé
+Home.strings::HOME_PROJECTOR_LAG_TIP	Pokud si všimnete zpoždění, zkuste raději připojení kabelem.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Basově pulzující stěna
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Svetr s tučňáčí párty
+Home.strings::HOME_CONNECT_WIRELESS	Bezdrátově
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Bublinová párty
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Svetr „Ho ho ho“
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Váš adventní dárek je tady 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Připojení
+Home.strings::HOME_DUPLICATE	Duplikovat
+Home.strings::HOME_PROJECT_NAME_BASE	Projekt
+Home.strings::HOME_IDEA_NEON_HORIZON	Neonový horizont
+Home.strings::HOME_RENAME_TITLE	Přejmenovat projekt
+Home.strings::HOME_ADVENT_OPEN	Otevřít
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Všechny dárky jsou odemčené!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Změřit dobu vykreslování každého shaderu
+Home.strings::HOME_FILTER_ALL	Vše
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Šalvějové zvonky a stromky
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Brusinkové dárky
+Home.strings::HOME_SAVE_PROJECT	Uložit projekt
+Home.strings::HOME_AUTOSAVED	Automaticky uloženo
+Home.strings::HOME_ADVENT_OPEN_ALL	Otevřít všechny
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Vzor se sněhuláky
+Home.strings::HOME_CONTINUE	Pokračovat
+Home.strings::HOME_IDEAS_ZONE	Začněte nápadem
+Home.strings::HOME_SAVED_PROJECTS	Uložené projekty
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Vzor s mátovými bonbony
+Home.strings::SHADER_AUDIT_FAILED_ROW	Selhalo
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projektor není připojen
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Bezplatná verze je omezena na jeden aktivní projekt.\nProjekt „%@“ bude smazán.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Vizuál odemčen!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Automaticky uloženo · %@
+Home.strings::HOME_TAB_IDEAS	Nápady
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Santovy saně
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Přetáhněte uvolněný roh na místo.
+Home.strings::HOME_SECTION_DESIGNS	Návrhy
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Pastelové proudění
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Borovicové linky
+Home.strings::HOME_SECTION_GET_STARTED	Začít
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Veselé Vánoce! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Klepněte na dárek a otevřete ho
+Home.strings::HOME_SORT_LAST_EDITED	Naposledy upraveno
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Odpojit Lazy Lighting Link nebo AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	Odemčené vizuály: %ld
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Spirálový světelný stromek
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Datum vytvoření
+Home.strings::CAST_STARTED_TITLE	Připojení bylo úspěšné
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Videomapping
+Home.strings::HOME_END_CONNECTION	Ukončit připojení
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Svetr se svítícími stromky
+Home.strings::HOME_MY_PROJECTS	Moje projekty
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Hotové projekty přijdou v budoucí aktualizaci. Toto je jen náhled.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Světla v okně
+Home.strings::HOME_WIRELESS_CONNECTION	Bezdrátové připojení
+Home.strings::CAST_STOPPED_TITLE	Bezdrátové vysílání zastaveno
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Borovicový vzor
+Home.strings::HOME_ADVENT_CARD_TODAY	Dnešní dárek je připravený k otevření
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Nepřipojeno
+Home.strings::HOME_LAST_SESSION	Poslední relace
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Vzor se stromky
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Půlnoční linky
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Jemné sněžení
+Home.strings::CAST_FAILED_TITLE	Bezdrátové vysílání selhalo
+Home.strings::HOME_TEMPLATE_CIRCLE	Kruh
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Průvod perníčků
+Home.strings::HOME_TEMPLATE_SQUARE	Čtverec
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Prohlídka
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Vzor s dárky
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Vzorky: %d • Měření: %@
+Home.strings::HOME_GALLERY	Galerie Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	Zde se zobrazí váš nejnovější projekt.
+Home.strings::HOME_FREE_SLOT_TITLE	Nahradit váš projekt?
+Home.strings::HOME_RESUME	Pokračovat
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Svetr „Cukrová ulička“
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Odemčené dárky zůstanou zdarma do %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Připojit bezdrátově
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Cukrové proužky
+Home.strings::HOME_PRESET_LOAD_FAILED	Tuto předlohu se nepodařilo načíst
+Home.strings::HOME_ADVENT_INTRO_OK	Rozumím
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting používá HomeKit k ovládání barvy a jasu vybraného chytrého světla.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting používá kameru k detekci tvarů, zobrazení živých vizuálů z kamery, sledování pohybu a skenování párovacích kódů.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting používá místní síť k přenosu videa mezi vašimi zařízeními a televizním přijímačem.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Používá Bluetooth k připojení k MIDI zařízením
+InfoPlist.strings::NSUserTrackingUsageDescription	Pomocí sledování zjišťujeme, jak uživatelé naši aplikaci objevili
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting ukládá exportované obrázky a videa do tvých Fotek.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting používá mikrofon, aby vaše vizuály mohly reagovat na hudbu a zvuk.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Před spuštěním sledování AprilTag připojte projektor nebo externí displej.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Vyberte tvar k úpravě
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Hlavní objekt nalezen. Klepněte na Hotovo, nebo přepněte na Tvary pro ruční obrysy.
+Mapping.strings::MAPPING_SHAPE_BOX	Kvádr
+Mapping.strings::MAPPING_DUPLICATE	Duplikovat
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Kruh
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Pozadí mappingu
+Mapping.strings::MAPPING_SHAPE_SQUARE	Čtverec
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Uložit do Fotek
+Mapping.strings::MAPPING_RESET	Obnovit
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Tvar s více body nelze ohnout. Pro pokračování jej obnovte jako čtyřúhelník.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Obrázek
+Mapping.strings::Allow camera access to detect shapes with the camera.	Povolte přístup ke kameře, abyste mohli kamerou rozpoznávat tvary.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normální
+Mapping.strings::MAPPING_HIDE	Skrýt
+Mapping.strings::MAPPING_SHAPE_CUBE	Krychle
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	S tímto nastavením nezbude žádná hloubková oblast. Zmenšete odsazení nebo upravte hranice.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Přidat druhou kotvu
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Výrazné
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Vyberte zdroj obrázku.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Vyberte fotografii. Rozpoznané obdélníky budou černě ohraničené.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Hledání hlavního objektu...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Svisle vlevo
+Mapping.strings::MAPPING_TAB	Mapping
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Detail
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Chyba rozpoznání obdélníků: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Šablonu se nepodařilo exportovat
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Nakreslete větší obrys
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Uzamčeno
+Mapping.strings::MAPPING_CONTOUR_MODE	Režim
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Nakreslete jeden souvislý obrys
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Svisle vpravo
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Není co vložit
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Vpravo
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Čisté
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Zaměření
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Klepněte na tvar
+Mapping.strings::Import from Photos	Importovat z Fotek
+Mapping.strings::MAPPING_TUT_4_BODY	Propojte zvuk, MIDI a pohyb s libovolným parametrem. Světlo se pak pohybuje do rytmu.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Vyjmout
+Mapping.strings::MAPPING_CURVE	Křivka
+Mapping.strings::MAPPING_CONTOUR_TITLE	Výřez Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Krytí
+Mapping.strings::Allow camera access for April Tag Tracking.	Povolte přístup ke kameře pro sledování AprilTag.
+Mapping.strings::Camera	Kamera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Převrátit vodor.
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Zkus šablonu uložit nebo sdílet znovu.
+Mapping.strings::MAPPING_WIDTH	Šířka
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Obnovit jako mnohoúhelník
+Mapping.strings::MAPPING_SPHERE	Koule
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Po dokončení mappingu přejděte do Přehrávání a přidejte obrazový obsah.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normální
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Analýza obrázku…
+Mapping.strings::MAPPING_NEW_SHAPE	Nový tvar
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Přichytávání zapnuto
+Mapping.strings::Mini-map Thumbnails	Náhledy minimapy
+Mapping.strings::MAPPING_EDIT	Upravit
+Mapping.strings::MAPPING_RADIUS	Zaoblené
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Obnovit jako mnohoúhelník?
+Mapping.strings::MAPPING_DEPTH	Hloubka
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Nalezené tvary: %1$d. Vyberte je pomocí tlačítek a klepněte na Hotovo.
+Mapping.strings::MAPPING_HEIGHT	Výška
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Průhledné PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Malá
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Smazat vybraný tvar
+Mapping.strings::MAPPING_FLIP	Převrátit
+Mapping.strings::MAPPING_CUBE_SIZE	Velikost
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Povol přístup k fotkám v Nastavení, aby šlo šablonu uložit. Můžeš ji také exportovat přes Sdílet.
+Mapping.strings::MAPPING_BEND_COACH	Klepnutím na hranu tvaru přidejte ohyb
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Upravit
+Mapping.strings::MAPPING_EDGE_HANDLES	Úchyty hran
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Obrys
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automaticky
+Mapping.strings::MAPPING_DEPTH_CURVE	Hloubková křivka
+Mapping.strings::MAPPING_DEPTH_INSET	Odsazení okraje
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Nahradit pozadí mappingu?
+Mapping.strings::MAPPING_CUBE_TITLE	3D krychle
+Mapping.strings::MAPPING_SNAP_CORNERS	Přichytávat rohy
+Mapping.strings::MAPPING_TUT_4_TITLE	Reagujte na hudbu
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Do zakřiveného tvaru nelze přidávat body. Pro pokračování jej obnovte jako čtyřúhelník.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Vybrat jiný tvar
+Mapping.strings::MAPPING_ANCHOR_COUNT	Kotvy: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Přidejte obraz a efekty
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Analyzovat znovu
+Mapping.strings::April Tag Tracking	Sledování AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Vytvořte referenční obrázek pro zarovnání projekce.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Vodorovně
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Velikost bodů
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Vybráno: %d. Klepnutím přidejte další.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Masku hlavního objektu se nepodařilo vytvořit.
+Mapping.strings::MAPPING_TUT_2_TITLE	Vytvořte a přizpůsobte tvary
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Zobrazit okraj
+Mapping.strings::MAPPING_CONTOUR_FAST	Rychlé
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Šablona mappingu
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Vyfoťte projekci a použijte snímek jako pozadí mappingu.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Obecná nastavení
+Mapping.strings::MAPPING_TUT_3_BODY	V režimu Přehrávání vyplňte tvary živými shadery, videi a efekty.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Podrobné
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Znovu nezobrazovat
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Daleko → Blízko. Přetažením křivky nebo jejího úchytu vytvoříte jeden plynulý ohyb.
+Mapping.strings::Allow camera access to capture a mapping background.	Povolte přístup ke kameře, abyste mohli zachytit pozadí mappingu.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Vložit ze schránky
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Při prvním použití se stáhne model hloubky (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Upravit obraz
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Náhled šablony mappingu
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Velká
+Mapping.strings::MAPPING_DEPTH_PHOTO	Fotka
+Mapping.strings::MAPPING_RECTANGLE_NONE	Nebyly nalezeny žádné obdélníky.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Rozpoznávání tvaru...
+Mapping.strings::MAPPING_TUT_1_TITLE	Promítejte na cokoli
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Otevřít Nastavení
+Mapping.strings::MAPPING_UNHIDE	Zobrazit
+Mapping.strings::MAPPING_ANCHOR_POINT	Kotevní bod
+Mapping.strings::MASK	MASKA
+Mapping.strings::MAPPING_BEND	Ohyb
+Mapping.strings::MAPPING_POINT	Přidat bod
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Rozpoznávání obdélníků…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Importujte obrázek s průhledným pozadím
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Přetažením rohů přizpůsobte tvar povrchu
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Přemístit kotvu %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Chytré rozpoznání tvarů
+Mapping.strings::MAPPING_CONTOUR_FINE	Jemné
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analýza trvala příliš dlouho. Zkuste jednodušší obrázek.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Náhled
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Odebrat kotvu %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Přidat tvar
+Mapping.strings::MAPPING_PERSPECTIVE	Perspektiva
+Mapping.strings::MAPPING_ROTATE	Otočit
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Otevřít fotogalerii
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Přidat průhledný obrázek
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Orientace projektoru
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Hranice %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Fotografie na pozadí
+Mapping.strings::MAPPING_TUT_COACH_ADD	Klepnutím na + přidejte první tvar
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Hlavní objekt
+Mapping.strings::MAPPING_EDGES	Hrany
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Šachovnice
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Neplatný obrázek
+Mapping.strings::MAPPING_EXPORT_SAVED	Uloženo do Fotek
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Vyberte obrázek PNG s průhledným pozadím.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Rozpoznané obdélníky: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Upravit hloubku
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Povolit ukládání do Fotek
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Nahradit
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Zrušeno.
+Mapping.strings::MAPPING_TUT_SKIP	Přeskočit průvodce
+Mapping.strings::4 (Square)	4 (čtverec)
+Mapping.strings::MAPPING_TRANSFORM	Transformace
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Klepnutím na detail na fotce ho uzamknete. Opětovným klepnutím na Kotevní bod akci zrušíte.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Vlevo
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Hlavní objekt nebyl nalezen.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Svisle
+Mapping.strings::MAPPING_TUT_2_BODY	Přidejte čtverce, kruhy, krychle a text. Pak přetáhněte rohy tak, aby kopírovaly skutečný předmět.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Na tomto místě nebyl nalezen tvar. Klepněte znovu.
+Mapping.strings::MAPPING_EXPORT_SHARE	Sdílet
+Mapping.strings::MAPPING_RETURN_HOME	Na úvodní obrazovku
+Mapping.strings::MAPPING_TUT_CONTINUE	Začít tvořit
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Vzhůru nohama
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Střední
+Mapping.strings::MAPPING_EXPORT_SAVING	Ukládání…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Analýza tvarů...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Použijte fotografii jako referenční pozadí.
+Mapping.strings::MAPPING_SHOW_VISUAL	Zobrazit obraz
+Mapping.strings::Corners	Rohy
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Šablona
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Výchozí
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Nebyly nalezeny výrazné tvary. Snižte Min. velikost, nastavte Zaměření na Vše, nebo použijte Hlavní objekt.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Klepněte na tvar, který chcete vyjmout.
+Mapping.strings::MAPPING_TUT_NEXT	Další
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Přepíná mezi typy Výřez, Hloubka a Linie.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Přemístit kotvu
+Mapping.strings::MAPPING_DELETE	Smazat
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Vyberte, jak chcete fotografii použít v Mappingu.
+Mapping.strings::MAPPING_SHAPE_TEXT	Text
+Mapping.strings::Use Template Image	Použít obrázek šablony
+Mapping.strings::MAPPING_ROUND_CORNER	Zaoblit roh
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Mnohoúhelníky nelze použít k deformaci vstupů. Po klepnutí na Přehrávání přepněte na režim masky.
+Mapping.strings::MAPPING_CORNER_RADIUS	Poloměr rohu
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Chybí použitelná obrazová data.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Převrátit svisle
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Odebrat kotvu
+Mapping.strings::A camera is required to capture a mapping background.	K zachycení pozadí mappingu je nutná kamera.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Použít obrázek šablony
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Možnosti
+Mapping.strings::A camera is required for April Tag Tracking.	Sledování AprilTag vyžaduje kameru.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Promítněte čtyři značky AprilTag pro automatické zachycení a zarovnání pozadí.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Lze použít jen jedno pozadí mappingu. Přidáním nového nahradíte to stávající.
+Mapping.strings::MAPPING_CUBE_ROLL	Náklon
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Kontrastní barvy
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Obrázek načten. Rozpoznávání obdélníků…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Citlivost
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Zadejte text
+Mapping.strings::MAPPING_SHAPE_POLYGON	Mnohoúhelník
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Vyfoťte povrch a nechte tvary rozpoznat automaticky
+Mapping.strings::MAPPING_REMOVE_WELD	Rozpojit rohy
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Přidat pozadí mappingu
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Je potřeba přístup ke kameře
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Nejprve zkopírujte obrázek do schránky a zkuste to znovu.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Ručně
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Detail tvaru
+Mapping.strings::MAPPING_TUT_1_BODY	Mapping mění skutečné předměty v projekční plochy. Tvary, které zde nakreslíte, se promění ve světlo z projektoru.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Min. velikost
+Mapping.strings::MAPPING_ROTATE_180	Otočit o 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Vyberte, jak chcete zachytit projekční plochu.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Nastavení mappingu
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Mnohoúhelníky lze použít jen v režimu masky
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Obdélníková maska
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Je na místě
+Onboarding.strings::CONNECTION_PLACE_TITLE	Umístěte projektor
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Zabere 1–2 minuty
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Připojte obě zařízení ke stejné Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Ne, potřebuji projektor
+Onboarding.strings::CONNECTION_LINK_MANUAL	Připojit ručně
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Nastavte své preference
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Vytvářejte působivé vizuály, které oživí váš prostor.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Je zapojeno
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Vytvořte svůj první zkušební videomapping
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Nemáte projektor? Nevadí.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Vyberte ho v seznamu AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projektor připojen
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Nejsnazší nastavení
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Připojte projektor
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Cíl
+Onboarding.strings::WELCOME_TITLE	Vítejte v\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Vyzkoušet na této obrazovce
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link nebo AirPlay, ideální na vyzkoušení.
+Onboarding.strings::CONNECTION_DONE_BODY	Projektor je připravený. Pojďme namapovat váš první objekt.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Jednobarevné
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Ztlumte světla pro nejlepší barvy
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Připojte konec HDMI k projektoru
+Onboarding.strings::CONNECTION_HELP_CABLE	Pevně zasuňte kabel na obou koncích
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Videomapping do kapsy
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Použít raději AirPlay
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Přizpůsobte si předvolby mappingu
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Klepnutím na „%@“ přidáte tvar.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Jak to funguje
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Všechno je připraveno!
+Onboarding.strings::CONNECTION_HELP_LENS	Sundejte krytku objektivu a probuďte projektor z pohotovostního režimu
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Otevřete na projektoru Lazy Lighting Link
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Funguje s jakýmkoli projektorem
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Zapněte projektor a zvolte HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Hledáme kočku
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Projektor zatím nepotřebujete
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Zapněte Apple TV nebo projektor s AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Zkuste tohle a pak to zkontrolujte znovu.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Je otevřená
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Jsou ve stejné Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Přetáhněte uvolněný roh na místo.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Začněte tvořit hned, projektor přidejte později
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Váš první videomapping je hotový
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Připojte kabelem %@ na HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Prohlédněte si doporučené vybavení pro kompletní videomappingovou sestavu.
+Onboarding.strings::ONBOARDING_TAGLINE	Videomapping do kapsy.
+Onboarding.strings::CONNECTION_POWER_BODY	Stiskněte tlačítko napájení a sejměte kryt objektivu, pokud ho má.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Navrhněte svůj první videomapping
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Vytvořte svou první show za pár minut
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Můj první mapping
+Onboarding.strings::CONNECTION_CONNECTING	Připojování…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Mapujte cokoli – stačí vám telefon.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Připojte projektor a promítněte svůj videomapping
+Onboarding.strings::CONNECTION_SKIP_SETUP	Přeskočit nastavení projektoru
+Onboarding.strings::CONNECTION_HELP_POWER	Ujistěte se, že je projektor zapnutý
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Obklad
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Prohlédnout doporučené\nprojektory a příslušenství
+Onboarding.strings::CONNECTION_METHOD_TITLE	Vyberte způsob připojení
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Začít bez projektoru
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link udělá z projektoru bezdrátovou obrazovku a hotová videa umí přehrát i samostatně. Stáhněte si ji z obchodu s aplikacemi v projektoru.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Sledujte, jak se rozsvítí
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Skvělé! Pojďme přehrát váš nový videomapping.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Klepnutím na zvýrazněný vizuál ho rozsviťte.
+Onboarding.strings::WELCOME_SUBTITLE	Videomapping jednoduše
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Propojte Lightning port zařízení %@ s HDMI portem projektoru.
+Onboarding.strings::CONNECTION_METHOD_BODY	Připojte projektor k tomuto zařízení a vytvořte svůj první videomapping.
+Onboarding.strings::CONNECTION_DONE_TITLE	Vše je připraveno!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Propojte USB port zařízení %@ s HDMI portem projektoru.
+Onboarding.strings::CONNECTION_PLACE_BODY	Postavte ho na stůl nebo stativ a namiřte na to, co chcete nasvítit.
+Onboarding.strings::WELCOME_START_BUTTON	Začít
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Připravujeme váš projekt
+Onboarding.strings::CONNECTION_CHECK_NO	Ne, nevidím
+Onboarding.strings::CONNECTION_TV_TITLE	Nemáte projektor? Nevadí.
+Onboarding.strings::ONBOARDING_PICK_BODY	Začněte výběrem šablony
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Projektor zatím nemůžeme najít
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Videomapping je hotový!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	V aplikaci otevřete Live Cast
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Připojit raději bezdrátově
+Onboarding.strings::CONNECTION_CHECK_BODY	Projektor by teď měl zobrazovat bílou mřížku s logem Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	Pokud už projektor máte, pomůžeme vám ho během chvilky připojit. Pokud ne, můžete i tak hned začít tvořit.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Připojte kabel k zařízení %@
+Onboarding.strings::CONNECTION_HELP_PORT	Zkuste jiný port HDMI nebo jiný kabel
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Ukládáme váš videomapping
+Onboarding.strings::CONNECTION_HELP_RETRY	Zkontrolovat znovu
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Pokračováním přijímáte dokumenty „%1$@“ a „%2$@“
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Ano, i ten, který máte schovaný vzadu ve skříni.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Vyberte vzhled
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Pokud má adaptér nabíjecí port, připojte k němu napájení
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Bez zpoždění
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Poprvé? Otevřete průvodce
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	Váš %@ a projektor musí být ve stejné síti.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Natočený na objekt, zhruba na střed
+Onboarding.strings::CONNECTION_CABLE	Připojit kabelem
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Kabelem nebo bezdrátově
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Potřebujete kabel?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Pokud se projektor nepřipojí automaticky, přepněte jeho vstup na HDMI.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Zapněte Apple TV nebo projektor s AirPlay a vyberte ho ze seznamu.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Načítáme vaše vizuály
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Odpojte kabel a znovu ho připojte
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Dostaňme obraz na zeď
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Asi 1–3 m daleko
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Později to můžete změnit.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Čekáme na projektor…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Klepnutím na + vyberte vizuál.
+Onboarding.strings::CONNECTION_POWER_TITLE	Zapněte projektor
+Onboarding.strings::CONNECTION_HDMI_TITLE	Na projektoru zvolte HDMI
+Onboarding.strings::CONNECTION_HELP_INPUT	Nastavte vstup (zdroj) projektoru na HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Hledáme váš projektor…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Krabice
+Onboarding.strings::CONNECTION_CHECK_TITLE	Vidíte tohle na zdi?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Doladit mapping
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Zařízení je připojené, takže jde obvykle o nastavení projektoru.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Začít mapovat
+Onboarding.strings::CONNECTION_TV_BODY	Přehrávejte vizuály přímo tady na obrazovce a projektor připojte, až ho budete mít.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Používáme váš styl
+Onboarding.strings::WELCOME_TITLE_ALT	Vítejte v\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Jen krok k vašemu prvnímu videomappingu
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Zobrazit průvodce připojením
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Použijte jakýkoli projektor
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Je zapnutý
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Připojit můj projektor
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Vytvořte svůj první mapping
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Vyberte šablonu
+Onboarding.strings::CONNECTION_CHECK_YES	Ano, vidím
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Začněte hned tvořit vizuály a projektor připojte později.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Projektor se zobrazí níže. Klepnutím se připojíte.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Všechno přesně sedí.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Vytvořte svůj první projekt
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Prohlédnout kompatibilní kabely
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Pokud ji ještě nemáte, stáhněte ji z obchodu s aplikacemi v projektoru.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Mapujte cokoli – stačí vám iPad.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Ještě nemám projektor
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Vír
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Mihotání
+Parameters.strings::PARAMETERS_BLOOM	Rozptyl světla
+Parameters.strings::PARAMETERS_CHARGE	Náboj
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Unášení
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Hloubková záře
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Počet vrstev
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Náklon fazet
+Parameters.strings::PARAMETERS_SHATTER	Roztříštění
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Dosah stínu
+Parameters.strings::PARAMETERS_VEL_FLOW	Tok rychlosti
+Parameters.strings::PARAMETERS_GROUP_TIME	Čas
+Parameters.strings::PARAMETERS_TRAILS	Stopy
+Parameters.strings::PARAMETERS_TILE_SIZE	Velikost dlaždic
+Parameters.strings::PARAMETERS_SMOKE	Kouř
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Šířka vláken
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Tónování dílků
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Kontrast hran
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Kroucení plamenů
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Teplota lampy
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Průhledné pozadí
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Rozptyl barev
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Počet vláken
+Parameters.strings::PARAMETERS_NODE_COUNT	Počet uzlů
+Parameters.strings::PARAMETERS_ROTATE_X	Rotace X
+Parameters.strings::PARAMETERS_SLICES	Výseče
+Parameters.strings::PARAMETERS_GROUP_RING	Prstenec
+Parameters.strings::PARAMETERS_GROUP_FX	Efekty
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Rychlost palety
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Jiskra pera
+Parameters.strings::PARAMETERS_BRIGHTNESS	Jas
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Záře okrajů
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Hladkost
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Rozklad světla
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Chvění čar
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Dýchání bodů
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Hustota znaků
+Parameters.strings::PARAMETERS_CHAOS	Chaos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Rychlost
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Roztržení
+Parameters.strings::PARAMETERS_SPREAD	Rozptyl
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Šířka blesků
+Parameters.strings::PARAMETERS_VALUE	Hodnota
+Parameters.strings::PARAMETERS_BORDER_COLOR	Barva okraje
+Parameters.strings::PARAMETERS_SWIRL	Vír
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Teplost kovu
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Rychlost tunelu
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Hloubka tepání
+Parameters.strings::PARAMETERS_FLICKER	Blikání
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Vyhlazení kapek
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fyzika
+Parameters.strings::PARAMETERS_POST_FX	Následné efekty
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Komiksová tuš
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Hloubková paralaxa
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Posun dílků
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Měřítko žil
+Parameters.strings::PARAMETERS_TILES	Dlaždice
+Parameters.strings::PARAMETERS_VIEW_Y	Pohled Y
+Parameters.strings::PARAMETERS_BOUNCE	Odraz
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Rozdělení barev
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Výška světla
+Parameters.strings::PARAMETERS_NODES	Uzly
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Promíchání oblastí
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Frekvence palety
+Parameters.strings::PARAMETERS_PHASE_B	Fáze modré
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Šířka světla
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Vlnění kapek
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Cykly barev
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Záře stékání
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Počet ozvěn
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Vrstvy šrafování
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Úhel světla
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Rozestup ozvěn
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Velikost dílků
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Halo
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Vzor
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Počet vrstev
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Změna pixelů
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Dosvit
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Šířka otvoru
+Parameters.strings::PARAMETERS_GROUP_BOX	Krabice
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Barva plamenů
+Parameters.strings::PARAMETERS_POS_Y	Pozice Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Šířka paprsku
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Množství deště
+Parameters.strings::PARAMETERS_DETAIL	Detail
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Posun odstínu
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Ostrost závěsů
+Parameters.strings::PARAMETERS_OBLIQUE	Šikmost
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Pohyb desek
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	Rozdělení RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Pořadí tahů
+Parameters.strings::PARAMETERS_ROTATE	Otočit
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Hloubka reliéfu
+Parameters.strings::PARAMETERS_WARMTH	Teplota
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Mozaika
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Počet blesků
+Parameters.strings::PARAMETERS_COLOR	Barva
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Lesk kapek
+Parameters.strings::PARAMETERS_SMOOTHNESS	Vyhlazení
+Parameters.strings::PARAMETERS_VIGNETTE	Viněta
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Mix trubic
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Velikost bodů
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Přelet odlesku
+Parameters.strings::PARAMETERS_DRAW_HUE	Odstín kresby
+Parameters.strings::PARAMETERS_WALL_HUE	Odstín stěn
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Přitažlivost linií
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Bloudění
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Světlo 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Rychlost přiblížení
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Rychlost blikání
+Parameters.strings::PARAMETERS_FLOW_SPEED	Rychlost toku
+Parameters.strings::PARAMETERS_GROUP_COLOR	Barva
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Šířka pulzu
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Červené světlo
+Parameters.strings::PARAMETERS_PHASE	Fáze
+Parameters.strings::PARAMETERS_REPETITIONS	Opakování
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Odstín hvězd
+Parameters.strings::PARAMETERS_BREATHE	Dýchání
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Nesoutisk
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Reakce na sklon
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Srážka
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Kaskáda
+Parameters.strings::PARAMETERS_HUE_SHIFT	Posun odstínu
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Rozptyl hloubky
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Šířka čar
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Rozestup kruhů
+Parameters.strings::PARAMETERS_DYE_FLOW	Tok barviva
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Šířka čáry
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Záře spár
+Parameters.strings::PARAMETERS_MODE	Režim
+Parameters.strings::PARAMETERS_RING_WIDTH	Šířka prstenců
+Parameters.strings::PARAMETERS_DEPTH	Hloubka
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Délka tahu
+Parameters.strings::PARAMETERS_GROUP_OPENING	Otvor
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Kontrast šrafování
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Velikost štětce
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Středové světlo
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Poloměr kapek
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Šířka laseru
+Parameters.strings::PARAMETERS_DEPTH_CURL	Kroucení
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Stopa skenu
+Parameters.strings::PARAMETERS_ERUPTION	Erupce
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Frekvence barev
+Parameters.strings::PARAMETERS_VEL_TRAILS	Stopy rychlosti
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Krytí
+Parameters.strings::PARAMETERS_SQUARE	Čtverec
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Třpyt
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Sytost doplňku
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Šířka pera
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Deformace textury
+Parameters.strings::PARAMETERS_ACCENT_HUE	Odstín doplňku
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Dosah vlny
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spirály
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Množství barvy
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Lesk
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Čáry pozadí
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Pruhy / Viněta
+Parameters.strings::PARAMETERS_EXPONENT	Exponent
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Rychlost kmitání
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Rychlost cyklu barev
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Měřítko odrazů
+Parameters.strings::PARAMETERS_RINGS	Prstence
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Rozptyl světla
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Útlum
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Alfa vrstvy
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Velikost kapek
+Parameters.strings::PARAMETERS_NODE_ORBIT	Oběžná dráha uzlů
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Žár
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Zesílení světel
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Jas vody
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Šířka olova
+Parameters.strings::PARAMETERS_CORE_BIAS	Váha středu
+Parameters.strings::PARAMETERS_L2_INTENSITY	Intenzita L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Perleťová bílá
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Výška otvoru
+Parameters.strings::PARAMETERS_SEQUENCE	Sekvence
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Měřítko buněk
+Parameters.strings::PARAMETERS_PALETTE	Paleta
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Barevné stupně
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Hloubkový náboj
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Sytost
+Parameters.strings::PARAMETERS_KALEIDO	Kaleidoskop
+Parameters.strings::PARAMETERS_SPEED	Rychlost
+Parameters.strings::PARAMETERS_CURVE	Křivka
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Zesílení tvaru
+Parameters.strings::PARAMETERS_NODE_SIZE	Velikost uzlů
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Záře stopy
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_GRAVITY	Gravitace
+Parameters.strings::PARAMETERS_HORIZONTAL	Vodorovně
+Parameters.strings::PARAMETERS_ITERATIONS	Iterace
+Parameters.strings::PARAMETERS_LINE_WIDTH	Šířka čáry
+Parameters.strings::PARAMETERS_BREAKUP	Rozpad
+Parameters.strings::PARAMETERS_COLOR_BOOST	Zvýraznění barev
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Počet stuh
+Parameters.strings::PARAMETERS_INTENSITY	Intenzita
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Rychlost cyklu
+Parameters.strings::PARAMETERS_RAINBOW	Duha
+Parameters.strings::PARAMETERS_PULSE	Pulz
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Tvar
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Struktura
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Jas látky
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Tloušťka stěn
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Kývání větrem
+Parameters.strings::PARAMETERS_BANDS	Pásy
+Parameters.strings::PARAMETERS_WIDTH	Šířka
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Chvění ruky
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Tok
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Směr průchodu
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Počet závěsů
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Bzučení
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Odstín laseru
+Parameters.strings::PARAMETERS_ROTATE_Y	Rotace Y
+Parameters.strings::PARAMETERS_PETALS	Okvětní lístky
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Rozptyl duhy
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Odstín A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Jas pozadí
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Termovize
+Parameters.strings::PARAMETERS_PAN_BASE	Základní posun
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Míra deformace
+Parameters.strings::PARAMETERS_WAVE_SPEED	Rychlost vln
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Řádkování
+Parameters.strings::PARAMETERS_OVERSCAN	Přesah obrazu
+Parameters.strings::PARAMETERS_WARP_SCALE	Měřítko deformace
+Parameters.strings::PARAMETERS_FOV	Zorné pole
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Hloubková křivka
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Rozsvícené trubice
+Parameters.strings::PARAMETERS_INK_TRAILS	Stopy inkoustu
+Parameters.strings::PARAMETERS_ROUGHNESS	Drsnost
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Ostrost hřebenu
+Parameters.strings::PARAMETERS_Z_SPEED	Rychlost Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Šířka paprsku
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Měkkost kouře
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Zelená / fialová
+Parameters.strings::PARAMETERS_SCALE	Měřítko
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Cyklus barev
+Parameters.strings::PARAMETERS_GAMMA	Gama
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Vyhlazení kaleida
+Parameters.strings::PARAMETERS_GROUP_BORDER	Okraj
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Velikost roje
+Parameters.strings::PARAMETERS_GROUP_DRAW	Kresba
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Modré světlo
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Dotyk
+Parameters.strings::PARAMETERS_REPEAT	Opakovat
+Parameters.strings::PARAMETERS_ROTATE_BASE	Základní rotace
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Hloubka záhybů
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Světlo
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Jas kůry
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Hloubková deformace
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Materiál
+Parameters.strings::PARAMETERS_LIGHT_MODE	Světlý režim
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Žhnutí
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Rychlost stékání
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Zrno
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Transformace
+Parameters.strings::PARAMETERS_RADIUS	Poloměr
+Parameters.strings::PARAMETERS_TWIST	Zkroucení
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Počet sloupců
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Zkroucení
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Výtrysk jisker
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Sbor
+Parameters.strings::PARAMETERS_WIGGLE	Kmitání
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Hustota šrafování
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Šířka prstenců
+Parameters.strings::PARAMETERS_HUE_SPEED	Rychlost odstínu
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Lom světla
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Přilnavost hran
+Parameters.strings::PARAMETERS_FILL_OPACITY	Krytí výplně
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Lesk laku
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplituda
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Posun trhlin
+Parameters.strings::PARAMETERS_THICKNESS	Tloušťka
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Zdroj palety
+Parameters.strings::PARAMETERS_EMBERS	Žhavé uhlíky
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Dýchání
+Parameters.strings::PARAMETERS_GROUP_LOOK	Vzhled
+Parameters.strings::PARAMETERS_COLOR_FLOW	Tok barev
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Kontrast šmouh
+Parameters.strings::PARAMETERS_VIEW_X	Pohled X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Větvení
+Parameters.strings::PARAMETERS_BACKGROUND	Pozadí
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Výplň výseče
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Tok textury
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Rozteč bodů
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Tloušťka tuše
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Kontrast textury
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Výška světla
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Tónové pásmo
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Barva inkoustu
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Kolize tvarů
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Reliéf povrchu
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Frekvence kmitání
+Parameters.strings::PARAMETERS_GROUP_POST	Postprodukce
+Parameters.strings::PARAMETERS_FADE	Vyblednutí
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Zelené světlo
+Parameters.strings::PARAMETERS_MELT	Tání
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Dosah spojnic
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Vyhlazení záhybů
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Počet záhybů
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Síla čočky
+Parameters.strings::PARAMETERS_LIGHT	Světlo
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Váha tvaru
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Rozsah úderů
+Parameters.strings::PARAMETERS_SHARPNESS	Ostrost
+Parameters.strings::PARAMETERS_CORONA	Světelná koróna
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Hloubkový ohyb
+Parameters.strings::PARAMETERS_BRANCHES	Větve
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Základní rotace Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Měřítko mlhoviny
+Parameters.strings::PARAMETERS_STRIPES_VIG	Pruhy/Viněta
+Parameters.strings::PARAMETERS_DEPTH_HUE	Odstín
+Parameters.strings::PARAMETERS_FLOW	Tok
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Míra odstínu
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Zrcadlový odlesk
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Použít na všechna videa
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Třpytění
+Parameters.strings::PARAMETERS_MOTION	Pohyb
+Parameters.strings::PARAMETERS_SIZE	Velikost
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Šířka stuh
+Parameters.strings::PARAMETERS_LAYERS	Vrstvy
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Iterace tlaku
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Růst měřítka
+Parameters.strings::PARAMETERS_LIQUIFY	Zkapalnění
+Parameters.strings::PARAMETERS_WARP_SPEED	Rychlost deformace
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Tón inkoustu
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Měřítko textury
+Parameters.strings::PARAMETERS_GROUP_MOTION	Pohyb
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Rozvětvení
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Detail barev
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Četnost poruch
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Jas
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Doznívání ozvěn
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Krytí pozadí
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Záře hvězd
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Propustnost
+Parameters.strings::PARAMETERS_GROUP_GLOW	Záře
+Parameters.strings::PARAMETERS_WARP_AMT	Míra deformace
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Běžci
+Parameters.strings::PARAMETERS_ROT_X_BASE	Základní rotace X
+Parameters.strings::PARAMETERS_STYLE	Styl
+Parameters.strings::PARAMETERS_PALETTE_VAL	Jas palety
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Výška plamenů
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Dosah
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Síla tónování
+Parameters.strings::PARAMETERS_FOCAL	Ohnisková vzdál.
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Měkká alfa
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Barva hřebenu
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Poloměr buněk
+Parameters.strings::PARAMETERS_SPIN	Otáčení
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Třpyt
+Parameters.strings::PARAMETERS_CURL	Kroucení
+Parameters.strings::PARAMETERS_ORBIT	Oběžná dráha
+Parameters.strings::PARAMETERS_COVERAGE	Pokrytí
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Sledovat tahy
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Detail tahů
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Měřítko fraktálu
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Rozestup vrstev
+Parameters.strings::PARAMETERS_SPARK	Jiskra
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Počet kontur
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Výdrž
+Parameters.strings::PARAMETERS_HUE	Odstín
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Záře
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Záblesk oblohy
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Odstín běžce
+Parameters.strings::PARAMETERS_FALLOFF	Útlum
+Parameters.strings::PARAMETERS_GROUP_NOISE	Šum
+Parameters.strings::PARAMETERS_BORDER	Okraj
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Počet řádků
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Reakce na hloubku
+Parameters.strings::PARAMETERS_TORUS_TUBE	Trubice toru
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Záře světlušek
+Parameters.strings::PARAMETERS_VIEW_Z	Pohled Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlinův režim
+Parameters.strings::PARAMETERS_SHAPE	Tvar
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulence
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Úhel skenu
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Rozpraskání
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Hloubka vln
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Rozptyl kapek
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Pop kontrast
+Parameters.strings::PARAMETERS_OPEN	Otevřít
+Parameters.strings::PARAMETERS_WAVE	Vlna
+Parameters.strings::PARAMETERS_CLEAR	Vymazat
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Tunel
+Parameters.strings::PARAMETERS_ROUNDNESS	Zaoblení
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Cyklus barev
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Četnost úderů
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Rychlost rotace
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Rotace rastru
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Síla vln
+Parameters.strings::PARAMETERS_GLOW	Záře
+Parameters.strings::PARAMETERS_INK	Inkoust
+Parameters.strings::PARAMETERS_GROUP_BLOB	Kapka
+Parameters.strings::PARAMETERS_PALETTE_SAT	Sytost palety
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Vržené stíny
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Šířka spár
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Počet prstenců
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Lom vody
+Parameters.strings::PARAMETERS_PHASE_R	Fáze červené
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Rotace
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Měřítko hranolu
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Rotace textury
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Zaměření na hrany
+Parameters.strings::PARAMETERS_WOBBLE	Chvění
+Parameters.strings::PARAMETERS_LINES	Čáry
+Parameters.strings::PARAMETERS_COMPLEXITY	Složitost
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Délka stopy
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Měřítko tepání
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Síla světla
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Posun záhybů
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Osvětlení
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Teplota
+Parameters.strings::PARAMETERS_ECHO	Ozvěna
+Parameters.strings::PARAMETERS_INK_BRIGHT	Jas inkoustu
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Hustota vrstevnic
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Světlo 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Světlost
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Měřítko sklíček
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Poloměr toru
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Duhovost
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Míchání barvy
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Hloubkový lom
+Parameters.strings::PARAMETERS_DARKNESS	Tmavost
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Rozteč mřížky
+Parameters.strings::PARAMETERS_RATE	Tempo
+Parameters.strings::PARAMETERS_BEND	Ohyb
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Pohyb barev
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Doznívání
+Parameters.strings::PARAMETERS_FOLD	Přehyb
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Blikání
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Jas mlhoviny
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Kapalina
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Textura
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Měřítko kouře
+Parameters.strings::PARAMETERS_TINT	Zabarvení
+Parameters.strings::PARAMETERS_FILL_COLOR	Barva výplně
+Parameters.strings::PARAMETERS_EVOLVE	Vývoj
+Parameters.strings::PARAMETERS_COLOR_SPEED	Rychlost barev
+Parameters.strings::PARAMETERS_L1_INTENSITY	Intenzita L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Posun barev
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Počet čar
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Zubatost
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Délka pruhů
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Míra výplně
+Parameters.strings::PARAMETERS_ROTATION	Rotace
+Parameters.strings::PARAMETERS_ZOOM	Přiblížení
+Parameters.strings::PARAMETERS_BACK_Z	Zadní stěna Z
+Parameters.strings::PARAMETERS_DROP	Pád
+Parameters.strings::PARAMETERS_DARK_MODE	Tmavý režim
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Výkyv odstínu
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Velikost hvězd
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Průměr trubice
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Zesílení barev
+Parameters.strings::PARAMETERS_POS_X	Pozice X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Velikost kapek
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Výplň pásem
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Úhel stékání
+Parameters.strings::PARAMETERS_BLOB_COUNT	Počet kapek
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Puls spojnic
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Průsvitnost
+Parameters.strings::PARAMETERS_FREQUENCY	Frekvence
+Parameters.strings::PARAMETERS_MORPH	Proměna tvaru
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fraktál
+Parameters.strings::PARAMETERS_SHINE	Lesk
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Záře hlavy
+Parameters.strings::PARAMETERS_AMOEBAS	Améby
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Bod tání
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Palivo
+Parameters.strings::PARAMETERS_VERTICAL	Svisle
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Měřítko fazet
+Parameters.strings::PARAMETERS_SATURATION	Sytost
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Rozsah hloubky
+Parameters.strings::PARAMETERS_GROUP_FILL	Výplň
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Chaos sloupců
+Parameters.strings::PARAMETERS_FORCE	Síla
+Parameters.strings::PARAMETERS_CELL_SIZE	Velikost buněk
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Měřítko vln
+Parameters.strings::PARAMETERS_GROUP_FLARE	Záblesk
+Parameters.strings::PARAMETERS_MOVE	Posun
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Barva plynu
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Délka stékání
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Rotace
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Velikost bloků
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Vlnky
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Křížové vlny
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Hustota bodů
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Počet proudů
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometrie
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Tempo dýchání
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Úhel oběhu
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Počet hvězd
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Ovládání
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Signál
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Odstín světlušek
+Parameters.strings::PARAMETERS_ANIM_SPEED	Rychlost animace
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Záře obrysů
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Odstín tónování
+Parameters.strings::PARAMETERS_GROUP_VIEW	Pohled
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulence
+Parameters.strings::PARAMETERS_DRIFT	Unášení
+Parameters.strings::PARAMETERS_PHASE_G	Fáze zelené
+Parameters.strings::PARAMETERS_WANDER	Bloudění
+Parameters.strings::PARAMETERS_STRANDS	Vlákna
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Záře hran
+Parameters.strings::PARAMETERS_WARP	Deformace
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Výstupní jas
+Parameters.strings::PARAMETERS_OPACITY	Krytí
+Parameters.strings::PARAMETERS_RIPPLE	Vlnky
+Parameters.strings::PARAMETERS_AMBIENT	Okolní světlo
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Rozvržení
+Parameters.strings::PARAMETERS_DOT_RADIUS	Poloměr bodu
+Parameters.strings::PARAMETERS_SPACING	Rozestupy
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Počet pixelů
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Rychlost protisměru
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Výstup
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plazma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Odstín blesku
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Zamlžení skla
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Živost
+Parameters.strings::PARAMETERS_OCTAVES	Oktávy
+Parameters.strings::PARAMETERS_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_DENSITY	Hustota
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Hustota hvězd
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Nabírání barvy
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Ohon komety
+Parameters.strings::PARAMETERS_VARIATION	Variace
+Parameters.strings::PARAMETERS_SCROLL	Posouvání
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Dráhy
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Šířka žil
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Vyleštění
+Parameters.strings::PARAMETERS_GROUP_RINGS	Prstence
+Parameters.strings::PARAMETERS_TIME_SPEED	Rychlost času
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Šířka stuh
+Parameters.strings::PARAMETERS_GROUP_WARP	Deformace
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Odstín B
+Parameters.strings::PARAMETERS_BAND_PUSH	Posun pásů
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Krytí okraje
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Zdůrazněné vrstevnice
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Chcete původní přepsat, nebo uložit novou kopii?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Plynule prolnout jednu scénu do další
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Nebyly nalezeny žádné kamery. Připojte kameru a klepněte na Obnovit.
+Play.strings::PLAY_ALL	Vše
+Play.strings::TV_AIRPLAY_PICKER_HELP	Vyberte projektor, televizi nebo Apple TV — připojí se automaticky. Nevidíte je? Použijte Zrcadlení obrazovky v Ovládacím centru.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Otevřete Ovládací centrum
+Play.strings::TV_UPLOAD_MISSING_FILE	Chybí soubor nahrávky.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Síla vstřiku
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	V případě potřeby se stahuje z iCloudu. Nechte tuto obrazovku otevřenou nebo klepněte na Zrušit.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Nižší datový tok a větší rezerva při odesílání pro stabilnější přehrávání.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Vizuál na pozadí maskovaný tvary: jeden souvislý obraz přes všechny tvary.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Krytí sousedních snímků
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Připojit
+Play.strings::SKETCH_ERASER	Guma
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Televizi nelze kontaktovat. Ověřte, že jsou obě zařízení na stejné Wi-Fi a TV aplikace je otevřená.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Táhněte rohy fotografie, dokud bílý rámeček 16:9 neodpovídá projekci. Gestem dvou prstů přibližujte a posouvejte pro přesnější úpravy.
+Play.strings::TV_WIRELESS_CAST_TITLE	Bezdrátové připojení
+Play.strings::TV_LAZY_LINK_TITLE	Připojit přes Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — čeká na signál…
+Play.strings::TV_PAIR_REJECTED_FORMAT	Televize odmítla ověření (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d sn.
+Play.strings::PLAY_DRAW_EFFECTS	Efekty kreslení
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Určete, které efekty se použijí před ořezem vstupu a které po něm.
+Play.strings::SKETCH_DRAW_IN	Kreslit v
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Odstín kresby
+Play.strings::FX_NAME_ZOOM	Přiblížení
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Sudá–lichá
+Play.strings::PLAY_SHADERS	Shadery
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Aktualizováno: %@
+Play.strings::PLAY_BANK_HEADING	BANKA
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Přidejte první efekt
+Play.strings::SHADER_PARAM_SPEED	Rychlost
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Přijímá na všech MIDI kanálech
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Vyberte zařízení ze seznamu
+Play.strings::TV_NO_PROJECTORS_FOUND	Projektory nenalezeny
+Play.strings::PARAM_INFO_SET_BPM	Nastavit BPM
+Play.strings::PLAY_SAVE_CANCEL	Zrušit
+Play.strings::PLAY_FX_PRE_CROP	Před ořezem
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Efekty se vrství přes vizuál.\nZkuste Kaleidoskop nebo Dlaždice.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Povolte aplikaci Lazy Lighting v Nastavení přístup k místní síti, aby mohla najít vaši televizi.
+Play.strings::PLAY_FULL_SCREEN	Celá obrazovka
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Obnovit
+Play.strings::PLAY_RECORD_DURATION	Délka
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Pokud chcete projektor nastavit později, můžete to udělat tady.
+Play.strings::PLAY_RECORD_TITLE	Nahrát
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Zrušit
+Play.strings::PLAY_DRAW	Kreslit
+Play.strings::PLAY_PREVIEW_EMPTY	Začněte přidáním vizuálu
+Play.strings::PLAY_VISIBILITY	Viditelnost
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Stáhněte aplikaci Lazy Lighting Link do projektoru s Android TV nebo Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Vrátí nastavení, ořez a efekty vizuálu na výchozí hodnoty.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Zobrazí název projektu vedle ikony nastavení v horní liště.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Přiřadit MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Pohněte hardwarovým ovladačem pro přiřazení nebo zadejte jeho číslo CC.
+Play.strings::TV_CAST_WIFI_HINT	Ujistěte se, že Lazy Lighting Link i vaše zařízení jsou na stejné Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Hlasitost
+Play.strings::PLAY_SAVE_SAVE_NEW	Uložit jako nové
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Připojeno k televizi
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Podsvícení
+Play.strings::SKETCH_REGION_OUTSIDE	Vně tvarů
+Play.strings::SHADER_PARAM_DIAGONAL	Diagonála
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Uložený zdrojový obrázek se nepodařilo načíst.
+Play.strings::PARAM_MIDI_LEARN	Naučit
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Vizuály: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Přesah obrazu
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Výstup
+Play.strings::SHADER_PARAM_ENABLED	Zapnuto
+Play.strings::PARAM_MIDI_MORE_INFO	Další informace
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Zdrojový obrázek se nepodařilo převést na data.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Přidat parametr
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Otevřete „Playback“ v aplikaci Lazy Lighting Link a ověřte, že jsou obě zařízení na stejné Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Zobrazit obrys tvaru při ořezu
+Play.strings::PLAY_VIDEO_APPLY_ALL	Použít na všechna videa
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Zadat IP adresu
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Vyberte projektor
+Play.strings::PLAY_RECORD_START	Spustit
+Play.strings::PLAY_BALL_DROP_CIRCLE	Kruh
+Play.strings::PLAY_SAVE_OVERWRITE	Přepsat
+Play.strings::TV_PLAYBACK_AVAILABLE	Připraveno k přehrávání
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Nižší hodnoty snižují zátěž vykreslování a mohou zabránit poklesům FPS.
+Play.strings::PARAM_INFO_VALUE_BODY	Posuvník nastavuje základní hodnotu parametru. Po přiřazení modulačního zdroje řídí parametr zdroj automaticky a posuvník rozsahu určuje počáteční a koncovou hodnotu. Přetažením jednoho úchytu za druhý obrátíte odezvu. Úzký rozsah znamená jemný pohyb, široký výrazný.
+Play.strings::SHADER_PARAM_CENTER_X	Střed X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Štětec Sprej
+Play.strings::SKETCH_STROKE_SMOOTHING	Vyhlazení tahů
+Play.strings::PLAY_DRAG_TO_DRAW	Tažením kreslete
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Šířka okraje
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Připojte projektor nebo externí displej pro zobrazení živých statistik výstupu.
+Play.strings::PLAY_MASK_NO_SHAPES	Přidejte tvar mapování a začněte používat Masku nebo Výřez.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Přidejte první efekt
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Sprej
+Play.strings::PARAM_PREVIEW_RESIZE	Změnit velikost náhledu
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Velikost
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Není k dispozici
+Play.strings::PLAY_EDIT_MAPPING	Upravit mapování
+Play.strings::TV_MANUAL_ENTRY	Ručně
+Play.strings::PLAY_LOAD	Načíst
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Efekty
+Play.strings::TV_STOP_WIRELESS_CAST	Zastavit bezdrátový přenos
+Play.strings::SKETCH_UPDATED_JUST_NOW	Právě teď
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	V místech překryvu maskovaných tvarů režim Sudá–lichá překryv vyřízne, zatímco Sloučit jej ponechá vyplněný.
+Play.strings::SHADER_PARAM_AMOUNT	Míra
+Play.strings::PLAY_VISUAL_UNASSIGNED	Bez přiřazeného tvaru
+Play.strings::FX_NAME_FISHEYE	Rybí oko
+Play.strings::TV_COULD_NOT_CONNECT	Připojení se nezdařilo
+Play.strings::PLAY_HIDE	Skrýt
+Play.strings::TV_CONNECT_MANUALLY	Připojit ručně
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Odeslat do televize
+Play.strings::PLAY_VIDEO_PAUSE	Pozastavit
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Síla dosvitu
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viskozita
+Play.strings::PLAY_RESET_VISUAL	Obnovit vizuál
+Play.strings::TV_MANUAL_IP_MESSAGE	Zadejte IP adresu televizoru uvedenou v části Ruční připojení.
+Play.strings::PLAY_UNHIDE_VISUAL	Zobrazit vizuál
+Play.strings::TV_AIRPLAY_BODY	Otevřete Ovládací centrum, klepněte na Zrcadlení obrazovky a vyberte Apple TV nebo displej AirPlay. Lazy Lighting obrazovku automaticky rozpozná a pošle na ni projekci.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Aktuální snímek byl uložen do Fotek.
+Play.strings::PLAY_PRESET_DELETE	Smazat předvolbu
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Uložená mapování
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Přidejte první vizuál\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Tento projektor nepodporuje %@. Zjištěná obnovovací frekvence: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Zkusit znovu
+Play.strings::PLAY_SCENE_TRANSITION	Přechod
+Play.strings::PLAY_VISUAL_COVERED	Zakryto jiným vizuálem
+Play.strings::PLAY_PERFORMANCE_MODE	Výkon
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Klepnutím přidáte první vizuál
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay může způsobit zpoždění a nižší kvalitu. Pokud možno použijte HDMI.
+Play.strings::PLAY_SCENE_COLOR	Barva scény
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Zobrazit deformovaný náhled
+Play.strings::FX_NAME_KALEIDOSCOPE	Kaleidoskop
+Play.strings::PLAY_SETTINGS_TITLE	Nastavení přehrávání
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Při posouvání v Upravit nebo Efektech skryje jen seznam vizuálů.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Posuňte přehrávací hlavu dál od okraje klipu.
+Play.strings::SKETCH_CLOSE_TITLE	Zavřít tuto kresbu?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Uložit
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Renderování %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	O vrstvu dozadu
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Projektor rozsvítíme bíle a otevřeme kameru. Pak upravíte rohy fotografie a můžete kreslit snímek po snímku.
+Play.strings::SKETCH_DEVICE_PHOTO	Fotka na zařízení
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Importovat zvukový soubor
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Síla záře
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — nepřiřazeno
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Scéna %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Povolte v Nastavení přístup k Fotkám pro uložení exportovaného videa.
+Play.strings::TV_HAVING_ISSUES	Nemůžete najít projektor?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Odeslat do televize
+Play.strings::PARAM_INFO_FACE_TITLE	Sledování obličeje
+Play.strings::PLAY_SCENES_INFO_BODY	Scéna je úplný snímek vizuálů: každé přiřazení, efekt i nastavení. Vytvořte scénu pro každou část vystoupení (úvod, drop, ambient…) a při hraní je přepínejte jedním klepnutím; mapování zůstane na místě. Změny se vždy ukládají do aktivní scény.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Zadejte číslo CC hardwarového ovladače, který chcete přiřadit.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Mizení dosvitu
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Před exportem přidejte alespoň jednu scénu.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Zde nelze rozdělit
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Seřaďte scény k hudbě
+Play.strings::TV_RECOMMENDED_BADGE	DOPORUČENO
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Zarovnejte promítanou plochu s vnitřním obdélníkem. Okolní okraje se zachovají.
+Play.strings::SKETCH_BRUSH_SIZE	Velikost štětce
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Přístup k místní síti je vypnutý
+Play.strings::PLAY_TRANSITION_DISSOLVE	Prolnutí
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gama
+Play.strings::PLAY_INVERSE_MASK	Inverzní maska
+Play.strings::TV_PROJECTORS_SECTION	Dostupné projektory
+Play.strings::PLAY_TIMELINE_MUSIC	Hudba
+Play.strings::TV_MANUAL_SCAN_QR	Naskenovat QR kód
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Vybrat kameru
+Play.strings::PLAY_CUTOUT	Výřez
+Play.strings::PLAY_HIDE_ON_PAUSE	Skrýt při pozastavení
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Ztlumit importovaná videa
+Play.strings::PLAY_ABOUT_MASKS	O maskách
+Play.strings::PLAY_FADE	Vyblednutí
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Zvolte délku a spusťte nahrávání
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Obnovit vizuál?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Zobrazit průvodce připojením
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Odstín okraje
+Play.strings::TV_PAIR_INVALID_RESPONSE	Televize vrátila neplatnou ověřovací odpověď.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Při posouvání ponechá horní lištu a seznam vizuálů viditelné.
+Play.strings::PLAY_NONE	Vymazat
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Odeslání se nezdařilo
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	O vrstvu dopředu
+Play.strings::TV_CAST_REJECTED	Televize připojení odmítla. Zkuste to znovu.
+Play.strings::PLAY_CROP_UNIFORM	Rovnoměrně
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Aplikaci teď můžete zavřít. Vizuál se bude dál přehrávat na televizi.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Ruční zadání
+Play.strings::PLAY_TUT_TAP_SHAPES	Klepnutím na tvary použijete vizuály
+Play.strings::PARAM_INFO_FACE_BODY	Ovládejte parametr pohyby hlavy před kamerou: X a Y sledují polohu obličeje, Otočení jeho náklon. Nejprve zapněte sledování v nabídce Reakce na zvuk.
+Play.strings::PLAY_IMPORT_IMAGE	Importovat obrázek
+Play.strings::TV_CAST_BUFFER_SECTION	Vyrovnávací paměť přenosu
+Play.strings::PLAY_DELETE	Smazat
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Fotku nelze načíst
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Povolte přístup k Fotkám pro uložení exportovaného videa.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Při posouvání v Upravit skryje horní lištu a seznam vizuálů.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Ostrost odlesků
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Vizuály: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Obecná nastavení
+Play.strings::TV_PLAYBACK_SENDING	Odesílání do %@…
+Play.strings::PLAY_REMOTE_VIDEO	Vzdálené video
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Ovládejte parametr hardwarovým otočným nebo posuvným ovladačem. Otevřete MIDI, zvolte „Naučit“ a pohněte ovladačem, nebo zadejte jeho číslo CC ručně. Přiřazení parametrů přijímají toto CC na všech MIDI kanálech. Kontrolery připojte v nabídce Reakce na zvuk.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Fotku nelze načíst. Byl obnoven tvar Kruh.
+Play.strings::PLAY_IMPORT_VIDEO	Importovat video
+Play.strings::PLAY_FULLSCREEN	Celá obrazovka
+Play.strings::PARAM_INFO_AUDIO_BODY	Nechte vizuál reagovat na hudbu z mikrofonu. Basy, Středy a Výšky sledují různá frekvenční pásma: basy pulzují s kopákem, výšky s hi-hat. Hlasitost sleduje celkovou úroveň. Klepnutím zdroj přiřaďte a rozsahem nastavte sílu reakce. Tip: basy přiřazené velikosti nebo jasu vytvoří pulz do rytmu.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Vybraná televize už není dostupná.
+Play.strings::PLAY_SEND_TO_BACK	Přesunout dospod
+Play.strings::PLAY_VIDEO_PLAY	Přehrát
+Play.strings::PARAM_MIDI_ASSIGN	Přiřadit
+Play.strings::PLAY_SOLID_COLOR_MASK	Jednobarevná maska
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Je nutný přístup k Fotkám
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Tvary: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Přepnout na živé vysílání
+Play.strings::SHADER_PARAM_SLICES	Výseče
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Tělo %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulence
+Play.strings::PLAY_TAP_TO_ADD_FX	Klepnutím přidáte efekt
+Play.strings::TV_CAST_BUSY	Do této televize už přenáší obraz jiné zařízení. Ukončete tento přenos a zkuste to znovu.
+Play.strings::SKETCH_REGION_INSIDE	Uvnitř tvarů
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Nahrávání se nepodařilo připravit.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Maska zobrazí vizuál jen uvnitř vybraných tvarů. Výřez vybrané tvary z vizuálu odebere.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Snímek %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Hodnota a rozsah
+Play.strings::PLAY_RECORD_CLOSE	Zavřít
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Aktuální snímek se nepodařilo uložit.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Rychlost cyklu
+Play.strings::PLAY_LEARN_MORE	Další informace
+Play.strings::PLAY_SAVE_UPDATED_DATE	Aktualizováno 
+Play.strings::PARAM_INFO_HAND_TITLE	Sledování ruky
+Play.strings::PLAY_BALL_DROP_GRAVITY	Gravitace
+Play.strings::PLAY_REORDER_INPUT	Změnit pořadí vstupů
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Již existuje
+Play.strings::PLAY_SAVE_SAVED	Uloženo
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Přidávání zvuku…
+Play.strings::PLAY_VISUAL_HIDDEN	Vizuál skrytý
+Play.strings::SHADER_PARAM_CENTER_Y	Střed Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Vizuál se nepodařilo načíst
+Play.strings::PLAY_EDIT_CROP	Upravit ořez
+Play.strings::PLAY_VISUALS_SEE_ALL	Zobrazit vše
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Efekty a ořez
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Nota %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Odraz
+Play.strings::PLAY_FIRST_EFFECT_BODY	Efekty se vrství přes vizuál.\nZkuste Kaleidoskop nebo Dlaždice.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Držte telefon co nejblíže objektivu projektoru.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Směr
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Střih přímo na další scénu
+Play.strings::TV_CONNECTING	Připojování…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	V záhlaví Přehrávání zobrazí malý živý ukazatel FPS.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Namiřte projektor na povrch, který chcete obkreslit.
+Play.strings::PLAY_ABOUT_EFFECTS	O efektech
+Play.strings::PLAY_SAVE_UPDATED	Aktualizováno
+Play.strings::TV_PAIR_PIN_TITLE	Zadat PIN televize
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Otočení
+Play.strings::PARAM_INFO_MOD_BODY	LFO opakovaně zvyšují a snižují parametr ve vlně bez vstupního signálu. Synchronizované LFO sledují globální BPM. Obálky při každém spuštění jednou vystoupají a klesnou. Od každého typu jsou čtyři; rychlost a tvar nastavíte v nabídce Reakce na zvuk. Jeden LFO může ovládat více parametrů najednou.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Rozlišení
+Play.strings::TV_AIRPLAY_NOTE	AirPlay má větší zpoždění než Lazy Lighting Link. Pro živá vystoupení doporučujeme Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Klepněte na Zrcadlení obrazovky
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Střední paměť. Vhodná výchozí volba pro místní přenos.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Síla kapek
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Při posouvání
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Srovnejte rámeček.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Vizuál se zobrazí jen na vybraných tvarech.
+Play.strings::PLAY_PLAYBACK_REPEAT	Opakovat
+Play.strings::PLAY_SAVE_FAILED	Uložení se nezdařilo
+Play.strings::PLAY_SCENE_OPEN	Otevřít
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	V části Přizpůsobení zobrazí naposledy vybraný tvar, který není obdélník.
+Play.strings::SKETCH_REGION_INVERSE	Inverzní
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Malá paměť. Nejmenší zpoždění, ale vyžaduje stabilní Wi-Fi.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Smazat „%@“?
+Play.strings::SKETCH_REGION_EVERYWHERE	Všude
+Play.strings::PLAY_PLAYBACK_ONCE	Jednou
+Play.strings::TV_READ_CONNECTION_GUIDE	Přečíst průvodce připojením
+Play.strings::PARAM_INFO_MOD_TITLE	LFO a obálka
+Play.strings::Adjust audio to new scene length	Přizpůsobit zvuk nové délce scény
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Obrácené pořadí vrstev
+Play.strings::SKETCH_NAME_PLACEHOLDER	Název kresby
+Play.strings::PLAY_CUTOUT_APPLIED	Výřez použit
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Ručně zadaný projektor
+Play.strings::PLAY_FX_POST_CROP	Po ořezu
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Otevřít Nastavení
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Vypne zvuk videí importovaných do Přehrávání.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Přechod přes černou mezi scénami
+Play.strings::PLAY_VIDEO_RESTART	Spustit znovu
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Obnovit všechny předvolby?
+Play.strings::SKETCH_DELETE_MESSAGE	Všechny její snímky budou odstraněny. Tuto akci nelze vrátit zpět.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Zatím bez hloubky. Přidejte ji v Mapping přes Možnosti.
+Play.strings::SKETCH_SMOOTH_STROKES	Vyhladit
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Tím nahradíte aktuální mapování.
+Play.strings::TV_SCANNER_CONNECTING	Připojování…
+Play.strings::PLAY_SCENES_INFO_TITLE	Scény
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Žádná uložená mapování
+Play.strings::SKETCH_RENAME_TITLE	Přejmenovat kresbu
+Play.strings::PLAY_REPLACE_VISUAL	Nahradit vizuál
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Zadejte IP adresu uvedenou pod „Manual Connection“ v TV aplikaci.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Řídí živé vykreslování projektoru. Vyšší nastavení může spotřebovat více energie.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Vyhladit
+Play.strings::PLAY_BALL_DROP_RESET	Obnovit
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Kreslit
+Play.strings::PLAY_PRESET_UPDATE	Aktualizovat předvolbu
+Play.strings::TV_CONNECT_WITH_CABLE	Připojit raději kabelem
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Obálka %1$d
+Play.strings::PARAM_INFO_SET_UP	Nastavit sledování
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Posun
+Play.strings::PLAY_PLAYBACK_LOOP	Smyčka
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Editor
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Hlavní mizení
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Žádné
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Skryto za jiným vizuálem — klepnutím posunete dopředu
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Kresba %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Vyvážené
+Play.strings::PLAY_HIDE_VISUAL	Skrýt vizuál
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Obnovit všechny předvolby
+Play.strings::TV_CAST_SEARCHING_DETAIL	Na projektoru otevřete kartu „Live Cast“ a připojte ho ke stejné Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Kamera není dostupná
+Play.strings::FX_NAME_BLUR	Rozostření
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Nahrát obrázek
+Play.strings::PLAY_ADD_SHAPES_HINT	Přidat tvary
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Uložit mapování
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Ovládejte přehrávání, restart a otáčení společně.
+Play.strings::SHADER_PARAM_BLUR	Rozostření
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — čas vypršel
+Play.strings::TV_PAIR_PIN_MESSAGE	Zadejte čtyřmístný PIN zobrazený na televizoru.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	„Odeslat do televize“ funguje přes Wi-Fi s aplikací Lazy Lighting Link na projektoru s Android TV nebo Google TV. Nebo klepněte na „Stáhnout“, zkopírujte video na USB disk a přehrajte ho přímo z projektoru.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	aktuální projektor
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Analyzuje se hudba...
+Play.strings::PLAY_TIMELINE_SPLIT	Rozdělit
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Zdarma
+Play.strings::PLAY_VIDEO_MUTE	Ztlumit zvuk
+Play.strings::PARAM_MIDI_CC_PROMPT	Zadejte číslo CC od 0 do 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Vyfoťte snímek, zarovnejte jej a kreslete přes něj snímky animace.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 tvar
+Play.strings::SKETCH_BRUSH_MARKER	Fix
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Vstup živého videa
+Play.strings::PLAY_SHOW_PROJECT_NAME	Zobrazit název projektu
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Vzhled
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Vymazat
+Play.strings::SKETCH_DELETE_TITLE	Smazat tuto kresbu?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	ŽIVÉ VIDEO
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Zvolte název
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Časová osa
+Play.strings::PARAM_INFO_HAND_BODY	Ovládejte parametr rukou před kamerou: X a Y sledují její polohu, Otočení úhel a Vzdálenost blízkost. Nejprve zapněte sledování v nabídce Reakce na zvuk.
+Play.strings::PLAY_TIMELINE_FLATTEN	Zploštit
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Skrýt lišty při posouvání
+Play.strings::FX_NAME_COLOR_CYCLE	Cyklus barev
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Nejprve proběhne ořez, poté se efekty použijí jen na oříznutou část, takže efekt zůstane uvnitř ořezu.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Rychlost toku
+Play.strings::PLAY_SCENES_INFO_WATCH	Přehrát návod
+Play.strings::PLAY_VIDEO_SCOPE	Rozsah
+Play.strings::TV_PAIR_BUSY	Televize je zaneprázdněná. Vraťte se na její obrazovku „Home“ nebo „Live Cast“ a zkuste to znovu.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Aktuální BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Náhledy minimapy
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Skrýt seznam vizuálů
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Uloženo do Fotek
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Vizuál vyplní plochu, ale vybrané tvary se vyříznou a zůstanou tmavé.
+Play.strings::SHADER_PARAM_TILES	Počet dlaždic
+Play.strings::PLAY_EXPORT_FINISHING	Dokončování videa…
+Play.strings::TV_OPEN_AIRPLAY	Otevřít AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Snímek časové osy se nepodařilo zachytit.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Nové vrstvy se objeví vlevo nebo nahoře v seznamech místo na konci.
+Play.strings::PLAY_SAVE_SAVE_COPY	Uložit kopii
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 parametr
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Dostupné TV aplikace
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Předvolba %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Televizor se nepodařilo najít. Nech aplikaci na televizoru otevřenou, připoj obě zařízení ke stejné Wi-Fi a povol Lazy Lighting přístup k místní síti v Nastavení. Hostovská Wi-Fi nebo VPN může spojení blokovat.
+Play.strings::TV_SCANNER_INSTRUCTION	Naskenujte QR kód na televizi
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Štětec Pero
+Play.strings::TV_AIRPLAY_TITLE	Připojit přes AirPlay
+Play.strings::PLAY_ENABLE	Zapnout
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Štětec Stuha
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Sloučit
+Play.strings::PLAY_UNHIDE	Zobrazit
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Černobílé
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Přepsat stávající uložený soubor „%@“?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Štětec Fix
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Najděte tlačítko zrcadlení
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Ruční připojení
+Play.strings::TV_SWITCH_TO_PLAYBACK	Přepnout do režimu přehrávání
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d s
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Video se nepodařilo stáhnout. Zkontrolujte připojení.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Nelze vytvořit obrázek PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	„%@“ již existuje
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Síla odlesků
+Play.strings::SKETCH_CAPTURE_INTRO	Vyfoťte projekci a animujte přímo přes ni.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Další vizuál
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Odstraní všechny uložené předvolby tohoto vizuálu a vrátí se k Předvolbě A.
+Play.strings::PLAY_SHOW_FPS	Zobrazit FPS
+Play.strings::PLAY_VISUALS	Vizuály
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Fotografujte z místa co nejblíže projektoru.
+Play.strings::PLAY_ADD_FX	Přidat efekt
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Uložení se nezdařilo
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Efekty
+Play.strings::SKETCH_BRUSH_GLOW	Záře
+Play.strings::PLAY_MASK	Maska
+Play.strings::TV_SEARCHING	Hledání Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Vykreslete scény do videa
+Play.strings::PLAY_VIDEO_VOLUME	Hlasitost
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Export videa se nepodařilo spustit.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Síla tlaku
+Play.strings::SKETCH_PROJECTOR_PHOTO	Fotka na projektoru
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Dopředu
+Play.strings::SKETCH_ERASER_SIZE	Velikost gumy
+Play.strings::PLAY_PERFORMANCE_EMPTY	Přidejte vizuál k ovládání
+Play.strings::PLAY_DELETE_FAILED	Smazání selhalo
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Předchozí vizuál
+Play.strings::PLAY_ADD_TO_TIMELINE	Přidat na časovou osu
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Do oblasti fotografie zahrňte celou osvětlenou plochu.
+Play.strings::PARAM_OUTPUT_RANGE	Výstupní rozsah
+Play.strings::PLAY_MASK_APPLIED	Maska použita
+Play.strings::PLAY_FIRST_VISUAL_BODY	Vizuály se přehrávají uvnitř namapovaných tvarů. Začněte shaderem, videem nebo obrázkem.
+Play.strings::TV_CAST_PROFILE_LIVE	Živě
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projektor není připojen
+Play.strings::PLAY_REORDER	Změnit pořadí
+Play.strings::PLAY_VIDEO_UNMUTE	Zapnout zvuk
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Výplňový štětec
+Play.strings::SKETCH_CLOSE_MESSAGE	Váš výtvor se zavře a nebude přidán do vystoupení. Pokud ho chcete nejprve uložit, klepněte na Hotovo.
+Play.strings::PLAY_CROP_ASPECT	Poměr stran
+Play.strings::PLAY_SELECT_INPUT	Vybrat vizuál
+Play.strings::PLAY_PLAYBACK_PING_PONG	Tam a zpět
+Play.strings::FX_NAME_TILE	Dlaždice
+Play.strings::PLAY_SAVE_NEXT	Další
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Cyklus odstínu
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Parametry: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	Televize odmítla nahrávání (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Aktuální vizuál se dál přehrává. Zkuste znovu vybrat další vizuál.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Jednoduchý export
+Play.strings::SKETCH_DRAFT_SAVED	Koncept uložen
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Přístup k Fotkám není povolen: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Fotku nelze načíst. Předchozí obrázek zůstal zachován.
+Play.strings::PLAY_FILL	Pozadí
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Difuze
+Play.strings::TV_UPLOAD_NO_RESPONSE	Televize neodpověděla.
+Play.strings::SKETCH_BRUSH_PEN	Pero
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 vizuál
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Export videa selhal.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Zjištěné rozlišení projektoru je %@, proto výstup %@ není dostupný.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Načíst „%@“?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Reakce na zvuk
+Play.strings::PLAY_SEND_TO_FRONT	Přesunout navrch
+Play.strings::TV_PLAYBACK_SENT	Odesláno do televize
+Play.strings::PLAY_VIDEO_ROTATE	Otočit o 90°
+Play.strings::PLAY_TROUBLESHOOT	Řešení potíží
+Play.strings::PLAY_BALL_DROP_IMAGE	Obrázek
+Play.strings::SKETCH_ANIMATION_STYLE	Styl animace
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Při maskování překrývajícím se tvarem se vizuál zobrazí jen v průniku.
+Play.strings::PLAY_VIDEO_AUDIO	Zvuk
+Play.strings::SKETCH_ANIMATIONS_BODY	Vytvářejte animace snímek po snímku a promítejte je ve smyčce. Pomocí Tvarů kreslete uvnitř nebo vně namapovaných tvarů.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Efekty se nejprve použijí na celý vizuál, poté ořez vybere vaši část, takže efekt může být na okrajích ořezu useknutý.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projektor připojen
+Play.strings::PLAY_TIMELINE	Časová osa
+Play.strings::SKETCH_ALIGN	Zarovnat
+Play.strings::PLAY_VIDEO_PLAYBACK	Přehrávání
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Přejeďte dolů z pravého horního rohu
+Play.strings::TV_MANUAL_ENTER_CODE	Zadat IP adresu
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Připraveno k renderování v %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Nenalezeny žádné vizuály
+Play.strings::PLAY_SCENES_TITLE	Scény
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Zkuste to znovu z obrazovky exportu.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Automaticky přiřazovat nové vizuály
+Play.strings::About Effects	O efektech
+Play.strings::PARAM_ASSIGNED_BADGE	Přiřazeno
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simulace
+Play.strings::PLAY_ADD_SCENE	Přidat scénu
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Zářivý štětec
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f s
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Hledat vizuály
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Posuňte přehrávací hlavu dál od okraje segmentu.
+Play.strings::PLAY_TUT_SCENES_HERE	Tady najdete své scény
+Play.strings::FX_NAME_INVERT	Inverze
+Play.strings::PLAY_MASK_INFO_TITLE	Masky a výřezy
+Play.strings::PLAY_SEND_FORWARD	O vrstvu dopředu
+Play.strings::SKETCH_ANIMATIONS_TITLE	Kreslené animace
+Play.strings::SKETCH_ERROR_TITLE	Chyba kresby
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ hotovo
+Play.strings::PLAY_BALL_DROP_SPACE	Vesmír
+Play.strings::PLAY_INPUT_CROP_LOCATION	Pozice ořezu vstupu
+Play.strings::SKETCH_BRUSH_RIBBON	Stuha
+Play.strings::TV_LAZY_LINK_BODY	Otevřete aplikaci Lazy Lighting TV na projektoru nebo televizi a vyberte zařízení níže. Obě zařízení musí být na stejné Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Příliš mnoho pokusů o spárování. Chvíli počkejte a zkuste to znovu.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Můžete jej znovu otevřít na obrazovce kamery skic; začne krokem zarovnání.
+Play.strings::PLAY_EXPORT_TIMELINE	Exportovat časovou osu
+Play.strings::TV_LAZY_LINK_SUBTITLE	Stáhněte aplikaci do projektoru s Android TV nebo Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	O vrstvu dozadu
+Settings.strings::SETTINGS_REMOTE_VIDEO	Použít jako vzdálené video
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Mezipaměť vymazána
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Zpráva
+Settings.strings::SETTINGS_GUIDE	Průvodce
+Settings.strings::DOWNLOAD_VISUALS_ALL	Stáhnout vše
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Uvedené velikosti videosouborů jsou přibližné. Stažené smyčky zůstanou dostupné, dokud je aplikace otevřená; při nedostatku místa je iOS může později odstranit.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	Vizuály: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Stahování bylo zastaveno. Dokončené vizuály jsou připravené k použití.
+Settings.strings::SETTINGS_FAQ	Časté dotazy
+Settings.strings::SETTINGS_VERSION_FORMAT	Verze %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Světlý
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Vyžaduje stažení
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Odeslat zpětnou vazbu
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Předplatné Lazy Lighting Pro je aktivní
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Tato videa se při příštím použití stáhnou znovu.
+Settings.strings::DOWNLOAD_VISUALS	Stáhnout vizuály
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Předplatné Lazy Lighting Pro je aktivní
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Mezipaměť videí
+Settings.strings::SETTINGS_CONTACT_US	Kontaktujte nás
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	Ke stažení: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Jazyk aplikace
+Settings.strings::SETTINGS_APPEARANCE	Vzhled
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Nepodařilo se stáhnout vizuály: %d. Klepnutím na kategorii to zkuste znovu.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Stahování vizuálů…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Všechny vybrané vizuály jsou stažené.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Staženo
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Shadery, kresby a hloubkové vizuály jsou už součástí aplikace. Stáhněte si videosmyčky podle kategorií, nebo všechny najednou.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	E-mail (nepovinné)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Obnovit nákupy
+Settings.strings::SETTINGS_TITLE	Nastavení
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Stažené VJ smyčky budou vymazány. Uložené projekty a importovaná videa zůstanou zachovány.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Vymazat stažená videa?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Tmavý
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Počítání…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Chcete raději platit měsíčně?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Tento vizuál vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	7 dní zdarma
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	Získejte 7 dní zdarma. Do konce zkušební doby se nic neúčtuje.
+Subscription.strings::SPECIAL_OFFER_TITLE	Odemkněte 30 dní Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Za 7 dní
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Odemknutí všech vizuálů
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Začít týden zdarma
+Subscription.strings::SETUP_OFFER_START	Začít 30 dní zdarma
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Odstranit vodoznak
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Poté %@ ročně. Zrušit lze kdykoli.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Za 5 dní
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Zkušební doba skončí za 2 dny.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Pokračovat
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Bez vodoznaku · Neomezené projekty · Všechny vizuály
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Klepnutím předplatit
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Jednorázový nákup
+Subscription.strings::SUBSCRIPTION_YEAR	Rok
+Subscription.strings::SPECIAL_OFFER_CTA	Začít 30 dní zdarma
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Získejte raději Lazy Lighting Pro za %@. Zrušit lze kdykoli.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Export videa vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Vyzkoušení zdarma
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Každý rok vám bude účtováno %@, dokud nezrušíte.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Měsíční platba, zrušení kdykoli
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Předplatit nyní
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	Prvních 7 dní zdarma, poté %1$@ (%2$@/měsíc)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 dní zdarma
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	Prvních 7 dní zdarma, poté %@/měsíc
+Subscription.strings::SURVEY_REVIEW_01	Tahle aplikace funguje skvěle. Efekty promění jakýkoli povrch v prostor pro vaši fantazii.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Reakce na zvuk
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Odemkněte celou aplikaci, ukládejte projekty a odstraňte vodoznak
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Chytré tvary vyžadují Pro
+Subscription.strings::SURVEY_REVIEW_02	Aplikace je zábavná a intuitivní, zvlášť pokud s videomappingem teprve začínáte. Vřele doporučuji!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Odstraňte vodoznak, uložte projekt a využívejte všechny funkce Pro.
+Subscription.strings::SETUP_OFFER_BODY	Začněte s 30 dny zdarma a odemkněte prémiové vizuály, nástroje Pro a neomezené tvůrčí relace.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Odemkne celou aplikaci
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Nejvýhodnější
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Průhledné obrázky vyžadují Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Reakce na zvuk vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Všechny vizuály, vlastní mapování, ukládání a export. Bez vodoznaku.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Vyzkoušet na 7 dní
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Nákup
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Odemknout doživotní přístup
+Subscription.strings::SURVEY_REVIEW_03	Používám ji k tvorbě světelných dekorací v obýváku na svátky. Je to zábava a nastavení je snadné. S dětmi si to moc užíváme!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Zobrazit tarify
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Předplatit
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Uložení projektu
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Zdarma
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Tvorba vlastního mappingu
+Subscription.strings::SPECIAL_OFFER_DECLINE	Ne, děkuji
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	Po 7denní zkušební době zdarma vám bude účtováno %@ měsíčně, pokud předplatné nezrušíte.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Živá kamera vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Odstranění vodoznaku vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Přejít na Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Tato předloha je funkce Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Vyzkoušet zdarma
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Proměňte jakýkoli povrch v show
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Vyzkoušet za %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Přetáhněte každý roh na krychli · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Všechny funkce Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	Po 7denní zkušební době zdarma vám bude účtováno %@ ročně, pokud předplatné nezrušíte.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/rok
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Uložit mappingy
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Odemknout Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Ušetřete %lld %%
+Subscription.strings::SURVEY_REVIEW_04	Ať jste DJ, nebo si jen chcete doma hrát a experimentovat s projektorem a iPadem, tohle je aplikace pro vás!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/měsíc
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Zvolit měsíční
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Tvorba mappingu
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Jednorázově
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 dní zdarma
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Namapujte krychli a odemkněte svou speciální nabídku
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Jednorázová platba %@. Přístup navždy.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modulace vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Připomeneme vám, že se zkušební doba blíží ke konci.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Ušetřete 48 %
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Zrušte kdykoli před koncem zkušební doby
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Import obrázků vyžaduje Pro
+Subscription.strings::SURVEY_REVIEW_05	Už dlouho hledám snadný způsob, jak dělat videomapping. Možnost pracovat na iPadu a posílat obraz do projektoru přes AirPlay je úžasná!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	Prvních 7 dní zdarma
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Pořiďte si Lazy Lighting Pro ještě dnes
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Nahrávání videí a obrázků
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Ne, děkuji
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Zrušte kdykoli.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Výstup na projektor
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Začněte zkoušet zdarma
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Odemknout Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Vestavěné vizuály
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	Prvních 7 dní zdarma, poté %@. Zrušit lze kdykoli.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Odstranění vodoznaků
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Líbí se mi, že s přenosným projektorem a iPadem můžu vytvářet skvělé efekty i na cestách!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Týdenní
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Kdykoli zrušíte v nastavení App Storu.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Získat Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/měsíc
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Roční
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Živý video vstup vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Pozadí mappingu vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Funkce Pro vybrané pro vás
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Tvary z obrázků vyžadují Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Tento efekt vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Ukládejte a načítejte projekty s Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Každý měsíc vám bude účtováno %@, dokud nezrušíte.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Začne se účtovat platba. Do té doby můžete kdykoli zrušit.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Namapováno!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Ukládání a export
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Vyberte si tarif
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Exportovat projekt
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Živý video vstup
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Neomezené projekty vyžadují Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Import videa vyžaduje Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Vyzkoušet zdarma
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Použijte tuto šablonu s plným přístupem k aplikaci
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Zobrazit všechny tarify
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Poté %@ měsíčně. Zrušit lze kdykoli.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Doživotní
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Poté %@ měsíčně. Zrušit lze kdykoli.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Připomeneme vám to 2 dny před koncem zkušební doby
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Začít týden zdarma
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Jednorázová nabídka
+Subscription.strings::SUBSCRIPTION_LETS_GO	Jdeme na to
+Subscription.strings::SETUP_OFFER_SKIP	Přeskočit nabídku
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Odstranit vodoznak
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Měsíční
+Subscription.strings::SUBSCRIPTION_MONTH	Měsíc
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Roční platba, jen %@/měsíc
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Dnes
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Proměňte jakýkoli povrch v kreativní plátno.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Návody
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Pokročilý
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Právě se zobrazuje na vašem projektoru.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Už něco zkouším, ale znám jen základy.
+Survey.strings::SURVEY_TARGET_HOUSE	Můj dům zvenku
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Můžete začít tvořit hned.
+Survey.strings::SURVEY_WISH_LOOKING	Jen se rozhlížím
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Projektor přidejte, až budete připraveni
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Export videa
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Pozadí mappingu
+Survey.strings::SURVEY_BEFORE_LABEL	Před
+Survey.strings::SURVEY_TIME_TITLE	Většina lidí vytvoří svůj první videomapping za méně než 3 minuty
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Chci to jen vyzkoušet
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Hotové projekty
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Přidejte se k více než %@ lidem, kteří používají Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Uložte si tolik projektů, kolik chcete
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Tento krok můžete přeskočit
+Survey.strings::SURVEY_WISH_MUSIC	Vizuály synchronizované s hudbou
+Survey.strings::SURVEY_TASTE_NEON	Neonová světla
+Survey.strings::SURVEY_FAVORITES_TITLE	Vyberte mappingy, které se vám líbí
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Promítejte živý obraz z kamery
+Survey.strings::SURVEY_TASTE_OPTICAL	Černobílá iluze
+Survey.strings::SURVEY_WISH_PROJECTS	Více projektů
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Videomapping zkouším poprvé.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Předměty doma
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Zatím nevím
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Nahrajte svou show jako video ke sdílení
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Venkovní projekce
+Survey.strings::SURVEY_GENDER_MALE	Muž
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Bez vodoznaku
+Survey.strings::SURVEY_USE_CASE_HOME	Výzdoba domova a na svátky
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Doporučující kód
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Ano, vidím ho
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Začněte s návrhy pro domy, dárky a další
+Survey.strings::SURVEY_PROJECTOR_TITLE	Máte projektor?
+Survey.strings::SURVEY_TIME_BODY	Nepotřebujete žádné zkušenosti.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Nevidíte to na projektoru?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Expert
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Všechny animované vizuály a videosmyčky
+Survey.strings::SURVEY_WISH_HOLIDAY	Sváteční vizuály
+Survey.strings::SURVEY_PICKS_BODY	Nástroje Pro, které sedí tomu, jak chcete Lazy Lighting používat.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Nevadí, pokud ne – můžete začít přímo na iPadu.
+Survey.strings::SURVEY_PHONE_POINT_TV	Zobrazte ho na televizi přes AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Nevadí! Můžeme ho nastavit později.
+Survey.strings::SURVEY_TARGET_WALL	Zeď nebo místnost
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Přetažením rohů tvaru ho přizpůsobíte jakémukoli předmětu
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Živá kamera
+Survey.strings::SURVEY_CORNER_CANT_SEE	Na projektoru nic nevidím
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Pokračujte na svém zařízení
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Komunita
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Jaký obsah by vás zajímal?
+Survey.strings::SURVEY_REFERRAL_TITLE	Jak jste se o nás dozvěděli?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Bez zkušeností
+Survey.strings::SURVEY_REFERRAL_OTHER	Jiné
+Survey.strings::SURVEY_PICKS_TITLE	Vybráno pro vás
+Survey.strings::SURVEY_WISHES_TITLE	Skvělé!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Přidejte záři, barvy a pohyb k jakémukoli vizuálu
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Přátelé nebo rodina
+Survey.strings::SURVEY_PICKS_BASED_ON	Hodí se pro:
+Survey.strings::SURVEY_GENDER_TITLE	Jaké je vaše pohlaví?
+Survey.strings::SURVEY_TARGET_OBJECT	Předmět, třeba krabice nebo socha
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Bez vodoznaku
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Začátečník
+Survey.strings::SURVEY_TASTE_ORGANIC	Jemné a organické
+Survey.strings::SURVEY_PHONE_BODY	Všechno nejdřív funguje přímo na této obrazovce.
+Survey.strings::SURVEY_CONTENT_GEAR	Doporučení vybavení
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Projektor připojte, až budete připraveni
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Pomůžeme vám ho připojit během minuty
+Survey.strings::SURVEY_CORNER_DONE	Perfektní! Tohle je videomapping.
+Survey.strings::SURVEY_TASTE_PATTERN	Barevné tvary
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Žádný problém!
+Survey.strings::SURVEY_ANALYZING_TITLE	Přizpůsobujeme vám aplikaci
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Ano, i ten, který máte zastrčený vzadu ve skříni.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Neomezené projekty
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Odeslat
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Žena
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Vizuály pulzují a hýbou se s vaší hudbou
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	Ovládání přes MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Reakce na zvuk
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Proměňte jakýkoli prostor ve světelnou show s Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Kolik vám je let?
+Survey.strings::SURVEY_CORNER_BODY	Při tažení sledujte projektor.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Prohlédněte si všechny vizuály a vytvářejte kompletní mappingy jen s telefonem
+Survey.strings::SURVEY_FEATURES_TITLE	Proměňte cokoli ve světelnou show
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Hodnocení %@ v obchodě App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Živé přenosy na sociálních sítích
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Videomapping už ovládám profesionálně.
+Survey.strings::SURVEY_PROJECTOR_NO	Zatím ne
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Pomůže nám to při tvorbě funkcí pro další aktualizace.
+Survey.strings::SURVEY_USE_CASE_PARTY	Pořádám večírek
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Na co chcete promítat?
+Survey.strings::SURVEY_VISUALS_BODY	Něco pro každou zeď, předmět i roční období.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Jaké máte zkušenosti s videomappingem?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Prohlédněte si všechny vizuály a vytvářejte kompletní mappingy jen s iPadem
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Vyplňte ho animovanými vizuály, videi nebo vlastními fotkami
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Který vizuál se vám líbí nejvíc?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Hudební VJ vystoupení
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Chytré tvary
+Survey.strings::SURVEY_AGE_UNDER_18	Méně než 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Analyzujeme vaše odpovědi
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Ne, nevidím ho
+Survey.strings::SURVEY_TARGET_TITLE	Co byste rozsvítili jako první?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Začněte tvořit na telefonu hned teď
+Survey.strings::SURVEY_VISUALS_TITLE	Vyberte si z více než 100 vizuálů, nebo si vytvořte vlastní
+Survey.strings::SURVEY_PHONE_TITLE	Ještě nemáte projektor? Začněte na telefonu
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting promítá světlo na skutečné předměty – od dárkové krabičky až po celý dům.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Začněte tvořit a projektor připojte později
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Mám za sebou reálné projekty, ale stále se učím.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Můžete použít jakýkoli projektor
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Přizpůsobujeme vizuály vašemu prostoru
+Survey.strings::SURVEY_GENDER_OTHER	Jiné
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Navrhněte a prohlédněte si svůj mapping přímo tady
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Zadejte doporučující kód\n(nepovinné)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Všechny efekty
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Vidíte na projektoru logo Lazy Lighting?
+Survey.strings::SURVEY_WISHES_BODY	Jaké funkce byste chtěli používat?
+Survey.strings::SURVEY_CORNER_TITLE	Přetáhněte roh, aby vyplnil celou projekci
+Survey.strings::SURVEY_AFTER_LABEL	Po
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Používat vlastní obrázky a videa
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Čistý obraz na projektoru
+Survey.strings::SURVEY_FAVORITES_BODY	Pomůže nám to přizpůsobit váš zážitek.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Ovládejte svou show živě z MIDI kontroléru
+Survey.strings::SURVEY_PROJECTOR_YES	Ano, mám
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Rozpohybujte ho do rytmu své hudby
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Hotové šablony
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Všechny vizuály
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Vybíráme pro vás nápady
+Survey.strings::SURVEY_PROJECTOR_BODY	Nevadí, pokud ne – můžete začít přímo na telefonu.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Naplánujte mapping na fotce svého prostoru
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Profesionální instalace
+Survey.strings::SURVEY_USE_CASE_SHOWS	Představení, akce a instalace
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Vyfoťte předmět a vystřihněte ho jako tvar
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generátor
+UI.strings::General	Obecné
+UI.strings::Static	Statické
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Šrafování
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Hledání objektů…
+UI.strings::Listening for MIDI	Čekání na MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Rozbitá mozaika
+UI.strings::Fill Color	Barva výplně
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Prizmatické sklo
+UI.strings::Color Drift	Posun barev
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Spektrální sken rozsvítí ostré hloubkové kontury.
+UI.strings::Settings	Nastavení
+UI.strings::Smooth Squiggle Contours	Hladké vlnité kontury
+UI.strings::Neon Grid	Neonová mřížka
+UI.strings::Time to fall back to zero.	Doba poklesu zpět na nulu.
+UI.strings::Reveal	Odkrývání
+UI.strings::Abstract Crystal Soup	Abstraktní krystalová směs
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Vybrat shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Později to můžete změnit.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Při každém spuštění přehraje celý tvar, ať je úder jakkoli krátký.
+UI.strings::Done	Hotovo
+UI.strings::Accent Color	Zvýrazňující barva
+UI.strings::Abstract Liquid Wire	Abstraktní tekutý drát
+UI.strings::Fill	Výplň
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Gumovat
+UI.strings::Adjust bands until the meter follows the music	Upravte pásma, dokud měřič nesleduje hudbu
+UI.strings::Next	Další
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Pulz skleněných vrstev
+UI.strings::Timing	Časování
+UI.strings::Audio reactive	Reakce na zvuk
+UI.strings::UI_UNDO	Zpět
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Tónový průchod
+UI.strings::Border and Pin Color	Barva okraje a rohových bodů
+UI.strings::Corner	Roh
+UI.strings::Soft Blob	Měkká hmota
+UI.strings::Gift Ribbon	Dárková stuha
+UI.strings::Line Drop	Padající čáry
+UI.strings::DEPTH_CUTOUT_TITLE	Kontrola výřezu
+UI.strings::Pom Bow	Bambulková mašle
+UI.strings::Sketch	Kresba
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Rozvětvené blesky praskají podél obrysů.
+UI.strings::DEPTH_FINISHING	Příprava tvaru…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Při každém spuštění přehraje na tomto parametru tvar — úderem v hudbě nebo MIDI notou.
+UI.strings::Draw frame-by-frame animations for your projection.	Kreslete animace pro projekci snímek po snímku.
+UI.strings::Center	Střed
+UI.strings::Signal Square Tunnel	Čtvercový signálový tunel
+UI.strings::Fader (pitch bend)	Fader (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Světelné proudy stékají po svazích hloubkového povrchu.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Otáčející se paprsek odhaluje prstence vzdálenosti a ozvěny tvarované hloubkou.
+UI.strings::Play music in the room	Pusťte v místnosti hudbu
+UI.strings::Gift Bow	Dárková mašle
+UI.strings::Adjustment	Úprava
+UI.strings::Last Control	Poslední signál
+UI.strings::Looking for 4 tags	Hledání 4 značek
+UI.strings::Show visuals in mapping	Zobrazit vizuály při mapování
+UI.strings::Autosave and Return Home	Automaticky uložit a zpět na úvodní obrazovku
+UI.strings::Telephoto	Teleobjektiv
+UI.strings::BuiltInUltraWideCamera	Ultraširokoúhlá kamera
+UI.strings::Prismatic Reef	Prizmatický útes
+UI.strings::Hand Control	Ovládání gesty
+UI.strings::Assign to Buttons	Přiřadit k tlačítkům
+UI.strings::Amoeba Walk	Putující améba
+UI.strings::Gain	Zesílení
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Zatím žádné vizuály
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Vitráž
+UI.strings::DEPTH_RETAKE	Vyfotit znovu
+UI.strings::Wired MIDI	Kabelové MIDI
+UI.strings::4 tags locked	Uzamčeny 4 značky
+UI.strings::Save Draft	Uložit koncept
+UI.strings::Color Spread	Rozptyl barev
+UI.strings::Terms of Use	Podmínky použití
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Protisměrné skeny se srážejí na hloubkových konturách.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Souhvězdí
+UI.strings::Primary Color	Primární barva
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Digitální déšť
+UI.strings::Eyes	Oči
+UI.strings::Grid Sections	Rozdělení mřížky
+UI.strings::Blob Jello	Želatinová hmota
+UI.strings::Pixel Kaleido Burst	Pixelový kaleidoskopický výbuch
+UI.strings::Preparing camera	Příprava kamery
+UI.strings::Remove	Odstranit
+UI.strings::This resets the colors and pattern on this page to their defaults.	Tím se obnoví výchozí barvy a vzor na této stránce.
+UI.strings::Unassigned	Nepřiřazeno
+UI.strings::Camera	Kamera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Pulz ozvěny
+UI.strings::UI_REDO	Znovu
+UI.strings::Neon Ember	Neonové uhlíky
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Nechte světla reagovat na živý zvuk, mikrofon, linkový vstup nebo systémový výstup.
+UI.strings::Full	Plné rozlišení
+UI.strings::Restore to Defaults	Obnovit výchozí nastavení
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Upravit
+UI.strings::0.5x Ultra Wide	Ultraširokoúhlý 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Zpět
+UI.strings::Color	Barva
+UI.strings::Skip	Přeskočit
+UI.strings::1x Wide	Širokoúhlý 1×
+UI.strings::Oil Swirl	Olejový vír
+UI.strings::Configure Audio	Nastavit zvuk
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Pulz paralaxní spleti
+UI.strings::Pick an input source. You can change this any time in Settings.	Vyberte vstupní zdroj. V Nastavení ho můžete kdykoli změnit.
+UI.strings::Adjust Bass, Mid, and Treble bands	Upravte pásma basů, středů a výšek
+UI.strings::Unused	Nepoužité
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Vlnky se šíří od každého obrysu a ohýbají barvy jako voda.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Klepnutím na objekt ho ponecháte nebo odeberete.
+UI.strings::Bubbles	Bubliny
+UI.strings::Connections	Připojení
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Neonový nápis
+UI.strings::Please try again.	Zkuste to znovu.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Fungují jen s tvary Linie z fotky.
+UI.strings::Style	Styl
+UI.strings::Device	Zařízení
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Sleduje úder: drží, dokud je zvuk nad čárou, pak klesne.
+UI.strings::Pad or key	Pad nebo klávesa
+UI.strings::Receive wireless video from another device.	Přijímejte bezdrátově video z jiného zařízení.
+UI.strings::Add Background Image	Přidat obrázek na pozadí
+UI.strings::No controllable input selected	Není vybrán ovladatelný vstup
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Duha
+UI.strings::Enable Mask Mode	Zapnout režim masky
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Roztrhané hloubkové čáry měnící barvu se plazí po tvaru.
+UI.strings::Grid Line Color	Barva mřížky
+UI.strings::Shape	Tvar
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Velikost štětce
+UI.strings::Front Camera	Přední kamera
+UI.strings::How will you drive the show?	Jak chcete ovládat show?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Vyberte zdroj zvuku pro analýzu a efekty reagující na zvuk v reálném čase.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Duhové hloubkové čáry putují a pulzují společně.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Teplý tepaný kov v pomalu putujícím světle.
+UI.strings::PHOTO_DEPTH_LOADING	Načítání fotky…
+UI.strings::Switch Scene (Backward)	Přepnout scénu (vzad)
+UI.strings::Connected: %@	Připojeno: %@
+UI.strings::Abstract Ink Vortex	Abstraktní inkoustový vír
+UI.strings::UI_IMPORT_FROM_PHOTOS	Importovat z Fotek
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Duhové sklo lámající světlo s pohyblivými odlesky na povrchu.
+UI.strings::Recommended	Doporučeno
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Pohyblivé světlo odhaluje výšku pomocí odlesků a vržených stínů.
+UI.strings::Filled	Vyplněné
+UI.strings::Text	Text
+UI.strings::Live VJ	Živý VJ
+UI.strings::Overlay Accent	Zvýraznění překryvů
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Zářící sklíčka v barvách drahokamů se ohýbají podle hloubky objektu.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Barevná hranice opakovaně přejíždí hloubkou jedním směrem.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Upravit
+UI.strings::Controls the local mapping editor shape design.	Určuje vzhled tvarů v editoru mapování na tomto zařízení.
+UI.strings::DEPTH_CROP_GUIDE	Přetažením rohů změníte velikost, přetažením uvnitř ořez přesunete. „Obdélník“ zachovává rovné hrany; „Volný“ posouvá každý roh samostatně.
+UI.strings::Pie Shape	Kruhová výseč
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Povolte přístup ke kameře v Nastavení, abyste mohli používat sledování rukou a obličeje.
+UI.strings::Timeline	Časová osa
+UI.strings::Squiggle Contours	Vlnité kontury
+UI.strings::Interference	Interference
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Krystalové fazety
+UI.strings::DEPTH_DETECTION_SUBTITLE	Proměňte fotku v tvar s vizuály, které reagují na hloubku.
+UI.strings::Monthly	Měsíční
+UI.strings::No HomeKit light bulbs found.	Nebyly nalezeny žádné žárovky HomeKit.
+UI.strings::External	Externí
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Rozvětvené blesky sledují reliéf a zanechávají jemný dosvit.
+UI.strings::Sine Warp Thing	Sinusové zkreslení
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Abstraktní plazmová mlha
+UI.strings::Any	Jakákoli
+UI.strings::Brush Cycle	Cyklus štětce
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Pulz mračna bodů
+UI.strings::Vhs Tape Contour	Kontury pásky VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Studený zpětný sken odhaluje jemné hloubkové stupně.
+UI.strings::Abstract Pulse Veins	Abstraktní pulzující žíly
+UI.strings::Listening for Note	Čekání na notu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Pulz trhliny ve smyčce
+UI.strings::No device connected	Není připojeno žádné zařízení
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Sleduje klávesu: drží, dokud je stisknutá, a klesne po jejím uvolnění.
+UI.strings::Recent	Nedávné
+UI.strings::Get notified	Zapnout oznámení
+UI.strings::Play All Visuals	Přehrát všechny vizuály
+UI.strings::Play Once	Přehrát jednou
+UI.strings::Restore Purchases	Obnovit nákupy
+UI.strings::Synthwave Chrome Road	Synthwave chromová silnice
+UI.strings::Delete	Smazat
+UI.strings::Tags locked. Capturing...	Značky uzamčeny. Snímání…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Obraz se rozpadá na posouvající se střípky vitráže.
+UI.strings::PULSE_VISUALS	Pulz
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Vyfoťte nebo vyberte fotku. Odstraníme pozadí a vypočítáme hloubku přímo ve vašem zařízení.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Nastavení synchronizace zvuku platí pro celý projekt a všechny vizuály.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Kaleidoskop 2
+UI.strings::Chrome Weave	Chromová tkanina
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Plameny okrajů
+UI.strings::Psychedelic Velvet Star	Psychedelická sametová hvězda
+UI.strings::DEPTH_CROP_RESET	Obnovit ořez
+UI.strings::Get Started	Začít
+UI.strings::Sky	Nebesky modrá
+UI.strings::Bend ch %d	Bend kanál %d
+UI.strings::Would you like push notifications?	Chcete dostávat oznámení?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Pulz svahových proudů
+UI.strings::Mapping Design	Vzhled mapování
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Zeptejte se nás nebo nám napište, jak zlepšit Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Otevřete Nastavení Audio MIDI na Macu
+UI.strings::DEPTH_REVIEW_GUIDE	Světlejší je blíž. Tlačítko Další přidá tvar na jeho místo na fotce; zarovnejte ho posunutím a deformací.
+UI.strings::Smart Bulb	Chytrá žárovka
+UI.strings::Template Image Opacity	Krytí obrázku šablony
+UI.strings::Draw	Kreslit
+UI.strings::Bank Controls	Ovládání banky
+UI.strings::Ambient Glow	Okolní záře
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Vrstevnice vykreslené ze světla a stínu putují přes obraz.
+UI.strings::BuiltInTrueDepthCamera	TrueDepth kamera
+UI.strings::Use the built-in camera or add an external feed.	Použijte vestavěnou kameru nebo přidejte externí videozdroj.
+UI.strings::Laser Lattice	Laserová mříž
+UI.strings::Brush Speed	Rychlost štětce
+UI.strings::Face Tracking adds eye circle controls here.	Sledování obličeje sem přidá ovládání kruhů kolem očí.
+UI.strings::Onion Skin Frames	Referenční snímky
+UI.strings::Large-scale mapping	Velkoplošný videomapping
+UI.strings::Accent	Zvýrazňující barva
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Jemné perleťové barvy se třpytí na obrysech povrchu.
+UI.strings::PHOTO_LINES_SUBTITLE	Proměňte obraz nebo fotku v tvar s vizuály, které sledují jeho linie.
+UI.strings::Clear	Vymazat
+UI.strings::Window	Okno
+UI.strings::Free	Volně
+UI.strings::DEPTH_USE_PHOTO	Použít fotku
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Na hlavním zařízení vyberte „Vstup živého videa“ a pak „Hledat vzdálené video“.
+UI.strings::Ready	Připraveno
+UI.strings::BEST SIGNAL	Nejlepší signál
+UI.strings::Privacy Policy	Ochrana soukromí
+UI.strings::Psychedelic	Psychedelické
+UI.strings::Saved	Uloženo
+UI.strings::Not assigned	Nepřiřazeno
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Hloubkové desky dýchají a rozsvěcují se v kaskádě.
+UI.strings::Info	Informace
+UI.strings::Stop Cast	Zastavit vysílání
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Spirálovité hloubkové čáry se otáčejí po povrchu.
+UI.strings::Sketch Animation	Kreslená animace
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Světelné komety se ženou po každé linii na fotce.
+UI.strings::Speed	Rychlost
+UI.strings::Special Offer	Speciální nabídka
+UI.strings::React to your mapped shapes	Reagují na namapované tvary
+UI.strings::Fade	Vyblednutí
+UI.strings::Looking for body	Hledání postavy
+UI.strings::Neon Ribbons	Neonové stuhy
+UI.strings::No saved sketches yet.	Zatím žádné uložené kresby.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Přetíráním oblasti vymažete nebo znovu přidáte. Dvěma prsty posouváte a zvětšujete.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Chyba: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Sametové vlny
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Žhnoucí hloubkové prstence plují a mihotají se jako žhavé uhlíky.
+UI.strings::Density	Hustota
+UI.strings::Your project will be auto-saved.	Projekt se automaticky uloží.
+UI.strings::Psychedelic Candy Warp	Psychedelické pokřivené bonbony
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Model hloubky se nepodařilo stáhnout. Zkontrolujte připojení a klepněte na Zkusit znovu.
+UI.strings::Warp	Deformace
+UI.strings::Triangle	Trojúhelníková vlna
+UI.strings::White	Bílá
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Přepnout scénu (vpřed)
+UI.strings::Shaders	Shadery
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Pulzující světélkující buňky plují po vyfoceném povrchu.
+UI.strings::External Watermark	Externí vodoznak
+UI.strings::App animations can cause visuals to lag or drop frames.	Animace aplikace mohou způsobit zpoždění nebo výpadky snímků.
+UI.strings::Border Color	Barva okraje
+UI.strings::PHOTO_LINES_FEWER	Méně linií
+UI.strings::Your current session will close.	Aktuální relace se zavře.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Horká fronta za sebou zanechává žhnoucí vrstvy.
+UI.strings::Camera access is needed	Je potřeba přístup ke kameře
+UI.strings::Microphone	Mikrofon
+UI.strings::PHOTO_DEPTH_FAILED	Tento obrázek se nepodařilo zpracovat. Zkuste to znovu, nebo se vraťte a vyberte jinou fotku.
+UI.strings::PHOTO_DEPTH_CLOSE	Zavřít
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Oceánské odlesky
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Nebyl nalezen žádný objekt v popředí. Vraťte se a zkuste fotku, na které se objekt zřetelněji odlišuje od pozadí.
+UI.strings::Line-in or System Output	Linkový vstup nebo systémový výstup
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Ve Studiu MIDI dvakrát klikněte na Síť
+UI.strings::Reset	Obnovit
+UI.strings::Oscillo Ring	Kmitající prstenec
+UI.strings::Synthwave Glow Rain	Synthwave zářící déšť
+UI.strings::UI_SAVE	Uložit
+UI.strings::Amoeba Smooth	Hladká améba
+UI.strings::Ring	Prstenec
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Obraz se skládá z posouvajících se komiksových teček.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Zapněte oznámení o nových funkcích a užitečná připomenutí.
+UI.strings::UI_OPEN	Otevřít
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Pulz ledu (originál)
+UI.strings::Sine	Sinusová vlna
+UI.strings::Mint	Mátová
+UI.strings::PHOTO_LINES_TRACING	Sledování linií…
+UI.strings::Choose Parameter	Vybrat parametr
+UI.strings::DEPTH_CROP_FREE	Volný
+UI.strings::Disable app animations	Vypnout animace aplikace
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Upravte ukazatele živých hodnot a značky sledování v obrazu kamery.
+UI.strings::Previous Sketches	Předchozí kresby
+UI.strings::UI_CAMERA	Kamera
+UI.strings::Pixel Acid Checker	Psychedelická pixelová šachovnice
+UI.strings::Enable audio reactive	Zapnout reakci na zvuk
+UI.strings::Liquid	Kapalina
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Reakce na tvary
+UI.strings::Square Sequence Tiles	Dlaždice s řadou čtverců
+UI.strings::Output	Výstup
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Plazmové stuhy
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Klepněte na „Naučit“ a pak stiskněte tlačítko na ovladači. Přiřazení se uloží v tomto zařízení pro všechny projekty.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Vyberte nastavení pro svůj ovladač, počítač nebo zařízení.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Série tří slábnoucích ozvěn procházejí každou hloubkovou vrstvou.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Boční světlo
+UI.strings::Redo	Znovu
+UI.strings::Bass	Basy
+UI.strings::Keep Editing	Pokračovat v úpravách
+UI.strings::Show Visual	Zobrazit obraz
+UI.strings::Checkerboard Sections	Pole šachovnice
+UI.strings::AUD	ZVUK
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Povolte mikrofon a ovládejte vizuály zvukem v místnosti.
+UI.strings::Connect the controller with USB or an adapter	Připojte ovladač přes USB nebo adaptér
+UI.strings::Time to rise to the top.	Doba náběhu na vrchol.
+UI.strings::Pair controller	Spárovat ovladač
+UI.strings::Got feedback?	Máte připomínky?
+UI.strings::UI_RESET	Obnovit
+UI.strings::Audio • Treble	Zvuk • Výšky
+UI.strings::DEPTH_REMOVING_BACKGROUND	Odstraňování pozadí…
+UI.strings::Pixel Square Tunnel	Pixelový čtvercový tunel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Pulz reliéfního majáku
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Přední • %@
+UI.strings::Configure	Nastavit
+UI.strings::Return Home?	Zpět na úvod?
+UI.strings::Cloudscape Drift	Plující mraky
+UI.strings::Pick the tool that feels closest to your current workflow.	Vyberte nástroj, který nejlépe odpovídá vašemu způsobu práce.
+UI.strings::Recent Messages	Poslední zprávy
+UI.strings::Medium	Střední
+UI.strings::Warp Plasma	Pokřivená plazma
+UI.strings::Level it holds at while the trigger is on.	Úroveň, na které zůstává, dokud je spouštěč aktivní.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Tepané zlato se rozzáří, když jemná vlna dosáhne každé hloubkové vrstvy.
+UI.strings::What audio should it follow?	Jaký zvuk mají světla sledovat?
+UI.strings::MIDI Monitor	MIDI monitor
+UI.strings::BEST FOR COMPUTER SETUPS	Vhodné pro počítač
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Sonarový pulz
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Tající barva
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Roj světlušek
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Pulz schodů
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Pro čistší signál použijte zvukovou kartu, mixážní pult nebo směrovaný výstup.
+UI.strings::Ready-made video loops	Hotové videosmyčky
+UI.strings::Tap to learn	Klepnutím přiřadit
+UI.strings::Off	Vypnuto
+UI.strings::UI_SELECT_PHOTO	Vybrat fotku
+UI.strings::Time to fall back to zero once the trigger ends.	Doba poklesu zpět na nulu, když spouštěč skončí.
+UI.strings::Audio	Zvuk
+UI.strings::Grid	Mřížka
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Dvě protisměrná pole čar vytvářejí jasné srážky.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Plynulé duhové barvy se přelévají celým rozsahem hloubky.
+UI.strings::Mid	Středy
+UI.strings::Ready. Tags found.	Připraveno. Značky nalezeny.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Žhnoucí žíly roztavené lávy protékají povrchem tvarovaným hloubkou.
+UI.strings::%@ active	Aktivní zdroj: %@
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Vlnky obrysů
+UI.strings::Perfect for animating via timeline or reacting to audio	Ideální pro animaci na časové ose nebo reakci na zvuk
+UI.strings::Neon Runner	Neonová dráha
+UI.strings::Hand Tracking	Sledování rukou
+UI.strings::NO CABLES	Bez kabelů
+UI.strings::Targets	Cíle
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Radarový paprsek
+UI.strings::LOW LATENCY	Nízká latence
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Použijte knoflík, fader nebo pad — vše, co ovladač odešle, se zobrazí zde.
+UI.strings::Neon Strands	Neonová vlákna
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Pulz polární záře
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Neonové kontury
+UI.strings::Synthwave Wire Tunnel	Synthwave drátový tunel
+UI.strings::Ready. Hold still.	Připraveno. Nehýbejte se.
+UI.strings::Cycle Speed	Rychlost cyklu
+UI.strings::Live Performances	Živá vystoupení
+UI.strings::PHOTO_DEPTH_LIBRARY	Vybrat fotku
+UI.strings::All	Vše
+UI.strings::Modulation settings are project-wide on all visuals.	Nastavení modulace platí pro celý projekt a všechny vizuály.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Obraz se v náhlých záblescích trhá na bloky a rozštěpené barvy.
+UI.strings::UI_ADD	Přidat
+UI.strings::Box Grid	Mřížka krychlí
+UI.strings::DEPTH_DOWNLOADING	Stahování modelu hloubky…
+UI.strings::Live	Živě
+UI.strings::UI_BACKGROUND	Pozadí
+UI.strings::Rotation	Rotace
+UI.strings::Spin	Otáčení
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Nebyly nalezeny žádné samostatné objekty. Oblasti odeberete gumou.
+UI.strings::Nothing received yet	Zatím nic nepřijato
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Rozpraskané ledové čáry kloužou a třpytí se napříč hloubkou.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Platí pro výstup na externí displej.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Můžeme vás upozornit na nové šablony, funkce a užitečná připomenutí.
+UI.strings::Power	Napájení
+UI.strings::Note	Nota
+UI.strings::Restore	Obnovit
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Povolte Lazy Lighting přístup ke kameře v Nastavení, nebo níže vyberte fotku.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Abstraktní pulzující síť
+UI.strings::Microphone access denied	Přístup k mikrofonu zamítnut
+UI.strings::Geometric	Geometrické
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	Otevřete nastavení MIDI a ověřte, že je zařízení zobrazeno
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Jasná barva stéká v pruzích, dokud ji nezastaví hrana.
+UI.strings::Press a button…	Stiskněte…
+UI.strings::DEPTH_REVIEW_TITLE	Kontrola hloubky
+UI.strings::Neon Boxes	Neonové krychle
+UI.strings::Projection Mapping	Videomapping
+UI.strings::Source	Zdroj
+UI.strings::Flow Gradient	Plynoucí přechod
+UI.strings::Sketch Flow	Postup kreslení
+UI.strings::Brightness	Jas
+UI.strings::Fit	Přizpůsobení
+UI.strings::Turbo Lence	Turbulence
+UI.strings::CAMERAS	Kamery
+UI.strings::Frames Per Second	Snímky za sekundu
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Rohy a křížení se mění v třpytivé hvězdy spojené do souhvězdí.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Kosmický prach
+UI.strings::Photo Library	Knihovna fotek
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Stáhnout
+UI.strings::PHOTO_DEPTH_CAMERA	Vyfotit
+UI.strings::Controller	Ovladač
+UI.strings::CC	CC
+UI.strings::Annual	Roční
+UI.strings::DEPTH_RETRY	Zkusit znovu
+UI.strings::Incoming MIDI ready	Vstup MIDI připraven
+UI.strings::Undo	Zpět
+UI.strings::Ball Drop	Padající koule
+UI.strings::Holiday	Svátky
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Výšky
+UI.strings::DEPTH_SETTING_UP	Příprava rozpoznání hloubky…
+UI.strings::Input	Vstup
+UI.strings::Open Settings	Otevřít Nastavení
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Připojování k %@…
+UI.strings::Choose the input source	Vybrat vstupní zdroj
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Laserový sken
+UI.strings::How is MIDI connected?	Jak je MIDI připojeno?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume nebo jiná aplikace odesílající síťové MIDI.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Rastrový pop
+UI.strings::Brush Size	Velikost štětce
+UI.strings::Visuals & Motion	Vizuály a pohyb
+UI.strings::Connect an interface or routed system output, then choose the source.	Připojte zvukovou kartu nebo směrovaný zvukový výstup systému a vyberte zdroj.
+UI.strings::Custom	Vlastní
+UI.strings::Shapes	Tvary
+UI.strings::FOUND	Nalezeno
+UI.strings::Move	Pohyb
+UI.strings::Play	Přehrát
+UI.strings::Pop-up events	Dočasné akce
+UI.strings::Hue	Odstín
+UI.strings::UI_SEND	Odeslat
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Fazety v barvách drahokamů zachycují putující světlo na hloubkové mapě.
+UI.strings::Psychedelic Oil	Psychedelický olej
+UI.strings::BuiltInWideAngleCamera	Širokoúhlá kamera
+UI.strings::Brand new to this	Úplný začátečník
+UI.strings::Exporting...	Exportování…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Zelené a fialové závěsy světla se ohýbají a plynou s hloubkou.
+UI.strings::PHOTO_DEPTH_TITLE	Rozpoznání hloubky
+UI.strings::Dot	Tečka
+UI.strings::Return Rate	Rychlost návratu
+UI.strings::Solid Color	Jednolitá barva
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Celá fotka
+UI.strings::Band	Pásmo
+UI.strings::DEPTH_VISUALS_SUBTITLE	Fungují jen s hloubkovými tvary.
+UI.strings::Neon Contour Field	Pole neonových kontur
+UI.strings::Pixel Plasma Tiles	Pixelové plazmové dlaždice
+UI.strings::Random	Náhodně
+UI.strings::Audio Bands	Zvuková pásma
+UI.strings::Abstract Matter Bloom	Abstraktní rozkvět hmoty
+UI.strings::Mask	Maska
+UI.strings::Resume Last Drawing	Pokračovat v poslední kresbě
+UI.strings::Importing video	Import videa
+UI.strings::Save Current Frame to Photos	Uložit aktuální snímek do Fotek
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Pulz ozvěny (originál)
+UI.strings::Watermark	Vodoznak
+UI.strings::Modulation	Modulace
+UI.strings::Tracked Parameters	Sledované parametry
+UI.strings::Eye Indicators	Indikátory očí
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Nastavení vodoznaku
+UI.strings::Abstract Ribbon Storm	Abstraktní bouře stuh
+UI.strings::Turn one control at a time.	Otáčejte vždy jen jedním ovladačem.
+UI.strings::Attack	Náběh
+UI.strings::GREAT FOR AMBIENT ROOMS	Pro atmosférické osvětlení
+UI.strings::PHOTO_SHAPE_TITLE	Výřez objektu
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Zatím žádné parametry propojené s obličejem
+UI.strings::Lavender	Levandulová
+UI.strings::DEPTH_DETECTION_TITLE	Rozpoznání hloubky
+UI.strings::Treb	Výšky
+UI.strings::CTRL	OVL.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Několik jasných ozvěn putuje hloubkovými vrstvami.
+UI.strings::Listening for CC	Čekání na CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Pulz schodů (originál)
+UI.strings::Allow microphone access when prompted	Na výzvu povolte přístup k mikrofonu
+UI.strings::Rot	rot.
+UI.strings::Bubble Edge	Okraj bublin
+UI.strings::Opacity (All)	Krytí (vše)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Nízká lampa krouží kolem obrazu a vytesává jeho tahy do reliéfu.
+UI.strings::Value Indicators	Indikátory hodnot
+UI.strings::Abstract Square Tunnel	Abstraktní čtvercový tunel
+UI.strings::Sides	Strany
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Pulz trhliny (originál)
+UI.strings::Turbulence	Turbulence
+UI.strings::Trigger	Spouštěč
+UI.strings::PHOTO_LINES_ADD_SHAPE	Přidat tvar
+UI.strings::ch %d	kanál %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Modelované sametové záhyby zachycují jemné barevné světlo.
+UI.strings::Connect your audio interface or mixer	Připojte zvukovou kartu nebo mixážní pult
+UI.strings::Overlay Indicators	Indikátory přes obraz
+UI.strings::MIDI controller connected	MIDI ovladač připojen
+UI.strings::Missing Visual	Chybí vizuál
+UI.strings::How to set up Network MIDI in Ableton / Logic	Nastavení síťového MIDI v Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Pulz duhy
+UI.strings::Position	Pozice
+UI.strings::No parameters available	Žádné dostupné parametry
+UI.strings::PHOTO_LINES_MORE	Více linií
+UI.strings::Plasma Glow	Plazmová záře
+UI.strings::Visuals	Vizuály
+UI.strings::LIVE VIDEO	Živé video
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Podporuje hloubkové vizuály
+UI.strings::Synth Tiles	Synth dlaždice
+UI.strings::Not Now	Teď ne
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Pulz roztaveného zlata
+UI.strings::USB MIDI Device	USB MIDI zařízení
+UI.strings::Audio • Total	Zvuk • Celkem
+UI.strings::No active visual	Žádný aktivní vizuál
+UI.strings::Switching camera	Přepínání kamery
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Lesklý chrom se vynořuje, jak jemná vlna prochází každou hloubkovou vrstvou.
+UI.strings::Background Image	Obrázek na pozadí
+UI.strings::Neon Pulse	Neonový pulz
+UI.strings::Wireless MIDI	Bezdrátové MIDI
+UI.strings::Try again	Zkusit znovu
+UI.strings::Taking photo	Pořizování fotky
+UI.strings::Split Canvas	Rozdělit plátno
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Váš výřez
+UI.strings::Professional Install	Profesionální instalace
+UI.strings::Enable this iPhone in the Directory list	Zapněte tento iPhone v seznamu Adresář
+UI.strings::Pause All Visuals	Pozastavit všechny vizuály
+UI.strings::Customize	Přizpůsobit
+UI.strings::Close Sketch	Zavřít kresbu
+UI.strings::Dual Wide	Duální širokoúhlá kamera
+UI.strings::Network Session 1	Síťová relace 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminiscence
+UI.strings::4 tags found	Nalezeny 4 značky
+UI.strings::Neon Aurora	Neonová polární záře
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Každá barevná plocha pomalu mění odstín ve vlastním rytmu.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Pulz duhy (originál)
+UI.strings::Sine Warp	Sinusové zkreslení
+UI.strings::Videos	Videa
+UI.strings::UI_SELECT_ALL	Vybrat vše
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Jasné neonové stuhy se kroutí kolem vyfoceného povrchu.
+UI.strings::PHOTO_LINE_VISUALS	Linie z fotky
+UI.strings::Watch · 2 min	Sledovat · 2 min
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Protkaná světelná vlákna se po hloubkovém povrchu posouvají různou rychlostí.
+UI.strings::No Source	Žádný zdroj
+UI.strings::Start	Spustit
+UI.strings::Turn on Bluetooth for this device	Zapněte Bluetooth na tomto zařízení
+UI.strings::Menu	Nabídka
+UI.strings::Crop	Oříznout
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Jemný kouř polární záře pulzuje hloubkou fotky.
+UI.strings::Visual	Vizuál
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Živá paleta
+UI.strings::Synthwave Neon Sun Bands	Synthwave pruhované neonové slunce
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Datová porucha
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Rozsah: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Pulz interference (originál)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Citlivost linií
+UI.strings::Channel %d	Kanál %d
+UI.strings::BuiltInTripleCamera	Trojitá kamera
+UI.strings::Ready. Looking for 4 tags.	Připraveno. Hledání 4 značek.
+UI.strings::Tap to enable microphone	Klepnutím zapnete mikrofon
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Tahy pera ze světla sledují malbu a znovu kreslí obraz.
+UI.strings::Audio Reactive	Reakce na zvuk
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Pulz ledu
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Světelný sken se šíří od vzdálených ploch k bližším.
+UI.strings::Time to settle from the top down to the sustain level.	Doba poklesu z vrcholu na úroveň držení.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Hloubka
+UI.strings::UI_PAIR	Spárovat
+UI.strings::Hand	Ruka
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Každý obrys se mění v bzučící, blikající neonovou trubici.
+UI.strings::Pixel	Pixel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Linie
+UI.strings::Searching for main device...	Hledání hlavního zařízení…
+UI.strings::UI_RENAME	Přejmenovat
+UI.strings::Icon	Ikona
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Na Macu zapněte síťovou relaci 1 a připojte ji k tomuto iPhonu.
+UI.strings::Parameter	Parametr
+UI.strings::VJ Loops	VJ smyčky
+UI.strings::Music & DAWs	Hudba a DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Elektrická bouře
+UI.strings::Waveform	Průběh vlny
+UI.strings::FASTEST SETUP	Rychlé nastavení
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Pulz oběžné dráhy
+UI.strings::Large	Velká
+UI.strings::Connect your DAW	Připojit DAW
+UI.strings::DEPTH_RETRY_GUIDE	Zkuste to znovu, nebo pořiďte novou fotku.
+UI.strings::Distance	Vzdálenost
+UI.strings::Loading HomeKit bulbs...	Načítání žárovek HomeKit...
+UI.strings::Contours	Obrysy
+UI.strings::Release	Doběh
+UI.strings::Search for Remote Video	Hledat vzdálené video
+UI.strings::Body tracking test	Test sledování těla
+UI.strings::Effects	Efekty
+UI.strings::Live Video	Živé video
+UI.strings::Connect input	Připojit vstup
+UI.strings::Back	Zpět
+UI.strings::PHOTO_LINES_NONE_FOUND	Nenalezeny žádné linie. Posuňte jezdec směrem k „Více linií“.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Dešťové kapky se perlí a stékají po skle a ohýbají barvy za ním.
+UI.strings::Abstract Shape Rift	Abstraktní trhlina tvarů
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Barva proudí po vlastních tazích štětce.
+UI.strings::Use as Remote Video	Použít jako vzdálené video
+UI.strings::Color Explosion	Exploze barev
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Sloupce zářících znaků padají po reliéfu povrchu.
+UI.strings::Secondary Color	Sekundární barva
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Třpytivé světlo jako z bazénu plyne po hloubce vašeho objektu.
+UI.strings::Levels Squares	Vrstvené čtverce
+UI.strings::Bands	Pásma
+UI.strings::Neon Polys	Neonové mnohoúhelníky
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Roztažením prstů nebo dvojitým klepnutím si prohlédněte okraje. Šachovnice značí průhlednost.
+UI.strings::Circle Sequence Static	Statická řada kruhů
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Zářící vrstevnice putují po plochách se stejnou hloubkou.
+UI.strings::Welcome to Lazy Lighting	Vítejte v Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Abstraktní tunel mraků
+UI.strings::Wireless Cast	Bezdrátové vysílání
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Duální kamera
+UI.strings::DEPTH_CROP_RECTANGLE	Obdélník
+UI.strings::Square	Obdélníková vlna
+UI.strings::Torch	Svítilna
+UI.strings::Camera output unavailable	Výstup kamery není dostupný
+UI.strings::Hardware input	Hardwarový vstup
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Roztavené zlato
+UI.strings::Audio • Mid	Zvuk • Středy
+UI.strings::Audio Input	Zvukový vstup
+UI.strings::Close	Zavřít
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Výřez je prázdný. Snižte práh, rozšiřte okraj, nebo zrušte úpravy.
+UI.strings::Decay	Pokles
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Režim hloubky
+UI.strings::Connect Parameter	Přiřadit parametr
+UI.strings::Return Home	Na úvodní obrazovku
+UI.strings::Map	Mapování
+UI.strings::Take a Picture	Vyfotit
+UI.strings::Face	Obličej
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Teleobjektiv
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Cyklus odstínu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Barevné skleněné vrstvy se při pohybu oddělují a lámou světlo.
+UI.strings::Press a key on your MIDI device…	Stiskněte klávesu na MIDI zařízení…
+UI.strings::Tunnel	Tunel
+UI.strings::Oil Flow	Tok oleje
+UI.strings::Flow	Tok
+UI.strings::Audio • Bass	Zvuk • Basy
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Zobrazí ovládání masky a výřezů na kartě Přizpůsobení.
+UI.strings::Size	Velikost
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Tok štětce
+UI.strings::DEPTH_NEXT	Další · Přidat tvar
+UI.strings::Kaleido 2	Kaleidoskop 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Tekutý chrom
+UI.strings::Controls	Ovládání
+UI.strings::Reactive	Reaktivní
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Měňavá perla
+UI.strings::Select a bulb, then adjust the controls.	Vyberte žárovku a upravte ovládací prvky.
+UI.strings::Tap	Vyťukat tempo
+UI.strings::Neon Smoke	Neonový kouř
+UI.strings::Onion Skin	Průsvit snímků
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Předměty doma
+UI.strings::Draw your own flowing visuals	Kreslete vlastní plynoucí vizuály
+UI.strings::Box Ray	Paprsky krychlí
+UI.strings::Fairy Lights	Světelný řetěz
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Podporuje běžné vizuály a videa
+UI.strings::Glow	Záře
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDI klávesy, bicí pady, rozhraní a hardwarové ovladače.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Projekt se automaticky uloží.
+UI.strings::Tap a lighting control and move a knob or key	Klepněte na ovládání světla a otočte knoflíkem nebo stiskněte klávesu
+UI.strings::Max	Max.
+UI.strings::FX	Efekty
+UI.strings::Export	Exportovat
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Odesílání videa do %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Bleskové linie
+UI.strings::Save Failed	Uložení se nezdařilo
+UI.strings::TRACKING VALUE	Sledovaná hodnota
+UI.strings::Liquid Bubbles	Tekuté bubliny
+UI.strings::Look	Vzhled
+UI.strings::How do you plan to use Lazy Lighting?	Jak chcete Lazy Lighting používat?
+UI.strings::Saw	Pilová vlna
+UI.strings::Dist	vzd.
+UI.strings::Triple Camera	Trojitá kamera
+UI.strings::iPhone Microphone	Mikrofon iPhonu
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Testovací projekt – Změny se neukládají
+UI.strings::Preview	Náhled
+UI.strings::Purchase Failed	Nákup se nezdařil
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Světelní běžci
+UI.strings::DEPTH_CUTOUT_GUIDE	Použijte tento výřez k výpočtu hloubky.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Plameny stoupají a mihotají se z každého obrysu.
+UI.strings::Opacity	Krytí
+UI.strings::DEPTH_EDIT_CROP	Upravit ořez
+UI.strings::Show Watermark	Zobrazit vodoznak
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Přidat
+UI.strings::VHS Tape Contour	Kontury pásky VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Lávový proud
+UI.strings::Abstract Pulse Core	Abstraktní pulzující jádro
+UI.strings::Envelope	Obálka
+UI.strings::Add visuals on the play screen first	Nejprve přidejte vizuály na obrazovce přehrávání
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Tyrkysové skenovací čáry a zářící hrany odhalují reliéf povrchu.
+UI.strings::Image	Obrázek
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Tvar se promění v body rozmístěné podle hloubky, které se otáčejí v prostoru.
+UI.strings::ADJUSTMENT	Úprava
+UI.strings::UI_SHAPE	Tvar
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Pohyblivá hranice přepíná barvy hloubkových stupňů.
+UI.strings::Hobby	Koníček
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Pulz interference
+UI.strings::Display visual on creation	Zobrazit vizuál po vytvoření
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Zakřivené fronty skenu obíhají nad pevnými hloubkovými čarami.
+UI.strings::RECOMMENDED FOR LIVE SETS	Doporučeno pro živá vystoupení
+UI.strings::Pixel Rainbow Spiral	Pixelová duhová spirála
+UI.strings::Body Tracking	Sledování těla
+UI.strings::Import	Importovat
+UI.strings::Move a knob or key to test incoming MIDI	Otočením knoflíku nebo stiskem klávesy otestujte MIDI vstup
+UI.strings::Capturing without tags	Snímání bez značek
+UI.strings::Fires each time the volume rises past the line below.	Spustí se pokaždé, když hlasitost překročí čáru níže.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Vyfoťte objekt nebo obraz.
+UI.strings::Secondary	Vedlejší barva
+UI.strings::Checkerboard	Šachovnice
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Pulz žáru (originál)
+UI.strings::Wireless Controller	Bezdrátový ovladač
+UI.strings::Connect	Připojit
+UI.strings::BuiltInDualWideCamera	Duální širokoúhlá kamera
+UI.strings::Restore Defaults?	Obnovit výchozí nastavení?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Světlušky bloudí, blikají a usazují se na liniích.
+UI.strings::Indicators	Indikátory
+UI.strings::Abstract	Abstraktní
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Vrstevnice
+UI.strings::Frame Options	Volby snímku
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Pulz tekutého chromu
+UI.strings::Pattern	Vzor
+UI.strings::DEPTH_VISUALS	Hloubkové vizuály
+UI.strings::Camera unavailable	Kamera není dostupná
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Spustí se pokaždé, když pásmo %@ překročí čáru níže.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Světlo stoupá od nejtmavších odstínů k nejjasnějším světlům.
+UI.strings::Mode	Režim
+UI.strings::UI_DUPLICATE	Duplikovat
+UI.strings::UI_EDIT	Upravit
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Zatím žádné parametry propojené s rukou
+UI.strings::Not sure yet	Ještě nevím
+UI.strings::Oscillator	Oscilátor
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Přepněte ovladač do režimu párování a připojte ho přes Bluetooth MIDI.
+UI.strings::DEPTH_CALCULATING	Výpočet hloubky…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Odhalená skica
+UI.strings::Connect audio input	Připojit zvukový vstup
+UI.strings::PHOTO_SHAPE_TAG_LINES	Obkreslení linií
+UI.strings::Surface Pull	Povrchové napětí
+UI.strings::Trigger Point	Bod spuštění
+UI.strings::Open Bluetooth MIDI and pair your controller	Otevřete Bluetooth MIDI a spárujte ovladač
+UI.strings::Dynamics	Dynamika
+UI.strings::Use	Použít
+UI.strings::Cancel	Zrušit
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Podporuje liniové vizuály
+UI.strings::VJ Loop %@	VJ smyčka %@
+UI.strings::Channel	Kanál
+UI.strings::Connect wired MIDI	Připojit kabelové MIDI
+UI.strings::Outdoor mapping	Venkovní projekce
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Objekty
+UI.strings::Thickness	Tloušťka
+UI.strings::Smart Select	Chytrý výběr
+UI.strings::Sustain	Držení
+UI.strings::DEPTH_SOURCE_SUBJECT	Objekt
+UI.strings::Audio Sync	Synchronizace zvuku
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Hladké, stínované hloubkové terasy září, když přes ně přechází světlo.
+UI.strings::Export Failed	Export selhal
+UI.strings::Tracking	Sledování
+UI.strings::Sync to BPM	Synchronizovat s BPM
+UI.strings::Select your first visual	Vyberte první vizuál
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Pulz trhliny
+UI.strings::Continue	Pokračovat
+UI.strings::Something else	Něco jiného
+UI.strings::Use the device mic for room audio and ambient sound.	Použijte mikrofon zařízení pro zvuk v místnosti a okolní ruchy.
+UI.strings::Parameters	Parametry
+UI.strings::Learn	Naučit
+UI.strings::Manual & Modulators	Ručně a modulátory
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Pulz žáru
+UI.strings::Network MIDI	Síťové MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Pulz oběžné dráhy (originál)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Spojení s %@ ztraceno. Hledání…
+UI.strings::Saturation	Sytost
+UI.strings::New Preset	Nová předvolba
+UI.strings::Save Drawing	Uložit kresbu
+UI.strings::Bluetooth MIDI Controller	Bluetooth MIDI ovladač
+UI.strings::UI_SETTINGS	Nastavení
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Linie se kreslí tah po tahu a pak zmizí.
+UI.strings::New visuals appear immediately when created.	Nové vizuály se zobrazí ihned po vytvoření.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Polární záře
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Výřez
+UI.strings::Pixel Solar Flare	Pixelová sluneční erupce
+UI.strings::Let us know how we can improve Lazy Lighting.	Napište nám, jak zlepšit Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Mihotavé hvězdy se vznášejí nad mlhovinou tvarovanou hloubkou.
+UI.strings::Rainbow	Duha
+UI.strings::Art gallery	Galerie umění
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Posouvejte jezdec, dokud se neobjeví linie, které má světlo sledovat.
+UI.strings::Configure Modulation	Nastavit modulaci
+UI.strings::Fractal Ribbons	Fraktální stuhy
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Spouštějte scény a modulujte parametry ovladačem, DAW nebo jiným zařízením.
+UI.strings::Add Frame	Přidat snímek
+UI.strings::Motion	Pohyb
+UI.strings::What software have you used?	Jaký software používáte?
+UI.strings::Face Tracking	Sledování obličeje
+UI.strings::Mapping Style	Styl mapování
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Toto zařízení nemá dostupnou kameru. Vyberte fotku a vyzkoušejte stejný postup.
+UI.strings::MIDI Learn	Učení MIDI
+UI.strings::Remote Video	Vzdálené video
+UI.strings::CAMERA_BACK_NAME_FORMAT	Zadní • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Laser přejíždí obrazem a jiskří na každé linii, kterou zkříží.
+UI.strings::New Sketch	Nová kresba
+UI.strings::Device Display	Displej zařízení
+UI.strings::Liquid Draw	Tekuté kreslení
+UI.strings::Spectrum	Spektrum
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Pohyblivé odrazy modelují vyleštěný kovový povrch.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Deštivé sklo
+UI.strings::Animated procedural visuals	Procedurálně generované animace
+UI.strings::BuiltInDualCamera	Duální kamera
+UI.strings::Crop Clip	Oříznout klip
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Knoflík nebo fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth MIDI ovladače a bezdrátová zařízení v okolí.
+UI.strings::Glow Border	Zářící okraj
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Připojte ovladač nebo MIDI rozhraní a vyberte ho v nastavení MIDI.
+UI.strings::Psychedelic Petal Tunnel	Psychedelický tunel lístků
+UI.strings::Blobs	Kapky
+UI.strings::Disco Texture	Disko textura
+UI.strings::No MIDI controller connected	Není připojen žádný MIDI ovladač
+UI.strings::Small	Malá

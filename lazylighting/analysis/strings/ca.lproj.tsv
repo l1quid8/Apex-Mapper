@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Compres restaurades
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	No s'ha pogut restaurar
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Les compres s'han restaurat correctament.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Gràcies
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	No s'ha pogut completar la compra. Torna-ho a provar.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	No hem pogut enviar els comentaris. Comprova la connexió a internet i torna-ho a provar.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Comentaris no enviats
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Els comentaris s'han enviat correctament.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Compra fallida
+Alert.strings::ALERT_NETWORK_TITLE	Sense connexió
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	No hem pogut restaurar les compres. Torna-ho a provar.
+Alert.strings::ALERT_OK	D'acord
+Alert.strings::ALERT_NETWORK_MESSAGE	Comprova la connexió de xarxa i torna-ho a provar.
+Audio.strings::AUDIO_ROTATION	Rotació
+Audio.strings::GENERATOR_INFO_TRIGGER	El que el posa en marxa. Amb Àudio, es dispara cada vegada que la banda triada —o el nivell general, amb Volum— supera la línia del mesurador; arrossega el lliscador per fixar on queda aquesta línia. Amb MIDI, es dispara amb una nota: qualsevol, o una que triïs o aprenguis prement una tecla del controlador. Aquest disparador és propi del generador; no fa servir la configuració de la pantalla Àudio.
+Audio.strings::AUDIO_MIN	Mín.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Desat: canal %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Canal %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Cada activació reprodueix tota la corba de principi a fi, per curt que sigui el cop o la pulsació. L’opció natural per seguir el ritme.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Comparteix aquest dispositiu per Bluetooth perquè els dispositius propers el puguin trobar.
+Audio.strings::AUDIO_BASS	Greus
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Entrades del banc %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Paràmetres del banc %@
+Audio.strings::AUDIO_MIDI_LEARN	Aprenentatge MIDI
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Nota %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Els ajustos d’una banda es pleguen sota una sola fila, Configuració, que mostra Auto mentre tots fan servir els valors integrats de la banda. Toca-la per obrir-los: cadascun mostra el seu valor actual amb Auto al costat. Toca Auto (o la seva fila) per prendre el control de l’ajust i se’n desplegarà el lliscador; torna a tocar Auto per retornar-li el control. La fila Configuració mostra Personalitzat quan prens el control de qualsevol ajust. En el cas de Gate, Auto també segueix escoltant la música i situa el llindar entre el nivell de fons de la banda i els seus pics, perquè la banda continuï disparant-se al ritme encara que la cançó canviï, i el manté quiet a les parts sense ritme.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Nota: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Seguiment %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Quant triga la banda a arribar al seu pic quan es dispara. Un valor curt colpeja just amb el ritme; un de més llarg entra amb suavitat.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Divisió %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Freq. %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Nota %ld
+Audio.strings::AUDIO_DISTANCE	Distància
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Quant es manté amunt la banda entre cops. Segueix el nivell propi de la banda: una línia de baix constant manté el visual una mica elevat mentre els bombos continuen arribant a 100 per sobre, i una secció sense baix el deixa caure a zero. A 0, la banda només respon als cops.
+Audio.strings::AUDIO_BANDS_INFO_BAND	La freqüència central de cada banda és el tirador que hi ha sota la seva línia a l’espectre: arrossega’l cap als costats per moure la banda. Greus, Mitjans i Aguts tenen cadascun el seu propi rang.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Control %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI per Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Quant triga la banda a tornar a baixar després d’un cop. Un valor curt és contundent; un de més llarg s’apaga a poc a poc.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Amplifica el senyal del micròfon. Tot l’espectre s’amplia o es redueix amb ell, mentre els punts de Gate es queden on són. Amb Auto activat (per defecte), el guany segueix la música tot sol: baixa de pressa quan el so és fort, puja a poc a poc quan és fluix i no puja mai en silenci. Toca Auto per desactivar-lo i ajustar el guany a mà: apuja’l si les barres gairebé no es mouen i abaixa’l si tot queda a dalt de tot.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Connecta un controlador MIDI per USB i fes-lo servir a l'instant, sense configurar res.
+Audio.strings::AUDIO_MAX	Màx.
+Audio.strings::AUDIO_CLEAR	Esborra
+Audio.strings::GENERATOR_INFO_GATE	La corba segueix el disparador: puja, s’estabilitza al nivell de sosteniment i s’hi queda mentre el so continuï per sobre de la línia o la tecla segueixi premuda; quan això acaba, passa a l’alliberament.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Fes visible el dispositiu MIDI
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Cerca dispositius disponibles a la xarxa MIDI local.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Aplica una corba fixa al paràmetre cada vegada que es dispara, en lloc de seguir directament el nivell del so. Cada paràmetre té el seu propi generador, així que una pujada lenta en un pot conviure amb un cop sec en un altre.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Assignació guiada — Banc %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Quant influeix la intensitat de cada cop en el pic de la banda. A 0, tots els cops arriben fins a 100. Apuja-la i el pic segueix el cop: un cop tan fort com els recents de la banda queda una mica per sota de 100, un de molt més fort —un accent o els primers bombos d’un drop— arriba a 100, i els més suaus es queden més avall. La banda torna a aprendre què es considera fort en pocs cops, de manera que en una part més tranquil·la els pics tornen a pujar al cap d’un moment.
+Audio.strings::AUDIO_LEARN_HELP	Fes servir l'aprenentatge o introdueix manualment el canal i el CC.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Mou el control per a l'entrada %ld
+Audio.strings::AUDIO_SETUP_MIDI	Configura MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Temps des de l’activació fins al punt més alt de la corba.
+Audio.strings::GENERATOR_INFO_RELEASE	Temps que triga a tornar a zero quan acaba l’activació. Només en Gate.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Entrada %ld
+Audio.strings::AUDIO_MIDDLE	Mitjans
+Audio.strings::AUDIO_VERTICAL	Vertical
+Audio.strings::AUDIO_TREBLE	Aguts
+Audio.strings::GENERATOR_INFO_SUSTAIN	Nivell en què es manté la corba mentre l’activació continua. Només en Gate.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Canal %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Mou el control per al paràmetre %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Àudio • %@
+Audio.strings::AUDIO_HAND_TRACKING	Seguiment de mans
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Nota %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Desat: canal %ld • nota %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	L’alçada d’activació d’aquesta banda: el punt de la seva línia. Quan el senyal de la banda supera el punt, la banda passa a 100; quan baixa per sota, torna a 0. El punt s’omple mentre dura l’activació.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Temps que triga a baixar del màxim fins al nivell de sosteniment. En One Shot no hi ha sosteniment, així que és el temps que triga a tornar del tot a zero.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Canal %ld • Nota %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Interval
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Canal %ld Nota %ld
+Audio.strings::AUDIO_TOTAL	Total
+Audio.strings::AUDIO_AUDIO	Àudio
+Audio.strings::AUDIO_ENABLE_MIC	Activa el micròfon
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Cerca un dispositiu MIDI
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Banda %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	S'espera un senyal… mou un comandament o fader
+Home.strings::HOME_ADVENT_REMINDER_BODY	Obre’l per desbloquejar el visual de Nadal d’avui. És teu per sempre.
+Home.strings::HOME_SORT_ALPHABETICAL	Alfabètic
+Home.strings::HOME_CATEGORY_ALL	Destacats
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Ja pots obrir el regal d’avui!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Detectat: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Introdueix l’adreça IP del televisor que apareix a «Manual Connection».
+Home.strings::HOME_NEW_MAPPING	Projecte nou
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Baies en línies
+Home.strings::HOME_CONNECT_WIRED	Amb cable
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Aquest projecte no es podrà recuperar.
+Home.strings::HOME_IDEA_COZY_CABIN	Cabana acollidora
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Per a AirPlay, obre el Centre de control, toca Duplicar pantalla i després Aturar duplicació. Per a una connexió per cable, desconnecta l'adaptador.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Ruta retro
+Home.strings::HOME_STEP_ONE	Pas 1
+Home.strings::CAST_STARTED_MESSAGE	Ara s'està transmetent a l'aplicació Lazy Lighting Link del projector.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Campanes gebrades
+Home.strings::HOME_FULL_DOCUMENTATION	Documentació completa
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Fotogrames mesurats per shader després de l'escalfament: %d a %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Aconsegueix Lazy Lighting Pro per obrir tots els regals ara mateix
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Els regals que desbloquegis seran gratuïts fins al %@, o per sempre amb Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	S’obre d’aquí a %@
+Home.strings::HOME_TEMPLATES	Comença amb una plantilla
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Introdueix el PIN de quatre dígits que es mostra al televisor.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Patró de mitjanit
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Transmet la sortida del projector a Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Sessions desades
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Resplendor de carbassa
+Home.strings::HOME_ADVENT_REMINDERS	Recordatoris de regals
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Rep un avís per a cada regal diari
+Home.strings::HOME_THIS_SESSION	Aquesta sessió
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Màx. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Crea un videomapatge
+Home.strings::HOME_FREE_SLOT_REPLACE	Comença un projecte nou
+Home.strings::HOME_PROJECTS	Projectes
+Home.strings::HOME_SECTION_PROJECTOR	Projector
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Connectat
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Complet • Shaders: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Finestra encantada
+Home.strings::HOME_PROJECT_BADGE	Formes: %d · Visuals: %d
+Home.strings::HOME_OPEN_WARNING	Els canvis del videomapatge actual no es desaran. Vols continuar?
+Home.strings::HOME_PROJECTOR_OUTPUT	Sortida
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Obre «%@»
+Home.strings::HOME_CATEGORY_HOLIDAYS	Festes
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Jersei del ninot de neu que saluda
+Home.strings::HOME_CONNECT_NO_PROJECTOR	No tinc projector
+Home.strings::EXTERNAL_DISPLAY_TITLE	Pantalla externa
+Home.strings::HOME_RENAME_TAKEN	Ja hi ha un projecte amb aquest nom.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Projecte nou
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Pròximament
+Home.strings::HOME_FREE_SLOT_GET_PRO	Aconsegueix Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Segur que vols sobreescriure aquest fitxer desat?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Bosc en línies
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Els comptes gratuïts conserven un sol projecte. Si en comences un de nou, “%@” s'esborrarà definitivament.
+Home.strings::HOME_GALLERY_COMING_SOON	Pròximament
+Home.strings::HOME_SHADER_AUDIT_TITLE	Anàlisi de shaders
+Home.strings::HOME_CREATE_BLANK_PROJECT	Comença de zero
+Home.strings::HOME_START_NEW_MAPPING	Projecte buit nou
+Home.strings::HOME_TEMPLATE_CUBE	Cub
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Encara no hi ha resultats
+Home.strings::SHADER_AUDIT_CPU_TIMING	Espera de CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	Fet
+Home.strings::HOME_FREE_SLOT_GO_PRO	Projectes il·limitats
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Analitzant %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Regals i branques de pi
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Activa les notificacions
+Home.strings::HOME_FREE_SLOT_START_TITLE	Vols començar un projecte nou?
+Home.strings::HOME_LOAD_PROJECT	Carrega un projecte
+Home.strings::HOME_ADVENT_INTRO_TITLE	Desbloqueja cada dia un visual de festes gratuït!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Jersei nòrdic Fair Isle
+Home.strings::HOME_IDEA_FREE	GRATIS
+Home.strings::HOME_IDEA_USE	Fes servir
+Home.strings::HOME_RESTORE_SESSION	Restaura la sessió anterior
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Dia %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Cub rítmic
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projector connectat
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	L’esdeveniment acaba d’aquí a %@
+Home.strings::HOME_CONNECT_PROJECTOR	Connecta el projector
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Mitj. %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Ara no
+Home.strings::HOME_QUICK_START_GUIDE	Guia d'inici ràpid
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	El teu últim regal d’Advent t’espera. Obre’l per desbloquejar el visual de Nadal d’avui.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld dies de regals
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Proper regal d’aquí a
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link o AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Els comptes gratuïts conserven un sol projecte. Si en comences un de nou, “%@” anirà a la Paperera.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Màxima qualitat, estable i sense retard
+Home.strings::HOME_CATEGORY_CUTE	Adorable
+Home.strings::HOME_PROJECTOR_LAG_TIP	Si notes retard, prova una connexió amb cable.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Paret al ritme dels greus
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Jersei de la festa dels pingüins
+Home.strings::HOME_CONNECT_WIRELESS	Sense fil
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Festa de bombolles
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Jersei Ho, ho, ho
+Home.strings::HOME_ADVENT_REMINDER_TITLE	El teu regal d’Advent ja és aquí 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Connexió
+Home.strings::HOME_DUPLICATE	Duplica
+Home.strings::HOME_PROJECT_NAME_BASE	Projecte
+Home.strings::HOME_IDEA_NEON_HORIZON	Horitzó de neó
+Home.strings::HOME_RENAME_TITLE	Canvia el nom del projecte
+Home.strings::HOME_ADVENT_OPEN	Obre
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Tots els regals desbloquejats!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Mesura el temps de renderització de cada shader
+Home.strings::HOME_FILTER_ALL	Tot
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Campanes i arbres verd sàlvia
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Regals granats
+Home.strings::HOME_SAVE_PROJECT	Desa el projecte
+Home.strings::HOME_AUTOSAVED	Desat automàticament
+Home.strings::HOME_ADVENT_OPEN_ALL	Obre-ho tot
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Patró de ninots de neu
+Home.strings::HOME_CONTINUE	Continua
+Home.strings::HOME_IDEAS_ZONE	Comença amb una idea
+Home.strings::HOME_SAVED_PROJECTS	Projectes desats
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Patró de menta
+Home.strings::SHADER_AUDIT_FAILED_ROW	Ha fallat
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projector no connectat
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	La versió gratuïta està limitada a un projecte actiu.\nS'esborrarà “%@”.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Visual desbloquejat!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Desat automàticament · %@
+Home.strings::HOME_TAB_IDEAS	Idees
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Trineu del Pare Noel
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Arrossega la cantonada solta al seu lloc.
+Home.strings::HOME_SECTION_DESIGNS	Dissenys
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Deriva pastel
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Pins en línies
+Home.strings::HOME_SECTION_GET_STARTED	Comença
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Bon Nadal! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Toca el regal per obrir-lo
+Home.strings::HOME_SORT_LAST_EDITED	Darrera edició
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Desconnecta Lazy Lighting Link o AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	%ld visuals desbloquejats!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Arbre de llum en espiral
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Data de creació
+Home.strings::CAST_STARTED_TITLE	Connexió correcta
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Videomapatge
+Home.strings::HOME_END_CONNECTION	Finalitza la connexió
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Jersei d’arbres lluminosos
+Home.strings::HOME_MY_PROJECTS	Els meus projectes
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Els projectes preparats arribaran en una futura actualització. Això n'és una previsualització.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Llums a la finestra
+Home.strings::HOME_WIRELESS_CONNECTION	Connexió sense fil
+Home.strings::CAST_STOPPED_TITLE	Transmissió sense fil aturada
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Patró de pins
+Home.strings::HOME_ADVENT_CARD_TODAY	El regal d’avui ja es pot obrir
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	No connectat
+Home.strings::HOME_LAST_SESSION	Última sessió
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Patró d’arbres
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Mitjanit en línies
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Nevada suau
+Home.strings::CAST_FAILED_TITLE	Ha fallat la transmissió sense fil
+Home.strings::HOME_TEMPLATE_CIRCLE	Cercle
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Desfilada de galetes de gingebre
+Home.strings::HOME_TEMPLATE_SQUARE	Quadrat
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Guia
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Patró de regals
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Mostres: %d • Temps de %@
+Home.strings::HOME_GALLERY	Galeria Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	El teu projecte més recent apareixerà aquí.
+Home.strings::HOME_FREE_SLOT_TITLE	Vols substituir el teu projecte?
+Home.strings::HOME_RESUME	Reprèn
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Jersei del carrer de caramel
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Els regals que desbloquegis seran gratuïts fins al %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Connecta sense fil
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Ratlles de bastó de caramel
+Home.strings::HOME_PRESET_LOAD_FAILED	No s'ha pogut carregar aquest model
+Home.strings::HOME_ADVENT_INTRO_OK	Entesos
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting utilitza el HomeKit per controlar el color i la brillantor del llum intel·ligent seleccionat.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting utilitza la càmera per detectar formes, mostrar visuals de càmera en directe, seguir el moviment i escanejar codis d'aparellament.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting utilitza la xarxa local per enviar vídeo entre els teus dispositius i el receptor del televisor.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Utilitza el Bluetooth per connectar-se a dispositius MIDI
+InfoPlist.strings::NSUserTrackingUsageDescription	Utilitzem el seguiment per saber com ens han descobert els usuaris
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting desa les imatges i els vídeos exportats al teu carret.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting utilitza el micròfon perquè els teus visuals puguin reaccionar a la música i al so.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Connecta un projector o una pantalla externa abans d'iniciar el seguiment d'AprilTags.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Selecciona una forma per editar
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	S'ha trobat l'objecte principal. Toca Fet o passa a Formes per fer contorns manuals.
+Mapping.strings::MAPPING_SHAPE_BOX	Prisma
+Mapping.strings::MAPPING_DUPLICATE	Duplica
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Cercle
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Fons del mapatge
+Mapping.strings::MAPPING_SHAPE_SQUARE	Quadrat
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Desa al carret
+Mapping.strings::MAPPING_RESET	Restableix
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	No pots afegir una curvatura a una forma amb diversos punts. Restableix-la com a polígon de quatre cantonades per continuar.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Imatge
+Mapping.strings::Allow camera access to detect shapes with the camera.	Permet l'accés a la càmera per detectar formes.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normal
+Mapping.strings::MAPPING_HIDE	Amaga
+Mapping.strings::MAPPING_SHAPE_CUBE	Cub
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Amb aquests ajustos no queda cap regió de profunditat. Redueix el marge interior o ajusta els límits.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Afegeix un segon ancoratge
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Evidents
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Tria una font d'imatge.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Tria una foto. Els rectangles detectats es ressaltaran en negre.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	S'està cercant l'objecte principal...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Vertical esquerra
+Mapping.strings::MAPPING_TAB	Mapatge
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Detall
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Error en detectar rectangles: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	No s'ha pogut exportar la plantilla
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Dibuixa un contorn més gran
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Fixat
+Mapping.strings::MAPPING_CONTOUR_MODE	Mode
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Dibuixa un sol contorn continu
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Vertical dreta
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	No hi ha cap imatge per enganxar
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Dreta
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Net
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Enfocament
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Toca una forma
+Mapping.strings::Import from Photos	Importa de Fotos
+Mapping.strings::MAPPING_TUT_4_BODY	Connecta àudio, MIDI i moviment a qualsevol paràmetre perquè la llum segueixi el ritme.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Extreu
+Mapping.strings::MAPPING_CURVE	Corba
+Mapping.strings::MAPPING_CONTOUR_TITLE	Retall de Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Opacitat
+Mapping.strings::Allow camera access for April Tag Tracking.	Permet l'accés a la càmera per al seguiment d'AprilTags.
+Mapping.strings::Camera	Càmera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Inverteix horitz.
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Torna a provar de desar o compartir la plantilla.
+Mapping.strings::MAPPING_WIDTH	Amplada
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Restableix com a polígon
+Mapping.strings::MAPPING_SPHERE	Esfera
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Quan acabis el mapatge, ves a Reproducció per afegir visuals.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normal
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	S'està analitzant la imatge…
+Mapping.strings::MAPPING_NEW_SHAPE	Nova forma
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Ajust magnètic activat
+Mapping.strings::Mini-map Thumbnails	Miniatures del minimapa
+Mapping.strings::MAPPING_EDIT	Edita
+Mapping.strings::MAPPING_RADIUS	Arrodonit
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Vols restablir com a polígon?
+Mapping.strings::MAPPING_DEPTH	Profunditat
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Formes trobades: %1$d. Selecciona-les amb els botons i toca Fet.
+Mapping.strings::MAPPING_HEIGHT	Alçada
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	PNG transparent
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Petita
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Elimina la forma seleccionada
+Mapping.strings::MAPPING_FLIP	Inverteix
+Mapping.strings::MAPPING_CUBE_SIZE	Mida
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Permet l'accés a la fototeca a Configuració per desar aquesta plantilla. També pots fer servir Comparteix per exportar-la.
+Mapping.strings::MAPPING_BEND_COACH	Toca una vora de la forma per afegir una curvatura
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Ajusta
+Mapping.strings::MAPPING_EDGE_HANDLES	Controls de vora
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Contorn
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automàtic
+Mapping.strings::MAPPING_DEPTH_CURVE	Corba de profunditat
+Mapping.strings::MAPPING_DEPTH_INSET	Marge interior
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Vols substituir el fons del mapatge?
+Mapping.strings::MAPPING_CUBE_TITLE	Cub 3D
+Mapping.strings::MAPPING_SNAP_CORNERS	Ajust magnètic de cantonades
+Mapping.strings::MAPPING_TUT_4_TITLE	Reacciona a la música
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	No pots afegir punts a una forma corbada. Restableix-la com a polígon de quatre cantonades per continuar.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Tria una altra forma
+Mapping.strings::MAPPING_ANCHOR_COUNT	Ancoratges: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Afegeix visuals i efectes
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Torna a analitzar
+Mapping.strings::April Tag Tracking	Seguiment d'AprilTags
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Crea una imatge de referència per alinear la projecció.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Horitzontal
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Mida dels punts
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Seleccionades: %d. Toca per afegir-ne més.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	No s'ha pogut crear la màscara de l'objecte principal.
+Mapping.strings::MAPPING_TUT_2_TITLE	Crea i ajusta formes
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Mostra la vora
+Mapping.strings::MAPPING_CONTOUR_FAST	Ràpid
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Plantilla de mapping
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Fotografia la projecció i fes-la servir com a fons de mapatge.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Configuració general
+Mapping.strings::MAPPING_TUT_3_BODY	A Reproducció, omple les formes amb shaders en directe, vídeos i efectes.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Detallat
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	No ho tornis a mostrar
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Lluny → A prop. Arrossega la corba o el seu control per crear una única curvatura suau.
+Mapping.strings::Allow camera access to capture a mapping background.	Permet l'accés a la càmera per capturar un fons de mapatge.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Enganxa del porta-retalls
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	El primer ús descarrega el model de profunditat (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Edita el visual
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Previsualització de la plantilla de mapping
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Gran
+Mapping.strings::MAPPING_DEPTH_PHOTO	Foto
+Mapping.strings::MAPPING_RECTANGLE_NONE	No s'han trobat rectangles.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	S'està identificant la forma...
+Mapping.strings::MAPPING_TUT_1_TITLE	Projecta sobre qualsevol cosa
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Obre Configuració
+Mapping.strings::MAPPING_UNHIDE	Mostra
+Mapping.strings::MAPPING_ANCHOR_POINT	Ancoratge
+Mapping.strings::MASK	MÀSCARA
+Mapping.strings::MAPPING_BEND	Corba
+Mapping.strings::MAPPING_POINT	Afegeix un punt
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	S'estan detectant rectangles…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Importa una imatge amb fons transparent
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Arrossega les cantonades per ajustar-les a la superfície
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Mou l’ancoratge %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Detecció intel·ligent de formes
+Mapping.strings::MAPPING_CONTOUR_FINE	Fi
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	L'anàlisi ha trigat massa. Prova amb una imatge més senzilla.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Previsualització
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Treu l’ancoratge %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Afegeix una forma
+Mapping.strings::MAPPING_PERSPECTIVE	Perspectiva
+Mapping.strings::MAPPING_ROTATE	Gira
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Obre la galeria de fotos
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Afegeix una imatge transparent
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Orientació del projector
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Límit %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Foto de fons
+Mapping.strings::MAPPING_TUT_COACH_ADD	Toca + per afegir la primera forma
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Objecte principal
+Mapping.strings::MAPPING_EDGES	Vores
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Tauler d'escacs
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Imatge no vàlida
+Mapping.strings::MAPPING_EXPORT_SAVED	Desat al carret
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Selecciona una imatge PNG amb fons transparent.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Rectangles detectats: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Edita la profunditat
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Permet desar a Fotos
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Substitueix
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	S'ha cancel·lat.
+Mapping.strings::MAPPING_TUT_SKIP	Omet el tutorial
+Mapping.strings::4 (Square)	4 (quadrat)
+Mapping.strings::MAPPING_TRANSFORM	Transforma
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Toca un detall de la foto per fixar-lo. Torna a tocar Ancoratge per cancel·lar.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Esquerra
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	No s'ha trobat cap objecte principal.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Vertical
+Mapping.strings::MAPPING_TUT_2_BODY	Afegeix quadrats, cercles, cubs i text. Després arrossega les cantonades fins que encaixin amb l'objecte real.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	No s'ha trobat cap forma en aquest punt. Torna a tocar.
+Mapping.strings::MAPPING_EXPORT_SHARE	Comparteix
+Mapping.strings::MAPPING_RETURN_HOME	Torna a l'inici
+Mapping.strings::MAPPING_TUT_CONTINUE	Comença a crear
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Cap per avall
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Mitjana
+Mapping.strings::MAPPING_EXPORT_SAVING	Desant…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	S'estan analitzant les formes...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Fes servir una foto com a fons de referència.
+Mapping.strings::MAPPING_SHOW_VISUAL	Mostra el visual
+Mapping.strings::Corners	Cantonades
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Plantilla
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Per defecte
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	No s'han trobat formes evidents. Redueix la Mida mín., posa l'Enfocament a Tot o fes servir Objecte principal.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Toca la forma que vols extreure.
+Mapping.strings::MAPPING_TUT_NEXT	Següent
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Canvia entre Retall, Profunditat i Línies.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Recol·loca l'ancoratge
+Mapping.strings::MAPPING_DELETE	Elimina
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Tria com vols incorporar la foto al Mapatge.
+Mapping.strings::MAPPING_SHAPE_TEXT	Text
+Mapping.strings::Use Template Image	Fes servir la imatge de plantilla
+Mapping.strings::MAPPING_ROUND_CORNER	Arrodoneix cantonada
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Els polígons no poden deformar les fonts d'entrada. Toca Reproducció i passa al mode màscara per mostrar-los.
+Mapping.strings::MAPPING_CORNER_RADIUS	Radi de cantonada
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	No hi ha dades d'imatge vàlides.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Inverteix vert.
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Treu l'ancoratge
+Mapping.strings::A camera is required to capture a mapping background.	Cal una càmera per capturar un fons de mapatge.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Fes servir la imatge de plantilla
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Opcions
+Mapping.strings::A camera is required for April Tag Tracking.	Cal una càmera per al seguiment d'AprilTags.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Projecta quatre AprilTags per capturar i alinear el fons automàticament.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Només pots tenir un fons de mapatge. Si n'afegeixes un altre, substituirà l'actual.
+Mapping.strings::MAPPING_CUBE_ROLL	Balanceig
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Colors de contrast
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Imatge carregada. S'estan detectant rectangles…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Sensibilitat
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Introdueix text
+Mapping.strings::MAPPING_SHAPE_POLYGON	Polígon
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Fes una foto i identifica formes automàticament
+Mapping.strings::MAPPING_REMOVE_WELD	Separa cantonades
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Afegeix un fons de mapatge
+Mapping.strings::MAPPING_OK	D'acord
+Mapping.strings::Camera access needed	Cal accés a la càmera
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Copia primer una imatge al porta-retalls i torna-ho a provar.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Manual
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Detall de la forma
+Mapping.strings::MAPPING_TUT_1_BODY	El mapatge converteix objectes reals en pantalles. Les formes que dibuixes aquí esdevenen llum del projector.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Mida mín.
+Mapping.strings::MAPPING_ROTATE_180	Gira 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Tria com vols capturar la superfície de projecció.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Configuració del mapatge
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Els polígons només es poden fer servir en mode màscara
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Màscara rectangular
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Ja està col·locat
+Onboarding.strings::CONNECTION_PLACE_TITLE	Col·loca el projector
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Només 1–2 minuts
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Connecta tots dos a la mateixa Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	No, em cal un projector
+Onboarding.strings::CONNECTION_LINK_MANUAL	Connecta manualment
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Configura les teves preferències
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Crea visuals espectaculars que donin vida al teu espai.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Ja està connectat
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Crea el teu primer videomapatge de prova
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Sense projector? Cap problema.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Tria'l a la llista d'AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projector connectat
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	La configuració més fàcil
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Connecta el projector
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Objectiu
+Onboarding.strings::WELCOME_TITLE	Et donem la benvinguda a\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Prova-ho en aquesta pantalla
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link o AirPlay, ideal per fer proves.
+Onboarding.strings::CONNECTION_DONE_BODY	El projector ja està a punt. Mapegem el teu primer objecte.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Llis
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Abaixa els llums per tenir els millors colors
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Connecta l'extrem HDMI al projector
+Onboarding.strings::CONNECTION_HELP_CABLE	Endolla bé el cable pels dos extrems
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Videomapatge a la butxaca
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Fes servir AirPlay
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Personalitza les preferències del teu videomapatge
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Toca %@ per afegir una forma.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Com funciona
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Ja ho tens tot a punt!
+Onboarding.strings::CONNECTION_HELP_LENS	Treu la tapa de l'objectiu i desperta el projector del mode d'espera
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Obre Lazy Lighting Link al projector
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Funciona amb qualsevol projector
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Engega el projector i tria HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Buscant el gat
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	De moment no cal cap projector
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Engega l'Apple TV o el projector AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Prova això i torna-ho a comprovar.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Ja està oberta
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Són a la mateixa Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Arrossega la cantonada solta al seu lloc.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Comença a crear ara i afegeix un projector més tard
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	El teu primer videomapatge està llest
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Connecta amb un cable de %@ a HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Descobreix l'equipament que recomanem per a una instal·lació completa de videomapatge.
+Onboarding.strings::ONBOARDING_TAGLINE	Videomapatge a la butxaca.
+Onboarding.strings::CONNECTION_POWER_BODY	Prem el botó d'engegada i obre la tapa de l'objectiu si en té.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Dissenya el teu primer videomapatge
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Crea el teu primer espectacle en minuts
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	El meu primer mapping
+Onboarding.strings::CONNECTION_CONNECTING	S'està connectant…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Fes mapping sobre qualsevol cosa només amb el mòbil.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Connecta el projector per mostrar el teu videomapatge
+Onboarding.strings::CONNECTION_SKIP_SETUP	Omet la configuració del projector
+Onboarding.strings::CONNECTION_HELP_POWER	Assegura't que el projector està engegat
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Rajoles
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Veu projectors i accessoris\nrecomanats
+Onboarding.strings::CONNECTION_METHOD_TITLE	Tria el mètode de connexió
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Comença sense projector
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link converteix el projector en una pantalla sense fil i pot reproduir vídeos acabats tot sol. Descarrega-la de la botiga d'apps del projector.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Mira com s'il·lumina
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Genial! Reproduïm el teu nou videomapatge.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Toca el visual destacat per il·luminar-ho.
+Onboarding.strings::WELCOME_SUBTITLE	Videomapatge sense complicacions
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Connecta el port Lightning de l'%@ al port HDMI del projector.
+Onboarding.strings::CONNECTION_METHOD_BODY	Connecta el projector a aquest dispositiu per crear el primer videomapatge.
+Onboarding.strings::CONNECTION_DONE_TITLE	Tot a punt!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Connecta el port USB de l'%@ al port HDMI del projector.
+Onboarding.strings::CONNECTION_PLACE_BODY	Posa'l sobre una taula o un trípode i apunta'l cap al que vulguis il·luminar.
+Onboarding.strings::WELCOME_START_BUTTON	Comença
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Preparant el teu projecte
+Onboarding.strings::CONNECTION_CHECK_NO	No, no ho veig
+Onboarding.strings::CONNECTION_TV_TITLE	Sense projector? Cap problema.
+Onboarding.strings::ONBOARDING_PICK_BODY	Tria una plantilla per començar
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Encara no trobem el teu projector
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Videomapatge completat!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Obre Live Cast a l'app
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Connecta sense fil
+Onboarding.strings::CONNECTION_CHECK_BODY	Ara el projector hauria de mostrar una quadrícula blanca amb el logotip de Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	Si ja en tens un, t'ajudarem a connectar-lo en un minut. Si no, pots començar a crear igualment.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Connecta el cable al teu %@
+Onboarding.strings::CONNECTION_HELP_PORT	Prova un altre port HDMI o un altre cable
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Desant el teu videomapatge
+Onboarding.strings::CONNECTION_HELP_RETRY	Torna a comprovar
+Onboarding.strings::WELCOME_LEGAL_FORMAT	En continuar, acceptes la %1$@ i les %2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Sí, fins i tot el que tens al fons de l’armari.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Tria un estil
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Si l'adaptador té un port de càrrega, connecta'l al corrent
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Sense retard
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	És el primer cop? Obre la guia
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	El teu %@ i el projector han d'estar a la mateixa xarxa.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	De cara a l'objecte, més o menys centrat
+Onboarding.strings::CONNECTION_CABLE	Connecta amb un cable
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Amb cable o sense fil
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Necessites un cable?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Canvia l'entrada del projector a HDMI si no es connecta automàticament.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Engega l'Apple TV o el projector AirPlay i tria'l a la llista.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Carregant els teus visuals
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Desconnecta el cable i torna'l a connectar
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Portem la imatge a la paret
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	A uns 1–3 m de distància
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Ho pots canviar més tard.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Esperant el projector…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Toca + per triar un visual.
+Onboarding.strings::CONNECTION_POWER_TITLE	Engega el projector
+Onboarding.strings::CONNECTION_HDMI_TITLE	Tria HDMI al projector
+Onboarding.strings::CONNECTION_HELP_INPUT	Canvia l'entrada (font) del projector a HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Cercant el teu projector…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Caixa
+Onboarding.strings::CONNECTION_CHECK_TITLE	Veus això a la paret?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Retoca el mapatge
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	El dispositiu està connectat, així que sol ser un ajust del projector.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Comença a mapejar
+Onboarding.strings::CONNECTION_TV_BODY	Reprodueix visuals aquí mateix a la pantalla i connecta un projector quan en tinguis un.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Aplicant el teu estil
+Onboarding.strings::WELCOME_TITLE_ALT	Et donem la benvinguda a\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Un pas més per al teu primer videomapatge
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Veu la guia de connexió
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Fes servir qualsevol projector
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Ja està engegat
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Connecta el meu projector
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Crea el teu primer mapping
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Tria una plantilla
+Onboarding.strings::CONNECTION_CHECK_YES	Sí, ho veig
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Comença a crear visuals ara i connecta el projector més endavant.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	El projector apareixerà a sota. Toca'l per connectar-te.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Tot encaixa a la perfecció.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Crea el teu primer projecte
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Explora cables compatibles
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Si encara no la tens, baixa-la de la botiga d'aplicacions del projector.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Fes mapping sobre qualsevol cosa només amb l’iPad.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Encara no tinc projector
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Remolí
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Centelleig
+Parameters.strings::PARAMETERS_BLOOM	Resplendor
+Parameters.strings::PARAMETERS_CHARGE	Càrrega
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Deriva
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Resplendor
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Nombre de capes
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Angle de facetes
+Parameters.strings::PARAMETERS_SHATTER	Trencament
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Abast de les ombres
+Parameters.strings::PARAMETERS_VEL_FLOW	Flux de velocitat
+Parameters.strings::PARAMETERS_GROUP_TIME	Temps
+Parameters.strings::PARAMETERS_TRAILS	Rastres
+Parameters.strings::PARAMETERS_TILE_SIZE	Mida de rajoles
+Parameters.strings::PARAMETERS_SMOKE	Fum
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Amplada de fils
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Tint de les peces
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Contrast de vora
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Rínxol de la flama
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Calidesa del llum
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Fons transparent
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Dispersió de color
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Nombre de fils
+Parameters.strings::PARAMETERS_NODE_COUNT	Nombre de nodes
+Parameters.strings::PARAMETERS_ROTATE_X	Gir X
+Parameters.strings::PARAMETERS_SLICES	Sectors
+Parameters.strings::PARAMETERS_GROUP_RING	Anell
+Parameters.strings::PARAMETERS_GROUP_FX	Efectes
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Velocitat de paleta
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Espurna del llapis
+Parameters.strings::PARAMETERS_BRIGHTNESS	Brillantor
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Lluïssor de vora
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Suavitat
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Dispersió
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Vibració de línies
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Respiració dels punts
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Densitat de glifs
+Parameters.strings::PARAMETERS_CHAOS	Caos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Velocitat
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Esquinçament
+Parameters.strings::PARAMETERS_SPREAD	Dispersió
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Amplada de llamps
+Parameters.strings::PARAMETERS_VALUE	Valor
+Parameters.strings::PARAMETERS_BORDER_COLOR	Color de la vora
+Parameters.strings::PARAMETERS_SWIRL	Remolí
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Calidesa del metall
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Velocitat del túnel
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Relleu martellejat
+Parameters.strings::PARAMETERS_FLICKER	Parpelleig
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Suavitat de masses
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Física
+Parameters.strings::PARAMETERS_POST_FX	Efectes finals
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Tinta de còmic
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Paral·laxi
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Deriva de les peces
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Escala de venes
+Parameters.strings::PARAMETERS_TILES	Rajoles
+Parameters.strings::PARAMETERS_VIEW_Y	Vista Y
+Parameters.strings::PARAMETERS_BOUNCE	Rebot
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Separació de color
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Elevació de la llum
+Parameters.strings::PARAMETERS_NODES	Nodes
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Barreja de zones
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Freqüència de paleta
+Parameters.strings::PARAMETERS_PHASE_B	Fase blava
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Amplada de llum
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Oscil·lació de masses
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Cicles de color
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Brillantor del degoteig
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Nombre d’ecos
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Capes de ratllat
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Angle de la llum
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Separació d’ecos
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Mida de les peces
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Halo
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Patró
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Nombre de capes
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Canvi de píxels
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Rastre
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Amplada d’obertura
+Parameters.strings::PARAMETERS_GROUP_BOX	Caixa
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Color de la flama
+Parameters.strings::PARAMETERS_POS_Y	Posició Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Amplada d’escombratge
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Quantitat de pluja
+Parameters.strings::PARAMETERS_DETAIL	Detall
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Desplaçament de to
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Nitidesa de cortines
+Parameters.strings::PARAMETERS_OBLIQUE	Obliqüitat
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Moviment de plaques
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	Separació RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Ordre dels traços
+Parameters.strings::PARAMETERS_ROTATE	Gira
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Profunditat del relleu
+Parameters.strings::PARAMETERS_WARMTH	Calidesa
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Mosaic
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Nombre de llamps
+Parameters.strings::PARAMETERS_COLOR	Color
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Lluentor de les gotes
+Parameters.strings::PARAMETERS_SMOOTHNESS	Suavitat
+Parameters.strings::PARAMETERS_VIGNETTE	Vinyeta
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Varietat de tubs
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Mida dels punts
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Escombrada de reflexos
+Parameters.strings::PARAMETERS_DRAW_HUE	To del dibuix
+Parameters.strings::PARAMETERS_WALL_HUE	To de la paret
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Atracció de les línies
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Vagareig
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Llum 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Velocitat del zoom
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Ritme de parpelleig
+Parameters.strings::PARAMETERS_FLOW_SPEED	Velocitat del flux
+Parameters.strings::PARAMETERS_GROUP_COLOR	Color
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Amplada del pols
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Llum vermella
+Parameters.strings::PARAMETERS_PHASE	Fase
+Parameters.strings::PARAMETERS_REPETITIONS	Repeticions
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	To de les estrelles
+Parameters.strings::PARAMETERS_BREATHE	Respiració
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Desajust
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Resposta als pendents
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Col·lisió
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Cascada
+Parameters.strings::PARAMETERS_HUE_SHIFT	Desplaçament de to
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Escala de profunditat
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Amplada de línies
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Separació d’anells
+Parameters.strings::PARAMETERS_DYE_FLOW	Flux de tint
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Amplada de línia
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Brillantor del junt
+Parameters.strings::PARAMETERS_MODE	Mode
+Parameters.strings::PARAMETERS_RING_WIDTH	Amplada d’anell
+Parameters.strings::PARAMETERS_DEPTH	Profunditat
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Llargada del traç
+Parameters.strings::PARAMETERS_GROUP_OPENING	Obertura
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Contrast del ratllat
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Mida del pinzell
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Llum central
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Radi de les masses
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Amplada del làser
+Parameters.strings::PARAMETERS_DEPTH_CURL	Rínxol
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Rastre de l’escaneig
+Parameters.strings::PARAMETERS_ERUPTION	Erupció
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Freqüència de color
+Parameters.strings::PARAMETERS_VEL_TRAILS	Rastres de velocitat
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Opacitat
+Parameters.strings::PARAMETERS_SQUARE	Quadrat
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Destell
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Saturació d'accent
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Gruix del llapis
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Deformació de textura
+Parameters.strings::PARAMETERS_ACCENT_HUE	To d'accent
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Abast de l’ona
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Espirals
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Quantitat de color
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Llustre
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Línies de fons
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Ratlles / Vinyeta
+Parameters.strings::PARAMETERS_EXPONENT	Exponent
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Vel. d’oscil·lació
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Velocitat del cicle
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Escala de reflexos
+Parameters.strings::PARAMETERS_RINGS	Anells
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Resplendor
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Atenuació
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Alfa de capa
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Mida de les gotes
+Parameters.strings::PARAMETERS_NODE_ORBIT	Òrbita dels nodes
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Calor
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Realç de llums
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Llum de l’aigua
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Amplada del plom
+Parameters.strings::PARAMETERS_CORE_BIAS	Pes del centre
+Parameters.strings::PARAMETERS_L2_INTENSITY	Intensitat L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Blanc perla
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Alçada d’obertura
+Parameters.strings::PARAMETERS_SEQUENCE	Seqüència
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Escala de cèl·lules
+Parameters.strings::PARAMETERS_PALETTE	Paleta
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Nivells de color
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Càrrega de profunditat
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Saturació
+Parameters.strings::PARAMETERS_KALEIDO	Calidoscopi
+Parameters.strings::PARAMETERS_SPEED	Velocitat
+Parameters.strings::PARAMETERS_CURVE	Corba
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Guany de forma
+Parameters.strings::PARAMETERS_NODE_SIZE	Mida dels nodes
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Lluïssor del rastre
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Contrast
+Parameters.strings::PARAMETERS_GRAVITY	Gravetat
+Parameters.strings::PARAMETERS_HORIZONTAL	Horitzontal
+Parameters.strings::PARAMETERS_ITERATIONS	Iteracions
+Parameters.strings::PARAMETERS_LINE_WIDTH	Amplada de línia
+Parameters.strings::PARAMETERS_BREAKUP	Fragmentació
+Parameters.strings::PARAMETERS_COLOR_BOOST	Realç del color
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Nombre de cintes
+Parameters.strings::PARAMETERS_INTENSITY	Intensitat
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Velocitat del cicle
+Parameters.strings::PARAMETERS_RAINBOW	Arc de Sant Martí
+Parameters.strings::PARAMETERS_PULSE	Pols
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Forma
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Estructura
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Llum del teixit
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Gruix de la paret
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Balanceig del vent
+Parameters.strings::PARAMETERS_BANDS	Bandes
+Parameters.strings::PARAMETERS_WIDTH	Amplada
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Tremolor de mà
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Flux
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Recorregut
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Nombre de cortines
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Brunzit
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	To del làser
+Parameters.strings::PARAMETERS_ROTATE_Y	Gir Y
+Parameters.strings::PARAMETERS_PETALS	Pètals
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Dispersió irisada
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	To A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Llum de fons
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Tèrmic
+Parameters.strings::PARAMETERS_PAN_BASE	Desplaçament base
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Quantitat de deform.
+Parameters.strings::PARAMETERS_WAVE_SPEED	Velocitat d’ona
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Línies d’escaneig
+Parameters.strings::PARAMETERS_OVERSCAN	Sobreexploració
+Parameters.strings::PARAMETERS_WARP_SCALE	Escala de deformació
+Parameters.strings::PARAMETERS_FOV	Camp de visió
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Corba de profunditat
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Tubs encesos
+Parameters.strings::PARAMETERS_INK_TRAILS	Rastres de tinta
+Parameters.strings::PARAMETERS_ROUGHNESS	Rugositat
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Nitidesa de la cresta
+Parameters.strings::PARAMETERS_Z_SPEED	Velocitat Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Amplada del feix
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Suavitat del fum
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Verd / Violeta
+Parameters.strings::PARAMETERS_SCALE	Escala
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Cicle de colors
+Parameters.strings::PARAMETERS_GAMMA	Gamma
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Suavitat del calido
+Parameters.strings::PARAMETERS_GROUP_BORDER	Vora
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Mida de l’eixam
+Parameters.strings::PARAMETERS_GROUP_DRAW	Dibuix
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Llum blava
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Tacte
+Parameters.strings::PARAMETERS_REPEAT	Repeteix
+Parameters.strings::PARAMETERS_ROTATE_BASE	Rotació base
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Profunditat de plec
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Llum
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Llum de la crosta
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Deformació
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Material
+Parameters.strings::PARAMETERS_LIGHT_MODE	Mode clar
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Lluïssor de brases
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Velocitat de lliscament
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Gra
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Transformació
+Parameters.strings::PARAMETERS_RADIUS	Radi
+Parameters.strings::PARAMETERS_TWIST	Torsió
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Nombre de columnes
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Torsió
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Esclat d’espurnes
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Cor
+Parameters.strings::PARAMETERS_WIGGLE	Oscil·lació
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Separació del ratllat
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Amplada d’anell
+Parameters.strings::PARAMETERS_HUE_SPEED	Velocitat de to
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Refracció
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Agafada de les vores
+Parameters.strings::PARAMETERS_FILL_OPACITY	Opacitat de farciment
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Brillantor del vernís
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplitud
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Desplaçament d’esquinçada
+Parameters.strings::PARAMETERS_THICKNESS	Gruix
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Origen de paleta
+Parameters.strings::PARAMETERS_EMBERS	Brases
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Respiració
+Parameters.strings::PARAMETERS_GROUP_LOOK	Aspecte
+Parameters.strings::PARAMETERS_COLOR_FLOW	Flux de color
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Contrast de traços
+Parameters.strings::PARAMETERS_VIEW_X	Vista X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Branques
+Parameters.strings::PARAMETERS_BACKGROUND	Fons
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Farciment del sector
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Flux de textura
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Pas dels punts
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Gruix de la tinta
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Contrast de textura
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Alçada de la llum
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Franja de to
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Color de la tinta
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Col·lisions de formes
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Relleu superficial
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Freq. d’oscil·lació
+Parameters.strings::PARAMETERS_GROUP_POST	Postprocessament
+Parameters.strings::PARAMETERS_FADE	Esvaïment
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Llum verda
+Parameters.strings::PARAMETERS_MELT	Fon
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Abast dels enllaços
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Suavitat dels plecs
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Nombre de plecs
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Força de la lent
+Parameters.strings::PARAMETERS_LIGHT	Llum
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Biaix de forma
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Abast dels llamps
+Parameters.strings::PARAMETERS_SHARPNESS	Nitidesa
+Parameters.strings::PARAMETERS_CORONA	Corona
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Curvatura
+Parameters.strings::PARAMETERS_BRANCHES	Branques
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Rotació Y base
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Escala nebular
+Parameters.strings::PARAMETERS_STRIPES_VIG	Ratlles/Vinyeta
+Parameters.strings::PARAMETERS_DEPTH_HUE	To
+Parameters.strings::PARAMETERS_FLOW	Flux
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Quantitat de to
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Brillantor especular
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Aplica a tots els vídeos
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Centelleig
+Parameters.strings::PARAMETERS_MOTION	Moviment
+Parameters.strings::PARAMETERS_SIZE	Mida
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Amplada de cintes
+Parameters.strings::PARAMETERS_LAYERS	Capes
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Iteracions de pressió
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Creixement
+Parameters.strings::PARAMETERS_LIQUIFY	Liqua
+Parameters.strings::PARAMETERS_WARP_SPEED	Velocitat de deform.
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	To de la tinta
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Escala de textura
+Parameters.strings::PARAMETERS_GROUP_MOTION	Moviment
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Ramificació
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Detall del color
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Freqüència d’errors
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Brillantor
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Atenuació d’ecos
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Opacitat del fons
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Brillantor de les estrelles
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Transmissió
+Parameters.strings::PARAMETERS_GROUP_GLOW	Lluïssor
+Parameters.strings::PARAMETERS_WARP_AMT	Quantitat de deform.
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Corredors
+Parameters.strings::PARAMETERS_ROT_X_BASE	Rotació X base
+Parameters.strings::PARAMETERS_STYLE	Estil
+Parameters.strings::PARAMETERS_PALETTE_VAL	Valor de paleta
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Alçada de la flama
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Abast
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Quantitat de tint
+Parameters.strings::PARAMETERS_FOCAL	Distància focal
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Alfa suau
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Color de la cresta
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Radi de cèl·lules
+Parameters.strings::PARAMETERS_SPIN	Gir
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Espurneig
+Parameters.strings::PARAMETERS_CURL	Rínxol
+Parameters.strings::PARAMETERS_ORBIT	Òrbita
+Parameters.strings::PARAMETERS_COVERAGE	Cobertura
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Seguir les pinzellades
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Detall de les pinzellades
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Escala fractal
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Separació de capes
+Parameters.strings::PARAMETERS_SPARK	Espurna
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Nombre de contorns
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Pausa
+Parameters.strings::PARAMETERS_HUE	To
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Lluïssor
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Llampec al cel
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	To del corredor
+Parameters.strings::PARAMETERS_FALLOFF	Atenuació
+Parameters.strings::PARAMETERS_GROUP_NOISE	Soroll
+Parameters.strings::PARAMETERS_BORDER	Vora
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Nombre de files
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Efecte de profunditat
+Parameters.strings::PARAMETERS_TORUS_TUBE	Tub del tor
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Brillantor de les cuques
+Parameters.strings::PARAMETERS_VIEW_Z	Vista Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Mode Perlin
+Parameters.strings::PARAMETERS_SHAPE	Forma
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulència
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Angle d’escaneig
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Fractura
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Profunditat d’ona
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Dispersió de masses
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Contrast pop
+Parameters.strings::PARAMETERS_OPEN	Obre
+Parameters.strings::PARAMETERS_WAVE	Ona
+Parameters.strings::PARAMETERS_CLEAR	Esborra
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Túnel
+Parameters.strings::PARAMETERS_ROUNDNESS	Rodonesa
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Cicle de color
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Freqüència de llamps
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Velocitat de gir
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Gir de la trama
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Força d’ona
+Parameters.strings::PARAMETERS_GLOW	Lluïssor
+Parameters.strings::PARAMETERS_INK	Tinta
+Parameters.strings::PARAMETERS_GROUP_BLOB	Massa
+Parameters.strings::PARAMETERS_PALETTE_SAT	Saturació de paleta
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Ombres projectades
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Amplada del junt
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Nombre d’anells
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Refracció de l’aigua
+Parameters.strings::PARAMETERS_PHASE_R	Fase vermella
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Rotació
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Escala de prismes
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Gir de textura
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Focus a les vores
+Parameters.strings::PARAMETERS_WOBBLE	Balanceig
+Parameters.strings::PARAMETERS_LINES	Línies
+Parameters.strings::PARAMETERS_COMPLEXITY	Complexitat
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Longitud de rastre
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Escala de martelleig
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Intensitat de llum
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Desplaçament dels plecs
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Il·luminació
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Temperatura
+Parameters.strings::PARAMETERS_ECHO	Eco
+Parameters.strings::PARAMETERS_INK_BRIGHT	Brillantor de tinta
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Densitat de corbes
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Llum 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Lluminositat
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Escala de vidres
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Radi del tor
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Iridescència
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Mescla de pintura
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Refracció
+Parameters.strings::PARAMETERS_DARKNESS	Foscor
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Pas de la quadrícula
+Parameters.strings::PARAMETERS_RATE	Ritme
+Parameters.strings::PARAMETERS_BEND	Curvatura
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Recorregut de color
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Persistència
+Parameters.strings::PARAMETERS_FOLD	Plec
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Parpelleig
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Brillantor nebular
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Líquid
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Textura
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Escala del fum
+Parameters.strings::PARAMETERS_TINT	Tint
+Parameters.strings::PARAMETERS_FILL_COLOR	Color de farciment
+Parameters.strings::PARAMETERS_EVOLVE	Evolució
+Parameters.strings::PARAMETERS_COLOR_SPEED	Velocitat de color
+Parameters.strings::PARAMETERS_L1_INTENSITY	Intensitat L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Desplaçament de color
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Nombre de línies
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Irregularitat
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Longitud del rastre
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Quantitat de farciment
+Parameters.strings::PARAMETERS_ROTATION	Rotació
+Parameters.strings::PARAMETERS_ZOOM	Zoom
+Parameters.strings::PARAMETERS_BACK_Z	Fons Z
+Parameters.strings::PARAMETERS_DROP	Caiguda
+Parameters.strings::PARAMETERS_DARK_MODE	Mode fosc
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Oscil·lació del to
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Mida dels estels
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Gruix del tub
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Intensitat del color
+Parameters.strings::PARAMETERS_POS_X	Posició X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Mida de les masses
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Farciment de franges
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Angle del degoteig
+Parameters.strings::PARAMETERS_BLOB_COUNT	Nombre de masses
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Pols dels enllaços
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Translucidesa
+Parameters.strings::PARAMETERS_FREQUENCY	Freqüència
+Parameters.strings::PARAMETERS_MORPH	Canvi de forma
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fractal
+Parameters.strings::PARAMETERS_SHINE	Brillantor
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Esclat del cap
+Parameters.strings::PARAMETERS_AMOEBAS	Amebes
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Punt de fusió
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Combustible
+Parameters.strings::PARAMETERS_VERTICAL	Vertical
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Escala de facetes
+Parameters.strings::PARAMETERS_SATURATION	Saturació
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Rang de profunditat
+Parameters.strings::PARAMETERS_GROUP_FILL	Farciment
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Caos de columnes
+Parameters.strings::PARAMETERS_FORCE	Força
+Parameters.strings::PARAMETERS_CELL_SIZE	Mida de les cel·les
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Escala de l’aigua
+Parameters.strings::PARAMETERS_GROUP_FLARE	Flaix
+Parameters.strings::PARAMETERS_MOVE	Desplaçament
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Color del gas
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Llargada del degoteig
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Rotació
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Mida dels blocs
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Ondulació
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Ones creuades
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Densitat de punts
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Nombre de corrents
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometria
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Ritme de respiració
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Angle d’òrbita
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Nombre d’estrelles
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Controls
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Senyal
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	To de les cuques
+Parameters.strings::PARAMETERS_ANIM_SPEED	Velocitat d’anim.
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Brillantor del contorn
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	To del tint
+Parameters.strings::PARAMETERS_GROUP_VIEW	Vista
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulència
+Parameters.strings::PARAMETERS_DRIFT	Deriva
+Parameters.strings::PARAMETERS_PHASE_G	Fase verda
+Parameters.strings::PARAMETERS_WANDER	Vagareig
+Parameters.strings::PARAMETERS_STRANDS	Fils
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Lluïssor de vores
+Parameters.strings::PARAMETERS_WARP	Deformació
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Brillantor de sortida
+Parameters.strings::PARAMETERS_OPACITY	Opacitat
+Parameters.strings::PARAMETERS_RIPPLE	Ondulació
+Parameters.strings::PARAMETERS_AMBIENT	Llum ambiental
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Disposició
+Parameters.strings::PARAMETERS_DOT_RADIUS	Radi dels punts
+Parameters.strings::PARAMETERS_SPACING	Espaiat
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Nombre de píxels
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Velocitat oposada
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Sortida
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plasma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	To del llamp
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Entelat del vidre
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Vitalitat
+Parameters.strings::PARAMETERS_OCTAVES	Octaves
+Parameters.strings::PARAMETERS_CONTRAST	Contrast
+Parameters.strings::PARAMETERS_DENSITY	Densitat
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Densitat d’estels
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Captura de pintura
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Cua del cometa
+Parameters.strings::PARAMETERS_VARIATION	Variació
+Parameters.strings::PARAMETERS_SCROLL	Desplaçament
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Camins
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Amplada de venes
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Polit
+Parameters.strings::PARAMETERS_GROUP_RINGS	Anells
+Parameters.strings::PARAMETERS_TIME_SPEED	Velocitat del temps
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Amplada de cintes
+Parameters.strings::PARAMETERS_GROUP_WARP	Deformació
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	To B
+Parameters.strings::PARAMETERS_BAND_PUSH	Empenta de bandes
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Opacitat de la vora
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Línies mestres
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Vols sobreescriure’l o desar-ne una còpia nova?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Fon una escena amb la següent
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Vídeo
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	No s’han trobat càmeres. Connecta’n una i toca Actualitza.
+Play.strings::PLAY_ALL	Tot
+Play.strings::TV_AIRPLAY_PICKER_HELP	Tria el projector, televisor o Apple TV: es connectarà automàticament. No el veus? Fes servir «Duplica la pantalla» al centre de control.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Obre el centre de control
+Play.strings::TV_UPLOAD_MISSING_FILE	No es troba el fitxer de gravació.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Força d’injecció
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Es descarregarà de l’iCloud si cal. Mantén aquesta pantalla oberta o toca Cancel·la.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Taxa de bits més baixa i més marge d’enviament per a una reproducció estable.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Un visual de fons emmascarat amb formes: un sol visual continu a través de totes.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Opacitat del paper ceba
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Connecta
+Play.strings::SKETCH_ERASER	Goma
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	No es pot contactar amb el televisor. Comprova que tots dos dispositius siguin a la mateixa xarxa Wi-Fi i que l’app del televisor estigui oberta.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Arrossega les cantonades fins que el rectangle blanc de 16:9 coincideixi amb la projecció. Pessiga per ampliar i desplaça la imatge per ajustar-la amb més precisió.
+Play.strings::TV_WIRELESS_CAST_TITLE	Connexió sense fil
+Play.strings::TV_LAZY_LINK_TITLE	Connecta amb Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — escoltant…
+Play.strings::TV_PAIR_REJECTED_FORMAT	El televisor ha rebutjat l’autenticació (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d f
+Play.strings::PLAY_DRAW_EFFECTS	Efectes de dibuix
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Tria quins efectes s’apliquen abans i després del retall de l’entrada.
+Play.strings::SKETCH_DRAW_IN	Dibuixa a
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	To del dibuix
+Play.strings::FX_NAME_ZOOM	Zoom
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Parell-senar
+Play.strings::PLAY_SHADERS	Shaders
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Actualitzat: %@
+Play.strings::PLAY_BANK_HEADING	BANC
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Afegeix el primer efecte
+Play.strings::SHADER_PARAM_SPEED	Velocitat
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Escolta tots els canals MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Tria el dispositiu de la llista
+Play.strings::TV_NO_PROJECTORS_FOUND	No s’han trobat projectors
+Play.strings::PARAM_INFO_SET_BPM	Ajusta els BPM
+Play.strings::PLAY_SAVE_CANCEL	Cancel·la
+Play.strings::PLAY_FX_PRE_CROP	Abans del retall
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Els efectes se superposen al visual.\nProva Calidoscopi o Mosaic.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Permet l'accés a la xarxa local per a Lazy Lighting a Configuració per trobar el televisor.
+Play.strings::PLAY_FULL_SCREEN	Pantalla completa
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Restaura
+Play.strings::PLAY_RECORD_DURATION	Durada
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Si vols configurar el projector més tard, ho pots fer aquí.
+Play.strings::PLAY_RECORD_TITLE	Enregistra
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Cancel·la
+Play.strings::PLAY_DRAW	Dibuixa
+Play.strings::PLAY_PREVIEW_EMPTY	Afegeix un visual per començar
+Play.strings::PLAY_VISIBILITY	Visibilitat
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Descarrega l’app Lazy Lighting Link al projector amb Android TV o Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Restableix els ajustos, el retall i els efectes del visual als valors per defecte.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Mostra el nom del projecte al costat de la icona de configuració, a la barra superior.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Assigna MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Mou un control físic per assignar-lo o introdueix-ne el número CC.
+Play.strings::TV_CAST_WIFI_HINT	Comprova que Lazy Lighting Link i el dispositiu siguin a la mateixa xarxa Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Volum
+Play.strings::PLAY_SAVE_SAVE_NEW	Desa com a nou
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Connectat al televisor
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Contrallum
+Play.strings::SKETCH_REGION_OUTSIDE	Fora de les formes
+Play.strings::SHADER_PARAM_DIAGONAL	Diagonal
+Play.strings::PLAY_VIDEO	Vídeo
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	No s’ha pogut llegir la imatge d’origen desada.
+Play.strings::PARAM_MIDI_LEARN	Aprèn
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Visuals: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Sobreexploració
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Sortida
+Play.strings::SHADER_PARAM_ENABLED	Activat
+Play.strings::PARAM_MIDI_MORE_INFO	Més informació
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	No s’ha pogut convertir la imatge d’origen en dades.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Afegeix paràmetre
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Obre «Playback» a l’app Lazy Lighting Link i comprova que tots dos dispositius siguin a la mateixa xarxa Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Mostra el contorn en retallar
+Play.strings::PLAY_VIDEO_APPLY_ALL	Aplica a tots els vídeos
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Introdueix l’adreça IP
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Selecciona el projector
+Play.strings::PLAY_RECORD_START	Inicia
+Play.strings::PLAY_BALL_DROP_CIRCLE	Cercle
+Play.strings::PLAY_SAVE_OVERWRITE	Sobreescriu
+Play.strings::TV_PLAYBACK_AVAILABLE	A punt per reproduir
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Els valors baixos redueixen la càrrega de renderització i poden evitar baixades de FPS.
+Play.strings::PARAM_INFO_VALUE_BODY	El lliscador fixa el valor base del paràmetre. Quan hi assignes una font de modulació, aquesta el controla automàticament i el lliscador de rang en defineix els valors inicial i final. Arrossega un extrem més enllà de l’altre per invertir la resposta: un rang estret dona moviment subtil; un d’ample, intens.
+Play.strings::SHADER_PARAM_CENTER_X	Centre X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Pinzell d’esprai
+Play.strings::SKETCH_STROKE_SMOOTHING	Suavitzat del traç
+Play.strings::PLAY_DRAG_TO_DRAW	Arrossega per dibuixar
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Gruix de la vora
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Connecta un projector o una pantalla externa per veure les estadístiques de sortida en directe.
+Play.strings::PLAY_MASK_NO_SHAPES	Afegeix una forma de mapatge per començar a fer servir Màscara o Retall.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Afegeix el primer efecte
+Play.strings::PLAY_SAVE_OK	D'acord
+Play.strings::SKETCH_BRUSH_SPRAY	Esprai
+Play.strings::PARAM_PREVIEW_RESIZE	Redimensiona la previsualització
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Mida
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	No disponible
+Play.strings::PLAY_EDIT_MAPPING	Edita el mapatge
+Play.strings::TV_MANUAL_ENTRY	Manual
+Play.strings::PLAY_LOAD	Carrega
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Efectes
+Play.strings::TV_STOP_WIRELESS_CAST	Atura la transmissió sense fil
+Play.strings::SKETCH_UPDATED_JUST_NOW	Ara mateix
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	On se superposen les formes emmascarades, Parell-senar retalla la superposició i Combina la manté plena.
+Play.strings::SHADER_PARAM_AMOUNT	Quantitat
+Play.strings::PLAY_VISUAL_UNASSIGNED	Sense forma assignada
+Play.strings::FX_NAME_FISHEYE	Ull de peix
+Play.strings::TV_COULD_NOT_CONNECT	No s’ha pogut connectar
+Play.strings::PLAY_HIDE	Amaga
+Play.strings::TV_CONNECT_MANUALLY	Connecta manualment
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Envia al televisor
+Play.strings::PLAY_VIDEO_PAUSE	Pausa
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Intensitat del rastre
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viscositat
+Play.strings::PLAY_RESET_VISUAL	Restableix el visual
+Play.strings::TV_MANUAL_IP_MESSAGE	Introdueix l'adreça IP del televisor que apareix a Connexió manual.
+Play.strings::PLAY_UNHIDE_VISUAL	Mostra el visual
+Play.strings::TV_AIRPLAY_BODY	Obre el centre de control, toca «Duplica la pantalla» i tria l’Apple TV o la pantalla AirPlay. Lazy Lighting detecta la pantalla i hi envia la projecció automàticament.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Fotograma actual desat a Fotos.
+Play.strings::PLAY_PRESET_DELETE	Elimina el preset
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Mapatges desats
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Afegeix el primer visual\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Aquest projector no admet %@. Freqüència detectada: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Torna-ho a provar
+Play.strings::PLAY_SCENE_TRANSITION	Transició
+Play.strings::PLAY_VISUAL_COVERED	Tapat per un altre visual
+Play.strings::PLAY_PERFORMANCE_MODE	Rendiment
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Toca per afegir el primer visual
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay pot causar retard i baixa qualitat. Fes servir HDMI sempre que puguis.
+Play.strings::PLAY_SCENE_COLOR	Color de l’escena
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Mostra la vista deformada
+Play.strings::FX_NAME_KALEIDOSCOPE	Calidoscopi
+Play.strings::PLAY_SETTINGS_TITLE	Configuració de reproducció
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Amaga només la llista de visuals en desplaçar-te per Ajusta o Efectes.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Allunya més el capçal de reproducció de la vora del clip.
+Play.strings::SKETCH_CLOSE_TITLE	Vols tancar aquest dibuix?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Desa
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Renderització %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Mou enrere
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Il·luminarem el projector en blanc i obrirem la càmera. Després podràs ajustar les cantonades de la foto abans de dibuixar fotograma a fotograma.
+Play.strings::SKETCH_DEVICE_PHOTO	Foto al dispositiu
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Importa un fitxer d’àudio
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Intensitat de la resplendor
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — sense assignar
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Escena %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Permet l’accés a Fotos a Configuració per desar el vídeo exportat.
+Play.strings::TV_HAVING_ISSUES	No trobes el projector?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Envia al televisor
+Play.strings::PARAM_INFO_FACE_TITLE	Seguiment facial
+Play.strings::PLAY_SCENES_INFO_BODY	Una escena és una instantània completa dels visuals: totes les assignacions, els efectes i els ajustos. Crea’n una per a cada moment de l’espectacle (inici, drop, ambient…) i canvia entre elles amb un toc mentre actues; el mapatge es manté. Els canvis es desen sempre a l’escena activa.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Introdueix el número CC del control físic que vols assignar.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Esvaïment del rastre
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Afegeix almenys una escena abans d’exportar.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	No es pot dividir aquí
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Seqüencia escenes amb música
+Play.strings::TV_RECOMMENDED_BADGE	RECOMANAT
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Alinea l’àrea projectada amb el rectangle interior. Es conservarà el marge del voltant.
+Play.strings::SKETCH_BRUSH_SIZE	Mida del pinzell
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	L’accés a la xarxa local està desactivat
+Play.strings::PLAY_TRANSITION_DISSOLVE	Encadenat
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gamma
+Play.strings::PLAY_INVERSE_MASK	Màscara inversa
+Play.strings::TV_PROJECTORS_SECTION	Projectors disponibles
+Play.strings::PLAY_TIMELINE_MUSIC	Música
+Play.strings::TV_MANUAL_SCAN_QR	Escaneja el codi QR
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Tria una càmera
+Play.strings::PLAY_CUTOUT	Retall
+Play.strings::PLAY_HIDE_ON_PAUSE	Amaga en pausar
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Silencia els vídeos importats
+Play.strings::PLAY_ABOUT_MASKS	Sobre les màscares
+Play.strings::PLAY_FADE	Esvaïment
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Tria la durada i inicia la gravació
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Vols restablir el visual?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Veu la guia de connexió
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	To de la vora
+Play.strings::TV_PAIR_INVALID_RESPONSE	El televisor ha retornat una resposta d’autenticació no vàlida.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Manté visibles la barra superior i la llista de visuals mentre et desplaces.
+Play.strings::PLAY_NONE	Esborra
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	No s’ha pogut enviar
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Mou endavant
+Play.strings::TV_CAST_REJECTED	El televisor ha rebutjat la connexió. Torna-ho a provar.
+Play.strings::PLAY_CROP_UNIFORM	Uniforme
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Ja pots tancar l’app. El visual continuarà reproduint-se al televisor.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Entrada manual
+Play.strings::PLAY_TUT_TAP_SHAPES	Toca formes per aplicar-hi visuals
+Play.strings::PARAM_INFO_FACE_BODY	Controla el paràmetre amb el cap davant la càmera: X i Y segueixen la posició de la cara i Rotació, la inclinació. Activa primer el seguiment al menú Reacció a l’àudio.
+Play.strings::PLAY_IMPORT_IMAGE	Importa una imatge
+Play.strings::TV_CAST_BUFFER_SECTION	Memòria intermèdia
+Play.strings::PLAY_DELETE	Elimina
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	No s’ha pogut carregar la foto
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Permet l’accés a Fotos per desar el vídeo exportat.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Amaga la barra superior i la llista de visuals en desplaçar-te per Ajusta.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Nitidesa del reflex
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Visuals: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Configuració general
+Play.strings::TV_PLAYBACK_SENDING	S’està enviant a %@…
+Play.strings::PLAY_REMOTE_VIDEO	Vídeo remot
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Controla aquest paràmetre amb un botó giratori o un fàder físic. Obre MIDI i tria Aprèn per moure un control, o introdueix-ne el número CC manualment. Les assignacions reben aquest CC a tots els canals MIDI. Connecta els controladors al menú Reacció a l’àudio.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	No s’ha pogut carregar la foto. S’ha tornat a la forma Cercle.
+Play.strings::PLAY_IMPORT_VIDEO	Importa un vídeo
+Play.strings::PLAY_FULLSCREEN	Pantalla completa
+Play.strings::PARAM_INFO_AUDIO_BODY	Fes que el visual reaccioni a la música amb el micròfon. Greus, Mitjos i Aguts segueixen bandes diferents: els Greus bateguen amb el bombo i els Aguts amb els plats. Volum segueix el nivell global. Toca una font per assignar-la i ajusta el rang per regular-ne la intensitat. Consell: assigna Greus a la mida o la brillantor per crear un pols al ritme.
+Play.strings::TV_UPLOAD_UNAVAILABLE	El televisor seleccionat ja no està disponible.
+Play.strings::PLAY_SEND_TO_BACK	Envia al fons
+Play.strings::PLAY_VIDEO_PLAY	Reprodueix
+Play.strings::PARAM_MIDI_ASSIGN	Assigna
+Play.strings::PLAY_SOLID_COLOR_MASK	Màscara de color sòlid
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Cal accés a Fotos
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Formes: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Canvia a emissió en directe
+Play.strings::SHADER_PARAM_SLICES	Sectors
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Cos %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulència
+Play.strings::PLAY_TAP_TO_ADD_FX	Toca per afegir un efecte
+Play.strings::TV_CAST_BUSY	Un altre dispositiu ja està transmetent a aquest televisor. Atura aquesta transmissió i torna-ho a provar.
+Play.strings::SKETCH_REGION_INSIDE	Dins les formes
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	No s’ha pogut preparar la càrrega.
+Play.strings::PLAY_MASK_EDUCATION_BODY	La màscara mostra el visual només dins les formes seleccionades. El retall elimina aquestes formes del visual.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Fotograma %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Valor i rang
+Play.strings::PLAY_RECORD_CLOSE	Tanca
+Play.strings::SKETCH_FRAME_SAVE_FAILED	No s’ha pogut desar el fotograma actual.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Velocitat del cicle
+Play.strings::PLAY_LEARN_MORE	Més informació
+Play.strings::PLAY_SAVE_UPDATED_DATE	Actualitzat 
+Play.strings::PARAM_INFO_HAND_TITLE	Seguiment de la mà
+Play.strings::PLAY_BALL_DROP_GRAVITY	Gravetat
+Play.strings::PLAY_REORDER_INPUT	Reordena l’entrada
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Ja existeix
+Play.strings::PLAY_SAVE_SAVED	Desat
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	S’està afegint l’àudio…
+Play.strings::PLAY_VISUAL_HIDDEN	Visual ocult
+Play.strings::SHADER_PARAM_CENTER_Y	Centre Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	No s’ha pogut carregar el visual
+Play.strings::PLAY_EDIT_CROP	Edita el retall
+Play.strings::PLAY_VISUALS_SEE_ALL	Mostra-ho tot
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Efectes i retall
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Nota %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Rebot
+Play.strings::PLAY_FIRST_EFFECT_BODY	Els efectes se superposen al visual.\nProva Calidoscopi o Mosaic.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Mantén el telèfon tan a prop de la lent del projector com puguis.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Direcció
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Passa directament a l’escena següent
+Play.strings::TV_CONNECTING	S'està connectant…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Mostra un petit indicador de FPS en directe a la capçalera de Reprodueix.
+Play.strings::PLAY_NEON	Neó
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Orienta el projector cap a la superfície que vols resseguir.
+Play.strings::PLAY_ABOUT_EFFECTS	Sobre els efectes
+Play.strings::PLAY_SAVE_UPDATED	Actualitzat
+Play.strings::TV_PAIR_PIN_TITLE	PIN del televisor
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Girar
+Play.strings::PARAM_INFO_MOD_BODY	Els LFO fan pujar i baixar el paràmetre amb una ona repetitiva, sense cap entrada. Els LFO sincronitzats segueixen el BPM global. Les envolupants pugen i baixen un cop cada vegada que s’activen. N’hi ha quatre de cada: ajusta’n la velocitat i la forma al menú Reacció a l’àudio. Un LFO pot controlar diversos paràmetres alhora.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Resolució
+Play.strings::TV_AIRPLAY_NOTE	L’AirPlay té més latència que Lazy Lighting Link. Per a actuacions en directe recomanem Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Toca «Duplica la pantalla»
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Memòria intermèdia mitjana. Bona opció per a transmissió local.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Força de les masses
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	En desplaçar
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Fes coincidir el marc.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	El visual només es mostra a les formes seleccionades.
+Play.strings::PLAY_PLAYBACK_REPEAT	Repeteix
+Play.strings::PLAY_SAVE_FAILED	No s’ha pogut desar
+Play.strings::PLAY_SCENE_OPEN	Obre
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Mostra a Encaix l’última forma no rectangular seleccionada.
+Play.strings::SKETCH_REGION_INVERSE	Invers
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Memòria intermèdia petita. Retard mínim, però cal una Wi-Fi estable.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Vols eliminar «%@»?
+Play.strings::SKETCH_REGION_EVERYWHERE	A tot arreu
+Play.strings::PLAY_PLAYBACK_ONCE	Una vegada
+Play.strings::TV_READ_CONNECTION_GUIDE	Llegeix la guia de connexió
+Play.strings::PARAM_INFO_MOD_TITLE	LFO i envolupant
+Play.strings::Adjust audio to new scene length	Ajusta l’àudio a la nova durada de l’escena
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Ordre de capes invertit
+Play.strings::SKETCH_NAME_PLACEHOLDER	Nom del dibuix
+Play.strings::PLAY_CUTOUT_APPLIED	Retall aplicat
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Projector manual
+Play.strings::PLAY_FX_POST_CROP	Després del retall
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Obre Configuració
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Silencia els vídeos que importes a Reprodueix.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Fos a negre entre escenes
+Play.strings::PLAY_VIDEO_RESTART	Reinicia
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Vols restaurar tots els presets?
+Play.strings::SKETCH_DELETE_MESSAGE	Se n’eliminaran tots els fotogrames. Aquesta acció no es pot desfer.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Encara no té profunditat. Afegeix-la amb Opcions a Mapatge.
+Play.strings::SKETCH_SMOOTH_STROKES	Suavitza
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Això substituirà el mapatge actual.
+Play.strings::TV_SCANNER_CONNECTING	S’està connectant…
+Play.strings::PLAY_SCENES_INFO_TITLE	Escenes
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	No hi ha mapatges desats
+Play.strings::SKETCH_RENAME_TITLE	Canvia el nom del dibuix
+Play.strings::PLAY_REPLACE_VISUAL	Substitueix el visual
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Introdueix l’adreça IP que apareix a «Manual Connection» de l’app del televisor.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Controla la renderització en directe del projector. Els valors alts poden consumir més energia.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Suavitza
+Play.strings::PLAY_BALL_DROP_RESET	Restableix
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Dibuixa
+Play.strings::PLAY_PRESET_UPDATE	Actualitza el preset
+Play.strings::TV_CONNECT_WITH_CABLE	Connecta amb un cable
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Env. %1$d
+Play.strings::PARAM_INFO_SET_UP	Configura el seguiment
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Desplaçar
+Play.strings::PLAY_PLAYBACK_LOOP	Bucle
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Editor
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Esvaïment principal
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Cap
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Ocult darrere d’un altre visual: toca per avançar-lo
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Dibuix %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Equilibrat
+Play.strings::PLAY_HIDE_VISUAL	Amaga el visual
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Restaura tots els presets
+Play.strings::TV_CAST_SEARCHING_DETAIL	Comprova que el projector sigui a la pestanya «Live Cast» i a la mateixa xarxa Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Càmera no disponible
+Play.strings::FX_NAME_BLUR	Desenfocament
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Puja una imatge
+Play.strings::PLAY_ADD_SHAPES_HINT	Afegeix formes
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Desa el mapatge
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Controla la reproducció, el reinici i el gir alhora.
+Play.strings::SHADER_PARAM_BLUR	Desenfocament
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — temps esgotat
+Play.strings::TV_PAIR_PIN_MESSAGE	Introdueix el PIN de quatre dígits que es mostra al televisor.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	«Envia al televisor» funciona per Wi-Fi amb l’app Lazy Lighting Link en un projector amb Android TV o Google TV. També pots tocar «Descarrega», copiar el vídeo a una memòria USB i reproduir-lo directament al projector.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	el projector actual
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	S’està analitzant la música...
+Play.strings::PLAY_TIMELINE_SPLIT	Divideix
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Gratuïts
+Play.strings::PLAY_VIDEO_MUTE	Silencia l’àudio
+Play.strings::PARAM_MIDI_CC_PROMPT	Introdueix un número CC de 0 a 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Fes la foto, alinea-la i dibuixa-hi els fotogrames de l’animació al damunt.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 forma
+Play.strings::SKETCH_BRUSH_MARKER	Retolador
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Entrada de vídeo en directe
+Play.strings::PLAY_SHOW_PROJECT_NAME	Mostra el nom del projecte
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Aspecte
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Esborra
+Play.strings::SKETCH_DELETE_TITLE	Vols eliminar aquest dibuix?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	VÍDEO EN DIRECTE
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Tria un nom
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Línia de temps
+Play.strings::PARAM_INFO_HAND_BODY	Controla el paràmetre amb la mà davant la càmera: X i Y segueixen la posició, Rotació l’angle i Distància la proximitat. Activa primer el seguiment al menú Reacció a l’àudio.
+Play.strings::PLAY_TIMELINE_FLATTEN	Aplana
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Amaga les barres en desplaçar
+Play.strings::FX_NAME_COLOR_CYCLE	Cicle de colors
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Primer es fa el retall i després els efectes s'apliquen només a la part retallada, de manera que l'efecte queda dins del retall.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Velocitat del flux
+Play.strings::PLAY_SCENES_INFO_WATCH	Mira el tutorial
+Play.strings::PLAY_VIDEO_SCOPE	Abast
+Play.strings::TV_PAIR_BUSY	El televisor està ocupat. Torna a «Home» o «Live Cast» al televisor i torna-ho a provar.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	BPM actual: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Miniatures del minimapa
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Amaga la llista de visuals
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Desat a Fotos
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	El visual omple la superfície, però les formes seleccionades es retallen i queden fosques.
+Play.strings::SHADER_PARAM_TILES	Rajoles
+Play.strings::PLAY_EXPORT_FINISHING	S’està acabant el vídeo…
+Play.strings::TV_OPEN_AIRPLAY	Obre l’AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	No s’ha pogut capturar el fotograma de la línia de temps.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Les capes noves apareixen a l’esquerra o a dalt de les llistes, no al final.
+Play.strings::PLAY_SAVE_SAVE_COPY	Desa’n una còpia
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 paràmetre
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Apps de TV disponibles
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Preset %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	No s'ha pogut connectar amb el televisor. Mantén l'app del televisor oberta, connecta els dos dispositius a la mateixa Wi-Fi i permet l'accés a la xarxa local per a Lazy Lighting a Configuració. Una Wi-Fi de convidats o una VPN poden blocar la connexió.
+Play.strings::TV_SCANNER_INSTRUCTION	Escaneja el codi QR del televisor
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Pinzell de llapis
+Play.strings::TV_AIRPLAY_TITLE	Connecta amb l’AirPlay
+Play.strings::PLAY_ENABLE	Activa
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Pinzell de cinta
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Combina
+Play.strings::PLAY_UNHIDE	Mostra
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Blanc i negre
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Vols sobreescriure el desament «%@»?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Pinzell de retolador
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Troba el control de duplicació
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Connexió manual
+Play.strings::TV_SWITCH_TO_PLAYBACK	Canvia al mode de reproducció
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d s
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	No s’ha pogut baixar un vídeo. Comprova la connexió.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	No s’ha pogut crear la imatge PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	«%@» ja existeix
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Intensitat del reflex
+Play.strings::SKETCH_CAPTURE_INTRO	Fotografia la projecció i anima-hi directament al damunt.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Visual següent
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Elimina tots els preajustos desats d’aquest visual i torna al Preset A.
+Play.strings::PLAY_SHOW_FPS	Mostra els FPS
+Play.strings::PLAY_VISUALS	Visuals
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Fes la foto des d’un punt tan proper al projector com puguis.
+Play.strings::PLAY_ADD_FX	Afegeix un efecte
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	No s’ha pogut desar
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Efectes
+Play.strings::SKETCH_BRUSH_GLOW	Lluïssor
+Play.strings::PLAY_MASK	Màscara
+Play.strings::TV_SEARCHING	S’està cercant Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Renderitza les escenes en un vídeo
+Play.strings::PLAY_VIDEO_VOLUME	Volum
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	No s’ha pogut iniciar l’exportació de vídeo.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Força d’empenta
+Play.strings::SKETCH_PROJECTOR_PHOTO	Foto al projector
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Endavant
+Play.strings::SKETCH_ERASER_SIZE	Mida de la goma
+Play.strings::PLAY_PERFORMANCE_EMPTY	Afegeix un visual per controlar-lo
+Play.strings::PLAY_DELETE_FAILED	No s’ha pogut eliminar
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Visual anterior
+Play.strings::PLAY_ADD_TO_TIMELINE	Afegeix a la línia de temps
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Inclou tota l’àrea il·luminada dins la zona de la foto.
+Play.strings::PARAM_OUTPUT_RANGE	Rang de sortida
+Play.strings::PLAY_MASK_APPLIED	Màscara aplicada
+Play.strings::PLAY_FIRST_VISUAL_BODY	Els visuals es reprodueixen dins les formes del mapatge. Comença amb un shader, un vídeo o una imatge.
+Play.strings::TV_CAST_PROFILE_LIVE	En directe
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projector no connectat
+Play.strings::PLAY_REORDER	Reordena
+Play.strings::PLAY_VIDEO_UNMUTE	Activa l’àudio
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Pinzell d’ompliment
+Play.strings::SKETCH_CLOSE_MESSAGE	La creació es tancarà i no s’afegirà a l’espectacle. Toca Fet si la vols desar abans.
+Play.strings::PLAY_CROP_ASPECT	Proporció
+Play.strings::PLAY_SELECT_INPUT	Tria un visual
+Play.strings::PLAY_PLAYBACK_PING_PONG	Anada i tornada
+Play.strings::FX_NAME_TILE	Mosaic
+Play.strings::PLAY_SAVE_NEXT	Següent
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Cicle de to
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Paràmetres: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	El televisor ha rebutjat la càrrega (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	El visual actual es continua reproduint. Torna a provar de seleccionar el visual següent.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Exportació simple
+Play.strings::SKETCH_DRAFT_SAVED	Esborrany desat
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Accés a Fotos no autoritzat: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	No s’ha pogut carregar la foto. S’ha conservat la imatge anterior.
+Play.strings::PLAY_FILL	Fons
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Difusió
+Play.strings::TV_UPLOAD_NO_RESPONSE	El televisor no ha respost.
+Play.strings::SKETCH_BRUSH_PEN	Llapis
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 visual
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	L’exportació de vídeo ha fallat.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	La resolució detectada del projector és %@; la sortida a %@ no està disponible.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Vols carregar «%@»?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Reacció a l’àudio
+Play.strings::PLAY_SEND_TO_FRONT	Porta al davant
+Play.strings::TV_PLAYBACK_SENT	Enviat al televisor
+Play.strings::PLAY_VIDEO_ROTATE	Gira 90°
+Play.strings::PLAY_TROUBLESHOOT	Resolució de problemes
+Play.strings::PLAY_BALL_DROP_IMAGE	Imatge
+Play.strings::SKETCH_ANIMATION_STYLE	Estil d’animació
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Amb una màscara superposada, el visual només es veu a la intersecció.
+Play.strings::PLAY_VIDEO_AUDIO	Àudio
+Play.strings::SKETCH_ANIMATIONS_BODY	Crea animacions fotograma a fotograma i projecta-les en bucle. Fes servir Formes per dibuixar dins o fora de les formes del mapatge.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Els efectes s'apliquen primer a tot el visual i després el retall en separa la teva part, de manera que l'efecte pot quedar tallat a les vores del retall.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projector connectat
+Play.strings::PLAY_TIMELINE	Línia de temps
+Play.strings::SKETCH_ALIGN	Alinea
+Play.strings::PLAY_VIDEO_PLAYBACK	Reproducció
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Llisca avall des de l’angle superior dret
+Play.strings::TV_MANUAL_ENTER_CODE	Introdueix l’adreça IP
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	A punt per renderitzar en %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	No s'ha trobat cap visual
+Play.strings::PLAY_SCENES_TITLE	Escenes
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Torna-ho a provar des de la pantalla d’exportació.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Autoassigna visuals nous
+Play.strings::About Effects	Sobre els efectes
+Play.strings::PARAM_ASSIGNED_BADGE	Assignat
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simulació
+Play.strings::PLAY_ADD_SCENE	Afegeix una escena
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Pinzell lluminós
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f s
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Cerca visuals
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Allunya més el capçal de reproducció de la vora del segment.
+Play.strings::PLAY_TUT_SCENES_HERE	Accedeix a les escenes aquí
+Play.strings::FX_NAME_INVERT	Invertir colors
+Play.strings::PLAY_MASK_INFO_TITLE	Màscares i retalls
+Play.strings::PLAY_SEND_FORWARD	Mou endavant
+Play.strings::SKETCH_ANIMATIONS_TITLE	Animacions dibuixades
+Play.strings::SKETCH_ERROR_TITLE	Error del dibuix
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ a punt
+Play.strings::PLAY_BALL_DROP_SPACE	Espai
+Play.strings::PLAY_INPUT_CROP_LOCATION	Posició del retall d’entrada
+Play.strings::SKETCH_BRUSH_RIBBON	Cinta
+Play.strings::TV_LAZY_LINK_BODY	Obre l’app Lazy Lighting TV al projector o televisor i tria’l a la llista de sota. Tots dos dispositius han de ser a la mateixa xarxa Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Massa intents d’enllaç. Espera un moment i torna-ho a provar.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	La pots reobrir des de la pantalla de càmera d’esbossos; començarà al pas d’alineació.
+Play.strings::PLAY_EXPORT_TIMELINE	Exporta la línia de temps
+Play.strings::TV_LAZY_LINK_SUBTITLE	Descarrega l’app al projector amb Android TV o Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Mou enrere
+Settings.strings::SETTINGS_REMOTE_VIDEO	Fes servir com a vídeo remot
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Memòria cau buidada
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Missatge
+Settings.strings::SETTINGS_GUIDE	Guia
+Settings.strings::DOWNLOAD_VISUALS_ALL	Descarrega-ho tot
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Les mides són aproximades i corresponen als fitxers de vídeo. Els bucles descarregats continuen disponibles mentre l'app estigui oberta; l'iOS els pot eliminar més endavant si queda poc espai.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d visuals · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Descàrrega aturada. Els visuals ja descarregats es poden fer servir.
+Settings.strings::SETTINGS_FAQ	Preguntes freqüents
+Settings.strings::SETTINGS_VERSION_FORMAT	Versió %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Clar
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Descàrrega necessària
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Envia comentaris
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Subscripció a Lazy Lighting Pro activa
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Aquests vídeos es tornaran a descarregar quan els facis servir.
+Settings.strings::DOWNLOAD_VISUALS	Descarrega visuals
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Subscripció a Lazy Lighting Pro activa
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Memòria cau de vídeos
+Settings.strings::SETTINGS_CONTACT_US	Contacta amb nosaltres
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	%d per descarregar · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Idioma de l'app
+Settings.strings::SETTINGS_APPEARANCE	Aparença
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	No s'han pogut descarregar %d visuals. Toca una categoria per tornar-ho a provar.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	S'estan descarregant els visuals…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	S'han descarregat tots els visuals seleccionats.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Descarregat
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Els visuals de shaders, dibuix i profunditat ja hi són inclosos. Descarrega els bucles de vídeo per categoria o tots alhora.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	Correu electrònic (opcional)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Restaura les compres
+Settings.strings::SETTINGS_TITLE	Configuració
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	S'eliminaran els bucles VJ descarregats. Els projectes desats i els vídeos importats no es veuran afectats.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Vols eliminar els vídeos descarregats?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Fosc
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	S'està calculant…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Prefereixes pagar cada mes?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Aquest visual requereix Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Gratis durant 7 dies
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	Tens 7 dies gratis. No es cobra res fins que acabi la prova.
+Subscription.strings::SPECIAL_OFFER_TITLE	Desbloqueja 30 dies de Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	D’aquí a 7 dies
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Desbloqueja tots els visuals
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Comença la setmana gratis
+Subscription.strings::SETUP_OFFER_START	Comença els 30 dies gratis
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Treu la marca d’aigua
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Després, %@ a l’any. Cancel·la quan vulguis.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	D’aquí a 5 dies
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	La teva prova acabarà d’aquí a 2 dies.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Continua
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Sense marca d’aigua · Projectes il·limitats · Tots els visuals
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Toca per subscriure’t
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Compra única
+Subscription.strings::SUBSCRIPTION_YEAR	Any
+Subscription.strings::SPECIAL_OFFER_CTA	Comença els 30 dies gratis
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	O bé, aconsegueix Lazy Lighting Pro per %@. Cancel·la quan vulguis.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Exportar vídeos requereix Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Prova gratis
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Se’t cobrarà %@ cada any fins que cancel·lis.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Facturació mensual, cancel·la quan vulguis
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Subscriu-m’hi ara
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	7 dies gratis, després %1$@ (%2$@/mes)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 dies gratis
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	7 dies gratis, després %@/mes
+Subscription.strings::SURVEY_REVIEW_01	Aquesta app funciona de meravella. Els efectes converteixen qualsevol superfície en un espai per deixar volar la imaginació.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Reacció a l’àudio
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Accedeix a tota l’app, desa projectes i treu la marca d’aigua
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Les formes intel·ligents requereixen Pro
+Subscription.strings::SURVEY_REVIEW_02	Aquesta app és molt divertida i intuïtiva, sobretot si comences amb el mapping de projecció. Molt recomanable!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Treu la marca d’aigua, desa el projecte i accedeix a totes les funcions Pro.
+Subscription.strings::SETUP_OFFER_BODY	Comença amb 30 dies gratis i desbloqueja visuals prèmium, eines Pro i sessions creatives il·limitades.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Desbloqueja l’accés a tota l’app
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Millor preu
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Les imatges transparents requereixen Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	La reacció a l’àudio requereix Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Tots els visuals, mappings personalitzats, desar i exportar. Sense marca d’aigua.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Prova-ho 7 dies
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Compra
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Desbloqueja l’accés de per vida
+Subscription.strings::SURVEY_REVIEW_03	La faig servir per crear decoracions de llum al menjador durant les festes. És divertida i fàcil de configurar. Els meus fills i jo ens ho passem genial!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Mostra els plans
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Subscriu-m’hi
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Desa el projecte
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Gratis
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Crea mappings personalitzats
+Subscription.strings::SPECIAL_OFFER_DECLINE	No, gràcies
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	Després de 7 dies de prova gratis, se’t cobraran %@ cada mes si no cancel·les.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	La càmera en directe requereix Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Treure la marca d’aigua requereix Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Passa’t a Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Aquest model és una funció Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Prova-ho gratis
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Converteix qualsevol superfície en un espectacle
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Prova-ho per %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Arrossega cada cantonada fins al cub · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Totes les funcions Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	Després de 7 dies de prova gratis, se’t cobraran %@ cada any si no cancel·les.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/any
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Desa els mappings
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Desbloqueja Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Estalvia un %lld %%
+Subscription.strings::SURVEY_REVIEW_04	Si ets DJ o simplement vols divertir-te i experimentar amb un projector i l’iPad a casa, ja has trobat la teva app!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/mes
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Tria el mensual
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Crea mappings
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Únic
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 dies gratis
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Fes el mapatge del cub per desbloquejar la teva oferta especial
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Un únic pagament de %@. Accés per sempre.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	La modulació requereix Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	T’avisarem que la prova està a punt d’acabar.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Estalvia un 48 %
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Cancel·la quan vulguis abans que acabi la prova
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Importar imatges requereix Pro
+Subscription.strings::SURVEY_REVIEW_05	Buscava una manera fàcil de fer mapping de projecció. Poder fer-ho des de l’iPad i enviar-ho al projector amb l’AirPlay és increïble!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	Els primers 7 dies gratis
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Passa’t a Lazy Lighting Pro avui
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Puja vídeos i imatges
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	No, gràcies
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Cancel·la quan vulguis.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Sortida al projector
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Comença la teva prova gratis
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Desbloqueja Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Visuals integrats
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	Els primers 7 dies gratis i després %@. Cancel·la quan vulguis.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Treu les marques d’aigua
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	M’encanta poder crear efectes genials allà on sigui amb el projector portàtil i l’iPad!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Setmanal
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Cancel·la en qualsevol moment des dels ajustos de l’App Store.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Passa’t a Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/mes
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Anual
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	L’entrada de vídeo en directe requereix Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	El fons del mapping requereix Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Funcions Pro triades per a tu
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Les formes d’imatge requereixen Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Aquest efecte requereix Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Desa i carrega projectes amb Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Se’t cobrarà %@ cada mes fins que cancel·lis.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Es començarà a cobrar. Pots cancel·lar en qualsevol moment abans.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Mapatge completat!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Desa i exporta
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Tria el teu pla
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Exporta el projecte
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Entrada de vídeo en directe
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Els projectes il·limitats requereixen Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Importar vídeos requereix Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Comença la prova gratis
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Fes servir aquesta plantilla amb accés complet a l'app
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Mostra tots els plans
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Després, %@ al mes. Cancel·la quan vulguis.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	De per vida
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Després, %@ al mes. Cancel·la quan vulguis.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	T’avisarem 2 dies abans que acabi la prova
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Comença la setmana gratis
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Oferta única
+Subscription.strings::SUBSCRIPTION_LETS_GO	Som-hi
+Subscription.strings::SETUP_OFFER_SKIP	Omet aquesta oferta
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Treu la marca d’aigua
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Mensual
+Subscription.strings::SUBSCRIPTION_MONTH	Mes
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Facturació anual, només %@/mes
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Avui
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Converteix qualsevol superfície en un llenç creatiu.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Tutorials
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Intermedi
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Ara mateix es mostra al projector.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Ho he provat una mica. Només en conec les bases.
+Survey.strings::SURVEY_TARGET_HOUSE	La façana de casa meva
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Pots començar a crear de seguida.
+Survey.strings::SURVEY_WISH_LOOKING	Només estic fent un cop d’ull
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Afegeix un projector quan vulguis
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Exportació de vídeo
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Fons del mapatge
+Survey.strings::SURVEY_BEFORE_LABEL	Abans
+Survey.strings::SURVEY_TIME_TITLE	La majoria de la gent crea el seu primer videomapatge en menys de 3 minuts
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Només vull provar-ho
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Projectes ja fets
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Uneix-te a més de %@ persones que fan servir Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Desa tants projectes com vulguis
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Pots ometre aquest pas
+Survey.strings::SURVEY_WISH_MUSIC	Visuals sincronitzats amb la música
+Survey.strings::SURVEY_TASTE_NEON	Llums de neó
+Survey.strings::SURVEY_FAVORITES_TITLE	Tria els mappings que t'agradin
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Projecta la imatge d’una càmera en directe
+Survey.strings::SURVEY_TASTE_OPTICAL	Il·lusió en blanc i negre
+Survey.strings::SURVEY_WISH_PROJECTS	Diversos projectes
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	És el primer cop que faig videomapatge.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Coses de casa
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Encara no ho sé
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Grava l’espectacle en vídeo per compartir-lo
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Projeccions a l'exterior
+Survey.strings::SURVEY_GENDER_MALE	Home
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Sense marca d’aigua
+Survey.strings::SURVEY_USE_CASE_HOME	Decoració de casa i de festes
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Codi de referència
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Sí, el veig
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Comença amb dissenys per a cases, regals i molt més
+Survey.strings::SURVEY_PROJECTOR_TITLE	Tens un projector?
+Survey.strings::SURVEY_TIME_BODY	No cal experiència.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	No ho veus al projector?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Expert
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Tots els visuals animats i bucles de vídeo
+Survey.strings::SURVEY_WISH_HOLIDAY	Visuals de temàtica festiva
+Survey.strings::SURVEY_PICKS_BODY	Eines Pro que s’adapten a com vols fer servir Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Cap problema si no en tens: pots començar directament a l’iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	Mostra’l en un televisor amb AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Cap problema! Ho podem configurar més tard.
+Survey.strings::SURVEY_TARGET_WALL	Una paret o una habitació
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Arrossega les cantonades d’una forma per ajustar-la a qualsevol objecte
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Càmera en directe
+Survey.strings::SURVEY_CORNER_CANT_SEE	No ho veig al projector
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Mira el dispositiu per continuar
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Comunitat
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Quins continguts t'interessen?
+Survey.strings::SURVEY_REFERRAL_TITLE	Com ens has conegut?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Cap experiència
+Survey.strings::SURVEY_REFERRAL_OTHER	Un altre
+Survey.strings::SURVEY_PICKS_TITLE	Triat per a tu
+Survey.strings::SURVEY_WISHES_TITLE	Genial!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Afegeix brillantor, color i moviment a qualsevol visual
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Amics o família
+Survey.strings::SURVEY_PICKS_BASED_ON	Per a:
+Survey.strings::SURVEY_GENDER_TITLE	Quin és el teu gènere?
+Survey.strings::SURVEY_TARGET_OBJECT	Un objecte, com una caixa o una estàtua
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Sense marca d’aigua
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Principiant
+Survey.strings::SURVEY_TASTE_ORGANIC	Suau i orgànic
+Survey.strings::SURVEY_PHONE_BODY	Primer, tot funciona en aquesta pantalla.
+Survey.strings::SURVEY_CONTENT_GEAR	Recomanacions d'equipament
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Connecta un projector quan vulguis
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	T’ajudarem a connectar-lo en un minut
+Survey.strings::SURVEY_CORNER_DONE	Perfecte! Això és el videomapatge.
+Survey.strings::SURVEY_TASTE_PATTERN	Formes de colors
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Cap problema!
+Survey.strings::SURVEY_ANALYZING_TITLE	Personalitzant la teva experiència
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Sí, fins i tot el que tens al fons de l’armari.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Projectes il·limitats
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Envia
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Dona
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Visuals que bateguen i es mouen amb la teva música
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	Control MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Reacció a l’àudio
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Converteix qualsevol espai en un espectacle de llums amb Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Quants anys tens?
+Survey.strings::SURVEY_CORNER_BODY	Mira el projector mentre arrossegues.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Previsualitza tots els visuals i crea mappings complets només amb el mòbil
+Survey.strings::SURVEY_FEATURES_TITLE	Converteix qualsevol cosa en un espectacle de llum
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Valoració de %@ a l’App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Directes a les xarxes socials
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Ja soc professional del videomapatge.
+Survey.strings::SURVEY_PROJECTOR_NO	Encara no
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Això ens ajuda a crear funcions per a futures actualitzacions.
+Survey.strings::SURVEY_USE_CASE_PARTY	Faré una festa
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Sobre què vols projectar?
+Survey.strings::SURVEY_VISUALS_BODY	Hi ha alguna cosa per a cada paret, objecte i temporada.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Quina experiència tens amb el videomapatge?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Previsualitza tots els visuals i crea mappings complets només amb l’iPad
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Omple-la amb visuals animats, vídeos o les teves fotos
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Quin visual t’agrada més?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Actuacions musicals VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Formes intel·ligents
+Survey.strings::SURVEY_AGE_UNDER_18	Menys de 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Analitzant les teves respostes
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	No, no el veig
+Survey.strings::SURVEY_TARGET_TITLE	Què il·luminaries primer?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Comença a crear al telèfon ara mateix
+Survey.strings::SURVEY_VISUALS_TITLE	Tria entre més de 100 visuals o crea els teus
+Survey.strings::SURVEY_PHONE_TITLE	Encara no tens projector? Comença al telèfon
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting projecta llum sobre objectes reals, des d’una capsa de regal fins a tota la casa.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Comença a crear i connecta el projector més tard
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	He fet projectes reals, però encara n'estic aprenent.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Pots fer servir qualsevol projector
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Adaptant els visuals al teu espai
+Survey.strings::SURVEY_GENDER_OTHER	Un altre
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Dissenya i previsualitza el teu mapatge aquí mateix
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Introdueix el codi de referència\n(opcional)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Tots els efectes
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Veus el logotip de Lazy Lighting al projector?
+Survey.strings::SURVEY_WISHES_BODY	Quines funcions t’agradaria fer servir?
+Survey.strings::SURVEY_CORNER_TITLE	Arrossega la cantonada fins a omplir la projecció
+Survey.strings::SURVEY_AFTER_LABEL	Després
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Fer servir les meves imatges i vídeos
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Imatge neta al projector
+Survey.strings::SURVEY_FAVORITES_BODY	Això ens ajudarà a personalitzar la teva experiència.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Controla l’espectacle en directe amb un controlador MIDI
+Survey.strings::SURVEY_PROJECTOR_YES	Sí, en tinc un
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Fes que es mogui al ritme de la teva música
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Plantilles preparades
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Tots els visuals
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Triant idees per a tu
+Survey.strings::SURVEY_PROJECTOR_BODY	Cap problema si no en tens: pots començar directament al telèfon.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Planifica el mapatge sobre una foto del teu espai
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Instal·lacions professionals
+Survey.strings::SURVEY_USE_CASE_SHOWS	Espectacles, esdeveniments i instal·lacions
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Fes una foto i retalla el teu objecte com a forma
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generador
+UI.strings::General	General
+UI.strings::Static	Estàtic
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Ratllat creuat
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	S'estan cercant objectes…
+UI.strings::Listening for MIDI	Esperant MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Mosaic esmicolat
+UI.strings::Fill Color	Color de farciment
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Vidre prismàtic
+UI.strings::Color Drift	Deriva de color
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Un escombratge espectral il·lumina contorns de profunditat nítids.
+UI.strings::Settings	Configuració
+UI.strings::Smooth Squiggle Contours	Contorns ondulats suaus
+UI.strings::Neon Grid	Graella de neó
+UI.strings::Time to fall back to zero.	Temps que triga a tornar a zero.
+UI.strings::Reveal	Revela
+UI.strings::Abstract Crystal Soup	Sopa de cristalls abstracta
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Tria un shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Ho pots canviar més tard.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Reprodueix tota la corba cada vegada que es dispara, per curt que sigui el cop.
+UI.strings::Done	Fet
+UI.strings::Accent Color	Color d’accent
+UI.strings::Abstract Liquid Wire	Fil líquid abstracte
+UI.strings::Fill	Farciment
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Esborra
+UI.strings::Adjust bands until the meter follows the music	Ajusta les bandes fins que el mesurador segueixi la música
+UI.strings::Next	Següent
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Pols d’estrats de vidre
+UI.strings::Timing	Temporització
+UI.strings::Audio reactive	Reacció a l’àudio
+UI.strings::UI_UNDO	Desfés
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Escombrat de tons
+UI.strings::Border and Pin Color	Color de la vora i els punts
+UI.strings::Corner	Cantonada
+UI.strings::Soft Blob	Massa suau
+UI.strings::Gift Ribbon	Cinta de regal
+UI.strings::Line Drop	Caiguda de línies
+UI.strings::DEPTH_CUTOUT_TITLE	Revisa el retall
+UI.strings::Pom Bow	Llaç pompó
+UI.strings::Sketch	Dibuix
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Llamps ramificats espurnegen al llarg dels contorns.
+UI.strings::DEPTH_FINISHING	S’està preparant la forma…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Aplica una corba a aquest paràmetre cada vegada que es dispara — amb un cop a la música o una nota MIDI.
+UI.strings::Draw frame-by-frame animations for your projection.	Dibuixa animacions fotograma a fotograma per a la projecció.
+UI.strings::Center	Centre
+UI.strings::Signal Square Tunnel	Túnel quadrat de senyals
+UI.strings::Fader (pitch bend)	Fader (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Corrents lluminosos flueixen pels pendents de la superfície de profunditat.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Un feix giratori revela anells de distància i ecos modelats per la profunditat.
+UI.strings::Play music in the room	Posa música a la sala
+UI.strings::Gift Bow	Llaç de regal
+UI.strings::Adjustment	Ajust
+UI.strings::Last Control	Últim control
+UI.strings::Looking for 4 tags	Cercant 4 marcadors
+UI.strings::Show visuals in mapping	Mostra els visuals al mapatge
+UI.strings::Autosave and Return Home	Desa automàticament i torna a l'inici
+UI.strings::Telephoto	Teleobjectiu
+UI.strings::BuiltInUltraWideCamera	Ultra gran angular
+UI.strings::Prismatic Reef	Escull prismàtic
+UI.strings::Hand Control	Control amb gestos
+UI.strings::Assign to Buttons	Assigna a botons
+UI.strings::Amoeba Walk	Ameba en moviment
+UI.strings::Gain	Guany
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Encara no hi ha visuals
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Vitrall
+UI.strings::DEPTH_RETAKE	Fes una altra foto
+UI.strings::Wired MIDI	MIDI per cable
+UI.strings::4 tags locked	4 marcadors fixats
+UI.strings::Save Draft	Desa l’esborrany
+UI.strings::Color Spread	Dispersió de color
+UI.strings::Terms of Use	Condicions d’ús
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Escombratges oposats xoquen sobre els contorns de profunditat.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Constel·lacions
+UI.strings::Primary Color	Color principal
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Pluja digital
+UI.strings::Eyes	Ulls
+UI.strings::Grid Sections	Divisions de la graella
+UI.strings::Blob Jello	Massa gelatinosa
+UI.strings::Pixel Kaleido Burst	Esclat calidoscòpic de píxels
+UI.strings::Preparing camera	S’està preparant la càmera
+UI.strings::Remove	Treu
+UI.strings::This resets the colors and pattern on this page to their defaults.	Això restaura els colors i el patró d'aquesta pàgina als valors per defecte.
+UI.strings::Unassigned	Sense assignar
+UI.strings::Camera	Càmera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Pols d’eco
+UI.strings::UI_REDO	Refés
+UI.strings::Neon Ember	Brases de neó
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Fes que la llum segueixi l’àudio en directe, el micròfon, l’entrada de línia o la sortida del sistema.
+UI.strings::Full	Resolució completa
+UI.strings::Restore to Defaults	Restaura els valors per defecte
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Edita
+UI.strings::0.5x Ultra Wide	Ultra gran angular 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Desfés
+UI.strings::Color	Color
+UI.strings::Skip	Omet
+UI.strings::1x Wide	Gran angular 1×
+UI.strings::Oil Swirl	Remolí d'oli
+UI.strings::Configure Audio	Configura l’àudio
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Pols de teixit en paral·laxi
+UI.strings::Pick an input source. You can change this any time in Settings.	Tria una font d’entrada. La pots canviar en qualsevol moment a la configuració.
+UI.strings::Adjust Bass, Mid, and Treble bands	Ajusta les bandes de greus, mitjans i aguts
+UI.strings::Unused	Sense ús
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Les ones s’escampen des de cada contorn i doblen els colors com l’aigua.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Toca un objecte per conservar-lo o treure'l.
+UI.strings::Bubbles	Bombolles
+UI.strings::Connections	Connexions
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Rètol de neó
+UI.strings::Please try again.	Torna-ho a provar.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Només funcionen amb formes de Línies de foto.
+UI.strings::Style	Estil
+UI.strings::Device	Dispositiu
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Segueix el cop: es manté mentre el so és per sobre de la línia i després baixa.
+UI.strings::Pad or key	Pad o tecla
+UI.strings::Receive wireless video from another device.	Rep vídeo sense fil d'un altre dispositiu.
+UI.strings::Add Background Image	Afegeix una imatge de fons
+UI.strings::No controllable input selected	Cap entrada controlable seleccionada
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Arc de Sant Martí
+UI.strings::Enable Mask Mode	Activa el mode màscara
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Línies de profunditat esquinçades i de colors canviants s’arrosseguen per la forma.
+UI.strings::Grid Line Color	Color de la graella
+UI.strings::Shape	Forma
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Mida del pinzell
+UI.strings::Front Camera	Càmera frontal
+UI.strings::How will you drive the show?	Com controlaràs l’espectacle?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Tria la font d’àudio que s’analitzarà per als efectes reactius en directe.
+UI.strings::Neon	Neó
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Línies de profunditat irisades es desplacen i bateguen alhora.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Metall martellejat de tons càlids sota una llum que llisca lentament.
+UI.strings::PHOTO_DEPTH_LOADING	S’està carregant la foto…
+UI.strings::Switch Scene (Backward)	Escena anterior
+UI.strings::Connected: %@	Connectat: %@
+UI.strings::Abstract Ink Vortex	Vòrtex de tinta abstracte
+UI.strings::UI_IMPORT_FROM_PHOTOS	Importa de Fotos
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Vidre irisat i refractat amb reflexos en moviment a la superfície.
+UI.strings::Recommended	Recomanat
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Una llum en moviment revela l’alçada amb reflexos i ombres projectades.
+UI.strings::Filled	Ple
+UI.strings::Text	Text
+UI.strings::Live VJ	VJ en directe
+UI.strings::Overlay Accent	Accent de superposició
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Vidres lluminosos amb tons de joia es corben seguint la profunditat de l’objecte.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	La divisòria de color recorre la profunditat una vegada i una altra en un sol sentit.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Ajusta
+UI.strings::Controls the local mapping editor shape design.	Defineix l’aspecte de les formes a l’editor de mapatge del dispositiu.
+UI.strings::DEPTH_CROP_GUIDE	Arrossega les cantonades per canviar la mida o arrossega l’interior per moure’l. «Rectangle» manté les vores rectes; «Lliure» mou cada cantonada per separat.
+UI.strings::Pie Shape	Sector circular
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Permet l’accés a la càmera a Configuració per utilitzar el seguiment de mans i cara.
+UI.strings::Timeline	Línia de temps
+UI.strings::Squiggle Contours	Contorns ondulats
+UI.strings::Interference	Interferència
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Facetes de cristall
+UI.strings::DEPTH_DETECTION_SUBTITLE	Converteix una foto en una forma amb visuals sensibles a la profunditat.
+UI.strings::Monthly	Mensual
+UI.strings::No HomeKit light bulbs found.	No s'han trobat bombetes HomeKit.
+UI.strings::External	Externa
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Llamps ramificats segueixen el relleu i deixen un suau rastre lluminós.
+UI.strings::Sine Warp Thing	Deformació sinusoïdal
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Boira de plasma abstracta
+UI.strings::Any	Qualsevol
+UI.strings::Brush Cycle	Cicle del pinzell
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Pols de núvol de punts
+UI.strings::Vhs Tape Contour	Contorns de cinta VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Un escombratge fred en sentit invers revela fins esglaons de profunditat.
+UI.strings::Abstract Pulse Veins	Venes polsants abstractes
+UI.strings::Listening for Note	Esperant una nota
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Pols d’escletxa en bucle
+UI.strings::No device connected	Cap dispositiu connectat
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Segueix la tecla: es manté mentre està premuda i baixa quan la deixes anar.
+UI.strings::Recent	Recents
+UI.strings::Get notified	Rep notificacions
+UI.strings::Play All Visuals	Reprodueix tots els visuals
+UI.strings::Play Once	Reprodueix un cop
+UI.strings::Restore Purchases	Restaura les compres
+UI.strings::Synthwave Chrome Road	Carretera cromada synthwave
+UI.strings::Delete	Elimina
+UI.strings::Tags locked. Capturing...	Marcadors fixats. Capturant…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	La imatge es trenca en peces de vitrall que es desplacen.
+UI.strings::PULSE_VISUALS	Pols
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Fes o tria una foto. N’eliminarem el fons i en calcularem la profunditat al dispositiu.
+UI.strings::Audio Sync settings are project-wide on all visuals.	La configuració de sincronització d’àudio s’aplica a tots els visuals del projecte.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Calidoscopi 2
+UI.strings::Chrome Weave	Teixit cromat
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Flames de les vores
+UI.strings::Psychedelic Velvet Star	Estel vellutat psicodèlic
+UI.strings::DEPTH_CROP_RESET	Restableix el retall
+UI.strings::Get Started	Comença
+UI.strings::Sky	Blau cel
+UI.strings::Bend ch %d	Bend canal %d
+UI.strings::Would you like push notifications?	Vols rebre notificacions?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Pols de corrents de pendent
+UI.strings::Mapping Design	Disseny del mapatge
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Fes-nos una pregunta o digues com podem millorar Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Obre la configuració d’àudio MIDI al Mac
+UI.strings::DEPTH_REVIEW_GUIDE	Com més clar, més a prop. «Següent» afegeix aquesta forma a la mateixa posició que a la foto; mou-la i deforma-la per alinear-la.
+UI.strings::Smart Bulb	Bombeta intel·ligent
+UI.strings::Template Image Opacity	Opacitat de la plantilla
+UI.strings::Draw	Dibuixa
+UI.strings::Bank Controls	Controls del banc
+UI.strings::Ambient Glow	Resplendor ambiental
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Corbes de nivell traçades amb llum i ombra es desplacen per la imatge.
+UI.strings::BuiltInTrueDepthCamera	Càmera TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	Fes servir la càmera integrada o afegeix una font externa.
+UI.strings::Laser Lattice	Retícula làser
+UI.strings::Brush Speed	Velocitat del pinzell
+UI.strings::Face Tracking adds eye circle controls here.	El seguiment facial afegeix aquí els controls dels cercles dels ulls.
+UI.strings::Onion Skin Frames	Fotogrames de referència
+UI.strings::Large-scale mapping	Mapatge a gran escala
+UI.strings::Accent	Accent
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Colors nacrats suaus rielen sobre els contorns de la superfície.
+UI.strings::PHOTO_LINES_SUBTITLE	Converteix una pintura o una foto en una forma amb visuals que en segueixen les línies.
+UI.strings::Clear	Esborra
+UI.strings::Window	Finestra
+UI.strings::Free	Lliure
+UI.strings::DEPTH_USE_PHOTO	Fes servir la foto
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Al dispositiu principal, tria «Entrada de vídeo en directe» i després «Cerca vídeo remot».
+UI.strings::Ready	A punt
+UI.strings::BEST SIGNAL	Millor senyal
+UI.strings::Privacy Policy	Política de privacitat
+UI.strings::Psychedelic	Psicodèlic
+UI.strings::Saved	Desat
+UI.strings::Not assigned	Sense assignar
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Les plaques de profunditat respiren i s’il·luminen en cascada.
+UI.strings::Info	Informació
+UI.strings::Stop Cast	Atura la projecció
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Línies de profunditat en espiral giren sobre la superfície.
+UI.strings::Sketch Animation	Animació dibuixada
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Cometes de llum recorren cada línia de la foto.
+UI.strings::Speed	Velocitat
+UI.strings::Special Offer	Oferta especial
+UI.strings::React to your mapped shapes	Reaccionen a les formes del mapatge
+UI.strings::Fade	Esvaïment
+UI.strings::Looking for body	Cercant el cos
+UI.strings::Neon Ribbons	Cintes de neó
+UI.strings::No saved sketches yet.	Encara no hi ha dibuixos desats.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Pinta per esborrar zones o tornar-les a afegir. Fes servir dos dits per moure i fer zoom.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Error: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Ones de vellut
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Anells de profunditat incandescents es desplacen i tremolegen com brases.
+UI.strings::Density	Densitat
+UI.strings::Your project will be auto-saved.	El projecte es desarà automàticament.
+UI.strings::Psychedelic Candy Warp	Caramel psicodèlic deformat
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	No s’ha pogut descarregar el model de profunditat. Comprova la connexió i toca «Torna-ho a provar».
+UI.strings::Warp	Deformació
+UI.strings::Triangle	Ona triangular
+UI.strings::White	Blanc
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Escena següent
+UI.strings::Shaders	Shaders
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Cèl·lules lluminoses polsants es desplacen per la superfície fotografiada.
+UI.strings::External Watermark	Marca d’aigua externa
+UI.strings::App animations can cause visuals to lag or drop frames.	Les animacions de l’app poden provocar retards o pèrdua de fotogrames.
+UI.strings::Border Color	Color de la vora
+UI.strings::PHOTO_LINES_FEWER	Menys línies
+UI.strings::Your current session will close.	La sessió actual es tancarà.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Un front ardent deixa capes incandescents al seu pas.
+UI.strings::Camera access is needed	Cal accés a la càmera
+UI.strings::Microphone	Micròfon
+UI.strings::PHOTO_DEPTH_FAILED	No s’ha pogut processar aquesta imatge. Torna-ho a provar o torna enrere i tria una altra foto.
+UI.strings::PHOTO_DEPTH_CLOSE	Tanca
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Reflexos de l’oceà
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	No s’ha trobat cap subjecte en primer pla. Torna enrere i prova una foto en què el subjecte es distingeixi millor del fons.
+UI.strings::Line-in or System Output	Entrada de línia o sortida del sistema
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Fes doble clic a Xarxa dins de l’estudi MIDI
+UI.strings::Reset	Restableix
+UI.strings::Oscillo Ring	Anell oscil·lant
+UI.strings::Synthwave Glow Rain	Pluja brillant synthwave
+UI.strings::UI_SAVE	Desa
+UI.strings::Amoeba Smooth	Ameba suau
+UI.strings::Ring	Anell
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	La imatge es reconstrueix amb punts de còmic que es desplacen.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Activa les notificacions per rebre novetats i recordatoris útils.
+UI.strings::UI_OPEN	Obre
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Pols de gel (original)
+UI.strings::Sine	Sinusoïdal
+UI.strings::Mint	Menta
+UI.strings::PHOTO_LINES_TRACING	S’estan traçant les línies…
+UI.strings::Choose Parameter	Tria un paràmetre
+UI.strings::DEPTH_CROP_FREE	Lliure
+UI.strings::Disable app animations	Desactiva les animacions de l’app
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Ajusta els indicadors de valors en directe i els marcadors de seguiment de la càmera.
+UI.strings::Previous Sketches	Dibuixos anteriors
+UI.strings::UI_CAMERA	Càmera
+UI.strings::Pixel Acid Checker	Tauler àcid de píxels
+UI.strings::Enable audio reactive	Activa la reacció a l’àudio
+UI.strings::Liquid	Líquid
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Reacció a les formes
+UI.strings::Square Sequence Tiles	Rajoles de quadrats en seqüència
+UI.strings::Output	Sortida
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Cintes de plasma
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Toca Aprèn i prem el botó del controlador. Es desa en aquest dispositiu per a tots els projectes.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Tria la configuració adequada al teu controlador, ordinador o dispositiu.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Sèries de tres ecos que s’esvaeixen recorren cada capa de profunditat.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Llum rasant
+UI.strings::Redo	Refés
+UI.strings::Bass	Greus
+UI.strings::Keep Editing	Continua editant
+UI.strings::Show Visual	Mostra el visual
+UI.strings::Checkerboard Sections	Divisions del tauler
+UI.strings::AUD	ÀUD
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Permet l’accés al micròfon per controlar els visuals amb el so ambient.
+UI.strings::Connect the controller with USB or an adapter	Connecta el controlador per USB o amb un adaptador
+UI.strings::Time to rise to the top.	Temps que triga a arribar al màxim.
+UI.strings::Pair controller	Enllaça el controlador
+UI.strings::Got feedback?	Tens suggeriments?
+UI.strings::UI_RESET	Restableix
+UI.strings::Audio • Treble	Àudio • Aguts
+UI.strings::DEPTH_REMOVING_BACKGROUND	S’està eliminant el fons…
+UI.strings::Pixel Square Tunnel	Túnel quadrat de píxels
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Pols de relleu lluminós
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Frontal • %@
+UI.strings::Configure	Configura
+UI.strings::Return Home?	Vols tornar a l’inici?
+UI.strings::Cloudscape Drift	Núvols a la deriva
+UI.strings::Pick the tool that feels closest to your current workflow.	Tria l’eina que s’assembli més a la teva manera de treballar.
+UI.strings::Recent Messages	Missatges recents
+UI.strings::Medium	Mitjana
+UI.strings::Warp Plasma	Plasma deformat
+UI.strings::Level it holds at while the trigger is on.	Nivell que es manté mentre dura l’activació.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	L’or martellejat brilla quan una ona suau arriba a cada capa de profunditat.
+UI.strings::What audio should it follow?	Quin àudio ha de seguir?
+UI.strings::MIDI Monitor	Monitor MIDI
+UI.strings::BEST FOR COMPUTER SETUPS	Ideal amb ordinador
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Pols de sonar
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Pintura fosa
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Eixam de cuques de llum
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Pols esglaonat
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Fes servir una interfície d’àudio, un mesclador o una sortida encaminada per obtenir un senyal més net.
+UI.strings::Ready-made video loops	Bucles de vídeo llestos per fer servir
+UI.strings::Tap to learn	Toca per assignar
+UI.strings::Off	Desactivat
+UI.strings::UI_SELECT_PHOTO	Selecciona una foto
+UI.strings::Time to fall back to zero once the trigger ends.	Temps que triga a tornar a zero quan acaba l’activació.
+UI.strings::Audio	Àudio
+UI.strings::Grid	Graella
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Dos camps de línies oposats creen col·lisions brillants.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Colors suaus de l’arc de Sant Martí recorren tot el rang de profunditat.
+UI.strings::Mid	Mitjans
+UI.strings::Ready. Tags found.	A punt. Marcadors trobats.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Venes foses i incandescents flueixen per la superfície modelada per la profunditat.
+UI.strings::%@ active	Font activa: %@
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Ones de contorn
+UI.strings::Perfect for animating via timeline or reacting to audio	Ideal per animar a la línia de temps o reaccionar a l’àudio
+UI.strings::Neon Runner	Carrera de neó
+UI.strings::Hand Tracking	Seguiment de mans
+UI.strings::NO CABLES	Sense cables
+UI.strings::Targets	Destinacions
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Escombratge de radar
+UI.strings::LOW LATENCY	Latència baixa
+UI.strings::PHOTO_DEPTH_OK	D'acord
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Mou un comandament o un fader, o prem un pad — tot el que envia el controlador apareix aquí.
+UI.strings::Neon Strands	Fils de neó
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Pols d’aurora boreal
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Contorns de neó
+UI.strings::Synthwave Wire Tunnel	Túnel de filferro synthwave
+UI.strings::Ready. Hold still.	A punt. No et moguis.
+UI.strings::Cycle Speed	Velocitat del cicle
+UI.strings::Live Performances	Actuacions en directe
+UI.strings::PHOTO_DEPTH_LIBRARY	Tria una foto
+UI.strings::All	Tot
+UI.strings::Modulation settings are project-wide on all visuals.	La configuració de modulació s’aplica a tots els visuals del projecte.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	La imatge s’esquinça en blocs i colors desplaçats en ràfegues sobtades.
+UI.strings::UI_ADD	Afegeix
+UI.strings::Box Grid	Graella de cubs
+UI.strings::DEPTH_DOWNLOADING	S’està descarregant el model de profunditat…
+UI.strings::Live	En directe
+UI.strings::UI_BACKGROUND	Fons
+UI.strings::Rotation	Rotació
+UI.strings::Spin	Gir
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	No s'han trobat objectes separats. Fes servir Esborra per treure zones.
+UI.strings::Nothing received yet	Encara no s’ha rebut res
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Línies de gel fracturades llisquen i centellegen a través de la profunditat.
+UI.strings::OK	D'acord
+UI.strings::Applies to the external display output.	S’aplica a la sortida de la pantalla externa.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Et podem avisar de plantilles noves, funcions noves i recordatoris útils.
+UI.strings::Power	Encesa
+UI.strings::Note	Nota
+UI.strings::Restore	Restaura
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Permet l’accés a la càmera per a Lazy Lighting a Configuració o tria una foto més avall.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Xarxa polsant abstracta
+UI.strings::Microphone access denied	Accés al micròfon denegat
+UI.strings::Geometric	Geomètric
+UI.strings::Min	Mín.
+UI.strings::Open MIDI settings and confirm it appears	Obre la configuració MIDI i comprova que hi apareix
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	La pintura brillant regalima en franges fins que una vora l’atura.
+UI.strings::Press a button…	Prem un botó…
+UI.strings::DEPTH_REVIEW_TITLE	Revisa la profunditat
+UI.strings::Neon Boxes	Cubs de neó
+UI.strings::Projection Mapping	Mapatge de projecció
+UI.strings::Source	Font
+UI.strings::Flow Gradient	Degradat fluid
+UI.strings::Sketch Flow	Flux de dibuix
+UI.strings::Brightness	Brillantor
+UI.strings::Fit	Encaix
+UI.strings::Turbo Lence	Turbulència
+UI.strings::CAMERAS	Càmeres
+UI.strings::Frames Per Second	Fotogrames per segon
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Les cantonades i les cruïlles es tornen estrelles que brillen unides en constel·lacions.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Pols còsmica
+UI.strings::Photo Library	Fototeca
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Descarrega
+UI.strings::PHOTO_DEPTH_CAMERA	Fes una foto
+UI.strings::Controller	Controlador
+UI.strings::CC	CC
+UI.strings::Annual	Anual
+UI.strings::DEPTH_RETRY	Torna-ho a provar
+UI.strings::Incoming MIDI ready	Entrada MIDI a punt
+UI.strings::Undo	Desfés
+UI.strings::Ball Drop	Caiguda de boles
+UI.strings::Holiday	Festes
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Aguts
+UI.strings::DEPTH_SETTING_UP	S’està preparant la detecció de profunditat…
+UI.strings::Input	Entrada
+UI.strings::Open Settings	Obre Configuració
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Connectant amb %@…
+UI.strings::Choose the input source	Tria la font d’entrada
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Escaneig làser
+UI.strings::How is MIDI connected?	Com es connecta el MIDI?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume o una altra app que enviï MIDI per xarxa.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Pop de semitons
+UI.strings::Brush Size	Mida del pinzell
+UI.strings::Visuals & Motion	Visuals i moviment
+UI.strings::Connect an interface or routed system output, then choose the source.	Connecta una interfície o una sortida d’àudio del sistema i tria la font.
+UI.strings::Custom	Personalitzat
+UI.strings::Shapes	Formes
+UI.strings::FOUND	Trobat
+UI.strings::Move	Moviment
+UI.strings::Play	Reprodueix
+UI.strings::Pop-up events	Esdeveniments efímers
+UI.strings::Hue	To
+UI.strings::UI_SEND	Envia
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Facetes amb tons de pedres precioses capten llum en moviment sobre el mapa de profunditat.
+UI.strings::Psychedelic Oil	Oli psicodèlic
+UI.strings::BuiltInWideAngleCamera	Gran angular
+UI.strings::Brand new to this	Tot just començo
+UI.strings::Exporting...	S’està exportant…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Cortines verdes i violetes es corben i es desplacen amb la profunditat.
+UI.strings::PHOTO_DEPTH_TITLE	Detecció de profunditat
+UI.strings::Dot	Punt
+UI.strings::Return Rate	Velocitat de retorn
+UI.strings::Solid Color	Color sòlid
+UI.strings::Video	Vídeo
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Foto sencera
+UI.strings::Band	Banda
+UI.strings::DEPTH_VISUALS_SUBTITLE	Només funcionen amb formes de profunditat.
+UI.strings::Neon Contour Field	Camp de contorns de neó
+UI.strings::Pixel Plasma Tiles	Rajoles de plasma de píxels
+UI.strings::Random	Aleatori
+UI.strings::Audio Bands	Bandes d’àudio
+UI.strings::Abstract Matter Bloom	Floració de matèria abstracta
+UI.strings::Mask	Màscara
+UI.strings::Resume Last Drawing	Reprèn l’últim dibuix
+UI.strings::Importing video	S’està important el vídeo
+UI.strings::Save Current Frame to Photos	Desa el fotograma actual a Fotos
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Pols d’eco (original)
+UI.strings::Watermark	Marca d’aigua
+UI.strings::Modulation	Modulació
+UI.strings::Tracked Parameters	Paràmetres amb seguiment
+UI.strings::Eye Indicators	Indicadors dels ulls
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Configuració de la marca d’aigua
+UI.strings::Abstract Ribbon Storm	Tempesta de cintes abstracta
+UI.strings::Turn one control at a time.	Gira un sol control cada vegada.
+UI.strings::Attack	Atac
+UI.strings::GREAT FOR AMBIENT ROOMS	Ideal per crear ambient
+UI.strings::PHOTO_SHAPE_TITLE	Retall d'objectes
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Encara no hi ha paràmetres vinculats a la cara
+UI.strings::Lavender	Lavanda
+UI.strings::DEPTH_DETECTION_TITLE	Detecció de profunditat
+UI.strings::Treb	Aguts
+UI.strings::CTRL	CTRL
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Diversos ecos brillants recorren les capes de profunditat.
+UI.strings::Listening for CC	Esperant CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Pols esglaonat (original)
+UI.strings::Allow microphone access when prompted	Permet l’accés al micròfon quan es demani
+UI.strings::Rot	Rot.
+UI.strings::Bubble Edge	Vora de bombolles
+UI.strings::Opacity (All)	Opacitat (tot)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Un llum baix envolta la imatge i en ressalta les pinzellades en relleu.
+UI.strings::Value Indicators	Indicadors de valor
+UI.strings::Abstract Square Tunnel	Túnel quadrat abstracte
+UI.strings::Sides	Costats
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Pols d’escletxa (original)
+UI.strings::Turbulence	Turbulència
+UI.strings::Trigger	Disparador
+UI.strings::PHOTO_LINES_ADD_SHAPE	Afegeix una forma
+UI.strings::ch %d	canal %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Plecs de vellut esculpits capten una llum suau i acolorida.
+UI.strings::Connect your audio interface or mixer	Connecta la interfície d’àudio o el mesclador
+UI.strings::Overlay Indicators	Indicadors superposats
+UI.strings::MIDI controller connected	Controlador MIDI connectat
+UI.strings::Missing Visual	Falta el visual
+UI.strings::How to set up Network MIDI in Ableton / Logic	Com configurar MIDI per xarxa a Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Pols irisat
+UI.strings::Position	Posició
+UI.strings::No parameters available	Cap paràmetre disponible
+UI.strings::PHOTO_LINES_MORE	Més línies
+UI.strings::Plasma Glow	Resplendor de plasma
+UI.strings::Visuals	Visuals
+UI.strings::LIVE VIDEO	Vídeo en directe
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Admet visuals de profunditat
+UI.strings::Synth Tiles	Rajoles synth
+UI.strings::Not Now	Ara no
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Pols d’or fos
+UI.strings::USB MIDI Device	Dispositiu MIDI USB
+UI.strings::Audio • Total	Àudio • Total
+UI.strings::No active visual	Cap visual actiu
+UI.strings::Switching camera	Canviant de càmera
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	El crom reflectant apareix mentre una ona suau travessa cada capa de profunditat.
+UI.strings::Background Image	Imatge de fons
+UI.strings::Neon Pulse	Pols de neó
+UI.strings::Wireless MIDI	MIDI sense fil
+UI.strings::Try again	Torna-ho a provar
+UI.strings::Taking photo	S’està fent la foto
+UI.strings::Split Canvas	Divideix el llenç
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	El teu retall
+UI.strings::Professional Install	Instal·lació professional
+UI.strings::Enable this iPhone in the Directory list	Activa aquest iPhone a la llista Directori
+UI.strings::Pause All Visuals	Posa en pausa tots els visuals
+UI.strings::Customize	Personalitza
+UI.strings::Close Sketch	Tanca el dibuix
+UI.strings::Dual Wide	Càmera dual gran angular
+UI.strings::Network Session 1	Sessió de xarxa 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminescència
+UI.strings::4 tags found	S'han trobat 4 marcadors
+UI.strings::Neon Aurora	Aurora de neó
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Cada zona de color canvia lentament de to al seu propi ritme.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Pols irisat (original)
+UI.strings::Sine Warp	Deformació sinusoïdal
+UI.strings::Videos	Vídeos
+UI.strings::UI_SELECT_ALL	Selecciona-ho tot
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Cintes de neó brillants s’enrotllen al voltant de la superfície fotografiada.
+UI.strings::PHOTO_LINE_VISUALS	Línies de foto
+UI.strings::Watch · 2 min	Mira · 2 min
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Fils de llum entreteixits es desplacen a velocitats diferents sobre la superfície de profunditat.
+UI.strings::No Source	Cap font
+UI.strings::Start	Inicia
+UI.strings::Turn on Bluetooth for this device	Activa el Bluetooth del dispositiu
+UI.strings::Menu	Menú
+UI.strings::Crop	Retalla
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Un fum suau d’aurora boreal batega a través de la profunditat de la foto.
+UI.strings::Visual	Visual
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Paleta viva
+UI.strings::Synthwave Neon Sun Bands	Sol de neó ratllat synthwave
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Error digital
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Interval: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Pols d’interferència (original)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Sensibilitat de les línies
+UI.strings::Channel %d	Canal %d
+UI.strings::BuiltInTripleCamera	Càmera triple
+UI.strings::Ready. Looking for 4 tags.	A punt. Cercant 4 marcadors.
+UI.strings::Tap to enable microphone	Toca per activar el micròfon
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Traços de llum seguen les pinzellades i tornen a dibuixar la imatge.
+UI.strings::Audio Reactive	Reacció a l’àudio
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Pols de gel
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Un escombratge lluminós avança de les superfícies llunyanes a les properes.
+UI.strings::Time to settle from the top down to the sustain level.	Temps que triga a baixar del màxim fins al nivell de sosteniment.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Profunditat
+UI.strings::UI_PAIR	Enllaça
+UI.strings::Hand	Mà
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Cada contorn es converteix en un tub de neó que brunzeix i parpelleja.
+UI.strings::Pixel	Píxel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Línies
+UI.strings::Searching for main device...	Cercant el dispositiu principal…
+UI.strings::UI_RENAME	Canvia el nom
+UI.strings::Icon	Icona
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Activa la sessió de xarxa 1 al Mac i connecta-la a aquest iPhone.
+UI.strings::Parameter	Paràmetre
+UI.strings::VJ Loops	Bucles VJ
+UI.strings::Music & DAWs	Música i DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Tempesta elèctrica
+UI.strings::Waveform	Forma d'ona
+UI.strings::FASTEST SETUP	Configuració ràpida
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Pols orbital
+UI.strings::Large	Gran
+UI.strings::Connect your DAW	Connecta el DAW
+UI.strings::DEPTH_RETRY_GUIDE	Torna-ho a provar o fes una altra foto.
+UI.strings::Distance	Distància
+UI.strings::Loading HomeKit bulbs...	S'estan carregant les bombetes HomeKit...
+UI.strings::Contours	Contorns
+UI.strings::Release	Alliberament
+UI.strings::Search for Remote Video	Cerca vídeo remot
+UI.strings::Body tracking test	Prova de seguiment corporal
+UI.strings::Effects	Efectes
+UI.strings::Live Video	Vídeo en directe
+UI.strings::Connect input	Connecta una entrada
+UI.strings::Back	Enrere
+UI.strings::PHOTO_LINES_NONE_FOUND	No s’han trobat línies. Mou el control cap a «Més línies».
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Les gotes de pluja s’arrodoneixen i llisquen pel vidre, doblegant els colors del darrere.
+UI.strings::Abstract Shape Rift	Escletxa de formes abstracta
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	La pintura flueix seguint les seves pròpies pinzellades.
+UI.strings::Use as Remote Video	Fes servir com a vídeo remot
+UI.strings::Color Explosion	Explosió de colors
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Columnes de glifs brillants cauen sobre el relleu de la superfície.
+UI.strings::Secondary Color	Color secundari
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Una llum de piscina rielant flueix sobre la profunditat de l’objecte.
+UI.strings::Levels Squares	Quadrats en nivells
+UI.strings::Bands	Bandes
+UI.strings::Neon Polys	Polígons de neó
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Pessiga o toca dues vegades per examinar les vores. El tauler d’escacs indica transparència.
+UI.strings::Circle Sequence Static	Cercles seqüencials estàtics
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Corbes de nivell brillants recorren les superfícies d’igual profunditat.
+UI.strings::Welcome to Lazy Lighting	Et donem la benvinguda a Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Túnel de núvols abstracte
+UI.strings::Wireless Cast	Projecció sense fil
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Càmera dual
+UI.strings::DEPTH_CROP_RECTANGLE	Rectangle
+UI.strings::Square	Ona quadrada
+UI.strings::Torch	Llanterna
+UI.strings::Camera output unavailable	Sortida de càmera no disponible
+UI.strings::Hardware input	Entrada de dispositiu
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Or fos
+UI.strings::Audio • Mid	Àudio • Mitjans
+UI.strings::Audio Input	Entrada d’àudio
+UI.strings::Close	Tanca
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	El retall és buit. Abaixa el llindar, amplia la vora o restableix els ajustos.
+UI.strings::Decay	Decaïment
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Mode profunditat
+UI.strings::Connect Parameter	Connecta un paràmetre
+UI.strings::Return Home	Torna a l'inici
+UI.strings::Map	Mapatge
+UI.strings::Take a Picture	Fes una foto
+UI.strings::Face	Cara
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Teleobjectiu
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Cicle de to
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Capes de vidre de colors se separen i refracten la llum mentre es mouen.
+UI.strings::Press a key on your MIDI device…	Prem una tecla del dispositiu MIDI…
+UI.strings::Tunnel	Túnel
+UI.strings::Oil Flow	Flux d'oli
+UI.strings::Flow	Flux
+UI.strings::Audio • Bass	Àudio • Greus
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Mostra els controls de màscara i retall a la pestanya Encaix.
+UI.strings::Size	Mida
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Flux de pinzell
+UI.strings::DEPTH_NEXT	Següent · Afegeix la forma
+UI.strings::Kaleido 2	Calidoscopi 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Crom líquid
+UI.strings::Controls	Controls
+UI.strings::Reactive	Reactiu
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Perla iridescent
+UI.strings::Select a bulb, then adjust the controls.	Selecciona una bombeta i ajusta els controls.
+UI.strings::Tap	Marca el tempo
+UI.strings::Neon Smoke	Fum de neó
+UI.strings::Onion Skin	Paper ceba
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Holograma
+UI.strings::Things at home	Objectes de casa
+UI.strings::Draw your own flowing visuals	Dibuixa els teus propis visuals fluids
+UI.strings::Box Ray	Raigs de cubs
+UI.strings::Fairy Lights	Garlanda de llums
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Admet visuals normals i vídeos
+UI.strings::Glow	Lluïssor
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	Teclats MIDI USB, pads de bateria, interfícies i controladors físics.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	El projecte es desarà automàticament.
+UI.strings::Tap a lighting control and move a knob or key	Toca un control de llum i gira un control o prem una tecla
+UI.strings::Max	Màx.
+UI.strings::FX	Efectes
+UI.strings::Export	Exporta
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Enviant vídeo a %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Línies de llamp
+UI.strings::Save Failed	No s’ha pogut desar
+UI.strings::TRACKING VALUE	Valor del seguiment
+UI.strings::Liquid Bubbles	Bombolles líquides
+UI.strings::Look	Aspecte
+UI.strings::How do you plan to use Lazy Lighting?	Com penses fer servir Lazy Lighting?
+UI.strings::Saw	Dent de serra
+UI.strings::Dist	Dist.
+UI.strings::Triple Camera	Càmera triple
+UI.strings::iPhone Microphone	Micròfon de l'iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Projecte de prova – Els canvis no es desen
+UI.strings::Preview	Previsualització
+UI.strings::Purchase Failed	Compra fallida
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Corredors de llum
+UI.strings::DEPTH_CUTOUT_GUIDE	Fes servir aquest retall per calcular la profunditat.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Les flames s’alcen i tremolen des de cada contorn.
+UI.strings::Opacity	Opacitat
+UI.strings::DEPTH_EDIT_CROP	Edita el retall
+UI.strings::Show Watermark	Mostra la marca d’aigua
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Afegeix
+UI.strings::VHS Tape Contour	Contorns de cinta VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Colada de lava
+UI.strings::Abstract Pulse Core	Nucli polsant abstracte
+UI.strings::Envelope	Envolupant
+UI.strings::Add visuals on the play screen first	Primer afegeix visuals a la pantalla de reproducció
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Línies d’escaneig cian i vores brillants revelen el relleu de la superfície.
+UI.strings::Image	Imatge
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	La forma es converteix en punts situats segons la profunditat que giren a l’espai.
+UI.strings::ADJUSTMENT	Ajust
+UI.strings::UI_SHAPE	Forma
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Una divisòria en moviment canvia els colors dels nivells de profunditat.
+UI.strings::Hobby	Afició
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Pols d’interferència
+UI.strings::Display visual on creation	Mostra els visuals en crear-los
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Fronts d’escombratge corbats orbiten sobre línies de profunditat fixes.
+UI.strings::RECOMMENDED FOR LIVE SETS	Recomanat per a directes
+UI.strings::Pixel Rainbow Spiral	Espiral irisada de píxels
+UI.strings::Body Tracking	Seguiment del cos
+UI.strings::Import	Importa
+UI.strings::Move a knob or key to test incoming MIDI	Gira un control o prem una tecla per provar el MIDI entrant
+UI.strings::Capturing without tags	Capturant sense marcadors
+UI.strings::Fires each time the volume rises past the line below.	Es dispara cada vegada que el volum supera la línia de sota.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Fes una foto d'un objecte o d'una pintura.
+UI.strings::Secondary	Secundari
+UI.strings::Checkerboard	Tauler d’escacs
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Pols de brases (original)
+UI.strings::Wireless Controller	Controlador sense fil
+UI.strings::Connect	Connecta
+UI.strings::BuiltInDualWideCamera	Càmera dual gran angular
+UI.strings::Restore Defaults?	Vols restaurar els valors per defecte?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Les cuques de llum vaguen, parpellegen i es posen sobre les línies.
+UI.strings::Indicators	Indicadors
+UI.strings::Abstract	Abstracte
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Línies topogràfiques
+UI.strings::Frame Options	Opcions del fotograma
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Pols de crom líquid
+UI.strings::Pattern	Patró
+UI.strings::DEPTH_VISUALS	Visuals de profunditat
+UI.strings::Camera unavailable	Càmera no disponible
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Es dispara cada vegada que la banda «%@» supera la línia de sota.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	La llum puja des de les ombres més fosques fins a les llums més brillants.
+UI.strings::Mode	Mode
+UI.strings::UI_DUPLICATE	Duplica
+UI.strings::UI_EDIT	Edita
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Encara no hi ha paràmetres vinculats a la mà
+UI.strings::Not sure yet	Encara no ho sé
+UI.strings::Oscillator	Oscil·lador
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Posa el controlador en mode d’enllaç i connecta’l per MIDI Bluetooth.
+UI.strings::DEPTH_CALCULATING	S’està calculant la profunditat…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Esbós revelat
+UI.strings::Connect audio input	Connecta l’entrada d’àudio
+UI.strings::PHOTO_SHAPE_TAG_LINES	Traçat de línies
+UI.strings::Surface Pull	Tensió superficial
+UI.strings::Trigger Point	Punt d’activació
+UI.strings::Open Bluetooth MIDI and pair your controller	Obre MIDI Bluetooth i enllaça el controlador
+UI.strings::Dynamics	Dinàmica
+UI.strings::Use	Fes servir
+UI.strings::Cancel	Cancel·la
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Admet visuals de línies
+UI.strings::VJ Loop %@	Bucle VJ %@
+UI.strings::Channel	Canal
+UI.strings::Connect wired MIDI	Connecta MIDI per cable
+UI.strings::Outdoor mapping	Projeccions a l'exterior
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Objectes
+UI.strings::Thickness	Gruix
+UI.strings::Smart Select	Selecció intel·ligent
+UI.strings::Sustain	Sosteniment
+UI.strings::DEPTH_SOURCE_SUBJECT	Subjecte
+UI.strings::Audio Sync	Sincronització d’àudio
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Terrasses de profunditat suaus i ombrejades brillen quan hi passa la llum.
+UI.strings::Export Failed	Error d’exportació
+UI.strings::Tracking	Seguiment
+UI.strings::Sync to BPM	Sincronitza amb BPM
+UI.strings::Select your first visual	Tria el primer visual
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Pols d’escletxa
+UI.strings::Continue	Continua
+UI.strings::Something else	Una altra cosa
+UI.strings::Use the device mic for room audio and ambient sound.	Fes servir el micròfon del dispositiu per captar el so de la sala i l’ambient.
+UI.strings::Parameters	Paràmetres
+UI.strings::Learn	Aprèn
+UI.strings::Manual & Modulators	Manual i moduladors
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Pols de brases
+UI.strings::Network MIDI	MIDI de xarxa
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Pols orbital (original)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	S'ha perdut %@. Cercant…
+UI.strings::Saturation	Saturació
+UI.strings::New Preset	Preset nou
+UI.strings::Save Drawing	Desa el dibuix
+UI.strings::Bluetooth MIDI Controller	Controlador MIDI Bluetooth
+UI.strings::UI_SETTINGS	Configuració
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Les línies es dibuixen traç a traç i després s’esvaeixen.
+UI.strings::New visuals appear immediately when created.	Els visuals nous es mostren de seguida en crear-los.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Aurora boreal
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Retall
+UI.strings::Pixel Solar Flare	Erupció solar de píxels
+UI.strings::Let us know how we can improve Lazy Lighting.	Digues-nos com podem millorar Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Estels centellejants suren sobre una nebulosa modelada per la profunditat.
+UI.strings::Rainbow	Arc de Sant Martí
+UI.strings::Art gallery	Galeria d’art
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Mou el control lliscant fins que apareguin les línies que vols que segueixi la llum.
+UI.strings::Configure Modulation	Configura la modulació
+UI.strings::Fractal Ribbons	Cintes fractals
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Activa escenes i modula paràmetres amb un controlador, un DAW o un altre dispositiu.
+UI.strings::Add Frame	Afegeix un fotograma
+UI.strings::Motion	Moviment
+UI.strings::What software have you used?	Quin programari has fet servir?
+UI.strings::Face Tracking	Seguiment facial
+UI.strings::Mapping Style	Estil del mapatge
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Aquest dispositiu no té cap càmera disponible. Tria una foto per provar el mateix procés.
+UI.strings::MIDI Learn	Aprenentatge MIDI
+UI.strings::Remote Video	Vídeo remot
+UI.strings::CAMERA_BACK_NAME_FORMAT	Posterior • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Un làser l’escombra i espurneja a cada línia que travessa.
+UI.strings::New Sketch	Dibuix nou
+UI.strings::Device Display	Pantalla del dispositiu
+UI.strings::Liquid Draw	Dibuix líquid
+UI.strings::Spectrum	Espectre
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Reflexos en moviment esculpeixen una superfície de metall polit.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Vidre de pluja
+UI.strings::Animated procedural visuals	Visuals animats generats en temps real
+UI.strings::BuiltInDualCamera	Càmera dual
+UI.strings::Crop Clip	Retalla el clip
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Comandament o fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Controladors MIDI Bluetooth i altres dispositius sense fil propers.
+UI.strings::Glow Border	Vora lluminosa
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Connecta el controlador o la interfície MIDI i selecciona’l a la configuració MIDI.
+UI.strings::Psychedelic Petal Tunnel	Túnel de pètals psicodèlic
+UI.strings::Blobs	Taques
+UI.strings::Disco Texture	Textura disco
+UI.strings::No MIDI controller connected	Cap controlador MIDI connectat
+UI.strings::Small	Petita

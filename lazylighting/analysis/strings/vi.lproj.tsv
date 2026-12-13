@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Đã khôi phục
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Không thể khôi phục
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Đã khôi phục các giao dịch mua của bạn.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Cảm ơn bạn
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Không thể hoàn tất giao dịch mua. Vui lòng thử lại.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Không thể gửi phản hồi. Hãy kiểm tra kết nối internet và thử lại.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Chưa gửi phản hồi
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Đã gửi phản hồi của bạn.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Mua không thành công
+Alert.strings::ALERT_NETWORK_TITLE	Không có kết nối
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Không thể khôi phục giao dịch mua của bạn. Vui lòng thử lại.
+Alert.strings::ALERT_OK	OK
+Alert.strings::ALERT_NETWORK_MESSAGE	Hãy kiểm tra kết nối mạng và thử lại.
+Audio.strings::AUDIO_ROTATION	Xoay
+Audio.strings::GENERATOR_INFO_TRIGGER	Điều gì khởi động bộ tạo. Với Âm thanh, bộ tạo kích hoạt mỗi khi dải đã chọn — hoặc mức tổng, với Âm lượng — vượt qua vạch trên đồng hồ đo; kéo thanh trượt để đặt vị trí vạch. Với MIDI, bộ tạo kích hoạt từ một nốt: nốt bất kỳ, hoặc một nốt bạn chọn hay học bằng cách nhấn phím trên bộ điều khiển. Nguồn kích hoạt này là của riêng bộ tạo; nó không dùng các cài đặt trên màn hình Đồng bộ âm thanh.
+Audio.strings::AUDIO_MIN	Tối thiểu
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Đã lưu: kênh %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Kênh %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Mỗi lần kích hoạt đều phát trọn hình dạng từ đầu đến cuối, dù nhịp hay lần nhấn ngắn đến đâu. Lựa chọn tự nhiên cho các nhịp trống.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Chia sẻ thiết bị này qua Bluetooth để các thiết bị gần đó có thể tìm thấy.
+Audio.strings::AUDIO_BASS	Trầm
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Đầu vào nhóm %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Tham số nhóm %@
+Audio.strings::AUDIO_MIDI_LEARN	Học MIDI
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Nốt %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Các cài đặt của một dải được gộp dưới một hàng Cài đặt duy nhất, hàng này hiển thị Tự động khi tất cả đều dùng giá trị có sẵn của dải. Chạm vào hàng để mở; mỗi cài đặt hiển thị giá trị hiện tại kèm nút Tự động bên cạnh — chạm nút (hoặc hàng) để tự điều chỉnh cài đặt đó, thanh trượt của nó sẽ mở ra; chạm nút lần nữa để trả lại cho chế độ tự động. Hàng sẽ hiển thị Tùy chỉnh ngay khi có bất kỳ cài đặt nào do bạn tự đặt. Với Gate, Tự động còn liên tục theo dõi nhạc và đặt Gate giữa mức nền và các đỉnh của dải, để dải vẫn kích hoạt đúng nhịp khi bài hát thay đổi và đứng yên trong những đoạn không có nhịp.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Nốt: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Theo dõi %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Thời gian để dải tăng lên đỉnh sau khi được kích hoạt. Ngắn thì bật lên dứt khoát theo nhịp; dài hơn thì tăng dần mượt mà.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Chia nhịp %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Tần số %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Nốt %ld
+Audio.strings::AUDIO_DISTANCE	Khoảng cách
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Dải được giữ ở mức cao bao nhiêu giữa các nhịp. Mức này theo chính mức của dải: một dòng bass đều đặn giữ hình ảnh ở lưng chừng trong khi trống kick vẫn đẩy lên 100 ở phía trên, còn đoạn không có bass sẽ để hình ảnh rơi về 0. Ở 0, dải chỉ phản ứng theo nhịp.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Tần số trung tâm của mỗi dải là tay nắm bên dưới vạch của dải đó trên phổ — kéo tay nắm sang trái hoặc phải để di chuyển dải. Các dải Trầm, Trung và Cao đều có phạm vi riêng.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Điều khiển %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Thời gian để dải giảm trở lại sau mỗi nhịp. Ngắn thì gọn và mạnh; dài hơn thì tắt dần.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Khuếch đại tín hiệu micrô. Toàn bộ phổ phóng to hoặc thu nhỏ theo, còn các chấm Gate vẫn giữ nguyên vị trí. Khi bật Tự động (mặc định), độ khuếch đại tự điều chỉnh theo nhạc: giảm nhanh khi nhạc to lên, tăng từ từ khi nhạc nhỏ đi và không bao giờ tăng khi im lặng. Chạm Tự động để tắt và chỉnh thủ công — tăng lên nếu các cột hầu như không nhúc nhích, giảm xuống nếu mọi thứ đều chạm đỉnh.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Kết nối bộ điều khiển MIDI qua USB và dùng ngay, không cần thiết lập.
+Audio.strings::AUDIO_MAX	Tối đa
+Audio.strings::AUDIO_CLEAR	Xóa
+Audio.strings::GENERATOR_INFO_GATE	Hình dạng đi theo kích hoạt: tăng lên, hạ xuống mức duy trì và giữ ở đó khi âm thanh còn trên vạch hoặc phím còn được nhấn, rồi nhả ra khi điều đó kết thúc.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Cho phép tìm thiết bị MIDI
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Tìm thiết bị có sẵn trên mạng MIDI cục bộ.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Phát một hình dạng cố định trên tham số mỗi khi được kích hoạt, thay vì bám trực tiếp theo mức âm thanh. Mỗi tham số có bộ tạo riêng, nên một tham số có thể nở ra chậm rãi trong khi tham số khác bật nhanh sắc gọn.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Gán có hướng dẫn — Nhóm %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Độ lớn của mỗi nhịp ảnh hưởng đến đỉnh của dải nhiều hay ít. Ở 0, mọi nhịp đều lên hết mức 100. Tăng lên thì đỉnh sẽ theo từng nhịp: một nhịp to ngang các nhịp gần đây của dải sẽ dừng ngay dưới 100, một nhịp to hơn hẳn — một điểm nhấn hay những tiếng trống kick đầu tiên của đoạn drop — sẽ chạm 100, còn các nhịp nhẹ hơn dừng thấp hơn. Dải học lại thế nào là to sau vài nhịp, nên ở đoạn nhẹ hơn, đỉnh sẽ cao trở lại sau một lúc.
+Audio.strings::AUDIO_LEARN_HELP	Dùng chức năng học hoặc nhập kênh và CC thủ công.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Di chuyển điều khiển cho đầu vào %ld
+Audio.strings::AUDIO_SETUP_MIDI	Thiết lập MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Thời gian từ lúc kích hoạt đến đỉnh của hình dạng.
+Audio.strings::GENERATOR_INFO_RELEASE	Thời gian để giảm về mức 0 sau khi kích hoạt kết thúc. Chỉ ở chế độ Gate.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Đầu vào %ld
+Audio.strings::AUDIO_MIDDLE	Trung
+Audio.strings::AUDIO_VERTICAL	Dọc
+Audio.strings::AUDIO_TREBLE	Cao
+Audio.strings::GENERATOR_INFO_SUSTAIN	Mức mà hình dạng được giữ trong lúc kích hoạt vẫn còn bật. Chỉ ở chế độ Gate.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Kênh %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Di chuyển điều khiển cho tham số %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Âm thanh • %@
+Audio.strings::AUDIO_HAND_TRACKING	Theo dõi bàn tay
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Nốt %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Đã lưu: kênh %ld • nốt %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Mức kích hoạt của dải này — chính là chấm trên vạch của dải. Khi tín hiệu của dải vượt lên trên chấm, dải lên 100; khi tụt xuống dưới, dải trở về 0. Chấm được tô đầy trong lúc dải đang được kích hoạt.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Thời gian để hạ từ đỉnh xuống mức duy trì. Ở chế độ One Shot không có duy trì, nên đây là thời gian để giảm hẳn về mức 0.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Kênh %ld • Nốt %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f giây
+Audio.strings::AUDIO_RANGE	Phạm vi
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Kênh %ld Nốt %ld
+Audio.strings::AUDIO_TOTAL	Tổng
+Audio.strings::AUDIO_AUDIO	Âm thanh
+Audio.strings::AUDIO_ENABLE_MIC	Bật micrô
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Tìm thiết bị MIDI
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Dải %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Đang chờ tín hiệu… xoay núm hoặc kéo cần gạt
+Home.strings::HOME_ADVENT_REMINDER_BODY	Mở quà để mở khóa hình ảnh Giáng sinh hôm nay. Hình ảnh này sẽ là của bạn mãi mãi.
+Home.strings::HOME_SORT_ALPHABETICAL	Theo bảng chữ cái
+Home.strings::HOME_CATEGORY_ALL	Nổi bật
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Bạn có thể mở quà hôm nay rồi!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Đã phát hiện: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Nhập địa chỉ IP của TV hiển thị dưới mục “Manual Connection”.
+Home.strings::HOME_NEW_MAPPING	Dự án mới
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Nét vẽ quả mọng
+Home.strings::HOME_CONNECT_WIRED	Có dây
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Dự án này sẽ không thể khôi phục.
+Home.strings::HOME_IDEA_COZY_CABIN	Căn nhà ấm cúng
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Với AirPlay, mở Trung tâm điều khiển, chạm vào Phản chiếu màn hình rồi Dừng phản chiếu. Với kết nối cáp, hãy rút bộ chuyển đổi.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Chuyến xe hoài cổ
+Home.strings::HOME_STEP_ONE	Bước 1
+Home.strings::CAST_STARTED_MESSAGE	Đang truyền đến ứng dụng Lazy Lighting Link trên máy chiếu của bạn.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Chuông băng giá
+Home.strings::HOME_FULL_DOCUMENTATION	Tài liệu đầy đủ
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Số khung hình đo trên mỗi shader sau khởi động: %d ở %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Nhận Lazy Lighting Pro để mở tất cả quà ngay
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Quà bạn mở khóa sẽ miễn phí đến hết ngày %@, hoặc mãi mãi với Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Mở sau %@
+Home.strings::HOME_TEMPLATES	Bắt đầu từ mẫu
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Nhập mã PIN bốn chữ số hiển thị trên TV.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Họa tiết nửa đêm
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Truyền đầu ra máy chiếu đến Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Phiên đã lưu
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Ánh sáng bí ngô
+Home.strings::HOME_ADVENT_REMINDERS	Nhắc nhở nhận quà
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Nhận thông báo quà mỗi ngày
+Home.strings::HOME_THIS_SESSION	Phiên này
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Tối đa %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Tạo mapping
+Home.strings::HOME_FREE_SLOT_REPLACE	Bắt đầu dự án mới
+Home.strings::HOME_PROJECTS	Dự án
+Home.strings::HOME_SECTION_PROJECTOR	Máy chiếu
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Đã kết nối
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Hoàn tất • Shader: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Cửa sổ ma ám
+Home.strings::HOME_PROJECT_BADGE	Hình dạng: %d · Hiệu ứng: %d
+Home.strings::HOME_OPEN_WARNING	Thay đổi trong mapping hiện tại sẽ không được lưu. Tiếp tục?
+Home.strings::HOME_PROJECTOR_OUTPUT	Đầu ra
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Mở “%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	Lễ hội
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Áo len người tuyết vẫy tay
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Tôi không có máy chiếu
+Home.strings::EXTERNAL_DISPLAY_TITLE	Màn hình ngoài
+Home.strings::HOME_RENAME_TAKEN	Đã có dự án mang tên này.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Dự án mới
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Sắp ra mắt
+Home.strings::HOME_FREE_SLOT_GET_PRO	Nhận Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Bạn chắc chắn muốn ghi đè tệp đã lưu này?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Nét vẽ rừng cây
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Tài khoản miễn phí giữ một dự án. Bắt đầu dự án mới sẽ xóa vĩnh viễn “%@”.
+Home.strings::HOME_GALLERY_COMING_SOON	Sắp ra mắt
+Home.strings::HOME_SHADER_AUDIT_TITLE	Kiểm tra shader
+Home.strings::HOME_CREATE_BLANK_PROJECT	Bắt đầu từ trống
+Home.strings::HOME_START_NEW_MAPPING	Dự án trống mới
+Home.strings::HOME_TEMPLATE_CUBE	Khối lập phương
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Chưa có kết quả
+Home.strings::SHADER_AUDIT_CPU_TIMING	CPU chờ
+Home.strings::HOME_ADVENT_REVEAL_DONE	Xong
+Home.strings::HOME_FREE_SLOT_GO_PRO	Dự án không giới hạn
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Đang kiểm tra %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Quà xanh lá thông
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Bật thông báo
+Home.strings::HOME_FREE_SLOT_START_TITLE	Bắt đầu dự án mới?
+Home.strings::HOME_LOAD_PROJECT	Mở dự án
+Home.strings::HOME_ADVENT_INTRO_TITLE	Mở khóa một hình ảnh lễ hội miễn phí mỗi ngày!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Áo len Fair Isle Bắc Âu
+Home.strings::HOME_IDEA_FREE	MIỄN PHÍ
+Home.strings::HOME_IDEA_USE	Dùng
+Home.strings::HOME_RESTORE_SESSION	Khôi phục phiên trước
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Ngày %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Khối theo nhịp
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Đã kết nối máy chiếu
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Sự kiện kết thúc sau %@
+Home.strings::HOME_CONNECT_PROJECTOR	Kết nối máy chiếu
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	TB %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Để sau
+Home.strings::HOME_QUICK_START_GUIDE	Hướng dẫn nhanh
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Món quà Giáng sinh cuối cùng đang chờ bạn. Hãy mở quà để mở khóa hình ảnh Giáng sinh hôm nay.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld ngày quà tặng
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Quà tiếp theo sau
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link hoặc AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Tài khoản miễn phí giữ một dự án. Bắt đầu dự án mới sẽ chuyển “%@” vào Thùng rác.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Chất lượng tốt nhất, ổn định và không trễ
+Home.strings::HOME_CATEGORY_CUTE	Dễ thương
+Home.strings::HOME_PROJECTOR_LAG_TIP	Nếu thấy độ trễ, hãy thử kết nối có dây.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Tường nhịp bass
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Áo len tiệc chim cánh cụt
+Home.strings::HOME_CONNECT_WIRELESS	Không dây
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Tiệc bong bóng
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Áo len Ho Ho Ho
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Quà Giáng sinh hôm nay của bạn đã đến 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Kết nối
+Home.strings::HOME_DUPLICATE	Nhân bản
+Home.strings::HOME_PROJECT_NAME_BASE	Dự án
+Home.strings::HOME_IDEA_NEON_HORIZON	Chân trời neon
+Home.strings::HOME_RENAME_TITLE	Đổi tên dự án
+Home.strings::HOME_ADVENT_OPEN	Mở
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Đã mở khóa tất cả quà!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Đo thời gian kết xuất của từng shader
+Home.strings::HOME_FILTER_ALL	Tất cả
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Chuông và cây thông xanh xám
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Quà đỏ việt quất
+Home.strings::HOME_SAVE_PROJECT	Lưu dự án
+Home.strings::HOME_AUTOSAVED	Đã lưu tự động
+Home.strings::HOME_ADVENT_OPEN_ALL	Mở tất cả
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Họa tiết người tuyết
+Home.strings::HOME_CONTINUE	Tiếp tục
+Home.strings::HOME_IDEAS_ZONE	Bắt đầu từ ý tưởng
+Home.strings::HOME_SAVED_PROJECTS	Dự án đã lưu
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Họa tiết kẹo bạc hà
+Home.strings::SHADER_AUDIT_FAILED_ROW	Thất bại
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Chưa kết nối máy chiếu
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Bản miễn phí chỉ có một dự án đang hoạt động.\n“%@” sẽ bị xóa.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Đã mở khóa hình ảnh!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Đã lưu tự động · %@
+Home.strings::HOME_TAB_IDEAS	Ý tưởng
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Xe trượt tuyết của ông già Noel
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Kéo góc bị lệch về đúng chỗ.
+Home.strings::HOME_SECTION_DESIGNS	Thiết kế
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Dòng màu pastel
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Nét vẽ cây thông
+Home.strings::HOME_SECTION_GET_STARTED	Bắt đầu
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Giáng sinh vui vẻ! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Chạm vào món quà để mở
+Home.strings::HOME_SORT_LAST_EDITED	Chỉnh sửa gần nhất
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Ngắt Lazy Lighting Link hoặc AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	Đã mở khóa %ld hình ảnh!
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Cây đèn xoắn ốc
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Ngày tạo
+Home.strings::CAST_STARTED_TITLE	Kết nối thành công
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Mapping
+Home.strings::HOME_END_CONNECTION	Ngắt kết nối
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Áo len cây thông lấp lánh
+Home.strings::HOME_MY_PROJECTS	Dự án của tôi
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Các dự án làm sẵn sẽ có trong bản cập nhật sau. Đây là bản xem trước.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Đèn bên cửa sổ
+Home.strings::HOME_WIRELESS_CONNECTION	Kết nối không dây
+Home.strings::CAST_STOPPED_TITLE	Đã dừng truyền không dây
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Họa tiết lá thông
+Home.strings::HOME_ADVENT_CARD_TODAY	Quà hôm nay đã sẵn sàng để mở
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Chưa kết nối
+Home.strings::HOME_LAST_SESSION	Phiên gần nhất
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Họa tiết cây thông Noel
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Nét vẽ nửa đêm
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Tuyết rơi nhẹ
+Home.strings::CAST_FAILED_TITLE	Truyền không dây thất bại
+Home.strings::HOME_TEMPLATE_CIRCLE	Hình tròn
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Diễu hành bánh gừng
+Home.strings::HOME_TEMPLATE_SQUARE	Hình vuông
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Hướng dẫn
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Họa tiết hộp quà
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Mẫu: %d • Đo thời gian %@
+Home.strings::HOME_GALLERY	Thư viện Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	Dự án gần nhất của bạn sẽ xuất hiện ở đây.
+Home.strings::HOME_FREE_SLOT_TITLE	Thay thế dự án của bạn?
+Home.strings::HOME_RESUME	Tiếp tục làm việc
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Áo len phố kẹo gậy
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Quà bạn mở khóa sẽ miễn phí đến hết ngày %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Halloween
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Kết nối không dây
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Sọc kẹo gậy
+Home.strings::HOME_PRESET_LOAD_FAILED	Không thể tải mẫu này
+Home.strings::HOME_ADVENT_INTRO_OK	Đã hiểu
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting sử dụng HomeKit để điều chỉnh màu sắc và độ sáng của đèn thông minh đã chọn.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting sử dụng máy ảnh để phát hiện hình dạng, hiển thị hình ảnh camera trực tiếp, theo dõi chuyển động và quét mã ghép nối.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting sử dụng mạng cục bộ để gửi video giữa các thiết bị của bạn và đầu thu TV.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Sử dụng Bluetooth để kết nối với thiết bị MIDI
+InfoPlist.strings::NSUserTrackingUsageDescription	Chúng tôi sử dụng tính năng theo dõi để biết người dùng đã tìm thấy ứng dụng của chúng tôi như thế nào
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting lưu hình ảnh và video đã xuất vào cuộn camera của bạn.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting sử dụng micrô để hình ảnh của bạn có thể phản ứng theo âm nhạc và âm thanh.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Kết nối máy chiếu hoặc màn hình ngoài trước khi bắt đầu theo dõi AprilTag.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Chọn hình để sửa
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Đã tìm thấy chủ thể chính. Chạm Xong hoặc chuyển sang Hình để vẽ đường viền thủ công.
+Mapping.strings::MAPPING_SHAPE_BOX	Hình hộp
+Mapping.strings::MAPPING_DUPLICATE	Nhân bản
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Hình tròn
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Nền ánh xạ
+Mapping.strings::MAPPING_SHAPE_SQUARE	Hình vuông
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Lưu vào Cuộn camera
+Mapping.strings::MAPPING_RESET	Đặt lại
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Không thể uốn hình có nhiều điểm. Hãy đặt lại thành tứ giác để tiếp tục.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Ảnh
+Mapping.strings::Allow camera access to detect shapes with the camera.	Cho phép truy cập camera để nhận diện hình dạng bằng camera.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Bình thường
+Mapping.strings::MAPPING_HIDE	Ẩn
+Mapping.strings::MAPPING_SHAPE_CUBE	Khối lập phương
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	Với cài đặt này, không còn vùng độ sâu nào. Hãy giảm độ thụt viền hoặc điều chỉnh các ranh giới.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Thêm điểm neo thứ hai
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Rõ nét
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Chọn nguồn ảnh.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Chọn ảnh. Các hình chữ nhật được nhận diện sẽ có viền đen.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Đang tìm chủ thể chính...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Dọc trái
+Mapping.strings::MAPPING_TAB	Ánh xạ
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Chi tiết
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Lỗi nhận diện hình chữ nhật: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Không thể xuất mẫu
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Vẽ đường viền lớn hơn
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Đã khóa
+Mapping.strings::MAPPING_CONTOUR_MODE	Chế độ
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Vẽ một đường viền liên tục
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Dọc phải
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Không có ảnh để dán
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Phải
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Gọn
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Phạm vi
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Chạm vào hình
+Mapping.strings::Import from Photos	Nhập từ Ảnh
+Mapping.strings::MAPPING_TUT_4_BODY	Gắn âm thanh, MIDI và chuyển động với bất kỳ tham số nào để ánh sáng chuyển động theo nhịp.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Tách
+Mapping.strings::MAPPING_CURVE	Đường cong
+Mapping.strings::MAPPING_CONTOUR_TITLE	Tách nền Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Độ mờ đục
+Mapping.strings::Allow camera access for April Tag Tracking.	Cho phép truy cập camera để theo dõi AprilTag.
+Mapping.strings::Camera	Camera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Lật ngang
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Hãy thử lưu hoặc chia sẻ mẫu lần nữa.
+Mapping.strings::MAPPING_WIDTH	Rộng
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Đặt lại thành đa giác
+Mapping.strings::MAPPING_SPHERE	Hình cầu
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Khi ánh xạ xong, chuyển sang chế độ Phát để thêm nội dung hình ảnh.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Bình thường
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Đang phân tích ảnh…
+Mapping.strings::MAPPING_NEW_SHAPE	Hình mới
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Bật bắt dính
+Mapping.strings::Mini-map Thumbnails	Ảnh nhỏ trong sơ đồ thu gọn
+Mapping.strings::MAPPING_EDIT	Sửa
+Mapping.strings::MAPPING_RADIUS	Bo tròn
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Đặt lại thành đa giác?
+Mapping.strings::MAPPING_DEPTH	Sâu
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Tìm thấy %1$d hình. Chọn bằng các nút rồi chạm Xong.
+Mapping.strings::MAPPING_HEIGHT	Cao
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	PNG trong suốt
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Nhỏ
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Xóa hình đã chọn
+Mapping.strings::MAPPING_FLIP	Lật
+Mapping.strings::MAPPING_CUBE_SIZE	Kích thước
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Cho phép truy cập thư viện ảnh trong Cài đặt để lưu mẫu này. Bạn cũng có thể dùng Chia sẻ để xuất.
+Mapping.strings::MAPPING_BEND_COACH	Chạm vào cạnh hình để thêm chỗ uốn
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Điều chỉnh
+Mapping.strings::MAPPING_EDGE_HANDLES	Tay nắm cạnh
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Đường viền
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Tự động
+Mapping.strings::MAPPING_DEPTH_CURVE	Đường cong độ sâu
+Mapping.strings::MAPPING_DEPTH_INSET	Độ thụt viền
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Thay nền ánh xạ?
+Mapping.strings::MAPPING_CUBE_TITLE	Khối lập phương 3D
+Mapping.strings::MAPPING_SNAP_CORNERS	Bắt dính góc
+Mapping.strings::MAPPING_TUT_4_TITLE	Phản ứng theo nhạc
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Không thể thêm điểm vào hình cong. Hãy đặt lại thành tứ giác để tiếp tục.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Chọn hình khác
+Mapping.strings::MAPPING_ANCHOR_COUNT	Điểm neo: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Thêm hình ảnh và hiệu ứng
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Phân tích lại
+Mapping.strings::April Tag Tracking	Theo dõi AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Tạo ảnh tham chiếu để căn chỉnh hình chiếu.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Ngang
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Cỡ điểm điều khiển
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Đã chọn: %d. Chạm để thêm.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Không thể tạo mặt nạ cho chủ thể chính.
+Mapping.strings::MAPPING_TUT_2_TITLE	Tạo và căn chỉnh hình
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Hiện viền
+Mapping.strings::MAPPING_CONTOUR_FAST	Nhanh
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Mẫu Mapping
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Chụp hình chiếu và dùng làm nền ánh xạ.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Cài đặt chung
+Mapping.strings::MAPPING_TUT_3_BODY	Trong chế độ Phát, lấp đầy các hình bằng shader trực tiếp, video và hiệu ứng.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Chi tiết
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Không hiện lại
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Xa → Gần. Kéo đường cong hoặc tay nắm của nó để tạo một khúc uốn mượt.
+Mapping.strings::Allow camera access to capture a mapping background.	Cho phép truy cập camera để chụp nền ánh xạ.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Dán từ bảng nhớ tạm
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Lần dùng đầu tiên sẽ tải mô hình độ sâu (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Sửa hình ảnh
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Xem trước mẫu mapping
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Lớn
+Mapping.strings::MAPPING_DEPTH_PHOTO	Ảnh
+Mapping.strings::MAPPING_RECTANGLE_NONE	Không tìm thấy hình chữ nhật.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Đang nhận diện hình...
+Mapping.strings::MAPPING_TUT_1_TITLE	Chiếu lên mọi vật
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Mở Cài đặt
+Mapping.strings::MAPPING_UNHIDE	Bỏ ẩn
+Mapping.strings::MAPPING_ANCHOR_POINT	Điểm neo
+Mapping.strings::MASK	MẶT NẠ
+Mapping.strings::MAPPING_BEND	Uốn
+Mapping.strings::MAPPING_POINT	Thêm điểm
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Đang nhận diện hình chữ nhật…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Nhập ảnh có nền trong suốt
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Kéo các góc cho khớp với bề mặt
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Di chuyển điểm neo %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Nhận diện hình thông minh
+Mapping.strings::MAPPING_CONTOUR_FINE	Mịn
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Phân tích quá thời gian. Hãy thử ảnh đơn giản hơn.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Xem trước
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Xóa điểm neo %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Thêm hình
+Mapping.strings::MAPPING_PERSPECTIVE	Phối cảnh
+Mapping.strings::MAPPING_ROTATE	Xoay
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Mở thư viện ảnh
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Thêm ảnh trong suốt
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Hướng máy chiếu
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Ranh giới %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Nền ảnh chụp
+Mapping.strings::MAPPING_TUT_COACH_ADD	Chạm + để thêm hình đầu tiên
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Chủ thể chính
+Mapping.strings::MAPPING_EDGES	Cạnh
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Bàn cờ
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Ảnh không hợp lệ
+Mapping.strings::MAPPING_EXPORT_SAVED	Đã lưu vào Cuộn camera
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Hãy chọn ảnh PNG có nền trong suốt.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Đã nhận diện %1$d hình chữ nhật.
+Mapping.strings::MAPPING_DEPTH_EDIT	Sửa độ sâu
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Cho phép lưu vào Ảnh
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Thay thế
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Đã hủy.
+Mapping.strings::MAPPING_TUT_SKIP	Bỏ qua hướng dẫn
+Mapping.strings::4 (Square)	4 (hình vuông)
+Mapping.strings::MAPPING_TRANSFORM	Biến đổi
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Chạm vào một chi tiết trong ảnh để khóa. Chạm lại “Điểm neo” để hủy.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Trái
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Không tìm thấy chủ thể chính.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Dọc
+Mapping.strings::MAPPING_TUT_2_BODY	Thêm hình vuông, tròn, lập phương và chữ, rồi kéo các góc cho khớp với vật thể thật.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Không tìm thấy hình ở vị trí này. Hãy chạm lại.
+Mapping.strings::MAPPING_EXPORT_SHARE	Chia sẻ
+Mapping.strings::MAPPING_RETURN_HOME	Về trang chủ
+Mapping.strings::MAPPING_TUT_CONTINUE	Bắt đầu sáng tạo
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Lộn ngược
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Vừa
+Mapping.strings::MAPPING_EXPORT_SAVING	Đang lưu…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Đang phân tích hình...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Dùng ảnh làm nền tham chiếu.
+Mapping.strings::MAPPING_SHOW_VISUAL	Hiện hình ảnh
+Mapping.strings::Corners	Góc
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Mẫu
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Mặc định
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Không tìm thấy hình rõ nét. Giảm Cỡ tối thiểu, đặt Phạm vi thành Tất cả hoặc dùng Chủ thể chính.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Chạm vào hình bạn muốn tách.
+Mapping.strings::MAPPING_TUT_NEXT	Tiếp
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Chuyển giữa Cắt hình, Chiều sâu và Đường nét.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Đặt lại vị trí điểm neo
+Mapping.strings::MAPPING_DELETE	Xóa
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Chọn cách dùng ảnh trong Ánh xạ.
+Mapping.strings::MAPPING_SHAPE_TEXT	Văn bản
+Mapping.strings::Use Template Image	Dùng ảnh mẫu
+Mapping.strings::MAPPING_ROUND_CORNER	Bo góc
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Đa giác không thể dùng để biến dạng ảnh đầu vào. Chạm Phát rồi chuyển sang chế độ mặt nạ để hiển thị.
+Mapping.strings::MAPPING_CORNER_RADIUS	Bán kính góc
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Không có dữ liệu ảnh dùng được.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Lật dọc
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Xóa điểm neo
+Mapping.strings::A camera is required to capture a mapping background.	Cần có camera để chụp nền ánh xạ.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Dùng ảnh mẫu
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Tùy chọn
+Mapping.strings::A camera is required for April Tag Tracking.	Cần có camera để theo dõi AprilTag.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Chiếu bốn AprilTag để tự động chụp và căn chỉnh nền.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Bạn chỉ có thể dùng một nền ánh xạ. Thêm nền mới sẽ thay thế nền hiện tại.
+Mapping.strings::MAPPING_CUBE_ROLL	Độ nghiêng
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Màu tương phản
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Đã tải ảnh. Đang nhận diện hình chữ nhật…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Độ nhạy
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Nhập văn bản
+Mapping.strings::MAPPING_SHAPE_POLYGON	Đa giác
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Chụp ảnh và tự động nhận diện các hình
+Mapping.strings::MAPPING_REMOVE_WELD	Tách các góc
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Thêm nền ánh xạ
+Mapping.strings::MAPPING_OK	OK
+Mapping.strings::Camera access needed	Cần quyền truy cập camera
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Hãy sao chép ảnh vào bảng nhớ tạm rồi thử lại.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Thủ công
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Chi tiết hình
+Mapping.strings::MAPPING_TUT_1_BODY	Ánh xạ biến vật thể thật thành màn hình. Các hình bạn vẽ ở đây sẽ thành ánh sáng từ máy chiếu.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Cỡ tối thiểu
+Mapping.strings::MAPPING_ROTATE_180	Xoay 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Chọn cách chụp bề mặt chiếu.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Cài đặt ánh xạ
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Chỉ có thể dùng đa giác trong chế độ mặt nạ
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Mặt nạ chữ nhật
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Đã đặt xong
+Onboarding.strings::CONNECTION_PLACE_TITLE	Đặt máy chiếu
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Chỉ mất 1–2 phút
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Kết nối cả hai vào cùng một Wi-Fi
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Chưa, tôi cần máy chiếu
+Onboarding.strings::CONNECTION_LINK_MANUAL	Kết nối thủ công
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Thiết lập sở thích của bạn
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Tạo hiệu ứng hình ảnh ấn tượng để không gian trở nên sống động.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Đã cắm
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Tạo bản mapping thử nghiệm đầu tiên
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Chưa có máy chiếu? Không sao.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Chọn thiết bị trong danh sách AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Đã kết nối máy chiếu
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Thiết lập dễ nhất
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Kết nối máy chiếu của bạn
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Mục tiêu
+Onboarding.strings::WELCOME_TITLE	Chào mừng đến với\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Thử trên màn hình này
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link hoặc AirPlay, lý tưởng để thử nghiệm.
+Onboarding.strings::CONNECTION_DONE_BODY	Máy chiếu đã sẵn sàng. Hãy mapping vật thể đầu tiên của bạn.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Trơn
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Giảm đèn để có màu đẹp nhất
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Cắm đầu HDMI vào máy chiếu
+Onboarding.strings::CONNECTION_HELP_CABLE	Cắm chặt cáp ở cả hai đầu
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Trình chiếu mapping trong túi bạn
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Dùng AirPlay thay thế
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Tùy chỉnh thiết lập mapping của bạn
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Chạm vào %@ để thêm hình.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Cách hoạt động
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Tất cả đã sẵn sàng!
+Onboarding.strings::CONNECTION_HELP_LENS	Mở nắp ống kính và đánh thức máy chiếu khỏi chế độ chờ
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Mở Lazy Lighting Link trên máy chiếu
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Dùng được với mọi máy chiếu
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Bật máy chiếu và chọn HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Đang tìm mèo
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Chưa cần máy chiếu
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Bật Apple TV hoặc máy chiếu AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Hãy thử các cách sau rồi kiểm tra lại.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Đã mở
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Đã cùng Wi-Fi
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Kéo góc bị lệch về đúng chỗ.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Bắt đầu sáng tạo ngay, thêm máy chiếu sau
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Bản mapping đầu tiên của bạn đã sẵn sàng
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Kết nối bằng cáp %@ sang HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Xem thiết bị chúng tôi đề xuất để có một hệ thống trình chiếu mapping hoàn chỉnh.
+Onboarding.strings::ONBOARDING_TAGLINE	Trình chiếu mapping trong túi bạn.
+Onboarding.strings::CONNECTION_POWER_BODY	Nhấn nút nguồn và mở nắp ống kính nếu có.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Thiết kế bản mapping đầu tiên của bạn
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Tạo màn trình diễn đầu tiên chỉ trong vài phút
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Bản mapping đầu tiên của tôi
+Onboarding.strings::CONNECTION_CONNECTING	Đang kết nối…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Mapping lên mọi thứ, chỉ với chiếc điện thoại của bạn.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Kết nối máy chiếu để trình chiếu bản mapping của bạn
+Onboarding.strings::CONNECTION_SKIP_SETUP	Bỏ qua thiết lập máy chiếu
+Onboarding.strings::CONNECTION_HELP_POWER	Đảm bảo máy chiếu đã bật
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Gạch ốp
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Xem máy chiếu và\nphụ kiện đề xuất
+Onboarding.strings::CONNECTION_METHOD_TITLE	Chọn cách kết nối
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Bắt đầu không cần máy chiếu
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link biến máy chiếu thành màn hình không dây và có thể tự phát video hoàn chỉnh. Hãy tải từ kho ứng dụng của máy chiếu.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Xem nó bừng sáng
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Tuyệt! Cùng phát bản mapping mới của bạn nào.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Chạm vào hình ảnh được làm nổi bật để thắp sáng nó.
+Onboarding.strings::WELCOME_SUBTITLE	Trình chiếu mapping thật đơn giản
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Kết nối cổng Lightning của %@ với cổng HDMI trên máy chiếu.
+Onboarding.strings::CONNECTION_METHOD_BODY	Kết nối máy chiếu với thiết bị này để tạo bản mapping đầu tiên.
+Onboarding.strings::CONNECTION_DONE_TITLE	Đã sẵn sàng!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Kết nối cổng USB của %@ với cổng HDMI trên máy chiếu.
+Onboarding.strings::CONNECTION_PLACE_BODY	Đặt máy lên bàn hoặc chân máy và hướng vào thứ bạn muốn chiếu sáng.
+Onboarding.strings::WELCOME_START_BUTTON	Bắt đầu
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Đang chuẩn bị dự án của bạn
+Onboarding.strings::CONNECTION_CHECK_NO	Không, tôi không thấy
+Onboarding.strings::CONNECTION_TV_TITLE	Chưa có máy chiếu? Không sao.
+Onboarding.strings::ONBOARDING_PICK_BODY	Chọn một mẫu để bắt đầu
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Chúng tôi chưa tìm thấy máy chiếu của bạn
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Đã hoàn tất mapping!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	Mở Live Cast trong ứng dụng
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Chuyển sang kết nối không dây
+Onboarding.strings::CONNECTION_CHECK_BODY	Máy chiếu giờ sẽ hiển thị lưới trắng với logo Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	Nếu đã có máy chiếu, chúng tôi sẽ giúp bạn kết nối trong ít phút. Nếu chưa có, bạn vẫn có thể bắt đầu sáng tạo ngay.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Cắm cáp vào %@ của bạn
+Onboarding.strings::CONNECTION_HELP_PORT	Thử cổng HDMI hoặc cáp khác
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Đang lưu bản mapping
+Onboarding.strings::CONNECTION_HELP_RETRY	Kiểm tra lại
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Khi tiếp tục, bạn đồng ý với %1$@ và %2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Đúng vậy, kể cả chiếc đang nằm trong góc tủ.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Chọn phong cách
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Nếu bộ chuyển đổi có cổng sạc, hãy cắm nguồn cho nó
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Không độ trễ
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Lần đầu? Mở hướng dẫn thiết lập
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	%@ và máy chiếu cần ở cùng một mạng.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Hướng vào vật thể, gần chính giữa
+Onboarding.strings::CONNECTION_CABLE	Kết nối bằng cáp
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Dùng cáp hoặc không dây
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Cần cáp?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Chuyển đầu vào máy chiếu sang HDMI nếu không tự kết nối.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Bật Apple TV hoặc máy chiếu AirPlay, rồi chọn nó trong danh sách.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Đang tải hình ảnh của bạn
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Rút cáp ra rồi cắm lại
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Cùng đưa hình lên tường nhé
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Cách khoảng 1–3 m
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	Bạn có thể thay đổi sau.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Đang chờ máy chiếu…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Chạm vào + để chọn hình ảnh.
+Onboarding.strings::CONNECTION_POWER_TITLE	Bật máy chiếu
+Onboarding.strings::CONNECTION_HDMI_TITLE	Chọn HDMI trên máy chiếu
+Onboarding.strings::CONNECTION_HELP_INPUT	Chuyển đầu vào (nguồn) của máy chiếu sang HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Đang tìm máy chiếu của bạn…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Hộp
+Onboarding.strings::CONNECTION_CHECK_TITLE	Bạn có thấy hình này trên tường không?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Tinh chỉnh mapping
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Thiết bị của bạn đã kết nối, nên thường là do cài đặt của máy chiếu.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Bắt đầu mapping
+Onboarding.strings::CONNECTION_TV_BODY	Phát hình ảnh ngay trên màn hình của bạn và kết nối máy chiếu khi bạn có.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Đang áp dụng phong cách
+Onboarding.strings::WELCOME_TITLE_ALT	Chào mừng đến với\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Chỉ còn một bước nữa là đến bản mapping đầu tiên
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Xem hướng dẫn kết nối
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Dùng với mọi máy chiếu
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Đã bật
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Kết nối máy chiếu của tôi
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Tạo bản mapping đầu tiên
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Chọn một mẫu
+Onboarding.strings::CONNECTION_CHECK_YES	Có, tôi thấy
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Bắt đầu tạo hiệu ứng hình ảnh ngay và kết nối máy chiếu sau.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Máy chiếu sẽ hiện bên dưới. Chạm vào để kết nối.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Mọi thứ đã khớp hoàn hảo.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Tạo dự án đầu tiên của bạn
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Xem cáp tương thích
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Tải từ kho ứng dụng của máy chiếu nếu chưa cài đặt.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Mapping lên mọi thứ, chỉ với chiếc iPad của bạn.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Tôi chưa có máy chiếu
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Xoáy
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Lấp lánh
+Parameters.strings::PARAMETERS_BLOOM	Lóa sáng
+Parameters.strings::PARAMETERS_CHARGE	Điện tích
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Trôi
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Lóa sáng theo độ sâu
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Số lớp
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Độ nghiêng mặt giác
+Parameters.strings::PARAMETERS_SHATTER	Vỡ vụn
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Độ dài bóng
+Parameters.strings::PARAMETERS_VEL_FLOW	Dòng vận tốc
+Parameters.strings::PARAMETERS_GROUP_TIME	Thời gian
+Parameters.strings::PARAMETERS_TRAILS	Vệt
+Parameters.strings::PARAMETERS_TILE_SIZE	Cỡ ô lát
+Parameters.strings::PARAMETERS_SMOKE	Khói
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Độ rộng sợi
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Sắc mảnh
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Tương phản cạnh
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Lửa cuộn
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Độ ấm đèn
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Nền trong suốt
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Độ phân tán màu
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Số sợi
+Parameters.strings::PARAMETERS_NODE_COUNT	Số nút
+Parameters.strings::PARAMETERS_ROTATE_X	Xoay X
+Parameters.strings::PARAMETERS_SLICES	Phân mảnh
+Parameters.strings::PARAMETERS_GROUP_RING	Vòng
+Parameters.strings::PARAMETERS_GROUP_FX	Hiệu ứng
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Tốc độ bảng màu
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Tia lửa bút
+Parameters.strings::PARAMETERS_BRIGHTNESS	Độ sáng
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Viền phát sáng
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Độ mượt
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Tán sắc
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Rung nét
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Chấm thở
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Mật độ ký tự
+Parameters.strings::PARAMETERS_CHAOS	Hỗn loạn
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Tốc độ
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Xé rách
+Parameters.strings::PARAMETERS_SPREAD	Độ tỏa
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Độ rộng tia sét
+Parameters.strings::PARAMETERS_VALUE	Giá trị
+Parameters.strings::PARAMETERS_BORDER_COLOR	Màu viền
+Parameters.strings::PARAMETERS_SWIRL	Xoáy
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Độ ấm kim loại
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Tốc độ đường hầm
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Độ sâu vết búa
+Parameters.strings::PARAMETERS_FLICKER	Nhấp nháy
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Độ mượt khối giọt
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Vật lý
+Parameters.strings::PARAMETERS_POST_FX	Hiệu ứng hậu kỳ
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Mực truyện tranh
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Thị sai độ sâu
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Trôi mảnh
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Tỷ lệ mạch
+Parameters.strings::PARAMETERS_TILES	Ô lát
+Parameters.strings::PARAMETERS_VIEW_Y	Góc nhìn Y
+Parameters.strings::PARAMETERS_BOUNCE	Nảy
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Tách màu
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Độ cao ánh sáng
+Parameters.strings::PARAMETERS_NODES	Nút
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Xáo trộn vùng
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Tần số bảng màu
+Parameters.strings::PARAMETERS_PHASE_B	Pha lam
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Độ rộng ánh sáng
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Dao động khối giọt
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Số chu kỳ màu
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Ánh vệt chảy
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Số tiếng vọng
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Lớp gạch
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Góc ánh sáng
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Khoảng cách tiếng vọng
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Kích thước mảnh
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Quầng sáng
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Họa tiết
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Số lớp
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Đổi điểm ảnh
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Dư sáng
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Chiều rộng lỗ
+Parameters.strings::PARAMETERS_GROUP_BOX	Hộp
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Màu lửa
+Parameters.strings::PARAMETERS_POS_Y	Vị trí Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Độ rộng quét
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Lượng mưa
+Parameters.strings::PARAMETERS_DETAIL	Chi tiết
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Dịch sắc độ
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Độ nét màn sáng
+Parameters.strings::PARAMETERS_OBLIQUE	Độ nghiêng
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Chuyển động bậc
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	Tách RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Thứ tự nét
+Parameters.strings::PARAMETERS_ROTATE	Xoay
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Độ sâu phù điêu
+Parameters.strings::PARAMETERS_WARMTH	Độ ấm
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Ghép mảnh
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Số tia sét
+Parameters.strings::PARAMETERS_COLOR	Màu
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Độ bóng giọt
+Parameters.strings::PARAMETERS_SMOOTHNESS	Độ mượt
+Parameters.strings::PARAMETERS_VIGNETTE	Tối góc
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Pha trộn ống
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Kích thước điểm
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Quét ánh lóe
+Parameters.strings::PARAMETERS_DRAW_HUE	Sắc độ nét vẽ
+Parameters.strings::PARAMETERS_WALL_HUE	Sắc độ vách
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Lực hút đường nét
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Lang thang
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Ánh sáng 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Tốc độ thu phóng
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Tốc độ nhấp nháy
+Parameters.strings::PARAMETERS_FLOW_SPEED	Tốc độ dòng
+Parameters.strings::PARAMETERS_GROUP_COLOR	Màu
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Độ rộng xung
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Ánh sáng đỏ
+Parameters.strings::PARAMETERS_PHASE	Pha
+Parameters.strings::PARAMETERS_REPETITIONS	Số lần lặp
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Sắc sao
+Parameters.strings::PARAMETERS_BREATHE	Nhịp thở
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Lệch màu in
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Phản ứng độ dốc
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Va chạm
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Nối tiếp
+Parameters.strings::PARAMETERS_HUE_SHIFT	Dịch sắc độ
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Giãn theo độ sâu
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Độ rộng đường quét
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Khoảng cách vòng
+Parameters.strings::PARAMETERS_DYE_FLOW	Dòng thuốc nhuộm
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Độ rộng nét
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Ánh ron
+Parameters.strings::PARAMETERS_MODE	Chế độ
+Parameters.strings::PARAMETERS_RING_WIDTH	Độ rộng vòng
+Parameters.strings::PARAMETERS_DEPTH	Độ sâu
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Độ dài nét
+Parameters.strings::PARAMETERS_GROUP_OPENING	Lỗ mở
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Tương phản gạch
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Cỡ cọ
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Ánh sáng tâm
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Bán kính khối giọt
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Độ rộng laser
+Parameters.strings::PARAMETERS_DEPTH_CURL	Cuộn xoắn
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Vệt quét
+Parameters.strings::PARAMETERS_ERUPTION	Phun trào
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Tần số màu
+Parameters.strings::PARAMETERS_VEL_TRAILS	Vệt vận tốc
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Độ đục
+Parameters.strings::PARAMETERS_SQUARE	Vuông
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Ánh lóe
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Độ bão hòa nhấn
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Độ rộng bút
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Biến dạng kết cấu
+Parameters.strings::PARAMETERS_ACCENT_HUE	Sắc độ nhấn
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Tầm sóng
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Số xoắn ốc
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Lượng màu
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Ánh bóng
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Đường nền
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Sọc / Tối góc
+Parameters.strings::PARAMETERS_EXPONENT	Số mũ
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Tốc độ rung
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Tốc độ chu kỳ màu
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Tỷ lệ phản chiếu
+Parameters.strings::PARAMETERS_RINGS	Các vòng
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Lóa sáng
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Suy giảm
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Alpha lớp
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Kích thước giọt
+Parameters.strings::PARAMETERS_NODE_ORBIT	Quỹ đạo nút
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Sức nóng
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Tăng vùng sáng
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Ánh sáng nước
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Độ rộng viền chì
+Parameters.strings::PARAMETERS_CORE_BIAS	Thiên về tâm
+Parameters.strings::PARAMETERS_L2_INTENSITY	Cường độ L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Trắng ngọc trai
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Chiều cao lỗ
+Parameters.strings::PARAMETERS_SEQUENCE	Chuỗi
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Tỷ lệ tế bào
+Parameters.strings::PARAMETERS_PALETTE	Bảng màu
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Số bậc màu
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Điện tích độ sâu
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Độ bão hòa
+Parameters.strings::PARAMETERS_KALEIDO	Kính vạn hoa
+Parameters.strings::PARAMETERS_SPEED	Tốc độ
+Parameters.strings::PARAMETERS_CURVE	Đường cong
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Tăng cường hình
+Parameters.strings::PARAMETERS_NODE_SIZE	Cỡ nút
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Vệt phát sáng
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Tương phản
+Parameters.strings::PARAMETERS_GRAVITY	Trọng lực
+Parameters.strings::PARAMETERS_HORIZONTAL	Ngang
+Parameters.strings::PARAMETERS_ITERATIONS	Số lần lặp
+Parameters.strings::PARAMETERS_LINE_WIDTH	Độ rộng nét
+Parameters.strings::PARAMETERS_BREAKUP	Phân rã
+Parameters.strings::PARAMETERS_COLOR_BOOST	Tăng màu
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Số dải lụa
+Parameters.strings::PARAMETERS_INTENSITY	Cường độ
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Tốc độ chu kỳ
+Parameters.strings::PARAMETERS_RAINBOW	Cầu vồng
+Parameters.strings::PARAMETERS_PULSE	Nhịp
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Hình dạng
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Cấu trúc
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Ánh sáng vải
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Độ dày vách
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Gió lay
+Parameters.strings::PARAMETERS_BANDS	Dải
+Parameters.strings::PARAMETERS_WIDTH	Chiều rộng
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Rung tay
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Dòng chảy
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Hướng quét
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Số màn sáng
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Rè rè
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Sắc laser
+Parameters.strings::PARAMETERS_ROTATE_Y	Xoay Y
+Parameters.strings::PARAMETERS_PETALS	Cánh hoa
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Độ trải cầu vồng
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Sắc độ A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Độ sáng nền
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Nhiệt
+Parameters.strings::PARAMETERS_PAN_BASE	Dịch chuyển gốc
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Mức biến dạng
+Parameters.strings::PARAMETERS_WAVE_SPEED	Tốc độ sóng
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Đường quét
+Parameters.strings::PARAMETERS_OVERSCAN	Quét tràn
+Parameters.strings::PARAMETERS_WARP_SCALE	Tỷ lệ biến dạng
+Parameters.strings::PARAMETERS_FOV	Góc nhìn
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Đường cong độ sâu
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Ống sáng
+Parameters.strings::PARAMETERS_INK_TRAILS	Vệt mực
+Parameters.strings::PARAMETERS_ROUGHNESS	Độ nhám
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Độ sắc đỉnh sóng
+Parameters.strings::PARAMETERS_Z_SPEED	Tốc độ Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Độ rộng chùm sáng
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Độ mềm khói
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Xanh lục / Tím
+Parameters.strings::PARAMETERS_SCALE	Tỷ lệ
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Chu kỳ màu
+Parameters.strings::PARAMETERS_GAMMA	Gamma
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Độ mượt vạn hoa
+Parameters.strings::PARAMETERS_GROUP_BORDER	Viền
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Kích thước bầy
+Parameters.strings::PARAMETERS_GROUP_DRAW	Vẽ
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Ánh sáng lam
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Chạm
+Parameters.strings::PARAMETERS_REPEAT	Lặp lại
+Parameters.strings::PARAMETERS_ROTATE_BASE	Góc xoay gốc
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Độ sâu nếp gấp
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Ánh sáng
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Ánh sáng lớp vỏ
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Biến dạng độ sâu
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Chất liệu
+Parameters.strings::PARAMETERS_LIGHT_MODE	Chế độ sáng
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Ánh than hồng
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Tốc độ trượt
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Độ hạt
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Biến đổi
+Parameters.strings::PARAMETERS_RADIUS	Bán kính
+Parameters.strings::PARAMETERS_TWIST	Vặn xoắn
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Số cột
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Vặn xoắn
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Bùng tia lửa
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Hợp xướng
+Parameters.strings::PARAMETERS_WIGGLE	Rung
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Khoảng cách gạch
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Độ rộng vòng
+Parameters.strings::PARAMETERS_HUE_SPEED	Tốc độ sắc độ
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Khúc xạ
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Độ bám viền
+Parameters.strings::PARAMETERS_FILL_OPACITY	Độ đục màu tô
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Độ bóng vecni
+Parameters.strings::PARAMETERS_AMPLITUDE	Biên độ
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Độ lệch xé
+Parameters.strings::PARAMETERS_THICKNESS	Độ dày
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Nguồn bảng màu
+Parameters.strings::PARAMETERS_EMBERS	Than hồng
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Thở
+Parameters.strings::PARAMETERS_GROUP_LOOK	Diện mạo
+Parameters.strings::PARAMETERS_COLOR_FLOW	Dòng màu
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Tương phản vệt
+Parameters.strings::PARAMETERS_VIEW_X	Góc nhìn X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Nhánh rẽ
+Parameters.strings::PARAMETERS_BACKGROUND	Nền
+Parameters.strings::PARAMETERS_ALPHA	Alpha
+Parameters.strings::PARAMETERS_PIE_FILL	Tô hình quạt
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Dòng kết cấu
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Khoảng cách chấm
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Độ đậm mực
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Tương phản kết cấu
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Độ cao nguồn sáng
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Dải tông
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Màu mực
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Va chạm hình
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Độ nổi bề mặt
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Tần số rung
+Parameters.strings::PARAMETERS_GROUP_POST	Hậu kỳ
+Parameters.strings::PARAMETERS_FADE	Mờ dần
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Ánh sáng lục
+Parameters.strings::PARAMETERS_MELT	Tan chảy
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Tầm nối
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Độ mượt nếp gấp
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Số nếp gấp
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Độ mạnh thấu kính
+Parameters.strings::PARAMETERS_LIGHT	Ánh sáng
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Thiên lệch hình
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Phạm vi sét
+Parameters.strings::PARAMETERS_SHARPNESS	Độ nét
+Parameters.strings::PARAMETERS_CORONA	Quầng sáng
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Uốn theo độ sâu
+Parameters.strings::PARAMETERS_BRANCHES	Nhánh
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Góc xoay gốc Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Tỷ lệ tinh vân
+Parameters.strings::PARAMETERS_STRIPES_VIG	Sọc/Tối góc
+Parameters.strings::PARAMETERS_DEPTH_HUE	Sắc độ
+Parameters.strings::PARAMETERS_FLOW	Dòng chảy
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Lượng sắc độ
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Ánh phản chiếu
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Áp dụng cho mọi video
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Lung linh
+Parameters.strings::PARAMETERS_MOTION	Chuyển động
+Parameters.strings::PARAMETERS_SIZE	Kích thước
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Độ rộng dải lụa
+Parameters.strings::PARAMETERS_LAYERS	Lớp
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Số lần lặp áp suất
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Tăng tỷ lệ
+Parameters.strings::PARAMETERS_LIQUIFY	Hóa lỏng
+Parameters.strings::PARAMETERS_WARP_SPEED	Tốc độ biến dạng
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Tông mực
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Tỷ lệ kết cấu
+Parameters.strings::PARAMETERS_GROUP_MOTION	Chuyển động
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Độ tỏa nhánh
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Chi tiết màu
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Tần suất nhiễu
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Độ sáng
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Suy giảm tiếng vọng
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Độ đục nền
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Ánh sao
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Độ truyền sáng
+Parameters.strings::PARAMETERS_GROUP_GLOW	Phát sáng
+Parameters.strings::PARAMETERS_WARP_AMT	Mức biến dạng
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Số tia chạy
+Parameters.strings::PARAMETERS_ROT_X_BASE	Góc xoay gốc X
+Parameters.strings::PARAMETERS_STYLE	Kiểu
+Parameters.strings::PARAMETERS_PALETTE_VAL	Giá trị bảng màu
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Chiều cao lửa
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Tầm lan
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Lượng phủ màu
+Parameters.strings::PARAMETERS_FOCAL	Tiêu cự
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Alpha mềm
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Màu đỉnh sóng
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Bán kính tế bào
+Parameters.strings::PARAMETERS_SPIN	Quay
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Lấp lánh
+Parameters.strings::PARAMETERS_CURL	Cuộn xoắn
+Parameters.strings::PARAMETERS_ORBIT	Quỹ đạo
+Parameters.strings::PARAMETERS_COVERAGE	Độ phủ
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Theo nét cọ
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Chi tiết nét
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Tỷ lệ phân dạng
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Khoảng cách lớp
+Parameters.strings::PARAMETERS_SPARK	Tia lửa
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Số đường viền
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Giữ
+Parameters.strings::PARAMETERS_HUE	Sắc độ
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Phát sáng
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Chớp trời
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Sắc tia chạy
+Parameters.strings::PARAMETERS_FALLOFF	Suy giảm
+Parameters.strings::PARAMETERS_GROUP_NOISE	Nhiễu
+Parameters.strings::PARAMETERS_BORDER	Viền
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Số hàng
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Phản ứng độ sâu
+Parameters.strings::PARAMETERS_TORUS_TUBE	Ống xuyến
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Ánh đom đóm
+Parameters.strings::PARAMETERS_VIEW_Z	Góc nhìn Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Chế độ Perlin
+Parameters.strings::PARAMETERS_SHAPE	Hình dạng
+Parameters.strings::PARAMETERS_TURBULENCE	Nhiễu loạn
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Góc quét
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Rạn vỡ
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Độ sâu sóng
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Độ tỏa khối giọt
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Tương phản pop
+Parameters.strings::PARAMETERS_OPEN	Mở
+Parameters.strings::PARAMETERS_WAVE	Sóng
+Parameters.strings::PARAMETERS_CLEAR	Xóa
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Đường hầm
+Parameters.strings::PARAMETERS_ROUNDNESS	Độ tròn
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Chu kỳ màu
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Tần suất sét đánh
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Tốc độ xoay
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Xoay lưới
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Cường độ sóng
+Parameters.strings::PARAMETERS_GLOW	Phát sáng
+Parameters.strings::PARAMETERS_INK	Mực
+Parameters.strings::PARAMETERS_GROUP_BLOB	Khối giọt
+Parameters.strings::PARAMETERS_PALETTE_SAT	Bão hòa bảng màu
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Bóng đổ
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Độ rộng ron
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Số vòng
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Khúc xạ nước
+Parameters.strings::PARAMETERS_PHASE_R	Pha đỏ
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Xoay
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Tỷ lệ lăng kính
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Xoay kết cấu
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Tập trung viền
+Parameters.strings::PARAMETERS_WOBBLE	Lắc lư
+Parameters.strings::PARAMETERS_LINES	Đường nét
+Parameters.strings::PARAMETERS_COMPLEXITY	Độ phức tạp
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Độ dài vệt
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Tỷ lệ vết búa
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Cường độ sáng
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Lệch nếp gấp
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Chiếu sáng
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Nhiệt độ
+Parameters.strings::PARAMETERS_ECHO	Ảnh lặp
+Parameters.strings::PARAMETERS_INK_BRIGHT	Độ sáng mực
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Mật độ đường
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Ánh sáng 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Độ sáng màu
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Tỷ lệ ô kính
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Bán kính xuyến
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Óng ánh
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Pha màu
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Khúc xạ độ sâu
+Parameters.strings::PARAMETERS_DARKNESS	Độ tối
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Khoảng cách lưới
+Parameters.strings::PARAMETERS_RATE	Tốc độ
+Parameters.strings::PARAMETERS_BEND	Uốn
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Di chuyển màu
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Lưu lại
+Parameters.strings::PARAMETERS_FOLD	Gấp
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Nhấp nháy
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Độ sáng tinh vân
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Chất lỏng
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Kết cấu
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Tỷ lệ khói
+Parameters.strings::PARAMETERS_TINT	Nhuộm màu
+Parameters.strings::PARAMETERS_FILL_COLOR	Màu tô
+Parameters.strings::PARAMETERS_EVOLVE	Biến chuyển
+Parameters.strings::PARAMETERS_COLOR_SPEED	Tốc độ màu
+Parameters.strings::PARAMETERS_L1_INTENSITY	Cường độ L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Dịch màu
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Số đường quét
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Độ răng cưa
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Độ dài vệt sáng
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Lượng tô
+Parameters.strings::PARAMETERS_ROTATION	Xoay
+Parameters.strings::PARAMETERS_ZOOM	Thu phóng
+Parameters.strings::PARAMETERS_BACK_Z	Vách sau Z
+Parameters.strings::PARAMETERS_DROP	Rơi
+Parameters.strings::PARAMETERS_DARK_MODE	Chế độ tối
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Dao động sắc
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Kích thước sao
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Độ dày ống
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Tăng màu
+Parameters.strings::PARAMETERS_POS_X	Vị trí X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Cỡ khối giọt
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Tô dải
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Góc chảy
+Parameters.strings::PARAMETERS_BLOB_COUNT	Số khối giọt
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Xung đường nối
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Độ xuyên sáng
+Parameters.strings::PARAMETERS_FREQUENCY	Tần số
+Parameters.strings::PARAMETERS_MORPH	Chuyển hình
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Phân dạng
+Parameters.strings::PARAMETERS_SHINE	Độ bóng
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Lóe đầu
+Parameters.strings::PARAMETERS_AMOEBAS	Amip
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Điểm tan chảy
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Nhiên liệu
+Parameters.strings::PARAMETERS_VERTICAL	Dọc
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Tỷ lệ mặt giác
+Parameters.strings::PARAMETERS_SATURATION	Độ bão hòa
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Phạm vi độ sâu
+Parameters.strings::PARAMETERS_GROUP_FILL	Tô màu
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Hỗn loạn cột
+Parameters.strings::PARAMETERS_FORCE	Lực
+Parameters.strings::PARAMETERS_CELL_SIZE	Cỡ ô
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Tỷ lệ nước
+Parameters.strings::PARAMETERS_GROUP_FLARE	Lóe sáng
+Parameters.strings::PARAMETERS_MOVE	Di chuyển
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Màu khí
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Độ dài vệt chảy
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Xoay
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Kích thước khối
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Gợn sóng
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Sóng giao thoa
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Mật độ điểm
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Số dòng chảy
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Hình học
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Tốc độ nhịp thở
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Góc quỹ đạo
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Số lượng sao
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Điều khiển
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Tín hiệu
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Sắc đom đóm
+Parameters.strings::PARAMETERS_ANIM_SPEED	Tốc độ chuyển động
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Viền phát sáng
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Sắc phủ màu
+Parameters.strings::PARAMETERS_GROUP_VIEW	Góc nhìn
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Nhiễu loạn
+Parameters.strings::PARAMETERS_DRIFT	Trôi
+Parameters.strings::PARAMETERS_PHASE_G	Pha lục
+Parameters.strings::PARAMETERS_WANDER	Lang thang
+Parameters.strings::PARAMETERS_STRANDS	Sợi
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Cạnh phát sáng
+Parameters.strings::PARAMETERS_WARP	Biến dạng
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Độ sáng đầu ra
+Parameters.strings::PARAMETERS_OPACITY	Độ đục
+Parameters.strings::PARAMETERS_RIPPLE	Gợn sóng
+Parameters.strings::PARAMETERS_AMBIENT	Ánh sáng nền
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Bố cục
+Parameters.strings::PARAMETERS_DOT_RADIUS	Bán kính điểm
+Parameters.strings::PARAMETERS_SPACING	Khoảng cách
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Số điểm ảnh
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Tốc độ ngược chiều
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Đầu ra
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plasma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Sắc tia sét
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Kính mờ hơi
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Độ rực
+Parameters.strings::PARAMETERS_OCTAVES	Quãng tám
+Parameters.strings::PARAMETERS_CONTRAST	Tương phản
+Parameters.strings::PARAMETERS_DENSITY	Mật độ
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Mật độ sao
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Lấy màu
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Đuôi sao chổi
+Parameters.strings::PARAMETERS_VARIATION	Biến thiên
+Parameters.strings::PARAMETERS_SCROLL	Cuộn
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Đường đi
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Độ rộng mạch
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Độ bóng
+Parameters.strings::PARAMETERS_GROUP_RINGS	Các vòng
+Parameters.strings::PARAMETERS_TIME_SPEED	Tốc độ thời gian
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Độ rộng dải lụa
+Parameters.strings::PARAMETERS_GROUP_WARP	Biến dạng
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Sắc độ B
+Parameters.strings::PARAMETERS_BAND_PUSH	Đẩy dải
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Độ đục viền
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Đường chính
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Bạn muốn ghi đè hay lưu bản sao mới?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Hòa cảnh này sang cảnh tiếp theo
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Không tìm thấy camera. Kết nối camera rồi chạm Làm mới.
+Play.strings::PLAY_ALL	Tất cả
+Play.strings::TV_AIRPLAY_PICKER_HELP	Chọn máy chiếu, TV hoặc Apple TV để kết nối tự động. Không thấy thiết bị? Dùng Phản chiếu màn hình trong Trung tâm điều khiển.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Mở Trung tâm điều khiển
+Play.strings::TV_UPLOAD_MISSING_FILE	Thiếu tệp ghi hình.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Lực bơm
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Đang tải từ iCloud nếu cần. Giữ màn hình này mở hoặc chạm Hủy.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Tốc độ bit thấp hơn và nhiều dung lượng gửi dự phòng hơn giúp phát ổn định.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Hình ảnh nền được tạo mặt nạ theo hình dạng: một hình ảnh liền mạch xuyên suốt tất cả.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Độ mờ khung hình lân cận
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Kết nối
+Play.strings::SKETCH_ERASER	Tẩy
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Không thể kết nối với TV. Đảm bảo cả hai thiết bị dùng cùng mạng Wi-Fi và ứng dụng TV đang mở.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Kéo các góc ảnh đến khi khung trắng 16:9 khớp với hình chiếu. Chụm hoặc tách hai ngón tay để thu phóng và di chuyển ảnh để căn chỉnh chính xác hơn.
+Play.strings::TV_WIRELESS_CAST_TITLE	Kết nối không dây
+Play.strings::TV_LAZY_LINK_TITLE	Kết nối bằng Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — đang chờ tín hiệu…
+Play.strings::TV_PAIR_REJECTED_FORMAT	TV từ chối xác thực (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d k
+Play.strings::PLAY_DRAW_EFFECTS	Hiệu ứng vẽ
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Chọn hiệu ứng áp dụng trước và sau khi cắt đầu vào.
+Play.strings::SKETCH_DRAW_IN	Vẽ trong
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Sắc độ nét vẽ
+Play.strings::FX_NAME_ZOOM	Thu phóng
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Chẵn-lẻ
+Play.strings::PLAY_SHADERS	Shader
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Cập nhật: %@
+Play.strings::PLAY_BANK_HEADING	NHÓM
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Thêm hiệu ứng đầu tiên
+Play.strings::SHADER_PARAM_SPEED	Tốc độ
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Nhận trên mọi kênh MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Chọn thiết bị từ danh sách
+Play.strings::TV_NO_PROJECTORS_FOUND	Không tìm thấy máy chiếu
+Play.strings::PARAM_INFO_SET_BPM	Đặt BPM
+Play.strings::PLAY_SAVE_CANCEL	Hủy
+Play.strings::PLAY_FX_PRE_CROP	Trước khi cắt
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Hiệu ứng chồng lên hình ảnh của bạn.\nThử Kính vạn hoa hoặc Lát ô.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	Hãy cho phép Lazy Lighting truy cập mạng cục bộ trong Cài đặt để tìm TV của bạn.
+Play.strings::PLAY_FULL_SCREEN	Toàn màn hình
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Khôi phục
+Play.strings::PLAY_RECORD_DURATION	Thời lượng
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Nếu muốn thiết lập máy chiếu sau, bạn có thể làm ở đây.
+Play.strings::PLAY_RECORD_TITLE	Ghi hình
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Hủy
+Play.strings::PLAY_DRAW	Vẽ
+Play.strings::PLAY_PREVIEW_EMPTY	Thêm hình ảnh để bắt đầu
+Play.strings::PLAY_VISIBILITY	Hiển thị
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Tải ứng dụng Lazy Lighting Link trên máy chiếu có Android TV hoặc Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Khôi phục cài đặt, phần cắt và hiệu ứng của hình ảnh về mặc định.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Hiện tên dự án bên cạnh biểu tượng cài đặt trên thanh trên cùng.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Gán MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Di chuyển nút điều khiển phần cứng để gán hoặc nhập số CC của nó.
+Play.strings::TV_CAST_WIFI_HINT	Đảm bảo Lazy Lighting Link và thiết bị của bạn dùng cùng mạng Wi-Fi.
+Play.strings::PARAM_AUDIO_VOLUME	Âm lượng
+Play.strings::PLAY_SAVE_SAVE_NEW	Lưu mới
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Đã kết nối với TV
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Đèn nền
+Play.strings::SKETCH_REGION_OUTSIDE	Ngoài hình dạng
+Play.strings::SHADER_PARAM_DIAGONAL	Đường chéo
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Không đọc được ảnh nguồn đã lưu.
+Play.strings::PARAM_MIDI_LEARN	Học
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Hình ảnh: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Quét tràn
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Đầu ra
+Play.strings::SHADER_PARAM_ENABLED	Đã bật
+Play.strings::PARAM_MIDI_MORE_INFO	Thông tin thêm
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Không chuyển được ảnh nguồn thành dữ liệu.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Thêm tham số
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Mở “Playback” trong ứng dụng Lazy Lighting Link và đảm bảo cả hai thiết bị dùng cùng mạng Wi-Fi.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Hiện viền hình trong chế độ cắt
+Play.strings::PLAY_VIDEO_APPLY_ALL	Áp dụng cho mọi video
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Nhập địa chỉ IP
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Chọn máy chiếu
+Play.strings::PLAY_RECORD_START	Bắt đầu
+Play.strings::PLAY_BALL_DROP_CIRCLE	Hình tròn
+Play.strings::PLAY_SAVE_OVERWRITE	Ghi đè
+Play.strings::TV_PLAYBACK_AVAILABLE	Sẵn sàng phát
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Giá trị thấp hơn giảm tải kết xuất và có thể ngăn tụt FPS.
+Play.strings::PARAM_INFO_VALUE_BODY	Thanh trượt đặt giá trị cơ sở của tham số. Khi gán nguồn điều biến, nguồn tự điều khiển tham số và thanh phạm vi đặt giá trị đầu, cuối. Kéo một tay nắm vượt qua tay nắm còn lại để đảo phản ứng. Phạm vi hẹp tạo chuyển động nhẹ, phạm vi rộng tạo chuyển động mạnh.
+Play.strings::SHADER_PARAM_CENTER_X	Tâm X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Cọ phun
+Play.strings::SKETCH_STROKE_SMOOTHING	Làm mượt nét
+Play.strings::PLAY_DRAG_TO_DRAW	Kéo để vẽ
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Độ rộng viền
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Kết nối máy chiếu hoặc màn hình ngoài để xem thống kê đầu ra trực tiếp.
+Play.strings::PLAY_MASK_NO_SHAPES	Thêm hình dạng ánh xạ để bắt đầu dùng Mặt nạ hoặc Vùng cắt.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Thêm hiệu ứng đầu tiên
+Play.strings::PLAY_SAVE_OK	OK
+Play.strings::SKETCH_BRUSH_SPRAY	Phun
+Play.strings::PARAM_PREVIEW_RESIZE	Đổi cỡ bản xem trước
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Kích thước
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Không khả dụng
+Play.strings::PLAY_EDIT_MAPPING	Sửa ánh xạ
+Play.strings::TV_MANUAL_ENTRY	Thủ công
+Play.strings::PLAY_LOAD	Tải
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Hiệu ứng
+Play.strings::TV_STOP_WIRELESS_CAST	Dừng truyền không dây
+Play.strings::SKETCH_UPDATED_JUST_NOW	Vừa xong
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Ở phần hình dạng mặt nạ chồng lên nhau, Chẵn-lẻ cắt bỏ phần giao, còn Kết hợp giữ phần đó được lấp đầy.
+Play.strings::SHADER_PARAM_AMOUNT	Cường độ
+Play.strings::PLAY_VISUAL_UNASSIGNED	Chưa gán cho hình dạng
+Play.strings::FX_NAME_FISHEYE	Mắt cá
+Play.strings::TV_COULD_NOT_CONNECT	Không thể kết nối
+Play.strings::PLAY_HIDE	Ẩn
+Play.strings::TV_CONNECT_MANUALLY	Kết nối thủ công
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Gửi đến TV
+Play.strings::PLAY_VIDEO_PAUSE	Tạm dừng
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Cường độ dư sáng
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Độ nhớt
+Play.strings::PLAY_RESET_VISUAL	Đặt lại hình ảnh
+Play.strings::TV_MANUAL_IP_MESSAGE	Nhập địa chỉ IP của TV hiển thị trong mục Kết nối thủ công.
+Play.strings::PLAY_UNHIDE_VISUAL	Hiện hình ảnh
+Play.strings::TV_AIRPLAY_BODY	Mở Trung tâm điều khiển, chạm vào Phản chiếu màn hình rồi chọn Apple TV hoặc màn hình AirPlay. Lazy Lighting tự động phát hiện màn hình và gửi hình chiếu tới đó.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Đã lưu khung hình hiện tại vào Ảnh.
+Play.strings::PLAY_PRESET_DELETE	Xóa thiết lập sẵn
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Ánh xạ đã lưu
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Thêm hình ảnh đầu tiên\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Máy chiếu này không hỗ trợ %@. Tần số quét phát hiện được: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Thử lại
+Play.strings::PLAY_SCENE_TRANSITION	Chuyển cảnh
+Play.strings::PLAY_VISUAL_COVERED	Bị hình ảnh khác che
+Play.strings::PLAY_PERFORMANCE_MODE	Hiệu năng
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Chạm để thêm hình ảnh đầu tiên
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay có thể gây trễ và giảm chất lượng. Hãy dùng HDMI khi có thể.
+Play.strings::PLAY_SCENE_COLOR	Màu cảnh
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Hiện góc nhìn biến dạng
+Play.strings::FX_NAME_KALEIDOSCOPE	Kính vạn hoa
+Play.strings::PLAY_SETTINGS_TITLE	Cài đặt phát
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Chỉ ẩn danh sách hình ảnh khi cuộn trong Điều chỉnh hoặc Hiệu ứng.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Di chuyển đầu phát ra xa mép clip hơn.
+Play.strings::SKETCH_CLOSE_TITLE	Đóng bản vẽ này?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Lưu
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Đang kết xuất %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Lùi một lớp
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Chúng tôi sẽ chiếu sáng trắng, mở camera, rồi bạn có thể căn các góc ảnh trước khi vẽ từng khung hình.
+Play.strings::SKETCH_DEVICE_PHOTO	Ảnh trên thiết bị
+Play.strings::FX_NAME_VINTAGE	Hoài cổ
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Nhập tệp âm thanh
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Cường độ phát sáng
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — chưa gán
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Cảnh %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Cho phép truy cập Ảnh trong Cài đặt để lưu video đã xuất.
+Play.strings::TV_HAVING_ISSUES	Không tìm thấy máy chiếu?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Gửi đến TV
+Play.strings::PARAM_INFO_FACE_TITLE	Theo dõi khuôn mặt
+Play.strings::PLAY_SCENES_INFO_BODY	Cảnh là bản chụp đầy đủ hình ảnh của bạn: mọi phép gán, hiệu ứng và cài đặt. Tạo một cảnh cho từng khoảnh khắc của buổi diễn (mở đầu, drop, không khí…) rồi đổi cảnh bằng một lần chạm khi biểu diễn; ánh xạ vẫn giữ nguyên. Thay đổi luôn được lưu vào cảnh đang dùng.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Nhập số CC của nút điều khiển phần cứng bạn muốn gán.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Độ mờ dần dư sáng
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Thêm ít nhất một cảnh trước khi xuất.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Không thể tách tại đây
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Sắp cảnh theo nhạc
+Play.strings::TV_RECOMMENDED_BADGE	Đề xuất
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Căn vùng chiếu với hình chữ nhật bên trong. Phần đệm xung quanh sẽ được giữ lại.
+Play.strings::SKETCH_BRUSH_SIZE	Cỡ cọ
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Quyền truy cập mạng cục bộ đang tắt
+Play.strings::PLAY_TRANSITION_DISSOLVE	Hòa trộn
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gamma
+Play.strings::PLAY_INVERSE_MASK	Mặt nạ đảo ngược
+Play.strings::TV_PROJECTORS_SECTION	Máy chiếu khả dụng
+Play.strings::PLAY_TIMELINE_MUSIC	Nhạc
+Play.strings::TV_MANUAL_SCAN_QR	Quét mã QR
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Chọn camera
+Play.strings::PLAY_CUTOUT	Vùng cắt
+Play.strings::PLAY_HIDE_ON_PAUSE	Ẩn khi tạm dừng
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Tắt tiếng video đã nhập
+Play.strings::PLAY_ABOUT_MASKS	Về mặt nạ
+Play.strings::PLAY_FADE	Mờ dần
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Chọn thời lượng rồi bắt đầu ghi
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Đặt lại hình ảnh?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Xem hướng dẫn kết nối
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Sắc độ viền
+Play.strings::TV_PAIR_INVALID_RESPONSE	TV trả về phản hồi xác thực không hợp lệ.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Giữ thanh trên cùng và danh sách hình ảnh hiển thị khi cuộn.
+Play.strings::PLAY_NONE	Xóa
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Không thể gửi
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Tiến một lớp
+Play.strings::TV_CAST_REJECTED	TV đã từ chối kết nối. Hãy thử lại.
+Play.strings::PLAY_CROP_UNIFORM	Đồng đều
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Giờ bạn có thể đóng ứng dụng. Hình ảnh sẽ tiếp tục phát trên TV.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Nhập thủ công
+Play.strings::PLAY_TUT_TAP_SHAPES	Chạm vào hình dạng để áp dụng hình ảnh
+Play.strings::PARAM_INFO_FACE_BODY	Điều khiển tham số bằng đầu qua camera: X và Y theo vị trí khuôn mặt, Xoay theo độ nghiêng. Trước tiên, bật theo dõi trong menu Phản ứng theo âm thanh.
+Play.strings::PLAY_IMPORT_IMAGE	Nhập ảnh
+Play.strings::TV_CAST_BUFFER_SECTION	Bộ đệm truyền
+Play.strings::PLAY_DELETE	Xóa
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Không thể tải ảnh
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Cho phép truy cập Ảnh để lưu video đã xuất.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Ẩn thanh trên cùng và danh sách hình ảnh khi cuộn trong Điều chỉnh.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Độ sắc ánh phản chiếu
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Hình ảnh: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Cài đặt chung
+Play.strings::TV_PLAYBACK_SENDING	Đang gửi đến %@…
+Play.strings::PLAY_REMOTE_VIDEO	Video từ xa
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Điều khiển tham số bằng núm xoay hoặc fader phần cứng. Mở MIDI, chọn Học rồi di chuyển nút điều khiển, hoặc nhập số CC thủ công. Các phép gán nhận số CC đó trên mọi kênh MIDI. Kết nối bộ điều khiển trong menu Phản ứng theo âm thanh.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Không thể tải ảnh đó. Đã chuyển hình dạng về Hình tròn.
+Play.strings::PLAY_IMPORT_VIDEO	Nhập video
+Play.strings::PLAY_FULLSCREEN	Toàn màn hình
+Play.strings::PARAM_INFO_AUDIO_BODY	Cho hình ảnh phản ứng với nhạc qua micro. Trầm, Trung và Cao theo dõi từng dải tần: Trầm đập theo trống kick, Cao theo hi-hat. Âm lượng theo dõi mức âm tổng. Chạm để gán nguồn, rồi chỉnh phạm vi để đặt độ mạnh. Mẹo: gán Trầm cho kích thước hoặc độ sáng sẽ tạo nhịp đập quen thuộc.
+Play.strings::TV_UPLOAD_UNAVAILABLE	TV đã chọn không còn khả dụng.
+Play.strings::PLAY_SEND_TO_BACK	Đưa xuống dưới cùng
+Play.strings::PLAY_VIDEO_PLAY	Phát
+Play.strings::PARAM_MIDI_ASSIGN	Gán
+Play.strings::PLAY_SOLID_COLOR_MASK	Mặt nạ màu đơn
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Cần quyền truy cập Ảnh
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Hình dạng: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Chuyển sang phát trực tiếp
+Play.strings::SHADER_PARAM_SLICES	Phân mảnh
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Cơ thể %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Nhiễu loạn
+Play.strings::PLAY_TAP_TO_ADD_FX	Chạm để thêm hiệu ứng
+Play.strings::TV_CAST_BUSY	Một thiết bị khác đang truyền tới TV này. Hãy dừng phiên truyền đó rồi thử lại.
+Play.strings::SKETCH_REGION_INSIDE	Trong hình dạng
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Không thể chuẩn bị tải lên.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Mặt nạ chỉ hiện hình ảnh bên trong các hình dạng đã chọn. Vùng cắt loại các hình dạng đó khỏi hình ảnh.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Khung hình %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Giá trị & phạm vi
+Play.strings::PLAY_RECORD_CLOSE	Đóng
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Không lưu được khung hình hiện tại.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Tốc độ chu kỳ
+Play.strings::PLAY_LEARN_MORE	Tìm hiểu thêm
+Play.strings::PLAY_SAVE_UPDATED_DATE	Đã cập nhật 
+Play.strings::PARAM_INFO_HAND_TITLE	Theo dõi bàn tay
+Play.strings::PLAY_BALL_DROP_GRAVITY	Trọng lực
+Play.strings::PLAY_REORDER_INPUT	Sắp xếp lại đầu vào
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Đã tồn tại
+Play.strings::PLAY_SAVE_SAVED	Đã lưu
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Đang thêm âm thanh...
+Play.strings::PLAY_VISUAL_HIDDEN	Đã ẩn hình ảnh
+Play.strings::SHADER_PARAM_CENTER_Y	Tâm Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Không thể tải hình ảnh
+Play.strings::PLAY_EDIT_CROP	Sửa vùng cắt
+Play.strings::PLAY_VISUALS_SEE_ALL	Xem tất cả
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Hiệu ứng & cắt
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Nốt %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Nảy
+Play.strings::PLAY_FIRST_EFFECT_BODY	Hiệu ứng chồng lên hình ảnh của bạn.\nThử Kính vạn hoa hoặc Lát ô.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Giữ điện thoại gần ống kính máy chiếu nhất có thể.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Hướng
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Chuyển thẳng sang cảnh tiếp theo
+Play.strings::TV_CONNECTING	Đang kết nối…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Hiện bộ đo FPS trực tiếp nhỏ ở đầu màn hình Phát.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Hướng máy chiếu vào bề mặt bạn muốn vẽ theo.
+Play.strings::PLAY_ABOUT_EFFECTS	Về hiệu ứng
+Play.strings::PLAY_SAVE_UPDATED	Đã cập nhật
+Play.strings::TV_PAIR_PIN_TITLE	Nhập PIN của TV
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Xoay
+Play.strings::PARAM_INFO_MOD_BODY	LFO tăng giảm tham số theo sóng lặp mà không cần đầu vào. LFO đồng bộ theo BPM chung. Đường bao tăng rồi giảm một lần cho mỗi lần kích hoạt. Có bốn bộ mỗi loại; đặt tốc độ và hình dạng trong menu Phản ứng theo âm thanh. Một LFO có thể điều khiển nhiều tham số cùng lúc.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Độ phân giải
+Play.strings::TV_AIRPLAY_NOTE	AirPlay có độ trễ cao hơn Lazy Lighting Link. Với biểu diễn trực tiếp, chúng tôi khuyên dùng Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Chạm Phản chiếu màn hình
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Bộ đệm vừa. Lựa chọn mặc định phù hợp để truyền trong mạng nội bộ.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Cường độ khối
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Khi cuộn
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Căn khớp khung hình.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Hình ảnh chỉ hiển thị trên các hình dạng đã chọn.
+Play.strings::PLAY_PLAYBACK_REPEAT	Lặp lại
+Play.strings::PLAY_SAVE_FAILED	Không lưu được
+Play.strings::PLAY_SCENE_OPEN	Mở
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Hiện hình dạng không phải hình chữ nhật được chọn gần nhất trong Căn vừa.
+Play.strings::SKETCH_REGION_INVERSE	Đảo ngược
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Bộ đệm nhỏ. Độ trễ thấp nhất nhưng cần Wi-Fi ổn định.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Xóa “%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Mọi nơi
+Play.strings::PLAY_PLAYBACK_ONCE	Một lần
+Play.strings::TV_READ_CONNECTION_GUIDE	Xem hướng dẫn kết nối
+Play.strings::PARAM_INFO_MOD_TITLE	LFO & đường bao
+Play.strings::Adjust audio to new scene length	Điều chỉnh âm thanh theo độ dài cảnh mới
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Đảo thứ tự lớp
+Play.strings::SKETCH_NAME_PLACEHOLDER	Tên bản vẽ
+Play.strings::PLAY_CUTOUT_APPLIED	Đã áp dụng vùng cắt
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Máy chiếu thêm thủ công
+Play.strings::PLAY_FX_POST_CROP	Sau khi cắt
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Mở Cài đặt
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Tắt âm thanh của video bạn nhập vào Phát.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Mờ về màu đen giữa các cảnh
+Play.strings::PLAY_VIDEO_RESTART	Phát từ đầu
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Khôi phục mọi thiết lập sẵn?
+Play.strings::SKETCH_DELETE_MESSAGE	Mọi khung hình của nó sẽ bị xóa. Không thể hoàn tác.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Chưa có độ sâu. Thêm bằng Tùy chọn trong Ánh xạ.
+Play.strings::SKETCH_SMOOTH_STROKES	Làm mượt
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Thao tác này sẽ thay thế ánh xạ hiện tại.
+Play.strings::TV_SCANNER_CONNECTING	Đang kết nối…
+Play.strings::PLAY_SCENES_INFO_TITLE	Cảnh
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Chưa có ánh xạ đã lưu
+Play.strings::SKETCH_RENAME_TITLE	Đổi tên bản vẽ
+Play.strings::PLAY_REPLACE_VISUAL	Thay hình ảnh
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Nhập địa chỉ IP hiển thị dưới mục “Manual Connection” trong ứng dụng TV.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Điều khiển kết xuất trực tiếp của máy chiếu. Cài đặt cao hơn có thể tốn nhiều điện hơn.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Làm mượt
+Play.strings::PLAY_BALL_DROP_RESET	Đặt lại
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Vẽ
+Play.strings::PLAY_PRESET_UPDATE	Cập nhật thiết lập sẵn
+Play.strings::TV_CONNECT_WITH_CABLE	Kết nối bằng cáp
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Bao %1$d
+Play.strings::PARAM_INFO_SET_UP	Thiết lập theo dõi
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Trượt
+Play.strings::PLAY_PLAYBACK_LOOP	Lặp
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Trình chỉnh sửa
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Mờ dần chính
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Không
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Bị hình ảnh khác che — chạm để đưa ra trước
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Bản vẽ %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Cân bằng
+Play.strings::PLAY_HIDE_VISUAL	Ẩn hình ảnh
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Khôi phục mọi thiết lập sẵn
+Play.strings::TV_CAST_SEARCHING_DETAIL	Đảm bảo máy chiếu đang ở thẻ “Live Cast” và dùng cùng mạng Wi-Fi.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Camera không khả dụng
+Play.strings::FX_NAME_BLUR	Làm mờ
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Tải ảnh lên
+Play.strings::PLAY_ADD_SHAPES_HINT	Thêm hình dạng
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Lưu ánh xạ
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Điều khiển phát, khởi động lại và xoay cùng lúc.
+Play.strings::SHADER_PARAM_BLUR	Làm mờ
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — hết thời gian
+Play.strings::TV_PAIR_PIN_MESSAGE	Nhập mã PIN bốn chữ số hiển thị trên TV.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	“Gửi đến TV” hoạt động qua Wi-Fi với ứng dụng Lazy Lighting Link trên máy chiếu có Android TV hoặc Google TV. Hoặc chạm vào “Tải xuống”, sao chép video vào ổ USB và phát trực tiếp từ máy chiếu.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	máy chiếu hiện tại
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Đang phân tích nhạc...
+Play.strings::PLAY_TIMELINE_SPLIT	Tách
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Miễn phí
+Play.strings::PLAY_VIDEO_MUTE	Tắt âm thanh
+Play.strings::PARAM_MIDI_CC_PROMPT	Nhập số CC từ 0 đến 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Chụp ảnh, căn chỉnh rồi vẽ các khung hình hoạt ảnh lên trên.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 hình dạng
+Play.strings::SKETCH_BRUSH_MARKER	Bút dạ
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Đầu vào video trực tiếp
+Play.strings::PLAY_SHOW_PROJECT_NAME	Hiện tên dự án
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Diện mạo
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Xóa
+Play.strings::SKETCH_DELETE_TITLE	Xóa bản vẽ này?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	VIDEO TRỰC TIẾP
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Chọn tên
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Dòng thời gian
+Play.strings::PARAM_INFO_HAND_BODY	Điều khiển tham số bằng tay qua camera: X và Y theo vị trí bàn tay, Xoay theo góc và Khoảng cách theo độ gần. Trước tiên, bật theo dõi trong menu Phản ứng theo âm thanh.
+Play.strings::PLAY_TIMELINE_FLATTEN	Làm phẳng
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Ẩn thanh khi cuộn
+Play.strings::FX_NAME_COLOR_CYCLE	Chu kỳ màu
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Cắt trước, sau đó hiệu ứng chỉ áp dụng lên phần đã cắt, nên hiệu ứng nằm gọn trong vùng cắt.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Tốc độ dòng
+Play.strings::PLAY_SCENES_INFO_WATCH	Xem hướng dẫn
+Play.strings::PLAY_VIDEO_SCOPE	Phạm vi
+Play.strings::TV_PAIR_BUSY	TV đang bận. Quay lại màn hình “Home” hoặc “Live Cast” trên TV rồi thử lại.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	BPM hiện tại: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Ảnh nhỏ trong sơ đồ thu gọn
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Ẩn danh sách hình ảnh
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Đã lưu vào Ảnh
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Hình ảnh phủ đầy bề mặt; các hình dạng đã chọn được cắt bỏ và giữ tối.
+Play.strings::SHADER_PARAM_TILES	Số ô
+Play.strings::PLAY_EXPORT_FINISHING	Đang hoàn tất video...
+Play.strings::TV_OPEN_AIRPLAY	Mở AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Không thể chụp khung hình trên dòng thời gian.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Lớp mới xuất hiện bên trái hoặc trên cùng danh sách thay vì ở cuối.
+Play.strings::PLAY_SAVE_SAVE_COPY	Lưu bản sao
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 tham số
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Ứng dụng TV khả dụng
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Thiết lập sẵn %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Không thể kết nối với TV. Hãy mở sẵn ứng dụng trên TV, kết nối cả hai thiết bị vào cùng một Wi-Fi và cho phép Lazy Lighting truy cập Mạng nội bộ trong Cài đặt. Wi-Fi khách hoặc VPN có thể chặn kết nối.
+Play.strings::TV_SCANNER_INSTRUCTION	Quét mã QR trên TV
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Cọ bút
+Play.strings::TV_AIRPLAY_TITLE	Kết nối bằng AirPlay
+Play.strings::PLAY_ENABLE	Bật
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Cọ ruy băng
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Kết hợp
+Play.strings::PLAY_UNHIDE	Bỏ ẩn
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Đen trắng
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Ghi đè bản lưu hiện có “%@”?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Cọ bút dạ
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Tìm nút phản chiếu màn hình
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Kết nối thủ công
+Play.strings::TV_SWITCH_TO_PLAYBACK	Chuyển sang phát lại
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d giây
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Không thể tải video. Hãy kiểm tra kết nối.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Không thể tạo ảnh PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	“%@” đã tồn tại
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Cường độ phản chiếu
+Play.strings::SKETCH_CAPTURE_INTRO	Chụp hình chiếu và vẽ hoạt ảnh ngay lên trên.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Hình ảnh tiếp theo
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Xóa mọi thiết lập sẵn đã lưu của hình ảnh này và trở về Thiết lập sẵn A.
+Play.strings::PLAY_SHOW_FPS	Hiện FPS
+Play.strings::PLAY_VISUALS	Hình ảnh
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Chụp ảnh từ vị trí gần máy chiếu nhất có thể.
+Play.strings::PLAY_ADD_FX	Thêm hiệu ứng
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Không thể lưu
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Hiệu ứng
+Play.strings::SKETCH_BRUSH_GLOW	Phát sáng
+Play.strings::PLAY_MASK	Mặt nạ
+Play.strings::TV_SEARCHING	Đang tìm Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Kết xuất các cảnh thành video
+Play.strings::PLAY_VIDEO_VOLUME	Âm lượng
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Không thể bắt đầu xuất video.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Lực đẩy
+Play.strings::SKETCH_PROJECTOR_PHOTO	Ảnh trên máy chiếu
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Tiến
+Play.strings::SKETCH_ERASER_SIZE	Cỡ tẩy
+Play.strings::PLAY_PERFORMANCE_EMPTY	Thêm hình ảnh để bắt đầu điều khiển
+Play.strings::PLAY_DELETE_FAILED	Không thể xóa
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Hình ảnh trước
+Play.strings::PLAY_ADD_TO_TIMELINE	Thêm vào dòng thời gian
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Đưa toàn bộ vùng được chiếu sáng vào trong vùng ảnh.
+Play.strings::PARAM_OUTPUT_RANGE	Phạm vi đầu ra
+Play.strings::PLAY_MASK_APPLIED	Đã áp dụng mặt nạ
+Play.strings::PLAY_FIRST_VISUAL_BODY	Hình ảnh phát bên trong các hình dạng đã ánh xạ. Bắt đầu với shader, video hoặc ảnh.
+Play.strings::TV_CAST_PROFILE_LIVE	Trực tiếp
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Chưa kết nối máy chiếu
+Play.strings::PLAY_REORDER	Sắp xếp lại
+Play.strings::PLAY_VIDEO_UNMUTE	Bật âm thanh
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Cọ tô màu
+Play.strings::SKETCH_CLOSE_MESSAGE	Tác phẩm sẽ đóng và không được thêm vào buổi diễn. Chạm Xong nếu muốn lưu trước.
+Play.strings::PLAY_CROP_ASPECT	Tỷ lệ
+Play.strings::PLAY_SELECT_INPUT	Chọn hình ảnh
+Play.strings::PLAY_PLAYBACK_PING_PONG	Qua lại
+Play.strings::FX_NAME_TILE	Lát ô
+Play.strings::PLAY_SAVE_NEXT	Tiếp
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Chu kỳ sắc độ
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Tham số: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	TV từ chối tải lên (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Hình ảnh hiện tại của bạn vẫn đang phát. Hãy thử chọn lại hình ảnh tiếp theo.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Xuất đơn giản
+Play.strings::SKETCH_DRAFT_SAVED	Đã lưu bản nháp
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Chưa được phép truy cập Ảnh: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Không thể tải ảnh đó. Ảnh trước đó của bạn được giữ lại.
+Play.strings::PLAY_FILL	Nền
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Khuếch tán
+Play.strings::TV_UPLOAD_NO_RESPONSE	TV không phản hồi.
+Play.strings::SKETCH_BRUSH_PEN	Bút
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 hình ảnh
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Xuất video không thành công.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Độ phân giải máy chiếu được phát hiện là %@, nên đầu ra %@ không khả dụng.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Tải “%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Phản ứng âm thanh
+Play.strings::PLAY_SEND_TO_FRONT	Đưa lên trên cùng
+Play.strings::TV_PLAYBACK_SENT	Đã gửi đến TV
+Play.strings::PLAY_VIDEO_ROTATE	Xoay 90°
+Play.strings::PLAY_TROUBLESHOOT	Khắc phục sự cố
+Play.strings::PLAY_BALL_DROP_IMAGE	Ảnh
+Play.strings::SKETCH_ANIMATION_STYLE	Kiểu hoạt hình
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Khi tạo mặt nạ bằng hình dạng chồng lấp, hình ảnh chỉ hiện ở phần giao nhau.
+Play.strings::PLAY_VIDEO_AUDIO	Âm thanh
+Play.strings::SKETCH_ANIMATIONS_BODY	Tạo hoạt ảnh từng khung hình và chiếu lặp lại. Dùng Hình dạng để vẽ bên trong hoặc bên ngoài các hình dạng đã ánh xạ.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Hiệu ứng được áp dụng lên toàn bộ hình ảnh trước, sau đó phần cắt lấy ra phần của bạn, nên hiệu ứng có thể bị cắt ở mép vùng cắt.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Đã kết nối máy chiếu
+Play.strings::PLAY_TIMELINE	Dòng thời gian
+Play.strings::SKETCH_ALIGN	Căn chỉnh
+Play.strings::PLAY_VIDEO_PLAYBACK	Phát lại
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Vuốt xuống từ góc trên bên phải
+Play.strings::TV_MANUAL_ENTER_CODE	Nhập địa chỉ IP
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Sẵn sàng kết xuất %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Không tìm thấy hình ảnh
+Play.strings::PLAY_SCENES_TITLE	Cảnh
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Thử lại từ màn hình xuất.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Tự gán hình ảnh mới
+Play.strings::About Effects	Về hiệu ứng
+Play.strings::PARAM_ASSIGNED_BADGE	Đã gán
+Play.strings::PLAY_LIQUID_DRAW_SIM	Mô phỏng
+Play.strings::PLAY_ADD_SCENE	Thêm cảnh
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Cọ phát sáng
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f giây
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Tìm hình ảnh
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Di chuyển đầu phát ra xa mép phân đoạn hơn.
+Play.strings::PLAY_TUT_SCENES_HERE	Mở các cảnh của bạn tại đây
+Play.strings::FX_NAME_INVERT	Đảo màu
+Play.strings::PLAY_MASK_INFO_TITLE	Mặt nạ & vùng cắt
+Play.strings::PLAY_SEND_FORWARD	Tiến một lớp
+Play.strings::SKETCH_ANIMATIONS_TITLE	Hoạt hình vẽ tay
+Play.strings::SKETCH_ERROR_TITLE	Lỗi bản vẽ
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ đã sẵn sàng
+Play.strings::PLAY_BALL_DROP_SPACE	Không gian
+Play.strings::PLAY_INPUT_CROP_LOCATION	Vị trí cắt đầu vào
+Play.strings::SKETCH_BRUSH_RIBBON	Ruy băng
+Play.strings::TV_LAZY_LINK_BODY	Mở ứng dụng Lazy Lighting TV trên máy chiếu hoặc TV, rồi chọn thiết bị từ danh sách bên dưới. Cả hai thiết bị phải dùng cùng mạng Wi-Fi.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Quá nhiều lần thử ghép đôi. Chờ một chút rồi thử lại.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Bạn có thể mở lại từ màn hình camera phác thảo; quá trình bắt đầu ở bước căn chỉnh.
+Play.strings::PLAY_EXPORT_TIMELINE	Xuất dòng thời gian
+Play.strings::TV_LAZY_LINK_SUBTITLE	Tải ứng dụng trên máy chiếu có Android TV hoặc Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Lùi một lớp
+Settings.strings::SETTINGS_REMOTE_VIDEO	Dùng làm nguồn video từ xa
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Đã xóa bộ nhớ đệm
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Tin nhắn
+Settings.strings::SETTINGS_GUIDE	Hướng dẫn
+Settings.strings::DOWNLOAD_VISUALS_ALL	Tải xuống tất cả
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Dung lượng hiển thị là kích thước ước tính của tệp video. Các vòng lặp đã tải vẫn dùng được khi ứng dụng đang mở; iOS có thể xóa chúng sau đó khi bộ nhớ sắp đầy.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	%d hình ảnh · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Đã dừng tải. Các hình ảnh đã tải xong có thể dùng ngay.
+Settings.strings::SETTINGS_FAQ	Câu hỏi thường gặp
+Settings.strings::SETTINGS_VERSION_FORMAT	Phiên bản %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Sáng
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Cần tải xuống
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Gửi phản hồi
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Đã đăng ký Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Các video này sẽ được tải lại vào lần sử dụng tiếp theo.
+Settings.strings::DOWNLOAD_VISUALS	Tải xuống hình ảnh
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Đã đăng ký Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Bộ nhớ đệm video
+Settings.strings::SETTINGS_CONTACT_US	Liên hệ
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	Cần tải %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Ngôn ngữ ứng dụng
+Settings.strings::SETTINGS_APPEARANCE	Giao diện
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Không thể tải %d hình ảnh. Chạm vào một danh mục để thử lại.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Đang tải hình ảnh…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Đã tải xong mọi hình ảnh đã chọn.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Đã tải xuống
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Hình ảnh dạng shader, vẽ tay và độ sâu đã có sẵn. Tải vòng lặp video theo danh mục hoặc tải tất cả.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	Email (không bắt buộc)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Khôi phục giao dịch mua
+Settings.strings::SETTINGS_TITLE	Cài đặt
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Các vòng lặp VJ đã tải sẽ bị xóa. Dự án đã lưu và video đã nhập sẽ không bị ảnh hưởng.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Xóa video đã tải?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Tối
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Đang tính…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Bạn muốn trả theo tháng?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Hiệu ứng hình ảnh này cần Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Miễn phí trong 7 ngày
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	Miễn phí 7 ngày. Không tính phí cho đến khi hết thời gian dùng thử.
+Subscription.strings::SPECIAL_OFFER_TITLE	Mở khóa 30 ngày Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Sau 7 ngày
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Mở khóa mọi hiệu ứng hình ảnh
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Bắt đầu một tuần miễn phí
+Subscription.strings::SETUP_OFFER_START	Bắt đầu 30 ngày miễn phí
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Xóa hình mờ
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Gia hạn hằng năm với giá %@. Hủy bất cứ lúc nào.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Sau 5 ngày
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Bản dùng thử của bạn sẽ kết thúc sau 2 ngày.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Tiếp tục
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Không hình mờ · Dự án không giới hạn · Mọi hiệu ứng
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Chạm để đăng ký
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Mua một lần
+Subscription.strings::SUBSCRIPTION_YEAR	Năm
+Subscription.strings::SPECIAL_OFFER_CTA	Bắt đầu 30 ngày miễn phí
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Hoặc dùng Lazy Lighting Pro với giá %@. Hủy bất cứ lúc nào.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Xuất video cần Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Dùng thử miễn phí
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Bạn sẽ bị tính %@ mỗi năm cho đến khi hủy.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Thanh toán hằng tháng, hủy bất cứ lúc nào
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Đăng ký ngay
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	7 ngày đầu miễn phí, sau đó %1$@ (%2$@/tháng)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	Miễn phí 30 ngày
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	7 ngày đầu miễn phí, sau đó %@/tháng
+Subscription.strings::SURVEY_REVIEW_01	Ứng dụng này hoạt động rất tốt. Các hiệu ứng biến mọi bề mặt thành sân chơi tức thì cho trí tưởng tượng của bạn.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Phản ứng theo âm thanh
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Mở khóa toàn bộ ứng dụng, lưu dự án, xóa hình mờ
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Hình dạng thông minh cần Pro
+Subscription.strings::SURVEY_REVIEW_02	Ứng dụng này rất thú vị và dễ dùng, đặc biệt nếu bạn mới bắt đầu với ánh xạ trình chiếu. Rất đáng thử!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Xóa hình mờ, lưu dự án và truy cập mọi tính năng Pro.
+Subscription.strings::SETUP_OFFER_BODY	Bắt đầu với 30 ngày miễn phí để mở khóa hiệu ứng cao cấp, công cụ Pro và các phiên sáng tạo không giới hạn.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Mở khóa toàn bộ quyền truy cập ứng dụng
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Tiết kiệm nhất
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Ảnh trong suốt cần Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Phản ứng âm thanh cần Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Mọi hình ảnh, mapping tùy chỉnh, lưu và xuất. Không watermark.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Bắt đầu dùng thử 7 ngày
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Mua
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Mở khóa truy cập trọn đời
+Subscription.strings::SURVEY_REVIEW_03	Mình dùng ứng dụng này để thiết kế ánh sáng trong phòng khách cho trang trí dịp lễ. Rất vui và cài đặt dễ dàng. Mình và các con chơi mê luôn!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Xem gói
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Đăng ký
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Lưu dự án của bạn
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Miễn phí
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Tạo ánh xạ tùy chỉnh
+Subscription.strings::SPECIAL_OFFER_DECLINE	Không, cảm ơn
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	Sau 7 ngày dùng thử miễn phí, bạn sẽ bị tính phí %@ mỗi tháng trừ khi hủy.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Camera trực tiếp cần Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Xóa hình mờ cần Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Nâng cấp lên Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Mẫu này là tính năng Pro
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Dùng thử miễn phí
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Biến mọi bề mặt thành sân khấu
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Dùng thử với %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Kéo từng góc lên khối lập phương · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Truy cập mọi tính năng Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	Sau 7 ngày dùng thử miễn phí, bạn sẽ bị tính phí %@ mỗi năm trừ khi hủy.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/năm
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Lưu ánh xạ
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Mở khóa Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Tiết kiệm %lld%%
+Subscription.strings::SURVEY_REVIEW_04	Nếu bạn là DJ hoặc chỉ muốn vui vẻ và thử nghiệm với máy chiếu và iPad ở nhà, khỏi cần tìm đâu xa!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/tháng
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Chọn gói tháng
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Tạo ánh xạ trình chiếu
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Một lần
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	Miễn phí 7 ngày
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Ánh xạ khối lập phương để mở khóa ưu đãi đặc biệt của bạn
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Thanh toán một lần %@ — sở hữu vĩnh viễn.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Điều biến cần Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Chúng tôi sẽ nhắc bạn khi thời gian dùng thử sắp kết thúc.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Tiết kiệm 48%
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Hủy bất cứ lúc nào trước khi hết hạn dùng thử
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Nhập hình ảnh cần Pro
+Subscription.strings::SURVEY_REVIEW_05	Mình đang tìm cách làm ánh xạ trình chiếu thật dễ. Có thể làm trên iPad rồi truyền lên máy chiếu bằng AirPlay thật sự quá tuyệt!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	7 ngày đầu miễn phí
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Tham gia Lazy Lighting Pro ngay hôm nay
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Tải lên video và hình ảnh
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Không, cảm ơn
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Hủy bất cứ lúc nào.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Xuất ra máy chiếu
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Bắt đầu dùng thử miễn phí
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Mở khóa Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Hiệu ứng có sẵn
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	7 ngày đầu miễn phí, sau đó %@. Hủy bất cứ lúc nào.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Xóa hình mờ
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Mình thích việc có thể dùng máy chiếu mini và iPad để tạo hiệu ứng đẹp mọi lúc mọi nơi!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Hàng tuần
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Hủy bất cứ lúc nào trong cài đặt App Store.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Lên Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/tháng
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Hàng năm
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Đầu vào video trực tiếp cần Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Nền ánh xạ cần Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Tính năng Pro dành riêng cho bạn
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Hình dạng từ ảnh cần Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Hiệu ứng này cần Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Lưu và tải dự án với Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Bạn sẽ bị tính %@ mỗi tháng cho đến khi hủy.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Bạn sẽ bị tính phí; hủy bất cứ lúc nào trước đó.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Đã ánh xạ!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Lưu và xuất
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Chọn gói của bạn
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Xuất dự án
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Đầu vào video trực tiếp
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Dự án không giới hạn cần Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Nhập video cần Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Bắt đầu dùng thử miễn phí
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Dùng mẫu này với toàn quyền truy cập ứng dụng
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Xem tất cả gói
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Gia hạn hằng tháng với giá %@. Hủy bất cứ lúc nào.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Trọn đời
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Sau đó %@ mỗi tháng. Hủy bất cứ lúc nào.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Chúng tôi sẽ nhắc bạn 2 ngày trước khi hết thời gian dùng thử
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Bắt đầu một tuần miễn phí
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Ưu đãi chỉ một lần
+Subscription.strings::SUBSCRIPTION_LETS_GO	Bắt đầu thôi
+Subscription.strings::SETUP_OFFER_SKIP	Bỏ qua ưu đãi này
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Xóa hình mờ
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Hàng tháng
+Subscription.strings::SUBSCRIPTION_MONTH	Tháng
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Thanh toán hằng năm, chỉ %@/tháng
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Hôm nay
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Biến mọi bề mặt thành khung vẽ sáng tạo.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Hướng dẫn
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Trung cấp
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Logo đang hiển thị trên máy chiếu của bạn.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Tôi đã thử một chút và chỉ biết cơ bản.
+Survey.strings::SURVEY_TARGET_HOUSE	Mặt ngoài ngôi nhà của tôi
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Bạn có thể bắt đầu sáng tạo ngay.
+Survey.strings::SURVEY_WISH_LOOKING	Tôi chỉ xem qua thôi
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Thêm máy chiếu bất cứ khi nào bạn sẵn sàng
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Xuất video
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Nền ánh xạ
+Survey.strings::SURVEY_BEFORE_LABEL	Trước
+Survey.strings::SURVEY_TIME_TITLE	Hầu hết mọi người tạo bản mapping đầu tiên trong chưa đầy 3 phút
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Tôi chỉ muốn dùng thử
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Dự án dựng sẵn
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Tham gia cùng hơn %@ người đang dùng Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Lưu bao nhiêu dự án tùy thích
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Bạn có thể bỏ qua bước này
+Survey.strings::SURVEY_WISH_MUSIC	Hiệu ứng đồng bộ theo nhạc
+Survey.strings::SURVEY_TASTE_NEON	Đèn neon
+Survey.strings::SURVEY_FAVORITES_TITLE	Chọn những màn mapping bạn thích
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Chiếu hình ảnh trực tiếp từ camera
+Survey.strings::SURVEY_TASTE_OPTICAL	Ảo ảnh đen trắng
+Survey.strings::SURVEY_WISH_PROJECTS	Nhiều dự án
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Đây là lần đầu tôi thử trình chiếu mapping.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Đồ vật trong nhà
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Chưa chắc
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Ghi lại buổi trình diễn thành video để chia sẻ
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Bề mặt ngoài trời
+Survey.strings::SURVEY_GENDER_MALE	Nam
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Không có hình mờ
+Survey.strings::SURVEY_USE_CASE_HOME	Trang trí nhà & dịp lễ
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Mã giới thiệu
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Có, tôi thấy rồi
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Bắt đầu từ mẫu thiết kế cho nhà cửa, quà tặng và hơn thế nữa
+Survey.strings::SURVEY_PROJECTOR_TITLE	Bạn có máy chiếu không?
+Survey.strings::SURVEY_TIME_BODY	Không cần kinh nghiệm.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Không thấy trên máy chiếu?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Chuyên gia
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Tất cả hình ảnh động và video lặp
+Survey.strings::SURVEY_WISH_HOLIDAY	Hiệu ứng theo chủ đề lễ hội
+Survey.strings::SURVEY_PICKS_BODY	Công cụ Pro phù hợp với cách bạn muốn dùng Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Không có cũng không sao — bạn có thể bắt đầu ngay trên iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	Trình chiếu lên TV bằng AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	Không sao! Chúng ta có thể thiết lập sau.
+Survey.strings::SURVEY_TARGET_WALL	Một bức tường hoặc căn phòng
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Kéo các góc của hình để khớp với bất kỳ đồ vật nào
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Camera trực tiếp
+Survey.strings::SURVEY_CORNER_CANT_SEE	Tôi không thấy trên máy chiếu
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Hãy nhìn vào thiết bị của bạn để tiếp tục
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Cộng đồng
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Bạn quan tâm đến nội dung nào?
+Survey.strings::SURVEY_REFERRAL_TITLE	Bạn biết đến chúng tôi từ đâu?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Chưa có kinh nghiệm
+Survey.strings::SURVEY_REFERRAL_OTHER	Khác
+Survey.strings::SURVEY_PICKS_TITLE	Chọn riêng cho bạn
+Survey.strings::SURVEY_WISHES_TITLE	Tuyệt vời!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Thêm hiệu ứng phát sáng, màu sắc và chuyển động cho bất kỳ hình ảnh nào
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Bạn bè hoặc gia đình
+Survey.strings::SURVEY_PICKS_BASED_ON	Dành cho:
+Survey.strings::SURVEY_GENDER_TITLE	Giới tính của bạn là gì?
+Survey.strings::SURVEY_TARGET_OBJECT	Một đồ vật, như chiếc hộp hay bức tượng
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Không hình mờ
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Mới bắt đầu
+Survey.strings::SURVEY_TASTE_ORGANIC	Mềm mại và tự nhiên
+Survey.strings::SURVEY_PHONE_BODY	Mọi thứ đều hoạt động trên màn hình này trước.
+Survey.strings::SURVEY_CONTENT_GEAR	Gợi ý thiết bị
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Kết nối máy chiếu bất cứ khi nào bạn sẵn sàng
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Chúng tôi sẽ giúp bạn kết nối trong một phút
+Survey.strings::SURVEY_CORNER_DONE	Tuyệt vời! Đó chính là trình chiếu mapping.
+Survey.strings::SURVEY_TASTE_PATTERN	Hình khối đầy màu sắc
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Không sao cả!
+Survey.strings::SURVEY_ANALYZING_TITLE	Đang cá nhân hóa trải nghiệm của bạn
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Đúng vậy, kể cả chiếc đang nằm sâu trong tủ của bạn.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Dự án không giới hạn
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Gửi
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Nữ
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Hình ảnh rung động và chuyển động theo nhạc của bạn
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	Điều khiển MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Phản ứng theo âm thanh
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Biến mọi không gian thành màn trình diễn ánh sáng với Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Bạn bao nhiêu tuổi?
+Survey.strings::SURVEY_CORNER_BODY	Hãy nhìn máy chiếu trong khi kéo.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Xem trước mọi hiệu ứng và tạo bản mapping hoàn chỉnh chỉ với điện thoại
+Survey.strings::SURVEY_FEATURES_TITLE	Biến mọi thứ thành màn trình diễn ánh sáng
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Được đánh giá %@ trên App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Phát trực tiếp trên mạng xã hội
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Tôi đã làm trình chiếu mapping chuyên nghiệp.
+Survey.strings::SURVEY_PROJECTOR_NO	Chưa có
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	Điều này giúp chúng tôi phát triển tính năng cho các bản cập nhật sau.
+Survey.strings::SURVEY_USE_CASE_PARTY	Tôi sắp tổ chức tiệc
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Bạn định chiếu lên đâu?
+Survey.strings::SURVEY_VISUALS_BODY	Có đủ cho mọi bức tường, đồ vật và mùa trong năm.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Bạn có bao nhiêu kinh nghiệm với trình chiếu mapping?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Xem trước mọi hiệu ứng và tạo bản mapping hoàn chỉnh chỉ với iPad
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Lấp đầy bằng hình ảnh động, video hoặc ảnh của riêng bạn
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Bạn thích hình ảnh nào nhất?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Biểu diễn âm nhạc VJ
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Hình dạng thông minh
+Survey.strings::SURVEY_AGE_UNDER_18	Dưới 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Đang phân tích câu trả lời của bạn
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Không, tôi không thấy
+Survey.strings::SURVEY_TARGET_TITLE	Bạn muốn thắp sáng thứ gì đầu tiên?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Bắt đầu sáng tạo trên điện thoại ngay bây giờ
+Survey.strings::SURVEY_VISUALS_TITLE	Chọn từ hơn 100 hình ảnh hoặc tự tạo của riêng bạn
+Survey.strings::SURVEY_PHONE_TITLE	Chưa có máy chiếu? Hãy bắt đầu trên điện thoại
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting chiếu ánh sáng lên đồ vật thật, từ hộp quà đến cả ngôi nhà của bạn.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Bắt đầu sáng tạo ngay, kết nối máy chiếu sau
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Tôi đã làm dự án thực tế nhưng vẫn đang học.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Bạn có thể dùng bất kỳ máy chiếu nào
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Đang chọn hình ảnh phù hợp với không gian của bạn
+Survey.strings::SURVEY_GENDER_OTHER	Khác
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Thiết kế và xem trước bản mapping ngay tại đây
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Nhập mã giới thiệu\n(không bắt buộc)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Mọi hiệu ứng
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Bạn có thấy logo Lazy Lighting trên máy chiếu không?
+Survey.strings::SURVEY_WISHES_BODY	Bạn muốn dùng những tính năng nào?
+Survey.strings::SURVEY_CORNER_TITLE	Kéo góc để lấp đầy khung hình máy chiếu
+Survey.strings::SURVEY_AFTER_LABEL	Sau
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Dùng hình ảnh và video của riêng tôi
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Hình ảnh sạch trên máy chiếu
+Survey.strings::SURVEY_FAVORITES_BODY	Điều này giúp chúng tôi cá nhân hóa trải nghiệm của bạn.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Điều khiển buổi trình diễn trực tiếp từ bộ điều khiển MIDI
+Survey.strings::SURVEY_PROJECTOR_YES	Có, tôi có
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Cho nó chuyển động theo nhạc của bạn
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Mẫu có sẵn
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Mọi hình ảnh
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Đang chọn ý tưởng cho bạn
+Survey.strings::SURVEY_PROJECTOR_BODY	Không có cũng không sao — bạn có thể bắt đầu ngay trên điện thoại.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Lên kế hoạch ánh xạ trên ảnh chụp không gian của bạn
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Lắp đặt chuyên nghiệp
+Survey.strings::SURVEY_USE_CASE_SHOWS	Biểu diễn, sự kiện & sắp đặt
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Chụp ảnh và cắt vật thể thành một hình dạng
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Bộ tạo
+UI.strings::General	Chung
+UI.strings::Static	Tĩnh
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Gạch chéo
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Đang tìm vật thể…
+UI.strings::Listening for MIDI	Đang chờ MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Khảm vỡ
+UI.strings::Fill Color	Màu tô
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Kính lăng kính
+UI.strings::Color Drift	Trôi màu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Một lượt quét quang phổ thắp sáng các đường viền độ sâu sắc nét.
+UI.strings::Settings	Cài đặt
+UI.strings::Smooth Squiggle Contours	Viền uốn lượn mượt
+UI.strings::Neon Grid	Lưới neon
+UI.strings::Time to fall back to zero.	Thời gian để giảm về mức 0.
+UI.strings::Reveal	Hiện dần
+UI.strings::Abstract Crystal Soup	Hỗn hợp tinh thể trừu tượng
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Chọn shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Bạn có thể đổi lại sau.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Phát trọn hình dạng mỗi lần kích hoạt, dù nhịp ngắn đến đâu.
+UI.strings::Done	Xong
+UI.strings::Accent Color	Màu nhấn
+UI.strings::Abstract Liquid Wire	Sợi lỏng trừu tượng
+UI.strings::Fill	Tô màu
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Xóa
+UI.strings::Adjust bands until the meter follows the music	Chỉnh dải cho tới khi đồng hồ theo nhạc
+UI.strings::Next	Tiếp
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Xung tầng kính
+UI.strings::Timing	Thời gian
+UI.strings::Audio reactive	Phản ứng âm thanh
+UI.strings::UI_UNDO	Hoàn tác
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Quét tông màu
+UI.strings::Border and Pin Color	Màu viền và điểm điều khiển
+UI.strings::Corner	Góc
+UI.strings::Soft Blob	Khối mềm
+UI.strings::Gift Ribbon	Ruy băng quà
+UI.strings::Line Drop	Đường rơi
+UI.strings::DEPTH_CUTOUT_TITLE	Xem lại ảnh tách nền
+UI.strings::Pom Bow	Nơ bông
+UI.strings::Sketch	Phác thảo
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Tia sét phân nhánh lách tách dọc theo các đường viền.
+UI.strings::DEPTH_FINISHING	Đang chuẩn bị hình dạng…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Phát một hình dạng trên tham số này mỗi khi được kích hoạt — bởi một nhịp trong nhạc hoặc một nốt MIDI.
+UI.strings::Draw frame-by-frame animations for your projection.	Vẽ hoạt ảnh từng khung hình cho phần chiếu của bạn.
+UI.strings::Center	Giữa
+UI.strings::Signal Square Tunnel	Hầm tín hiệu vuông
+UI.strings::Fader (pitch bend)	Fader (uốn cao độ)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Những dòng sáng chảy dọc theo sườn dốc của bề mặt độ sâu.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Chùm tia xoay làm hiện các vòng cự ly và tiếng vọng theo độ sâu.
+UI.strings::Play music in the room	Phát nhạc trong phòng
+UI.strings::Gift Bow	Nơ quà
+UI.strings::Adjustment	Điều chỉnh
+UI.strings::Last Control	Điều khiển gần nhất
+UI.strings::Looking for 4 tags	Đang tìm 4 dấu
+UI.strings::Show visuals in mapping	Hiện hình ảnh trong ánh xạ
+UI.strings::Autosave and Return Home	Tự động lưu và về trang chủ
+UI.strings::Telephoto	Camera tele
+UI.strings::BuiltInUltraWideCamera	Camera góc siêu rộng
+UI.strings::Prismatic Reef	Rạn san hô lăng kính
+UI.strings::Hand Control	Điều khiển tay
+UI.strings::Assign to Buttons	Gán cho nút
+UI.strings::Amoeba Walk	Amip di chuyển
+UI.strings::Gain	Độ khuếch đại
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Chưa có hình ảnh
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Kính màu
+UI.strings::DEPTH_RETAKE	Chụp lại ảnh
+UI.strings::Wired MIDI	MIDI có dây
+UI.strings::4 tags locked	Đã khóa 4 dấu
+UI.strings::Save Draft	Lưu bản nháp
+UI.strings::Color Spread	Độ phân tán màu
+UI.strings::Terms of Use	Điều khoản sử dụng
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Các lượt quét ngược chiều va vào nhau trên các đường viền độ sâu.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Chòm sao
+UI.strings::Primary Color	Màu chính
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Mưa kỹ thuật số
+UI.strings::Eyes	Mắt
+UI.strings::Grid Sections	Số ô lưới
+UI.strings::Blob Jello	Khối thạch
+UI.strings::Pixel Kaleido Burst	Bùng nổ vạn hoa pixel
+UI.strings::Preparing camera	Đang chuẩn bị camera
+UI.strings::Remove	Gỡ bỏ
+UI.strings::This resets the colors and pattern on this page to their defaults.	Thao tác này đưa màu sắc và họa tiết trên trang về mặc định.
+UI.strings::Unassigned	Chưa gán
+UI.strings::Camera	Camera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Xung tiếng vọng
+UI.strings::UI_REDO	Làm lại
+UI.strings::Neon Ember	Than hồng neon
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Cho ánh sáng chạy theo âm thanh trực tiếp, mic, line-in hoặc âm thanh hệ thống.
+UI.strings::Full	Độ phân giải đầy đủ
+UI.strings::Restore to Defaults	Khôi phục mặc định
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Sửa
+UI.strings::0.5x Ultra Wide	Siêu rộng 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Hoàn tác
+UI.strings::Color	Màu
+UI.strings::Skip	Bỏ qua
+UI.strings::1x Wide	Rộng 1×
+UI.strings::Oil Swirl	Xoáy dầu
+UI.strings::Configure Audio	Cấu hình âm thanh
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Xung đan thị sai
+UI.strings::Pick an input source. You can change this any time in Settings.	Chọn nguồn đầu vào. Bạn có thể đổi bất cứ lúc nào trong Cài đặt.
+UI.strings::Adjust Bass, Mid, and Treble bands	Chỉnh các dải trầm, trung và cao
+UI.strings::Unused	Chưa dùng
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Gợn sóng lan ra từ mọi đường viền và bẻ cong màu sắc như mặt nước.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Chạm vào một vật thể để giữ lại hoặc bỏ đi.
+UI.strings::Bubbles	Bong bóng
+UI.strings::Connections	Kết nối
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Biển neon
+UI.strings::Please try again.	Vui lòng thử lại.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Chỉ dùng được với hình Đường nét ảnh.
+UI.strings::Style	Kiểu
+UI.strings::Device	Thiết bị
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Theo nhịp: giữ nguyên khi âm thanh còn trên vạch, rồi giảm xuống.
+UI.strings::Pad or key	Pad hoặc phím
+UI.strings::Receive wireless video from another device.	Nhận video không dây từ thiết bị khác.
+UI.strings::Add Background Image	Thêm ảnh nền
+UI.strings::No controllable input selected	Chưa chọn đầu vào có thể điều khiển
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Cầu vồng
+UI.strings::Enable Mask Mode	Bật chế độ mặt nạ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Các đường độ sâu rách và đổi màu bò khắp hình dạng.
+UI.strings::Grid Line Color	Màu đường lưới
+UI.strings::Shape	Hình dạng
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Kích thước cọ
+UI.strings::Front Camera	Camera trước
+UI.strings::How will you drive the show?	Bạn sẽ điều khiển buổi trình diễn thế nào?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Chọn nguồn để phân tích cho hiệu ứng phản ứng theo âm thanh trực tiếp.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Các đường độ sâu màu cầu vồng cùng lan đi và đập nhịp.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Kim loại gò búa sắc ấm dưới ánh sáng lướt chậm.
+UI.strings::PHOTO_DEPTH_LOADING	Đang tải ảnh…
+UI.strings::Switch Scene (Backward)	Chuyển cảnh (lùi)
+UI.strings::Connected: %@	Đã kết nối: %@
+UI.strings::Abstract Ink Vortex	Xoáy mực trừu tượng
+UI.strings::UI_IMPORT_FROM_PHOTOS	Nhập từ Ảnh
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Kính cầu vồng khúc xạ với các điểm sáng di chuyển trên bề mặt.
+UI.strings::Recommended	Đề xuất
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Ánh sáng di chuyển làm lộ độ cao qua các điểm sáng và bóng đổ.
+UI.strings::Filled	Tô kín
+UI.strings::Text	Văn bản
+UI.strings::Live VJ	Live VJ
+UI.strings::Overlay Accent	Nhấn vùng chồng lấp
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Những ô kính màu đá quý phát sáng uốn theo độ sâu của vật thể.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Ranh giới màu liên tục quét qua độ sâu theo một chiều.
+UI.strings::Shader	Bộ đổ bóng
+UI.strings::Adjust	Điều chỉnh
+UI.strings::Controls the local mapping editor shape design.	Điều khiển kiểu dáng hình trong trình chỉnh sửa mapping trên thiết bị.
+UI.strings::DEPTH_CROP_GUIDE	Kéo các góc để đổi kích thước hoặc kéo bên trong để di chuyển. “Chữ nhật” giữ các cạnh thẳng; “Tự do” cho phép di chuyển từng góc riêng.
+UI.strings::Pie Shape	Hình quạt tròn
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Cho phép truy cập camera trong Cài đặt để dùng tính năng theo dõi tay và khuôn mặt.
+UI.strings::Timeline	Dòng thời gian
+UI.strings::Squiggle Contours	Viền uốn lượn
+UI.strings::Interference	Giao thoa
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Mặt giác pha lê
+UI.strings::DEPTH_DETECTION_SUBTITLE	Biến ảnh thành hình dạng với hiệu ứng theo độ sâu.
+UI.strings::Monthly	Hàng tháng
+UI.strings::No HomeKit light bulbs found.	Không tìm thấy bóng đèn HomeKit.
+UI.strings::External	Bên ngoài
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Tia sét phân nhánh men theo bề mặt lồi lõm, để lại dư sáng dịu nhẹ.
+UI.strings::Sine Warp Thing	Biến dạng sóng sin
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Sương plasma trừu tượng
+UI.strings::Any	Mọi nốt
+UI.strings::Brush Cycle	Chu kỳ cọ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Xung đám mây điểm
+UI.strings::Vhs Tape Contour	Đường viền băng VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Một lượt quét ngược lạnh giá làm lộ các bậc độ sâu tinh tế.
+UI.strings::Abstract Pulse Veins	Mạch đập trừu tượng
+UI.strings::Listening for Note	Đang chờ nốt
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Xung khe nứt lặp
+UI.strings::No device connected	Chưa kết nối thiết bị
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Theo phím: giữ nguyên khi phím còn được nhấn, giảm xuống khi nhả ra.
+UI.strings::Recent	Gần đây
+UI.strings::Get notified	Nhận thông báo
+UI.strings::Play All Visuals	Phát mọi hình ảnh
+UI.strings::Play Once	Phát một lần
+UI.strings::Restore Purchases	Khôi phục giao dịch mua
+UI.strings::Synthwave Chrome Road	Đường crôm synthwave
+UI.strings::Delete	Xóa
+UI.strings::Tags locked. Capturing...	Đã khóa dấu. Đang chụp…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Hình ảnh vỡ thành những mảnh kính màu trôi dạt.
+UI.strings::PULSE_VISUALS	Xung
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Chụp hoặc chọn một ảnh. Chúng tôi sẽ xóa nền và tính độ sâu ngay trên thiết bị của bạn.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Cài đặt Đồng bộ âm thanh áp dụng cho mọi hình ảnh trong dự án.
+UI.strings::Bend	Uốn
+UI.strings::Kaleido2	Kính vạn hoa 2
+UI.strings::Chrome Weave	Đan crôm
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Lửa viền
+UI.strings::Psychedelic Velvet Star	Sao nhung ảo giác
+UI.strings::DEPTH_CROP_RESET	Đặt lại vùng cắt
+UI.strings::Get Started	Bắt đầu
+UI.strings::Sky	Xanh da trời
+UI.strings::Bend ch %d	Uốn kênh %d
+UI.strings::Would you like push notifications?	Bạn có muốn nhận thông báo đẩy?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Xung dòng sườn dốc
+UI.strings::Mapping Design	Thiết kế ánh xạ
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Đặt câu hỏi hoặc cho chúng tôi biết cách cải thiện Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Mở Audio MIDI Setup trên Mac
+UI.strings::DEPTH_REVIEW_GUIDE	Vùng sáng hơn là gần hơn. “Tiếp” sẽ thêm hình này đúng vị trí trong ảnh; hãy di chuyển và biến dạng hình để căn chỉnh.
+UI.strings::Smart Bulb	Bóng đèn thông minh
+UI.strings::Template Image Opacity	Độ đục của ảnh mẫu
+UI.strings::Draw	Vẽ
+UI.strings::Bank Controls	Điều khiển bank
+UI.strings::Ambient Glow	Ánh sáng dịu
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Các đường đồng mức vẽ từ sáng và tối trôi khắp hình ảnh.
+UI.strings::BuiltInTrueDepthCamera	Camera TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	Dùng camera tích hợp hoặc thêm nguồn ngoài.
+UI.strings::Laser Lattice	Lưới laser
+UI.strings::Brush Speed	Tốc độ cọ
+UI.strings::Face Tracking adds eye circle controls here.	Theo dõi khuôn mặt sẽ thêm các điều khiển vòng tròn mắt tại đây.
+UI.strings::Onion Skin Frames	Khung hình tham chiếu
+UI.strings::Large-scale mapping	Ánh xạ quy mô lớn
+UI.strings::Accent	Màu nhấn
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Sắc xà cừ dịu nhẹ lung linh trên các đường nét bề mặt.
+UI.strings::PHOTO_LINES_SUBTITLE	Biến bức tranh hoặc ảnh thành hình có hiệu ứng chạy theo các đường nét.
+UI.strings::Clear	Xóa
+UI.strings::Window	Cửa sổ
+UI.strings::Free	Tự do
+UI.strings::DEPTH_USE_PHOTO	Dùng ảnh
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Trên thiết bị chính, chọn “Đầu vào video trực tiếp”, rồi chọn “Tìm video từ xa”.
+UI.strings::Ready	Sẵn sàng
+UI.strings::BEST SIGNAL	TÍN HIỆU TỐT NHẤT
+UI.strings::Privacy Policy	Chính sách quyền riêng tư
+UI.strings::Psychedelic	Ảo giác
+UI.strings::Saved	Đã lưu
+UI.strings::Not assigned	Chưa gán
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Các bậc độ sâu phập phồng và sáng lên nối tiếp nhau.
+UI.strings::Info	Thông tin
+UI.strings::Stop Cast	Dừng truyền
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Các đường độ sâu xoắn ốc xoay khắp bề mặt.
+UI.strings::Sketch Animation	Hoạt ảnh phác thảo
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Những sao chổi ánh sáng lao dọc theo mọi đường nét trong ảnh.
+UI.strings::Speed	Tốc độ
+UI.strings::Special Offer	Ưu đãi đặc biệt
+UI.strings::React to your mapped shapes	Phản ứng với hình dạng đã ánh xạ
+UI.strings::Fade	Mờ dần
+UI.strings::Looking for body	Đang tìm cơ thể
+UI.strings::Neon Ribbons	Ruy băng neon
+UI.strings::No saved sketches yet.	Chưa có phác thảo nào được lưu.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Tô để xóa các vùng hoặc thêm lại. Dùng hai ngón tay để di chuyển và thu phóng.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Lỗi: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Sóng nhung
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Các vòng độ sâu rực sáng trôi và chập chờn như than hồng.
+UI.strings::Density	Mật độ
+UI.strings::Your project will be auto-saved.	Dự án sẽ được lưu tự động.
+UI.strings::Psychedelic Candy Warp	Kẹo méo ảo giác
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Không thể tải mô hình độ sâu. Hãy kiểm tra kết nối và chạm “Thử lại”.
+UI.strings::Warp	Biến dạng
+UI.strings::Triangle	Sóng tam giác
+UI.strings::White	Trắng
+UI.strings::Auto	Tự động
+UI.strings::Switch Scene (Forward)	Chuyển cảnh (tới)
+UI.strings::Shaders	Shader
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Các tế bào phát sáng nhấp nháy trôi dọc theo bề mặt trong ảnh.
+UI.strings::External Watermark	Hình mờ ngoài
+UI.strings::App animations can cause visuals to lag or drop frames.	Hoạt ảnh ứng dụng có thể khiến hình ảnh bị trễ hoặc mất khung hình.
+UI.strings::Border Color	Màu viền
+UI.strings::PHOTO_LINES_FEWER	Ít đường nét hơn
+UI.strings::Your current session will close.	Phiên hiện tại sẽ đóng.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Một làn nóng quét qua, để lại các lớp rực sáng phía sau.
+UI.strings::Camera access is needed	Cần quyền truy cập camera
+UI.strings::Microphone	Micrô
+UI.strings::PHOTO_DEPTH_FAILED	Không thể xử lý ảnh này. Hãy thử lại hoặc quay lại và chọn ảnh khác.
+UI.strings::PHOTO_DEPTH_CLOSE	Đóng
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Ánh nước đại dương
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Không tìm thấy chủ thể ở tiền cảnh. Hãy quay lại và thử ảnh có chủ thể tách biệt rõ hơn với nền.
+UI.strings::Line-in or System Output	Line-in hoặc âm thanh hệ thống
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	Nhấp đúp Network trong MIDI Studio
+UI.strings::Reset	Đặt lại
+UI.strings::Oscillo Ring	Vòng dao động
+UI.strings::Synthwave Glow Rain	Mưa sáng synthwave
+UI.strings::UI_SAVE	Lưu
+UI.strings::Amoeba Smooth	Amip mượt
+UI.strings::Ring	Vòng
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Hình ảnh được dựng lại từ những chấm truyện tranh trôi dạt.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Bật thông báo để nhận tính năng mới và nhắc nhở hữu ích.
+UI.strings::UI_OPEN	Mở
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Xung băng (bản gốc)
+UI.strings::Sine	Sóng sin
+UI.strings::Mint	Bạc hà
+UI.strings::PHOTO_LINES_TRACING	Đang dò đường nét…
+UI.strings::Choose Parameter	Chọn tham số
+UI.strings::DEPTH_CROP_FREE	Tự do
+UI.strings::Disable app animations	Tắt hoạt ảnh ứng dụng
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Điều chỉnh các giá trị trực tiếp và dấu theo dõi hiển thị trên hình ảnh camera.
+UI.strings::Previous Sketches	Phác thảo trước
+UI.strings::UI_CAMERA	Camera
+UI.strings::Pixel Acid Checker	Bàn cờ pixel rực sắc
+UI.strings::Enable audio reactive	Bật phản ứng theo âm thanh
+UI.strings::Liquid	Chất lỏng
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Phản ứng với hình dạng
+UI.strings::Square Sequence Tiles	Gạch ô vuông nối tiếp
+UI.strings::Output	Đầu ra
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Dải lụa plasma
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Chạm Học, rồi nhấn nút trên bộ điều khiển. Được lưu trên thiết bị này cho mọi dự án.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Chọn cách kết nối phù hợp với bộ điều khiển, máy tính hoặc thiết bị của bạn.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Từng chuỗi ba tiếng vọng mờ dần di chuyển qua mọi lớp độ sâu.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Ánh sáng xiên
+UI.strings::Redo	Làm lại
+UI.strings::Bass	Trầm
+UI.strings::Keep Editing	Tiếp tục chỉnh sửa
+UI.strings::Show Visual	Hiện hình ảnh
+UI.strings::Checkerboard Sections	Số ô bàn cờ
+UI.strings::AUD	ÂM
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Cho phép truy cập micrô và dùng âm thanh trong phòng để điều khiển hình ảnh.
+UI.strings::Connect the controller with USB or an adapter	Kết nối bộ điều khiển qua USB hoặc bộ chuyển đổi
+UI.strings::Time to rise to the top.	Thời gian để tăng lên đỉnh.
+UI.strings::Pair controller	Ghép đôi bộ điều khiển
+UI.strings::Got feedback?	Có góp ý?
+UI.strings::UI_RESET	Đặt lại
+UI.strings::Audio • Treble	Âm thanh • Cao
+UI.strings::DEPTH_REMOVING_BACKGROUND	Đang xóa nền…
+UI.strings::Pixel Square Tunnel	Hầm vuông pixel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Xung đèn phù điêu
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Trước • %@
+UI.strings::Configure	Cấu hình
+UI.strings::Return Home?	Quay về màn hình chính?
+UI.strings::Cloudscape Drift	Mây trôi
+UI.strings::Pick the tool that feels closest to your current workflow.	Chọn công cụ gần nhất với quy trình hiện tại của bạn.
+UI.strings::Recent Messages	Thông điệp gần đây
+UI.strings::Medium	Vừa
+UI.strings::Warp Plasma	Plasma biến dạng
+UI.strings::Level it holds at while the trigger is on.	Mức được giữ trong lúc kích hoạt còn bật.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Vàng gò búa rực sáng khi một làn sóng dịu chạm tới từng lớp độ sâu.
+UI.strings::What audio should it follow?	Nó nên theo âm thanh nào?
+UI.strings::MIDI Monitor	Giám sát MIDI
+UI.strings::BEST FOR COMPUTER SETUPS	TỐT NHẤT CHO THIẾT LẬP MÁY TÍNH
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Xung sonar
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Sơn tan chảy
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Bầy đom đóm
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Xung bậc thang
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Dùng giao diện âm thanh, bàn trộn hoặc đầu ra được định tuyến để có tín hiệu sạch hơn.
+UI.strings::Ready-made video loops	Vòng lặp video có sẵn
+UI.strings::Tap to learn	Chạm để gán
+UI.strings::Off	Tắt
+UI.strings::UI_SELECT_PHOTO	Chọn ảnh
+UI.strings::Time to fall back to zero once the trigger ends.	Thời gian để giảm về mức 0 sau khi kích hoạt kết thúc.
+UI.strings::Audio	Âm thanh
+UI.strings::Grid	Lưới
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Hai trường đường kẻ ngược chiều tạo nên những va chạm rực sáng.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Sắc cầu vồng mượt mà luân chuyển theo phạm vi độ sâu.
+UI.strings::Mid	Trung
+UI.strings::Ready. Tags found.	Sẵn sàng. Đã thấy dấu.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Những mạch nóng chảy rực sáng chảy qua bề mặt được định hình theo độ sâu.
+UI.strings::%@ active	%@ đang hoạt động
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Gợn sóng đường viền
+UI.strings::Perfect for animating via timeline or reacting to audio	Phù hợp để tạo hoạt ảnh trên dòng thời gian hoặc phản ứng theo âm thanh
+UI.strings::Neon Runner	Đường chạy neon
+UI.strings::Hand Tracking	Theo dõi bàn tay
+UI.strings::NO CABLES	KHÔNG CẦN DÂY
+UI.strings::Targets	Đích
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Quét radar
+UI.strings::LOW LATENCY	ĐỘ TRỄ THẤP
+UI.strings::PHOTO_DEPTH_OK	OK
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Xoay núm, kéo fader hoặc nhấn pad — mọi tín hiệu bộ điều khiển gửi đi đều hiện ở đây.
+UI.strings::Neon Strands	Sợi neon
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Xung cực quang
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Đường viền neon
+UI.strings::Synthwave Wire Tunnel	Hầm khung dây synthwave
+UI.strings::Ready. Hold still.	Sẵn sàng. Giữ yên.
+UI.strings::Cycle Speed	Tốc độ chu kỳ
+UI.strings::Live Performances	Biểu diễn trực tiếp
+UI.strings::PHOTO_DEPTH_LIBRARY	Chọn ảnh
+UI.strings::All	Tất cả
+UI.strings::Modulation settings are project-wide on all visuals.	Cài đặt điều biến áp dụng cho mọi hình ảnh trong dự án.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Hình ảnh bất chợt bị xé thành các khối và màu sắc lệch nhau.
+UI.strings::UI_ADD	Thêm
+UI.strings::Box Grid	Lưới lập phương
+UI.strings::DEPTH_DOWNLOADING	Đang tải mô hình độ sâu…
+UI.strings::Live	Trực tiếp
+UI.strings::UI_BACKGROUND	Nền
+UI.strings::Rotation	Xoay
+UI.strings::Spin	Quay
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Không tìm thấy vật thể riêng. Dùng Xóa để bỏ các vùng.
+UI.strings::Nothing received yet	Chưa nhận được gì
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Các đường băng rạn vỡ trượt và lấp lánh qua độ sâu.
+UI.strings::OK	OK
+UI.strings::Applies to the external display output.	Áp dụng cho đầu ra màn hình ngoài.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Chúng tôi có thể báo về mẫu mới, tính năng mới và nhắc nhở hữu ích.
+UI.strings::Power	Nguồn
+UI.strings::Note	Nốt
+UI.strings::Restore	Khôi phục
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Bật quyền truy cập camera cho Lazy Lighting trong Cài đặt hoặc chọn ảnh bên dưới.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Mạng nhịp đập trừu tượng
+UI.strings::Microphone access denied	Quyền truy cập micrô bị từ chối
+UI.strings::Geometric	Hình học
+UI.strings::Min	Tối thiểu
+UI.strings::Open MIDI settings and confirm it appears	Mở cài đặt MIDI và xác nhận nó xuất hiện
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Màu sáng nhỏ giọt thành vệt cho đến khi gặp một đường biên.
+UI.strings::Press a button…	Nhấn nút…
+UI.strings::DEPTH_REVIEW_TITLE	Xem lại độ sâu
+UI.strings::Neon Boxes	Khối neon
+UI.strings::Projection Mapping	Ánh xạ trình chiếu
+UI.strings::Source	Nguồn
+UI.strings::Flow Gradient	Chuyển sắc trôi
+UI.strings::Sketch Flow	Quy trình phác thảo
+UI.strings::Brightness	Độ sáng
+UI.strings::Fit	Căn vừa
+UI.strings::Turbo Lence	Nhiễu loạn
+UI.strings::CAMERAS	Camera
+UI.strings::Frames Per Second	Khung hình mỗi giây
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Góc và điểm giao trở thành những ngôi sao lấp lánh nối thành chòm sao.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Bụi vũ trụ
+UI.strings::Photo Library	Thư viện ảnh
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Tải xuống
+UI.strings::PHOTO_DEPTH_CAMERA	Chụp ảnh
+UI.strings::Controller	Bộ điều khiển
+UI.strings::CC	CC
+UI.strings::Annual	Hàng năm
+UI.strings::DEPTH_RETRY	Thử lại
+UI.strings::Incoming MIDI ready	Đầu vào MIDI đã sẵn sàng
+UI.strings::Undo	Hoàn tác
+UI.strings::Ball Drop	Bóng rơi
+UI.strings::Holiday	Lễ hội
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Cao
+UI.strings::DEPTH_SETTING_UP	Đang thiết lập nhận diện độ sâu…
+UI.strings::Input	Đầu vào
+UI.strings::Open Settings	Mở Cài đặt
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Đang kết nối với %@…
+UI.strings::Choose the input source	Chọn nguồn đầu vào
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Quét laser
+UI.strings::How is MIDI connected?	MIDI được kết nối thế nào?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume hoặc ứng dụng khác gửi Network MIDI.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Pop chấm bán sắc
+UI.strings::Brush Size	Cỡ cọ
+UI.strings::Visuals & Motion	Hình ảnh & chuyển động
+UI.strings::Connect an interface or routed system output, then choose the source.	Kết nối giao diện âm thanh hoặc đầu ra hệ thống được định tuyến, rồi chọn nguồn.
+UI.strings::Custom	Tùy chỉnh
+UI.strings::Shapes	Hình dạng
+UI.strings::FOUND	ĐÃ TÌM THẤY
+UI.strings::Move	Di chuyển
+UI.strings::Play	Phát
+UI.strings::Pop-up events	Sự kiện pop-up
+UI.strings::Hue	Sắc độ
+UI.strings::UI_SEND	Gửi
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Các mặt giác màu đá quý bắt ánh sáng di chuyển trên bản đồ độ sâu.
+UI.strings::Psychedelic Oil	Dầu ảo giác
+UI.strings::BuiltInWideAngleCamera	Camera góc rộng
+UI.strings::Brand new to this	Hoàn toàn mới
+UI.strings::Exporting...	Đang xuất...
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Những dải màn xanh lục và tím uốn cong, trôi theo độ sâu.
+UI.strings::PHOTO_DEPTH_TITLE	Nhận diện độ sâu
+UI.strings::Dot	Chấm
+UI.strings::Return Rate	Tốc độ trở lại
+UI.strings::Solid Color	Màu đơn
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Toàn bộ ảnh
+UI.strings::Band	Dải
+UI.strings::DEPTH_VISUALS_SUBTITLE	Chỉ dùng được với hình dạng độ sâu.
+UI.strings::Neon Contour Field	Trường đường viền neon
+UI.strings::Pixel Plasma Tiles	Gạch plasma pixel
+UI.strings::Random	Ngẫu nhiên
+UI.strings::Audio Bands	Dải âm thanh
+UI.strings::Abstract Matter Bloom	Vật chất nở hoa trừu tượng
+UI.strings::Mask	Mặt nạ
+UI.strings::Resume Last Drawing	Tiếp tục bản vẽ gần nhất
+UI.strings::Importing video	Đang nhập video
+UI.strings::Save Current Frame to Photos	Lưu khung hiện tại vào Ảnh
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Xung tiếng vọng (bản gốc)
+UI.strings::Watermark	Hình mờ
+UI.strings::Modulation	Điều biến
+UI.strings::Tracked Parameters	Tham số được theo dõi
+UI.strings::Eye Indicators	Chỉ báo mắt
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Cài đặt hình mờ
+UI.strings::Abstract Ribbon Storm	Bão ruy băng trừu tượng
+UI.strings::Turn one control at a time.	Xoay từng nút điều khiển một.
+UI.strings::Attack	Thời gian lên
+UI.strings::GREAT FOR AMBIENT ROOMS	Phù hợp tạo không gian thư giãn
+UI.strings::PHOTO_SHAPE_TITLE	Cắt vật thể
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Chưa có tham số liên kết với khuôn mặt
+UI.strings::Lavender	Oải hương
+UI.strings::DEPTH_DETECTION_TITLE	Nhận diện độ sâu
+UI.strings::Treb	Cao
+UI.strings::CTRL	Đ.KH.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Nhiều tiếng vọng sáng di chuyển qua các lớp độ sâu.
+UI.strings::Listening for CC	Đang chờ CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Xung bậc thang (bản gốc)
+UI.strings::Allow microphone access when prompted	Cho phép truy cập micrô khi được hỏi
+UI.strings::Rot	xoay
+UI.strings::Bubble Edge	Viền bong bóng
+UI.strings::Opacity (All)	Độ đục (tất cả)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Một ngọn đèn thấp xoay quanh hình ảnh và chạm khắc các nét thành phù điêu.
+UI.strings::Value Indicators	Chỉ báo giá trị
+UI.strings::Abstract Square Tunnel	Hầm vuông trừu tượng
+UI.strings::Sides	Số cạnh
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Xung khe nứt (bản gốc)
+UI.strings::Turbulence	Nhiễu loạn
+UI.strings::Trigger	Kích hoạt
+UI.strings::PHOTO_LINES_ADD_SHAPE	Thêm hình
+UI.strings::ch %d	kênh %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Nếp gấp nhung được tạc hứng ánh sáng màu dịu nhẹ.
+UI.strings::Connect your audio interface or mixer	Kết nối giao diện âm thanh hoặc bàn trộn
+UI.strings::Overlay Indicators	Chỉ báo phủ trên ảnh
+UI.strings::MIDI controller connected	Đã kết nối bộ điều khiển MIDI
+UI.strings::Missing Visual	Thiếu hình ảnh
+UI.strings::How to set up Network MIDI in Ableton / Logic	Cách thiết lập Network MIDI trong Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Xung cầu vồng
+UI.strings::Position	Vị trí
+UI.strings::No parameters available	Không có tham số
+UI.strings::PHOTO_LINES_MORE	Nhiều đường nét hơn
+UI.strings::Plasma Glow	Ánh sáng plasma
+UI.strings::Visuals	Hình ảnh
+UI.strings::LIVE VIDEO	Video trực tiếp
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Hỗ trợ hiệu ứng chiều sâu
+UI.strings::Synth Tiles	Gạch synth
+UI.strings::Not Now	Để sau
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Xung vàng nóng chảy
+UI.strings::USB MIDI Device	Thiết bị USB MIDI
+UI.strings::Audio • Total	Âm thanh • Tổng
+UI.strings::No active visual	Không có hình ảnh đang hoạt động
+UI.strings::Switching camera	Đang đổi camera
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Crôm phản chiếu hiện ra khi một làn sóng dịu đi qua từng lớp độ sâu.
+UI.strings::Background Image	Ảnh nền
+UI.strings::Neon Pulse	Nhịp neon
+UI.strings::Wireless MIDI	MIDI không dây
+UI.strings::Try again	Thử lại
+UI.strings::Taking photo	Đang chụp ảnh
+UI.strings::Split Canvas	Chia vùng vẽ
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Phần cắt của bạn
+UI.strings::Professional Install	Lắp đặt chuyên nghiệp
+UI.strings::Enable this iPhone in the Directory list	Bật iPhone này trong danh sách Directory
+UI.strings::Pause All Visuals	Tạm dừng mọi hình ảnh
+UI.strings::Customize	Tùy chỉnh
+UI.strings::Close Sketch	Đóng phác thảo
+UI.strings::Dual Wide	Camera góc rộng kép
+UI.strings::Network Session 1	Phiên mạng 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Phát quang sinh học
+UI.strings::4 tags found	Đã tìm thấy 4 dấu
+UI.strings::Neon Aurora	Cực quang neon
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Mỗi vùng màu từ từ đổi sắc theo nhịp riêng của nó.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Xung cầu vồng (bản gốc)
+UI.strings::Sine Warp	Biến dạng sóng sin
+UI.strings::Videos	Video
+UI.strings::UI_SELECT_ALL	Chọn tất cả
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Những dải lụa neon rực rỡ uốn quanh bề mặt trong ảnh.
+UI.strings::PHOTO_LINE_VISUALS	Đường nét ảnh
+UI.strings::Watch · 2 min	Xem · 2 phút
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Những sợi sáng đan xen dịch chuyển với tốc độ khác nhau trên bề mặt độ sâu.
+UI.strings::No Source	Không có nguồn
+UI.strings::Start	Bắt đầu
+UI.strings::Turn on Bluetooth for this device	Bật Bluetooth cho thiết bị này
+UI.strings::Menu	Menu
+UI.strings::Crop	Cắt
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Làn khói cực quang dịu nhẹ nhịp nhàng lan qua độ sâu của ảnh.
+UI.strings::Visual	Hình ảnh
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Bảng màu sống động
+UI.strings::Synthwave Neon Sun Bands	Mặt Trời neon sọc synthwave
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Nhiễu dữ liệu
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Phạm vi: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Xung giao thoa (bản gốc)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Độ nhạy đường nét
+UI.strings::Channel %d	Kênh %d
+UI.strings::BuiltInTripleCamera	Camera ba ống kính
+UI.strings::Ready. Looking for 4 tags.	Sẵn sàng. Đang tìm 4 dấu.
+UI.strings::Tap to enable microphone	Nhấn để bật micrô
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Những nét bút ánh sáng đi theo nét cọ và vẽ lại hình ảnh.
+UI.strings::Audio Reactive	Phản ứng theo âm thanh
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Xung băng
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Luồng quét phát sáng lướt từ các bề mặt xa về phía gần.
+UI.strings::Time to settle from the top down to the sustain level.	Thời gian để hạ từ đỉnh xuống mức duy trì.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Chiều sâu
+UI.strings::UI_PAIR	Ghép đôi
+UI.strings::Hand	Tay
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Mỗi đường viền trở thành một ống neon kêu rè rè và chập chờn.
+UI.strings::Pixel	Điểm ảnh
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Đường nét
+UI.strings::Searching for main device...	Đang tìm thiết bị chính…
+UI.strings::UI_RENAME	Đổi tên
+UI.strings::Icon	Biểu tượng
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Bật Network Session 1 trên Mac và trỏ tới iPhone này.
+UI.strings::Parameter	Tham số
+UI.strings::VJ Loops	Vòng lặp VJ
+UI.strings::Music & DAWs	Âm nhạc & DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Bão điện
+UI.strings::Waveform	Dạng sóng
+UI.strings::FASTEST SETUP	THIẾT LẬP NHANH NHẤT
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Xung quỹ đạo
+UI.strings::Large	Lớn
+UI.strings::Connect your DAW	Kết nối DAW của bạn
+UI.strings::DEPTH_RETRY_GUIDE	Thử lại hoặc chụp lại ảnh.
+UI.strings::Distance	Khoảng cách
+UI.strings::Loading HomeKit bulbs...	Đang tải bóng đèn HomeKit...
+UI.strings::Contours	Đường viền
+UI.strings::Release	Thời gian nhả
+UI.strings::Search for Remote Video	Tìm video từ xa
+UI.strings::Body tracking test	Kiểm tra theo dõi cơ thể
+UI.strings::Effects	Hiệu ứng
+UI.strings::Live Video	Video trực tiếp
+UI.strings::Connect input	Kết nối đầu vào
+UI.strings::Back	Quay lại
+UI.strings::PHOTO_LINES_NONE_FOUND	Không tìm thấy đường nét nào. Hãy kéo về phía "Nhiều đường nét hơn".
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Giọt mưa đọng lại và lăn trên kính, bẻ cong màu sắc phía sau.
+UI.strings::Abstract Shape Rift	Khe nứt hình khối trừu tượng
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Màu sơn chảy theo chính những nét cọ của nó.
+UI.strings::Use as Remote Video	Dùng làm nguồn video từ xa
+UI.strings::Color Explosion	Bùng nổ sắc màu
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Các cột ký tự phát sáng rơi trên bề mặt lồi lõm.
+UI.strings::Secondary Color	Màu phụ
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Ánh sáng lung linh như mặt hồ bơi lướt trên độ sâu của vật thể.
+UI.strings::Levels Squares	Ô vuông nhiều tầng
+UI.strings::Bands	Dải
+UI.strings::Neon Polys	Đa giác neon
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Chụm hai ngón tay hoặc chạm hai lần để xem kỹ viền. Vùng bàn cờ là phần trong suốt.
+UI.strings::Circle Sequence Static	Chuỗi vòng tròn tĩnh
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Các đường viền phát sáng di chuyển qua những vùng cùng độ sâu.
+UI.strings::Welcome to Lazy Lighting	Chào mừng đến với Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Đường hầm mây trừu tượng
+UI.strings::Wireless Cast	Truyền không dây
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Camera kép
+UI.strings::DEPTH_CROP_RECTANGLE	Chữ nhật
+UI.strings::Square	Sóng vuông
+UI.strings::Torch	Đèn pin
+UI.strings::Camera output unavailable	Đầu ra camera không khả dụng
+UI.strings::Hardware input	Đầu vào phần cứng
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Vàng nóng chảy
+UI.strings::Audio • Mid	Âm thanh • Trung
+UI.strings::Audio Input	Đầu vào âm thanh
+UI.strings::Close	Đóng
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Ảnh tách nền đang trống. Hãy giảm ngưỡng, mở rộng viền hoặc đặt lại các điều chỉnh.
+UI.strings::Decay	Suy giảm
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Chế độ chiều sâu
+UI.strings::Connect Parameter	Kết nối tham số
+UI.strings::Return Home	Về trang chủ
+UI.strings::Map	Ánh xạ
+UI.strings::Take a Picture	Chụp ảnh
+UI.strings::Face	Mặt
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Camera tele
+UI.strings::Halloween	Halloween
+UI.strings::Hue Cycle	Chu kỳ sắc độ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Các lớp kính màu tách ra và khúc xạ ánh sáng khi chuyển động.
+UI.strings::Press a key on your MIDI device…	Nhấn một phím trên thiết bị MIDI…
+UI.strings::Tunnel	Đường hầm
+UI.strings::Oil Flow	Dòng dầu
+UI.strings::Flow	Dòng chảy
+UI.strings::Audio • Bass	Âm thanh • Trầm
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Hiện điều khiển Mặt nạ và Cắt bỏ trong thẻ Căn vừa.
+UI.strings::Size	Kích thước
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Dòng chảy nét cọ
+UI.strings::DEPTH_NEXT	Tiếp · Thêm hình
+UI.strings::Kaleido 2	Kính vạn hoa 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Crôm lỏng
+UI.strings::Controls	Điều khiển
+UI.strings::Reactive	Tương tác
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Ngọc trai óng ánh
+UI.strings::Select a bulb, then adjust the controls.	Chọn bóng đèn rồi điều chỉnh các nút điều khiển.
+UI.strings::Tap	Gõ nhịp
+UI.strings::Neon Smoke	Khói neon
+UI.strings::Onion Skin	Khung tham chiếu
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Đồ vật ở nhà
+UI.strings::Draw your own flowing visuals	Tự vẽ hình ảnh chuyển động mềm mại
+UI.strings::Box Ray	Tia lập phương
+UI.strings::Fairy Lights	Đèn dây trang trí
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Hỗ trợ hiệu ứng hình ảnh thường và video
+UI.strings::Glow	Phát sáng
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	Bàn phím MIDI USB, pad trống, giao diện MIDI và bộ điều khiển phần cứng.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Dự án của bạn sẽ được lưu tự động.
+UI.strings::Tap a lighting control and move a knob or key	Chạm vào một điều khiển ánh sáng, rồi xoay núm hoặc nhấn phím
+UI.strings::Max	Tối đa
+UI.strings::FX	Hiệu ứng
+UI.strings::Export	Xuất
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Đang gửi video đến %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Đường sét
+UI.strings::Save Failed	Không lưu được
+UI.strings::TRACKING VALUE	Giá trị theo dõi
+UI.strings::Liquid Bubbles	Bong bóng chất lỏng
+UI.strings::Look	Diện mạo
+UI.strings::How do you plan to use Lazy Lighting?	Bạn định dùng Lazy Lighting như thế nào?
+UI.strings::Saw	Răng cưa
+UI.strings::Dist	cự ly
+UI.strings::Triple Camera	Camera ba ống kính
+UI.strings::iPhone Microphone	Micrô iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Dự án thử nghiệm – Các thay đổi không được lưu
+UI.strings::Preview	Xem trước
+UI.strings::Purchase Failed	Mua không thành công
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Tia sáng chạy
+UI.strings::DEPTH_CUTOUT_GUIDE	Dùng ảnh tách nền này để tính độ sâu.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Ngọn lửa bốc lên và lập lòe từ mọi đường viền.
+UI.strings::Opacity	Độ đục
+UI.strings::DEPTH_EDIT_CROP	Sửa vùng cắt
+UI.strings::Show Watermark	Hiển thị hình mờ
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Thêm
+UI.strings::VHS Tape Contour	Đường viền băng VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Dòng dung nham
+UI.strings::Abstract Pulse Core	Lõi nhịp đập trừu tượng
+UI.strings::Envelope	Đường bao
+UI.strings::Add visuals on the play screen first	Thêm hình ảnh trên màn hình Phát trước
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Đường quét màu lục lam và viền phát sáng làm nổi bật bề mặt lồi lõm.
+UI.strings::Image	Ảnh
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Hình dạng biến thành các điểm được đặt theo độ sâu và xoay trong không gian.
+UI.strings::ADJUSTMENT	Điều chỉnh
+UI.strings::UI_SHAPE	Hình dạng
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Một ranh giới di động đổi màu các tầng độ sâu.
+UI.strings::Hobby	Sở thích
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Xung giao thoa
+UI.strings::Display visual on creation	Hiển thị hình ảnh khi tạo
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Các mặt quét cong xoay vòng trên những đường độ sâu cố định.
+UI.strings::RECOMMENDED FOR LIVE SETS	NÊN DÙNG CHO LIVE SET
+UI.strings::Pixel Rainbow Spiral	Xoắn ốc cầu vồng pixel
+UI.strings::Body Tracking	Theo dõi cơ thể
+UI.strings::Import	Nhập
+UI.strings::Move a knob or key to test incoming MIDI	Xoay núm hoặc nhấn phím để kiểm tra MIDI đầu vào
+UI.strings::Capturing without tags	Đang chụp không có dấu
+UI.strings::Fires each time the volume rises past the line below.	Kích hoạt mỗi khi âm lượng vượt qua vạch bên dưới.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Chụp ảnh một vật thể hoặc bức tranh.
+UI.strings::Secondary	Màu phụ
+UI.strings::Checkerboard	Bàn cờ
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Xung than hồng (bản gốc)
+UI.strings::Wireless Controller	Bộ điều khiển không dây
+UI.strings::Connect	Kết nối
+UI.strings::BuiltInDualWideCamera	Camera góc rộng kép
+UI.strings::Restore Defaults?	Khôi phục mặc định?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Đom đóm bay lượn, nhấp nháy rồi đậu lên các đường nét.
+UI.strings::Indicators	Chỉ báo
+UI.strings::Abstract	Trừu tượng
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Đường đồng mức
+UI.strings::Frame Options	Tùy chọn khung
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Xung crôm lỏng
+UI.strings::Pattern	Họa tiết
+UI.strings::DEPTH_VISUALS	Hiệu ứng độ sâu
+UI.strings::Camera unavailable	Camera không khả dụng
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Kích hoạt mỗi khi dải %@ vượt qua vạch bên dưới.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Ánh sáng leo từ những sắc tối nhất đến vùng sáng rực nhất.
+UI.strings::Mode	Chế độ
+UI.strings::UI_DUPLICATE	Nhân bản
+UI.strings::UI_EDIT	Sửa
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Chưa có tham số liên kết với tay
+UI.strings::Not sure yet	Chưa chắc
+UI.strings::Oscillator	Bộ dao động
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Bật chế độ ghép đôi trên bộ điều khiển và kết nối qua MIDI Bluetooth.
+UI.strings::DEPTH_CALCULATING	Đang tính độ sâu…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Phác thảo hiện dần
+UI.strings::Connect audio input	Kết nối đầu vào âm thanh
+UI.strings::PHOTO_SHAPE_TAG_LINES	Dò theo đường nét
+UI.strings::Surface Pull	Sức căng bề mặt
+UI.strings::Trigger Point	Điểm kích hoạt
+UI.strings::Open Bluetooth MIDI and pair your controller	Mở MIDI Bluetooth và ghép đôi bộ điều khiển
+UI.strings::Dynamics	Độ động
+UI.strings::Use	Dùng
+UI.strings::Cancel	Hủy
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Hỗ trợ hiệu ứng đường nét
+UI.strings::VJ Loop %@	Vòng lặp VJ %@
+UI.strings::Channel	Kênh
+UI.strings::Connect wired MIDI	Kết nối MIDI có dây
+UI.strings::Outdoor mapping	Bề mặt ngoài trời
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Vật thể
+UI.strings::Thickness	Độ dày
+UI.strings::Smart Select	Chọn thông minh
+UI.strings::Sustain	Duy trì
+UI.strings::DEPTH_SOURCE_SUBJECT	Chủ thể
+UI.strings::Audio Sync	Đồng bộ âm thanh
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Các bậc độ sâu được tô bóng mượt mà rực sáng khi ánh sáng lướt qua.
+UI.strings::Export Failed	Xuất thất bại
+UI.strings::Tracking	Theo dõi
+UI.strings::Sync to BPM	Đồng bộ BPM
+UI.strings::Select your first visual	Chọn hình ảnh đầu tiên
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Xung khe nứt
+UI.strings::Continue	Tiếp tục
+UI.strings::Something else	Thứ khác
+UI.strings::Use the device mic for room audio and ambient sound.	Dùng mic của thiết bị cho âm thanh phòng và âm thanh môi trường.
+UI.strings::Parameters	Tham số
+UI.strings::Learn	Học
+UI.strings::Manual & Modulators	Thủ công & bộ điều biến
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Xung than hồng
+UI.strings::Network MIDI	MIDI mạng
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Xung quỹ đạo (bản gốc)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Mất kết nối với %@. Đang tìm…
+UI.strings::Saturation	Độ bão hòa
+UI.strings::New Preset	Thiết lập sẵn mới
+UI.strings::Save Drawing	Lưu bản vẽ
+UI.strings::Bluetooth MIDI Controller	Bộ điều khiển MIDI Bluetooth
+UI.strings::UI_SETTINGS	Cài đặt
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Các đường nét tự vẽ từng nét một rồi mờ dần.
+UI.strings::New visuals appear immediately when created.	Hình ảnh mới xuất hiện ngay khi được tạo.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Cực quang
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Cắt hình
+UI.strings::Pixel Solar Flare	Lóa Mặt Trời pixel
+UI.strings::Let us know how we can improve Lazy Lighting.	Hãy cho chúng tôi biết cách cải thiện Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Những ngôi sao lấp lánh trôi trên tinh vân được định hình theo độ sâu.
+UI.strings::Rainbow	Cầu vồng
+UI.strings::Art gallery	Phòng trưng bày nghệ thuật
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Hãy kéo thanh trượt cho đến khi xuất hiện các đường nét bạn muốn ánh sáng chạy theo.
+UI.strings::Configure Modulation	Cấu hình điều biến
+UI.strings::Fractal Ribbons	Ruy băng fractal
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Kích hoạt cảnh và điều biến tham số từ bộ điều khiển, DAW hoặc thiết bị.
+UI.strings::Add Frame	Thêm khung
+UI.strings::Motion	Chuyển động
+UI.strings::What software have you used?	Bạn đã dùng phần mềm nào?
+UI.strings::Face Tracking	Theo dõi khuôn mặt
+UI.strings::Mapping Style	Kiểu ánh xạ
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Thiết bị này không có camera khả dụng. Hãy chọn ảnh để thử cùng quy trình.
+UI.strings::MIDI Learn	Học MIDI
+UI.strings::Remote Video	Video từ xa
+UI.strings::CAMERA_BACK_NAME_FORMAT	Sau • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Tia laser quét qua và tóe lửa ở mọi đường nét nó cắt ngang.
+UI.strings::New Sketch	Phác thảo mới
+UI.strings::Device Display	Màn hình thiết bị
+UI.strings::Liquid Draw	Vẽ chất lỏng
+UI.strings::Spectrum	Phổ
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Phản chiếu chuyển động tạo hình bề mặt kim loại bóng loáng.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Kính mưa
+UI.strings::Animated procedural visuals	Hình ảnh động tạo bằng thuật toán
+UI.strings::BuiltInDualCamera	Camera kép
+UI.strings::Crop Clip	Cắt clip
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Núm xoay hoặc fader
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bộ điều khiển MIDI Bluetooth và thiết bị không dây ở gần.
+UI.strings::Glow Border	Viền phát sáng
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Cắm bộ điều khiển hoặc giao diện MIDI, rồi chọn trong cài đặt MIDI.
+UI.strings::Psychedelic Petal Tunnel	Hầm cánh hoa ảo giác
+UI.strings::Blobs	Khối mềm
+UI.strings::Disco Texture	Họa tiết disco
+UI.strings::No MIDI controller connected	Chưa kết nối bộ điều khiển MIDI
+UI.strings::Small	Nhỏ

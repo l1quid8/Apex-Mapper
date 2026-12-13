@@ -1,0 +1,239 @@
+{
+  "createdAt": "2026-10-21T12:00:00Z",
+  "lastMode": "mapping",
+  "mapping": {
+    "canvasRect": {
+      "h": 0.2813261408492664,
+      "w": 0.4989945417983338,
+      "x": 0.2505240086394927,
+      "y": 0.3593582091140263
+    },
+    "warpViews": [
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.50841,
+            "y": 0.473934
+          },
+          {
+            "x": 0.567779,
+            "y": 0.506705
+          },
+          {
+            "x": 0.496795,
+            "y": 0.539475
+          },
+          {
+            "x": 0.441728,
+            "y": 0.499374
+          }
+        ],
+        "warpID": "68B73042-F893-5A01-8023-85C1BE6396E2"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.441728,
+            "y": 0.499374
+          },
+          {
+            "x": 0.496795,
+            "y": 0.539475
+          },
+          {
+            "x": 0.498085,
+            "y": 0.615365
+          },
+          {
+            "x": 0.447751,
+            "y": 0.571383
+          }
+        ],
+        "warpID": "8B8D4923-772A-5E80-AF8E-AB8A1EEAD060"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.496795,
+            "y": 0.539475
+          },
+          {
+            "x": 0.567779,
+            "y": 0.506705
+          },
+          {
+            "x": 0.562186,
+            "y": 0.579576
+          },
+          {
+            "x": 0.498085,
+            "y": 0.615365
+          }
+        ],
+        "warpID": "C432D3EF-ACC3-55B2-8E05-0CBB78AD47BE"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.489481,
+            "y": 0.384678
+          },
+          {
+            "x": 0.564337,
+            "y": 0.398476
+          },
+          {
+            "x": 0.513143,
+            "y": 0.422622
+          },
+          {
+            "x": 0.432264,
+            "y": 0.405806
+          }
+        ],
+        "warpID": "5ED451C9-794C-5541-9F96-6E7FAC7E30DC"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.432264,
+            "y": 0.405806
+          },
+          {
+            "x": 0.513143,
+            "y": 0.422622
+          },
+          {
+            "x": 0.512282,
+            "y": 0.518778
+          },
+          {
+            "x": 0.439577,
+            "y": 0.493338
+          }
+        ],
+        "warpID": "DF2A96C1-C6F0-5255-A855-EA7666BA6ADB"
+      },
+      {
+        "cornerRadius": 0,
+        "isSelected": false,
+        "isSphere": false,
+        "isVisible": true,
+        "kind": "quad",
+        "points": [
+          {
+            "x": 0.513143,
+            "y": 0.422622
+          },
+          {
+            "x": 0.564337,
+            "y": 0.398476
+          },
+          {
+            "x": 0.559175,
+            "y": 0.482127
+          },
+          {
+            "x": 0.512282,
+            "y": 0.518778
+          }
+        ],
+        "warpID": "0611ECC9-2CAF-5A8F-B9C5-FCD72D6479D4"
+      }
+    ]
+  },
+  "name": "Wrapped Presents",
+  "play": {
+    "activeSlotIndex": 1,
+    "slots": [
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.5625,
+          "x": 0.21875,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-illustrated-pattern-forest-down-12s-16x9"
+        },
+        "isBankActive": false,
+        "maskInverse": true,
+        "maskWarpIDs": [
+          "5ED451C9-794C-5541-9F96-6E7FAC7E30DC",
+          "DF2A96C1-C6F0-5255-A855-EA7666BA6ADB",
+          "0611ECC9-2CAF-5A8F-B9C5-FCD72D6479D4"
+        ],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "68B73042-F893-5A01-8023-85C1BE6396E2",
+          "8B8D4923-772A-5E80-AF8E-AB8A1EEAD060",
+          "C432D3EF-ACC3-55B2-8E05-0CBB78AD47BE"
+        ],
+        "slotID": "9808EDD9-7594-55F1-AAD3-3CD4BC7644E1",
+        "videoCropUsesFittedCanvasCoordinates": true
+      },
+      {
+        "borderGlowEnabled": false,
+        "cropRect": {
+          "h": 1,
+          "w": 0.5625,
+          "x": 0.21875,
+          "y": 0
+        },
+        "fillViewEnabled": false,
+        "fxCropSplitIndex": 0,
+        "fxStack": [],
+        "input": {
+          "ext": "mp4",
+          "kind": "video",
+          "name": "xmas-illustrated-pattern-berry-left-12s-16xs9"
+        },
+        "isBankActive": false,
+        "maskInverse": false,
+        "maskWarpIDs": [],
+        "name": "",
+        "opacity": 1,
+        "selectedWarpIDs": [
+          "5ED451C9-794C-5541-9F96-6E7FAC7E30DC",
+          "DF2A96C1-C6F0-5255-A855-EA7666BA6ADB",
+          "0611ECC9-2CAF-5A8F-B9C5-FCD72D6479D4"
+        ],
+        "slotID": "1681C0EE-F5A2-5502-8350-2813181FC07E",
+        "videoCropUsesFittedCanvasCoordinates": true
+      }
+    ]
+  },
+  "updatedAt": "2026-10-21T12:00:00Z"
+}

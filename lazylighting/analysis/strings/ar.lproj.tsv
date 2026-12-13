@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	تمت الاستعادة
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	تعذّرت الاستعادة
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	تمت استعادة مشترياتك بنجاح.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	شكرًا لك
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	تعذّر إكمال عملية الشراء. يُرجى المحاولة مجددًا.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	تعذّر إرسال ملاحظاتك. تحقّق من اتصال الإنترنت وحاول مجددًا.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	لم تُرسَل الملاحظات
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	تم إرسال ملاحظاتك بنجاح.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	تعذّر الشراء
+Alert.strings::ALERT_NETWORK_TITLE	لا يوجد اتصال
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	تعذّرت استعادة مشترياتك. يُرجى المحاولة مجددًا.
+Alert.strings::ALERT_OK	حسنًا
+Alert.strings::ALERT_NETWORK_MESSAGE	تحقّق من اتصال الشبكة وحاول مجددًا.
+Audio.strings::AUDIO_ROTATION	الدوران
+Audio.strings::GENERATOR_INFO_TRIGGER	ما الذي يطلقه. مع «الصوت» يُشغَّل كلما تجاوز النطاق المختار — أو المستوى العام عند اختيار «مستوى الصوت» — الخط على المؤشر؛ اسحب المنزلق لتحديد موضع هذا الخط. ومع MIDI يُشغَّل بنوتة: «أي نوتة»، أو نوتة تختارها أو تعيّنها بالضغط على مفتاح في وحدة التحكم. هذا المشغّل خاص بالمولّد، ولا يستخدم إعدادات شاشة «الصوت».
+Audio.strings::AUDIO_MIN	أدنى
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	غلاف %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	تم الحفظ: قناة %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • قناة %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	يطبّق كل تشغيل الشكل كاملًا من البداية إلى النهاية، مهما كانت الضربة أو الضغطة قصيرة. الخيار الطبيعي للإيقاعات.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	شارك هذا الجهاز عبر Bluetooth لتتمكن الأجهزة القريبة من العثور عليه.
+Audio.strings::AUDIO_BASS	جهير
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	مدخلات البنك %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	معلمات البنك %@
+Audio.strings::AUDIO_MIDI_LEARN	تعلّم MIDI
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	غلاف %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • نغمة %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	تُطوى إعدادات النطاق تحت صف واحد باسم «الإعدادات» يعرض «تلقائي» ما دامت كلها تستخدم القيم المدمجة للنطاق. اضغط عليه لفتحها؛ يعرض كل إعداد قيمته الحالية وبجانبه «تلقائي». اضغط «تلقائي» (أو صفه) لتتولى الإعداد بنفسك فينفتح منزلقه، واضغطه مرة أخرى لإعادة الإعداد إلى الوضع التلقائي. ويعرض صف «الإعدادات» كلمة «مخصّص» بمجرد أن تتولى أي إعداد بنفسك. وفي «بوابة» يواصل «تلقائي» أيضًا متابعة الموسيقى ويضع العتبة بين أدنى مستوى للنطاق وقممه، ليواصل النطاق التشغيل مع الإيقاع مهما تغيّرت الأغنية، وتبقى العتبة ثابتة في المقاطع الخالية من الإيقاع.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	النغمة: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	تتبع %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	المدة التي يستغرقها النطاق ليبلغ قمته بعد تشغيله. القيمة القصيرة تنطلق مع الإيقاع مباشرة، والأطول تتدرّج بنعومة.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	تقسيم %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	التردد %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	غلاف %ld • نغمة %ld
+Audio.strings::AUDIO_DISTANCE	المسافة
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	مدى بقاء النطاق مرتفعًا بين الضربات. يتبع المستوى الخاص بالنطاق: خط جهير ثابت يُبقي المرئي مرتفعًا جزئيًا بينما تواصل ضربات الطبل الوصول إلى 100 فوقه، ومقطع خالٍ من الجهير يتركه يهبط إلى الصفر. عند 0 يستجيب النطاق للضربات فقط.
+Audio.strings::AUDIO_BANDS_INFO_BAND	التردد المركزي لكل نطاق هو المقبض الموجود أسفل خطه على الطيف؛ اسحبه يمينًا أو يسارًا لتحريك النطاق. ولكلٍّ من «جهير» و«متوسط» و«حاد» مداه الخاص.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	عنصر تحكم %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	MIDI عبر Bluetooth
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	المدة التي يستغرقها النطاق لينخفض مجددًا بعد الضربة. القيمة القصيرة قوية وحاسمة، والأطول تتلاشى تدريجيًا.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	يضخّم إشارة الميكروفون. يكبر الطيف كله أو يصغر معه، بينما تبقى نقاط البوابة في مكانها. عند تفعيل «تلقائي» (الإعداد الافتراضي) يتبع الموسيقى من تلقاء نفسه: يتراجع بسرعة حين يعلو الصوت، ويرتفع ببطء حين يهدأ، ولا يرتفع أبدًا في الصمت. اضغط «تلقائي» لإيقافه واضبط الكسب يدويًا: ارفعه إن كانت الأعمدة بالكاد تتحرك، واخفضه إن كان كل شيء ملتصقًا بالأعلى.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	وصّل وحدة تحكم MIDI عبر USB وابدأ استخدامها فورًا دون إعداد.
+Audio.strings::AUDIO_MAX	أقصى
+Audio.strings::AUDIO_CLEAR	مسح
+Audio.strings::GENERATOR_INFO_GATE	يتبع الشكل المشغّل: يرتفع، ثم يستقر عند مستوى الاستمرار ويثبت عنده ما دام الصوت فوق الخط أو المفتاح مضغوطًا، ثم يتلاشى عند انتهاء ذلك.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	إتاحة اكتشاف جهاز MIDI
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	ابحث عن الأجهزة المتاحة على شبكة MIDI المحلية.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	يطبّق شكلًا ثابتًا على المعلمة في كل مرة يُشغَّل فيها، بدلًا من تتبّع شدة الصوت مباشرة. لكل معلمة مولّدها الخاص، لذا يمكن أن يجتمع تصاعد بطيء على معلمة مع ومضة خاطفة على أخرى.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	تعيين موجّه — البنك %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	مدى تأثير قوة كل ضربة في قمة النطاق. عند 0 تصل كل ضربة إلى 100. ارفعها فتتبع القمة الضربة: الضربة المماثلة في قوتها لضربات النطاق الأخيرة تصل إلى ما دون 100 بقليل، والضربة الأقوى بكثير — كنبرة مشدّدة أو أولى ضربات الطبل حين يعود الإيقاع بقوة — تبلغ 100، أما الضربات الأخف فتتوقف عند مستوى أدنى. يعيد النطاق خلال بضع ضربات تعلّم ما يُعدّ قويًا، لذا تعود القمم إلى الارتفاع بعد لحظة في المقاطع الأهدأ.
+Audio.strings::AUDIO_LEARN_HELP	استخدم التعلّم أو أدخل القناة ورقم CC يدويًا.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	حرّك عنصر التحكم للمدخل %ld
+Audio.strings::AUDIO_SETUP_MIDI	إعداد MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	الوقت من التشغيل حتى قمة الشكل.
+Audio.strings::GENERATOR_INFO_RELEASE	الوقت اللازم للعودة إلى الصفر بعد انتهاء التشغيل. في وضع «بوابة» فقط.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	مدخل %ld
+Audio.strings::AUDIO_MIDDLE	متوسط
+Audio.strings::AUDIO_VERTICAL	عمودي
+Audio.strings::AUDIO_TREBLE	حاد
+Audio.strings::GENERATOR_INFO_SUSTAIN	المستوى الذي يثبت عنده الشكل ما دام التشغيل مستمرًا. في وضع «بوابة» فقط.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	قناة %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	حرّك عنصر التحكم للمعلمة %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	الصوت • %@
+Audio.strings::AUDIO_HAND_TRACKING	تتبع اليدين
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	نغمة %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	تم الحفظ: قناة %ld • نغمة %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	عتبة التشغيل لهذا النطاق، وهي النقطة على خطه. عندما ترتفع إشارة النطاق فوق النقطة ينتقل النطاق إلى 100، وعندما تنخفض دونها يعود إلى 0. تمتلئ النقطة ما دام النطاق في حالة تشغيل.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	غلاف %ld
+Audio.strings::GENERATOR_INFO_DECAY	الوقت اللازم للنزول من القمة إلى مستوى الاستمرار. في وضع «مرة واحدة» لا يوجد استمرار، لذا فهو الوقت اللازم للعودة تمامًا إلى الصفر.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld مللي ثانية
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld نبضة/دقيقة
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	قناة %ld • نغمة %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f ث
+Audio.strings::AUDIO_RANGE	النطاق
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • قناة %ld نغمة %ld
+Audio.strings::AUDIO_TOTAL	كامل
+Audio.strings::AUDIO_AUDIO	الصوت
+Audio.strings::AUDIO_ENABLE_MIC	تفعيل الميكروفون
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	البحث عن جهاز MIDI
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	نطاق %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	غلاف %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	بانتظار إشارة… حرّك مقبضًا أو منزلقًا
+Home.strings::HOME_ADVENT_REMINDER_BODY	افتحها لتحصل على مرئي عيد الميلاد لهذا اليوم. سيبقى لك دائمًا.
+Home.strings::HOME_SORT_ALPHABETICAL	أبجديًا
+Home.strings::HOME_CATEGORY_ALL	الأبرز
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	يمكنك فتح هدية اليوم!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	تم اكتشاف: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	أدخل عنوان IP للتلفاز الظاهر ضمن «Manual Connection».
+Home.strings::HOME_NEW_MAPPING	مشروع جديد
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	رسم خطي للتوت
+Home.strings::HOME_CONNECT_WIRED	سلكي
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	لا يمكن استعادة هذا المشروع.
+Home.strings::HOME_IDEA_COZY_CABIN	كوخ دافئ
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	لـ AirPlay، افتح مركز التحكم، واضغط على «انعكاس الشاشة»، ثم «إيقاف الانعكاس». للاتصال بالكابل، افصل المحوّل.
+Home.strings::HOME_IDEA_RETRO_DRIVE	قيادة بطابع قديم
+Home.strings::HOME_STEP_ONE	الخطوة 1
+Home.strings::CAST_STARTED_MESSAGE	يتم الآن البث إلى تطبيق Lazy Lighting Link على جهاز العرض.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	أجراس مثلجة
+Home.strings::HOME_FULL_DOCUMENTATION	الدليل الكامل
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	الإطارات المقاسة لكل مؤثر بعد الإحماء: %d بالدقة %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	احصل على Lazy Lighting Pro لتفتح كل الهدايا فورًا
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	الهدايا التي تفتحها ستبقى مجانية حتى %@، أو دائمًا مع Lazy Lighting Pro.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	تُفتح بعد %@
+Home.strings::HOME_TEMPLATES	ابدأ بقالب
+Home.strings::CAST_PAIRING_PIN_MESSAGE	أدخل رمز PIN المكوّن من أربعة أرقام الظاهر على التلفاز.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	نقشة منتصف الليل
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	بث خرج العرض إلى Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	الجلسات المحفوظة
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	توهج القرع
+Home.strings::HOME_ADVENT_REMINDERS	تذكيرات الهدايا
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	اعرف فور وصول هديتك كل يوم
+Home.strings::HOME_THIS_SESSION	هذه الجلسة
+Home.strings::SHADER_AUDIT_MAX_FORMAT	الأقصى %.2f ms
+Home.strings::HOME_MAPPING_TITLE	إنشاء تصميم إسقاط
+Home.strings::HOME_FREE_SLOT_REPLACE	بدء مشروع جديد
+Home.strings::HOME_PROJECTS	المشاريع
+Home.strings::HOME_SECTION_PROJECTOR	جهاز العرض
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	متصل
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	اكتمل • المؤثرات: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	نافذة مسكونة
+Home.strings::HOME_PROJECT_BADGE	الأشكال: %d · المؤثرات: %d
+Home.strings::HOME_OPEN_WARNING	لن تُحفظ تغييرات تصميم الإسقاط الحالي. هل تريد المتابعة؟
+Home.strings::HOME_PROJECTOR_OUTPUT	الإخراج
+Home.strings::HOME_OPEN_PROJECT_FORMAT	فتح «%@»
+Home.strings::HOME_CATEGORY_HOLIDAYS	الأعياد
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	كنزة رجل الثلج الملوّح
+Home.strings::HOME_CONNECT_NO_PROJECTOR	ليس لدي جهاز عرض
+Home.strings::EXTERNAL_DISPLAY_TITLE	شاشة خارجية
+Home.strings::HOME_RENAME_TAKEN	يوجد مشروع بهذا الاسم بالفعل.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	مشروع جديد
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	قريبًا
+Home.strings::HOME_FREE_SLOT_GET_PRO	احصل على Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	هل تريد بالتأكيد استبدال ملف الحفظ هذا؟
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	رسم خطي للغابة
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	الحسابات المجانية تحتفظ بمشروع واحد. سيؤدي بدء مشروع جديد إلى حذف “%@” نهائيًا.
+Home.strings::HOME_GALLERY_COMING_SOON	قريبًا
+Home.strings::HOME_SHADER_AUDIT_TITLE	فحص المؤثرات
+Home.strings::HOME_CREATE_BLANK_PROJECT	ابدأ من الصفر
+Home.strings::HOME_START_NEW_MAPPING	مشروع فارغ جديد
+Home.strings::HOME_TEMPLATE_CUBE	مكعب
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	لا توجد نتائج بعد
+Home.strings::SHADER_AUDIT_CPU_TIMING	انتظار CPU
+Home.strings::HOME_ADVENT_REVEAL_DONE	تم
+Home.strings::HOME_FREE_SLOT_GO_PRO	احصل على مشاريع غير محدودة
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	جارٍ الفحص %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	هدايا بلون الصنوبر
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	تفعيل الإشعارات
+Home.strings::HOME_FREE_SLOT_START_TITLE	بدء مشروع جديد؟
+Home.strings::HOME_LOAD_PROJECT	تحميل مشروع
+Home.strings::HOME_ADVENT_INTRO_TITLE	احصل كل يوم على مرئي مجاني للأعياد!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	كنزة نوردية منقوشة
+Home.strings::HOME_IDEA_FREE	مجاني
+Home.strings::HOME_IDEA_USE	استخدام
+Home.strings::HOME_RESTORE_SESSION	استعادة السابقة
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	اليوم %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	مكعب الإيقاع
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	جهاز العرض متصل
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	تنتهي الفعالية بعد %@
+Home.strings::HOME_CONNECT_PROJECTOR	وصّل جهاز العرض
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	المتوسط %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	ليس الآن
+Home.strings::HOME_QUICK_START_GUIDE	دليل البدء السريع
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	هديتك الأخيرة بانتظارك. افتحها لتحصل على مرئي عيد الميلاد لهذا اليوم.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld يومًا من الهدايا
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	الهدية التالية بعد
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link أو AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	الحسابات المجانية تحتفظ بمشروع واحد. سيؤدي بدء مشروع جديد إلى نقل “%@” إلى المهملات.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	أفضل جودة، ثابت وبلا تأخير
+Home.strings::HOME_CATEGORY_CUTE	لطيف
+Home.strings::HOME_PROJECTOR_LAG_TIP	إذا لاحظت أي تأخير، فجرّب الاتصال بكابل بدلاً من ذلك.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	جدار نبض الجهير
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	كنزة حفلة البطاريق
+Home.strings::HOME_CONNECT_WIRELESS	لاسلكي
+Home.strings::HOME_IDEA_BUBBLE_PARTY	حفلة الفقاعات
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	كنزة هو هو هو
+Home.strings::HOME_ADVENT_REMINDER_TITLE	وصلت هديتك اليومية 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	الاتصال
+Home.strings::HOME_DUPLICATE	إنشاء نسخة
+Home.strings::HOME_PROJECT_NAME_BASE	مشروع
+Home.strings::HOME_IDEA_NEON_HORIZON	أفق النيون
+Home.strings::HOME_RENAME_TITLE	إعادة تسمية المشروع
+Home.strings::HOME_ADVENT_OPEN	فتح
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	تم فتح كل الهدايا!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	قياس زمن تصيير كل مؤثر
+Home.strings::HOME_FILTER_ALL	الكل
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	أجراس وأشجار بلون المريمية
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	هدايا بلون التوت البري
+Home.strings::HOME_SAVE_PROJECT	حفظ المشروع
+Home.strings::HOME_AUTOSAVED	حُفظ تلقائيًا
+Home.strings::HOME_ADVENT_OPEN_ALL	فتح الكل
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	نقشة رجل الثلج
+Home.strings::HOME_CONTINUE	متابعة
+Home.strings::HOME_IDEAS_ZONE	ابدأ بفكرة
+Home.strings::HOME_SAVED_PROJECTS	المشاريع المحفوظة
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	نقشة حلوى النعناع
+Home.strings::SHADER_AUDIT_FAILED_ROW	فشل
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	جهاز العرض غير متصل
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	الخطة المجانية تقتصر على مشروع نشط واحد.\nسيتم حذف “%@”.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	تم فتح مرئي جديد!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	حُفظ تلقائيًا · %@
+Home.strings::HOME_TAB_IDEAS	أفكار
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	زلاجة بابا نويل
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	اسحب الزاوية المنفلتة إلى مكانها.
+Home.strings::HOME_SECTION_DESIGNS	التصاميم
+Home.strings::HOME_IDEA_PASTEL_DRIFT	انسياب الباستيل
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	رسم خطي للصنوبر
+Home.strings::HOME_SECTION_GET_STARTED	ابدأ
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	عيد ميلاد مجيد! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	اضغط على الهدية لفتحها
+Home.strings::HOME_SORT_LAST_EDITED	آخر تعديل
+Home.strings::HOME_END_CONNECTION_SUBTITLE	قطع اتصال Lazy Lighting Link أو AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	المرئيات المفتوحة: %ld
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	شجرة الأضواء الحلزونية
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	تاريخ الإنشاء
+Home.strings::CAST_STARTED_TITLE	تم الاتصال بنجاح
+Home.strings::HOME_DEFAULT_PROJECT_NAME	تصميم إسقاط
+Home.strings::HOME_END_CONNECTION	إنهاء الاتصال
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	كنزة الأشجار المضيئة
+Home.strings::HOME_MY_PROJECTS	مشاريعي
+Home.strings::HOME_IDEA_COMING_SOON_BODY	ستتوفر مشاريع جاهزة في تحديث قادم. هذه معاينة فقط.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	أضواء النافذة
+Home.strings::HOME_WIRELESS_CONNECTION	اتصال لاسلكي
+Home.strings::CAST_STOPPED_TITLE	توقف البث اللاسلكي
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	نقشة الصنوبر
+Home.strings::HOME_ADVENT_CARD_TODAY	هدية اليوم جاهزة للفتح
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	غير متصل
+Home.strings::HOME_LAST_SESSION	الجلسة السابقة
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	نقشة الأشجار
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	رسم خطي لمنتصف الليل
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	تساقط ثلج هادئ
+Home.strings::CAST_FAILED_TITLE	فشل البث اللاسلكي
+Home.strings::HOME_TEMPLATE_CIRCLE	دائرة
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	موكب كعك الزنجبيل
+Home.strings::HOME_TEMPLATE_SQUARE	مربع
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	جولة
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	نقشة الهدايا
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	العينات: %d • توقيت %@
+Home.strings::HOME_GALLERY	معرض Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	سيظهر أحدث مشروع لك هنا.
+Home.strings::HOME_FREE_SLOT_TITLE	استبدال مشروعك؟
+Home.strings::HOME_RESUME	استئناف
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	كنزة عصي الحلوى
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	الهدايا التي تفتحها ستبقى مجانية حتى %@.
+Home.strings::HOME_CATEGORY_HALLOWEEN	هالوين
+Home.strings::HOME_LAZY_LINK_SUBTITLE	اتصال لاسلكي
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	خطوط عصا الحلوى
+Home.strings::HOME_PRESET_LOAD_FAILED	تعذّر تحميل هذا القالب
+Home.strings::HOME_ADVENT_INTRO_OK	فهمت
+InfoPlist.strings::NSHomeKitUsageDescription	يستخدم Lazy Lighting ‏HomeKit للتحكم في لون الإضاءة الذكية المحددة وسطوعها.
+InfoPlist.strings::NSCameraUsageDescription	يستخدم Lazy Lighting الكاميرا للتعرّف على الأشكال، وعرض مؤثرات الكاميرا المباشرة، وتتبّع الحركة، ومسح رموز الاقتران.
+InfoPlist.strings::NSLocalNetworkUsageDescription	يستخدم Lazy Lighting شبكتك المحلية لإرسال الفيديو بين أجهزتك ومستقبِل التلفزيون.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	يستخدم Bluetooth للاتصال بأجهزة MIDI
+InfoPlist.strings::NSUserTrackingUsageDescription	نستخدم التتبع لمعرفة كيف اكتشف المستخدمون تطبيقنا
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	يحفظ Lazy Lighting الصور ومقاطع الفيديو المصدَّرة في ألبوم الكاميرا.
+InfoPlist.strings::NSMicrophoneUsageDescription	يستخدم Lazy Lighting الميكروفون لكي تتفاعل مرئياتك مع الموسيقى والأصوات.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	وصّل جهاز عرض أو شاشة خارجية قبل بدء تتبع AprilTag.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	اختر شكلًا لتعديله
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	تم العثور على العنصر الرئيسي. اضغط على تم أو انتقل إلى الأشكال لرسم المحيطات يدويًا.
+Mapping.strings::MAPPING_SHAPE_BOX	متوازي مستطيلات
+Mapping.strings::MAPPING_DUPLICATE	تكرار
+Mapping.strings::MAPPING_SHAPE_CIRCLE	دائرة
+Mapping.strings::MAPPING_BACKGROUND_TITLE	خلفية تخطيط الإسقاط
+Mapping.strings::MAPPING_SHAPE_SQUARE	مربع
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	حفظ في ألبوم الكاميرا
+Mapping.strings::MAPPING_RESET	إعادة تعيين
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	لا يمكن ثني شكل متعدد النقاط. أعد تعيينه كمضلع رباعي الزوايا للمتابعة.
+Mapping.strings::MAPPING_SHAPE_IMAGE	صورة
+Mapping.strings::Allow camera access to detect shapes with the camera.	اسمح بالوصول إلى الكاميرا لاكتشاف الأشكال بها.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	عادي
+Mapping.strings::MAPPING_HIDE	إخفاء
+Mapping.strings::MAPPING_SHAPE_CUBE	مكعب
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	لا تتبقى أي منطقة عمق بهذه الإعدادات. قلّل الإزاحة للداخل أو عدّل الحدود.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	إضافة نقطة ارتكاز ثانية
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	واضح
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	اختر مصدر الصورة.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	اختر صورة. ستُحدّد المستطيلات المكتشفة بإطار أسود.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	جارٍ البحث عن العنصر الرئيسي...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	عمودي لليسار
+Mapping.strings::MAPPING_TAB	تخطيط الإسقاط
+Mapping.strings::MAPPING_CONTOUR_DETAIL	التفاصيل
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	خطأ في اكتشاف المستطيلات: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	تعذّر تصدير القالب
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	ارسم محيطًا أكبر
+Mapping.strings::MAPPING_ANCHOR_LOCKED	مثبّتة
+Mapping.strings::MAPPING_CONTOUR_MODE	الوضع
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	ارسم محيطًا واحدًا متصلًا
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	عمودي لليمين
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	لا توجد صورة للصق
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	يمين
+Mapping.strings::MAPPING_CONTOUR_CLEAN	نظيف
+Mapping.strings::MAPPING_CONTOUR_FOCUS	النطاق
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	اضغط على شكل
+Mapping.strings::Import from Photos	استيراد من الصور
+Mapping.strings::MAPPING_TUT_4_BODY	اربط الصوت وMIDI والحركة بأي معلمة، ليتحرك الضوء مع الإيقاع.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	استخراج
+Mapping.strings::MAPPING_CURVE	منحنى
+Mapping.strings::MAPPING_CONTOUR_TITLE	قص باستخدام Vision
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	العتامة
+Mapping.strings::Allow camera access for April Tag Tracking.	اسمح بالوصول إلى الكاميرا لتتبع AprilTag.
+Mapping.strings::Camera	الكاميرا
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	قلب أفقي
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	يرجى محاولة حفظ القالب أو مشاركته مرة أخرى.
+Mapping.strings::MAPPING_WIDTH	العرض
+Mapping.strings::MAPPING_RESET_TO_POLYGON	إعادة تعيين كمضلع
+Mapping.strings::MAPPING_SPHERE	كرة
+Mapping.strings::MAPPING_TUT_COACH_PLAY	بعد إنهاء تخطيط الإسقاط، انتقل إلى وضع التشغيل لإضافة المرئيات.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	عادي
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	جارٍ تحليل الصورة…
+Mapping.strings::MAPPING_NEW_SHAPE	شكل جديد
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	المحاذاة التلقائية مفعّلة
+Mapping.strings::Mini-map Thumbnails	مصغرات المخطط المصغر
+Mapping.strings::MAPPING_EDIT	تعديل
+Mapping.strings::MAPPING_RADIUS	زوايا مستديرة
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	إعادة تعيين كمضلع؟
+Mapping.strings::MAPPING_DEPTH	العمق
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	الأشكال المكتشفة: %1$d. حددها بالأزرار ثم اضغط على تم.
+Mapping.strings::MAPPING_HEIGHT	الارتفاع
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	PNG شفاف
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	صغير
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	حذف الشكل المحدد
+Mapping.strings::MAPPING_FLIP	قلب
+Mapping.strings::MAPPING_CUBE_SIZE	الحجم
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	اسمح بالوصول إلى مكتبة الصور في الإعدادات لحفظ هذا القالب. يمكنك أيضًا استخدام المشاركة لتصديره.
+Mapping.strings::MAPPING_BEND_COACH	اضغط على حافة الشكل لإضافة انحناء
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	ضبط
+Mapping.strings::MAPPING_EDGE_HANDLES	مقابض الحواف
+Mapping.strings::MAPPING_SHAPE_OUTLINE	محيط
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	تلقائي
+Mapping.strings::MAPPING_DEPTH_CURVE	منحنى العمق
+Mapping.strings::MAPPING_DEPTH_INSET	إزاحة الحواف للداخل
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	استبدال خلفية تخطيط الإسقاط؟
+Mapping.strings::MAPPING_CUBE_TITLE	مكعب ثلاثي الأبعاد
+Mapping.strings::MAPPING_SNAP_CORNERS	محاذاة الزوايا تلقائيًا
+Mapping.strings::MAPPING_TUT_4_TITLE	تفاعل مع الموسيقى
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	لا يمكن إضافة نقاط إلى شكل منحني. أعد تعيينه كمضلع رباعي الزوايا للمتابعة.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	اختيار شكل آخر
+Mapping.strings::MAPPING_ANCHOR_COUNT	نقاط الارتكاز: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	أضف المرئيات والتأثيرات
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	تحليل مجددًا
+Mapping.strings::April Tag Tracking	تتبع AprilTag
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	أنشئ صورة مرجعية لمحاذاة الإسقاط.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	أفقي
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	حجم نقاط التحكم
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	الأشكال المحددة: %d. اضغط لإضافة المزيد.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	تعذّر إنشاء قناع العنصر الرئيسي.
+Mapping.strings::MAPPING_TUT_2_TITLE	أنشئ الأشكال وطابقها
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	إظهار الإطار
+Mapping.strings::MAPPING_CONTOUR_FAST	سريع
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	قالب Mapping
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	صوّر الإسقاط واستخدم الصورة كخلفية لتخطيط الإسقاط.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	الإعدادات العامة
+Mapping.strings::MAPPING_TUT_3_BODY	في وضع التشغيل، املأ الأشكال بمظللات مباشرة وفيديوهات وتأثيرات.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	مفصّل
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	عدم الإظهار مجددًا
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	قريب → بعيد. اسحب المنحنى أو مقبضه لإنشاء انحناءة واحدة سلسة.
+Mapping.strings::Allow camera access to capture a mapping background.	اسمح بالوصول إلى الكاميرا لتصوير خلفية تخطيط الإسقاط.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	لصق من الحافظة
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	يتم تنزيل نموذج العمق عند أول استخدام (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	تعديل المرئيات
+Mapping.strings::MAPPING_EXPORT_PREVIEW	معاينة قالب Mapping
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	كبير
+Mapping.strings::MAPPING_DEPTH_PHOTO	صورة
+Mapping.strings::MAPPING_RECTANGLE_NONE	لم يُعثر على مستطيلات.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	جارٍ تحديد الشكل...
+Mapping.strings::MAPPING_TUT_1_TITLE	اعرض على أي شيء
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	فتح الإعدادات
+Mapping.strings::MAPPING_UNHIDE	إظهار
+Mapping.strings::MAPPING_ANCHOR_POINT	نقطة الارتكاز
+Mapping.strings::MASK	قناع
+Mapping.strings::MAPPING_BEND	ثني
+Mapping.strings::MAPPING_POINT	إضافة نقطة
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	جارٍ اكتشاف المستطيلات…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	استورد صورة بخلفية شفافة
+Mapping.strings::MAPPING_TUT_COACH_DRAG	اسحب الزوايا لتطابق السطح
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	نقل نقطة الارتكاز %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	اكتشاف ذكي للأشكال
+Mapping.strings::MAPPING_CONTOUR_FINE	دقيق
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	انتهت مهلة التحليل. جرّب صورة أبسط.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	معاينة
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	إزالة نقطة الارتكاز %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	إضافة شكل
+Mapping.strings::MAPPING_PERSPECTIVE	منظور
+Mapping.strings::MAPPING_ROTATE	تدوير
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	فتح مكتبة الصور
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	إضافة صورة شفافة
+Mapping.strings::MAPPING_ORIENTATION_TITLE	اتجاه جهاز العرض
+Mapping.strings::MAPPING_DEPTH_DIVIDER	الحد %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	خلفية من صورة
+Mapping.strings::MAPPING_TUT_COACH_ADD	اضغط على + لإضافة أول شكل
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	العنصر الرئيسي
+Mapping.strings::MAPPING_EDGES	الحواف
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	رقعة شطرنج
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	صورة غير صالحة
+Mapping.strings::MAPPING_EXPORT_SAVED	تم الحفظ في ألبوم الكاميرا
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	اختر صورة PNG بخلفية شفافة.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	المستطيلات المكتشفة: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	تعديل العمق
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	السماح بالحفظ في الصور
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	استبدال
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	تم الإلغاء.
+Mapping.strings::MAPPING_TUT_SKIP	تخطي الشرح
+Mapping.strings::4 (Square)	4 (مربع)
+Mapping.strings::MAPPING_TRANSFORM	تحويل
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	اضغط على أحد التفاصيل في الصورة لتثبيته. اضغط على «نقطة الارتكاز» مجددًا للإلغاء.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	يسار
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	لم يُعثر على العنصر الرئيسي.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	عمودي
+Mapping.strings::MAPPING_TUT_2_BODY	أضف مربعات ودوائر ومكعبات ونصوصًا، ثم اسحب الزوايا حتى تطابق الجسم الحقيقي.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	لم يُعثر على شكل في هذا الموضع. اضغط مجددًا.
+Mapping.strings::MAPPING_EXPORT_SHARE	مشاركة
+Mapping.strings::MAPPING_RETURN_HOME	العودة للرئيسية
+Mapping.strings::MAPPING_TUT_CONTINUE	ابدأ الإنشاء
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	مقلوب
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	متوسط
+Mapping.strings::MAPPING_EXPORT_SAVING	جارٍ الحفظ…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	جارٍ تحليل الأشكال...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	استخدم صورة كخلفية مرجعية.
+Mapping.strings::MAPPING_SHOW_VISUAL	إظهار المرئيات
+Mapping.strings::Corners	الزوايا
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	قالب
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	افتراضي
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	لم يُعثر على أشكال واضحة. قلّل أقل حجم، أو اضبط النطاق على الكل، أو استخدم العنصر الرئيسي.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	اضغط على الشكل الذي تريد استخراجه.
+Mapping.strings::MAPPING_TUT_NEXT	التالي
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	يبدّل بين القصّ والعمق والخطوط.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	نقل نقطة الارتكاز
+Mapping.strings::MAPPING_DELETE	حذف
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	اختر طريقة استخدام الصورة في تخطيط الإسقاط.
+Mapping.strings::MAPPING_SHAPE_TEXT	نص
+Mapping.strings::Use Template Image	استخدام صورة القالب
+Mapping.strings::MAPPING_ROUND_CORNER	تدوير الزاوية
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	لا يمكن استخدام المضلعات لتشويه صورة الإدخال. اضغط على التشغيل ثم انتقل إلى وضع القناع لعرضها.
+Mapping.strings::MAPPING_CORNER_RADIUS	نصف قطر الزاوية
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	لا توجد بيانات صورة قابلة للاستخدام.
+Mapping.strings::MAPPING_FLIP_VERTICAL	قلب عمودي
+Mapping.strings::MAPPING_ANCHOR_REMOVE	إزالة نقطة الارتكاز
+Mapping.strings::A camera is required to capture a mapping background.	يلزم وجود كاميرا لتصوير خلفية تخطيط الإسقاط.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	استخدام صورة القالب
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	خيارات
+Mapping.strings::A camera is required for April Tag Tracking.	يلزم وجود كاميرا لتتبع AprilTag.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	اعرض أربع علامات AprilTag لتصوير الخلفية ومحاذاتها تلقائيًا.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	يمكنك استخدام خلفية واحدة فقط. ستستبدل إضافة خلفية جديدة الخلفية الحالية.
+Mapping.strings::MAPPING_CUBE_ROLL	الميل المحوري
+Mapping.strings::MAPPING_EXPORT_CONTRAST	ألوان متباينة
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	تم تحميل الصورة. جارٍ اكتشاف المستطيلات…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	الحساسية
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	أدخل النص
+Mapping.strings::MAPPING_SHAPE_POLYGON	مضلع
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	التقط صورة وتعرّف على الأشكال تلقائيًا
+Mapping.strings::MAPPING_REMOVE_WELD	فصل الزوايا
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	إضافة خلفية لتخطيط الإسقاط
+Mapping.strings::MAPPING_OK	موافق
+Mapping.strings::Camera access needed	يلزم السماح باستخدام الكاميرا
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	انسخ صورة إلى الحافظة أولًا، ثم حاول مجددًا.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	يدوي
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	تفاصيل الشكل
+Mapping.strings::MAPPING_TUT_1_BODY	يحوّل تخطيط الإسقاط الأشياء الحقيقية إلى شاشات. الأشكال التي ترسمها هنا تصبح ضوءًا من جهاز العرض.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	أقل حجم
+Mapping.strings::MAPPING_ROTATE_180	تدوير 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	اختر طريقة تصوير سطح الإسقاط.
+Mapping.strings::MAPPING_SETTINGS_TITLE	إعدادات تخطيط الإسقاط
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	يمكن استخدام المضلعات في وضع القناع فقط
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	قناع مستطيل
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	إنه في مكانه
+Onboarding.strings::CONNECTION_PLACE_TITLE	ضع جهاز العرض في مكانه
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	يستغرق دقيقة أو دقيقتين
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	وصّل الجهازين بشبكة Wi-Fi نفسها
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	لا، أحتاج إلى جهاز عرض
+Onboarding.strings::CONNECTION_LINK_MANUAL	اتصال يدوي
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	اضبط تفضيلاتك
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	أنشئ مؤثرات مرئية مذهلة تنبض بها مساحتك بالحياة.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	تم التوصيل
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	أنشئ أول تصميم إسقاط تجريبي لك
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	بلا جهاز عرض؟ لا مشكلة.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	اختره من قائمة AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	تم توصيل جهاز العرض
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	أسهل إعداد
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	وصّل جهاز العرض
+Onboarding.strings::ONBOARDING_INTRO_GOAL	الهدف
+Onboarding.strings::WELCOME_TITLE	مرحبًا بك في\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	جرّبه على هذه الشاشة
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link أو AirPlay، مثالي للتجربة.
+Onboarding.strings::CONNECTION_DONE_BODY	جهاز العرض جاهز. لنبدأ بإسقاط أول عنصر.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	سادة
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	خفّف الإضاءة للحصول على أفضل الألوان
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	وصّل طرف HDMI بجهاز العرض
+Onboarding.strings::CONNECTION_HELP_CABLE	أدخل الكابل بإحكام من الطرفين
+Onboarding.strings::WELCOME_POCKET_TAGLINE	تصميم الإسقاط الضوئي في جيبك
+Onboarding.strings::CONNECTION_USE_AIRPLAY	استخدم AirPlay بدلًا من ذلك
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	خصّص تفضيلات تصميم الإسقاط
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	اضغط على «%@» لإضافة شكل.
+Onboarding.strings::ONBOARDING_INTRO_HOW	طريقة العمل
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	كل شيء جاهز!
+Onboarding.strings::CONNECTION_HELP_LENS	افتح غطاء العدسة وأيقظ جهاز العرض من وضع الاستعداد
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	افتح Lazy Lighting Link على جهاز العرض
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	يعمل مع أي جهاز عرض
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	شغّل جهاز العرض واختر HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	البحث عن القطة
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	لا حاجة إلى جهاز عرض الآن
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	شغّل Apple TV أو جهاز العرض المتوافق مع AirPlay
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	جرّب ما يلي ثم تحقّق مرة أخرى.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	إنه مفتوح
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	إنهما على شبكة Wi-Fi نفسها
+Onboarding.strings::ONBOARDING_DESIGN_BODY	اسحب الزاوية المنحرفة إلى مكانها.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	ابدأ الإبداع الآن، وأضف جهاز عرض لاحقًا
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	أول تصميم إسقاط لك جاهز
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	التوصيل بكابل %@ إلى HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	تصفّح المعدات التي نوصي بها لتجهيز نظام إسقاط ضوئي متكامل.
+Onboarding.strings::ONBOARDING_TAGLINE	تصميم الإسقاط الضوئي في جيبك.
+Onboarding.strings::CONNECTION_POWER_BODY	اضغط زر التشغيل، وافتح غطاء العدسة إن وُجد.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	صمّم أول تصميم إسقاط لك
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	أنشئ عرضك الأول في دقائق
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	أول تخطيط إسقاط لي
+Onboarding.strings::CONNECTION_CONNECTING	جارٍ الاتصال…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	أسقِط مؤثراتك على أي شيء بهاتفك فقط.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	وصّل جهاز العرض لعرض تصميم الإسقاط
+Onboarding.strings::CONNECTION_SKIP_SETUP	تخطي إعداد جهاز العرض
+Onboarding.strings::CONNECTION_HELP_POWER	تأكد من تشغيل جهاز العرض
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	بلاط
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	تصفّح أجهزة العرض\nوالملحقات الموصى بها
+Onboarding.strings::CONNECTION_METHOD_TITLE	اختر طريقة الاتصال
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	ابدأ دون جهاز عرض
+Onboarding.strings::CONNECTION_LINK_TIP_APP	يحوّل Lazy Lighting Link جهاز العرض إلى شاشة لاسلكية ويمكنه تشغيل الفيديوهات الجاهزة بمفرده. احصل عليه من متجر التطبيقات على جهاز العرض.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	شاهده يضيء
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	رائع! لنشغّل تصميم الإسقاط الجديد.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	اضغط على المؤثر البصري المميَّز لإضاءته.
+Onboarding.strings::WELCOME_SUBTITLE	تصميم الإسقاط الضوئي ببساطة
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	وصّل منفذ Lightning في %@ بمنفذ HDMI في جهاز العرض.
+Onboarding.strings::CONNECTION_METHOD_BODY	وصّل جهاز العرض بهذا الجهاز لإنشاء أول تصميم إسقاط.
+Onboarding.strings::CONNECTION_DONE_TITLE	كل شيء جاهز!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	وصّل منفذ USB في %@ بمنفذ HDMI في جهاز العرض.
+Onboarding.strings::CONNECTION_PLACE_BODY	ضعه على طاولة أو حامل ثلاثي ووجّهه نحو ما تريد إضاءته.
+Onboarding.strings::WELCOME_START_BUTTON	ابدأ
+Onboarding.strings::ONBOARDING_SETUP_TITLE	جارٍ إعداد مشروعك
+Onboarding.strings::CONNECTION_CHECK_NO	لا، لا أراه
+Onboarding.strings::CONNECTION_TV_TITLE	بلا جهاز عرض؟ لا مشكلة.
+Onboarding.strings::ONBOARDING_PICK_BODY	اختر قالبًا للبدء
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	لم نعثر على جهاز العرض بعد
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	اكتمل تصميم الإسقاط!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	افتح Live Cast في التطبيق
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	التوصيل لاسلكيًا بدلًا من ذلك
+Onboarding.strings::CONNECTION_CHECK_BODY	يُفترض أن يعرض جهاز العرض الآن شبكة بيضاء مع شعار Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	إذا كان لديك جهاز عرض، سنساعدك على توصيله خلال دقيقة. وإن لم يكن لديك، يمكنك البدء بالإبداع الآن.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	وصّل الكابل بجهاز %@
+Onboarding.strings::CONNECTION_HELP_PORT	جرّب منفذ HDMI أو كابلًا آخر
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	حفظ تصميم الإسقاط
+Onboarding.strings::CONNECTION_HELP_RETRY	تحقّق مرة أخرى
+Onboarding.strings::WELCOME_LEGAL_FORMAT	بالمتابعة، توافق على %1$@ و%2$@
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	نعم، حتى ذلك القابع في آخر خزانتك.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	اختر شكلًا
+Onboarding.strings::CONNECTION_HELP_ADAPTER	إذا كان للمحوّل منفذ شحن، فأوصله بالكهرباء
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	بلا تأخير
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	أول مرة؟ افتح دليل الإعداد
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	يجب أن يكون %@ وجهاز العرض على الشبكة نفسها.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	مواجهًا للعنصر، في المنتصف تقريبًا
+Onboarding.strings::CONNECTION_CABLE	التوصيل بكابل
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	استخدمه بكابل أو لاسلكيًا
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	تحتاج إلى كابل؟
+Onboarding.strings::CONNECTION_HDMI_INPUT	اختر مدخل HDMI في جهاز العرض إذا لم يتصل تلقائيًا.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	شغّل Apple TV أو جهاز العرض المتوافق مع AirPlay، ثم اختره من القائمة.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	تحميل المؤثرات المرئية
+Onboarding.strings::CONNECTION_HELP_RECONNECT	افصل الكابل ثم أعد توصيله
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	لنعرض الصورة على الحائط
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	على بُعد 1–3 م تقريبًا
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	يمكنك تغيير ذلك لاحقًا.
+Onboarding.strings::CONNECTION_PLUG_WAITING	في انتظار جهاز العرض…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	اضغط على + لاختيار مؤثر بصري.
+Onboarding.strings::CONNECTION_POWER_TITLE	شغّل جهاز العرض
+Onboarding.strings::CONNECTION_HDMI_TITLE	اختر HDMI في جهاز العرض
+Onboarding.strings::CONNECTION_HELP_INPUT	اضبط مدخل (مصدر) جهاز العرض على HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	جارٍ البحث عن جهاز العرض…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	صندوق
+Onboarding.strings::CONNECTION_CHECK_TITLE	هل ترى هذا على الحائط؟
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	عدّل تصميم الإسقاط
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	جهازك متصل، لذا غالبًا ما يكون السبب إعدادًا في جهاز العرض.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	ابدأ الإسقاط
+Onboarding.strings::CONNECTION_TV_BODY	شغّل المؤثرات المرئية هنا على شاشتك، ووصّل جهاز عرض متى حصلت عليه.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	تطبيق نمطك
+Onboarding.strings::WELCOME_TITLE_ALT	مرحبًا بك في\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	خطوة واحدة نحو أول تصميم إسقاط لك
+Onboarding.strings::CONNECTION_VIEW_GUIDE	عرض دليل التوصيل
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	استخدم أي جهاز عرض
+Onboarding.strings::CONNECTION_POWER_CONFIRM	إنه يعمل
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	توصيل جهاز العرض
+Onboarding.strings::ONBOARDING_INTRO_TITLE	أنشئ أول تخطيط إسقاط لك
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	اختر قالبًا
+Onboarding.strings::CONNECTION_CHECK_YES	نعم، أراه
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	ابدأ بإنشاء المؤثرات المرئية الآن، ووصّل جهاز العرض لاحقًا.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	سيظهر جهاز العرض أدناه. اضغط عليه للاتصال.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	كل شيء متطابق تمامًا.
+Onboarding.strings::ONBOARDING_PICK_TITLE	أنشئ مشروعك الأول
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	تصفّح الكابلات المتوافقة
+Onboarding.strings::CONNECTION_LINK_APP_BODY	نزّله من متجر تطبيقات جهاز العرض إذا لم يكن مثبتًا بعد.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	أسقِط مؤثراتك على أي شيء بجهاز iPad فقط.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	ليس لدي جهاز عرض بعد
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	الدوامة
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	التلألؤ
+Parameters.strings::PARAMETERS_BLOOM	توهج منتشر
+Parameters.strings::PARAMETERS_CHARGE	الشحنة
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	الانجراف
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	توهج العمق
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	عدد الطبقات
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	ميل الأوجه
+Parameters.strings::PARAMETERS_SHATTER	التحطم
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	امتداد الظل
+Parameters.strings::PARAMETERS_VEL_FLOW	تدفق السرعة
+Parameters.strings::PARAMETERS_GROUP_TIME	الوقت
+Parameters.strings::PARAMETERS_TRAILS	الآثار
+Parameters.strings::PARAMETERS_TILE_SIZE	حجم البلاطات
+Parameters.strings::PARAMETERS_SMOKE	الدخان
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	عرض الخيط
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	تلوين القطع
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	تباين الحواف
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	التفاف اللهب
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	دفء المصباح
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	خلفية شفافة
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	انتشار الألوان
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	عدد الخيوط
+Parameters.strings::PARAMETERS_NODE_COUNT	عدد العقد
+Parameters.strings::PARAMETERS_ROTATE_X	دوران X
+Parameters.strings::PARAMETERS_SLICES	القطاعات
+Parameters.strings::PARAMETERS_GROUP_RING	حلقة
+Parameters.strings::PARAMETERS_GROUP_FX	التأثيرات
+Parameters.strings::PARAMETERS_PALETTE_SPEED	سرعة لوحة الألوان
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	شرارة القلم
+Parameters.strings::PARAMETERS_BRIGHTNESS	السطوع
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	توهج الحافة
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	النعومة
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	التشتت اللوني
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	اهتزاز الخطوط
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	تنفس النقاط
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	كثافة الرموز
+Parameters.strings::PARAMETERS_CHAOS	الفوضى
+Parameters.strings::PARAMETERS_DEPTH_SPEED	السرعة
+Parameters.strings::PARAMETERS_DEPTH_TEAR	التمزق
+Parameters.strings::PARAMETERS_SPREAD	الانتشار
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	عرض الصاعقة
+Parameters.strings::PARAMETERS_VALUE	القيمة
+Parameters.strings::PARAMETERS_BORDER_COLOR	لون الحافة
+Parameters.strings::PARAMETERS_SWIRL	الدوامة
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	دفء المعدن
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	سرعة النفق
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	عمق أثر المطرقة
+Parameters.strings::PARAMETERS_FLICKER	الوميض
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	نعومة الكتل
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	الفيزياء
+Parameters.strings::PARAMETERS_POST_FX	التأثيرات النهائية
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	حبر الكوميكس
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	اختلاف منظر العمق
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	انجراف القطع
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	مقياس العروق
+Parameters.strings::PARAMETERS_TILES	البلاطات
+Parameters.strings::PARAMETERS_VIEW_Y	المنظور Y
+Parameters.strings::PARAMETERS_BOUNCE	الارتداد
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	فصل الألوان
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	ارتفاع الضوء
+Parameters.strings::PARAMETERS_NODES	العقد
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	خلط المناطق
+Parameters.strings::PARAMETERS_PALETTE_FREQ	تردد لوحة الألوان
+Parameters.strings::PARAMETERS_PHASE_B	طور الأزرق
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	عرض الضوء
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	تمايل الكتل
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	دورات الألوان
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	توهج القطرات
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	عدد الأصداء
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	طبقات التظليل
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	زاوية الضوء
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	تباعد الأصداء
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	حجم القطع
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	الهالة
+Parameters.strings::PARAMETERS_GROUP_PATTERN	النمط
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	عدد الطبقات
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	تغير البكسلات
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	التوهج المتبقي
+Parameters.strings::PARAMETERS_OPEN_WIDTH	عرض الفتحة
+Parameters.strings::PARAMETERS_GROUP_BOX	صندوق
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	لون اللهب
+Parameters.strings::PARAMETERS_POS_Y	الموضع Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	عرض المسح
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	كمية المطر
+Parameters.strings::PARAMETERS_DETAIL	التفاصيل
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	إزاحة درجة اللون
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	حدة الستائر
+Parameters.strings::PARAMETERS_OBLIQUE	الميل
+Parameters.strings::PARAMETERS_DEPTH_HOLD	حركة الصفائح
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	انقسام RGB
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	ترتيب الضربات
+Parameters.strings::PARAMETERS_ROTATE	تدوير
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	عمق النقش
+Parameters.strings::PARAMETERS_WARMTH	الدفء
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	الرقع
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	عدد الصواعق
+Parameters.strings::PARAMETERS_COLOR	اللون
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	لمعان القطرات
+Parameters.strings::PARAMETERS_SMOOTHNESS	النعومة
+Parameters.strings::PARAMETERS_VIGNETTE	تظليل الحواف
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	تنوع الأنابيب
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	حجم النقاط
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	وميض عابر
+Parameters.strings::PARAMETERS_DRAW_HUE	درجة لون الرسم
+Parameters.strings::PARAMETERS_WALL_HUE	درجة لون الجدار
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	جذب الخطوط
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	التجوال
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	ضوء 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	سرعة التكبير
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	معدل الوميض
+Parameters.strings::PARAMETERS_FLOW_SPEED	سرعة التدفق
+Parameters.strings::PARAMETERS_GROUP_COLOR	اللون
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	عرض النبضة
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	ضوء أحمر
+Parameters.strings::PARAMETERS_PHASE	الطور
+Parameters.strings::PARAMETERS_REPETITIONS	عدد التكرارات
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	لون النجوم
+Parameters.strings::PARAMETERS_BREATHE	التنفس
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	انزياح الطباعة
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	استجابة المنحدر
+Parameters.strings::PARAMETERS_DEPTH_BEAT	التصادم
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	التتابع
+Parameters.strings::PARAMETERS_HUE_SHIFT	إزاحة درجة اللون
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	تباعد العمق
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	عرض خطوط المسح
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	تباعد الحلقات
+Parameters.strings::PARAMETERS_DYE_FLOW	تدفق الصبغة
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	عرض الخط
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	توهج الفواصل
+Parameters.strings::PARAMETERS_MODE	الوضع
+Parameters.strings::PARAMETERS_RING_WIDTH	عرض الحلقة
+Parameters.strings::PARAMETERS_DEPTH	العمق
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	طول الضربة
+Parameters.strings::PARAMETERS_GROUP_OPENING	الفتحة
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	تباين التظليل
+Parameters.strings::PARAMETERS_BRUSH_SIZE	حجم الفرشاة
+Parameters.strings::PARAMETERS_CENTER_LIGHT	ضوء المركز
+Parameters.strings::PARAMETERS_BLOB_RADIUS	نصف قطر الكتل
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	عرض الليزر
+Parameters.strings::PARAMETERS_DEPTH_CURL	التجعد
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	أثر المسح
+Parameters.strings::PARAMETERS_ERUPTION	الثوران
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	تردد اللون
+Parameters.strings::PARAMETERS_VEL_TRAILS	آثار السرعة
+Parameters.strings::PARAMETERS_GROUP_OPACITY	العتامة
+Parameters.strings::PARAMETERS_SQUARE	مربع
+Parameters.strings::PARAMETERS_DEPTH_GLINT	البريق
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	تشبع لون التمييز
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	عرض القلم
+Parameters.strings::PARAMETERS_TEXTURE_WARP	تشوه النسيج
+Parameters.strings::PARAMETERS_ACCENT_HUE	درجة لون التمييز
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	مدى الموجة
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	اللوالب
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	مقدار اللون
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	اللمعان
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	خطوط الخلفية
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	خطوط / تظليل الحواف
+Parameters.strings::PARAMETERS_EXPONENT	الأس
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	سرعة الاهتزاز
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	سرعة دورة الألوان
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	مقياس الانعكاس
+Parameters.strings::PARAMETERS_RINGS	حلقات
+Parameters.strings::PARAMETERS_GROUP_BLOOM	توهج منتشر
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	التلاشي التدريجي
+Parameters.strings::PARAMETERS_LAYER_ALPHA	ألفا الطبقة
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	حجم القطرات
+Parameters.strings::PARAMETERS_NODE_ORBIT	مدار العقد
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	الحرارة
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	تعزيز الإضاءات
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	ضوء الماء
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	عرض خطوط الرصاص
+Parameters.strings::PARAMETERS_CORE_BIAS	تأثير المركز
+Parameters.strings::PARAMETERS_L2_INTENSITY	شدة L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	بياض اللؤلؤ
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	ارتفاع الفتحة
+Parameters.strings::PARAMETERS_SEQUENCE	التسلسل
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	مقياس الخلايا
+Parameters.strings::PARAMETERS_PALETTE	لوحة الألوان
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	مستويات الألوان
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	شحنة العمق
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	التشبع
+Parameters.strings::PARAMETERS_KALEIDO	المشكال
+Parameters.strings::PARAMETERS_SPEED	السرعة
+Parameters.strings::PARAMETERS_CURVE	المنحنى
+Parameters.strings::PARAMETERS_SHAPE_GAIN	تعزيز الشكل
+Parameters.strings::PARAMETERS_NODE_SIZE	حجم العقد
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	توهج الأثر
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	التباين
+Parameters.strings::PARAMETERS_GRAVITY	الجاذبية
+Parameters.strings::PARAMETERS_HORIZONTAL	أفقي
+Parameters.strings::PARAMETERS_ITERATIONS	التكرارات
+Parameters.strings::PARAMETERS_LINE_WIDTH	عرض الخط
+Parameters.strings::PARAMETERS_BREAKUP	التفكك
+Parameters.strings::PARAMETERS_COLOR_BOOST	تعزيز اللون
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	عدد الشرائط
+Parameters.strings::PARAMETERS_INTENSITY	الشدة
+Parameters.strings::PARAMETERS_CYCLE_SPEED	سرعة الدورة
+Parameters.strings::PARAMETERS_RAINBOW	قوس قزح
+Parameters.strings::PARAMETERS_PULSE	النبض
+Parameters.strings::PARAMETERS_GROUP_SHAPE	شكل
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	البنية
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	إضاءة القماش
+Parameters.strings::PARAMETERS_WALL_THICKNESS	سماكة الجدار
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	تمايل الريح
+Parameters.strings::PARAMETERS_BANDS	الأشرطة
+Parameters.strings::PARAMETERS_WIDTH	العرض
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	ارتعاش اليد
+Parameters.strings::PARAMETERS_DEPTH_FLOW	التدفق
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	مسار المسح
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	عدد الستائر
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	الطنين
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	لون الليزر
+Parameters.strings::PARAMETERS_ROTATE_Y	دوران Y
+Parameters.strings::PARAMETERS_PETALS	البتلات
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	انتشار قوس قزح
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	درجة اللون A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	إضاءة الخلفية
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	حراري
+Parameters.strings::PARAMETERS_PAN_BASE	الإزاحة الأساسية
+Parameters.strings::PARAMETERS_WARP_AMOUNT	مقدار التشوه
+Parameters.strings::PARAMETERS_WAVE_SPEED	سرعة الموجة
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	خطوط المسح
+Parameters.strings::PARAMETERS_OVERSCAN	المسح الزائد
+Parameters.strings::PARAMETERS_WARP_SCALE	مقياس التشوه
+Parameters.strings::PARAMETERS_FOV	مجال الرؤية
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	منحنى العمق
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	الأنابيب المضاءة
+Parameters.strings::PARAMETERS_INK_TRAILS	آثار الحبر
+Parameters.strings::PARAMETERS_ROUGHNESS	الخشونة
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	حدة القمة
+Parameters.strings::PARAMETERS_Z_SPEED	سرعة Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	عرض الشعاع
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	نعومة الدخان
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	أخضر / بنفسجي
+Parameters.strings::PARAMETERS_SCALE	المقياس
+Parameters.strings::PARAMETERS_COLOR_CYCLE	دورة الألوان
+Parameters.strings::PARAMETERS_GAMMA	غاما
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	نعومة المشكال
+Parameters.strings::PARAMETERS_GROUP_BORDER	الحافة
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	حجم السرب
+Parameters.strings::PARAMETERS_GROUP_DRAW	الرسم
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	ضوء أزرق
+Parameters.strings::PARAMETERS_GROUP_TOUCH	اللمس
+Parameters.strings::PARAMETERS_REPEAT	تكرار
+Parameters.strings::PARAMETERS_ROTATE_BASE	الدوران الأساسي
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	عمق الطيات
+Parameters.strings::PARAMETERS_GROUP_LIGHT	الضوء
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	إضاءة القشرة
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	تشوه العمق
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	المادة
+Parameters.strings::PARAMETERS_LIGHT_MODE	الوضع الفاتح
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	توهج الجمر
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	سرعة الانزلاق
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	الحبيبات
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	التحويل
+Parameters.strings::PARAMETERS_RADIUS	نصف القطر
+Parameters.strings::PARAMETERS_TWIST	الالتواء
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	عدد الأعمدة
+Parameters.strings::PARAMETERS_DEPTH_TWIST	الالتواء
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	انفجار الشرر
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	الكورس
+Parameters.strings::PARAMETERS_WIGGLE	الاهتزاز
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	تباعد التظليل
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	عرض الحلقة
+Parameters.strings::PARAMETERS_HUE_SPEED	سرعة درجة اللون
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	الانكسار
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	تماسك الحواف
+Parameters.strings::PARAMETERS_FILL_OPACITY	عتامة التعبئة
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	لمعان الورنيش
+Parameters.strings::PARAMETERS_AMPLITUDE	السعة
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	انزياح التمزق
+Parameters.strings::PARAMETERS_THICKNESS	السماكة
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	مصدر لوحة الألوان
+Parameters.strings::PARAMETERS_EMBERS	الجمر
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	التنفس
+Parameters.strings::PARAMETERS_GROUP_LOOK	المظهر
+Parameters.strings::PARAMETERS_COLOR_FLOW	تدفق اللون
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	تباين الخطوط
+Parameters.strings::PARAMETERS_VIEW_X	المنظور X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	التفرعات
+Parameters.strings::PARAMETERS_BACKGROUND	الخلفية
+Parameters.strings::PARAMETERS_ALPHA	ألفا
+Parameters.strings::PARAMETERS_PIE_FILL	تعبئة القطاع
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	تدفق النسيج
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	تباعد النقاط
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	سماكة الحبر
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	تباين النسيج
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	ارتفاع الضوء
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	نطاق الدرجة
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	لون الحبر
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	تصادم الأشكال
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	تضاريس السطح
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	تردد الاهتزاز
+Parameters.strings::PARAMETERS_GROUP_POST	المعالجة النهائية
+Parameters.strings::PARAMETERS_FADE	التلاشي
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	ضوء أخضر
+Parameters.strings::PARAMETERS_MELT	ذوبان
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	مدى الروابط
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	نعومة الطيات
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	عدد الطيات
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	قوة العدسة
+Parameters.strings::PARAMETERS_LIGHT	الضوء
+Parameters.strings::PARAMETERS_SHAPE_BIAS	انحياز الشكل
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	انتشار الضربات
+Parameters.strings::PARAMETERS_SHARPNESS	الحدة
+Parameters.strings::PARAMETERS_CORONA	الهالة
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	انحناء العمق
+Parameters.strings::PARAMETERS_BRANCHES	الفروع
+Parameters.strings::PARAMETERS_ROT_Y_BASE	دوران أساسي Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	مقياس السديم
+Parameters.strings::PARAMETERS_STRIPES_VIG	خطوط/تظليل
+Parameters.strings::PARAMETERS_DEPTH_HUE	درجة اللون
+Parameters.strings::PARAMETERS_FLOW	التدفق
+Parameters.strings::PARAMETERS_HUE_AMOUNT	مقدار درجة اللون
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	اللمعان الانعكاسي
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	تطبيق على كل الفيديوهات
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	الترقرق
+Parameters.strings::PARAMETERS_MOTION	الحركة
+Parameters.strings::PARAMETERS_SIZE	الحجم
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	عرض الشريط
+Parameters.strings::PARAMETERS_LAYERS	الطبقات
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	تكرارات الضغط
+Parameters.strings::PARAMETERS_SCALE_GROWTH	نمو المقياس
+Parameters.strings::PARAMETERS_LIQUIFY	تسييل
+Parameters.strings::PARAMETERS_WARP_SPEED	سرعة التشوه
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	لون الحبر
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	مقياس النسيج
+Parameters.strings::PARAMETERS_GROUP_MOTION	الحركة
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	انتشار الفروع
+Parameters.strings::PARAMETERS_COLOR_DETAIL	تفاصيل اللون
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	معدل الخلل
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	السطوع
+Parameters.strings::PARAMETERS_DEPTH_DECAY	اضمحلال الأصداء
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	عتامة الخلفية
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	توهج النجوم
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	نفاذ الضوء
+Parameters.strings::PARAMETERS_GROUP_GLOW	التوهج
+Parameters.strings::PARAMETERS_WARP_AMT	مقدار التشوه
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	العدّاؤون
+Parameters.strings::PARAMETERS_ROT_X_BASE	دوران أساسي X
+Parameters.strings::PARAMETERS_STYLE	النمط
+Parameters.strings::PARAMETERS_PALETTE_VAL	قيمة لوحة الألوان
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	ارتفاع اللهب
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	المدى
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	مقدار الصبغة
+Parameters.strings::PARAMETERS_FOCAL	البعد البؤري
+Parameters.strings::PARAMETERS_ALPHA_SOFT	ألفا ناعمة
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	لون القمة
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	نصف قطر الخلية
+Parameters.strings::PARAMETERS_SPIN	الدوران
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	التلألؤ
+Parameters.strings::PARAMETERS_CURL	التجعد
+Parameters.strings::PARAMETERS_ORBIT	المدار
+Parameters.strings::PARAMETERS_COVERAGE	التغطية
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	اتباع الضربات
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	تفاصيل الضربات
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	مقياس الفراكتال
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	تباعد الطبقات
+Parameters.strings::PARAMETERS_SPARK	الشرر
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	عدد الخطوط المحيطية
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	الثبات
+Parameters.strings::PARAMETERS_HUE	درجة اللون
+Parameters.strings::PARAMETERS_DEPTH_GLOW	التوهج
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	وميض السماء
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	لون العدّاء
+Parameters.strings::PARAMETERS_FALLOFF	التلاشي التدريجي
+Parameters.strings::PARAMETERS_GROUP_NOISE	التشويش
+Parameters.strings::PARAMETERS_BORDER	الحافة
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	عدد الصفوف
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	استجابة العمق
+Parameters.strings::PARAMETERS_TORUS_TUBE	أنبوب الحلقة
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	توهج اليراعات
+Parameters.strings::PARAMETERS_VIEW_Z	المنظور Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	وضع Perlin
+Parameters.strings::PARAMETERS_SHAPE	شكل
+Parameters.strings::PARAMETERS_TURBULENCE	الاضطراب
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	زاوية المسح
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	التشقق
+Parameters.strings::PARAMETERS_WAVE_DEPTH	عمق الموجة
+Parameters.strings::PARAMETERS_BLOB_SPREAD	انتشار الكتل
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	تباين البوب
+Parameters.strings::PARAMETERS_OPEN	فتح
+Parameters.strings::PARAMETERS_WAVE	الموجة
+Parameters.strings::PARAMETERS_CLEAR	مسح
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	النفق
+Parameters.strings::PARAMETERS_ROUNDNESS	الاستدارة
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	دورة الألوان
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	معدل الضربات
+Parameters.strings::PARAMETERS_ROTATE_SPEED	سرعة الدوران
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	دوران الشبكة
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	قوة الموجة
+Parameters.strings::PARAMETERS_GLOW	التوهج
+Parameters.strings::PARAMETERS_INK	الحبر
+Parameters.strings::PARAMETERS_GROUP_BLOB	كتلة
+Parameters.strings::PARAMETERS_PALETTE_SAT	تشبع لوحة الألوان
+Parameters.strings::PARAMETERS_EMOJI	رموز تعبيرية
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	الظلال المُلقاة
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	عرض الفواصل
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	عدد الحلقات
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	انحناء الماء
+Parameters.strings::PARAMETERS_PHASE_R	طور الأحمر
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	الدوران
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	مقياس المنشور
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	دوران النسيج
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	التركيز على الحواف
+Parameters.strings::PARAMETERS_WOBBLE	التمايل
+Parameters.strings::PARAMETERS_LINES	الخطوط
+Parameters.strings::PARAMETERS_COMPLEXITY	التعقيد
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	طول الأثر
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	مقياس أثر المطرقة
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	شدة الضوء
+Parameters.strings::PARAMETERS_FOLD_OFFSET	إزاحة الطيات
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	الإضاءة
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	درجة الحرارة
+Parameters.strings::PARAMETERS_ECHO	صدى بصري
+Parameters.strings::PARAMETERS_INK_BRIGHT	سطوع الحبر
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	كثافة الخطوط الكنتورية
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	ضوء 1
+Parameters.strings::PARAMETERS_LIGHTNESS	إضاءة اللون
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	مقياس الألواح
+Parameters.strings::PARAMETERS_TORUS_RADIUS	نصف قطر الحلقة
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	التقزّح اللوني
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	مزج الألوان
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	انكسار العمق
+Parameters.strings::PARAMETERS_DARKNESS	التعتيم
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	تباعد الشبكة
+Parameters.strings::PARAMETERS_RATE	المعدل
+Parameters.strings::PARAMETERS_BEND	الانحناء
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	انتقال اللون
+Parameters.strings::PARAMETERS_DEPTH_LINGER	البقاء
+Parameters.strings::PARAMETERS_FOLD	الطي
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	الوميض
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	سطوع السديم
+Parameters.strings::PARAMETERS_GROUP_LIQUID	السائل
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	النسيج
+Parameters.strings::PARAMETERS_SMOKE_SCALE	مقياس الدخان
+Parameters.strings::PARAMETERS_TINT	التلوين
+Parameters.strings::PARAMETERS_FILL_COLOR	لون التعبئة
+Parameters.strings::PARAMETERS_EVOLVE	التطور
+Parameters.strings::PARAMETERS_COLOR_SPEED	سرعة اللون
+Parameters.strings::PARAMETERS_L1_INTENSITY	شدة L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	إزاحة اللون
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	عدد خطوط المسح
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	التعرج
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	طول الخطوط الضوئية
+Parameters.strings::PARAMETERS_FILL_AMOUNT	مقدار التعبئة
+Parameters.strings::PARAMETERS_ROTATION	دوران
+Parameters.strings::PARAMETERS_ZOOM	التكبير
+Parameters.strings::PARAMETERS_BACK_Z	الجدار الخلفي Z
+Parameters.strings::PARAMETERS_DROP	السقوط
+Parameters.strings::PARAMETERS_DARK_MODE	الوضع الداكن
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	تأرجح اللون
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	حجم النجوم
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	قطر الأنبوب
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	تعزيز الألوان
+Parameters.strings::PARAMETERS_POS_X	الموضع X
+Parameters.strings::PARAMETERS_BLOB_SIZE	حجم الكتل
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	تعبئة النطاقات
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	زاوية القطرات
+Parameters.strings::PARAMETERS_BLOB_COUNT	عدد الكتل
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	نبض الروابط
+Parameters.strings::PARAMETERS_TRANSLUCENCY	شبه شفافية
+Parameters.strings::PARAMETERS_FREQUENCY	التردد
+Parameters.strings::PARAMETERS_MORPH	تحول الشكل
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	فراكتال
+Parameters.strings::PARAMETERS_SHINE	التألق
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	توهج الرأس
+Parameters.strings::PARAMETERS_AMOEBAS	أميبات
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	نقطة الذوبان
+Parameters.strings::PARAMETERS_DEPTH_FUEL	الوقود
+Parameters.strings::PARAMETERS_VERTICAL	عمودي
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	مقياس الأوجه
+Parameters.strings::PARAMETERS_SATURATION	التشبع
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	نطاق العمق
+Parameters.strings::PARAMETERS_GROUP_FILL	التعبئة
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	فوضى الأعمدة
+Parameters.strings::PARAMETERS_FORCE	القوة
+Parameters.strings::PARAMETERS_CELL_SIZE	حجم الخلايا
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	مقياس الماء
+Parameters.strings::PARAMETERS_GROUP_FLARE	الوهج
+Parameters.strings::PARAMETERS_MOVE	التحريك
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	لون الغاز
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	طول القطرات
+Parameters.strings::PARAMETERS_GROUP_ROTATION	دوران
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	حجم الكتل
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	تموج
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	أمواج متقاطعة
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	كثافة النقاط
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	عدد التيارات
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	الهندسة
+Parameters.strings::PARAMETERS_BREATHE_SPEED	سرعة التنفس
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	زاوية المدار
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	عدد النجوم
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	عناصر التحكم
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	الإشارة
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	لون اليراعات
+Parameters.strings::PARAMETERS_ANIM_SPEED	سرعة الحركة
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	توهج الحواف
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	لون الصبغة
+Parameters.strings::PARAMETERS_GROUP_VIEW	المنظور
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	الاضطراب
+Parameters.strings::PARAMETERS_DRIFT	الانجراف
+Parameters.strings::PARAMETERS_PHASE_G	طور الأخضر
+Parameters.strings::PARAMETERS_WANDER	التجول
+Parameters.strings::PARAMETERS_STRANDS	الخيوط
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	توهج الحواف
+Parameters.strings::PARAMETERS_WARP	التشوه
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	سطوع الإخراج
+Parameters.strings::PARAMETERS_OPACITY	العتامة
+Parameters.strings::PARAMETERS_RIPPLE	تموج
+Parameters.strings::PARAMETERS_AMBIENT	إضاءة محيطة
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	التخطيط
+Parameters.strings::PARAMETERS_DOT_RADIUS	نصف قطر النقطة
+Parameters.strings::PARAMETERS_SPACING	التباعد
+Parameters.strings::PARAMETERS_PIXEL_COUNT	عدد البكسلات
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	السرعة المعاكسة
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	الإخراج
+Parameters.strings::PARAMETERS_GROUP_PLASMA	البلازما
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	لون البرق
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	ضباب الزجاج
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	الحيوية
+Parameters.strings::PARAMETERS_OCTAVES	الأوكتافات
+Parameters.strings::PARAMETERS_CONTRAST	التباين
+Parameters.strings::PARAMETERS_DENSITY	الكثافة
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	كثافة النجوم
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	التقاط الألوان
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	ذيل المذنب
+Parameters.strings::PARAMETERS_VARIATION	التنوع
+Parameters.strings::PARAMETERS_SCROLL	التمرير
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	المسارات
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	عرض العروق
+Parameters.strings::PARAMETERS_DEPTH_POLISH	الصقل
+Parameters.strings::PARAMETERS_GROUP_RINGS	حلقات
+Parameters.strings::PARAMETERS_TIME_SPEED	سرعة الوقت
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	عرض الشريط
+Parameters.strings::PARAMETERS_GROUP_WARP	التشوه
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	درجة اللون B
+Parameters.strings::PARAMETERS_BAND_PUSH	دفع الأشرطة
+Parameters.strings::PARAMETERS_BORDER_OPACITY	عتامة الحافة
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	خطوط مرجعية
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	هل تريد الكتابة فوقه أم حفظ نسخة جديدة؟
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	مزج المشهد تدريجياً مع التالي
+Play.strings::PLAY_VIDEO_SECTION_TITLE	فيديو
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	لم يتم العثور على كاميرات. صِل كاميرا واضغط على تحديث.
+Play.strings::PLAY_ALL	الكل
+Play.strings::TV_AIRPLAY_PICKER_HELP	اختر جهاز العرض أو التلفزيون أو Apple TV للاتصال تلقائيًا. لا يظهر؟ استخدم «محاكاة الشاشة» في مركز التحكم.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	افتح مركز التحكم
+Play.strings::TV_UPLOAD_MISSING_FILE	ملف التسجيل مفقود.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	قوة الحقن
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	جارٍ التنزيل من iCloud عند الحاجة. اترك هذه الشاشة مفتوحة أو اضغط على إلغاء.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	معدل بت أقل وهامش إرسال أكبر لتشغيل أكثر استقرارًا.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	مرئي خلفية مقنّع بالأشكال: مرئي واحد متصل عبر جميع الأشكال.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	عتامة الإطارات المرجعية
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	اتصال
+Play.strings::SKETCH_ERASER	ممحاة
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	تعذّر الوصول إلى التلفزيون. تأكد من اتصال الجهازين بشبكة Wi-Fi نفسها ومن فتح تطبيق التلفزيون.
+Play.strings::SKETCH_ALIGN_HELP_BODY	اسحب زوايا الصورة حتى يطابق المستطيل الأبيض بنسبة 16:9 الإسقاط. قرّب بإصبعين وحرّك الصورة لضبط أدق.
+Play.strings::TV_WIRELESS_CAST_TITLE	اتصال لاسلكي
+Play.strings::TV_LAZY_LINK_TITLE	الاتصال عبر Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — جارٍ الاستماع…
+Play.strings::TV_PAIR_REJECTED_FORMAT	رفض التلفزيون المصادقة (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d إط
+Play.strings::PLAY_DRAW_EFFECTS	تأثيرات الرسم
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	اختر التأثيرات التي تُطبّق قبل اقتصاص المصدر وبعده.
+Play.strings::SKETCH_DRAW_IN	ارسم في
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	درجة لون الرسم
+Play.strings::FX_NAME_ZOOM	تكبير
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	زوجي-فردي
+Play.strings::PLAY_SHADERS	مؤثرات رسومية
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	آخر تحديث: %@
+Play.strings::PLAY_BANK_HEADING	مجموعة
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	تلفزيون
+Play.strings::Add your first effect	أضف أول تأثير
+Play.strings::SHADER_PARAM_SPEED	السرعة
+Play.strings::PARAM_MIDI_ALL_CHANNELS	يستقبل من جميع قنوات MIDI
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	اختر الجهاز من القائمة
+Play.strings::TV_NO_PROJECTORS_FOUND	لم يُعثر على أجهزة عرض
+Play.strings::PARAM_INFO_SET_BPM	ضبط BPM
+Play.strings::PLAY_SAVE_CANCEL	إلغاء
+Play.strings::PLAY_FX_PRE_CROP	قبل الاقتصاص
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	تتراكب التأثيرات فوق المرئي.\nجرّب المشكال أو التكرار.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	اسمح لـ Lazy Lighting بالوصول إلى الشبكة المحلية في الإعدادات للعثور على التلفزيون.
+Play.strings::PLAY_FULL_SCREEN	ملء الشاشة
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	استعادة
+Play.strings::PLAY_RECORD_DURATION	المدة
+Play.strings::PLAY_PROJECTOR_LATER_HINT	إذا أردت إعداد جهاز العرض لاحقًا، يمكنك فعل ذلك من هنا.
+Play.strings::PLAY_RECORD_TITLE	تسجيل
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	إلغاء
+Play.strings::PLAY_DRAW	رسم
+Play.strings::PLAY_PREVIEW_EMPTY	أضف مرئياً للبدء
+Play.strings::PLAY_VISIBILITY	الظهور
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	نزّل تطبيق Lazy Lighting Link على جهاز العرض المزود بـ Android TV أو Google TV.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	يعيد إعدادات المرئي واقتصاصه وتأثيراته إلى القيم الافتراضية.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	يعرض اسم المشروع بجانب أيقونة الإعدادات في الشريط العلوي.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	تعيين MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	حرّك عنصر تحكم لتعيينه تلقائياً أو أدخل رقم CC الخاص به.
+Play.strings::TV_CAST_WIFI_HINT	تأكد من اتصال Lazy Lighting Link وجهازك بشبكة Wi-Fi نفسها.
+Play.strings::PARAM_AUDIO_VOLUME	مستوى الصوت
+Play.strings::PLAY_SAVE_SAVE_NEW	حفظ جديد
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	متصل بالتلفزيون
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	إضاءة خلفية
+Play.strings::SKETCH_REGION_OUTSIDE	خارج الأشكال
+Play.strings::SHADER_PARAM_DIAGONAL	قطري
+Play.strings::PLAY_VIDEO	فيديو
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	تعذّرت قراءة الصورة المصدر المحفوظة.
+Play.strings::PARAM_MIDI_LEARN	تعلّم
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	المرئيات: %d
+Play.strings::SHADER_PARAM_OVERSCAN	المسح الزائد
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	الإخراج
+Play.strings::SHADER_PARAM_ENABLED	مفعّل
+Play.strings::PARAM_MIDI_MORE_INFO	مزيد من المعلومات
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	تعذّر تحويل الصورة المصدر إلى بيانات.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	إضافة معامل
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	افتح «Playback» في تطبيق Lazy Lighting Link وتأكد من اتصال الجهازين بشبكة Wi-Fi نفسها.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	إظهار حدود الشكل في الاقتصاص
+Play.strings::PLAY_VIDEO_APPLY_ALL	تطبيق على كل الفيديوهات
+Play.strings::TV_SCANNER_MANUAL_ENTRY	إدخال عنوان IP
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	اختر جهاز العرض
+Play.strings::PLAY_RECORD_START	بدء
+Play.strings::PLAY_BALL_DROP_CIRCLE	دائرة
+Play.strings::PLAY_SAVE_OVERWRITE	استبدال
+Play.strings::TV_PLAYBACK_AVAILABLE	جاهز للتشغيل
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	تقلل القيم المنخفضة عبء المعالجة وقد تمنع انخفاض معدل الإطارات.
+Play.strings::PARAM_INFO_VALUE_BODY	يضبط المنزلق القيمة الأساسية للمعامل. عند تعيين مصدر تضمين، يتحكم المصدر في المعامل تلقائياً ويحدد منزلق النطاق قيمتي البداية والنهاية. اسحب أحد المقبضين متجاوزاً الآخر لعكس الاستجابة. استخدم نطاقاً ضيقاً للحركة الخفيفة وواسعاً للحركة القوية.
+Play.strings::SHADER_PARAM_CENTER_X	المركز X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	فرشاة الرش
+Play.strings::SKETCH_STROKE_SMOOTHING	تنعيم الخطوط
+Play.strings::PLAY_DRAG_TO_DRAW	اسحب للرسم
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	عرض الحافة
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	صِل جهاز عرض أو شاشة خارجية لعرض إحصاءات الإخراج المباشر.
+Play.strings::PLAY_MASK_NO_SHAPES	أضف شكل تخطيط لبدء استخدام القناع أو القصّ.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	أضف أول تأثير
+Play.strings::PLAY_SAVE_OK	حسنًا
+Play.strings::SKETCH_BRUSH_SPRAY	رش
+Play.strings::PARAM_PREVIEW_RESIZE	تغيير حجم المعاينة
+Play.strings::PLAY_LIQUID_DRAW_SIZE	الحجم
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	غير متاح
+Play.strings::PLAY_EDIT_MAPPING	تعديل التخطيط
+Play.strings::TV_MANUAL_ENTRY	يدوي
+Play.strings::PLAY_LOAD	تحميل
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	تأثيرات
+Play.strings::TV_STOP_WIRELESS_CAST	إيقاف البث اللاسلكي
+Play.strings::SKETCH_UPDATED_JUST_NOW	الآن
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	في مناطق تداخل الأشكال المقنّعة، يزيل «زوجي-فردي» التداخل، بينما يبقيه «دمج» مملوءاً.
+Play.strings::SHADER_PARAM_AMOUNT	المقدار
+Play.strings::PLAY_VISUAL_UNASSIGNED	غير مرتبط بشكل
+Play.strings::FX_NAME_FISHEYE	عين السمكة
+Play.strings::TV_COULD_NOT_CONNECT	تعذّر الاتصال
+Play.strings::PLAY_HIDE	إخفاء
+Play.strings::TV_CONNECT_MANUALLY	الاتصال يدويًا
+Play.strings::TV_PLAYBACK_PICKER_TITLE	إرسال إلى التلفزيون
+Play.strings::PLAY_VIDEO_PAUSE	إيقاف مؤقت
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	شدة الأثر
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	اللزوجة
+Play.strings::PLAY_RESET_VISUAL	إعادة ضبط المرئي
+Play.strings::TV_MANUAL_IP_MESSAGE	أدخل عنوان IP للتلفاز الظاهر ضمن الاتصال اليدوي.
+Play.strings::PLAY_UNHIDE_VISUAL	إظهار المرئي
+Play.strings::TV_AIRPLAY_BODY	افتح مركز التحكم، واضغط على «محاكاة الشاشة»، ثم اختر Apple TV أو شاشة AirPlay. يكتشف Lazy Lighting الشاشة تلقائيًا ويرسل إليها الإسقاط.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	حُفظ الإطار الحالي في الصور.
+Play.strings::PLAY_PRESET_DELETE	حذف الإعداد المسبق
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	التخطيطات المحفوظة
+Play.strings::PLAY_FIRST_VISUAL_TITLE	أضف أول مرئي\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	لا يدعم جهاز العرض هذا %@. معدل التحديث المكتشف: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	حاول مجددًا
+Play.strings::PLAY_SCENE_TRANSITION	انتقال
+Play.strings::PLAY_VISUAL_COVERED	محجوب خلف مرئي آخر
+Play.strings::PLAY_PERFORMANCE_MODE	الأداء
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	اضغط لإضافة أول مرئي
+Play.strings::TV_AIRPLAY_LAG_WARNING	قد يسبب AirPlay تأخيراً وانخفاضاً في الجودة. استخدم HDMI إن أمكن.
+Play.strings::PLAY_SCENE_COLOR	لون المشهد
+Play.strings::SKETCH_SHOW_WARPED_VIEW	إظهار المنظور المشوّه
+Play.strings::FX_NAME_KALEIDOSCOPE	مشكال
+Play.strings::PLAY_SETTINGS_TITLE	إعدادات التشغيل
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	يخفي قائمة المرئيات فقط عند التمرير في الضبط أو التأثيرات.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	أبعد مؤشر التشغيل عن حافة المقطع أكثر.
+Play.strings::SKETCH_CLOSE_TITLE	إغلاق هذا الرسم؟
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	حفظ
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	جارٍ إنشاء %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	طبقة للخلف
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	سنضيء جهاز العرض بالأبيض ونفتح الكاميرا، ثم تقدر على محاذاة الصورة بسحب زواياها قبل الرسم إطاراً بإطار.
+Play.strings::SKETCH_DEVICE_PHOTO	صورة الجهاز
+Play.strings::FX_NAME_VINTAGE	عتيق
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	استيراد ملف صوتي
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	شدة التوهج
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — لم يُعيّن
+Play.strings::PLAY_SCENE_TITLE_FORMAT	المشهد %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	اسمح بالوصول إلى الصور من الإعدادات لحفظ الفيديو المصدّر.
+Play.strings::TV_HAVING_ISSUES	لا تجد جهاز العرض؟
+Play.strings::PLAY_EXPORT_SEND_TO_TV	إرسال إلى التلفزيون
+Play.strings::PARAM_INFO_FACE_TITLE	تتبع الوجه
+Play.strings::PLAY_SCENES_INFO_BODY	المشهد لقطة كاملة لمرئياتك بكل تعيين وتأثير وإعداد. أنشئ مشهداً لكل لحظة من عرضك، كالتمهيد أو الذروة أو الأجواء الهادئة، وبدّل بينها بلمسة أثناء الأداء؛ تبقى أشكال الإسقاط في مواضعها. تُحفظ التغييرات دائماً في المشهد النشط.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	أدخل رقم CC لعنصر التحكم الذي تريد تعيينه.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	تلاشي الأثر
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	أضف مشهدًا واحدًا على الأقل قبل التصدير.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	لا يمكن التقسيم هنا
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	ترتيب المشاهد مع الموسيقى
+Play.strings::TV_RECOMMENDED_BADGE	موصى به
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	حاذِ المساحة المسقطة مع المستطيل الداخلي. ستُحفظ الهوامش المحيطة بها.
+Play.strings::SKETCH_BRUSH_SIZE	حجم الفرشاة
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	الوصول إلى الشبكة المحلية متوقف
+Play.strings::PLAY_TRANSITION_DISSOLVE	مزج تدريجي
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	غاما
+Play.strings::PLAY_INVERSE_MASK	قناع معكوس
+Play.strings::TV_PROJECTORS_SECTION	أجهزة العرض المتاحة
+Play.strings::PLAY_TIMELINE_MUSIC	موسيقى
+Play.strings::TV_MANUAL_SCAN_QR	مسح رمز QR
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	اختيار كاميرا
+Play.strings::PLAY_CUTOUT	قصّ
+Play.strings::PLAY_HIDE_ON_PAUSE	إخفاء عند الإيقاف المؤقت
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	كتم الفيديوهات المستوردة
+Play.strings::PLAY_ABOUT_MASKS	حول الأقنعة
+Play.strings::PLAY_FADE	التلاشي
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	اختر المدة ثم ابدأ التسجيل
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	إعادة ضبط المرئي؟
+Play.strings::TV_VIEW_CONNECTION_GUIDE	عرض دليل التوصيل
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	لون الحافة
+Play.strings::TV_PAIR_INVALID_RESPONSE	أرسل التلفزيون استجابة مصادقة غير صالحة.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	يبقي الشريط العلوي وقائمة المرئيات ظاهرين أثناء التمرير.
+Play.strings::PLAY_NONE	مسح
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	تعذّر الإرسال
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	طبقة للأمام
+Play.strings::TV_CAST_REJECTED	رفض التلفزيون الاتصال. حاول مجددًا.
+Play.strings::PLAY_CROP_UNIFORM	متناسب
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	يمكنك الآن إغلاق التطبيق. سيستمر تشغيل المرئيات على التلفزيون.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	إدخال يدوي
+Play.strings::PLAY_TUT_TAP_SHAPES	اضغط على الأشكال لتطبيق المرئيات
+Play.strings::PARAM_INFO_FACE_BODY	تحكّم بالمعامل بتحريك رأسك أمام الكاميرا: يتبع X وY موضع الوجه، ويتبع الدوران ميله. فعّل التتبع أولاً من قائمة تفاعل مع الصوت.
+Play.strings::PLAY_IMPORT_IMAGE	استيراد صورة
+Play.strings::TV_CAST_BUFFER_SECTION	مخزن البث المؤقت
+Play.strings::PLAY_DELETE	حذف
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	تعذّر تحميل الصورة
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	اسمح بالوصول إلى الصور لحفظ الفيديو المصدّر.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	يخفي الشريط العلوي وقائمة المرئيات عند التمرير في الضبط.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	حدة اللمعان
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - المرئيات: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	الإعدادات العامة
+Play.strings::TV_PLAYBACK_SENDING	جارٍ الإرسال إلى %@…
+Play.strings::PLAY_REMOTE_VIDEO	فيديو عن بُعد
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d إطار/ث
+Play.strings::PARAM_INFO_MIDI_BODY	تحكّم بهذا المعامل بمقبض أو منزلق على جهاز MIDI. افتح MIDI واختر التعلّم ثم حرّك عنصر تحكم، أو أدخل رقم CC يدوياً. تستقبل تعيينات المعاملات هذا الرقم من جميع قنوات MIDI. صِل أجهزة التحكم من قائمة تفاعل مع الصوت.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	تعذّر تحميل الصورة. تمت العودة إلى شكل الدائرة.
+Play.strings::PLAY_IMPORT_VIDEO	استيراد فيديو
+Play.strings::PLAY_FULLSCREEN	ملء الشاشة
+Play.strings::PARAM_INFO_AUDIO_BODY	اجعل المرئي يتفاعل مع الموسيقى عبر الميكروفون. تتبع الجهير والوسط والحدّة نطاقات تردد منفصلة: ينبض الجهير مع الطبل الكبير والحدّة مع الصنج، ويتبع مستوى الصوت الشدة الإجمالية. اضغط على مصدر لتعيينه، ثم اضبط النطاق لتحديد قوة الاستجابة. جرّب ربط الجهير بالحجم أو السطوع للحصول على نبض يتبع الإيقاع.
+Play.strings::TV_UPLOAD_UNAVAILABLE	التلفزيون المحدد لم يعد متاحًا.
+Play.strings::PLAY_SEND_TO_BACK	إلى الخلف تماماً
+Play.strings::PLAY_VIDEO_PLAY	تشغيل
+Play.strings::PARAM_MIDI_ASSIGN	تعيين
+Play.strings::PLAY_SOLID_COLOR_MASK	قناع بلون موحد
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	يلزم الوصول إلى الصور
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	الأشكال: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	التبديل إلى البث المباشر
+Play.strings::SHADER_PARAM_SLICES	القطاعات
+Play.strings::PARAM_BODY_NUMBER_FORMAT	جسم %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	الاضطراب
+Play.strings::PLAY_TAP_TO_ADD_FX	اضغط لإضافة تأثير
+Play.strings::TV_CAST_BUSY	يبث جهاز آخر بالفعل إلى هذا التلفزيون. أوقف ذلك البث وحاول مجددًا.
+Play.strings::SKETCH_REGION_INSIDE	داخل الأشكال
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	تعذّر تجهيز الرفع.
+Play.strings::PLAY_MASK_EDUCATION_BODY	يُظهر القناع المرئي داخل الأشكال المحددة فقط. ويزيل القصّ هذه الأشكال من المرئي.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	الإطار %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	القيمة والنطاق
+Play.strings::PLAY_RECORD_CLOSE	إغلاق
+Play.strings::SKETCH_FRAME_SAVE_FAILED	تعذّر حفظ الإطار الحالي.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	سرعة الدورة
+Play.strings::PLAY_LEARN_MORE	معرفة المزيد
+Play.strings::PLAY_SAVE_UPDATED_DATE	آخر تحديث 
+Play.strings::PARAM_INFO_HAND_TITLE	تتبع اليد
+Play.strings::PLAY_BALL_DROP_GRAVITY	الجاذبية
+Play.strings::PLAY_REORDER_INPUT	ترتيب الإدخال
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	موجود بالفعل
+Play.strings::PLAY_SAVE_SAVED	تم الحفظ
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	جارٍ إضافة الصوت…
+Play.strings::PLAY_VISUAL_HIDDEN	المرئي مخفي
+Play.strings::SHADER_PARAM_CENTER_Y	المركز Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	تعذّر تحميل المرئي
+Play.strings::PLAY_EDIT_CROP	تعديل الاقتصاص
+Play.strings::PLAY_VISUALS_SEE_ALL	عرض الكل
+Play.strings::PLAY_FX_CROP_INFO_TITLE	التأثيرات والاقتصاص
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	نغمة %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	الارتداد
+Play.strings::PLAY_FIRST_EFFECT_BODY	تتراكب التأثيرات فوق المرئي.\nجرّب المشكال أو التكرار.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	أمسك الهاتف قريباً من عدسة جهاز العرض قدر الإمكان.
+Play.strings::PLAY_PLAYBACK_DIRECTION	الاتجاه
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	الانتقال مباشرة إلى المشهد التالي
+Play.strings::TV_CONNECTING	جارٍ الاتصال…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	يعرض عدّاداً صغيراً لمعدل الإطارات المباشر في ترويسة التشغيل.
+Play.strings::PLAY_NEON	نيون
+Play.strings::SKETCH_CAPTURE_STEP_AIM	وجّه جهاز العرض نحو السطح الذي تريد تتبّع حدوده بالرسم.
+Play.strings::PLAY_ABOUT_EFFECTS	حول التأثيرات
+Play.strings::PLAY_SAVE_UPDATED	تم التحديث
+Play.strings::TV_PAIR_PIN_TITLE	أدخل رمز PIN للتلفزيون
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f إطار/ث
+Play.strings::FX_NAME_ROTATE	تدوير
+Play.strings::PARAM_INFO_MOD_BODY	ترفع مذبذبات LFO قيمة المعامل وتخفضها بموجة متكررة دون الحاجة إلى إدخال. تتبع المذبذبات المتزامنة الإيقاع العام BPM. أما أغلفة الإشارة فترتفع وتنخفض مرة واحدة مع كل تشغيل. يتوفر أربعة من كل نوع؛ اضبط سرعتها وشكلها في قائمة تفاعل مع الصوت. يمكن لمذبذب LFO واحد التحكم في عدة معاملات معاً.
+Play.strings::PLAY_OUTPUT_RESOLUTION	الدقة
+Play.strings::TV_AIRPLAY_NOTE	زمن التأخير في AirPlay أطول من Lazy Lighting Link. للعروض الحية، نوصي باستخدام Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	اضغط على محاكاة الشاشة
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	مخزن متوسط. خيار افتراضي مناسب للبث المحلي.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	قوة الكتل
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	عند التمرير
+Play.strings::SKETCH_ALIGN_HELP_TITLE	طابِق الإطار.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	يظهر المرئي داخل الأشكال المحددة فقط.
+Play.strings::PLAY_PLAYBACK_REPEAT	تكرار
+Play.strings::PLAY_SAVE_FAILED	تعذّر الحفظ
+Play.strings::PLAY_SCENE_OPEN	فتح
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	يعرض آخر شكل غير مستطيل حددته في «ملاءمة».
+Play.strings::SKETCH_REGION_INVERSE	معكوس
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	مخزن صغير. أقل تأخير، لكنه يحتاج إلى Wi-Fi مستقر.
+Play.strings::PLAY_DELETE_NAME_FORMAT	هل تريد حذف «%@»؟
+Play.strings::SKETCH_REGION_EVERYWHERE	في كل مكان
+Play.strings::PLAY_PLAYBACK_ONCE	مرة واحدة
+Play.strings::TV_READ_CONNECTION_GUIDE	قراءة دليل الاتصال
+Play.strings::PARAM_INFO_MOD_TITLE	LFO وغلاف الإشارة
+Play.strings::Adjust audio to new scene length	ضبط الصوت ليناسب مدة المشهد الجديدة
+Play.strings::PLAY_INVERTED_LAYER_ORDER	عكس ترتيب الطبقات
+Play.strings::SKETCH_NAME_PLACEHOLDER	اسم الرسم
+Play.strings::PLAY_CUTOUT_APPLIED	القصّ مطبّق
+Play.strings::TV_MANUAL_PROJECTOR_NAME	جهاز عرض مُضاف يدويًا
+Play.strings::PLAY_FX_POST_CROP	بعد الاقتصاص
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	فتح الإعدادات
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	يكتم صوت الفيديوهات التي تستوردها إلى التشغيل.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	تلاشي إلى الأسود بين المشاهد
+Play.strings::PLAY_VIDEO_RESTART	إعادة البدء
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	استعادة جميع الإعدادات المسبقة؟
+Play.strings::SKETCH_DELETE_MESSAGE	ستُحذف جميع إطاراتها. لا يمكن التراجع عن هذا الإجراء.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	لا يوجد عمق بعد. أضفه من خيارات في تخطيط الإسقاط.
+Play.strings::SKETCH_SMOOTH_STROKES	تنعيم
+Play.strings::PLAY_LOAD_REPLACE_WARNING	سيحل هذا محل التخطيط الحالي.
+Play.strings::TV_SCANNER_CONNECTING	جارٍ الاتصال…
+Play.strings::PLAY_SCENES_INFO_TITLE	المشاهد
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	لا توجد تخطيطات محفوظة
+Play.strings::SKETCH_RENAME_TITLE	إعادة تسمية الرسم
+Play.strings::PLAY_REPLACE_VISUAL	استبدال المرئي
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	أدخل عنوان IP المعروض تحت «Manual Connection» في تطبيق التلفزيون.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	يتحكم في الإخراج المباشر لجهاز العرض. قد تستهلك الإعدادات الأعلى طاقة أكثر.
+Play.strings::TV_CAST_PROFILE_SMOOTH	تنعيم
+Play.strings::PLAY_BALL_DROP_RESET	إعادة تعيين
+Play.strings::PLAY_LIQUID_DRAW_DRAW	رسم
+Play.strings::PLAY_PRESET_UPDATE	تحديث الإعداد المسبق
+Play.strings::TV_CONNECT_WITH_CABLE	الاتصال بكابل بدلًا من ذلك
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	غلاف %1$d
+Play.strings::PARAM_INFO_SET_UP	إعداد التتبع
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	إزاحة
+Play.strings::PLAY_PLAYBACK_LOOP	تكرار
+Play.strings::PLAY_EDITOR_SECTION_TITLE	المحرر
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	التلاشي الرئيسي
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	بدون
+Play.strings::PLAY_VISUAL_COVERED_ACTION	مخفي خلف مرئي آخر — اضغط لتقديمه
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	رسم %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	متوازن
+Play.strings::PLAY_HIDE_VISUAL	إخفاء المرئي
+Play.strings::PLAY_PRESETS_RESTORE_ALL	استعادة جميع الإعدادات
+Play.strings::TV_CAST_SEARCHING_DETAIL	تأكد من فتح علامة التبويب «Live Cast» على جهاز العرض واتصاله بشبكة Wi-Fi نفسها.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	الكاميرا غير متاحة
+Play.strings::FX_NAME_BLUR	تمويه
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	رفع صورة
+Play.strings::PLAY_ADD_SHAPES_HINT	إضافة أشكال
+Play.strings::PLAY_SAVE_SAVE_MAPPING	حفظ التخطيط
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	تحكم في التشغيل والإعادة والتدوير معاً.
+Play.strings::SHADER_PARAM_BLUR	تمويه
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — انتهت المهلة
+Play.strings::TV_PAIR_PIN_MESSAGE	أدخل رمز PIN المكوّن من أربعة أرقام الظاهر على التلفاز.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	تعمل ميزة «إرسال إلى التلفزيون» عبر Wi-Fi مع تطبيق Lazy Lighting Link على جهاز عرض يدعم Android TV أو Google TV. أو اضغط «تنزيل» وانسخ الفيديو إلى محرك أقراص USB وشغّله مباشرةً من جهاز العرض.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	جهاز العرض الحالي
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	جارٍ تحليل الموسيقى...
+Play.strings::PLAY_TIMELINE_SPLIT	تقسيم
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	مجاني
+Play.strings::PLAY_VIDEO_MUTE	كتم الصوت
+Play.strings::PARAM_MIDI_CC_PROMPT	أدخل رقم CC من 0 إلى 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	التقط الصورة وحاذِها، ثم ارسم إطارات الحركة فوقها.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	شكل: 1
+Play.strings::SKETCH_BRUSH_MARKER	قلم تحديد
+Play.strings::LIVE_VIDEO_INPUT_TITLE	إدخال فيديو مباشر
+Play.strings::PLAY_SHOW_PROJECT_NAME	إظهار اسم المشروع
+Play.strings::PLAY_LIQUID_DRAW_LOOK	المظهر
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	مسح
+Play.strings::SKETCH_DELETE_TITLE	حذف هذا الرسم؟
+Play.strings::PLAY_LIVE_VIDEO_HEADING	فيديو مباشر
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	اختر اسماً
+Play.strings::PLAY_SCENES_TIMELINE_MODE	الخط الزمني
+Play.strings::PARAM_INFO_HAND_BODY	تحكّم بالمعامل بتحريك يدك أمام الكاميرا: يتبع X وY موضع اليد، ويتبع الدوران زاويتها والمسافة مدى قربها. فعّل التتبع أولاً من قائمة تفاعل مع الصوت.
+Play.strings::PLAY_TIMELINE_FLATTEN	تسطيح
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	إخفاء الأشرطة عند التمرير
+Play.strings::FX_NAME_COLOR_CYCLE	تدرّج الألوان
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	يتم الاقتصاص أولًا، ثم تُطبَّق التأثيرات على الجزء المقتطع فقط، لذا يبقى التأثير داخل الاقتصاص.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	سرعة التدفق
+Play.strings::PLAY_SCENES_INFO_WATCH	مشاهدة الشرح
+Play.strings::PLAY_VIDEO_SCOPE	نطاق التطبيق
+Play.strings::TV_PAIR_BUSY	التلفزيون مشغول. ارجع إلى شاشة «Home» أو «Live Cast» فيه وحاول مجددًا.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	الإيقاع الحالي: %d BPM
+Play.strings::PLAY_MINIMAP_THUMBNAILS	مصغرات المخطط المصغر
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	إخفاء قائمة المرئيات
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	تم الحفظ في الصور
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	يملأ المرئي السطح، وتُستثنى الأشكال المحددة منه لتبقى مظلمة.
+Play.strings::SHADER_PARAM_TILES	التكرارات
+Play.strings::PLAY_EXPORT_FINISHING	جارٍ إنهاء الفيديو…
+Play.strings::TV_OPEN_AIRPLAY	فتح AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	تعذّر التقاط إطار الخط الزمني.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	تظهر الطبقات الجديدة في يسار القوائم أو أعلاها بدلاً من نهايتها.
+Play.strings::PLAY_SAVE_SAVE_COPY	حفظ نسخة
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	معامل: 1
+Play.strings::TV_PLAYBACK_PICKER_SECTION	تطبيقات التلفزيون المتاحة
+Play.strings::PLAY_PRESET_LETTER_FORMAT	إعداد %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	تعذّر الوصول إلى التلفزيون. أبقِ تطبيق التلفزيون مفتوحًا، وصِل الجهازين بشبكة Wi-Fi نفسها، واسمح لـ Lazy Lighting بالوصول إلى الشبكة المحلية في الإعدادات. قد تحجب شبكة Wi-Fi للضيوف أو شبكة VPN الاتصال.
+Play.strings::TV_SCANNER_INSTRUCTION	امسح رمز QR على التلفزيون
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	فرشاة القلم
+Play.strings::TV_AIRPLAY_TITLE	الاتصال عبر AirPlay
+Play.strings::PLAY_ENABLE	تفعيل
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	فرشاة الشريط
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	دمج
+Play.strings::PLAY_UNHIDE	إظهار
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	أبيض وأسود
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	هل تريد الكتابة فوق الحفظ الحالي «%@»؟
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	فرشاة التحديد
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	ابحث عن زر محاكاة الشاشة
+Play.strings::TV_MANUAL_CONNECTION_TITLE	اتصال يدوي
+Play.strings::TV_SWITCH_TO_PLAYBACK	التبديل إلى وضع التشغيل
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d ث
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	تعذّر تنزيل فيديو. تحقّق من اتصالك.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	تعذّر إنشاء صورة PNG
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	«%@» موجود بالفعل
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	شدة اللمعان
+Play.strings::SKETCH_CAPTURE_INTRO	صوّر إسقاطك وارسم الحركة فوقه مباشرةً.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	المرئي التالي
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	يحذف جميع الإعدادات المسبقة المحفوظة لهذا المرئي ويعود إلى إعداد A.
+Play.strings::PLAY_SHOW_FPS	إظهار معدل الإطارات
+Play.strings::PLAY_VISUALS	مرئيات
+Play.strings::SKETCH_PHOTO_POSITION_HELP	التقط الصورة من أقرب موضع ممكن إلى جهاز العرض.
+Play.strings::PLAY_ADD_FX	إضافة تأثير
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	تعذّر الحفظ
+Play.strings::PLAY_BALL_DROP_EMOJI	رموز تعبيرية
+Play.strings::PLAY_FXS	تأثيرات
+Play.strings::SKETCH_BRUSH_GLOW	التوهج
+Play.strings::PLAY_MASK	قناع
+Play.strings::TV_SEARCHING	جارٍ البحث عن Lazy Lighting Link…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	تحويل مشاهدك إلى فيديو
+Play.strings::PLAY_VIDEO_VOLUME	مستوى الصوت
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	تعذّر بدء تصدير الفيديو.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	قوة الدفع
+Play.strings::SKETCH_PROJECTOR_PHOTO	صورة جهاز العرض
+Play.strings::PLAY_PLAYBACK_STRAIGHT	للأمام
+Play.strings::SKETCH_ERASER_SIZE	حجم الممحاة
+Play.strings::PLAY_PERFORMANCE_EMPTY	أضف مرئياً لبدء التحكم
+Play.strings::PLAY_DELETE_FAILED	تعذّر الحذف
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	المرئي السابق
+Play.strings::PLAY_ADD_TO_TIMELINE	إضافة إلى الخط الزمني
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	ضمّن المساحة المضيئة كلها داخل منطقة الصورة.
+Play.strings::PARAM_OUTPUT_RANGE	نطاق الإخراج
+Play.strings::PLAY_MASK_APPLIED	القناع مطبّق
+Play.strings::PLAY_FIRST_VISUAL_BODY	تُعرض المرئيات داخل أشكال الإسقاط التي حددتها. ابدأ بمؤثر رسومي أو فيديو أو صورة.
+Play.strings::TV_CAST_PROFILE_LIVE	مباشر
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	جهاز العرض غير متصل
+Play.strings::PLAY_REORDER	إعادة ترتيب
+Play.strings::PLAY_VIDEO_UNMUTE	تشغيل الصوت
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	فرشاة التعبئة
+Play.strings::SKETCH_CLOSE_MESSAGE	سيُغلق عملك ولن يُضاف إلى العرض. اضغط على تم إذا أردت حفظه أولاً.
+Play.strings::PLAY_CROP_ASPECT	نسبة الأبعاد
+Play.strings::PLAY_SELECT_INPUT	اختيار مرئي
+Play.strings::PLAY_PLAYBACK_PING_PONG	ذهاب وإياب
+Play.strings::FX_NAME_TILE	تكرار
+Play.strings::PLAY_SAVE_NEXT	التالي
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	تدوير الألوان
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	المعاملات: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	رفض التلفزيون الرفع (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	لا يزال المرئي الحالي قيد التشغيل. حاول اختيار المرئي التالي مجددًا.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	تصدير مبسّط
+Play.strings::SKETCH_DRAFT_SAVED	تم حفظ المسودة
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	الوصول إلى الصور غير مسموح: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	تعذّر تحميل الصورة. تم الاحتفاظ بصورتك السابقة.
+Play.strings::PLAY_FILL	الخلفية
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	الانتشار
+Play.strings::TV_UPLOAD_NO_RESPONSE	لم يستجب التلفزيون.
+Play.strings::SKETCH_BRUSH_PEN	قلم
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	مرئي: 1
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	فشل تصدير الفيديو.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	دقة جهاز العرض المكتشفة هي %@، لذا لا يتوفر إخراج بدقة %@.
+Play.strings::PLAY_LOAD_NAME_FORMAT	هل تريد تحميل «%@»؟
+Play.strings::PARAM_INFO_AUDIO_TITLE	تفاعل مع الصوت
+Play.strings::PLAY_SEND_TO_FRONT	إلى الأمام تماماً
+Play.strings::TV_PLAYBACK_SENT	تم الإرسال إلى التلفزيون
+Play.strings::PLAY_VIDEO_ROTATE	تدوير 90°
+Play.strings::PLAY_TROUBLESHOOT	حل المشكلات
+Play.strings::PLAY_BALL_DROP_IMAGE	صورة
+Play.strings::SKETCH_ANIMATION_STYLE	نمط الحركة
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	عند التقنيع بشكل متداخل، يظهر المرئي في منطقة التقاطع فقط.
+Play.strings::PLAY_VIDEO_AUDIO	الصوت
+Play.strings::SKETCH_ANIMATIONS_BODY	أنشئ رسوماً متحركة إطاراً بإطار واعرضها في حلقة متكررة. استخدم الأشكال للرسم داخل أشكال الإسقاط أو خارجها.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	تُطبَّق التأثيرات على المرئي بالكامل أولًا، ثم يقتطع الاقتصاص الجزء الخاص بك، لذا قد يُقطع التأثير عند حواف الاقتصاص.
+Play.strings::PLAY_PROJECTOR_CONNECTED	جهاز العرض متصل
+Play.strings::PLAY_TIMELINE	الخط الزمني
+Play.strings::SKETCH_ALIGN	محاذاة
+Play.strings::PLAY_VIDEO_PLAYBACK	التشغيل
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	اسحب لأسفل من الزاوية العلوية اليسرى
+Play.strings::TV_MANUAL_ENTER_CODE	إدخال عنوان IP
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	جاهز لإنشاء %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	لم يتم العثور على مؤثرات بصرية
+Play.strings::PLAY_SCENES_TITLE	المشاهد
+Play.strings::PLAY_EXPORT_TRY_AGAIN	حاول مجددًا من شاشة التصدير.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	تعيين المرئيات الجديدة تلقائياً
+Play.strings::About Effects	حول التأثيرات
+Play.strings::PARAM_ASSIGNED_BADGE	تم التعيين
+Play.strings::PLAY_LIQUID_DRAW_SIM	محاكاة
+Play.strings::PLAY_ADD_SCENE	إضافة مشهد
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	فرشاة التوهج
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f ث
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	ابحث عن مؤثرات بصرية
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	أبعد مؤشر التشغيل عن حافة الجزء أكثر.
+Play.strings::PLAY_TUT_SCENES_HERE	مشاهدك هنا
+Play.strings::FX_NAME_INVERT	عكس الألوان
+Play.strings::PLAY_MASK_INFO_TITLE	الأقنعة والقصّ
+Play.strings::PLAY_SEND_FORWARD	طبقة للأمام
+Play.strings::SKETCH_ANIMATIONS_TITLE	رسوم متحركة
+Play.strings::SKETCH_ERROR_TITLE	خطأ في الرسم
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ جاهز
+Play.strings::PLAY_BALL_DROP_SPACE	الفضاء
+Play.strings::PLAY_INPUT_CROP_LOCATION	موضع اقتصاص الإدخال
+Play.strings::SKETCH_BRUSH_RIBBON	شريط
+Play.strings::TV_LAZY_LINK_BODY	افتح تطبيق Lazy Lighting TV على جهاز العرض أو التلفزيون، ثم اختره من القائمة أدناه. يجب أن يتصل الجهازان بشبكة Wi-Fi نفسها.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	محاولات اقتران كثيرة. انتظر قليلًا وحاول مجددًا.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	يمكنك فتحه مجدداً من شاشة كاميرا الرسم، وسيبدأ من خطوة المحاذاة.
+Play.strings::PLAY_EXPORT_TIMELINE	تصدير الخط الزمني
+Play.strings::TV_LAZY_LINK_SUBTITLE	نزّل التطبيق على جهاز عرض يدعم Android TV أو Google TV.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	طبقة للخلف
+Settings.strings::SETTINGS_REMOTE_VIDEO	استخدام كمصدر فيديو بعيد
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	تم مسح الذاكرة المؤقتة
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	الرسالة
+Settings.strings::SETTINGS_GUIDE	الدليل
+Settings.strings::DOWNLOAD_VISUALS_ALL	تنزيل الكل
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	الأحجام المعروضة تقريبية لملفات الفيديو. تبقى الحلقات المنزّلة متاحة ما دام التطبيق مفتوحًا، وقد يحذفها iOS لاحقًا عند انخفاض مساحة التخزين.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	المرئيات: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	توقف التنزيل. المرئيات المكتملة جاهزة للاستخدام.
+Settings.strings::SETTINGS_FAQ	الأسئلة الشائعة
+Settings.strings::SETTINGS_VERSION_FORMAT	الإصدار %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	فاتح
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	يلزم التنزيل
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	إرسال ملاحظات
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	مشترك في Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	سيُعاد تنزيل هذه المقاطع عند استخدامها في المرة القادمة.
+Settings.strings::DOWNLOAD_VISUALS	تنزيل المرئيات
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	مشترك في Lazy Lighting Pro
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	٠ م.ب.
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	ذاكرة الفيديو المؤقتة
+Settings.strings::SETTINGS_CONTACT_US	تواصل معنا
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	المتبقي للتنزيل: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	لغة التطبيق
+Settings.strings::SETTINGS_APPEARANCE	المظهر
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	تعذّر تنزيل %d من المرئيات. اضغط على فئة لإعادة المحاولة.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	جارٍ تنزيل المرئيات…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	تم تنزيل كل المرئيات المحددة.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	تم التنزيل
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	مرئيات المؤثرات الرسومية والرسم والعمق مضمّنة مسبقًا. نزّل حلقات الفيديو حسب الفئة أو نزّلها كلها.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	البريد الإلكتروني (اختياري)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	استعادة المشتريات
+Settings.strings::SETTINGS_TITLE	الإعدادات
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	ستُمسح مقاطع VJ المنزّلة. لن تتأثر المشاريع المحفوظة أو مقاطع الفيديو المستوردة.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	مسح الفيديوهات المنزّلة؟
+Settings.strings::SETTINGS_APPEARANCE_DARK	داكن
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	جارٍ الحساب…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	تفضّل الدفع شهريًا؟
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	هذا المؤثر المرئي من ميزات Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	مجاني لمدة 7 أيام
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	احصل على 7 أيام مجانًا. لن يُخصم أي مبلغ حتى تنتهي الفترة التجريبية.
+Subscription.strings::SPECIAL_OFFER_TITLE	افتح 30 يومًا من Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	بعد 7 أيام
+Subscription.strings::SUBSCRIPTION_FEATURE_2	فتح كل المرئيات
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	ابدأ أسبوعًا مجانًا
+Subscription.strings::SETUP_OFFER_START	ابدأ 30 يومًا مجانًا
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	إزالة العلامة المائية
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	يتجدد سنويًا مقابل %@. ألغِ في أي وقت.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	بعد 5 أيام
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	ستنتهي فترتك التجريبية خلال يومين.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	متابعة
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	بلا علامة مائية · مشاريع غير محدودة · كل المرئيات
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	اضغط للاشتراك
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	شراء لمرة واحدة
+Subscription.strings::SUBSCRIPTION_YEAR	سنة
+Subscription.strings::SPECIAL_OFFER_CTA	ابدأ 30 يومًا مجانًا
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	احصل على Lazy Lighting Pro مقابل %@ بدلًا من ذلك. ألغِ في أي وقت.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	تصدير الفيديو من ميزات Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	تجربة مجانية
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	سيتم خصم %@ سنويًا حتى تقوم بالإلغاء.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	فوترة شهرية، ألغِ في أي وقت
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	اشترك الآن
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	أول 7 أيام مجانًا، ثم %1$@ (%2$@/شهر)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 يومًا مجانًا
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	أول 7 أيام مجانًا، ثم %@/شهر
+Subscription.strings::SURVEY_REVIEW_01	هذا التطبيق يعمل بشكل رائع. المؤثرات تجعل أي سطح ساحة لعب فورية لخيالك.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	تفاعل مع الصوت
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	افتح الوصول الكامل للتطبيق، واحفظ المشاريع، وأزل العلامة المائية
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	الأشكال الذكية من ميزات Pro
+Subscription.strings::SURVEY_REVIEW_02	هذا التطبيق ممتع وسهل الاستخدام جدًا، خصوصًا إذا كنت بدأت للتو في مجال الإسقاط الضوئي. أنصح به بشدة!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	أزل العلامة المائية واحفظ مشروعك واستمتع بجميع ميزات Pro.
+Subscription.strings::SETUP_OFFER_BODY	ابدأ بـ30 يومًا مجانًا واستمتع بمرئيات مميزة وأدوات Pro وجلسات إبداع بلا حدود.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	يفتح الوصول الكامل للتطبيق
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	أفضل سعر
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	الصور الشفافة من ميزات Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	التفاعل الصوتي من ميزات Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	كل المؤثرات البصرية، تخطيطات مخصصة، حفظ وتصدير. بلا علامة مائية.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	جرّب 7 أيام
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	شراء
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	افتح الوصول مدى الحياة
+Subscription.strings::SURVEY_REVIEW_03	أستخدمه لتصميم الإضاءة في غرفة المعيشة لزينة الأعياد، وكان ممتعًا جدًا وسهل الإعداد. أنا وأطفالي نستمتع كثيرًا!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	عرض الخطط
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	اشترك
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	احفظ مشروعك
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	مجاني
+Subscription.strings::SUBSCRIPTION_FEATURE_3	إنشاء تخطيطات إسقاط مخصصة
+Subscription.strings::SPECIAL_OFFER_DECLINE	لا شكرًا
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	بعد تجربتك المجانية لمدة 7 أيام، سيتم خصم %@ شهريًا ما لم تقم بالإلغاء.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	الكاميرا المباشرة من ميزات Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	إزالة العلامة المائية من ميزات Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	الترقية إلى Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	هذا القالب ميزة احترافية
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	جرّب مجانًا
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	حوّل أي سطح إلى عرض
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	جرّب مقابل %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	اسحب كل زاوية إلى المكعب · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	جميع ميزات Pro
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	بعد تجربتك المجانية لمدة 7 أيام، سيتم خصم %@ سنويًا ما لم تقم بالإلغاء.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/سنة
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	حفظ تخطيطات الإسقاط
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	افتح Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	وفّر %lld٪
+Subscription.strings::SURVEY_REVIEW_04	إذا كنت دي جي أو تريد فقط الاستمتاع والتجربة مع جهاز عرض والآيباد في المنزل، فلا تبحث أكثر!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/شهر
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	اختر الاشتراك الشهري
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	إنشاء تخطيطات إسقاط
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	مرة واحدة
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 أيام مجانًا
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	صمّم إسقاطًا على المكعب لفتح عرضك الخاص
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	دفعة واحدة قدرها %@ — لك إلى الأبد.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	التعديل الآلي من ميزات Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	سنرسل لك تذكيرًا بقرب انتهاء فترة التجربة.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	وفّر 48٪
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	ألغِ في أي وقت قبل انتهاء التجربة
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	استيراد الصور من ميزات Pro
+Subscription.strings::SURVEY_REVIEW_05	كنت أبحث عن طريقة سهلة لتخطيط الإسقاط، وإمكانية العمل من iPad والبث إلى جهاز العرض عبر AirPlay مذهلة!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	أول 7 أيام مجانًا
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	انضم إلى Lazy Lighting Pro اليوم
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	رفع الفيديوهات والصور
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	لا، شكرًا
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	يمكنك الإلغاء في أي وقت.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	إخراج جهاز العرض
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	ابدأ تجربتك المجانية
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	افتح Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	مؤثرات بصرية مدمجة
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	أول 7 أيام مجانًا، ثم %@. ألغِ في أي وقت.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	إزالة العلامات المائية
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	أحب أنني أستطيع استخدام جهاز العرض المحمول والآيباد لعمل مؤثرات رائعة أثناء التنقل!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	أسبوعي
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	يمكنك الإلغاء في أي وقت من إعدادات App Store.
+Subscription.strings::SUBSCRIPTION_GO_PRO	احصل على Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/شهر
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	سنوي
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	إدخال الفيديو المباشر من ميزات Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	خلفية تخطيط الإسقاط من ميزات Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	ميزات Pro المختارة لك
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	أشكال الصور من ميزات Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	هذا التأثير من ميزات Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	احفظ المشاريع وحمّلها مع Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	سيتم خصم %@ شهريًا حتى تقوم بالإلغاء.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	سيتم خصم الرسوم، ويمكنك الإلغاء في أي وقت قبل ذلك.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	اكتمل الإسقاط!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	حفظ وتصدير
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	اختر خطتك
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	تصدير المشروع
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	إدخال فيديو مباشر
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	المشاريع غير المحدودة من ميزات Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	استيراد الفيديو من ميزات Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	ابدأ التجربة المجانية
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	استخدم هذا القالب مع وصول كامل إلى التطبيق
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	عرض كل الخطط
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	يتجدد شهريًا مقابل %@. ألغِ في أي وقت.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	مدى الحياة
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	ثم يستمر الاشتراك شهريًا مقابل %@. ألغِ في أي وقت.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	سنذكّرك قبل يومين من انتهاء فترتك التجريبية
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	ابدأ أسبوعًا مجانًا
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	عرض لمرة واحدة
+Subscription.strings::SUBSCRIPTION_LETS_GO	لنبدأ
+Subscription.strings::SETUP_OFFER_SKIP	تخطي العرض
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	أزل العلامة المائية
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	شهري
+Subscription.strings::SUBSCRIPTION_MONTH	شهر
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	فوترة سنوية، فقط %@/شهر
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	اليوم
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	حوّل أي سطح إلى لوحة إبداعية.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	دروس تعليمية
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	متوسط
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	إنه معروض على جهاز العرض الآن.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	جرّبته قليلًا وأعرف الأساسيات فقط.
+Survey.strings::SURVEY_TARGET_HOUSE	واجهة منزلي
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	يمكنك البدء بالإبداع فورًا.
+Survey.strings::SURVEY_WISH_LOOKING	ألقي نظرة فقط
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	أضف جهاز عرض متى كنت جاهزًا
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	تصدير الفيديو
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	خلفية تخطيط الإسقاط
+Survey.strings::SURVEY_BEFORE_LABEL	قبل
+Survey.strings::SURVEY_TIME_TITLE	معظم الناس ينشئون أول تصميم إسقاط لهم في أقل من 3 دقائق
+Survey.strings::SURVEY_AGE_55_64	٥٥–٦٤
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	أريد التجربة فقط
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	مشاريع جاهزة
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	انضم إلى أكثر من %@ شخص يستخدمون Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	٦٥+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	احفظ ما تشاء من المشاريع
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	يمكنك تخطي هذه الخطوة
+Survey.strings::SURVEY_WISH_MUSIC	مؤثرات مرئية متزامنة مع الموسيقى
+Survey.strings::SURVEY_TASTE_NEON	أضواء نيون
+Survey.strings::SURVEY_FAVORITES_TITLE	اختر عروض الإسقاط التي تعجبك
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	اعرض بثًا مباشرًا من الكاميرا
+Survey.strings::SURVEY_TASTE_OPTICAL	خداع بصري بالأبيض والأسود
+Survey.strings::SURVEY_WISH_PROJECTS	مشاريع متعددة
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	هذه أول مرة أصمّم فيها إسقاطًا ضوئيًا.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	أشياء في المنزل
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	لم أقرر بعد
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	سجّل عرضك كفيديو لمشاركته
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	إسقاطات خارجية
+Survey.strings::SURVEY_GENDER_MALE	ذكر
+Survey.strings::SURVEY_WISH_NO_WATERMARK	بدون علامة مائية
+Survey.strings::SURVEY_USE_CASE_HOME	ديكور المنزل والأعياد
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	رمز الإحالة
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	نعم، أراه
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	ابدأ بتصاميم للمنازل والهدايا والمزيد
+Survey.strings::SURVEY_PROJECTOR_TITLE	هل لديك جهاز عرض؟
+Survey.strings::SURVEY_TIME_BODY	لا تحتاج إلى أي خبرة.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	لا تراه على جهاز العرض؟
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	خبير
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	كل المرئيات المتحركة وحلقات الفيديو
+Survey.strings::SURVEY_WISH_HOLIDAY	مؤثرات مرئية بطابع الأعياد
+Survey.strings::SURVEY_PICKS_BODY	أدوات Pro تناسب طريقتك في استخدام Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	لا تقلق إن لم يكن لديك — يمكنك البدء مباشرة على جهاز iPad.
+Survey.strings::SURVEY_PHONE_POINT_TV	اعرضه على تلفاز باستخدام AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	لا بأس! يمكننا إعداده لاحقًا.
+Survey.strings::SURVEY_TARGET_WALL	جدار أو غرفة
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	اسحب زوايا الشكل ليناسب أي جسم
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	الكاميرا المباشرة
+Survey.strings::SURVEY_CORNER_CANT_SEE	لا أراه على جهاز العرض
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	انظر إلى جهازك للمتابعة
+Survey.strings::SURVEY_CONTENT_COMMUNITY	المجتمع
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	ما المحتوى الذي يهمك؟
+Survey.strings::SURVEY_REFERRAL_TITLE	كيف سمعت عنا؟
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	بلا خبرة
+Survey.strings::SURVEY_REFERRAL_OTHER	آخر
+Survey.strings::SURVEY_PICKS_TITLE	مختارة لك
+Survey.strings::SURVEY_WISHES_TITLE	رائع!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	أضف التوهج واللون والحركة إلى أي مرئيات
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	الأصدقاء أو العائلة
+Survey.strings::SURVEY_PICKS_BASED_ON	من أجل:
+Survey.strings::SURVEY_GENDER_TITLE	ما جنسك؟
+Survey.strings::SURVEY_TARGET_OBJECT	غرض ما، مثل صندوق أو تمثال
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	بلا علامة مائية
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	مبتدئ
+Survey.strings::SURVEY_TASTE_ORGANIC	ناعم وعضوي
+Survey.strings::SURVEY_PHONE_BODY	كل شيء يعمل على هذه الشاشة أولًا.
+Survey.strings::SURVEY_CONTENT_GEAR	توصيات بالمعدات
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	وصّل جهاز عرض متى كنت جاهزًا
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	سنساعدك على توصيله في دقيقة
+Survey.strings::SURVEY_CORNER_DONE	ممتاز! هكذا يعمل الإسقاط الضوئي.
+Survey.strings::SURVEY_TASTE_PATTERN	أشكال ملونة
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	لا مشكلة!
+Survey.strings::SURVEY_ANALYZING_TITLE	نخصّص تجربتك
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	نعم، حتى ذلك المنسي في آخر خزانتك.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	مشاريع غير محدودة
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	إرسال
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	أنثى
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	مرئيات تنبض وتتحرك مع موسيقاك
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	تحكّم عبر MIDI
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	تفاعل مع الصوت
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	حوّل أي مكان إلى عرض ضوئي مع Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	كم عمرك؟
+Survey.strings::SURVEY_CORNER_BODY	راقب جهاز العرض أثناء السحب.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	عاين كل المؤثرات المرئية وأنشئ تخطيطات إسقاط كاملة بهاتفك فقط
+Survey.strings::SURVEY_FEATURES_TITLE	حوّل أي شيء إلى عرض ضوئي
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	تقييم %@ على App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	بث مباشر على التواصل الاجتماعي
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	أنا محترف في تصميم الإسقاط الضوئي.
+Survey.strings::SURVEY_PROJECTOR_NO	ليس بعد
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	تساعدنا إجابتك على تطوير ميزات للتحديثات القادمة.
+Survey.strings::SURVEY_USE_CASE_PARTY	سأقيم حفلة
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	على ماذا تريد الإسقاط؟
+Survey.strings::SURVEY_VISUALS_BODY	لكل جدار وكل غرض وكل موسم ما يناسبه.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	ما خبرتك في تصميم الإسقاط الضوئي؟
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	عاين كل المؤثرات المرئية وأنشئ تخطيطات إسقاط كاملة بجهاز iPad فقط
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	املأه بمؤثرات بصرية متحركة أو مقاطع فيديو أو صورك الخاصة
+Survey.strings::SURVEY_TASTE_PICK_TITLE	أي مرئي يعجبك أكثر؟
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	عروض VJ موسيقية
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	الأشكال الذكية
+Survey.strings::SURVEY_AGE_UNDER_18	أقل من ١٨
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	نحلّل إجاباتك
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	١٨–٢٤
+Survey.strings::SURVEY_AGE_25_34	٢٥–٣٤
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	لا، لا أراه
+Survey.strings::SURVEY_TARGET_TITLE	ما أول شيء تريد إضاءته؟
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	ابدأ الإبداع على هاتفك الآن
+Survey.strings::SURVEY_VISUALS_TITLE	اختر من بين أكثر من 100 مرئي أو أنشئ مرئياتك الخاصة
+Survey.strings::SURVEY_PHONE_TITLE	لا تملك جهاز عرض بعد؟ ابدأ على هاتفك
+Survey.strings::SURVEY_FEATURES_BODY	يُسقط Lazy Lighting الضوء على الأشياء الحقيقية، من علبة هدايا إلى منزلك بالكامل.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	ابدأ الإبداع الآن ووصّل جهاز العرض لاحقًا
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	أنجزت مشاريع فعلية، لكنني ما زلت أتعلّم.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	يمكنك استخدام أي جهاز عرض
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	نطابق المؤثرات البصرية مع مساحتك
+Survey.strings::SURVEY_GENDER_OTHER	آخر
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	صمّم مشروع الإسقاط وعاينه هنا مباشرة
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	أدخل رمز الإحالة\n(اختياري)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	كل التأثيرات
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	هل ترى شعار Lazy Lighting على جهاز العرض؟
+Survey.strings::SURVEY_WISHES_BODY	ما الميزات التي تودّ استخدامها؟
+Survey.strings::SURVEY_CORNER_TITLE	اسحب الزاوية لملء مساحة العرض
+Survey.strings::SURVEY_AFTER_LABEL	بعد
+Survey.strings::SURVEY_AGE_35_44	٣٥–٤٤
+Survey.strings::SURVEY_WISH_OWN_MEDIA	استخدام صوري ومقاطع الفيديو الخاصة بي
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	صورة نظيفة على جهاز العرض
+Survey.strings::SURVEY_FAVORITES_BODY	سيساعدنا ذلك على تخصيص تجربتك.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	تحكّم بعرضك مباشرةً من وحدة تحكم MIDI
+Survey.strings::SURVEY_PROJECTOR_YES	نعم، لدي واحد
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	اجعله يتحرك على إيقاع موسيقاك
+Survey.strings::SURVEY_CONTENT_TEMPLATES	قوالب جاهزة
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	كل المرئيات
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	نختار أفكارًا لك
+Survey.strings::SURVEY_PROJECTOR_BODY	لا تقلق إن لم يكن لديك — يمكنك البدء مباشرة على هاتفك.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	خطّط للإسقاط فوق صورة لمكانك
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	تجهيزات احترافية
+Survey.strings::SURVEY_USE_CASE_SHOWS	عروض وفعاليات وأعمال تركيبية
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	التقط صورة واقتطع غرضك منها كشكل
+Survey.strings::SURVEY_AGE_45_54	٤٥–٥٤
+UI.strings::Generator	مولّد
+UI.strings::General	عام
+UI.strings::Static	ثابت
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	تظليل متقاطع
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	جارٍ البحث عن الأجسام…
+UI.strings::Listening for MIDI	بانتظار MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	فسيفساء متكسرة
+UI.strings::Fill Color	لون التعبئة
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	زجاج منشوري
+UI.strings::Color Drift	انجراف الألوان
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	مسح طيفي يضيء خطوط العمق المحيطية بوضوح.
+UI.strings::Settings	الإعدادات
+UI.strings::Smooth Squiggle Contours	خطوط متعرجة ناعمة
+UI.strings::Neon Grid	شبكة نيون
+UI.strings::Time to fall back to zero.	الوقت اللازم للعودة إلى الصفر.
+UI.strings::Reveal	كشف
+UI.strings::Abstract Crystal Soup	مزيج بلوري تجريدي
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	اختيار مؤثر رسومي
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	يمكنك تغيير ذلك لاحقًا.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	يطبّق الشكل كاملاً مع كل تشغيل، مهما كانت الضربة قصيرة.
+UI.strings::Done	تم
+UI.strings::Accent Color	لون التمييز
+UI.strings::Abstract Liquid Wire	أسلاك سائلة تجريدية
+UI.strings::Fill	التعبئة
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	مسح
+UI.strings::Adjust bands until the meter follows the music	اضبط النطاقات حتى يتبع المؤشر الموسيقى
+UI.strings::Next	التالي
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	نبضة طبقات زجاجية
+UI.strings::Timing	التوقيت
+UI.strings::Audio reactive	متفاعل مع الصوت
+UI.strings::UI_UNDO	تراجع
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	مسح الدرجات
+UI.strings::Border and Pin Color	لون الحدود ونقاط التحكم
+UI.strings::Corner	الزاوية
+UI.strings::Soft Blob	كتلة ناعمة
+UI.strings::Gift Ribbon	شريط الهدية
+UI.strings::Line Drop	خطوط متساقطة
+UI.strings::DEPTH_CUTOUT_TITLE	مراجعة القصّ
+UI.strings::Pom Bow	فيونكة بومبوم
+UI.strings::Sketch	رسم
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	برق متشعب يطقطق على طول الحواف.
+UI.strings::DEPTH_FINISHING	جارٍ تجهيز الشكل…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	يطبّق شكلاً على هذه المعلمة كلما تم تشغيله — بضربة في الموسيقى أو بنوتة MIDI.
+UI.strings::Draw frame-by-frame animations for your projection.	ارسم رسوماً متحركة إطاراً بإطار لإسقاطك.
+UI.strings::Center	الوسط
+UI.strings::Signal Square Tunnel	نفق إشارة مربع
+UI.strings::Fader (pitch bend)	منزلق (ثني النغمة)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	تيارات مضيئة تنساب على منحدرات سطح العمق.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	شعاع دوّار يكشف حلقات مدى وأصداء يشكّلها العمق.
+UI.strings::Play music in the room	شغّل موسيقى في الغرفة
+UI.strings::Gift Bow	فيونكة الهدية
+UI.strings::Adjustment	ضبط
+UI.strings::Last Control	آخر عنصر تحكم
+UI.strings::Looking for 4 tags	جارٍ البحث عن ٤ علامات
+UI.strings::Show visuals in mapping	عرض المرئيات أثناء تخطيط الإسقاط
+UI.strings::Autosave and Return Home	حفظ تلقائي والعودة للرئيسية
+UI.strings::Telephoto	كاميرا مقرّبة
+UI.strings::BuiltInUltraWideCamera	كاميرا فائقة الاتساع
+UI.strings::Prismatic Reef	شعاب منشورية
+UI.strings::Hand Control	تحكم باليد
+UI.strings::Assign to Buttons	تعيين للأزرار
+UI.strings::Amoeba Walk	أميبا متحركة
+UI.strings::Gain	الكسب
+UI.strings::MIDI_MONITOR_NOTE_OFF	إيقاف
+UI.strings::No visuals yet	لا توجد مرئيات بعد
+UI.strings::ENV	غلاف
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	زجاج معشّق
+UI.strings::DEPTH_RETAKE	إعادة التقاط الصورة
+UI.strings::Wired MIDI	MIDI سلكي
+UI.strings::4 tags locked	تم تثبيت ٤ علامات
+UI.strings::Save Draft	حفظ كمسودة
+UI.strings::Color Spread	انتشار الألوان
+UI.strings::Terms of Use	شروط الاستخدام
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	عمليات مسح متعاكسة تتصادم عبر خطوط العمق المحيطية.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	كوكبات
+UI.strings::Primary Color	اللون الأساسي
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	مطر رقمي
+UI.strings::Eyes	عيون
+UI.strings::Grid Sections	أقسام الشبكة
+UI.strings::Blob Jello	كتلة هلامية
+UI.strings::Pixel Kaleido Burst	انفجار كاليدو بكسل
+UI.strings::Preparing camera	جارٍ تجهيز الكاميرا
+UI.strings::Remove	إزالة
+UI.strings::This resets the colors and pattern on this page to their defaults.	يعيد هذا ألوان هذه الصفحة ونمطها إلى الإعدادات الافتراضية.
+UI.strings::Unassigned	غير معيّن
+UI.strings::Camera	الكاميرا
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	نبضة صدى
+UI.strings::UI_REDO	إعادة
+UI.strings::Neon Ember	جمر نيون
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	اجعل الإضاءة تتبع صوتاً مباشراً أو ميكروفوناً أو line-in أو خرج النظام.
+UI.strings::Full	دقة كاملة
+UI.strings::Restore to Defaults	استعادة الافتراضي
+UI.strings::Simplex	سيمبلكس
+UI.strings::Edit	تعديل
+UI.strings::0.5x Ultra Wide	زاوية فائقة الاتساع ٠٫٥×
+UI.strings::PHOTO_SHAPE_UNDO	تراجع
+UI.strings::Color	اللون
+UI.strings::Skip	تخطّي
+UI.strings::1x Wide	زاوية واسعة ١×
+UI.strings::Oil Swirl	دوامة زيت
+UI.strings::Configure Audio	إعداد الصوت
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	نبضة نسيج اختلاف المنظر
+UI.strings::Pick an input source. You can change this any time in Settings.	اختر مصدر إدخال. يمكنك تغييره في أي وقت من الإعدادات.
+UI.strings::Adjust Bass, Mid, and Treble bands	اضبط نطاقات الجهير والمتوسط والحدة
+UI.strings::Unused	غير مستخدم
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	تنتشر التموجات من كل حافة وتثني الألوان كالماء.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	اضغط على جسم لإبقائه أو إزالته.
+UI.strings::Bubbles	فقاعات
+UI.strings::Connections	الاتصالات
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	لافتة نيون
+UI.strings::Please try again.	يرجى المحاولة مرة أخرى.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	تعمل مع أشكال خطوط الصورة فقط.
+UI.strings::Style	النمط
+UI.strings::Device	الجهاز
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	يتبع الضربة: يثبت ما دام الصوت فوق الخط، ثم ينخفض.
+UI.strings::Pad or key	لوحة أو مفتاح
+UI.strings::Receive wireless video from another device.	استقبال فيديو لاسلكيًا من جهاز آخر.
+UI.strings::Add Background Image	إضافة صورة خلفية
+UI.strings::No controllable input selected	لم يُحدّد إدخال قابل للتحكم
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	قوس قزح
+UI.strings::Enable Mask Mode	تفعيل وضع القناع
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	خطوط عمق ممزقة متغيرة الألوان تزحف عبر الشكل.
+UI.strings::Grid Line Color	لون خطوط الشبكة
+UI.strings::Shape	شكل
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	حجم الفرشاة
+UI.strings::Front Camera	الكاميرا الأمامية
+UI.strings::How will you drive the show?	كيف ستتحكم بالعرض؟
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	اختر المصدر الذي تريد تحليله لتأثيرات الصوت التفاعلية الحية.
+UI.strings::Neon	نيون
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	خطوط عمق بألوان قوس قزح تتحرك وتنبض معًا.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	معدن مطروق دافئ تحت ضوء يتحرك ببطء.
+UI.strings::PHOTO_DEPTH_LOADING	جارٍ تحميل الصورة…
+UI.strings::Switch Scene (Backward)	تبديل المشهد (للخلف)
+UI.strings::Connected: %@	متصل: %@
+UI.strings::Abstract Ink Vortex	دوامة حبر تجريدية
+UI.strings::UI_IMPORT_FROM_PHOTOS	استيراد من الصور
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	زجاج بألوان قوس قزح منكسرة مع لمعات متحركة على السطح.
+UI.strings::Recommended	موصى به
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	ضوء متحرك يكشف الارتفاعات عبر اللمعات والظلال المُلقاة.
+UI.strings::Filled	ممتلئ
+UI.strings::Text	نص
+UI.strings::Live VJ	VJ مباشر
+UI.strings::Overlay Accent	تمييز التداخل
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	ألواح زجاجية متوهجة بألوان الجواهر تنحني مع عمق العنصر.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	يجتاح فاصل الألوان العمق مرارًا في اتجاه واحد.
+UI.strings::Shader	مؤثر بصري
+UI.strings::Adjust	ضبط
+UI.strings::Controls the local mapping editor shape design.	يضبط مظهر الأشكال في محرر تخطيط الإسقاط على الجهاز.
+UI.strings::DEPTH_CROP_GUIDE	اسحب الزوايا لتغيير الحجم أو اسحب من الداخل للتحريك. يحافظ «مستطيل» على استقامة الحواف، بينما يحرّك «حر» كل زاوية على حدة.
+UI.strings::Pie Shape	قطاع دائري
+UI.strings::Allow camera access in Settings to use hand and face tracking.	اسمح بالوصول إلى الكاميرا من الإعدادات لاستخدام تتبع اليد والوجه.
+UI.strings::Timeline	الخط الزمني
+UI.strings::Squiggle Contours	خطوط متعرجة
+UI.strings::Interference	تداخل
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	أوجه كريستالية
+UI.strings::DEPTH_DETECTION_SUBTITLE	حوّل صورة إلى شكل بمرئيات تتفاعل مع العمق.
+UI.strings::Monthly	شهري
+UI.strings::No HomeKit light bulbs found.	لم يُعثر على مصابيح HomeKit.
+UI.strings::External	الخارجي
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	برق متشعّب يتبع التضاريس مع توهج متبقٍّ خافت.
+UI.strings::Sine Warp Thing	تشويه جيبي
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	ضباب بلازما تجريدي
+UI.strings::Any	أي نوتة
+UI.strings::Brush Cycle	دورة لون الفرشاة
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	نبضة سحابة نقاط
+UI.strings::Vhs Tape Contour	خطوط شريط VHS
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	مسح بارد معاكس يكشف درجات عمق دقيقة.
+UI.strings::Abstract Pulse Veins	عروق نابضة تجريدية
+UI.strings::Listening for Note	بانتظار نوتة
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	نبضة صدع متكررة
+UI.strings::No device connected	لا جهاز متصل
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	يتبع المفتاح: يثبت ما دام مضغوطًا، وينخفض عند تحريره.
+UI.strings::Recent	الأخيرة
+UI.strings::Get notified	تلقّي الإشعارات
+UI.strings::Play All Visuals	تشغيل كل المرئيات
+UI.strings::Play Once	تشغيل مرة واحدة
+UI.strings::Restore Purchases	استعادة المشتريات
+UI.strings::Synthwave Chrome Road	سينث ويف: طريق كرومي
+UI.strings::Delete	حذف
+UI.strings::Tags locked. Capturing...	ثُبّتت العلامات. جارٍ الالتقاط…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	تتكسر الصورة إلى قطع زجاج ملون منجرفة.
+UI.strings::PULSE_VISUALS	نبضة
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	التقط صورة أو اخترها. سنزيل خلفيتها ونحسب العمق على جهازك.
+UI.strings::Audio Sync settings are project-wide on all visuals.	تنطبق إعدادات مزامنة الصوت على كل المرئيات في المشروع.
+UI.strings::Bend	ثني
+UI.strings::Kaleido2	كاليدو 2
+UI.strings::Chrome Weave	نسيج كرومي
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	لهب الحواف
+UI.strings::Psychedelic Velvet Star	نجمة مخملية سريالية
+UI.strings::DEPTH_CROP_RESET	إعادة تعيين الاقتصاص
+UI.strings::Get Started	ابدأ
+UI.strings::Sky	سماوي
+UI.strings::Bend ch %d	ثني قناة %d
+UI.strings::Would you like push notifications?	هل تريد إشعارات فورية؟
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	نبضة تيار المنحدرات
+UI.strings::Mapping Design	تصميم تخطيط الإسقاط
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	اسألنا أو أخبرنا كيف يمكننا تحسين Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	افتح Audio MIDI Setup على Mac
+UI.strings::DEPTH_REVIEW_GUIDE	الأفتح لونًا هو الأقرب. يضيف «التالي» هذا الشكل في موضعه من الصورة؛ حرّكه واضبط زواياه لمحاذاته.
+UI.strings::Smart Bulb	مصباح ذكي
+UI.strings::Template Image Opacity	عتامة صورة القالب
+UI.strings::Draw	رسم
+UI.strings::Bank Controls	عناصر تحكم المجموعة
+UI.strings::Ambient Glow	توهج محيطي
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	خطوط كنتورية مرسومة من الضوء والظل تنجرف عبر الصورة.
+UI.strings::BuiltInTrueDepthCamera	كاميرا TrueDepth
+UI.strings::Use the built-in camera or add an external feed.	استخدم الكاميرا المدمجة أو أضف مصدراً خارجياً.
+UI.strings::Laser Lattice	شبكة ليزر
+UI.strings::Brush Speed	سرعة دورة الفرشاة
+UI.strings::Face Tracking adds eye circle controls here.	يضيف تتبّع الوجه عناصر تحكم دوائر العينين هنا.
+UI.strings::Onion Skin Frames	إطارات مرجعية
+UI.strings::Large-scale mapping	تخطيط إسقاط واسع
+UI.strings::Accent	لون التمييز
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	ألوان لؤلؤية ناعمة تتلألأ على خطوط السطح.
+UI.strings::PHOTO_LINES_SUBTITLE	حوّل لوحة أو صورة إلى شكل بمؤثرات تتبّع خطوطها.
+UI.strings::Clear	مسح
+UI.strings::Window	نافذة
+UI.strings::Free	دون مزامنة
+UI.strings::DEPTH_USE_PHOTO	استخدام الصورة
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	على الجهاز الرئيسي، اختر «إدخال فيديو مباشر»، ثم «البحث عن مصدر فيديو بعيد».
+UI.strings::Ready	جاهز
+UI.strings::BEST SIGNAL	أفضل إشارة
+UI.strings::Privacy Policy	سياسة الخصوصية
+UI.strings::Psychedelic	ألوان سريالية
+UI.strings::Saved	تم الحفظ
+UI.strings::Not assigned	غير معيّن
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	صفائح العمق تتنفس وتضيء الواحدة تلو الأخرى.
+UI.strings::Info	معلومات
+UI.strings::Stop Cast	إيقاف البث
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	خطوط عمق حلزونية تدور عبر السطح.
+UI.strings::Sketch Animation	رسوم متحركة مرسومة
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	مذنبات من الضوء تنطلق على طول كل خط في الصورة.
+UI.strings::Speed	السرعة
+UI.strings::Special Offer	عرض خاص
+UI.strings::React to your mapped shapes	تتفاعل مع أشكال الإسقاط
+UI.strings::Fade	التلاشي
+UI.strings::Looking for body	جارٍ البحث عن الجسم
+UI.strings::Neon Ribbons	شرائط نيون
+UI.strings::No saved sketches yet.	لا توجد رسومات محفوظة بعد.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	لوّن لمسح المناطق أو إضافتها من جديد. استخدم إصبعين للتحريك والتكبير.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	خطأ: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	أمواج مخملية
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	حلقات عمق متوهجة تنجرف وتومض كالجمر الحار.
+UI.strings::Density	الكثافة
+UI.strings::Your project will be auto-saved.	سيُحفظ مشروعك تلقائيًا.
+UI.strings::Psychedelic Candy Warp	حلوى ملتوية سريالية
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	تعذّر تنزيل نموذج العمق. تحقّق من اتصالك واضغط على «حاول مجددًا».
+UI.strings::Warp	التشوه
+UI.strings::Triangle	موجة مثلثة
+UI.strings::White	أبيض
+UI.strings::Auto	تلقائي
+UI.strings::Switch Scene (Forward)	تبديل المشهد (للأمام)
+UI.strings::Shaders	مؤثرات رسومية
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	خلايا مضيئة نابضة تنساب على السطح المصوَّر.
+UI.strings::External Watermark	العلامة المائية الخارجية
+UI.strings::App animations can cause visuals to lag or drop frames.	قد تؤدي رسوم التطبيق المتحركة إلى تأخر المرئيات أو فقدان إطارات.
+UI.strings::Border Color	لون الحافة
+UI.strings::PHOTO_LINES_FEWER	خطوط أقل
+UI.strings::Your current session will close.	سيتم إغلاق جلستك الحالية.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	جبهة حارّة تترك خلفها طبقات متوهجة.
+UI.strings::Camera access is needed	يلزم السماح باستخدام الكاميرا
+UI.strings::Microphone	الميكروفون
+UI.strings::PHOTO_DEPTH_FAILED	تعذّرت معالجة هذه الصورة. حاول مجددًا، أو ارجع واختر صورة أخرى.
+UI.strings::PHOTO_DEPTH_CLOSE	إغلاق
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	أضواء المحيط
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	لم يُعثر على عنصر في المقدمة. ارجع وجرّب صورة ينفصل فيها العنصر عن الخلفية بوضوح أكبر.
+UI.strings::Line-in or System Output	Line-in أو خرج النظام
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	انقر نقراً مزدوجاً على Network في MIDI Studio
+UI.strings::Reset	إعادة تعيين
+UI.strings::Oscillo Ring	حلقة متذبذبة
+UI.strings::Synthwave Glow Rain	سينث ويف: مطر متوهج
+UI.strings::UI_SAVE	حفظ
+UI.strings::Amoeba Smooth	أميبا ناعمة
+UI.strings::Ring	حلقة
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	يُعاد بناء الصورة من نقاط كوميكس منجرفة.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	فعّل الإشعارات لمعرفة الميزات الجديدة والتذكيرات المفيدة.
+UI.strings::UI_OPEN	فتح
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	نبضة جليد (الأصلية)
+UI.strings::Sine	موجة جيبية
+UI.strings::Mint	نعناعي
+UI.strings::PHOTO_LINES_TRACING	جارٍ تتبّع الخطوط…
+UI.strings::Choose Parameter	اختر المعلمة
+UI.strings::DEPTH_CROP_FREE	حر
+UI.strings::Disable app animations	تعطيل رسوم التطبيق المتحركة
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	اضبط مؤشرات القيم المباشرة وعلامات التتبّع الظاهرة على صورة الكاميرا.
+UI.strings::Previous Sketches	الرسومات السابقة
+UI.strings::UI_CAMERA	الكاميرا
+UI.strings::Pixel Acid Checker	رقعة بكسل فاقعة
+UI.strings::Enable audio reactive	تفعيل التفاعل مع الصوت
+UI.strings::Liquid	السائل
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	يتفاعل مع الأشكال
+UI.strings::Square Sequence Tiles	بلاط مربعات متتابع
+UI.strings::Output	الإخراج
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	شرائط بلازما
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	اضغط تعلّم، ثم اضغط الزر على وحدة التحكم. يُحفظ على هذا الجهاز لكل المشاريع.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	اختر الإعداد المطابق لوحدة التحكم أو الكمبيوتر أو العتاد.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	سلاسل من ثلاثة أصداء متلاشية تتحرك عبر كل طبقة عمق.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	ضوء مائل
+UI.strings::Redo	إعادة
+UI.strings::Bass	جهير
+UI.strings::Keep Editing	متابعة التحرير
+UI.strings::Show Visual	إظهار المرئيات
+UI.strings::Checkerboard Sections	أقسام رقعة الشطرنج
+UI.strings::AUD	صوت
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	اسمح بالوصول إلى الميكروفون واستخدم صوت الغرفة للتحكم بالمرئيات.
+UI.strings::Connect the controller with USB or an adapter	وصّل وحدة التحكم عبر USB أو محوّل
+UI.strings::Time to rise to the top.	الوقت اللازم للارتفاع إلى القمة.
+UI.strings::Pair controller	إقران وحدة التحكم
+UI.strings::Got feedback?	هل لديك ملاحظات؟
+UI.strings::UI_RESET	إعادة تعيين
+UI.strings::Audio • Treble	صوت • حاد
+UI.strings::DEPTH_REMOVING_BACKGROUND	جارٍ إزالة الخلفية…
+UI.strings::Pixel Square Tunnel	نفق مربع بكسل
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	نبضة منارة التضاريس
+UI.strings::CAMERA_FRONT_NAME_FORMAT	أمامية • %@
+UI.strings::Configure	إعداد
+UI.strings::Return Home?	العودة إلى الرئيسية؟
+UI.strings::Cloudscape Drift	سحب منسابة
+UI.strings::Pick the tool that feels closest to your current workflow.	اختر الأداة الأقرب إلى سير عملك الحالي.
+UI.strings::Recent Messages	الرسائل الأخيرة
+UI.strings::Medium	متوسط
+UI.strings::Warp Plasma	بلازما مشوهة
+UI.strings::Level it holds at while the trigger is on.	المستوى الذي يثبت عنده ما دام التشغيل مستمرًا.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	يتوهج الذهب المطروق مع وصول موجة ناعمة إلى كل طبقة عمق.
+UI.strings::What audio should it follow?	أي صوت يجب أن يتبعه؟
+UI.strings::MIDI Monitor	مراقب MIDI
+UI.strings::BEST FOR COMPUTER SETUPS	الأفضل لإعدادات الكمبيوتر
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	نبضة سونار
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	ذوبان الطلاء
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	سرب اليراعات
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	نبضة سلّم
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	استخدم واجهة صوت أو ميكسر أو خرجاً موجهاً لإشارة أنظف.
+UI.strings::Ready-made video loops	حلقات فيديو جاهزة
+UI.strings::Tap to learn	اضغط للتعيين
+UI.strings::Off	إيقاف
+UI.strings::UI_SELECT_PHOTO	اختيار صورة
+UI.strings::Time to fall back to zero once the trigger ends.	الوقت اللازم للعودة إلى الصفر بعد انتهاء التشغيل.
+UI.strings::Audio	الصوت
+UI.strings::Grid	شبكة
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	حقلان متعاكسان من الخطوط يُحدثان تصادمات ساطعة.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	ألوان قوس قزح ناعمة تتدرّج عبر نطاق العمق.
+UI.strings::Mid	متوسط
+UI.strings::Ready. Tags found.	جاهز. عُثر على العلامات.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	عروق منصهرة متوهجة تتدفق عبر سطح يشكّله العمق.
+UI.strings::%@ active	%@ نشط
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	تموجات الحواف
+UI.strings::Perfect for animating via timeline or reacting to audio	مثالي للتحريك عبر الخط الزمني أو التفاعل مع الصوت
+UI.strings::Neon Runner	مسار نيون
+UI.strings::Hand Tracking	تتبع اليدين
+UI.strings::NO CABLES	بدون كابلات
+UI.strings::Targets	الوجهات
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	مسح راداري
+UI.strings::LOW LATENCY	زمن تأخير منخفض
+UI.strings::PHOTO_DEPTH_OK	حسنًا
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	أدر مقبضًا أو حرّك منزلقًا أو اضغط لوحة — كل ما ترسله وحدة التحكم يظهر هنا.
+UI.strings::Neon Strands	خيوط نيون
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	نبضة شفق قطبي
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	خطوط نيون
+UI.strings::Synthwave Wire Tunnel	سينث ويف: نفق سلكي
+UI.strings::Ready. Hold still.	جاهز. ابقَ ثابتًا.
+UI.strings::Cycle Speed	سرعة الدورة
+UI.strings::Live Performances	عروض مباشرة
+UI.strings::PHOTO_DEPTH_LIBRARY	اختر صورة
+UI.strings::All	الكل
+UI.strings::Modulation settings are project-wide on all visuals.	تنطبق إعدادات التعديل على كل المرئيات في المشروع.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	تتمزق الصورة إلى كتل وألوان منفصلة في دفعات مفاجئة.
+UI.strings::UI_ADD	إضافة
+UI.strings::Box Grid	شبكة مكعبات
+UI.strings::DEPTH_DOWNLOADING	جارٍ تنزيل نموذج العمق…
+UI.strings::Live	مباشر
+UI.strings::UI_BACKGROUND	الخلفية
+UI.strings::Rotation	دوران
+UI.strings::Spin	الدوران
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	لم يُعثر على أجسام منفصلة. استخدم المسح لإزالة المناطق.
+UI.strings::Nothing received yet	لم يصل شيء بعد
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	خطوط جليد متصدّعة تنزلق وتتلألأ عبر العمق.
+UI.strings::OK	حسنًا
+UI.strings::Applies to the external display output.	ينطبق على مخرج الشاشة الخارجية.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	يمكننا إعلامك بالقوالب الجديدة والميزات والتذكيرات المفيدة.
+UI.strings::Power	تشغيل
+UI.strings::Note	النوتة
+UI.strings::Restore	استعادة
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	فعّل وصول Lazy Lighting إلى الكاميرا من الإعدادات، أو اختر صورة أدناه.
+UI.strings::Synthwave	سينث ويف
+UI.strings::Abstract Pulse Web	شبكة نابضة تجريدية
+UI.strings::Microphone access denied	تم رفض الوصول إلى الميكروفون
+UI.strings::Geometric	هندسي
+UI.strings::Min	أدنى
+UI.strings::Open MIDI settings and confirm it appears	افتح إعدادات MIDI وتأكد من ظهوره
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	يسيل الطلاء الساطع في خطوط حتى توقفه حافة.
+UI.strings::Press a button…	اضغط زرًا…
+UI.strings::DEPTH_REVIEW_TITLE	مراجعة العمق
+UI.strings::Neon Boxes	مكعبات نيون
+UI.strings::Projection Mapping	تخطيط الإسقاط
+UI.strings::Source	المصدر
+UI.strings::Flow Gradient	تدرج منساب
+UI.strings::Sketch Flow	تدفق الرسم
+UI.strings::Brightness	السطوع
+UI.strings::Fit	ملاءمة
+UI.strings::Turbo Lence	الاضطراب
+UI.strings::CAMERAS	الكاميرات
+UI.strings::Frames Per Second	إطارات في الثانية
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	تتحول الزوايا والتقاطعات إلى نجوم متلألئة مترابطة في كوكبات.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	غبار كوني
+UI.strings::Photo Library	مكتبة الصور
+UI.strings::MIDI_MONITOR_NOTE_ON	تشغيل
+UI.strings::UI_DOWNLOAD	تنزيل
+UI.strings::PHOTO_DEPTH_CAMERA	التقط صورة
+UI.strings::Controller	وحدة التحكم
+UI.strings::CC	CC
+UI.strings::Annual	سنوي
+UI.strings::DEPTH_RETRY	حاول مجددًا
+UI.strings::Incoming MIDI ready	إدخال MIDI جاهز
+UI.strings::Undo	تراجع
+UI.strings::Ball Drop	كرات ساقطة
+UI.strings::Holiday	مواسم وأعياد
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	حاد
+UI.strings::DEPTH_SETTING_UP	جارٍ إعداد اكتشاف العمق…
+UI.strings::Input	الإدخال
+UI.strings::Open Settings	فتح الإعدادات
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	جارٍ الاتصال بـ %@…
+UI.strings::Choose the input source	اختر مصدر الإدخال
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	مسح ليزري
+UI.strings::How is MIDI connected?	كيف يتصل MIDI؟
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton أو Logic أو Resolume أو أي تطبيق آخر يرسل Network MIDI.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	بوب نقطي
+UI.strings::Brush Size	حجم الفرشاة
+UI.strings::Visuals & Motion	مرئيات وحركة
+UI.strings::Connect an interface or routed system output, then choose the source.	وصّل واجهة أو خرج نظام موجهاً، ثم اختر المصدر.
+UI.strings::Custom	مخصّص
+UI.strings::Shapes	الأشكال
+UI.strings::FOUND	تم العثور
+UI.strings::Move	تحريك
+UI.strings::Play	تشغيل
+UI.strings::Pop-up events	فعاليات مؤقتة
+UI.strings::Hue	درجة اللون
+UI.strings::UI_SEND	إرسال
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	أوجه بألوان الجواهر تلتقط ضوءًا متحركًا عبر خريطة العمق.
+UI.strings::Psychedelic Oil	زيت بألوان سريالية
+UI.strings::BuiltInWideAngleCamera	كاميرا واسعة الزاوية
+UI.strings::Brand new to this	جديد تمامًا على هذا
+UI.strings::Exporting...	جارٍ التصدير...
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	ستائر خضراء وبنفسجية تنحني وتنساب مع العمق.
+UI.strings::PHOTO_DEPTH_TITLE	اكتشاف العمق
+UI.strings::Dot	نقطة
+UI.strings::Return Rate	سرعة العودة
+UI.strings::Solid Color	لون ثابت
+UI.strings::Video	فيديو
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	الصورة كاملة
+UI.strings::Band	النطاق
+UI.strings::DEPTH_VISUALS_SUBTITLE	تعمل مع أشكال العمق فقط.
+UI.strings::Neon Contour Field	حقل خطوط نيون
+UI.strings::Pixel Plasma Tiles	بلاط بلازما بكسل
+UI.strings::Random	عشوائي
+UI.strings::Audio Bands	نطاقات الصوت
+UI.strings::Abstract Matter Bloom	تفتّح مادة تجريدي
+UI.strings::Mask	قناع
+UI.strings::Resume Last Drawing	استئناف آخر رسم
+UI.strings::Importing video	جارٍ استيراد الفيديو
+UI.strings::Save Current Frame to Photos	حفظ الإطار الحالي في الصور
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	نبضة صدى (الأصلية)
+UI.strings::Watermark	العلامة المائية
+UI.strings::Modulation	التعديل
+UI.strings::Tracked Parameters	المعلمات المتتبّعة
+UI.strings::Eye Indicators	مؤشرات العينين
+UI.strings::One Shot	مرة واحدة
+UI.strings::Watermark Settings	إعدادات العلامة المائية
+UI.strings::Abstract Ribbon Storm	عاصفة شرائط تجريدية
+UI.strings::Turn one control at a time.	أدر عنصر تحكم واحدًا كل مرة.
+UI.strings::Attack	زمن البدء
+UI.strings::GREAT FOR AMBIENT ROOMS	مثالي لإضاءة الأجواء
+UI.strings::PHOTO_SHAPE_TITLE	قصّ الأجسام
+UI.strings::3D	ثلاثي الأبعاد
+UI.strings::No face-linked parameters yet	لا معلمات مرتبطة بالوجه بعد
+UI.strings::Lavender	خزامي
+UI.strings::DEPTH_DETECTION_TITLE	اكتشاف العمق
+UI.strings::Treb	حاد
+UI.strings::CTRL	تحكم
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	عدة أصداء ساطعة تنتقل عبر طبقات العمق.
+UI.strings::Listening for CC	بانتظار CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	نبضة سلّم (الأصلية)
+UI.strings::Allow microphone access when prompted	اسمح بالوصول إلى الميكروفون عند الطلب
+UI.strings::Rot	دوران
+UI.strings::Bubble Edge	حواف الفقاعات
+UI.strings::Opacity (All)	عتامة (الكل)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	مصباح منخفض يدور حول الصورة وينحت ضرباتها بارزةً.
+UI.strings::Value Indicators	مؤشرات القيم
+UI.strings::Abstract Square Tunnel	نفق مربع تجريدي
+UI.strings::Sides	أضلاع
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	نبضة صدع (الأصلية)
+UI.strings::Turbulence	الاضطراب
+UI.strings::Trigger	المشغّل
+UI.strings::PHOTO_LINES_ADD_SHAPE	إضافة شكل
+UI.strings::ch %d	قناة %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	طيات مخملية منحوتة تلتقط ضوءًا ملوّنًا ناعمًا.
+UI.strings::Connect your audio interface or mixer	وصّل واجهة الصوت أو الميكسر
+UI.strings::Overlay Indicators	مؤشرات التراكب
+UI.strings::MIDI controller connected	وحدة تحكم MIDI متصلة
+UI.strings::Missing Visual	مرئي مفقود
+UI.strings::How to set up Network MIDI in Ableton / Logic	كيفية إعداد Network MIDI في Ableton / Logic
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	نبضة قوس قزح
+UI.strings::Position	الموضع
+UI.strings::No parameters available	لا توجد معلمات متاحة
+UI.strings::PHOTO_LINES_MORE	خطوط أكثر
+UI.strings::Plasma Glow	توهج بلازما
+UI.strings::Visuals	مرئيات
+UI.strings::LIVE VIDEO	فيديو مباشر
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	يدعم مؤثرات العمق
+UI.strings::Synth Tiles	بلاط إلكتروني
+UI.strings::Not Now	ليس الآن
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	نبضة ذهب منصهر
+UI.strings::USB MIDI Device	جهاز USB MIDI
+UI.strings::Audio • Total	صوت • كلي
+UI.strings::No active visual	لا مرئي نشط
+UI.strings::Switching camera	جارٍ تبديل الكاميرا
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	يظهر الكروم العاكس مع مرور موجة ناعمة عبر كل طبقة عمق.
+UI.strings::Background Image	صورة الخلفية
+UI.strings::Neon Pulse	نبض نيون
+UI.strings::Wireless MIDI	MIDI لاسلكي
+UI.strings::Try again	حاول مجددًا
+UI.strings::Taking photo	جارٍ التقاط الصورة
+UI.strings::Split Canvas	تقسيم اللوحة
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	القصّ الخاص بك
+UI.strings::Professional Install	تركيب احترافي
+UI.strings::Enable this iPhone in the Directory list	فعّل هذا iPhone في قائمة Directory
+UI.strings::Pause All Visuals	إيقاف كل المرئيات مؤقتًا
+UI.strings::Customize	تخصيص
+UI.strings::Close Sketch	إغلاق الرسم
+UI.strings::Dual Wide	كاميرا مزدوجة واسعة
+UI.strings::Network Session 1	جلسة الشبكة 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	تلألؤ حيوي
+UI.strings::4 tags found	تم العثور على ٤ علامات
+UI.strings::Neon Aurora	شفق نيون
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	تتبدل درجة لون كل منطقة لونية ببطء على إيقاعها الخاص.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	نبضة قوس قزح (الأصلية)
+UI.strings::Sine Warp	تشويه جيبي
+UI.strings::Videos	الفيديوهات
+UI.strings::UI_SELECT_ALL	تحديد الكل
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	شرائط نيون ساطعة تلتف حول السطح المصوَّر.
+UI.strings::PHOTO_LINE_VISUALS	خطوط الصورة
+UI.strings::Watch · 2 min	شاهد · دقيقتان
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	خيوط ضوء منسوجة تتحرك بسرعات مختلفة عبر سطح العمق.
+UI.strings::No Source	لا يوجد مصدر
+UI.strings::Start	بدء
+UI.strings::Turn on Bluetooth for this device	فعّل Bluetooth لهذا الجهاز
+UI.strings::Menu	القائمة
+UI.strings::Crop	قص
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	دخان شفق ناعم ينبض عبر عمق الصورة.
+UI.strings::Visual	المرئي
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	لوحة ألوان حية
+UI.strings::Synthwave Neon Sun Bands	سينث ويف: شمس نيون مخططة
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	خلل رقمي
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	النطاق: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	نبضة تداخل (الأصلية)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	حساسية الخطوط
+UI.strings::Channel %d	القناة %d
+UI.strings::BuiltInTripleCamera	كاميرا ثلاثية
+UI.strings::Ready. Looking for 4 tags.	جاهز. جارٍ البحث عن ٤ علامات.
+UI.strings::Tap to enable microphone	اضغط لتفعيل الميكروفون
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	ضربات قلم من الضوء تتبع ضربات الفرشاة وتعيد رسم الصورة.
+UI.strings::Audio Reactive	تفاعل مع الصوت
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	نبضة جليد
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	مسح مضيء يمتد من الأسطح البعيدة نحو القريبة.
+UI.strings::Time to settle from the top down to the sustain level.	الوقت اللازم للنزول من القمة إلى مستوى الاستمرار.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	العمق
+UI.strings::UI_PAIR	إقران
+UI.strings::Hand	اليد
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	تتحول كل حافة إلى أنبوب نيون يطنّ ويومض.
+UI.strings::Pixel	بكسل
+UI.strings::PHOTO_SHAPE_TYPE_LINES	الخطوط
+UI.strings::Searching for main device...	جارٍ البحث عن الجهاز الرئيسي…
+UI.strings::UI_RENAME	إعادة تسمية
+UI.strings::Icon	أيقونة
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	فعّل Network Session 1 على Mac ووجّهه إلى هذا iPhone.
+UI.strings::Parameter	معلمة
+UI.strings::VJ Loops	حلقات VJ
+UI.strings::Music & DAWs	الموسيقى ومحطات الصوت
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	عاصفة كهربائية
+UI.strings::Waveform	شكل الموجة
+UI.strings::FASTEST SETUP	أسرع إعداد
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	نبضة مدار
+UI.strings::Large	كبير
+UI.strings::Connect your DAW	وصّل DAW الخاص بك
+UI.strings::DEPTH_RETRY_GUIDE	حاول مجددًا أو أعد التقاط الصورة.
+UI.strings::Distance	مسافة
+UI.strings::Loading HomeKit bulbs...	جارٍ تحميل مصابيح HomeKit...
+UI.strings::Contours	خطوط محيطية
+UI.strings::Release	زمن التلاشي
+UI.strings::Search for Remote Video	البحث عن مصدر فيديو بعيد
+UI.strings::Body tracking test	اختبار تتبّع الجسم
+UI.strings::Effects	تأثيرات
+UI.strings::Live Video	فيديو مباشر
+UI.strings::Connect input	توصيل الإدخال
+UI.strings::Back	رجوع
+UI.strings::PHOTO_LINES_NONE_FOUND	لم يُعثر على خطوط. حرّك المؤشر نحو «خطوط أكثر».
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	تتجمع قطرات المطر وتنساب على الزجاج فتثني الألوان خلفه.
+UI.strings::Abstract Shape Rift	صدع أشكال تجريدي
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	يتدفق الطلاء على امتداد ضربات فرشاته.
+UI.strings::Use as Remote Video	استخدام كمصدر فيديو بعيد
+UI.strings::Color Explosion	انفجار ألوان
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	أعمدة من الرموز المتوهجة تتساقط فوق تضاريس السطح.
+UI.strings::Secondary Color	اللون الثانوي
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	ضوء متلألئ كضوء المسابح ينساب فوق عمق العنصر.
+UI.strings::Levels Squares	مربعات متدرجة
+UI.strings::Bands	النطاقات
+UI.strings::Neon Polys	مضلعات نيون
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	قرّب بإصبعين أو اضغط مرتين لفحص الحواف. نمط رقعة الشطرنج يعني أن المنطقة شفافة.
+UI.strings::Circle Sequence Static	دوائر متتابعة ثابتة
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	خطوط محيطية متوهجة تنتقل عبر المساحات المتساوية العمق.
+UI.strings::Welcome to Lazy Lighting	مرحبًا بك في Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	نفق سحب تجريدي
+UI.strings::Wireless Cast	بث لاسلكي
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	كاميرا مزدوجة
+UI.strings::DEPTH_CROP_RECTANGLE	مستطيل
+UI.strings::Square	موجة مربعة
+UI.strings::Torch	المصباح
+UI.strings::Camera output unavailable	خرج الكاميرا غير متاح
+UI.strings::Hardware input	إدخال عتادي
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	ذهب منصهر
+UI.strings::Audio • Mid	صوت • متوسط
+UI.strings::Audio Input	إدخال الصوت
+UI.strings::Close	إغلاق
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	القصّ فارغ. اخفض العتبة أو وسّع الحافة أو أعد تعيين التعديلات.
+UI.strings::Decay	اضمحلال
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	وضع العمق
+UI.strings::Connect Parameter	توصيل المعلمة
+UI.strings::Return Home	العودة للرئيسية
+UI.strings::Map	تخطيط الإسقاط
+UI.strings::Take a Picture	التقاط صورة
+UI.strings::Face	الوجه
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	كاميرا مقرّبة
+UI.strings::Halloween	هالوين
+UI.strings::Hue Cycle	دورة درجة اللون
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	طبقات زجاج ملوّنة تتباعد وتكسر الضوء أثناء حركتها.
+UI.strings::Press a key on your MIDI device…	اضغط مفتاحًا على جهاز MIDI…
+UI.strings::Tunnel	النفق
+UI.strings::Oil Flow	تدفّق الزيت
+UI.strings::Flow	التدفق
+UI.strings::Audio • Bass	صوت • جهير
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	يعرض أدوات القناع والقص في تبويب «ملاءمة».
+UI.strings::Size	الحجم
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	تدفق الفرشاة
+UI.strings::DEPTH_NEXT	التالي · إضافة شكل
+UI.strings::Kaleido 2	كاليدو 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	كروم سائل
+UI.strings::Controls	عناصر التحكم
+UI.strings::Reactive	تفاعلي
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	لؤلؤة متقزّحة
+UI.strings::Select a bulb, then adjust the controls.	اختر مصباحًا، ثم اضبط عناصر التحكم.
+UI.strings::Tap	نقر الإيقاع
+UI.strings::Neon Smoke	دخان نيون
+UI.strings::Onion Skin	تراكب الإطارات
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	هولوغرام
+UI.strings::Things at home	أشياء في المنزل
+UI.strings::Draw your own flowing visuals	ارسم مرئيات انسيابية خاصة بك
+UI.strings::Box Ray	أشعة مكعبات
+UI.strings::Fairy Lights	أضواء الزينة
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	يدعم المؤثرات البصرية العادية والفيديوهات
+UI.strings::Glow	التوهج
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	لوحات مفاتيح USB MIDI ولوحات درام وواجهات ووحدات تحكم عتادية.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	سيُحفظ مشروعك تلقائيًا.
+UI.strings::Tap a lighting control and move a knob or key	اضغط عنصر تحكم بالإضاءة ثم أدر مقبضًا أو اضغط مفتاحًا
+UI.strings::Max	أقصى
+UI.strings::FX	التأثيرات
+UI.strings::Export	تصدير
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	جارٍ إرسال الفيديو إلى %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	خطوط البرق
+UI.strings::Save Failed	تعذّر الحفظ
+UI.strings::TRACKING VALUE	قيمة التتبّع
+UI.strings::Liquid Bubbles	فقاعات سائلة
+UI.strings::Look	المظهر
+UI.strings::How do you plan to use Lazy Lighting?	كيف تخطط لاستخدام Lazy Lighting؟
+UI.strings::Saw	موجة سنّ المنشار
+UI.strings::Dist	مسافة
+UI.strings::Triple Camera	كاميرا ثلاثية
+UI.strings::iPhone Microphone	ميكروفون iPhone
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	مشروع تجريبي – لا يتم حفظ التغييرات
+UI.strings::Preview	معاينة
+UI.strings::Purchase Failed	تعذّر الشراء
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	عدّاؤو الضوء
+UI.strings::DEPTH_CUTOUT_GUIDE	استخدم هذا القصّ لحساب العمق.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	لهب يتصاعد ويتراقص من كل حافة.
+UI.strings::Opacity	العتامة
+UI.strings::DEPTH_EDIT_CROP	تعديل الاقتصاص
+UI.strings::Show Watermark	إظهار العلامة المائية
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	إضافة
+UI.strings::VHS Tape Contour	خطوط شريط VHS
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	حمم متدفقة
+UI.strings::Abstract Pulse Core	نواة نابضة تجريدية
+UI.strings::Envelope	غلاف الإشارة
+UI.strings::Add visuals on the play screen first	أضف مرئيات من شاشة التشغيل أولاً
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	خطوط مسح سماوية وحواف متوهجة تكشف تضاريس السطح.
+UI.strings::Image	صورة
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	يتحوّل الشكل إلى نقاط موزّعة حسب العمق تدور في الفضاء.
+UI.strings::ADJUSTMENT	ضبط
+UI.strings::UI_SHAPE	شكل
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	فاصل متحرك يبدّل ألوان مستويات العمق.
+UI.strings::Hobby	هواية
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	نبضة تداخل
+UI.strings::Display visual on creation	عرض المرئي عند إنشائه
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	جبهات مسح منحنية تدور فوق خطوط عمق ثابتة.
+UI.strings::RECOMMENDED FOR LIVE SETS	موصى به للعروض الحية
+UI.strings::Pixel Rainbow Spiral	لولب قوس قزح بكسل
+UI.strings::Body Tracking	تتبّع الجسم
+UI.strings::Import	استيراد
+UI.strings::Move a knob or key to test incoming MIDI	أدر مقبضًا أو اضغط مفتاحًا لاختبار MIDI الوارد
+UI.strings::Capturing without tags	التقاط دون علامات
+UI.strings::Fires each time the volume rises past the line below.	يُشغَّل كلما تجاوز مستوى الصوت الخط أدناه.
+UI.strings::PHOTO_SHAPE_SUBTITLE	التقط صورة لجسم أو لوحة.
+UI.strings::Secondary	لون ثانوي
+UI.strings::Checkerboard	رقعة شطرنج
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	نبضة جمر (الأصلية)
+UI.strings::Wireless Controller	وحدة تحكم لاسلكية
+UI.strings::Connect	اتصال
+UI.strings::BuiltInDualWideCamera	كاميرا مزدوجة واسعة
+UI.strings::Restore Defaults?	استعادة الإعدادات الافتراضية؟
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	يراعات تتجول وتومض ثم تستقر على الخطوط.
+UI.strings::Indicators	مؤشرات
+UI.strings::Abstract	تجريدي
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	خطوط طبوغرافية
+UI.strings::Frame Options	خيارات الإطار
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	نبضة كروم سائل
+UI.strings::Pattern	النمط
+UI.strings::DEPTH_VISUALS	مرئيات العمق
+UI.strings::Camera unavailable	الكاميرا غير متاحة
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	يُشغَّل كلما تجاوز نطاق %@ الخط أدناه.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	يتصاعد الضوء من أغمق الظلال إلى ألمع الإضاءات.
+UI.strings::Mode	الوضع
+UI.strings::UI_DUPLICATE	إنشاء نسخة
+UI.strings::UI_EDIT	تعديل
+UI.strings::Gate	بوابة
+UI.strings::No hand-linked parameters yet	لا معلمات مرتبطة باليد بعد
+UI.strings::Not sure yet	لست متأكدًا بعد
+UI.strings::Oscillator	مذبذب
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	ضع وحدة التحكم في وضع الإقران واتصل عبر Bluetooth MIDI.
+UI.strings::DEPTH_CALCULATING	جارٍ حساب العمق…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	رسم يتكشّف
+UI.strings::Connect audio input	توصيل إدخال الصوت
+UI.strings::PHOTO_SHAPE_TAG_LINES	تتبّع الخطوط
+UI.strings::Surface Pull	شدّ السطح
+UI.strings::Trigger Point	نقطة التشغيل
+UI.strings::Open Bluetooth MIDI and pair your controller	افتح Bluetooth MIDI وأقرن وحدة التحكم
+UI.strings::Dynamics	الديناميكية
+UI.strings::Use	استخدام
+UI.strings::Cancel	إلغاء
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	يدعم مؤثرات الخطوط
+UI.strings::VJ Loop %@	حلقة VJ %@
+UI.strings::Channel	القناة
+UI.strings::Connect wired MIDI	وصّل MIDI السلكي
+UI.strings::Outdoor mapping	إسقاطات خارجية
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	الأجسام
+UI.strings::Thickness	السماكة
+UI.strings::Smart Select	تحديد ذكي
+UI.strings::Sustain	استمرار
+UI.strings::DEPTH_SOURCE_SUBJECT	الموضوع
+UI.strings::Audio Sync	مزامنة الصوت
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	مدرّجات عمق ناعمة ومظللة تتوهج مع مرور الضوء فوقها.
+UI.strings::Export Failed	فشل التصدير
+UI.strings::Tracking	التتبّع
+UI.strings::Sync to BPM	مزامنة مع BPM
+UI.strings::Select your first visual	اختر أول مرئي
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	نبضة صدع
+UI.strings::Continue	متابعة
+UI.strings::Something else	شيء آخر
+UI.strings::Use the device mic for room audio and ambient sound.	استخدم ميكروفون الجهاز لصوت الغرفة والأصوات المحيطة.
+UI.strings::Parameters	المعلمات
+UI.strings::Learn	تعلّم
+UI.strings::Manual & Modulators	يدوي ومعدِّلات
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	نبضة جمر
+UI.strings::Network MIDI	MIDI عبر الشبكة
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	نبضة مدار (الأصلية)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	انقطع الاتصال بـ %@. جارٍ البحث…
+UI.strings::Saturation	التشبع
+UI.strings::New Preset	إعداد مسبق جديد
+UI.strings::Save Drawing	حفظ الرسم
+UI.strings::Bluetooth MIDI Controller	وحدة تحكم Bluetooth MIDI
+UI.strings::UI_SETTINGS	الإعدادات
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	ترسم الخطوط نفسها ضربة تلو الأخرى، ثم تتلاشى.
+UI.strings::New visuals appear immediately when created.	تظهر المرئيات الجديدة فور إنشائها.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	شفق قطبي
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	قصّ
+UI.strings::Pixel Solar Flare	وهج شمسي بكسل
+UI.strings::Let us know how we can improve Lazy Lighting.	أخبرنا كيف يمكننا تحسين Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	نجوم متلألئة تطفو فوق سديم يشكّله العمق.
+UI.strings::Rainbow	قوس قزح
+UI.strings::Art gallery	معرض فني
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	حرّك المؤشر حتى تظهر الخطوط التي تريد أن يتبعها الضوء.
+UI.strings::Configure Modulation	إعداد التعديل
+UI.strings::Fractal Ribbons	شرائط كسورية
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	شغّل المشاهد وعدّل المعلمات من وحدة تحكم أو DAW أو عتاد خارجي.
+UI.strings::Add Frame	إضافة إطار
+UI.strings::Motion	الحركة
+UI.strings::What software have you used?	ما البرامج التي استخدمتها؟
+UI.strings::Face Tracking	تتبع الوجه
+UI.strings::Mapping Style	نمط تخطيط الإسقاط
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	لا تتوفر كاميرا على هذا الجهاز. اختر صورة لتجربة الخطوات نفسها.
+UI.strings::MIDI Learn	تعلّم MIDI
+UI.strings::Remote Video	فيديو بعيد
+UI.strings::CAMERA_BACK_NAME_FORMAT	خلفية • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	يمسح ليزر الصورة ويطلق شرارات عند كل خط يعبره.
+UI.strings::New Sketch	رسم جديد
+UI.strings::Device Display	عرض الجهاز
+UI.strings::Liquid Draw	رسم سائل
+UI.strings::Spectrum	الطيف
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	انعكاسات متحركة تنحت سطحًا معدنيًا مصقولًا.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	زجاج ممطر
+UI.strings::Animated procedural visuals	مرئيات متحركة مولّدة برمجيًا
+UI.strings::BuiltInDualCamera	كاميرا مزدوجة
+UI.strings::Crop Clip	قص المقطع
+UI.strings::Tempo	الإيقاع
+UI.strings::Knob or fader	مقبض أو منزلق
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	وحدات تحكم Bluetooth MIDI وعتاد لاسلكي قريب.
+UI.strings::Glow Border	حواف متوهجة
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	وصّل وحدة التحكم أو واجهة MIDI، ثم اخترها في إعدادات MIDI.
+UI.strings::Psychedelic Petal Tunnel	نفق بتلات سريالي
+UI.strings::Blobs	بقع
+UI.strings::Disco Texture	نسيج ديسكو
+UI.strings::No MIDI controller connected	لا توجد وحدة تحكم MIDI متصلة
+UI.strings::Small	صغير

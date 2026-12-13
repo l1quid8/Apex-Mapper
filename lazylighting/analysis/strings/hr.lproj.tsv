@@ -1,0 +1,2798 @@
+Alert.strings::ALERT_RESTORE_SUCCESS_TITLE	Kupnje vraćene
+Alert.strings::ALERT_RESTORE_FAIL_TITLE	Vraćanje nije uspjelo
+Alert.strings::ALERT_RESTORE_SUCCESS_MESSAGE	Vaše su kupnje uspješno vraćene.
+Alert.strings::ALERT_FEEDBACK_SUCCESS_TITLE	Hvala
+Alert.strings::ALERT_PURCHASE_FAIL_MESSAGE	Kupnja se nije mogla dovršiti. Pokušajte ponovno.
+Alert.strings::ALERT_FEEDBACK_FAIL_MESSAGE	Nismo uspjeli poslati povratne informacije. Provjerite internetsku vezu i pokušajte ponovno.
+Alert.strings::ALERT_FEEDBACK_FAIL_TITLE	Povratne informacije nisu poslane
+Alert.strings::ALERT_FEEDBACK_SUCCESS_MESSAGE	Povratne informacije uspješno su poslane.
+Alert.strings::ALERT_PURCHASE_FAIL_TITLE	Kupnja nije uspjela
+Alert.strings::ALERT_NETWORK_TITLE	Nema mreže
+Alert.strings::ALERT_RESTORE_FAIL_MESSAGE	Nismo uspjeli vratiti kupnje. Pokušajte ponovno.
+Alert.strings::ALERT_OK	U redu
+Alert.strings::ALERT_NETWORK_MESSAGE	Provjerite mrežnu vezu i pokušajte ponovno.
+Audio.strings::AUDIO_ROTATION	Rotacija
+Audio.strings::GENERATOR_INFO_TRIGGER	Što ga pokreće. Kad je odabran „Zvuk”, okida se svaki put kad izabrani pojas — ili ukupna razina, ako je odabrana „Glasnoća” — prijeđe crtu na mjeraču; povuci klizač da odrediš gdje je ta crta. Kad je odabran MIDI, okida ga nota: bilo koja ili ona koju odabereš ili naučiš pritiskom tipke na kontroleru. Ovaj okidač pripada samo generatoru i ne koristi postavke sa zaslona „Zvuk”.
+Audio.strings::AUDIO_MIN	Min.
+Audio.strings::AUDIO_EG_NUMBER_FORMAT	EG %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_CC_FORMAT	Spremljeno: kan. %ld • CC %ld
+Audio.strings::AUDIO_MIDI_CHANNEL_CC_FORMAT	MIDI • Kan. %ld CC %ld
+Audio.strings::GENERATOR_INFO_ONE_SHOT	Svako okidanje reproducira cijeli oblik od početka do kraja, ma koliko udarac ili pritisak bio kratak. Prirodan izbor za ritam.
+Audio.strings::AUDIO_LFO_NUMBER_FORMAT	LFO %ld
+Audio.strings::AUDIO_SHARE_LOCAL	Omogućite otkrivanje ovog uređaja putem Bluetootha drugim uređajima u blizini.
+Audio.strings::AUDIO_BASS	Basovi
+Audio.strings::AUDIO_HERTZ_FORMAT	%.0f Hz
+Audio.strings::AUDIO_BANK_INPUTS_FORMAT	Ulazi banke %@
+Audio.strings::20 Hz	20 Hz
+Audio.strings::AUDIO_BANK_PARAMETERS_FORMAT	Parametri banke %@
+Audio.strings::AUDIO_MIDI_LEARN	MIDI učenje
+Audio.strings::AUDIO_ENVELOPE_BAND_FORMAT	ENV %ld • %@
+Audio.strings::AUDIO_MIDI_NOTE_SOURCE_FORMAT	MIDI • Nota %ld
+Audio.strings::AUDIO_BANDS_INFO_AUTO	Postavke pojasa skupljene su pod jednim retkom „Postavke” na kojem piše „Auto” dok sve koriste ugrađene vrijednosti pojasa. Dodirni ga da ih otvoriš: svaka prikazuje trenutačnu vrijednost, a pokraj nje je gumb „Auto”. Dodirni gumb (ili redak) da sam preuzmeš tu postavku i otvorit će se njezin klizač; ponovno dodirni gumb da je vratiš na „Auto”. Na retku piše „Prilagođeno” čim preuzmeš bilo koju postavku. Kod postavke Gate, Auto usto stalno prati glazbu i smješta točku između donje razine pojasa i njegovih vrhova, tako da okidanje prati ritam i kad se pjesma promijeni, a u dijelovima bez ritma točka miruje.
+Audio.strings::AUDIO_NOTE_VALUE_FORMAT	Nota: %ld
+Audio.strings::AUDIO_TRACK_NUMBER_FORMAT	Praćenje %ld
+Audio.strings::2 kHz	2 kHz
+Audio.strings::AUDIO_BANDS_INFO_ATTACK	Koliko pojasu treba da dosegne vrh nakon što se okine. Kratko vrijeme udara točno u ritmu, a dulje postupno raste.
+Audio.strings::AUDIO_LFO_DIVISION_RATE_FORMAT	Podjela %@ · %.2f Hz
+Audio.strings::AUDIO_LFO_RATE_FORMAT	Frekv. %.2f Hz
+Audio.strings::AUDIO_ENVELOPE_NOTE_FORMAT	ENV %ld • Nota %ld
+Audio.strings::AUDIO_DISTANCE	Udaljenost
+Audio.strings::AUDIO_BANDS_INFO_SUSTAIN	Koliko se pojas drži gore između udaraca. Prati vlastitu razinu pojasa: stalna bas-linija drži vizual djelomično podignutim, a udarci bas-bubnja i dalje probijaju do 100 iznad toga, dok ga dio bez basa pušta da padne na nulu. Na 0 pojas reagira samo na udarce.
+Audio.strings::AUDIO_BANDS_INFO_BAND	Središnja frekvencija svakog pojasa je ručica ispod njegove crte na spektru — povuci je ulijevo ili udesno da pomakneš pojas. Basovi, Srednji i Visoki imaju svaki svoj raspon.
+Audio.strings::AUDIO_CONTROL_NUMBER_FORMAT	Kontrola %ld
+Audio.strings::AUDIO_BLUETOOTH_MIDI	Bluetooth MIDI
+Audio.strings::AUDIO_BANDS_INFO_RELEASE	Koliko pojasu treba da se vrati nakon udarca. Kratko vrijeme daje snažan udar, a dulje postupno zamire.
+Audio.strings::AUDIO_BANDS_INFO_GAIN	Pojačava signal mikrofona. Cijeli spektar raste i pada zajedno s njim, a točke za Gate ostaju na mjestu. Kad je Auto uključen (zadano), pojačanje samo prati glazbu: brzo se smanjuje kad postane glasno, polako raste kad je tiho i nikad ne raste u tišini. Dodirni Auto da ga isključiš i pojačanje podesiš ručno — povećaj ga ako se stupci jedva miču, a smanji ako je sve stalno pri vrhu.
+Audio.strings::AUDIO_USB_MIDI_NO_SETUP	Spojite MIDI kontroler putem USB-a i odmah ga počnite koristiti, bez postavljanja.
+Audio.strings::AUDIO_MAX	Maks.
+Audio.strings::AUDIO_CLEAR	Očisti
+Audio.strings::GENERATOR_INFO_GATE	Oblik prati okidač: raste, spušta se na razinu održavanja i ondje ostaje dok je zvuk iznad crte ili dok je tipka pritisnuta, a zatim se otpušta kad to prestane.
+Audio.strings::AUDIO_ADVERTISE_MIDI_DEVICE	Učini MIDI uređaj vidljivim
+Audio.strings::AUDIO_SEARCH_MIDI_DEVICES	Potražite dostupne uređaje na lokalnoj MIDI mreži.
+Audio.strings::AUDIO_DECIBELS_FORMAT	%.0f dB
+Audio.strings::GENERATOR_INFO_GENERATOR	Pri svakom okidanju reproducira fiksni oblik na parametru, umjesto da izravno prati razinu zvuka. Svaki parametar ima svoj generator, pa polagano bujanje na jednom može stajati uz oštar trzaj na drugom.
+Audio.strings::200 Hz	200 Hz
+Audio.strings::AUDIO_SMART_SELECT_BANK_FORMAT	Vođena dodjela — Banka %@
+Audio.strings::AUDIO_CC_SOURCE_FORMAT	CC %ld
+Audio.strings::AUDIO_BANDS_INFO_DYNAMICS	Koliko jačina svakog udarca oblikuje vrh pojasa. Na 0 svaki udarac ide sve do 100. Pojačaš li je, vrh prati udarac: udarac jednako glasan kao nedavni udarci pojasa završava malo ispod 100, znatno glasniji — naglasak ili prvi udarci bas-bubnja u dropu — doseže 100, a tiši udarci staju niže. Pojas kroz nekoliko udaraca iznova uči što je glasno, pa se tiši dio nakon kratkog vremena opet podigne.
+Audio.strings::AUDIO_LEARN_HELP	Upotrijebite učenje ili ručno unesite kanal i CC.
+Audio.strings::AUDIO_MOVE_INPUT_CONTROL_FORMAT	Pomaknite kontrolu za ulaz %ld
+Audio.strings::AUDIO_SETUP_MIDI	Postavi MIDI
+Audio.strings::GENERATOR_INFO_ATTACK	Vrijeme od okidanja do vrha oblika.
+Audio.strings::GENERATOR_INFO_RELEASE	Vrijeme pada natrag na nulu nakon što okidač završi. Samo u načinu Gate.
+Audio.strings::AUDIO_MIDI_CC_SOURCE_FORMAT	MIDI • CC %ld
+Audio.strings::AUDIO_INPUT_NUMBER_FORMAT	Ulaz %ld
+Audio.strings::AUDIO_MIDDLE	Srednji
+Audio.strings::AUDIO_VERTICAL	Okomito
+Audio.strings::AUDIO_TREBLE	Visoki
+Audio.strings::GENERATOR_INFO_SUSTAIN	Razina na kojoj oblik ostaje dok je okidač još aktivan. Samo u načinu Gate.
+Audio.strings::AUDIO_CHANNEL_CC_FORMAT	Kan. %ld • CC %ld
+Audio.strings::AUDIO_MOVE_PARAMETER_CONTROL_FORMAT	Pomaknite kontrolu za parametar %ld
+Audio.strings::AUDIO_BAND_SOURCE_FORMAT	Zvuk • %@
+Audio.strings::AUDIO_HAND_TRACKING	Praćenje ruku
+Audio.strings::AUDIO_NOTE_SOURCE_FORMAT	Nota %ld
+Audio.strings::AUDIO_SAVED_CHANNEL_NOTE_FORMAT	Spremljeno: kan. %ld • nota %ld
+Audio.strings::AUDIO_BANDS_INFO_GATE	Visina okidanja ovog pojasa — točka na njegovoj crti. Kad signal pojasa prijeđe točku, pojas skoči na 100; kad padne ispod nje, vraća se na 0. Točka je ispunjena dok je pojas aktiviran.
+Audio.strings::AUDIO_ENVELOPE_NUMBER_FORMAT	ENV %ld
+Audio.strings::GENERATOR_INFO_DECAY	Vrijeme spuštanja s vrha na razinu održavanja. U načinu One Shot nema održavanja, pa je to vrijeme pada sve do nule.
+Audio.strings::AUDIO_CC_VALUE_FORMAT	CC: %ld
+Audio.strings::AUDIO_MILLISECONDS_FORMAT	%ld ms
+Audio.strings::AUDIO_TEMPO_VALUE_FORMAT	%ld BPM
+Audio.strings::AUDIO_CHANNEL_NOTE_FORMAT	Kan. %ld • Nota %ld
+Audio.strings::AUDIO_SECONDS_FORMAT	%.2f s
+Audio.strings::AUDIO_RANGE	Raspon
+Audio.strings::AUDIO_MIDI_CHANNEL_NOTE_FORMAT	MIDI • Kan. %ld Nota %ld
+Audio.strings::AUDIO_TOTAL	Ukupno
+Audio.strings::AUDIO_AUDIO	Zvuk
+Audio.strings::AUDIO_ENABLE_MIC	Uključi mikrofon
+Audio.strings::20 kHz	20 kHz
+Audio.strings::AUDIO_FIND_MIDI_DEVICE	Pronađi MIDI uređaj
+Audio.strings::AUDIO_KILOHERTZ_FORMAT	%.1f kHz
+Audio.strings::AUDIO_BAND_NUMBER_FORMAT	Pojas %ld
+Audio.strings::AUDIO_ENVELOPE_CC_FORMAT	ENV %ld • CC %ld
+Audio.strings::AUDIO_LISTENING_MOVE_CONTROL	Čekanje signala… pomaknite gumb ili klizač
+Home.strings::HOME_ADVENT_REMINDER_BODY	Otvorite ga i otključajte današnji božićni vizual. Zauvijek ostaje vaš.
+Home.strings::HOME_SORT_ALPHABETICAL	Abecedno
+Home.strings::HOME_CATEGORY_ALL	Izdvojeno
+Home.strings::HOME_ADVENT_REMINDER_OPEN_TODAY	Možete otvoriti današnji poklon!
+Home.strings::EXTERNAL_DISPLAY_DETAILS	Otkriveno: %@ • %@ • %@
+Home.strings::CAST_MANUAL_ADDRESS_MESSAGE	Unesite IP adresu TV-a prikazanu pod „Manual Connection”.
+Home.strings::HOME_NEW_MAPPING	Novi projekt
+Home.strings::HOME_ADVENT_GIFT_BERRY_LINES	Linije bobica
+Home.strings::HOME_CONNECT_WIRED	Žično
+Home.strings::HOME_DELETE_PROJECT_MESSAGE	Ovaj se projekt neće moći vratiti.
+Home.strings::HOME_IDEA_COZY_CABIN	Ugodna koliba
+Home.strings::HOME_END_EXTERNAL_CONNECTION_MESSAGE	Za AirPlay otvorite Kontrolni centar, dodirnite Zrcaljenje zaslona pa Zaustavi zrcaljenje. Za kabelsku vezu odspojite adapter.
+Home.strings::HOME_IDEA_RETRO_DRIVE	Retro vožnja
+Home.strings::HOME_STEP_ONE	Korak 1
+Home.strings::CAST_STARTED_MESSAGE	Sada se emitira u aplikaciju Lazy Lighting Link na vašem projektoru.
+Home.strings::HOME_ADVENT_GIFT_FROSTY_BELLS	Ledeni zvončići
+Home.strings::HOME_FULL_DOCUMENTATION	Cjelovita dokumentacija
+Home.strings::SHADER_AUDIT_DETAIL_FORMAT	Broj izmjerenih sličica po shaderu nakon zagrijavanja: %d pri %@.
+Home.strings::HOME_ADVENT_SUBSCRIBE	Nabavite Lazy Lighting Pro i odmah otvorite sve poklone
+Home.strings::HOME_ADVENT_INTRO_BODY_FORMAT	Otključani pokloni ostaju besplatni do %@, a uz Lazy Lighting Pro zauvijek.
+Home.strings::HOME_ADVENT_OPENS_IN_FORMAT	Otvara se za %@
+Home.strings::HOME_TEMPLATES	Počnite s predloškom
+Home.strings::CAST_PAIRING_PIN_MESSAGE	Unesite četveroznamenkasti PIN prikazan na televizoru.
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_PATTERN	Ponoćni uzorak
+Home.strings::HOME_WIRELESS_CONNECTION_SUBTITLE	Prenosi izlaz projektora u Lazy Lighting Link
+Home.strings::HOME_SAVED_SESSIONS	Spremljene sesije
+Home.strings::HOME_IDEA_PUMPKIN_GLOW	Sjaj bundeve
+Home.strings::HOME_ADVENT_REMINDERS	Podsjetnici za poklone
+Home.strings::HOME_LAZY_LINK	Lazy Lighting Link
+Home.strings::HOME_ADVENT_NOTIFY_TITLE	Primajte obavijesti o dnevnim poklonima
+Home.strings::HOME_THIS_SESSION	Ova sesija
+Home.strings::SHADER_AUDIT_MAX_FORMAT	Maks. %.2f ms
+Home.strings::HOME_MAPPING_TITLE	Izradi projekciju
+Home.strings::HOME_FREE_SLOT_REPLACE	Započni novi projekt
+Home.strings::HOME_PROJECTS	Projekti
+Home.strings::HOME_SECTION_PROJECTOR	Projektor
+Home.strings::EXTERNAL_DISPLAY_CONNECTED_SHORT	Povezano
+Home.strings::SHADER_AUDIT_COMPLETE_FORMAT	Dovršeno • Shaderi: %d • %@
+Home.strings::HOME_IDEA_HAUNTED_WINDOW	Ukleti prozor
+Home.strings::HOME_PROJECT_BADGE	Oblici: %d · Vizuali: %d
+Home.strings::HOME_OPEN_WARNING	Promjene trenutne projekcije neće biti spremljene. Nastaviti?
+Home.strings::HOME_PROJECTOR_OUTPUT	Izlaz
+Home.strings::HOME_OPEN_PROJECT_FORMAT	Otvori „%@”
+Home.strings::HOME_CATEGORY_HOLIDAYS	Blagdani
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN	Džemper sa snjegovićem koji maše
+Home.strings::HOME_CONNECT_NO_PROJECTOR	Nemam projektor
+Home.strings::EXTERNAL_DISPLAY_TITLE	Vanjski zaslon
+Home.strings::HOME_RENAME_TAKEN	Projekt s tim nazivom već postoji.
+Home.strings::HOME_START_NEW_PROJECT_TITLE	Novi projekt
+Home.strings::HOME_IDEA_COMING_SOON_TITLE	Uskoro
+Home.strings::HOME_FREE_SLOT_GET_PRO	Nabavi Lazy Lighting Pro
+Home.strings::HOME_OVERWRITE_WARNING	Želite li zaista prepisati ovu spremljenu datoteku?
+Home.strings::HOME_ADVENT_GIFT_FOREST_LINES	Šumske linije
+Home.strings::HOME_FREE_SLOT_REPLACE_MESSAGE_FORMAT	Besplatni računi čuvaju jedan projekt. Novi projekt trajno briše “%@”.
+Home.strings::HOME_GALLERY_COMING_SOON	Uskoro
+Home.strings::HOME_SHADER_AUDIT_TITLE	Provjera shadera
+Home.strings::HOME_CREATE_BLANK_PROJECT	Počni od praznog
+Home.strings::HOME_START_NEW_MAPPING	Novi prazni projekt
+Home.strings::HOME_TEMPLATE_CUBE	Kocka
+Home.strings::HOME_PROJECTOR_AIRPLAY	AirPlay
+Home.strings::SHADER_AUDIT_EMPTY	Još nema rezultata
+Home.strings::SHADER_AUDIT_CPU_TIMING	Čekanje CPU-a
+Home.strings::HOME_ADVENT_REVEAL_DONE	Gotovo
+Home.strings::HOME_FREE_SLOT_GO_PRO	Neograničeni projekti
+Home.strings::SHADER_AUDIT_RUNNING_FORMAT	Provjera %d/%d • %@
+Home.strings::HOME_ADVENT_GIFT_PINE_GIFTS	Pokloni boje bora
+Home.strings::HOME_ADVENT_NOTIFY_ALLOW	Uključi obavijesti
+Home.strings::HOME_FREE_SLOT_START_TITLE	Započeti novi projekt?
+Home.strings::HOME_LOAD_PROJECT	Učitaj projekt
+Home.strings::HOME_ADVENT_INTRO_TITLE	Svaki dan otključajte besplatan blagdanski vizual!
+Home.strings::HOME_ADVENT_GIFT_FAIR_ISLE	Džemper s nordijskim uzorkom
+Home.strings::HOME_IDEA_FREE	BESPLATNO
+Home.strings::HOME_IDEA_USE	Koristi
+Home.strings::HOME_RESTORE_SESSION	Vrati prethodnu sesiju
+Home.strings::HOME_ADVENT_ROW_TITLE_FORMAT	Dan %ld
+Home.strings::HOME_IDEA_BEAT_CUBE	Ritmička kocka
+Home.strings::EXTERNAL_DISPLAY_CONNECTED	Projektor povezan
+Home.strings::HOME_ADVENT_ENDS_IN_FORMAT	Događaj završava za %@
+Home.strings::HOME_CONNECT_PROJECTOR	Povežite projektor
+Home.strings::SHADER_AUDIT_AVERAGE_FORMAT	Prosj. %.2f ms
+Home.strings::HOME_ADVENT_NOTIFY_LATER	Ne sada
+Home.strings::HOME_QUICK_START_GUIDE	Vodič za brzi početak
+Home.strings::HOME_ADVENT_REMINDER_LAST_BODY	Čeka vas posljednji adventski poklon. Otvorite ga i otključajte današnji božićni vizual.
+Home.strings::HOME_ADVENT_TITLE_FORMAT	%ld dana poklona
+Home.strings::HOME_ADVENT_NEXT_GIFT_IN	Sljedeći poklon za
+Home.strings::HOME_CONNECT_WIRELESS_SUBTITLE	Lazy Lighting Link ili AirPlay
+Home.strings::HOME_FREE_SLOT_MESSAGE_FORMAT	Besplatni računi čuvaju jedan projekt. Novi projekt premješta “%@” u Smeće.
+Home.strings::HOME_CONNECT_WIRED_SUBTITLE	Najbolja kvaliteta, stabilno i bez kašnjenja
+Home.strings::HOME_CATEGORY_CUTE	Slatko
+Home.strings::HOME_PROJECTOR_LAG_TIP	Ako primijetite kašnjenje, pokušajte radije žičnu vezu.
+Home.strings::HOME_IDEA_BASS_PULSE_WALL	Zid bas-pulsa
+Home.strings::HOME_ADVENT_GIFT_PENGUINS	Džemper s pingvinskom zabavom
+Home.strings::HOME_CONNECT_WIRELESS	Bežično
+Home.strings::HOME_IDEA_BUBBLE_PARTY	Zabava s mjehurićima
+Home.strings::HOME_ADVENT_GIFT_HO_HO_HO	Džemper „Ho ho ho”
+Home.strings::HOME_ADVENT_REMINDER_TITLE	Stigao je vaš adventski poklon 🎁
+Home.strings::HOME_PROJECTOR_CONNECTION	Veza
+Home.strings::HOME_DUPLICATE	Dupliciraj
+Home.strings::HOME_PROJECT_NAME_BASE	Projekt
+Home.strings::HOME_IDEA_NEON_HORIZON	Neonski horizont
+Home.strings::HOME_RENAME_TITLE	Preimenuj projekt
+Home.strings::HOME_ADVENT_OPEN	Otvori
+Home.strings::HOME_ADVENT_ALL_UNLOCKED	Svi su pokloni otključani!
+Home.strings::HOME_SHADER_AUDIT_SUBTITLE	Izmjeri vrijeme renderiranja svakog shadera
+Home.strings::HOME_FILTER_ALL	Sve
+Home.strings::HOME_ADVENT_GIFT_SAGE_BELLS	Zvončići i borovi boje kadulje
+Home.strings::HOME_ADVENT_GIFT_CRANBERRY_GIFTS	Pokloni boje brusnice
+Home.strings::HOME_SAVE_PROJECT	Spremi projekt
+Home.strings::HOME_AUTOSAVED	Automatski spremljeno
+Home.strings::HOME_ADVENT_OPEN_ALL	Otvori sve
+Home.strings::HOME_ADVENT_GIFT_SNOWMAN_PATTERN	Uzorak sa snjegovićima
+Home.strings::HOME_CONTINUE	Nastavi
+Home.strings::HOME_IDEAS_ZONE	Počnite s idejom
+Home.strings::HOME_SAVED_PROJECTS	Spremljeni projekti
+Home.strings::HOME_ADVENT_GIFT_PEPPERMINT_PATTERN	Uzorak s bombonima od mente
+Home.strings::SHADER_AUDIT_FAILED_ROW	Nije uspjelo
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED	Projektor nije povezan
+Home.strings::HOME_FREE_SLOT_START_MESSAGE_FORMAT	Besplatna verzija ograničena je na jedan aktivni projekt.\n“%@” bit će izbrisan.
+Home.strings::HOME_ADVENT_REVEAL_TITLE	Vizual otključan!
+Home.strings::HOME_AUTOSAVED_DATE_FORMAT	Automatski spremljeno · %@
+Home.strings::HOME_TAB_IDEAS	Ideje
+Home.strings::HOME_ADVENT_GIFT_SLEIGH	Saonice Djeda Božićnjaka
+Home.strings::SHADER_AUDIT_P95_FORMAT	P95 %.2f ms
+Home.strings::HOME_ADVENT_GAME_BODY	Povucite pomaknuti kut na mjesto.
+Home.strings::HOME_SECTION_DESIGNS	Dizajni
+Home.strings::HOME_IDEA_PASTEL_DRIFT	Pastelno lebdenje
+Home.strings::HOME_ADVENT_GIFT_PINE_LINES	Borove linije
+Home.strings::HOME_SECTION_GET_STARTED	Započni
+Home.strings::HOME_ADVENT_REMINDER_LAST_TITLE	Sretan Božić! 🎄
+Home.strings::HOME_ADVENT_TAP_TO_OPEN	Dodirnite poklon da biste ga otvorili
+Home.strings::HOME_SORT_LAST_EDITED	Zadnje uređeno
+Home.strings::HOME_END_CONNECTION_SUBTITLE	Odspoji Lazy Lighting Link ili AirPlay
+Home.strings::HOME_ADVENT_OPEN_ALL_TITLE_FORMAT	Otključani vizuali: %ld
+Home.strings::HOME_ADVENT_GIFT_SPIRAL_TREE	Spiralni svjetleći bor
+Home.strings::SHADER_AUDIT_GPU_TIMING	GPU
+Home.strings::HOME_SORT_DATE_CREATED	Datum izrade
+Home.strings::CAST_STARTED_TITLE	Povezivanje uspješno
+Home.strings::HOME_DEFAULT_PROJECT_NAME	Projekcija
+Home.strings::HOME_END_CONNECTION	Prekini vezu
+Home.strings::HOME_ADVENT_GIFT_LIGHT_UP_TREES	Džemper sa svjetlećim borovima
+Home.strings::HOME_MY_PROJECTS	Moji projekti
+Home.strings::HOME_IDEA_COMING_SOON_BODY	Gotovi projekti stižu u budućem ažuriranju. Ovo je pretpregled.
+Home.strings::HOME_IDEA_WINDOW_LIGHTS	Svjetla na prozoru
+Home.strings::HOME_WIRELESS_CONNECTION	Bežična veza
+Home.strings::CAST_STOPPED_TITLE	Bežični prijenos zaustavljen
+Home.strings::HOME_ADVENT_GIFT_PINE_PATTERN	Uzorak s borovim grančicama
+Home.strings::HOME_ADVENT_CARD_TODAY	Današnji poklon spreman je za otvaranje
+Home.strings::EXTERNAL_DISPLAY_NOT_CONNECTED_SHORT	Nije povezano
+Home.strings::HOME_LAST_SESSION	Posljednja sesija
+Home.strings::HOME_ADVENT_GIFT_TREE_PATTERN	Uzorak s jelkama
+Home.strings::HOME_ADVENT_GIFT_MIDNIGHT_LINES	Ponoćne linije
+Home.strings::HOME_ADVENT_GIFT_SNOWFALL	Nježne pahulje
+Home.strings::CAST_FAILED_TITLE	Bežični prijenos nije uspio
+Home.strings::HOME_TEMPLATE_CIRCLE	Krug
+Home.strings::HOME_ADVENT_GIFT_GINGERBREAD	Parada medenjaka
+Home.strings::HOME_TEMPLATE_SQUARE	Kvadrat
+Home.strings::HOME_IDEA_PRO	PRO
+Home.strings::HOME_TOUR_TAG	Vodič
+Home.strings::HOME_ADVENT_GIFT_GIFT_PATTERN	Uzorak s poklonima
+Home.strings::SHADER_AUDIT_SAMPLES_FORMAT	Uzorci: %d • Mjerenje: %@
+Home.strings::HOME_GALLERY	Galerija Lazy Lighting
+Home.strings::HOME_DESIGNS_EMPTY	Vaš najnoviji projekt pojavit će se ovdje.
+Home.strings::HOME_FREE_SLOT_TITLE	Zamijeniti projekt?
+Home.strings::HOME_RESUME	Nastavi
+Home.strings::HOME_ADVENT_GIFT_CANDY_LANE	Džemper „Ulica šećernih štapića”
+Home.strings::HOME_ADVENT_UNLOCKED_UNTIL_FORMAT	Do %@ otključani pokloni ostaju besplatni.
+Home.strings::HOME_CATEGORY_HALLOWEEN	Noć vještica
+Home.strings::HOME_LAZY_LINK_SUBTITLE	Poveži bežično
+Home.strings::HOME_ADVENT_GIFT_CANDY_STRIPES	Pruge šećernih štapića
+Home.strings::HOME_PRESET_LOAD_FAILED	Nije moguće učitati ovaj predložak
+Home.strings::HOME_ADVENT_INTRO_OK	Razumijem
+InfoPlist.strings::NSHomeKitUsageDescription	Lazy Lighting koristi HomeKit za upravljanje bojom i svjetlinom odabranog pametnog svjetla.
+InfoPlist.strings::NSCameraUsageDescription	Lazy Lighting koristi kameru za otkrivanje oblika, prikaz vizuala kamere uživo, praćenje pokreta i skeniranje kodova za uparivanje.
+InfoPlist.strings::NSLocalNetworkUsageDescription	Lazy Lighting koristi lokalnu mrežu za slanje videa između vaših uređaja i TV prijamnika.
+InfoPlist.strings::CFBundleName	LazyLighting
+InfoPlist.strings::CFBundleDisplayName	Lazy Lighting
+InfoPlist.strings::NSBluetoothAlwaysUsageDescription	Koristi Bluetooth za povezivanje s MIDI uređajima
+InfoPlist.strings::NSUserTrackingUsageDescription	Praćenje koristimo kako bismo saznali kako su korisnici otkrili našu aplikaciju
+InfoPlist.strings::NSPhotoLibraryAddUsageDescription	Lazy Lighting sprema izvezene slike i videozapise u tvoju fototeku.
+InfoPlist.strings::NSMicrophoneUsageDescription	Lazy Lighting koristi mikrofon kako bi vizuali mogli reagirati na glazbu i zvuk.
+Mapping.strings::Connect a projector or external display before starting April Tag Tracking.	Spojite projektor ili vanjski zaslon prije pokretanja praćenja AprilTag oznaka.
+Mapping.strings::MAPPING_SELECT_SHAPE_HINT	Odaberite oblik za uređivanje
+Mapping.strings::MAPPING_CONTOUR_OBJECT_FOUND	Glavni objekt je pronađen. Dodirnite Gotovo ili prijeđite na Oblike za ručne konture.
+Mapping.strings::MAPPING_SHAPE_BOX	Kvadar
+Mapping.strings::MAPPING_DUPLICATE	Dupliciraj
+Mapping.strings::MAPPING_SHAPE_CIRCLE	Krug
+Mapping.strings::MAPPING_BACKGROUND_TITLE	Pozadina mapiranja
+Mapping.strings::MAPPING_SHAPE_SQUARE	Kvadrat
+Mapping.strings::MAPPING_VISION_TITLE	Vision
+Mapping.strings::MAPPING_EXPORT_SAVE	Spremi u Fotografije
+Mapping.strings::MAPPING_RESET	Vrati izvorno
+Mapping.strings::MAPPING_BEND_REQUIRES_POLYGON_MESSAGE	Oblik s više točaka ne može se savijati. Za nastavak ga vratite na četverokut.
+Mapping.strings::MAPPING_SHAPE_IMAGE	Slika
+Mapping.strings::Allow camera access to detect shapes with the camera.	Dopustite pristup kameri za prepoznavanje oblika kamerom.
+Mapping.strings::MAPPING_CONTOUR_NORMAL	Normalno
+Mapping.strings::MAPPING_HIDE	Sakrij
+Mapping.strings::MAPPING_SHAPE_CUBE	Kocka
+Mapping.strings::MAPPING_DEPTH_NO_MAPS	S ovim postavkama ne preostaje nijedno područje dubine. Smanjite uvlačenje ili prilagodite granice.
+Mapping.strings::MAPPING_ANCHOR_ADD_SECOND	Dodaj drugo sidro
+Mapping.strings::MAPPING_CONTOUR_OBVIOUS	Jasno
+Mapping.strings::MAPPING_CHOOSE_IMAGE_SOURCE	Odaberite izvor slike.
+Mapping.strings::MAPPING_RECTANGLE_MASK_HELP	Odaberite fotografiju. Prepoznati pravokutnici bit će crno obrubljeni.
+Mapping.strings::MAPPING_CONTOUR_FINDING_OBJECT	Traženje glavnog objekta...
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_LEFT	Okomito lijevo
+Mapping.strings::MAPPING_TAB	Mapiranje
+Mapping.strings::MAPPING_CONTOUR_DETAIL	Detalji
+Mapping.strings::MAPPING_RECTANGLE_ERROR_FORMAT	Pogreška prepoznavanja pravokutnika: %1$@
+Mapping.strings::MAPPING_EXPORT_ERROR_TITLE	Predložak nije moguće izvesti
+Mapping.strings::MAPPING_OUTLINE_TOO_SMALL	Nacrtajte veći obris
+Mapping.strings::MAPPING_ANCHOR_LOCKED	Zaključano
+Mapping.strings::MAPPING_CONTOUR_MODE	Način
+Mapping.strings::MAPPING_OUTLINE_DRAW_HINT	Nacrtajte jedan neprekinut obris
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL_RIGHT	Okomito desno
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_TITLE	Nema slike za lijepljenje
+Mapping.strings::MAPPING_ORIENTATION_CLOCK	Desno
+Mapping.strings::MAPPING_CONTOUR_CLEAN	Čisto
+Mapping.strings::MAPPING_CONTOUR_FOCUS	Fokus
+Mapping.strings::MAPPING_TAP_CUTOUT_TITLE	Dodirnite oblik
+Mapping.strings::Import from Photos	Uvezi iz Fotografija
+Mapping.strings::MAPPING_TUT_4_BODY	Povežite zvuk, MIDI i pokret s bilo kojim parametrom pa će svjetlo pratiti ritam.
+Mapping.strings::MAPPING_BACKGROUND_EXTRACT	Izdvoji
+Mapping.strings::MAPPING_CURVE	Krivulja
+Mapping.strings::MAPPING_CONTOUR_TITLE	Vision izrez
+Mapping.strings::MAPPING_BACKGROUND_OPACITY	Neprozirnost
+Mapping.strings::Allow camera access for April Tag Tracking.	Dopustite pristup kameri za praćenje AprilTag oznaka.
+Mapping.strings::Camera	Kamera
+Mapping.strings::MAPPING_FLIP_HORIZONTAL	Zrcali vodoravno
+Mapping.strings::MAPPING_EXPORT_ERROR_MESSAGE	Pokušaj ponovno spremiti ili podijeliti predložak.
+Mapping.strings::MAPPING_WIDTH	Širina
+Mapping.strings::MAPPING_RESET_TO_POLYGON	Vrati na poligon
+Mapping.strings::MAPPING_SPHERE	Kugla
+Mapping.strings::MAPPING_TUT_COACH_PLAY	Kad završite mapiranje, idite u Reprodukciju i dodajte vizuale.
+Mapping.strings::MAPPING_ORIENTATION_NORMAL	Normalno
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_IMAGE	Analiza slike…
+Mapping.strings::MAPPING_NEW_SHAPE	Novi oblik
+Mapping.strings::MAPPING_SETTINGS_SNAP_ENABLED	Prianjanje uključeno
+Mapping.strings::Mini-map Thumbnails	Minijature mini prikaza
+Mapping.strings::MAPPING_EDIT	Uredi
+Mapping.strings::MAPPING_RADIUS	Zaobljeno
+Mapping.strings::MAPPING_RESET_TO_POLYGON_TITLE	Vratiti na poligon?
+Mapping.strings::MAPPING_DEPTH	Dubina
+Mapping.strings::MAPPING_CONTOUR_FOUND_COUNT	Pronađeni oblici: %1$d. Odaberite ih gumbima i dodirnite Gotovo.
+Mapping.strings::MAPPING_HEIGHT	Visina
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_TITLE	Prozirni PNG
+Mapping.strings::MAPPING_PIN_SIZE_SMALL	Mala
+Mapping.strings::MAPPING_TAP_CUTOUT_DELETE	Izbriši odabrani oblik
+Mapping.strings::MAPPING_FLIP	Zrcali
+Mapping.strings::MAPPING_CUBE_SIZE	Veličina
+Mapping.strings::MAPPING_EXPORT_PHOTOS_MESSAGE	Dopusti pristup fototeci u Postavkama kako bi se predložak spremio. Možeš ga izvesti i preko Podijeli.
+Mapping.strings::MAPPING_BEND_COACH	Dodirnite rub oblika za dodavanje zavoja
+Mapping.strings::MAPPING_BACKGROUND_ADJUST	Prilagodi
+Mapping.strings::MAPPING_EDGE_HANDLES	Ručke rubova
+Mapping.strings::MAPPING_SHAPE_OUTLINE	Obris
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_TITLE	Automatski
+Mapping.strings::MAPPING_DEPTH_CURVE	Dubinska krivulja
+Mapping.strings::MAPPING_DEPTH_INSET	Uvlačenje ruba
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_TITLE	Zamijeniti pozadinu mapiranja?
+Mapping.strings::MAPPING_CUBE_TITLE	3D kocka
+Mapping.strings::MAPPING_SNAP_CORNERS	Priljubi kutove
+Mapping.strings::MAPPING_TUT_4_TITLE	Reagirajte na glazbu
+Mapping.strings::MAPPING_POINT_REQUIRES_POLYGON_MESSAGE	Zakrivljenom obliku ne možete dodavati točke. Za nastavak ga vratite na četverokut.
+Mapping.strings::MAPPING_CHOOSE_DIFFERENT_SHAPE	Odaberi drugi oblik
+Mapping.strings::MAPPING_ANCHOR_COUNT	Sidra: %d
+Mapping.strings::MAPPING_TUT_3_TITLE	Dodajte vizuale i efekte
+Mapping.strings::MAPPING_TUT_PRO	Pro
+Mapping.strings::MAPPING_CONTOUR_ANALYZE_AGAIN	Analiziraj ponovno
+Mapping.strings::April Tag Tracking	Praćenje AprilTag oznaka
+Mapping.strings::MAPPING_BACKGROUND_SUBTITLE	Izradite referentnu sliku za poravnanje projekcije.
+Mapping.strings::MAPPING_ORIENTATION_HORIZONTAL	Vodoravno
+Mapping.strings::MAPPING_PIN_SIZE_TITLE	Veličina točaka
+Mapping.strings::MAPPING_TAP_CUTOUT_SELECTED_COUNT	Odabrano: %d. Dodirnite za dodavanje više.
+Mapping.strings::MAPPING_CONTOUR_MASK_FAILED	Nije moguće izraditi masku glavnog objekta.
+Mapping.strings::MAPPING_TUT_2_TITLE	Izradite i prilagodite oblike
+Mapping.strings::MAPPING_SETTINGS_SHOW_EXTERNAL_BORDER	Prikaži obrub
+Mapping.strings::MAPPING_CONTOUR_FAST	Brzo
+Mapping.strings::MAPPING_EXPORT_TEMPLATE	Mapping predložak
+Mapping.strings::MAPPING_BACKDROP_MANUAL_SUBTITLE	Fotografirajte projekciju i upotrijebite je kao pozadinu mapiranja.
+Mapping.strings::MAPPING_GENERAL_SETTINGS	Opće postavke
+Mapping.strings::MAPPING_TUT_3_BODY	U Reprodukciji ispunite oblike sjenčarima uživo, videozapisima i efektima.
+Mapping.strings::MAPPING_CONTOUR_DETAILED	Detaljno
+Mapping.strings::MAPPING_DONT_SHOW_AGAIN	Ne prikazuj ponovno
+Mapping.strings::MAPPING_DEPTH_CURVE_HINT	Daleko → Blizu. Povucite krivulju ili njezinu ručku da biste dobili jedan gladak luk.
+Mapping.strings::Allow camera access to capture a mapping background.	Dopustite pristup kameri za snimanje pozadine mapiranja.
+Mapping.strings::MAPPING_PASTE_FROM_CLIPBOARD	Zalijepi iz međuspremnika
+Mapping.strings::DEPTH_MODEL_DOWNLOAD_NOTE	Pri prvom korištenju preuzima se model dubine (%@).
+Mapping.strings::MAPPING_EDIT_VISUAL	Uredi vizual
+Mapping.strings::MAPPING_EXPORT_PREVIEW	Pregled mapping predloška
+Mapping.strings::MAPPING_PIN_SIZE_LARGE	Velika
+Mapping.strings::MAPPING_DEPTH_PHOTO	Fotografija
+Mapping.strings::MAPPING_RECTANGLE_NONE	Pravokutnici nisu pronađeni.
+Mapping.strings::MAPPING_TAP_CUTOUT_PROCESSING	Prepoznavanje oblika...
+Mapping.strings::MAPPING_TUT_1_TITLE	Projicirajte na bilo što
+Mapping.strings::MAPPING_EXPORT_OPEN_SETTINGS	Otvori Postavke
+Mapping.strings::MAPPING_UNHIDE	Prikaži
+Mapping.strings::MAPPING_ANCHOR_POINT	Točka sidra
+Mapping.strings::MASK	MASKA
+Mapping.strings::MAPPING_BEND	Savij
+Mapping.strings::MAPPING_POINT	Dodaj točku
+Mapping.strings::MAPPING_RECTANGLE_DETECTING	Prepoznavanje pravokutnika…
+Mapping.strings::MAPPING_IMAGE_STYLE_TRANSPARENT_SUBTITLE	Uvezite sliku s prozirnom pozadinom
+Mapping.strings::MAPPING_TUT_COACH_DRAG	Povucite kutove da pristaju površini
+Mapping.strings::MAPPING_ANCHOR_REPOSITION_NUMBER	Premjesti sidro %d
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_TITLE	Pametno prepoznavanje oblika
+Mapping.strings::MAPPING_CONTOUR_FINE	Fino
+Mapping.strings::MAPPING_CONTOUR_TIMEOUT	Analiza je trajala predugo. Pokušajte s jednostavnijom slikom.
+Mapping.strings::MAPPING_DEPTH_PREVIEW	Pregled
+Mapping.strings::MAPPING_ANCHOR_REMOVE_NUMBER	Ukloni sidro %d
+Mapping.strings::MAPPING_ADD_SHAPE_TITLE	Dodaj oblik
+Mapping.strings::MAPPING_PERSPECTIVE	Perspektiva
+Mapping.strings::MAPPING_ROTATE	Rotiraj
+Mapping.strings::MAPPING_OPEN_PHOTO_GALLERY	Otvori galeriju fotografija
+Mapping.strings::MAPPING_ADD_TRANSPARENT_TITLE	Dodaj prozirnu sliku
+Mapping.strings::MAPPING_ORIENTATION_TITLE	Orijentacija projektora
+Mapping.strings::MAPPING_DEPTH_DIVIDER	Granica %d
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_TITLE	Fotopozadina
+Mapping.strings::MAPPING_TUT_COACH_ADD	Dodirnite + za dodavanje prvog oblika
+Mapping.strings::MAPPING_CONTOUR_MAIN_OBJECT	Glavni objekt
+Mapping.strings::MAPPING_EDGES	Rubovi
+Mapping.strings::MAPPING_EXPORT_CHECKERBOARD	Šahovnica
+Mapping.strings::MAPPING_INVALID_IMAGE_TITLE	Neispravna slika
+Mapping.strings::MAPPING_EXPORT_SAVED	Spremljeno u Fotografije
+Mapping.strings::MAPPING_INVALID_IMAGE_MESSAGE	Odaberite PNG sliku s prozirnom pozadinom.
+Mapping.strings::MAPPING_RECTANGLE_FOUND_COUNT	Prepoznati pravokutnici: %1$d.
+Mapping.strings::MAPPING_DEPTH_EDIT	Uredi dubinu
+Mapping.strings::MAPPING_EXPORT_PHOTOS_TITLE	Dopusti spremanje u Fotografije
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_ACTION	Zamijeni
+Mapping.strings::MAPPING_CONTOUR_CANCELLED	Otkazano.
+Mapping.strings::MAPPING_TUT_SKIP	Preskoči vodič
+Mapping.strings::4 (Square)	4 (kvadrat)
+Mapping.strings::MAPPING_TRANSFORM	Transformiraj
+Mapping.strings::MAPPING_ANCHOR_PLACE_HINT	Dodirnite detalj na fotografiji da biste ga zaključali. Za odustajanje ponovno dodirnite gumb Točka sidra.
+Mapping.strings::MAPPING_ORIENTATION_COUNTER	Lijevo
+Mapping.strings::MAPPING_CONTOUR_NO_OBJECT	Glavni objekt nije pronađen.
+Mapping.strings::MAPPING_ORIENTATION_VERTICAL	Okomito
+Mapping.strings::MAPPING_TUT_2_BODY	Dodajte kvadrate, krugove, kocke i tekst, a zatim povucite kutove tako da prate stvarni predmet.
+Mapping.strings::MAPPING_TAP_CUTOUT_NOT_FOUND	Na tom mjestu nije pronađen oblik. Dodirnite ponovno.
+Mapping.strings::MAPPING_EXPORT_SHARE	Podijeli
+Mapping.strings::MAPPING_RETURN_HOME	Na početni zaslon
+Mapping.strings::MAPPING_TUT_CONTINUE	Počni stvarati
+Mapping.strings::MAPPING_ORIENTATION_UPSIDE_DOWN	Naopako
+Mapping.strings::MAPPING_PIN_SIZE_MEDIUM	Srednja
+Mapping.strings::MAPPING_EXPORT_SAVING	Spremanje…
+Mapping.strings::MAPPING_CONTOUR_ANALYZING_SHAPES	Analiza oblika...
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_SUBTITLE	Upotrijebite fotografiju kao referentnu pozadinu.
+Mapping.strings::MAPPING_SHOW_VISUAL	Prikaži vizual
+Mapping.strings::Corners	Kutovi
+Mapping.strings::MAPPING_IMAGE_STYLE_TEMPLATE_TITLE	Predložak
+Mapping.strings::MAPPING_ORIENTATION_DEFAULT	Zadano
+Mapping.strings::MAPPING_CONTOUR_NO_SHAPES	Nisu pronađeni jasni oblici. Smanjite Min. veličinu, postavite Fokus na Sve ili upotrijebite Glavni objekt.
+Mapping.strings::MAPPING_TAP_CUTOUT_READY_TO_SELECT	Dodirnite oblik koji želite izdvojiti.
+Mapping.strings::MAPPING_TUT_NEXT	Dalje
+Mapping.strings::MAPPING_PHOTO_SHAPE_TYPE_HINT	Prebacuje između Izreza, Dubine i Linija.
+Mapping.strings::MAPPING_ANCHOR_REPOSITION	Premjesti sidro
+Mapping.strings::MAPPING_DELETE	Izbriši
+Mapping.strings::MAPPING_PHOTO_BACKGROUND_MESSAGE	Odaberite kako želite upotrijebiti fotografiju u Mapiranju.
+Mapping.strings::MAPPING_SHAPE_TEXT	Tekst
+Mapping.strings::Use Template Image	Upotrijebi sliku predloška
+Mapping.strings::MAPPING_ROUND_CORNER	Zaobli kut
+Mapping.strings::MAPPING_POLYGON_MASK_MESSAGE	Poligoni ne mogu izobličavati ulazni sadržaj. Dodirnite Reprodukcija i prijeđite na način maske da biste ih prikazali.
+Mapping.strings::MAPPING_CORNER_RADIUS	Polumjer kuta
+Mapping.strings::MAPPING_RECTANGLE_NO_IMAGE_DATA	Nema upotrebljivih slikovnih podataka.
+Mapping.strings::MAPPING_FLIP_VERTICAL	Zrcali okomito
+Mapping.strings::MAPPING_ANCHOR_REMOVE	Ukloni sidro
+Mapping.strings::A camera is required to capture a mapping background.	Za snimanje pozadine mapiranja potrebna je kamera.
+Mapping.strings::MAPPING_USE_TEMPLATE_IMAGE	Upotrijebi sliku predloška
+Mapping.strings::MAPPING_PHOTO_SHAPE_OPTIONS	Opcije
+Mapping.strings::A camera is required for April Tag Tracking.	Za praćenje AprilTag oznaka potrebna je kamera.
+Mapping.strings::MAPPING_BACKDROP_AUTOMATIC_SUBTITLE	Projicirajte četiri oznake AprilTag za automatsko snimanje i poravnanje pozadine.
+Mapping.strings::MAPPING_BACKGROUND_REPLACE_MESSAGE	Možete imati samo jednu pozadinu mapiranja. Dodavanje nove zamijenit će trenutačnu.
+Mapping.strings::MAPPING_CUBE_ROLL	Nagib
+Mapping.strings::MAPPING_EXPORT_CONTRAST	Kontrastne boje
+Mapping.strings::MAPPING_RECTANGLE_IMAGE_LOADED	Slika učitana. Prepoznavanje pravokutnika…
+Mapping.strings::MAPPING_CONTOUR_SENSITIVITY	Osjetljivost
+Mapping.strings::MAPPING_TEXT_PLACEHOLDER	Unesite tekst
+Mapping.strings::MAPPING_SHAPE_POLYGON	Poligon
+Mapping.strings::MAPPING_IMAGE_STYLE_VISION_SUBTITLE	Snimite fotografiju i automatski prepoznajte oblike
+Mapping.strings::MAPPING_REMOVE_WELD	Odvoji kutove
+Mapping.strings::MAPPING_BACKDROP_CHOICE_TITLE	Dodaj pozadinu mapiranja
+Mapping.strings::MAPPING_OK	U redu
+Mapping.strings::Camera access needed	Potreban je pristup kameri
+Mapping.strings::MAPPING_CLIPBOARD_NO_IMAGE_MESSAGE	Najprije kopirajte sliku u međuspremnik pa pokušajte ponovno.
+Mapping.strings::MAPPING_BACKDROP_MANUAL_TITLE	Ručno
+Mapping.strings::MAPPING_TAP_CUTOUT_DETAIL	Detalji oblika
+Mapping.strings::MAPPING_TUT_1_BODY	Mapiranje pretvara stvarne predmete u zaslone. Oblici koje ovdje nacrtate postaju svjetlo iz projektora.
+Mapping.strings::MAPPING_CONTOUR_MIN_SIZE	Min. veličina
+Mapping.strings::MAPPING_ROTATE_180	Rotiraj za 180°
+Mapping.strings::MAPPING_BACKDROP_CHOICE_SUBTITLE	Odaberite kako želite snimiti površinu za projekciju.
+Mapping.strings::MAPPING_SETTINGS_TITLE	Postavke mapiranja
+Mapping.strings::MAPPING_POLYGON_MASK_TITLE	Poligoni se mogu koristiti samo u načinu maske
+Mapping.strings::MAPPING_RECTANGLE_MASK_TITLE	Pravokutna maska
+Onboarding.strings::CONNECTION_PLACE_CONFIRM	Na mjestu je
+Onboarding.strings::CONNECTION_PLACE_TITLE	Postavite projektor
+Onboarding.strings::CONNECTION_READY_CHECK_TIME	Traje 1–2 minute
+Onboarding.strings::CONNECTION_LINK_TIP_WIFI	Spojite oba uređaja na istu Wi-Fi mrežu
+Onboarding.strings::CONNECTION_NEED_PROJECTOR	Ne, trebam projektor
+Onboarding.strings::CONNECTION_LINK_MANUAL	Poveži ručno
+Onboarding.strings::ONBOARDING_INTRO_STEP_STYLE	Postavite svoje postavke
+Onboarding.strings::WELCOME_SLIDE_VISUALS_BODY	Stvarajte zadivljujuće vizuale koji oživljavaju vaš prostor.
+Onboarding.strings::CONNECTION_PLUG_CONFIRM	Spojeno je
+Onboarding.strings::ONBOARDING_INTRO_GOAL_BODY	Izradite svoju prvu probnu projekciju
+Onboarding.strings::CONNECTION_NO_PROJECTOR_TITLE	Nemate projektor? Nema problema.
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_PICK	Odaberite ga s popisa AirPlay
+Onboarding.strings::ONBOARDING_INTRO_PROJECTOR_CONNECTED	Projektor povezan
+Onboarding.strings::CONNECTION_METHOD_WIRELESS_REASON	Najjednostavnije postavljanje
+Onboarding.strings::CONNECTION_PROJECTOR_TITLE	Povežite projektor
+Onboarding.strings::ONBOARDING_INTRO_GOAL	Cilj
+Onboarding.strings::WELCOME_TITLE	Dobro došli u\nLazy Lighting
+Onboarding.strings::CONNECTION_TV_PHONE_TITLE	Isprobajte na ovom zaslonu
+Onboarding.strings::CONNECTION_WIRELESS_BODY	Lazy Lighting Link ili AirPlay, idealno za isprobavanje.
+Onboarding.strings::CONNECTION_DONE_BODY	Projektor je spreman. Mapirajmo vaš prvi predmet.
+Onboarding.strings::ONBOARDING_DESIGN_PATTERN_PLAIN	Jednobojno
+Onboarding.strings::CONNECTION_PLACE_TIP_DARK	Prigušite svjetla za najbolje boje
+Onboarding.strings::CONNECTION_PLUG_TIP_PROJECTOR	Spojite HDMI kraj na projektor
+Onboarding.strings::CONNECTION_HELP_CABLE	Čvrsto utaknite kabel na oba kraja
+Onboarding.strings::WELCOME_POCKET_TAGLINE	Projekcijsko mapiranje u džepu
+Onboarding.strings::CONNECTION_USE_AIRPLAY	Upotrijebi AirPlay
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_TITLE	Prilagodite postavke projekcije
+Onboarding.strings::ONBOARDING_DESIGN_ADD_BODY_FORMAT	Dodirnite „%@“ da biste dodali oblik.
+Onboarding.strings::ONBOARDING_INTRO_HOW	Kako funkcionira
+Onboarding.strings::ONBOARDING_SETUP_ALL_SET	Sve je spremno!
+Onboarding.strings::CONNECTION_HELP_LENS	Otvorite poklopac objektiva i probudite projektor iz stanja pripravnosti
+Onboarding.strings::CONNECTION_LINK_APP_TITLE	Otvorite Lazy Lighting Link na projektoru
+Onboarding.strings::CONNECTION_READY_CHECK_ANY	Radi s bilo kojim projektorom
+Onboarding.strings::CONNECTION_PLUG_TIP_POWER	Uključite projektor i odaberite HDMI
+Onboarding.strings::ONBOARDING_SETUP_STEP_CAT	Tražimo mačku
+Onboarding.strings::ONBOARDING_INTRO_NO_PROJECTOR	Projektor vam zasad ne treba
+Onboarding.strings::CONNECTION_AIRPLAY_TIP_ON	Uključite Apple TV ili AirPlay projektor
+Onboarding.strings::CONNECTION_HELP_DETECT_BODY	Pokušajte ovo pa ponovno provjerite.
+Onboarding.strings::CONNECTION_LINK_APP_CONFIRM	Otvorena je
+Onboarding.strings::CONNECTION_LINK_WIFI_CONFIRM	Na istoj su Wi-Fi mreži
+Onboarding.strings::ONBOARDING_DESIGN_BODY	Povucite pomaknuti kut na mjesto.
+Onboarding.strings::CONNECTION_TV_PHONE_SUBTITLE	Počnite stvarati sada, projektor dodajte kasnije
+Onboarding.strings::ONBOARDING_DESIGN_DONE_TITLE	Vaša prva projekcija je spremna
+Onboarding.strings::CONNECTION_CABLE_TITLE_FORMAT	Povežite kabelom %@ na HDMI
+Onboarding.strings::CONNECTION_HARDWARE_BODY	Pregledajte preporučenu opremu za potpuni sustav projekcijskog mapiranja.
+Onboarding.strings::ONBOARDING_TAGLINE	Projekcijsko mapiranje u džepu.
+Onboarding.strings::CONNECTION_POWER_BODY	Pritisnite gumb za uključivanje i skinite poklopac objektiva ako ga ima.
+Onboarding.strings::ONBOARDING_DESIGN_TITLE	Osmislite svoju prvu projekciju
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_TITLE	Stvorite svoj prvi show u nekoliko minuta
+Onboarding.strings::ONBOARDING_DESIGN_PROJECT_NAME	Moje prvo mapiranje
+Onboarding.strings::CONNECTION_CONNECTING	Povezivanje…
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY	Mapirajte bilo što, samo uz pomoć mobitela.
+Onboarding.strings::CONNECTION_SHOW_MAPPING_TITLE	Povežite projektor da biste prikazali svoju projekciju
+Onboarding.strings::CONNECTION_SKIP_SETUP	Preskoči postavljanje projektora
+Onboarding.strings::CONNECTION_HELP_POWER	Provjerite je li projektor uključen
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_TILES	Pločice
+Onboarding.strings::CONNECTION_BROWSE_HARDWARE	Pregledaj preporučene\nprojektore i dodatke
+Onboarding.strings::CONNECTION_METHOD_TITLE	Odaberite način povezivanja
+Onboarding.strings::CONNECTION_START_WITHOUT_PROJECTOR	Započni bez projektora
+Onboarding.strings::CONNECTION_LINK_TIP_APP	Lazy Lighting Link pretvara projektor u bežični zaslon i može samostalno reproducirati gotove videozapise. Preuzmite je iz trgovine aplikacija na projektoru.
+Onboarding.strings::ONBOARDING_INTRO_STEP_PLAY	Gledajte kako zasvijetli
+Onboarding.strings::ONBOARDING_DESIGN_FIT_TITLE	Odlično! Pokrenimo vašu novu projekciju.
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_PICK_BODY	Dodirnite istaknuti vizual da ga osvijetlite.
+Onboarding.strings::WELCOME_SUBTITLE	Projekcijsko mapiranje bez komplikacija
+Onboarding.strings::CONNECTION_LIGHTNING_INSTRUCTION_FORMAT	Povežite Lightning priključak uređaja %@ s HDMI priključkom projektora.
+Onboarding.strings::CONNECTION_METHOD_BODY	Povežite projektor s ovim uređajem i izradite svoju prvu projekciju.
+Onboarding.strings::CONNECTION_DONE_TITLE	Sve je spremno!
+Onboarding.strings::CONNECTION_USB_INSTRUCTION_FORMAT	Povežite USB priključak uređaja %@ s HDMI priključkom projektora.
+Onboarding.strings::CONNECTION_PLACE_BODY	Stavite ga na stol ili stativ i usmjerite prema onome što želite osvijetliti.
+Onboarding.strings::WELCOME_START_BUTTON	Započni
+Onboarding.strings::ONBOARDING_SETUP_TITLE	Pripremamo vaš projekt
+Onboarding.strings::CONNECTION_CHECK_NO	Ne, ne vidim
+Onboarding.strings::CONNECTION_TV_TITLE	Nemate projektor? Nema problema.
+Onboarding.strings::ONBOARDING_PICK_BODY	Odaberite predložak za početak
+Onboarding.strings::CONNECTION_HELP_DETECT_TITLE	Još ne možemo pronaći vaš projektor
+Onboarding.strings::ONBOARDING_SETUP_MAPPING_COMPLETE	Projekcija je gotova!
+Onboarding.strings::CONNECTION_LINK_TIP_OPEN	U aplikaciji otvorite Live Cast
+Onboarding.strings::CONNECTION_WIRELESS_INSTEAD	Poveži bežično
+Onboarding.strings::CONNECTION_CHECK_BODY	Projektor bi sada trebao prikazivati bijelu mrežu s logotipom Lazy Lighting.
+Onboarding.strings::CONNECTION_READY_BODY	Ako ga već imate, pomoći ćemo vam povezati ga za minutu. Ako ne, svejedno možete odmah početi stvarati.
+Onboarding.strings::CONNECTION_PLUG_TIP_DEVICE_FORMAT	Spojite kabel na uređaj %@
+Onboarding.strings::CONNECTION_HELP_PORT	Pokušajte drugi HDMI priključak ili kabel
+Onboarding.strings::ONBOARDING_SETUP_STEP_MAPPING	Spremamo vašu projekciju
+Onboarding.strings::CONNECTION_HELP_RETRY	Provjeri ponovno
+Onboarding.strings::WELCOME_LEGAL_FORMAT	Nastavkom prihvaćate dokumente „%1$@” i „%2$@”.
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_BODY	Da, čak i onaj koji skuplja prašinu u dnu ormara.
+Onboarding.strings::ONBOARDING_DESIGN_LOOK_LABEL	Odaberite izgled
+Onboarding.strings::CONNECTION_HELP_ADAPTER	Ako adapter ima priključak za punjenje, spojite ga na napajanje
+Onboarding.strings::CONNECTION_METHOD_WIRED_REASON	Bez kašnjenja
+Onboarding.strings::CONNECTION_FIRST_TIME_GUIDE	Prvi put? Otvorite vodič
+Onboarding.strings::CONNECTION_LINK_WIFI_BODY_FORMAT	Vaš %@ i projektor moraju biti na istoj mreži.
+Onboarding.strings::CONNECTION_PLACE_TIP_AIM	Okrenut prema predmetu, otprilike po sredini
+Onboarding.strings::CONNECTION_CABLE	Poveži kabelom
+Onboarding.strings::CONNECTION_READY_CHECK_WAYS	Kabelom ili bežično
+Onboarding.strings::CONNECTION_PLUG_NEED_CABLE	Trebate kabel?
+Onboarding.strings::CONNECTION_HDMI_INPUT	Ako se ne poveže automatski, prebacite ulaz projektora na HDMI.
+Onboarding.strings::CONNECTION_AIRPLAY_BODY	Uključite Apple TV ili AirPlay projektor pa ga odaberite s popisa.
+Onboarding.strings::ONBOARDING_SETUP_STEP_VISUALS	Učitavamo vaše vizuale
+Onboarding.strings::CONNECTION_HELP_RECONNECT	Iskopčajte kabel i ponovno ga ukopčajte
+Onboarding.strings::CONNECTION_HELP_PICTURE_TITLE	Prenesimo sliku na zid
+Onboarding.strings::CONNECTION_PLACE_TIP_DISTANCE	Otprilike 1–3 m udaljen
+Onboarding.strings::ONBOARDING_DESIGN_STYLE_BODY	To možete promijeniti kasnije.
+Onboarding.strings::CONNECTION_PLUG_WAITING	Čekamo projektor…
+Onboarding.strings::ONBOARDING_DESIGN_VISUAL_OPEN_BODY	Dodirnite + da biste odabrali vizual.
+Onboarding.strings::CONNECTION_POWER_TITLE	Uključite projektor
+Onboarding.strings::CONNECTION_HDMI_TITLE	Na projektoru odaberite HDMI
+Onboarding.strings::CONNECTION_HELP_INPUT	Postavite ulaz (izvor) projektora na HDMI
+Onboarding.strings::CONNECTION_LINK_SEARCHING	Tražimo vaš projektor…
+Onboarding.strings::ONBOARDING_DESIGN_OBJECT_BOX	Kutija
+Onboarding.strings::CONNECTION_CHECK_TITLE	Vidite li ovo na zidu?
+Onboarding.strings::ONBOARDING_INTRO_STEP_FIT	Prilagodite mapiranje
+Onboarding.strings::CONNECTION_HELP_PICTURE_BODY	Uređaj je povezan, pa je obično riječ o postavci projektora.
+Onboarding.strings::CONNECTION_DONE_CONFIRM	Započni mapiranje
+Onboarding.strings::CONNECTION_TV_BODY	Reproducirajte vizuale ovdje na zaslonu i povežite projektor kad ga nabavite.
+Onboarding.strings::ONBOARDING_SETUP_STEP_STYLE	Primjenjujemo vaš stil
+Onboarding.strings::WELCOME_TITLE_ALT	Dobro došli u\nLazy Lighting⚡️
+Onboarding.strings::CONNECTION_READY_TITLE	Još samo korak do vaše prve projekcije
+Onboarding.strings::CONNECTION_VIEW_GUIDE	Otvori vodič za povezivanje
+Onboarding.strings::WELCOME_SLIDE_ANY_PROJECTOR_TITLE	Koristite bilo koji projektor
+Onboarding.strings::CONNECTION_POWER_CONFIRM	Uključen je
+Onboarding.strings::CONNECTION_CONNECT_PROJECTOR	Poveži moj projektor
+Onboarding.strings::ONBOARDING_INTRO_TITLE	Napravite svoje prvo mapiranje
+Onboarding.strings::ONBOARDING_INTRO_STEP_PICK	Odaberite predložak
+Onboarding.strings::CONNECTION_CHECK_YES	Da, vidim
+Onboarding.strings::CONNECTION_NO_PROJECTOR_BODY	Odmah počnite stvarati vizuale, a projektor povežite kasnije.
+Onboarding.strings::CONNECTION_LINK_PICK_BODY	Projektor će se pojaviti ispod. Dodirnite ga za povezivanje.
+Onboarding.strings::ONBOARDING_DESIGN_FIT_BODY	Sve savršeno pristaje.
+Onboarding.strings::ONBOARDING_PICK_TITLE	Izradite svoj prvi projekt
+Onboarding.strings::CONNECTION_COMPATIBLE_CABLES	Istraži kompatibilne kabele
+Onboarding.strings::CONNECTION_LINK_APP_BODY	Ako još nije instalirana, preuzmite je iz trgovine aplikacija na projektoru.
+Onboarding.strings::WELCOME_SLIDE_FIRST_SHOW_BODY_IPAD	Mapirajte bilo što, samo uz pomoć iPada.
+Onboarding.strings::CONNECTION_NO_PROJECTOR_YET	Još nemam projektor
+Parameters.strings::PARAMETERS_DEPTH_SWIRL	Vrtlog
+Parameters.strings::PARAMETERS_DEPTH_TWINKLE	Treperenje
+Parameters.strings::PARAMETERS_BLOOM	Rasap svjetla
+Parameters.strings::PARAMETERS_CHARGE	Naboj
+Parameters.strings::PARAMETERS_DEPTH_DRIFT	Pomicanje
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BLOOM	Dubinski sjaj
+Parameters.strings::PARAMETERS_L1_X	L1 X
+Parameters.strings::PARAMETERS_LAYER_COUNT	Broj slojeva
+Parameters.strings::PARAMETERS_DEPTH_FACET_TILT	Nagib faseta
+Parameters.strings::PARAMETERS_SHATTER	Razbijanje
+Parameters.strings::PARAMETERS_DEPTH_SHADOW_REACH	Doseg sjene
+Parameters.strings::PARAMETERS_VEL_FLOW	Tok brzine
+Parameters.strings::PARAMETERS_GROUP_TIME	Vrijeme
+Parameters.strings::PARAMETERS_TRAILS	Tragovi
+Parameters.strings::PARAMETERS_TILE_SIZE	Veličina pločica
+Parameters.strings::PARAMETERS_SMOKE	Dim
+Parameters.strings::PARAMETERS_DEPTH_THREAD_WIDTH	Širina niti
+Parameters.strings::PARAMETERS_DEPTH_TILE_JITTER	Nijansa pločica
+Parameters.strings::PARAMETERS_DEPTH_EDGE_CONTRAST	Kontrast rubova
+Parameters.strings::PARAMETERS_DEPTH_FLAME_CURL	Uvijanje plamena
+Parameters.strings::PARAMETERS_DEPTH_LAMP_WARMTH	Toplina svjetiljke
+Parameters.strings::PARAMETERS_TRANSPARENT_BG	Prozirna pozadina
+Parameters.strings::PARAMETERS_DEPTH_COLOR_SPREAD	Raspršenost boja
+Parameters.strings::PARAMETERS_DEPTH_WEAVE_COUNT	Broj niti
+Parameters.strings::PARAMETERS_NODE_COUNT	Broj čvorova
+Parameters.strings::PARAMETERS_ROTATE_X	Rotacija X
+Parameters.strings::PARAMETERS_SLICES	Isječci
+Parameters.strings::PARAMETERS_GROUP_RING	Prsten
+Parameters.strings::PARAMETERS_GROUP_FX	Efekti
+Parameters.strings::PARAMETERS_PALETTE_SPEED	Brzina palete
+Parameters.strings::PARAMETERS_DEPTH_PEN_SPARK	Iskra olovke
+Parameters.strings::PARAMETERS_BRIGHTNESS	Svjetlina
+Parameters.strings::PARAMETERS_DEPTH_RIM_GLOW	Sjaj ruba
+Parameters.strings::PARAMETERS_DEPTH_TERRAIN_SMOOTH	Glatkoća
+Parameters.strings::PARAMETERS_DEPTH_DISPERSION	Disperzija
+Parameters.strings::PARAMETERS_DEPTH_LINE_BOIL	Titranje linija
+Parameters.strings::PARAMETERS_DEPTH_DOT_BREATH	Disanje točaka
+Parameters.strings::PARAMETERS_DEPTH_GLYPH_DENSITY	Gustoća znakova
+Parameters.strings::PARAMETERS_CHAOS	Kaos
+Parameters.strings::PARAMETERS_DEPTH_SPEED	Brzina
+Parameters.strings::PARAMETERS_DEPTH_TEAR	Trganje
+Parameters.strings::PARAMETERS_SPREAD	Raspršenost
+Parameters.strings::PARAMETERS_DEPTH_BOLT_WIDTH	Širina munja
+Parameters.strings::PARAMETERS_VALUE	Vrijednost
+Parameters.strings::PARAMETERS_BORDER_COLOR	Boja ruba
+Parameters.strings::PARAMETERS_SWIRL	Vrtlog
+Parameters.strings::PARAMETERS_DEPTH_METAL_WARMTH	Toplina metala
+Parameters.strings::PARAMETERS_TUNNEL_SPEED	Brzina tunela
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_DEPTH	Dubina kovanja
+Parameters.strings::PARAMETERS_FLICKER	Treperenje
+Parameters.strings::PARAMETERS_BLOB_SMOOTH	Zaglađivanje mrlja
+Parameters.strings::PARAMETERS_GROUP_PHYSICS	Fizika
+Parameters.strings::PARAMETERS_POST_FX	Završni efekti
+Parameters.strings::PARAMETERS_DEPTH_COMIC_INK	Stripovska tinta
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_PARALLAX	Dubinska paralaksa
+Parameters.strings::PARAMETERS_DEPTH_TILE_DRIFT	Pomicanje pločica
+Parameters.strings::PARAMETERS_DEPTH_VEIN_SCALE	Mjerilo žila
+Parameters.strings::PARAMETERS_TILES	Pločice
+Parameters.strings::PARAMETERS_VIEW_Y	Prikaz Y
+Parameters.strings::PARAMETERS_BOUNCE	Odskok
+Parameters.strings::PARAMETERS_DEPTH_SPLIT	Razdvajanje boja
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ELEVATION	Visina svjetla
+Parameters.strings::PARAMETERS_NODES	Čvorovi
+Parameters.strings::PARAMETERS_DEPTH_REGION_SHUFFLE	Miješanje područja
+Parameters.strings::PARAMETERS_PALETTE_FREQ	Frekvencija palete
+Parameters.strings::PARAMETERS_PHASE_B	Plava faza
+Parameters.strings::PARAMETERS_DEPTH_CAUSTIC_WIDTH	Širina svjetla
+Parameters.strings::PARAMETERS_BLOB_WOBBLE	Valovanje mrlja
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLES	Ciklusi boja
+Parameters.strings::PARAMETERS_DEPTH_DRIP_GLOW	Sjaj kapanja
+Parameters.strings::PARAMETERS_DEPTH_ECHO_COUNT	Broj jeka
+Parameters.strings::PARAMETERS_DEPTH_HATCH_LAYERS	Slojevi šrafure
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_ANGLE	Kut svjetla
+Parameters.strings::PARAMETERS_DEPTH_PHASE_SPREAD	Razmak jeka
+Parameters.strings::PARAMETERS_DEPTH_TILE_SIZE	Veličina pločica
+Parameters.strings::PARAMETERS_DEPTH_HALO_SIZE	Aureola
+Parameters.strings::PARAMETERS_GROUP_PATTERN	Uzorak
+Parameters.strings::PARAMETERS_DEPTH_LAYER_COUNT	Broj slojeva
+Parameters.strings::PARAMETERS_PIXEL_CHANGE	Promjena piksela
+Parameters.strings::PARAMETERS_DEPTH_AFTERGLOW	Naknadni sjaj
+Parameters.strings::PARAMETERS_OPEN_WIDTH	Širina otvora
+Parameters.strings::PARAMETERS_GROUP_BOX	Kutija
+Parameters.strings::PARAMETERS_DEPTH_FLAME_COLOR	Boja plamena
+Parameters.strings::PARAMETERS_POS_Y	Položaj Y
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_WIDTH	Širina snopa
+Parameters.strings::PARAMETERS_DEPTH_RAIN_AMOUNT	Količina kiše
+Parameters.strings::PARAMETERS_DETAIL	Detalji
+Parameters.strings::PARAMETERS_DEPTH_HUE_OFFSET	Pomak nijanse
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_SHARPNESS	Oštrina zavjesa
+Parameters.strings::PARAMETERS_OBLIQUE	Nagib
+Parameters.strings::PARAMETERS_DEPTH_HOLD	Pomicanje ploča
+Parameters.strings::PARAMETERS_DEPTH_RGB_SPLIT	RGB razdvajanje
+Parameters.strings::PARAMETERS_DEPTH_STROKE_ORDER	Redoslijed poteza
+Parameters.strings::PARAMETERS_ROTATE	Rotiraj
+Parameters.strings::PARAMETERS_DEPTH_RELIEF_DEPTH	Dubina reljefa
+Parameters.strings::PARAMETERS_WARMTH	Toplina
+Parameters.strings::PARAMETERS_L1_Y	L1 Y
+Parameters.strings::PARAMETERS_GROUP_QUILT	Mozaik
+Parameters.strings::PARAMETERS_DEPTH_BOLT_COUNT	Broj munja
+Parameters.strings::PARAMETERS_COLOR	Boja
+Parameters.strings::PARAMETERS_DEPTH_DROP_SHINE	Sjaj kapi
+Parameters.strings::PARAMETERS_SMOOTHNESS	Glatkoća
+Parameters.strings::PARAMETERS_VIGNETTE	Vinjeta
+Parameters.strings::PARAMETERS_DEPTH_TUBE_MIX	Raznolikost cijevi
+Parameters.strings::PARAMETERS_DEPTH_POINT_SIZE	Veličina točaka
+Parameters.strings::PARAMETERS_DEPTH_GLINT_SWEEP	Val odsjaja
+Parameters.strings::PARAMETERS_DRAW_HUE	Nijansa crteža
+Parameters.strings::PARAMETERS_WALL_HUE	Nijansa zida
+Parameters.strings::PARAMETERS_DEPTH_LINE_ATTRACTION	Privlačnost linija
+Parameters.strings::PARAMETERS_DEPTH_WANDER_RANGE	Lutanje
+Parameters.strings::PARAMETERS_GROUP_LIGHT_2	Svjetlo 2
+Parameters.strings::PARAMETERS_ZOOM_SPEED	Brzina zumiranja
+Parameters.strings::PARAMETERS_DEPTH_BLINK_RATE	Brzina treptanja
+Parameters.strings::PARAMETERS_FLOW_SPEED	Brzina toka
+Parameters.strings::PARAMETERS_GROUP_COLOR	Boja
+Parameters.strings::PARAMETERS_DEPTH_PULSE_WIDTH	Širina pulsa
+Parameters.strings::PARAMETERS_LIGHT_COLOR_R	Crveno svjetlo
+Parameters.strings::PARAMETERS_PHASE	Faza
+Parameters.strings::PARAMETERS_REPETITIONS	Ponavljanja
+Parameters.strings::PARAMETERS_DEPTH_STAR_HUE	Nijansa zvijezda
+Parameters.strings::PARAMETERS_BREATHE	Disanje
+Parameters.strings::PARAMETERS_DEPTH_MISREGISTER	Pomak boja
+Parameters.strings::PARAMETERS_DEPTH_SLOPE_RESPONSE	Odziv na nagib
+Parameters.strings::PARAMETERS_DEPTH_BEAT	Sudar
+Parameters.strings::PARAMETERS_DEPTH_CASCADE	Kaskada
+Parameters.strings::PARAMETERS_HUE_SHIFT	Pomak nijanse
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_SPREAD	Raspršenost dubine
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_WIDTH	Širina linija
+Parameters.strings::PARAMETERS_DEPTH_RING_SPACING	Razmak prstenova
+Parameters.strings::PARAMETERS_DYE_FLOW	Tok bojila
+Parameters.strings::PARAMETERS_DEPTH_LINE_WIDTH	Širina linije
+Parameters.strings::PARAMETERS_DEPTH_GROUT_GLOW	Sjaj fuga
+Parameters.strings::PARAMETERS_MODE	Način
+Parameters.strings::PARAMETERS_RING_WIDTH	Širina prstena
+Parameters.strings::PARAMETERS_DEPTH	Dubina
+Parameters.strings::PARAMETERS_DEPTH_STROKE_LENGTH	Duljina poteza
+Parameters.strings::PARAMETERS_GROUP_OPENING	Otvor
+Parameters.strings::PARAMETERS_DEPTH_HATCH_CONTRAST	Kontrast šrafure
+Parameters.strings::PARAMETERS_BRUSH_SIZE	Veličina kista
+Parameters.strings::PARAMETERS_CENTER_LIGHT	Središnje svjetlo
+Parameters.strings::PARAMETERS_BLOB_RADIUS	Polumjer mrlja
+Parameters.strings::PARAMETERS_DEPTH_LASER_WIDTH	Širina lasera
+Parameters.strings::PARAMETERS_DEPTH_CURL	Vijuganje
+Parameters.strings::PARAMETERS_DEPTH_SCAN_TRAIL	Trag skeniranja
+Parameters.strings::PARAMETERS_ERUPTION	Erupcija
+Parameters.strings::PARAMETERS_COLOR_FREQUENCY	Frekvencija boje
+Parameters.strings::PARAMETERS_VEL_TRAILS	Tragovi brzine
+Parameters.strings::PARAMETERS_GROUP_OPACITY	Neprozirnost
+Parameters.strings::PARAMETERS_SQUARE	Kvadrat
+Parameters.strings::PARAMETERS_DEPTH_GLINT	Odbljesak
+Parameters.strings::PARAMETERS_ACCENT_SATURATION	Zasićenost naglaska
+Parameters.strings::PARAMETERS_DEPTH_PEN_WIDTH	Širina olovke
+Parameters.strings::PARAMETERS_TEXTURE_WARP	Izobličenje teksture
+Parameters.strings::PARAMETERS_ACCENT_HUE	Nijansa naglaska
+Parameters.strings::PARAMETERS_DEPTH_WAVE_REACH	Doseg vala
+Parameters.strings::PARAMETERS_DEPTH_SPIRAL_COUNT	Spirale
+Parameters.strings::PARAMETERS_COLOR_AMOUNT	Količina boje
+Parameters.strings::PARAMETERS_DEPTH_SHEEN	Sjajnost
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LINES	Linije pozadine
+Parameters.strings::PARAMETERS_STRIPES_VIGNETTE	Pruge / Vinjeta
+Parameters.strings::PARAMETERS_EXPONENT	Eksponent
+Parameters.strings::PARAMETERS_L2_X	L2 X
+Parameters.strings::PARAMETERS_WIGGLE_SPEED	Brzina njihanja
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE_SPEED	Brzina ciklusa boja
+Parameters.strings::PARAMETERS_DEPTH_REFLECTION_SCALE	Mjerilo odsjaja
+Parameters.strings::PARAMETERS_RINGS	Prstenovi
+Parameters.strings::PARAMETERS_GROUP_BLOOM	Rasap svjetla
+Parameters.strings::PARAMETERS_GROUP_FALLOFF	Slabljenje
+Parameters.strings::PARAMETERS_LAYER_ALPHA	Alfa sloja
+Parameters.strings::PARAMETERS_DEPTH_DROP_SIZE	Veličina kapi
+Parameters.strings::PARAMETERS_NODE_ORBIT	Orbita čvorova
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEAT	Žar
+Parameters.strings::PARAMETERS_DEPTH_HIGHLIGHT_BOOST	Pojačanje svjetla
+Parameters.strings::PARAMETERS_DEPTH_WATER_LIGHT	Svjetlina vode
+Parameters.strings::PARAMETERS_DEPTH_LEAD_WIDTH	Širina olova
+Parameters.strings::PARAMETERS_CORE_BIAS	Utjecaj središta
+Parameters.strings::PARAMETERS_L2_INTENSITY	Intenzitet L2
+Parameters.strings::PARAMETERS_DEPTH_PEARL_WHITE	Biserno bijela
+Parameters.strings::PARAMETERS_L1_Z	L1 Z
+Parameters.strings::PARAMETERS_OPEN_HEIGHT	Visina otvora
+Parameters.strings::PARAMETERS_SEQUENCE	Sekvenca
+Parameters.strings::PARAMETERS_DEPTH_CELL_SCALE	Mjerilo stanica
+Parameters.strings::PARAMETERS_PALETTE	Paleta
+Parameters.strings::PARAMETERS_DEPTH_COLOR_STEPS	Stupnjevi boja
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CHARGE	Dubinski naboj
+Parameters.strings::PARAMETERS_DEPTH_SATURATION	Zasićenost
+Parameters.strings::PARAMETERS_KALEIDO	Kaleidoskop
+Parameters.strings::PARAMETERS_SPEED	Brzina
+Parameters.strings::PARAMETERS_CURVE	Krivulja
+Parameters.strings::PARAMETERS_SHAPE_GAIN	Pojačanje oblika
+Parameters.strings::PARAMETERS_NODE_SIZE	Veličina čvorova
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_GLOW	Sjaj traga
+Parameters.strings::PARAMETERS_DEPTH_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_GRAVITY	Gravitacija
+Parameters.strings::PARAMETERS_HORIZONTAL	Vodoravno
+Parameters.strings::PARAMETERS_ITERATIONS	Iteracije
+Parameters.strings::PARAMETERS_LINE_WIDTH	Širina linije
+Parameters.strings::PARAMETERS_BREAKUP	Raspadanje
+Parameters.strings::PARAMETERS_COLOR_BOOST	Pojačanje boje
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_COUNT	Broj vrpci
+Parameters.strings::PARAMETERS_INTENSITY	Intenzitet
+Parameters.strings::PARAMETERS_CYCLE_SPEED	Brzina ciklusa
+Parameters.strings::PARAMETERS_RAINBOW	Duga
+Parameters.strings::PARAMETERS_PULSE	Puls
+Parameters.strings::PARAMETERS_GROUP_SHAPE	Oblik
+Parameters.strings::PARAMETERS_GROUP_STRUCTURE	Struktura
+Parameters.strings::PARAMETERS_DEPTH_FABRIC_LIGHT	Svjetlina tkanine
+Parameters.strings::PARAMETERS_WALL_THICKNESS	Debljina zida
+Parameters.strings::PARAMETERS_DEPTH_WIND_SWAY	Njihanje vjetra
+Parameters.strings::PARAMETERS_BANDS	Trake
+Parameters.strings::PARAMETERS_WIDTH	Širina
+Parameters.strings::PARAMETERS_DEPTH_HAND_WOBBLE	Drhtanje ruke
+Parameters.strings::PARAMETERS_DEPTH_FLOW	Tok
+Parameters.strings::PARAMETERS_DEPTH_SWEEP_PATH	Smjer prolaza
+Parameters.strings::PARAMETERS_DEPTH_CURTAIN_COUNT	Broj zavjesa
+Parameters.strings::PARAMETERS_DEPTH_BUZZ	Zujanje
+Parameters.strings::PARAMETERS_DEPTH_LASER_HUE	Nijansa lasera
+Parameters.strings::PARAMETERS_ROTATE_Y	Rotacija Y
+Parameters.strings::PARAMETERS_PETALS	Latice
+Parameters.strings::PARAMETERS_DEPTH_RAINBOW_SPREAD	Raspršenost duge
+Parameters.strings::PARAMETERS_DEPTH_HUE_A	Nijansa A
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_LIGHT	Svjetlina pozadine
+Parameters.strings::PARAMETERS_DEPTH_THERMAL_PALETTE	Termalno
+Parameters.strings::PARAMETERS_PAN_BASE	Osnovni pomak
+Parameters.strings::PARAMETERS_WARP_AMOUNT	Jačina izobličenja
+Parameters.strings::PARAMETERS_WAVE_SPEED	Brzina valova
+Parameters.strings::PARAMETERS_DEPTH_SCANLINES	Linije skeniranja
+Parameters.strings::PARAMETERS_OVERSCAN	Preljev prikaza
+Parameters.strings::PARAMETERS_WARP_SCALE	Mjerilo izobličenja
+Parameters.strings::PARAMETERS_FOV	Vidno polje
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_CURVE	Dubinska krivulja
+Parameters.strings::PARAMETERS_DEPTH_TUBES_LIT	Upaljene cijevi
+Parameters.strings::PARAMETERS_INK_TRAILS	Tragovi tinte
+Parameters.strings::PARAMETERS_ROUGHNESS	Hrapavost
+Parameters.strings::PARAMETERS_DEPTH_CREST_SHARPNESS	Oštrina vrha
+Parameters.strings::PARAMETERS_Z_SPEED	Brzina Z
+Parameters.strings::PARAMETERS_DEPTH_BEAM_WIDTH	Širina snopa
+Parameters.strings::PARAMETERS_L2_Y	L2 Y
+Parameters.strings::PARAMETERS_DEPTH_SMOKE_SOFTNESS	Mekoća dima
+Parameters.strings::PARAMETERS_DEPTH_AURORA_COLOR_MIX	Zelena / ljubičasta
+Parameters.strings::PARAMETERS_SCALE	Mjerilo
+Parameters.strings::PARAMETERS_COLOR_CYCLE	Ciklus boja
+Parameters.strings::PARAMETERS_GAMMA	Gama
+Parameters.strings::PARAMETERS_KALEIDO_SMOOTH	Zaglađivanje kaleida
+Parameters.strings::PARAMETERS_GROUP_BORDER	Rub
+Parameters.strings::PARAMETERS_DEPTH_SWARM_DENSITY	Veličina roja
+Parameters.strings::PARAMETERS_GROUP_DRAW	Crtanje
+Parameters.strings::PARAMETERS_LIGHT_COLOR_B	Plavo svjetlo
+Parameters.strings::PARAMETERS_GROUP_TOUCH	Dodir
+Parameters.strings::PARAMETERS_REPEAT	Ponavljaj
+Parameters.strings::PARAMETERS_ROTATE_BASE	Osnovna rotacija
+Parameters.strings::PARAMETERS_DEPTH_FOLD_DEPTH	Dubina nabora
+Parameters.strings::PARAMETERS_GROUP_LIGHT	Svjetlo
+Parameters.strings::PARAMETERS_DEPTH_CRUST_LIGHT	Svjetlina kore
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_WARP	Dubinsko izobličenje
+Parameters.strings::PARAMETERS_GROUP_MATERIAL	Materijal
+Parameters.strings::PARAMETERS_LIGHT_MODE	Svijetli način
+Parameters.strings::PARAMETERS_DEPTH_EMBER_GLOW	Sjaj žara
+Parameters.strings::PARAMETERS_DEPTH_SLIDE_SPEED	Brzina klizanja
+Parameters.strings::PARAMETERS_DEPTH_STROKE_GRAIN	Zrnatost
+Parameters.strings::PARAMETERS_GROUP_TRANSFORM	Transformacija
+Parameters.strings::PARAMETERS_RADIUS	Polumjer
+Parameters.strings::PARAMETERS_TWIST	Uvijanje
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_COUNT	Broj stupaca
+Parameters.strings::PARAMETERS_DEPTH_TWIST	Uvijanje
+Parameters.strings::PARAMETERS_DEPTH_SPARK_BURST	Prasak iskri
+Parameters.strings::PARAMETERS_DEPTH_CHORUS	Zbor
+Parameters.strings::PARAMETERS_WIGGLE	Njihanje
+Parameters.strings::PARAMETERS_DEPTH_HATCH_SPACING	Razmak šrafure
+Parameters.strings::PARAMETERS_DEPTH_RING_WIDTH	Širina prstena
+Parameters.strings::PARAMETERS_HUE_SPEED	Brzina nijanse
+Parameters.strings::PARAMETERS_DEPTH_REFRACTION	Lom svjetlosti
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GRIP	Prianjanje rubova
+Parameters.strings::PARAMETERS_FILL_OPACITY	Neprozirnost ispune
+Parameters.strings::PARAMETERS_DEPTH_VARNISH_GLOSS	Sjaj laka
+Parameters.strings::PARAMETERS_AMPLITUDE	Amplituda
+Parameters.strings::PARAMETERS_DEPTH_TEAR_SHIFT	Pomak trganja
+Parameters.strings::PARAMETERS_THICKNESS	Debljina
+Parameters.strings::PARAMETERS_PALETTE_SOURCE	Izvor palete
+Parameters.strings::PARAMETERS_EMBERS	Žar
+Parameters.strings::PARAMETERS_DEPTH_BREATHE	Disanje
+Parameters.strings::PARAMETERS_GROUP_LOOK	Izgled
+Parameters.strings::PARAMETERS_COLOR_FLOW	Tok boje
+Parameters.strings::PARAMETERS_DEPTH_STREAK_CONTRAST	Kontrast pruga
+Parameters.strings::PARAMETERS_VIEW_X	Prikaz X
+Parameters.strings::PARAMETERS_DEPTH_FORKS	Grananja
+Parameters.strings::PARAMETERS_BACKGROUND	Pozadina
+Parameters.strings::PARAMETERS_ALPHA	Alfa
+Parameters.strings::PARAMETERS_PIE_FILL	Ispuna isječka
+Parameters.strings::PARAMETERS_TEXTURE_FLOW	Tok teksture
+Parameters.strings::PARAMETERS_DEPTH_DOT_PITCH	Razmak točaka
+Parameters.strings::PARAMETERS_DEPTH_INK_WEIGHT	Debljina tinte
+Parameters.strings::PARAMETERS_TEXTURE_CONTRAST	Kontrast teksture
+Parameters.strings::PARAMETERS_DEPTH_LIGHT_HEIGHT	Visina svjetla
+Parameters.strings::PARAMETERS_DEPTH_TONE_BAND	Tonski pojas
+Parameters.strings::PARAMETERS_DEPTH_INK_COLOR	Boja tinte
+Parameters.strings::PARAMETERS_ALLOW_IMPACTS	Sudari oblika
+Parameters.strings::PARAMETERS_DEPTH_SURFACE_RELIEF	Reljef površine
+Parameters.strings::PARAMETERS_WIGGLE_FREQ	Frekvencija njihanja
+Parameters.strings::PARAMETERS_GROUP_POST	Naknadna obrada
+Parameters.strings::PARAMETERS_FADE	Blijeđenje
+Parameters.strings::PARAMETERS_LIGHT_COLOR_G	Zeleno svjetlo
+Parameters.strings::PARAMETERS_MELT	Taljenje
+Parameters.strings::PARAMETERS_DEPTH_LINK_REACH	Doseg veza
+Parameters.strings::PARAMETERS_FOLD_SMOOTH	Zaglađivanje nabora
+Parameters.strings::PARAMETERS_DEPTH_FOLD_COUNT	Broj nabora
+Parameters.strings::PARAMETERS_DEPTH_LENS_STRENGTH	Jačina leće
+Parameters.strings::PARAMETERS_LIGHT	Svjetlo
+Parameters.strings::PARAMETERS_SHAPE_BIAS	Utjecaj oblika
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_SPREAD	Raspon udara
+Parameters.strings::PARAMETERS_SHARPNESS	Oštrina
+Parameters.strings::PARAMETERS_CORONA	Korona
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_BEND	Dubinsko savijanje
+Parameters.strings::PARAMETERS_BRANCHES	Grane
+Parameters.strings::PARAMETERS_ROT_Y_BASE	Osnovna rotacija Y
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_SCALE	Mjerilo maglice
+Parameters.strings::PARAMETERS_STRIPES_VIG	Pruge/Vinjeta
+Parameters.strings::PARAMETERS_DEPTH_HUE	Nijansa
+Parameters.strings::PARAMETERS_FLOW	Tok
+Parameters.strings::PARAMETERS_HUE_AMOUNT	Količina nijanse
+Parameters.strings::PARAMETERS_DEPTH_SPECULAR	Zrcalni odsjaj
+Parameters.strings::PARAMETERS_L2_Z	L2 Z
+Parameters.strings::PARAMETERS_APPLY_ALL	Primijeni na sve videozapise
+Parameters.strings::PARAMETERS_DEPTH_SHIMMER	Svjetlucanje
+Parameters.strings::PARAMETERS_MOTION	Kretanje
+Parameters.strings::PARAMETERS_SIZE	Veličina
+Parameters.strings::PARAMETERS_RIBBON_WIDTH	Širina vrpce
+Parameters.strings::PARAMETERS_LAYERS	Slojevi
+Parameters.strings::PARAMETERS_PRESSURE_ITERS	Iteracije tlaka
+Parameters.strings::PARAMETERS_SCALE_GROWTH	Rast mjerila
+Parameters.strings::PARAMETERS_LIQUIFY	Pretvori u tekućinu
+Parameters.strings::PARAMETERS_WARP_SPEED	Brzina izobličenja
+Parameters.strings::PARAMETERS_DEPTH_INK_TONE	Ton tinte
+Parameters.strings::PARAMETERS_TEXTURE_SCALE	Mjerilo teksture
+Parameters.strings::PARAMETERS_GROUP_MOTION	Kretanje
+Parameters.strings::PARAMETERS_DEPTH_BRANCH_SPREAD	Razgranatost
+Parameters.strings::PARAMETERS_COLOR_DETAIL	Detalji boje
+Parameters.strings::PARAMETERS_DEPTH_GLITCH_RATE	Učestalost grešaka
+Parameters.strings::PARAMETERS_DEPTH_BRIGHTNESS	Svjetlina
+Parameters.strings::PARAMETERS_DEPTH_DECAY	Zamiranje jeka
+Parameters.strings::PARAMETERS_DEPTH_BACKGROUND_OPACITY	Neprozirnost pozadine
+Parameters.strings::PARAMETERS_DEPTH_STAR_GLOW	Sjaj zvijezda
+Parameters.strings::PARAMETERS_DEPTH_TRANSMISSION	Propusnost
+Parameters.strings::PARAMETERS_GROUP_GLOW	Sjaj
+Parameters.strings::PARAMETERS_WARP_AMT	Jačina izobličenja
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_COUNT	Trkači
+Parameters.strings::PARAMETERS_ROT_X_BASE	Osnovna rotacija X
+Parameters.strings::PARAMETERS_STYLE	Stil
+Parameters.strings::PARAMETERS_PALETTE_VAL	Vrijednost palete
+Parameters.strings::PARAMETERS_DEPTH_FLAME_HEIGHT	Visina plamena
+Parameters.strings::PARAMETERS_DEPTH_RIPPLE_REACH	Doseg
+Parameters.strings::PARAMETERS_DEPTH_TINT_AMOUNT	Jačina tonera
+Parameters.strings::PARAMETERS_FOCAL	Žarišna duljina
+Parameters.strings::PARAMETERS_ALPHA_SOFT	Meka alfa
+Parameters.strings::PARAMETERS_DEPTH_CREST_COLOR	Boja vrha
+Parameters.strings::PARAMETERS_DEPTH_CELL_SIZE	Polumjer stanica
+Parameters.strings::PARAMETERS_SPIN	Vrtnja
+Parameters.strings::PARAMETERS_DEPTH_SPARKLE	Svjetlucanje
+Parameters.strings::PARAMETERS_CURL	Kovrčanje
+Parameters.strings::PARAMETERS_ORBIT	Orbita
+Parameters.strings::PARAMETERS_COVERAGE	Pokrivenost
+Parameters.strings::PARAMETERS_DEPTH_FOLLOW_STROKES	Prati poteze
+Parameters.strings::PARAMETERS_DEPTH_STROKE_DETAIL	Detalji poteza
+Parameters.strings::PARAMETERS_FRACTAL_SCALE	Mjerilo fraktala
+Parameters.strings::PARAMETERS_DEPTH_LAYER_SEPARATION	Razmak slojeva
+Parameters.strings::PARAMETERS_SPARK	Iskra
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_COUNT	Broj kontura
+Parameters.strings::PARAMETERS_DEPTH_HOLD_TIME	Zadrška
+Parameters.strings::PARAMETERS_HUE	Nijansa
+Parameters.strings::PARAMETERS_DEPTH_GLOW	Sjaj
+Parameters.strings::PARAMETERS_DEPTH_SKY_FLASH	Bljesak neba
+Parameters.strings::PARAMETERS_DEPTH_RUNNER_HUE	Nijansa trkača
+Parameters.strings::PARAMETERS_FALLOFF	Slabljenje
+Parameters.strings::PARAMETERS_GROUP_NOISE	Šum
+Parameters.strings::PARAMETERS_BORDER	Rub
+Parameters.strings::PARAMETERS_DEPTH_ROW_COUNT	Broj redaka
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RESPONSE	Odziv na dubinu
+Parameters.strings::PARAMETERS_TORUS_TUBE	Cijev torusa
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_GLOW	Sjaj krijesnica
+Parameters.strings::PARAMETERS_VIEW_Z	Prikaz Z
+Parameters.strings::PARAMETERS_PERLIN_MODE	Perlinov način
+Parameters.strings::PARAMETERS_SHAPE	Oblik
+Parameters.strings::PARAMETERS_TURBULENCE	Turbulencija
+Parameters.strings::PARAMETERS_DEPTH_SCAN_ANGLE	Kut skeniranja
+Parameters.strings::PARAMETERS_DEPTH_FRACTURE	Raspucanost
+Parameters.strings::PARAMETERS_WAVE_DEPTH	Dubina vala
+Parameters.strings::PARAMETERS_BLOB_SPREAD	Raspršenost mrlja
+Parameters.strings::PARAMETERS_DEPTH_POP_CONTRAST	Pop kontrast
+Parameters.strings::PARAMETERS_OPEN	Otvori
+Parameters.strings::PARAMETERS_WAVE	Val
+Parameters.strings::PARAMETERS_CLEAR	Očisti
+Parameters.strings::PARAMETERS_GROUP_TUNNEL	Tunel
+Parameters.strings::PARAMETERS_ROUNDNESS	Zaobljenost
+Parameters.strings::PARAMETERS_DEPTH_COLOR_CYCLE	Ciklus boja
+Parameters.strings::PARAMETERS_DEPTH_STRIKE_RATE	Učestalost udara
+Parameters.strings::PARAMETERS_ROTATE_SPEED	Brzina rotacije
+Parameters.strings::PARAMETERS_DEPTH_SCREEN_SPIN	Rotacija rastera
+Parameters.strings::PARAMETERS_WAVE_STRENGTH	Jačina valova
+Parameters.strings::PARAMETERS_GLOW	Sjaj
+Parameters.strings::PARAMETERS_INK	Tinta
+Parameters.strings::PARAMETERS_GROUP_BLOB	Mrlja
+Parameters.strings::PARAMETERS_PALETTE_SAT	Zasićenost palete
+Parameters.strings::PARAMETERS_EMOJI	Emoji
+Parameters.strings::PARAMETERS_DEPTH_CAST_SHADOW	Bačene sjene
+Parameters.strings::PARAMETERS_DEPTH_GROUT_WIDTH	Širina fuga
+Parameters.strings::PARAMETERS_DEPTH_RING_COUNT	Broj prstenova
+Parameters.strings::PARAMETERS_DEPTH_WATER_BEND	Lom vode
+Parameters.strings::PARAMETERS_PHASE_R	Crvena faza
+Parameters.strings::PARAMETERS_DEPTH_ROTATION	Rotacija
+Parameters.strings::PARAMETERS_DEPTH_PRISM_SCALE	Mjerilo prizme
+Parameters.strings::PARAMETERS_TEXTURE_SPIN	Rotacija teksture
+Parameters.strings::PARAMETERS_DEPTH_EDGE_FOCUS	Fokus na rubove
+Parameters.strings::PARAMETERS_WOBBLE	Ljuljanje
+Parameters.strings::PARAMETERS_LINES	Linije
+Parameters.strings::PARAMETERS_COMPLEXITY	Složenost
+Parameters.strings::PARAMETERS_DEPTH_TRAIL_LENGTH	Duljina traga
+Parameters.strings::PARAMETERS_DEPTH_HAMMER_SCALE	Mjerilo kovanja
+Parameters.strings::PARAMETERS_LIGHT_STRENGTH	Jačina svjetla
+Parameters.strings::PARAMETERS_FOLD_OFFSET	Pomak nabora
+Parameters.strings::PARAMETERS_GROUP_LIGHTING	Osvjetljenje
+Parameters.strings::PARAMETERS_DEPTH_TEMPERATURE	Temperatura
+Parameters.strings::PARAMETERS_ECHO	Jeka
+Parameters.strings::PARAMETERS_INK_BRIGHT	Svjetlina tinte
+Parameters.strings::PARAMETERS_DEPTH_CONTOUR_DENSITY	Gustoća izohipsi
+Parameters.strings::PARAMETERS_GROUP_LIGHT_1	Svjetlo 1
+Parameters.strings::PARAMETERS_LIGHTNESS	Luminancija
+Parameters.strings::PARAMETERS_DEPTH_PANE_SCALE	Mjerilo stakalaca
+Parameters.strings::PARAMETERS_TORUS_RADIUS	Polumjer torusa
+Parameters.strings::PARAMETERS_DEPTH_IRIDESCENCE	Irizacija
+Parameters.strings::PARAMETERS_DEPTH_PAINT_MIX	Miješanje boje
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_REFRACTION	Dubinski lom
+Parameters.strings::PARAMETERS_DARKNESS	Tama
+Parameters.strings::PARAMETERS_DEPTH_GRID_PITCH	Razmak mreže
+Parameters.strings::PARAMETERS_RATE	Tempo
+Parameters.strings::PARAMETERS_BEND	Savijanje
+Parameters.strings::PARAMETERS_COLOR_TRAVEL	Kretanje boje
+Parameters.strings::PARAMETERS_DEPTH_LINGER	Zadržavanje
+Parameters.strings::PARAMETERS_FOLD	Nabor
+Parameters.strings::PARAMETERS_DEPTH_FLICKER	Treperenje
+Parameters.strings::PARAMETERS_DEPTH_NEBULA_BRIGHTNESS	Svjetlina maglice
+Parameters.strings::PARAMETERS_GROUP_LIQUID	Tekućina
+Parameters.strings::PARAMETERS_GROUP_TEXTURE	Tekstura
+Parameters.strings::PARAMETERS_SMOKE_SCALE	Mjerilo dima
+Parameters.strings::PARAMETERS_TINT	Toniranje
+Parameters.strings::PARAMETERS_FILL_COLOR	Boja ispune
+Parameters.strings::PARAMETERS_EVOLVE	Razvoj
+Parameters.strings::PARAMETERS_COLOR_SPEED	Brzina boje
+Parameters.strings::PARAMETERS_L1_INTENSITY	Intenzitet L1
+Parameters.strings::PARAMETERS_COLOR_SHIFT	Pomak boje
+Parameters.strings::PARAMETERS_DEPTH_SCANLINE_COUNT	Broj linija
+Parameters.strings::PARAMETERS_DEPTH_JAGGEDNESS	Nazubljenost
+Parameters.strings::PARAMETERS_DEPTH_STREAK_LENGTH	Duljina pruga
+Parameters.strings::PARAMETERS_FILL_AMOUNT	Količina ispune
+Parameters.strings::PARAMETERS_ROTATION	Rotacija
+Parameters.strings::PARAMETERS_ZOOM	Zumiranje
+Parameters.strings::PARAMETERS_BACK_Z	Stražnja stijenka Z
+Parameters.strings::PARAMETERS_DROP	Pad
+Parameters.strings::PARAMETERS_DARK_MODE	Tamni način
+Parameters.strings::PARAMETERS_DEPTH_HUE_SWING	Njihanje nijanse
+Parameters.strings::PARAMETERS_DEPTH_STAR_SIZE	Veličina zvijezda
+Parameters.strings::PARAMETERS_DEPTH_TUBE_GAUGE	Debljina cijevi
+Parameters.strings::PARAMETERS_DEPTH_COLOR_BOOST	Pojačanje boja
+Parameters.strings::PARAMETERS_POS_X	Položaj X
+Parameters.strings::PARAMETERS_BLOB_SIZE	Veličina mrlja
+Parameters.strings::PARAMETERS_DEPTH_BAND_FILL	Ispuna pojaseva
+Parameters.strings::PARAMETERS_DEPTH_DRIP_ANGLE	Kut kapanja
+Parameters.strings::PARAMETERS_BLOB_COUNT	Broj mrlja
+Parameters.strings::PARAMETERS_DEPTH_LINK_PULSE	Puls veza
+Parameters.strings::PARAMETERS_TRANSLUCENCY	Prozirnost
+Parameters.strings::PARAMETERS_FREQUENCY	Frekvencija
+Parameters.strings::PARAMETERS_MORPH	Promjena oblika
+Parameters.strings::PARAMETERS_GROUP_FRACTAL	Fraktal
+Parameters.strings::PARAMETERS_SHINE	Sjaj
+Parameters.strings::PARAMETERS_DEPTH_HEAD_FLARE	Bljesak glave
+Parameters.strings::PARAMETERS_AMOEBAS	Amebe
+Parameters.strings::PARAMETERS_DEPTH_MELT_THRESHOLD	Točka taljenja
+Parameters.strings::PARAMETERS_DEPTH_FUEL	Gorivo
+Parameters.strings::PARAMETERS_VERTICAL	Okomito
+Parameters.strings::PARAMETERS_DEPTH_FACET_SCALE	Mjerilo faseta
+Parameters.strings::PARAMETERS_SATURATION	Zasićenost
+Parameters.strings::PARAMETERS_DEPTH_DEPTH_RANGE	Raspon dubine
+Parameters.strings::PARAMETERS_GROUP_FILL	Ispuna
+Parameters.strings::PARAMETERS_DEPTH_COLUMN_CHAOS	Kaos stupaca
+Parameters.strings::PARAMETERS_FORCE	Sila
+Parameters.strings::PARAMETERS_CELL_SIZE	Veličina ćelija
+Parameters.strings::PARAMETERS_DEPTH_WATER_SCALE	Mjerilo valova
+Parameters.strings::PARAMETERS_GROUP_FLARE	Bljesak
+Parameters.strings::PARAMETERS_MOVE	Pomak
+Parameters.strings::PARAMETERS_DEPTH_GAS_COLOR	Boja plina
+Parameters.strings::PARAMETERS_DEPTH_DRIP_LENGTH	Duljina kapanja
+Parameters.strings::PARAMETERS_GROUP_ROTATION	Rotacija
+Parameters.strings::PARAMETERS_DEPTH_BLOCK_SIZE	Veličina blokova
+Parameters.strings::PARAMETERS_GROUP_RIPPLE	Valovi
+Parameters.strings::PARAMETERS_DEPTH_CROSS_WAVES	Ukršteni valovi
+Parameters.strings::PARAMETERS_DEPTH_POINT_DENSITY	Gustoća točaka
+Parameters.strings::PARAMETERS_DEPTH_STREAM_COUNT	Broj struja
+Parameters.strings::PARAMETERS_GROUP_GEOMETRY	Geometrija
+Parameters.strings::PARAMETERS_BREATHE_SPEED	Brzina disanja
+Parameters.strings::PARAMETERS_DEPTH_ORBIT_ANGLE	Kut orbite
+Parameters.strings::PARAMETERS_DEPTH_STAR_COUNT	Broj zvijezda
+Parameters.strings::PARAMETERS_GROUP_CONTROLS	Kontrole
+Parameters.strings::PARAMETERS_GROUP_SIGNAL	Signal
+Parameters.strings::PARAMETERS_DEPTH_FIREFLY_HUE	Nijansa krijesnica
+Parameters.strings::PARAMETERS_ANIM_SPEED	Brzina animacije
+Parameters.strings::PARAMETERS_DEPTH_OUTLINE_GLOW	Sjaj obrisa
+Parameters.strings::PARAMETERS_DEPTH_TINT_HUE	Nijansa tonera
+Parameters.strings::PARAMETERS_GROUP_VIEW	Prikaz
+Parameters.strings::PARAMETERS_DEPTH_TURBULENCE	Turbulencija
+Parameters.strings::PARAMETERS_DRIFT	Pomicanje
+Parameters.strings::PARAMETERS_PHASE_G	Zelena faza
+Parameters.strings::PARAMETERS_WANDER	Lutanje
+Parameters.strings::PARAMETERS_STRANDS	Niti
+Parameters.strings::PARAMETERS_DEPTH_EDGE_GLOW	Sjaj rubova
+Parameters.strings::PARAMETERS_WARP	Izobličenje
+Parameters.strings::PARAMETERS_OUTPUT_BRIGHT	Izlazna svjetlina
+Parameters.strings::PARAMETERS_OPACITY	Neprozirnost
+Parameters.strings::PARAMETERS_RIPPLE	Valovi
+Parameters.strings::PARAMETERS_AMBIENT	Ambijentalno svjetlo
+Parameters.strings::PARAMETERS_GROUP_LAYOUT	Raspored
+Parameters.strings::PARAMETERS_DOT_RADIUS	Polumjer točke
+Parameters.strings::PARAMETERS_SPACING	Razmak
+Parameters.strings::PARAMETERS_PIXEL_COUNT	Broj piksela
+Parameters.strings::PARAMETERS_DEPTH_COUNTER_SPEED	Suprotna brzina
+Parameters.strings::PARAMETERS_GROUP_OUTPUT	Izlaz
+Parameters.strings::PARAMETERS_GROUP_PLASMA	Plazma
+Parameters.strings::PARAMETERS_DEPTH_BOLT_HUE	Nijansa munje
+Parameters.strings::PARAMETERS_DEPTH_GLASS_FOG	Zamagljeno staklo
+Parameters.strings::PARAMETERS_DEPTH_VIBRANCE	Živost
+Parameters.strings::PARAMETERS_OCTAVES	Oktave
+Parameters.strings::PARAMETERS_CONTRAST	Kontrast
+Parameters.strings::PARAMETERS_DENSITY	Gustoća
+Parameters.strings::PARAMETERS_DEPTH_STAR_DENSITY	Gustoća zvijezda
+Parameters.strings::PARAMETERS_DEPTH_PAINT_PICKUP	Preuzimanje boje
+Parameters.strings::PARAMETERS_DEPTH_COMET_TAIL	Rep kometa
+Parameters.strings::PARAMETERS_VARIATION	Varijacija
+Parameters.strings::PARAMETERS_SCROLL	Pomicanje
+Parameters.strings::PARAMETERS_DEPTH_PATH_SHARE	Putanje
+Parameters.strings::PARAMETERS_DEPTH_VEIN_WIDTH	Širina žila
+Parameters.strings::PARAMETERS_DEPTH_POLISH	Poliranost
+Parameters.strings::PARAMETERS_GROUP_RINGS	Prstenovi
+Parameters.strings::PARAMETERS_TIME_SPEED	Brzina vremena
+Parameters.strings::PARAMETERS_DEPTH_RIBBON_WIDTH	Širina vrpce
+Parameters.strings::PARAMETERS_GROUP_WARP	Izobličenje
+Parameters.strings::PARAMETERS_DEPTH_HUE_B	Nijansa B
+Parameters.strings::PARAMETERS_BAND_PUSH	Pomak traka
+Parameters.strings::PARAMETERS_BORDER_OPACITY	Neprozirnost ruba
+Parameters.strings::PARAMETERS_DEPTH_INDEX_LINES	Glavne izohipse
+Play.strings::PLAY_SAVE_OVERWRITE_OR_SAVE_NEW_COPY	Želiš li prebrisati postojeće ili spremiti novu kopiju?
+Play.strings::PLAY_TRANSITION_DISSOLVE_DETAIL	Pretopi jednu scenu u sljedeću
+Play.strings::PLAY_VIDEO_SECTION_TITLE	Video
+Play.strings::LIVE_VIDEO_INPUT_NO_CAMERAS_FOUND	Nema pronađenih kamera. Poveži kameru i dodirni Osvježi.
+Play.strings::PLAY_ALL	Sve
+Play.strings::TV_AIRPLAY_PICKER_HELP	Odaberite projektor, televizor ili Apple TV — povezivanje je automatsko. Nema ga? Upotrijebite Zrcaljenje zaslona u Kontrolnom centru.
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_TITLE	Otvorite Kontrolni centar
+Play.strings::TV_UPLOAD_MISSING_FILE	Datoteka snimke nedostaje.
+Play.strings::PLAY_LIQUID_DRAW_INJECT_STRENGTH	Jačina unosa
+Play.strings::PLAY_IMPORT_ICLOUD_HELP	Po potrebi se preuzima s iClouda. Ostavite ovaj zaslon otvoren ili dodirnite Odustani.
+Play.strings::TV_CAST_PROFILE_SMOOTH_DETAIL	Niža brzina prijenosa i više slobodnog kapaciteta za stabilniju reprodukciju.
+Play.strings::PLAY_MASK_INFO_FILL_CAPTION	Pozadinski vizual maskiran oblicima: jedan neprekinuti vizual preko svih oblika.
+Play.strings::SKETCH_ONION_SKIN_OPACITY	Neprozirnost susjednih kadrova
+Play.strings::PARAM_LFO_NUMBER_FORMAT	LFO %1$d
+Play.strings::TV_MANUAL_CONNECTION_SEND	Poveži
+Play.strings::SKETCH_ERASER	Gumica
+Play.strings::TV_UPLOAD_CONNECTION_FAILED	Nije moguće pristupiti televizoru. Provjerite jesu li oba uređaja na istoj Wi-Fi mreži i je li TV aplikacija otvorena.
+Play.strings::SKETCH_ALIGN_HELP_BODY	Povlači kutove fotografije dok se bijeli okvir 16:9 ne poklopi s projekcijom. Zumiraj s dva prsta i pomiči sliku za preciznije poravnanje.
+Play.strings::TV_WIRELESS_CAST_TITLE	Bežična veza
+Play.strings::TV_LAZY_LINK_TITLE	Poveži putem Lazy Lighting Link
+Play.strings::PARAM_MIDI_STATUS_LISTENING	MIDI — čeka signal…
+Play.strings::TV_PAIR_REJECTED_FORMAT	Televizor je odbio provjeru autentičnosti (%1$d).
+Play.strings::PLAY_TIMELINE_FRAMES_FORMAT	%1$d k
+Play.strings::PLAY_DRAW_EFFECTS	Efekti crtanja
+Play.strings::PLAY_INPUT_CROP_ORDER_DESCRIPTION	Odredi koji se efekti primjenjuju prije, a koji nakon obrezivanja ulaza.
+Play.strings::SKETCH_DRAW_IN	Crtaj u
+Play.strings::PLAY_LIQUID_DRAW_DRAW_HUE	Nijansa crteža
+Play.strings::FX_NAME_ZOOM	Zumiranje
+Play.strings::PLAY_MASK_OVERLAP_EVEN_ODD	Parno-neparno
+Play.strings::PLAY_SHADERS	Shaderi
+Play.strings::PLAY_SAVE_UPDATED_DATE_FORMAT	Ažurirano: %@
+Play.strings::PLAY_BANK_HEADING	BANKA
+Play.strings::TV_MANUAL_CONNECTION_DEVICE	TV
+Play.strings::Add your first effect	Dodaj prvi efekt
+Play.strings::SHADER_PARAM_SPEED	Brzina
+Play.strings::PARAM_MIDI_ALL_CHANNELS	Prima na svim MIDI kanalima
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_SUBTITLE	Odaberite uređaj s popisa
+Play.strings::TV_NO_PROJECTORS_FOUND	Projektori nisu pronađeni
+Play.strings::PARAM_INFO_SET_BPM	Postavi BPM
+Play.strings::PLAY_SAVE_CANCEL	Odustani
+Play.strings::PLAY_FX_PRE_CROP	Prije obrezivanja
+Play.strings::Effects stack on top of your visual.
+Try Kaleidoscope or Tile.	Efekti se slažu preko vizuala.\nProbaj Kaleidoskop ili Pločice.
+Play.strings::TV_LOCAL_NETWORK_DENIED_DETAIL	U Postavkama dopustite aplikaciji Lazy Lighting pristup lokalnoj mreži kako bi pronašla vaš televizor.
+Play.strings::PLAY_FULL_SCREEN	Cijeli zaslon
+Play.strings::PLAY_PRESETS_RESTORE_ALL_CONFIRM	Vrati
+Play.strings::PLAY_RECORD_DURATION	Trajanje
+Play.strings::PLAY_PROJECTOR_LATER_HINT	Ako projektor želite postaviti kasnije, to možete učiniti ovdje.
+Play.strings::PLAY_RECORD_TITLE	Snimi
+Play.strings::TV_MANUAL_CONNECTION_CANCEL	Odustani
+Play.strings::PLAY_DRAW	Crtaj
+Play.strings::PLAY_PREVIEW_EMPTY	Dodaj vizual za početak
+Play.strings::PLAY_VISIBILITY	Vidljivost
+Play.strings::TV_LAZY_LINK_STEP_DOWNLOAD	Preuzmite aplikaciju Lazy Lighting Link na projektor s Android TV-om ili Google TV-om.
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_BODY	Vraća postavke, obrezivanje i efekte vizuala na zadane vrijednosti.
+Play.strings::PLAY_SHOW_PROJECT_NAME_HELP	Prikazuje naziv projekta pokraj ikone postavki u gornjoj traci.
+Play.strings::PARAM_MIDI_ASSIGN_TITLE	Dodijeli MIDI
+Play.strings::PARAM_MIDI_ASSIGN_MESSAGE	Pomakni fizičku kontrolu za dodjelu ili unesi njezin CC broj.
+Play.strings::TV_CAST_WIFI_HINT	Provjerite jesu li Lazy Lighting Link i vaš uređaj na istoj Wi-Fi mreži.
+Play.strings::PARAM_AUDIO_VOLUME	Glasnoća
+Play.strings::PLAY_SAVE_SAVE_NEW	Spremi novo
+Play.strings::TV_PLAYBACK_CONNECTED_TITLE	Povezano s televizorom
+Play.strings::PLAY_LIQUID_DRAW_BACKLIGHT	Pozadinsko svjetlo
+Play.strings::SKETCH_REGION_OUTSIDE	Izvan oblika
+Play.strings::SHADER_PARAM_DIAGONAL	Dijagonalno
+Play.strings::PLAY_VIDEO	Video
+Play.strings::SKETCH_SOURCE_DECODE_FAILED	Spremljenu izvornu sliku nije moguće pročitati.
+Play.strings::PARAM_MIDI_LEARN	Nauči
+Play.strings::PLAY_SCENE_VISUAL_COUNT_FORMAT	Vizuali: %d
+Play.strings::SHADER_PARAM_OVERSCAN	Preljev prikaza
+Play.strings::PARAM_CC_NUMBER_FORMAT	CC %1$d
+Play.strings::PLAY_OUTPUT_SECTION_TITLE	Izlaz
+Play.strings::SHADER_PARAM_ENABLED	Omogućeno
+Play.strings::PARAM_MIDI_MORE_INFO	Više informacija
+Play.strings::SKETCH_SOURCE_ENCODE_FAILED	Izvornu sliku nije moguće pretvoriti u podatke.
+Play.strings::PLAY_TIMELINE_ADD_PARAMETER	Dodaj parametar
+Play.strings::TV_PLAYBACK_SEARCHING_DETAIL	Otvorite „Playback” u aplikaciji Lazy Lighting Link i provjerite jesu li oba uređaja na istoj Wi-Fi mreži.
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE	Prikaži obris oblika pri obrezivanju
+Play.strings::PLAY_VIDEO_APPLY_ALL	Primijeni na sve videozapise
+Play.strings::TV_SCANNER_MANUAL_ENTRY	Unesi IP adresu
+Play.strings::TV_AIRPLAY_STEP_PROJECTOR_TITLE	Odaberite projektor
+Play.strings::PLAY_RECORD_START	Pokreni
+Play.strings::PLAY_BALL_DROP_CIRCLE	Krug
+Play.strings::PLAY_SAVE_OVERWRITE	Prepiši
+Play.strings::TV_PLAYBACK_AVAILABLE	Spremno za reprodukciju
+Play.strings::PLAY_PERFORMANCE_OUTPUT_SECTION_SUBTITLE	Niže vrijednosti smanjuju opterećenje iscrtavanja i mogu spriječiti pad FPS-a.
+Play.strings::PARAM_INFO_VALUE_BODY	Klizač postavlja osnovnu vrijednost parametra. Kad dodijeliš izvor modulacije, on automatski upravlja parametrom, a klizač raspona određuje početnu i završnu vrijednost. Povuci jednu ručicu preko druge za obratnu reakciju. Uži raspon daje suptilan pokret, a širi izraženiji.
+Play.strings::SHADER_PARAM_CENTER_X	Središte X
+Play.strings::SKETCH_BRUSH_SPRAY_ACCESSIBILITY	Kist sprej
+Play.strings::SKETCH_STROKE_SMOOTHING	Zaglađivanje poteza
+Play.strings::PLAY_DRAG_TO_DRAW	Povuci za crtanje
+Play.strings::PLAY_LIQUID_DRAW_EDGE_WIDTH	Širina ruba
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED_BODY	Poveži projektor ili vanjski zaslon za statistiku izlaza uživo.
+Play.strings::PLAY_MASK_NO_SHAPES	Dodaj oblik mapiranja da počneš koristiti Masku ili Izrez.
+Play.strings::PLAY_FIRST_EFFECT_TITLE	Dodaj prvi efekt
+Play.strings::PLAY_SAVE_OK	U redu
+Play.strings::SKETCH_BRUSH_SPRAY	Sprej
+Play.strings::PARAM_PREVIEW_RESIZE	Promijeni veličinu pregleda
+Play.strings::PLAY_LIQUID_DRAW_SIZE	Veličina
+Play.strings::PLAY_OUTPUT_UNAVAILABLE_TITLE	Nije dostupno
+Play.strings::PLAY_EDIT_MAPPING	Uredi mapiranje
+Play.strings::TV_MANUAL_ENTRY	Ručno
+Play.strings::PLAY_LOAD	Učitaj
+Play.strings::LIVE_VIDEO_INPUT_EFFECTS	Efekti
+Play.strings::TV_STOP_WIRELESS_CAST	Zaustavi bežični prijenos
+Play.strings::SKETCH_UPDATED_JUST_NOW	Upravo sad
+Play.strings::PLAY_MASK_INFO_OVERLAP_MODE_BODY	Na preklapanjima maskiranih oblika Parno-neparno uklanja preklop, a Spoji ga zadržava ispunjenim.
+Play.strings::SHADER_PARAM_AMOUNT	Količina
+Play.strings::PLAY_VISUAL_UNASSIGNED	Nije povezan s oblikom
+Play.strings::FX_NAME_FISHEYE	Riblje oko
+Play.strings::TV_COULD_NOT_CONNECT	Povezivanje nije uspjelo
+Play.strings::PLAY_HIDE	Sakrij
+Play.strings::TV_CONNECT_MANUALLY	Poveži ručno
+Play.strings::TV_PLAYBACK_PICKER_TITLE	Pošalji na televizor
+Play.strings::PLAY_VIDEO_PAUSE	Pauziraj
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_STRENGTH	Jačina traga
+Play.strings::PLAY_LIQUID_DRAW_VISCOSITY	Viskoznost
+Play.strings::PLAY_RESET_VISUAL	Vrati vizual na zadano
+Play.strings::TV_MANUAL_IP_MESSAGE	Unesite IP adresu televizora prikazanu pod Ručno povezivanje.
+Play.strings::PLAY_UNHIDE_VISUAL	Prikaži vizual
+Play.strings::TV_AIRPLAY_BODY	Otvorite Kontrolni centar, dodirnite Zrcaljenje zaslona i odaberite Apple TV ili AirPlay zaslon. Lazy Lighting automatski prepoznaje zaslon i šalje projekciju na njega.
+Play.strings::SKETCH_FRAME_SAVED_MESSAGE	Trenutačni kadar spremljen je u Foto.
+Play.strings::PLAY_PRESET_DELETE	Izbriši predložak
+Play.strings::PLAY_SAVE_SAVED_MAPPINGS	Spremljena mapiranja
+Play.strings::PLAY_FIRST_VISUAL_TITLE	Dodaj prvi vizual\n
+Play.strings::PLAY_OUTPUT_FPS_UNAVAILABLE_MESSAGE	Ovaj projektor ne podržava %@. Otkrivena frekvencija osvježavanja: %@.
+Play.strings::FX_NAME_CRT	CRT
+Play.strings::TV_TRY_AGAIN	Pokušaj ponovno
+Play.strings::PLAY_SCENE_TRANSITION	Prijelaz
+Play.strings::PLAY_VISUAL_COVERED	Prekriven drugim vizualom
+Play.strings::PLAY_PERFORMANCE_MODE	Performanse
+Play.strings::PLAY_TAP_TO_ADD_YOUR_FIRST_VISUAL	Dodirni za dodavanje prvog vizuala
+Play.strings::TV_AIRPLAY_LAG_WARNING	AirPlay može uzrokovati kašnjenje i lošiju kvalitetu. Koristi HDMI kad je moguće.
+Play.strings::PLAY_SCENE_COLOR	Boja scene
+Play.strings::SKETCH_SHOW_WARPED_VIEW	Prikaži izobličeni prikaz
+Play.strings::FX_NAME_KALEIDOSCOPE	Kaleidoskop
+Play.strings::PLAY_SETTINGS_TITLE	Postavke reprodukcije
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST_SUBTITLE	Skriva samo popis vizuala pri pomicanju kroz Prilagodi ili Efekte.
+Play.strings::PLAY_TIMELINE_SPLIT_CLIP_ERROR	Pomakni pokazivač reprodukcije dalje od ruba isječka.
+Play.strings::SKETCH_CLOSE_TITLE	Zatvoriti ovu skicu?
+Play.strings::PARAM_MIDI_CC_LABEL	CC
+Play.strings::PLAY_SAVE_SAVE	Spremi
+Play.strings::PLAY_EXPORT_RENDERING_FORMAT	Renderiranje %1$@ %2$d%%
+Play.strings::PLAY_SEND_BACKWARD	Pomakni unatrag
+Play.strings::SKETCH_CAPTURE_DESCRIPTION	Projektor će zasvijetliti bijelo, otvorit ćemo kameru, a zatim možeš poravnati kutove fotografije prije crtanja kadar po kadar.
+Play.strings::SKETCH_DEVICE_PHOTO	Fotografija na uređaju
+Play.strings::FX_NAME_VINTAGE	Retro
+Play.strings::PLAY_OUTPUT_FPS	FPS
+Play.strings::PLAY_TIMELINE_IMPORT_AUDIO	Uvezi zvučnu datoteku
+Play.strings::PLAY_LIQUID_DRAW_GLOW_STRENGTH	Jačina sjaja
+Play.strings::PARAM_MIDI_STATUS_CC_FORMAT	MIDI — CC %d
+Play.strings::PARAM_MIDI_STATUS_UNASSIGNED	MIDI — nije dodijeljeno
+Play.strings::PLAY_SCENE_TITLE_FORMAT	Scena %d
+Play.strings::PLAY_EXPORT_PHOTOS_SETTINGS_MESSAGE	Dopustite pristup Fotografijama u Postavkama za spremanje izvezenog videozapisa.
+Play.strings::TV_HAVING_ISSUES	Ne možete pronaći projektor?
+Play.strings::PLAY_EXPORT_SEND_TO_TV	Pošalji na televizor
+Play.strings::PARAM_INFO_FACE_TITLE	Praćenje lica
+Play.strings::PLAY_SCENES_INFO_BODY	Scena je potpuna snimka tvojih vizuala: svaka dodjela, efekt i postavka. Napravi scenu za svaki trenutak nastupa (uvod, vrhunac, ambijent…) i mijenjaj ih jednim dodirom tijekom nastupa; mapiranje ostaje na mjestu. Promjene se uvijek spremaju u aktivnu scenu.
+Play.strings::PARAM_MIDI_MANUAL_MESSAGE	Unesi CC broj fizičke kontrole koju želiš dodijeliti.
+Play.strings::PLAY_LIQUID_DRAW_AFTERGLOW_FADE	Blijeđenje traga
+Play.strings::PLAY_EXPORT_NEEDS_SCENE	Dodajte barem jednu scenu prije izvoza.
+Play.strings::PLAY_TIMELINE_SPLIT_ERROR_TITLE	Ovdje nije moguće podijeliti
+Play.strings::PLAY_SCENES_TIMELINE_MODE_SUB	Poredaj scene uz glazbu
+Play.strings::TV_RECOMMENDED_BADGE	PREPORUČENO
+Play.strings::SKETCH_PHOTO_ALIGNMENT_PADDING	Poravnaj projicirano područje s unutarnjim pravokutnikom. Okolni rub bit će sačuvan.
+Play.strings::SKETCH_BRUSH_SIZE	Veličina kista
+Play.strings::TV_LOCAL_NETWORK_DENIED_TITLE	Pristup lokalnoj mreži je isključen
+Play.strings::PLAY_TRANSITION_DISSOLVE	Pretapanje
+Play.strings::PLAY_LIQUID_DRAW_GAMMA	Gama
+Play.strings::PLAY_INVERSE_MASK	Obrnuta maska
+Play.strings::TV_PROJECTORS_SECTION	Dostupni projektori
+Play.strings::PLAY_TIMELINE_MUSIC	Glazba
+Play.strings::TV_MANUAL_SCAN_QR	Skeniraj QR kod
+Play.strings::LIVE_VIDEO_INPUT_SELECT_CAMERA	Odaberi kameru
+Play.strings::PLAY_CUTOUT	Izrez
+Play.strings::PLAY_HIDE_ON_PAUSE	Sakrij pri pauzi
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS	Utišaj uvezene videozapise
+Play.strings::PLAY_ABOUT_MASKS	O maskama
+Play.strings::PLAY_FADE	Blijeđenje
+Play.strings::PLAY_RECORD_CHOOSE_DURATION_THEN_START_RECORDING	Odaberi trajanje pa pokreni snimanje
+Play.strings::PLAY_RESET_VISUAL_CONFIRM_TITLE	Vratiti vizual na zadano?
+Play.strings::TV_VIEW_CONNECTION_GUIDE	Otvori vodič za povezivanje
+Play.strings::PLAY_LIQUID_DRAW_EDGE_HUE	Nijansa ruba
+Play.strings::TV_PAIR_INVALID_RESPONSE	Televizor je vratio neispravan odgovor za provjeru autentičnosti.
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE_SUBTITLE	Gornja traka i popis vizuala ostaju vidljivi pri pomicanju.
+Play.strings::PLAY_NONE	Očisti
+Play.strings::TV_MANUAL_CONNECTION_PLACEHOLDER	192.168.1.8
+Play.strings::TV_PLAYBACK_SEND_FAILED	Slanje nije uspjelo
+Play.strings::PLAY_MOVE_VISUAL_FORWARD	Pomakni naprijed
+Play.strings::TV_CAST_REJECTED	Televizor je odbio vezu. Pokušajte ponovno.
+Play.strings::PLAY_CROP_UNIFORM	Ujednačeno
+Play.strings::TV_PLAYBACK_CONNECTED_MESSAGE	Sada možete zatvoriti aplikaciju. Vizual će se nastaviti reproducirati na televizoru.
+Play.strings::PARAM_MIDI_MANUAL_ENTRY	Ručni unos
+Play.strings::PLAY_TUT_TAP_SHAPES	Dodirni oblike za primjenu vizuala
+Play.strings::PARAM_INFO_FACE_BODY	Upravljaj parametrom pokretima glave pred kamerom: X i Y prate položaj lica, a Rotacija njegov nagib. Najprije uključi praćenje u izborniku Reakcija na zvuk.
+Play.strings::PLAY_IMPORT_IMAGE	Uvezi sliku
+Play.strings::TV_CAST_BUFFER_SECTION	Međuspremnik prijenosa
+Play.strings::PLAY_DELETE	Izbriši
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_TITLE	Fotografiju nije moguće učitati
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_MESSAGE	Dopustite pristup Fotografijama za spremanje izvezenog videozapisa.
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL_SUBTITLE	Skriva gornju traku i popis vizuala pri pomicanju kroz Prilagodi.
+Play.strings::PLAY_LIQUID_DRAW_SPEC_POWER	Oštrina odsjaja
+Play.strings::PLAY_TIMELINE_DURATION_VISUALS_FORMAT	%1$@ - Vizuali: %2$d
+Play.strings::PLAY_EFFECT_PARAMETER_FORMAT	%1$@ · %2$@
+Play.strings::PLAY_GENERAL_SETTINGS	Opće postavke
+Play.strings::TV_PLAYBACK_SENDING	Slanje na %@…
+Play.strings::PLAY_REMOTE_VIDEO	Udaljeni video
+Play.strings::PLAY_FPS_INTEGER_FORMAT	%1$d fps
+Play.strings::PARAM_INFO_MIDI_BODY	Upravljaj ovim parametrom fizičkim kotačićem ili klizačem. Otvori MIDI i odaberi „Nauči” pa pomakni kontrolu ili ručno unesi njezin CC broj. Dodjele parametara primaju taj CC broj na svim MIDI kanalima. Kontrolere poveži u izborniku Reakcija na zvuk.
+Play.strings::PLAY_BALL_DROP_IMAGE_ERROR_MESSAGE	Fotografiju nije moguće učitati. Vraćen je oblik Krug.
+Play.strings::PLAY_IMPORT_VIDEO	Uvezi video
+Play.strings::PLAY_FULLSCREEN	Cijeli zaslon
+Play.strings::PARAM_INFO_AUDIO_BODY	Neka vizual reagira na glazbu preko mikrofona. Basovi, Srednji i Visoki tonovi prate zasebne frekvencijske pojaseve: basovi pulsiraju uz bas-bubanj, a visoki tonovi uz činele. Glasnoća prati ukupnu razinu. Dodirni izvor za dodjelu pa rasponom podesi jačinu reakcije. Savjet: basovi na veličini ili svjetlini daju puls u ritmu.
+Play.strings::TV_UPLOAD_UNAVAILABLE	Odabrani televizor više nije dostupan.
+Play.strings::PLAY_SEND_TO_BACK	Pošalji na dno
+Play.strings::PLAY_VIDEO_PLAY	Reproduciraj
+Play.strings::PARAM_MIDI_ASSIGN	Dodijeli
+Play.strings::PLAY_SOLID_COLOR_MASK	Maska pune boje
+Play.strings::PLAY_EXPORT_PHOTOS_ACCESS_TITLE	Potreban je pristup Fotografijama
+Play.strings::PLAY_SCENE_SHAPE_COUNT_FORMAT	Oblici: %d
+Play.strings::TV_SWITCH_TO_LIVE_CAST	Prijeđi na prijenos uživo
+Play.strings::SHADER_PARAM_SLICES	Isječci
+Play.strings::PARAM_BODY_NUMBER_FORMAT	Tijelo %1$d
+Play.strings::PLAY_LIQUID_DRAW_TURBULENCE	Turbulencija
+Play.strings::PLAY_TAP_TO_ADD_FX	Dodirni za dodavanje efekta
+Play.strings::TV_CAST_BUSY	Drugi uređaj već prenosi na ovaj televizor. Zaustavite taj prijenos pa pokušajte ponovno.
+Play.strings::SKETCH_REGION_INSIDE	Unutar oblika
+Play.strings::TV_UPLOAD_PREPARATION_FAILED	Nije moguće pripremiti prijenos.
+Play.strings::PLAY_MASK_EDUCATION_BODY	Maska prikazuje vizual samo unutar odabranih oblika. Izrez uklanja odabrane oblike iz vizuala.
+Play.strings::SKETCH_FRAME_NUMBER_FORMAT	Kadar %1$d
+Play.strings::PARAM_INFO_VALUE_TITLE	Vrijednost i raspon
+Play.strings::PLAY_RECORD_CLOSE	Zatvori
+Play.strings::SKETCH_FRAME_SAVE_FAILED	Trenutačni kadar nije moguće spremiti.
+Play.strings::PLAY_LIQUID_DRAW_CYCLE_SPEED	Brzina ciklusa
+Play.strings::PLAY_LEARN_MORE	Saznaj više
+Play.strings::PLAY_SAVE_UPDATED_DATE	Ažurirano 
+Play.strings::PARAM_INFO_HAND_TITLE	Praćenje ruke
+Play.strings::PLAY_BALL_DROP_GRAVITY	Gravitacija
+Play.strings::PLAY_REORDER_INPUT	Promijeni redoslijed ulaza
+Play.strings::PLAY_SAVE_NAME_ALREADY_EXISTS	Već postoji
+Play.strings::PLAY_SAVE_SAVED	Spremljeno
+Play.strings::PLAY_EXPORT_ADDING_AUDIO	Dodavanje zvuka…
+Play.strings::PLAY_VISUAL_HIDDEN	Vizual skriven
+Play.strings::SHADER_PARAM_CENTER_Y	Središte Y
+Play.strings::VISUAL_LOAD_FAILED_TITLE	Vizual nije moguće učitati
+Play.strings::PLAY_EDIT_CROP	Uredi obrezivanje
+Play.strings::PLAY_VISUALS_SEE_ALL	Prikaži sve
+Play.strings::PLAY_FX_CROP_INFO_TITLE	Efekti i obrezivanje
+Play.strings::PARAM_NOTE_NUMBER_FORMAT	Nota %1$d
+Play.strings::PLAY_BALL_DROP_BOUNCE	Odskok
+Play.strings::PLAY_FIRST_EFFECT_BODY	Efekti se slažu preko vizuala.\nProbaj Kaleidoskop ili Pločice.
+Play.strings::SKETCH_CAPTURE_STEP_POSITION	Drži telefon što bliže objektivu projektora.
+Play.strings::PLAY_PLAYBACK_DIRECTION	Smjer
+Play.strings::PLAY_TRANSITION_NONE_DETAIL	Odmah prijeđi na sljedeću scenu
+Play.strings::TV_CONNECTING	Povezivanje…
+Play.strings::PLAY_SHOW_FPS_SUBTITLE	Prikazuje mali FPS mjerač uživo u zaglavlju Reprodukcije.
+Play.strings::PLAY_NEON	Neon
+Play.strings::SKETCH_CAPTURE_STEP_AIM	Usmjeri projektor prema površini koju želiš precrtati.
+Play.strings::PLAY_ABOUT_EFFECTS	O efektima
+Play.strings::PLAY_SAVE_UPDATED	Ažurirano
+Play.strings::TV_PAIR_PIN_TITLE	Unesi PIN televizora
+Play.strings::SKETCH_FPS_FORMAT	%1$.0f fps
+Play.strings::FX_NAME_ROTATE	Rotacija
+Play.strings::PARAM_INFO_MOD_BODY	LFO-i dižu i spuštaju vrijednost parametra u ponavljajućem valu, bez ulaznog signala. Sinkronizirani LFO-i prate globalni BPM. Ovojnice se podižu i spuštaju jednom pri svakom okidanju. Ima ih po četiri; brzinu i oblik postavi u izborniku Reakcija na zvuk. Jedan LFO može upravljati s više parametara odjednom.
+Play.strings::PLAY_OUTPUT_RESOLUTION	Razlučivost
+Play.strings::TV_AIRPLAY_NOTE	AirPlay ima veće kašnjenje od Lazy Lighting Linka. Za nastupe uživo preporučujemo Lazy Lighting Link.
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_TITLE	Dodirnite Zrcaljenje zaslona
+Play.strings::TV_CAST_PROFILE_BALANCED_DETAIL	Srednji međuspremnik. Dobar zadani izbor za lokalni prijenos.
+Play.strings::PLAY_LIQUID_DRAW_BLOB_STRENGTH	Jačina mrlja
+Play.strings::PLAY_SCROLL_BEHAVIOR_SECTION	Pri pomicanju
+Play.strings::SKETCH_ALIGN_HELP_TITLE	Uskladi okvir.
+Play.strings::PLAY_MASK_INFO_MASK_BODY	Vizual se prikazuje samo na odabranim oblicima.
+Play.strings::PLAY_PLAYBACK_REPEAT	Ponavljaj
+Play.strings::PLAY_SAVE_FAILED	Spremanje nije uspjelo
+Play.strings::PLAY_SCENE_OPEN	Otvori
+Play.strings::PLAY_SHOW_CROP_SHAPE_OUTLINE_SUBTITLE	Prikazuje posljednji odabrani oblik koji nije pravokutnik u „Prilagodba”.
+Play.strings::SKETCH_REGION_INVERSE	Obrnuto
+Play.strings::TV_CAST_PROFILE_LIVE_DETAIL	Mali međuspremnik. Najmanje kašnjenje, ali traži stabilan Wi-Fi.
+Play.strings::PLAY_DELETE_NAME_FORMAT	Izbrisati „%@”?
+Play.strings::SKETCH_REGION_EVERYWHERE	Svugdje
+Play.strings::PLAY_PLAYBACK_ONCE	Jednom
+Play.strings::TV_READ_CONNECTION_GUIDE	Pročitaj vodič za povezivanje
+Play.strings::PARAM_INFO_MOD_TITLE	LFO i omotnica
+Play.strings::Adjust audio to new scene length	Prilagodi zvuk novoj duljini scene
+Play.strings::PLAY_INVERTED_LAYER_ORDER	Obrnut redoslijed slojeva
+Play.strings::SKETCH_NAME_PLACEHOLDER	Naziv skice
+Play.strings::PLAY_CUTOUT_APPLIED	Izrez primijenjen
+Play.strings::TV_MANUAL_PROJECTOR_NAME	Ručno dodan projektor
+Play.strings::PLAY_FX_POST_CROP	Nakon obrezivanja
+Play.strings::TV_LOCAL_NETWORK_OPEN_SETTINGS	Otvori Postavke
+Play.strings::PLAY_MUTE_IMPORTED_VIDEOS_SUBTITLE	Isključuje zvuk videozapisa koje uvoziš u Reprodukciju.
+Play.strings::PLAY_TRANSITION_FADE_DETAIL	Prijelaz kroz crno između scena
+Play.strings::PLAY_VIDEO_RESTART	Pokreni ponovno
+Play.strings::PLAY_PRESETS_RESTORE_ALL_TITLE	Vratiti sve predloške?
+Play.strings::SKETCH_DELETE_MESSAGE	Svi kadrovi bit će izbrisani. To se ne može poništiti.
+Play.strings::PLAY_SHAPE_NEEDS_DEPTH	Još nema dubine. Dodajte je putem Opcija u Mapiranju.
+Play.strings::SKETCH_SMOOTH_STROKES	Zagladi
+Play.strings::PLAY_LOAD_REPLACE_WARNING	Ovo će zamijeniti trenutačno mapiranje.
+Play.strings::TV_SCANNER_CONNECTING	Povezivanje…
+Play.strings::PLAY_SCENES_INFO_TITLE	Scene
+Play.strings::PLAY_SAVE_NO_SAVED_MAPPINGS	Nema spremljenih mapiranja
+Play.strings::SKETCH_RENAME_TITLE	Preimenuj skicu
+Play.strings::PLAY_REPLACE_VISUAL	Zamijeni vizual
+Play.strings::TV_MANUAL_CONNECTION_MESSAGE	Unesite IP adresu prikazanu u odjeljku „Manual Connection” u TV aplikaciji.
+Play.strings::PLAY_OUTPUT_SECTION_SUBTITLE	Upravlja prikazom projektora uživo. Više postavke mogu trošiti više energije.
+Play.strings::TV_CAST_PROFILE_SMOOTH	Zagladi
+Play.strings::PLAY_BALL_DROP_RESET	Vrati izvorno
+Play.strings::PLAY_LIQUID_DRAW_DRAW	Crtaj
+Play.strings::PLAY_PRESET_UPDATE	Ažuriraj predložak
+Play.strings::TV_CONNECT_WITH_CABLE	Poveži kabelom
+Play.strings::PARAM_ENVELOPE_NUMBER_FORMAT	Omot. %1$d
+Play.strings::PARAM_INFO_SET_UP	Postavi praćenje
+Play.strings::PLAY_MASK_OVERLAP_MODES_FORMAT	%1$@ / %2$@
+Play.strings::FX_NAME_SLIDE	Pomak
+Play.strings::PLAY_PLAYBACK_LOOP	Petlja
+Play.strings::PLAY_EDITOR_SECTION_TITLE	Uređivač
+Play.strings::PLAY_LIQUID_DRAW_FADE_MAIN	Glavno blijeđenje
+Play.strings::PLAY_SCROLL_BEHAVIOR_NONE	Ništa
+Play.strings::PLAY_VISUAL_COVERED_ACTION	Skriveno iza drugog vizuala — dodirni za pomicanje naprijed
+Play.strings::PLAY_DRAW_NUMBER_FORMAT	Crtež %1$d
+Play.strings::TV_CAST_PROFILE_BALANCED	Uravnoteženo
+Play.strings::PLAY_HIDE_VISUAL	Sakrij vizual
+Play.strings::PLAY_PRESETS_RESTORE_ALL	Vrati sve predloške
+Play.strings::TV_CAST_SEARCHING_DETAIL	Provjerite je li na projektoru otvorena kartica „Live Cast” i je li na istoj Wi-Fi mreži.
+Play.strings::TV_SCANNER_CAMERA_UNAVAILABLE	Kamera nije dostupna
+Play.strings::FX_NAME_BLUR	Zamućenje
+Play.strings::PLAY_BALL_DROP_UPLOAD_IMAGE	Prenesi sliku
+Play.strings::PLAY_ADD_SHAPES_HINT	Dodaj oblike
+Play.strings::PLAY_SAVE_SAVE_MAPPING	Spremi mapiranje
+Play.strings::PLAY_VIDEO_APPLY_ALL_SUBTITLE	Upravljaj reprodukcijom, ponovnim pokretanjem i rotacijom zajedno.
+Play.strings::SHADER_PARAM_BLUR	Zamućenje
+Play.strings::PARAM_MIDI_STATUS_TIMEOUT	MIDI — vrijeme je isteklo
+Play.strings::TV_PAIR_PIN_MESSAGE	Unesite četveroznamenkasti PIN prikazan na televizoru.
+Play.strings::PLAY_EXPORT_SEND_TO_TV_INFO	„Pošalji na televizor” radi putem Wi-Fi mreže s aplikacijom Lazy Lighting Link na projektoru s Android TV-om ili Google TV-om. Možete i dodirnuti „Preuzmi”, kopirati videozapis na USB pogon i reproducirati ga izravno s projektora.
+Play.strings::PLAY_OUTPUT_CURRENT_PROJECTOR	trenutačni projektor
+Play.strings::PLAY_TIMELINE_ANALYZING_MUSIC	Analiza glazbe...
+Play.strings::PLAY_TIMELINE_SPLIT	Podijeli
+Play.strings::PLAY_VISUAL_CATEGORY_FREE	Besplatno
+Play.strings::PLAY_VIDEO_MUTE	Isključi zvuk
+Play.strings::PARAM_MIDI_CC_PROMPT	Unesi CC broj od 0 do 127.
+Play.strings::SKETCH_CAPTURE_STEP_DRAW	Snimi fotografiju, poravnaj je i preko nje nacrtaj kadrove animacije.
+Play.strings::PLAY_SCENE_SHAPE_COUNT_ONE	1 oblik
+Play.strings::SKETCH_BRUSH_MARKER	Marker
+Play.strings::LIVE_VIDEO_INPUT_TITLE	Ulaz videa uživo
+Play.strings::PLAY_SHOW_PROJECT_NAME	Prikaži naziv projekta
+Play.strings::PLAY_LIQUID_DRAW_LOOK	Izgled
+Play.strings::PLAY_LIQUID_DRAW_CLEAR	Očisti
+Play.strings::SKETCH_DELETE_TITLE	Izbrisati ovu skicu?
+Play.strings::PLAY_LIVE_VIDEO_HEADING	VIDEO UŽIVO
+Play.strings::PLAY_SAVE_CHOOSE_A_NAME	Odaberi naziv
+Play.strings::PLAY_SCENES_TIMELINE_MODE	Vremenska crta
+Play.strings::PARAM_INFO_HAND_BODY	Upravljaj parametrom pokretima ruke pred kamerom: X i Y prate položaj ruke, Rotacija kut, a Udaljenost blizinu. Najprije uključi praćenje u izborniku Reakcija na zvuk.
+Play.strings::PLAY_TIMELINE_FLATTEN	Poravnaj
+Play.strings::PLAY_HIDE_BARS_ON_SCROLL	Sakrij trake pri pomicanju
+Play.strings::FX_NAME_COLOR_CYCLE	Izmjena boja
+Play.strings::TV_MODE_LAZY_LINK	Lazy Lighting Link
+Play.strings::PLAY_FX_POST_CROP_INFO_BODY	Najprije se obrezuje, a zatim se efekti primjenjuju samo na obrezani dio, pa efekt ostaje unutar obrezivanja.
+Play.strings::PLAY_LIQUID_DRAW_FLOW_SPEED	Brzina toka
+Play.strings::PLAY_SCENES_INFO_WATCH	Pogledaj vodič
+Play.strings::PLAY_VIDEO_SCOPE	Opseg
+Play.strings::TV_PAIR_BUSY	Televizor je zauzet. Vratite se na zaslon „Home” ili „Live Cast” na televizoru pa pokušajte ponovno.
+Play.strings::PARAM_INFO_MOD_BPM_FORMAT	Trenutačni BPM: %d
+Play.strings::PLAY_MINIMAP_THUMBNAILS	Minijature mini prikaza
+Play.strings::PLAY_SCROLL_BEHAVIOR_HIDE_VISUAL_LIST	Sakrij popis vizuala
+Play.strings::PLAY_EXPORT_SAVED_TO_PHOTOS	Spremljeno u Fotografije
+Play.strings::PLAY_MASK_INFO_CUTOUT_BODY	Vizual ispunjava površinu, a odabrani oblici izrezani su iz njega i ostaju tamni.
+Play.strings::SHADER_PARAM_TILES	Broj pločica
+Play.strings::PLAY_EXPORT_FINISHING	Dovršavanje videozapisa…
+Play.strings::TV_OPEN_AIRPLAY	Otvori AirPlay
+Play.strings::PLAY_EXPORT_FRAME_FAILED	Nije moguće snimiti kadar vremenske crte.
+Play.strings::PLAY_INVERTED_LAYER_ORDER_HELP	Novi slojevi pojavljuju se lijevo ili na vrhu popisa umjesto na kraju.
+Play.strings::PLAY_SAVE_SAVE_COPY	Spremi kopiju
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_ONE	1 parametar
+Play.strings::TV_PLAYBACK_PICKER_SECTION	Dostupne TV aplikacije
+Play.strings::PLAY_PRESET_LETTER_FORMAT	Predložak %@
+Play.strings::TV_PAIR_CONNECTION_FAILED	Nije moguće doći do TV-a. Ostavi TV aplikaciju otvorenom, poveži oba uređaja na istu Wi-Fi mrežu i dopusti Lazy Lightingu pristup lokalnoj mreži u Postavkama. Gostujući Wi-Fi ili VPN mogu blokirati vezu.
+Play.strings::TV_SCANNER_INSTRUCTION	Skenirajte QR kod na televizoru
+Play.strings::SKETCH_BRUSH_PEN_ACCESSIBILITY	Kist olovka
+Play.strings::TV_AIRPLAY_TITLE	Poveži putem AirPlaya
+Play.strings::PLAY_ENABLE	Omogući
+Play.strings::SKETCH_BRUSH_RIBBON_ACCESSIBILITY	Kist vrpca
+Play.strings::PLAY_MASK_OVERLAP_COMBINE	Spoji
+Play.strings::PLAY_UNHIDE	Prikaži
+Play.strings::PARAM_INFO_MIDI_TITLE	MIDI
+Play.strings::FX_NAME_BLACK_AND_WHITE	Crno-bijelo
+Play.strings::PLAY_SAVE_OVERWRITE_NAME_FORMAT	Prebrisati postojeće spremanje „%@”?
+Play.strings::SKETCH_BRUSH_MARKER_ACCESSIBILITY	Kist marker
+Play.strings::TV_AIRPLAY_STEP_MIRRORING_SUBTITLE	Pronađite gumb za zrcaljenje zaslona
+Play.strings::TV_MANUAL_CONNECTION_TITLE	Ručna veza
+Play.strings::TV_SWITCH_TO_PLAYBACK	Prijeđi na reprodukciju
+Play.strings::PLAY_TIMELINE_SECONDS_INTEGER_FORMAT	%1$d s
+Play.strings::PLAY_VIDEO_DOWNLOAD_FAILED	Videozapis nije moguće preuzeti. Provjeri vezu.
+Play.strings::SKETCH_PNG_ENCODING_FAILED	Nije moguće izraditi PNG sliku
+Play.strings::PLAY_SAVE_NAME_EXISTS_FORMAT	„%@” već postoji
+Play.strings::PLAY_LIQUID_DRAW_SPEC_STRENGTH	Jačina odsjaja
+Play.strings::SKETCH_CAPTURE_INTRO	Fotografiraj projekciju i animiraj izravno preko nje.
+Play.strings::PLAY_NEXT_CATALOG_VISUAL	Sljedeći vizual
+Play.strings::PLAY_PRESETS_RESTORE_ALL_MESSAGE	Briše sve spremljene predloške za ovaj vizual i vraća se na Predložak A.
+Play.strings::PLAY_SHOW_FPS	Prikaži FPS
+Play.strings::PLAY_VISUALS	Vizuali
+Play.strings::SKETCH_PHOTO_POSITION_HELP	Fotografiraj s mjesta što bližeg projektoru.
+Play.strings::PLAY_ADD_FX	Dodaj efekt
+Play.strings::PLAY_EXPORT_COULD_NOT_SAVE	Spremanje nije uspjelo
+Play.strings::PLAY_BALL_DROP_EMOJI	Emoji
+Play.strings::PLAY_FXS	Efekti
+Play.strings::SKETCH_BRUSH_GLOW	Sjaj
+Play.strings::PLAY_MASK	Maska
+Play.strings::TV_SEARCHING	Traženje Lazy Lighting Linka…
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT_SUB	Pretvori scene u video
+Play.strings::PLAY_VIDEO_VOLUME	Glasnoća
+Play.strings::TV_MODE_AIRPLAY	AirPlay
+Play.strings::PLAY_EXPORT_START_FAILED	Nije moguće pokrenuti izvoz videozapisa.
+Play.strings::PLAY_LIQUID_DRAW_PUSH_STRENGTH	Jačina potiska
+Play.strings::SKETCH_PROJECTOR_PHOTO	Fotografija na projektoru
+Play.strings::PLAY_PLAYBACK_STRAIGHT	Naprijed
+Play.strings::SKETCH_ERASER_SIZE	Veličina gumice
+Play.strings::PLAY_PERFORMANCE_EMPTY	Dodaj vizual za upravljanje
+Play.strings::PLAY_DELETE_FAILED	Brisanje nije uspjelo
+Play.strings::PLAY_PREVIOUS_CATALOG_VISUAL	Prethodni vizual
+Play.strings::PLAY_ADD_TO_TIMELINE	Dodaj na vremensku crtu
+Play.strings::SKETCH_PHOTO_ALIGNMENT_FULL	Obuhvati cijelo osvijetljeno područje unutar fotografije.
+Play.strings::PARAM_OUTPUT_RANGE	Izlazni raspon
+Play.strings::PLAY_MASK_APPLIED	Maska primijenjena
+Play.strings::PLAY_FIRST_VISUAL_BODY	Vizuali se reproduciraju unutar mapiranih oblika. Počni sa shaderom, videozapisom ili slikom.
+Play.strings::TV_CAST_PROFILE_LIVE	Uživo
+Play.strings::PLAY_PROJECTOR_NOT_CONNECTED	Projektor nije povezan
+Play.strings::PLAY_REORDER	Promijeni redoslijed
+Play.strings::PLAY_VIDEO_UNMUTE	Uključi zvuk
+Play.strings::SKETCH_BRUSH_FILL_ACCESSIBILITY	Kist za ispunu
+Play.strings::SKETCH_CLOSE_MESSAGE	Tvoja će se kreacija zatvoriti i neće biti dodana nastupu. Dodirni Gotovo ako je prvo želiš spremiti.
+Play.strings::PLAY_CROP_ASPECT	Omjer
+Play.strings::PLAY_SELECT_INPUT	Odaberi vizual
+Play.strings::PLAY_PLAYBACK_PING_PONG	Naprijed-natrag
+Play.strings::FX_NAME_TILE	Pločice
+Play.strings::PLAY_SAVE_NEXT	Dalje
+Play.strings::PLAY_LIQUID_DRAW_HUE_CYCLE	Ciklus nijanse
+Play.strings::PLAY_TIMELINE_PARAMETER_COUNT_FORMAT	Parametri: %1$d
+Play.strings::TV_UPLOAD_REJECTED_FORMAT	Televizor je odbio prijenos (%1$d).
+Play.strings::VISUAL_LOAD_FAILED_MESSAGE	Trenutni vizual se i dalje reproducira. Pokušaj ponovno odabrati sljedeći vizual.
+Play.strings::PLAY_SCENES_SIMPLE_EXPORT	Jednostavan izvoz
+Play.strings::SKETCH_DRAFT_SAVED	Nacrt spremljen
+Play.strings::SKETCH_PHOTOS_UNAUTHORIZED_FORMAT	Pristup Fotografijama nije odobren: %1$@
+Play.strings::PLAY_BALL_DROP_IMAGE_REPLACEMENT_ERROR_MESSAGE	Fotografiju nije moguće učitati. Prethodna slika je zadržana.
+Play.strings::PLAY_FILL	Pozadina
+Play.strings::PLAY_LIQUID_DRAW_DIFFUSION	Difuzija
+Play.strings::TV_UPLOAD_NO_RESPONSE	Televizor nije odgovorio.
+Play.strings::SKETCH_BRUSH_PEN	Olovka
+Play.strings::PLAY_SCENE_VISUAL_COUNT_ONE	1 vizual
+Play.strings::PLAY_EXPORT_FAILED_MESSAGE	Izvoz videozapisa nije uspio.
+Play.strings::PLAY_OUTPUT_RESOLUTION_UNAVAILABLE_MESSAGE	Otkrivena razlučivost projektora je %@, pa izlaz %@ nije dostupan.
+Play.strings::PLAY_LOAD_NAME_FORMAT	Učitati „%@”?
+Play.strings::PARAM_INFO_AUDIO_TITLE	Reakcija na zvuk
+Play.strings::PLAY_SEND_TO_FRONT	Postavi na vrh
+Play.strings::TV_PLAYBACK_SENT	Poslano na televizor
+Play.strings::PLAY_VIDEO_ROTATE	Rotiraj 90°
+Play.strings::PLAY_TROUBLESHOOT	Rješavanje problema
+Play.strings::PLAY_BALL_DROP_IMAGE	Slika
+Play.strings::SKETCH_ANIMATION_STYLE	Stil animacije
+Play.strings::PLAY_MASK_INFO_OVERLAP_CAPTION	Kod maske s preklopljenim oblikom vizual je vidljiv samo u presjeku.
+Play.strings::PLAY_VIDEO_AUDIO	Zvuk
+Play.strings::SKETCH_ANIMATIONS_BODY	Stvaraj animacije kadar po kadar i projiciraj ih u petlji. Koristi Oblike za crtanje unutar ili izvan mapiranih oblika.
+Play.strings::PLAY_FX_PRE_CROP_INFO_BODY	Efekti se najprije primjenjuju na cijeli vizual, a zatim obrezivanje izdvaja vaš dio, pa efekt može biti odrezan na rubovima obrezivanja.
+Play.strings::PLAY_PROJECTOR_CONNECTED	Projektor povezan
+Play.strings::PLAY_TIMELINE	Vremenska crta
+Play.strings::SKETCH_ALIGN	Poravnaj
+Play.strings::PLAY_VIDEO_PLAYBACK	Reprodukcija
+Play.strings::TV_AIRPLAY_STEP_CONTROL_CENTER_SUBTITLE	Povucite prema dolje iz gornjeg desnog kuta
+Play.strings::TV_MANUAL_ENTER_CODE	Unesi IP adresu
+Play.strings::PLAY_EXPORT_READY_TO_RENDER_FORMAT	Spremno za renderiranje u %1$@
+Play.strings::PLAY_VISUALS_SEARCH_EMPTY	Nema pronađenih vizuala
+Play.strings::PLAY_SCENES_TITLE	Scene
+Play.strings::PLAY_EXPORT_TRY_AGAIN	Pokušajte ponovno na zaslonu za izvoz.
+Play.strings::PLAY_AUTO_ASSIGN_VISUALS	Automatski dodijeli nove vizuale
+Play.strings::About Effects	O efektima
+Play.strings::PARAM_ASSIGNED_BADGE	Dodijeljeno
+Play.strings::PLAY_LIQUID_DRAW_SIM	Simulacija
+Play.strings::PLAY_ADD_SCENE	Dodaj scenu
+Play.strings::SKETCH_BRUSH_GLOW_ACCESSIBILITY	Svjetleći kist
+Play.strings::PLAY_TIMELINE_SECONDS_DECIMAL_FORMAT	%1$.1f s
+Play.strings::PLAY_VISUALS_SEARCH_PLACEHOLDER	Pretraži vizuale
+Play.strings::PLAY_TIMELINE_SPLIT_SEGMENT_ERROR	Pomakni pokazivač reprodukcije dalje od ruba segmenta.
+Play.strings::PLAY_TUT_SCENES_HERE	Ovdje pristupaš scenama
+Play.strings::FX_NAME_INVERT	Invertiranje
+Play.strings::PLAY_MASK_INFO_TITLE	Maske i izrezi
+Play.strings::PLAY_SEND_FORWARD	Pomakni naprijed
+Play.strings::SKETCH_ANIMATIONS_TITLE	Crtane animacije
+Play.strings::SKETCH_ERROR_TITLE	Pogreška skice
+Play.strings::PLAY_EXPORT_READY_FORMAT	%1$@ spremno
+Play.strings::PLAY_BALL_DROP_SPACE	Svemir
+Play.strings::PLAY_INPUT_CROP_LOCATION	Položaj obrezivanja ulaza
+Play.strings::SKETCH_BRUSH_RIBBON	Vrpca
+Play.strings::TV_LAZY_LINK_BODY	Otvorite aplikaciju Lazy Lighting TV na projektoru ili televizoru pa ga odaberite s popisa u nastavku. Oba uređaja moraju biti na istoj Wi-Fi mreži.
+Play.strings::TV_PAIR_TOO_MANY_ATTEMPTS	Previše pokušaja uparivanja. Pričekajte trenutak pa pokušajte ponovno.
+Play.strings::SKETCH_DRAFT_SAVED_MESSAGE	Možeš je ponovno otvoriti na zaslonu kamere za skice; počet će od poravnanja.
+Play.strings::PLAY_EXPORT_TIMELINE	Izvezi vremensku crtu
+Play.strings::TV_LAZY_LINK_SUBTITLE	Preuzmite aplikaciju na projektor s Android TV-om ili Google TV-om.
+Play.strings::PLAY_MOVE_VISUAL_BACKWARD	Pomakni unatrag
+Settings.strings::SETTINGS_REMOTE_VIDEO	Koristi kao udaljeni video
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_TITLE	Predmemorija očišćena
+Settings.strings::SETTINGS_FEEDBACK_MESSAGE	Poruka
+Settings.strings::SETTINGS_GUIDE	Vodič
+Settings.strings::DOWNLOAD_VISUALS_ALL	Preuzmi sve
+Settings.strings::DOWNLOAD_VISUALS_STORAGE_NOTE	Navedene veličine videodatoteka su približne. Preuzete petlje ostaju dostupne dok je aplikacija otvorena; kad ponestane prostora, iOS ih kasnije može ukloniti.
+Settings.strings::DOWNLOAD_VISUALS_COUNT_SIZE_FORMAT	Vizuali: %d · %@
+Settings.strings::DOWNLOAD_VISUALS_CANCELLED	Preuzimanje je zaustavljeno. Dovršeni vizuali spremni su za upotrebu.
+Settings.strings::SETTINGS_FAQ	Česta pitanja
+Settings.strings::SETTINGS_VERSION_FORMAT	Verzija %@
+Settings.strings::SETTINGS_APPEARANCE_LIGHT	Svijetlo
+Settings.strings::DOWNLOAD_VISUALS_NEEDED	Potrebno je preuzimanje
+Settings.strings::SETTINGS_LEAVE_FEEDBACK	Pošalji povratne informacije
+Settings.strings::SETTINGS_SUBSCRIBED_TO_PRO	Pretplata na Lazy Lighting Pro aktivna
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEARED_MESSAGE	Ovi će se videozapisi ponovno preuzeti pri sljedećoj upotrebi.
+Settings.strings::DOWNLOAD_VISUALS	Preuzmi vizuale
+Settings.strings::SETTINGS_PRO_SUBSCRIBED_STATUS	Pretplata na Lazy Lighting Pro aktivna
+Settings.strings::SETTINGS_VIDEO_CACHE_EMPTY	0 MB
+Settings.strings::SETTINGS_VIDEO_CACHE_TITLE	Predmemorija videozapisa
+Settings.strings::SETTINGS_CONTACT_US	Kontaktirajte nas
+Settings.strings::DOWNLOAD_VISUALS_REMAINING_FORMAT	Za preuzimanje: %d · %@
+Settings.strings::SETTINGS_APP_LANGUAGE	Jezik aplikacije
+Settings.strings::SETTINGS_APPEARANCE	Izgled
+Settings.strings::DOWNLOAD_VISUALS_FAILED_FORMAT	Neuspjelo preuzimanje vizuala: %d. Dodirni kategoriju za ponovni pokušaj.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADING	Preuzimanje vizuala…
+Settings.strings::DOWNLOAD_VISUALS_COMPLETE	Svi odabrani vizuali su preuzeti.
+Settings.strings::DOWNLOAD_VISUALS_DOWNLOADED	Preuzeto
+Settings.strings::DOWNLOAD_VISUALS_INCLUDED	Shaderi, crteži i dubinski vizuali su već uključeni. Preuzmi videopetlje po kategorijama ili sve odjednom.
+Settings.strings::SETTINGS_FEEDBACK_EMAIL_OPTIONAL	E-pošta (neobavezno)
+Settings.strings::SETTINGS_RESTORE_PURCHASE	Vrati kupnje
+Settings.strings::SETTINGS_TITLE	Postavke
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_MESSAGE	Preuzete VJ petlje bit će obrisane. Spremljeni projekti i uvezeni videozapisi neće biti pogođeni.
+Settings.strings::SETTINGS_VIDEO_CACHE_CLEAR_TITLE	Obrisati preuzete videozapise?
+Settings.strings::SETTINGS_APPEARANCE_DARK	Tamno
+Settings.strings::SETTINGS_VIDEO_CACHE_CALCULATING	Izračunavanje…
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TITLE	Radije biste plaćali mjesečno?
+Subscription.strings::SUBSCRIPTION_LOCKED_VISUAL	Ovaj vizual zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_LABEL_FREE_FOR_7_DAYS	Besplatno 7 dana
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_BODY	7 dana besplatno. Ništa se ne naplaćuje do isteka probnog razdoblja.
+Subscription.strings::SPECIAL_OFFER_TITLE	Otključajte 30 dana Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_TITLE	Za 7 dana
+Subscription.strings::SUBSCRIPTION_FEATURE_2	Otključavanje svih vizuala
+Subscription.strings::SUBSCRIPTION_BUTTON_START_FREE_WEEK	Započni besplatan tjedan
+Subscription.strings::SETUP_OFFER_START	Započni 30 besplatnih dana
+Subscription.strings::SETUP_OFFER_REMOVE_WATERMARK	Ukloni vodeni žig
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS_YEARLY	Zatim %@ godišnje. Otkažite bilo kada.
+Subscription.strings::SUBSCRIPTION_COMPARE_ANNUAL_PRICE_FORMAT	%1$@  %2$@
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY5_TITLE	Za 5 dana
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_BODY	Vaše probno razdoblje završava za 2 dana.
+Subscription.strings::SUBSCRIPTION_COMPARE_PREMIUM	Pro
+Subscription.strings::SUBSCRIPTION_PLANS_CONTINUE	Nastavi
+Subscription.strings::SUBSCRIPTION_BANNER_PERKS	Bez vodenog žiga · Neograničeni projekti · Svi vizuali
+Subscription.strings::SUBSCRIPTION_BANNER_TITLE	Dodirnite za pretplatu
+Subscription.strings::SUBSCRIPTION_SUBTITLE_ONE_TIME	Jednokratna kupnja
+Subscription.strings::SUBSCRIPTION_YEAR	Godina
+Subscription.strings::SPECIAL_OFFER_CTA	Započni 30 besplatnih dana
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_MESSAGE_FORMAT	Umjesto toga, uzmite Lazy Lighting Pro za %@. Otkažite bilo kada.
+Subscription.strings::SUBSCRIPTION_LOCKED_EXPORT	Izvoz videa zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_PLANS_TOP_TEXT_FREE_TRIAL	Besplatna proba
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_ANNUAL	Naplaćivat će vam se %@ svake godine dok ne otkažete.
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_MONTHLY	Mjesečna naplata, otkažite bilo kada
+Subscription.strings::SUBSCRIPTION_SUBSCRIBE_NOW	Pretplati se sada
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE	Prvih 7 dana besplatno, zatim %1$@ (%2$@/mj.)
+Subscription.strings::SPECIAL_OFFER_BANNER_TITLE	30 dana besplatno
+Subscription.strings::SUBSCRIPTION_TRIAL_PRICE_SUBTITLE_MONTHLY	Prvih 7 dana besplatno, zatim %@/mj.
+Subscription.strings::SURVEY_REVIEW_01	Ova aplikacija radi odlično. Efekti odmah pretvaraju svaku površinu u igralište za maštu.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_AUDIO	Reakcija na zvuk
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_BODY	Otključajte cijelu aplikaciju, spremajte projekte i uklonite vodeni žig
+Subscription.strings::SUBSCRIPTION_LOCKED_SMART_SHAPES	Pametni oblici zahtijevaju Pro
+Subscription.strings::SURVEY_REVIEW_02	Aplikacija je zabavna i intuitivna, osobito ako tek počinjete s projekcijskim mapiranjem. Toplo preporučujem!
+Subscription.strings::SUBSCRIPTION_BANNER_BODY	Uklonite vodeni žig, spremite projekt i koristite sve Pro značajke.
+Subscription.strings::SETUP_OFFER_BODY	Započnite s 30 besplatnih dana i otključajte premium vizuale, Pro alate i neograničene kreativne sesije.
+Subscription.strings::SUBSCRIPTION_UNLOCKS_FULL_ACCESS	Otključava cijelu aplikaciju
+Subscription.strings::SUBSCRIPTION_BADGE_BEST_VALUE	Najisplativije
+Subscription.strings::SUBSCRIPTION_LOCKED_TRANSPARENT_IMAGE	Prozirne slike zahtijevaju Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_AUDIO	Reakcija na zvuk zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_BODY	Svi vizuali, prilagođeni mapinzi, spremanje i izvoz. Bez vodenog žiga.
+Subscription.strings::SUBSCRIPTION_START_7_DAY_TRIAL	Isprobaj 7 dana
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_PURCHASE	Kupnja
+Subscription.strings::SUBSCRIPTION_UNLOCK_LIFETIME	Otključaj doživotni pristup
+Subscription.strings::SURVEY_REVIEW_03	Koristim je za svjetlosne dekoracije u dnevnom boravku za blagdane. Zabavna je i lako se postavlja. Djeca i ja uživamo!
+Subscription.strings::SUBSCRIPTION_BUTTON_PLANS	Prikaži planove
+Subscription.strings::SUBSCRIPTION_BUTTON_SUBSCRIBE	Pretplati se
+Subscription.strings::SUBSCRIPTION_BENEFIT_SAVE	Spremanje projekta
+Subscription.strings::SUBSCRIPTION_COMPARE_FREE	Besplatno
+Subscription.strings::SUBSCRIPTION_FEATURE_3	Izrada vlastitih mapiranja
+Subscription.strings::SPECIAL_OFFER_DECLINE	Ne, hvala
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_MONTHLY	Nakon 7 dana besplatne probe naplaćivat će se %@ mjesečno ako ne otkažete pretplatu.
+Subscription.strings::SUBSCRIPTION_LOCKED_CAMERA	Kamera uživo zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_WATERMARK	Uklanjanje vodenog žiga zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_UPGRADE_TO_PRO	Prijeđi na Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_PRESET	Ovaj predložak je Pro značajka
+Subscription.strings::SUBSCRIPTION_TRY_FOR_FREE	Isprobaj besplatno
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_TITLE	Pretvorite svaku površinu u show
+Subscription.strings::SUBSCRIPTION_TRY_FOR_ZERO	Isprobaj za %@
+Subscription.strings::SPECIAL_OFFER_DRAG_HINT	Povucite svaki kut na kocku · %lld/4
+Subscription.strings::SUBSCRIPTION_BENEFIT_PREMIUM	Sve Pro značajke
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_ANNUAL	Nakon 7 dana besplatne probe naplaćivat će se %@ godišnje ako ne otkažete pretplatu.
+Subscription.strings::SUBSCRIPTION_PRICE_PER_YEAR_FORMAT	%@/god.
+Subscription.strings::SETUP_OFFER_SAVE_MAPPINGS	Spremi mapiranja
+Subscription.strings::SUBSCRIPTION_UNLOCK_PRO_TITLE	Otključaj Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_PERCENT	Uštedite %lld %%
+Subscription.strings::SURVEY_REVIEW_04	Ako ste DJ ili se samo želite zabavljati i eksperimentirati s projektorom i iPadom kod kuće, ovo je aplikacija za vas!
+Subscription.strings::SUBSCRIPTION_PRICE_PER_MONTH_FORMAT	%@/mj.
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_CHOOSE	Odaberite mjesečno
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_MAPPINGS	Izrada mapiranja
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_ONETIME	Jednokratno
+Subscription.strings::SUBSCRIPTION_SUBTITLE_FREE_7_DAYS	7 dana besplatno
+Subscription.strings::SPECIAL_OFFER_DRAG_TITLE	Mapirajte kocku i otključajte svoju posebnu ponudu
+Subscription.strings::SUBSCRIPTION_DISCLOSURE_LIFETIME	Jednokratno plaćanje od %@. Pristup zauvijek.
+Subscription.strings::SUBSCRIPTION_LOCKED_MODULATION	Modulacija zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY6_BODY	Podsjetit ćemo vas da proba uskoro završava.
+Subscription.strings::SUBSCRIPTION_BADGE_SAVE_48	Uštedite 48 %
+Subscription.strings::SUBSCRIPTION_FOOTER_CANCEL_ANYTIME	Otkažite bilo kada prije isteka probe
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_IMPORT	Uvoz slika zahtijeva Pro
+Subscription.strings::SURVEY_REVIEW_05	Već dugo tražim jednostavan način za projekcijsko mapiranje. Mogućnost rada na iPadu i prijenosa na projektor putem AirPlaya je sjajna!
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_FIRST_7_FREE	Prvih 7 dana besplatno
+Subscription.strings::SUBSCRIPTION_COMPARE_SUBTITLE	Pretplatite se na Lazy Lighting Pro danas
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_UPLOADS	Prijenos videa i slika
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_DECLINE	Ne, hvala
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_FOOTER	Otkažite bilo kada.
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_PROJECTOR	Izlaz na projektor
+Subscription.strings::SUBSCRIPTION_TRIAL_TITLE	Započnite besplatnu probu
+Subscription.strings::SUBSCRIPTION_COMPARE_TITLE	Otključaj Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_VISUALS	Ugrađeni vizuali
+Subscription.strings::SUBSCRIPTION_MONTHLY_OFFER_TRIAL_MESSAGE_FORMAT	Prvih 7 dana besplatno, zatim %@. Otkažite bilo kada.
+Subscription.strings::SUBSCRIPTION_FEATURE_1	Uklanjanje vodenih žigova
+Subscription.strings::SUBSCRIPTION_STEPS_VALUE_KICKER	LAZY LIGHTING PRO
+Subscription.strings::SURVEY_REVIEW_06	Sviđa mi se što s prijenosnim projektorom i iPadom mogu stvarati odlične efekte i u pokretu!
+Subscription.strings::SUBSCRIPTION_PLANS_RENEWAL_WEEKLY	Tjedno
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_FOOTER	Otkažite bilo kada u postavkama App Storea.
+Subscription.strings::SUBSCRIPTION_GO_PRO	Nabavi Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_PER_MONTH	≈ %@/mj.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_ANNUAL	Godišnje
+Subscription.strings::SUBSCRIPTION_LOCKED_LIVE_VIDEO	Ulaz videa uživo zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_MAPPING_BACKGROUND	Pozadina mapiranja zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_PICKED_FOR_YOU	Pro značajke odabrane za vas
+Subscription.strings::SUBSCRIPTION_LOCKED_IMAGE_SHAPE	Oblici iz slika zahtijevaju Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_EFFECT	Ovaj efekt zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_SAVE_GATE_TITLE	Spremajte i učitavajte projekte uz Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_NO_TRIAL_DISCLOSURE_MONTHLY	Naplaćivat će vam se %@ svaki mjesec dok ne otkažete.
+Subscription.strings::SUBSCRIPTION_TIMELINE_DAY7_BODY	Počet će naplata. Možete otkazati bilo kada prije toga.
+Subscription.strings::SPECIAL_OFFER_DRAG_MAPPED	Mapirano!
+Subscription.strings::SUBSCRIPTION_FEATURE_4	Spremanje i izvoz
+Subscription.strings::SUBSCRIPTION_TRIAL_REMINDER_TITLE	Lazy Lighting Pro
+Subscription.strings::SUBSCRIPTION_ALL_PLANS_TITLE	Odaberite plan
+Subscription.strings::SETUP_OFFER_EXPORT_PROJECT	Izvezi projekt
+Subscription.strings::SUBSCRIPTION_COMPARE_ROW_LIVE_VIDEO	Ulaz videa uživo
+Subscription.strings::SUBSCRIPTION_LOCKED_SAVE	Neograničeni projekti zahtijevaju Pro
+Subscription.strings::SUBSCRIPTION_LOCKED_VIDEO_IMPORT	Uvoz videa zahtijeva Pro
+Subscription.strings::SUBSCRIPTION_START_FREE_TRIAL	Isprobaj besplatno
+Subscription.strings::SUBSCRIPTION_TEMPLATE_FULL_ACCESS	Koristite ovaj predložak uz puni pristup aplikaciji
+Subscription.strings::SUBSCRIPTION_SEE_ALL_PLANS	Prikaži sve planove
+Subscription.strings::SPECIAL_OFFER_FOOTER_RENEWS	Zatim %@ mjesečno. Otkažite bilo kada.
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_LIFETIME	Doživotno
+Subscription.strings::SETUP_OFFER_RENEWAL_FORMAT	Zatim %@ mjesečno. Otkažite bilo kada.
+Subscription.strings::SUBSCRIPTION_STEPS_TRIAL_TITLE	Podsjetit ćemo vas 2 dana prije isteka probnog razdoblja
+Subscription.strings::SUBSCRIPTION_START_FREE_WEEK	Započni besplatan tjedan
+Subscription.strings::SUBSCRIPTION_PRO_PILL	Lazy Lighting Pro
+Subscription.strings::SPECIAL_OFFER_PILL	Jednokratna ponuda
+Subscription.strings::SUBSCRIPTION_LETS_GO	Krenimo
+Subscription.strings::SETUP_OFFER_SKIP	Preskoči ponudu
+Subscription.strings::SUBSCRIPTION_BENEFIT_WATERMARK	Ukloni vodeni žig
+Subscription.strings::SUBSCRIPTION_PLANS_DURATION_MONTHLY	Mjesečno
+Subscription.strings::SUBSCRIPTION_MONTH	Mjesec
+Subscription.strings::SUBSCRIPTION_PLAN_SUB_BILLED_ANNUALLY	Godišnja naplata, samo %@/mj.
+Subscription.strings::SUBSCRIPTION_TIMELINE_TODAY_TITLE	Danas
+Subscription.strings::SUBSCRIPTION_STEPS_PLANS_TITLE	Pretvorite svaku površinu u kreativno platno.
+Survey.strings::SURVEY_CONTENT_TUTORIALS	Vodiči
+Survey.strings::SURVEY_REFERRAL_APP_STORE	App Store
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_TITLE	Srednja razina
+Survey.strings::SURVEY_PROJECTOR_CHECK_BODY	Upravo se prikazuje na vašem projektoru.
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_SUBTITLE	Imam malo iskustva. Znam samo osnove.
+Survey.strings::SURVEY_TARGET_HOUSE	Pročelje moje kuće
+Survey.strings::SURVEY_NO_PROJECTOR_BODY	Možete odmah početi stvarati.
+Survey.strings::SURVEY_WISH_LOOKING	Samo razgledavam
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_LATER	Dodajte projektor kad god budete spremni
+Survey.strings::SURVEY_PICKS_EXPORT_TITLE	Izvoz videa
+Survey.strings::SURVEY_PICKS_BACKDROP_TITLE	Pozadina mapiranja
+Survey.strings::SURVEY_BEFORE_LABEL	Prije
+Survey.strings::SURVEY_TIME_TITLE	Većina ljudi izradi svoju prvu projekciju za manje od 3 minute
+Survey.strings::SURVEY_AGE_55_64	55–64
+Survey.strings::SURVEY_USE_CASE_TRY_IT_OUT	Samo želim isprobati
+Survey.strings::SURVEY_PICKS_PRESETS_TITLE	Gotovi projekti
+Survey.strings::SURVEY_TRUST_USERS_FORMAT	Pridružite se više od %@ korisnika aplikacije Lazy Lighting
+Survey.strings::SURVEY_AGE_65_PLUS	65+
+Survey.strings::SURVEY_PICKS_PROJECTS_BODY	Spremite koliko god projekata želite
+Survey.strings::SURVEY_CREATOR_CODE_SUBTITLE	Ovaj korak možete preskočiti
+Survey.strings::SURVEY_WISH_MUSIC	Vizuali usklađeni s glazbom
+Survey.strings::SURVEY_TASTE_NEON	Neonska svjetla
+Survey.strings::SURVEY_FAVORITES_TITLE	Odaberite mappinge koji vam se sviđaju
+Survey.strings::SURVEY_PICKS_CAMERA_BODY	Projicirajte sliku s kamere uživo
+Survey.strings::SURVEY_TASTE_OPTICAL	Crno-bijela iluzija
+Survey.strings::SURVEY_WISH_PROJECTS	Više projekata
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_SUBTITLE	Ovo mi je prvi pokušaj projekcijskog mapiranja.
+Survey.strings::SURVEY_MAPPING_PLAN_HOME	Predmeti kod kuće
+Survey.strings::SURVEY_MAPPING_PLAN_NOT_SURE	Još ne znam
+Survey.strings::SURVEY_PICKS_EXPORT_BODY	Snimite svoju predstavu kao video za dijeljenje
+Survey.strings::SURVEY_MAPPING_PLAN_OUTDOOR	Projekcije na otvorenom
+Survey.strings::SURVEY_GENDER_MALE	Muški
+Survey.strings::SURVEY_WISH_NO_WATERMARK	Bez vodenog žiga
+Survey.strings::SURVEY_USE_CASE_HOME	Uređenje doma i blagdanska dekoracija
+Survey.strings::SURVEY_CREATOR_CODE_PLACEHOLDER	Kôd preporuke
+Survey.strings::SURVEY_PROJECTOR_CHECK_YES	Da, vidim ga
+Survey.strings::SURVEY_PICKS_PRESETS_BODY	Krenite od dizajna za kuće, poklone i još mnogo toga
+Survey.strings::SURVEY_PROJECTOR_TITLE	Imate li projektor?
+Survey.strings::SURVEY_TIME_BODY	Iskustvo nije potrebno.
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_TITLE	Ne vidite to na projektoru?
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_TITLE	Stručnjak
+Survey.strings::SURVEY_PICKS_VISUALS_BODY	Svi animirani vizuali i video petlje
+Survey.strings::SURVEY_WISH_HOLIDAY	Blagdanski vizuali
+Survey.strings::SURVEY_PICKS_BODY	Pro alati koji odgovaraju načinu na koji želite koristiti Lazy Lighting.
+Survey.strings::SURVEY_PROJECTOR_BODY_IPAD	Nema veze ako nemate — možete početi izravno na iPadu.
+Survey.strings::SURVEY_PHONE_POINT_TV	Prikažite ga na televizoru uz AirPlay
+Survey.strings::SURVEY_PROJECTOR_LATER_CHECK_BODY	U redu je! Možemo ga postaviti kasnije.
+Survey.strings::SURVEY_TARGET_WALL	Zid ili prostorija
+Survey.strings::SURVEY_FEATURES_POINT_SHAPES	Povucite kutove oblika da ga prilagodite bilo kojem predmetu
+Survey.strings::SURVEY_PICKS_CAMERA_TITLE	Kamera uživo
+Survey.strings::SURVEY_CORNER_CANT_SEE	Ne vidim to na projektoru
+Survey.strings::SURVEY_CORNER_LOOK_AT_DEVICE	Pogledajte svoj uređaj za nastavak
+Survey.strings::SURVEY_CONTENT_COMMUNITY	Zajednica
+Survey.strings::SURVEY_CONTENT_INTEREST_TITLE	Kakav vas sadržaj zanima?
+Survey.strings::SURVEY_REFERRAL_TITLE	Kako ste čuli za nas?
+Survey.strings::SURVEY_SKILL_LEVEL_NO_EXPERIENCE_TITLE	Bez iskustva
+Survey.strings::SURVEY_REFERRAL_OTHER	Drugo
+Survey.strings::SURVEY_PICKS_TITLE	Odabrano za vas
+Survey.strings::SURVEY_WISHES_TITLE	Odlično!
+Survey.strings::SURVEY_PICKS_EFFECTS_BODY	Dodajte sjaj, boju i pokret bilo kojem vizualu
+Survey.strings::SURVEY_REFERRAL_FRIENDS_FAMILY	Prijatelji ili obitelj
+Survey.strings::SURVEY_PICKS_BASED_ON	Za:
+Survey.strings::SURVEY_GENDER_TITLE	Koji je vaš spol?
+Survey.strings::SURVEY_TARGET_OBJECT	Predmet, poput kutije ili kipa
+Survey.strings::SURVEY_PICKS_WATERMARK_TITLE	Bez vodenog žiga
+Survey.strings::SURVEY_SKILL_LEVEL_BEGINNER_TITLE	Početnik
+Survey.strings::SURVEY_TASTE_ORGANIC	Mekano i organsko
+Survey.strings::SURVEY_PHONE_BODY	Sve najprije radi na ovom zaslonu.
+Survey.strings::SURVEY_CONTENT_GEAR	Preporuke opreme
+Survey.strings::SURVEY_PHONE_POINT_PROJECTOR	Spojite projektor kad god budete spremni
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_CONNECT	Pomoći ćemo vam da ga povežete za minutu
+Survey.strings::SURVEY_CORNER_DONE	Savršeno! To je projekcijsko mapiranje.
+Survey.strings::SURVEY_TASTE_PATTERN	Šareni oblici
+Survey.strings::SURVEY_NO_PROJECTOR_TITLE	Nema problema!
+Survey.strings::SURVEY_ANALYZING_TITLE	Prilagođavamo vaše iskustvo
+Survey.strings::SURVEY_ANY_PROJECTOR_BODY	Da, čak i onaj koji vam stoji u dnu ormara.
+Survey.strings::SURVEY_PICKS_PROJECTS_TITLE	Neograničeni projekti
+Survey.strings::SURVEY_CREATOR_CODE_SUBMIT	Pošalji
+Survey.strings::SURVEY_REFERRAL_YOUTUBE	YouTube
+Survey.strings::SURVEY_GENDER_FEMALE	Ženski
+Survey.strings::SURVEY_PICKS_MUSIC_BODY	Vizuali pulsiraju i kreću se uz vašu glazbu
+Survey.strings::SURVEY_PICKS_MIDI_TITLE	MIDI upravljanje
+Survey.strings::SURVEY_PICKS_MUSIC_TITLE	Reakcija na zvuk
+Survey.strings::SURVEY_BEFORE_AFTER_TITLE	Pretvorite bilo koji prostor u svjetlosni show uz Lazy Lighting
+Survey.strings::SURVEY_AGE_RANGE_TITLE	Koliko imate godina?
+Survey.strings::SURVEY_CORNER_BODY	Gledajte projektor dok povlačite.
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY	Pregledajte sve vizuale i izradite potpuna mapiranja samo s mobitelom
+Survey.strings::SURVEY_FEATURES_TITLE	Pretvorite bilo što u svjetlosni show
+Survey.strings::SURVEY_TRUST_RATING_FORMAT	Ocjena %@ u trgovini App Store
+Survey.strings::SURVEY_CONTENT_LIVE_EVENTS	Prijenosi na društvenim mrežama
+Survey.strings::SURVEY_SKILL_LEVEL_EXPERT_SUBTITLE	Već se profesionalno bavim projekcijskim mapiranjem.
+Survey.strings::SURVEY_PROJECTOR_NO	Još ne
+Survey.strings::SURVEY_CONTENT_INTEREST_BODY	To nam pomaže razviti značajke za buduća ažuriranja.
+Survey.strings::SURVEY_USE_CASE_PARTY	Organiziram zabavu
+Survey.strings::SURVEY_MAPPING_PLAN_TITLE	Na što planirate projicirati?
+Survey.strings::SURVEY_VISUALS_BODY	Nešto za svaki zid, predmet i godišnje doba.
+Survey.strings::SURVEY_SKILL_LEVEL_TITLE	Koliko iskustva imate s projekcijskim mapiranjem?
+Survey.strings::SURVEY_PROJECTOR_LATER_BODY_IPAD	Pregledajte sve vizuale i izradite potpuna mapiranja samo s iPadom
+Survey.strings::SURVEY_FEATURES_POINT_VISUALS	Ispunite ga animiranim vizualima, videozapisima ili vlastitim fotografijama
+Survey.strings::SURVEY_TASTE_PICK_TITLE	Koji vam se vizual najviše sviđa?
+Survey.strings::SURVEY_MAPPING_PLAN_VJ	Glazbeni VJ nastupi
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_TITLE	Pametni oblici
+Survey.strings::SURVEY_AGE_UNDER_18	Manje od 18
+Survey.strings::SURVEY_ANALYZING_STEP_ANSWERS	Analiziramo vaše odgovore
+Survey.strings::SURVEY_REFERRAL_INSTAGRAM	Instagram
+Survey.strings::SURVEY_REFERRAL_TIKTOK	TikTok
+Survey.strings::SURVEY_REFERRAL_FACEBOOK	Facebook
+Survey.strings::SURVEY_AGE_18_24	18–24
+Survey.strings::SURVEY_AGE_25_34	25–34
+Survey.strings::SURVEY_PROJECTOR_CHECK_NO	Ne, ne vidim ga
+Survey.strings::SURVEY_TARGET_TITLE	Što biste prvo osvijetlili?
+Survey.strings::SURVEY_NO_PROJECTOR_POINT_PHONE	Počnite stvarati na telefonu odmah
+Survey.strings::SURVEY_VISUALS_TITLE	Odaberite između 100+ vizuala ili izradite vlastite
+Survey.strings::SURVEY_PHONE_TITLE	Još nemate projektor? Počnite na telefonu
+Survey.strings::SURVEY_FEATURES_BODY	Lazy Lighting projicira svjetlo na stvarne predmete, od kutije za poklon do cijele kuće.
+Survey.strings::SURVEY_PROJECTOR_LATER_TITLE	Počnite stvarati, a projektor povežite kasnije
+Survey.strings::SURVEY_SKILL_LEVEL_INTERMEDIATE_SUBTITLE	Imam dovršene projekte, ali još učim.
+Survey.strings::SURVEY_ANY_PROJECTOR_TITLE	Možete koristiti bilo koji projektor
+Survey.strings::SURVEY_ANALYZING_STEP_SPACE	Usklađujemo vizuale s vašim prostorom
+Survey.strings::SURVEY_GENDER_OTHER	Drugo
+Survey.strings::SURVEY_PHONE_POINT_DESIGN	Dizajnirajte i pregledajte svoje mapiranje upravo ovdje
+Survey.strings::SURVEY_CREATOR_CODE_TITLE	Unesite kôd preporuke\n(neobavezno)
+Survey.strings::SURVEY_PICKS_EFFECTS_TITLE	Svi efekti
+Survey.strings::SURVEY_PROJECTOR_CHECK_TITLE	Vidite li logotip Lazy Lighting na projektoru?
+Survey.strings::SURVEY_WISHES_BODY	Koje biste značajke željeli koristiti?
+Survey.strings::SURVEY_CORNER_TITLE	Povucite kut da ispunite projekciju
+Survey.strings::SURVEY_AFTER_LABEL	Poslije
+Survey.strings::SURVEY_AGE_35_44	35–44
+Survey.strings::SURVEY_WISH_OWN_MEDIA	Korištenje vlastitih slika i videozapisa
+Survey.strings::SURVEY_PICKS_WATERMARK_BODY	Čista slika na projektoru
+Survey.strings::SURVEY_FAVORITES_BODY	To će nam pomoći da prilagodimo vaše iskustvo.
+Survey.strings::SURVEY_PICKS_MIDI_BODY	Upravljajte predstavom uživo s MIDI kontrolera
+Survey.strings::SURVEY_PROJECTOR_YES	Da, imam
+Survey.strings::SURVEY_FEATURES_POINT_MUSIC	Neka se pokreće u ritmu vaše glazbe
+Survey.strings::SURVEY_CONTENT_TEMPLATES	Gotovi predlošci
+Survey.strings::SURVEY_PICKS_VISUALS_TITLE	Svi vizuali
+Survey.strings::SURVEY_REFERRAL_REDDIT	Reddit
+Survey.strings::SURVEY_ANALYZING_STEP_IDEAS	Biramo ideje za vas
+Survey.strings::SURVEY_PROJECTOR_BODY	Nema veze ako nemate — možete početi izravno na telefonu.
+Survey.strings::SURVEY_PICKS_BACKDROP_BODY	Planirajte mapiranje na fotografiji svog prostora
+Survey.strings::SURVEY_MAPPING_PLAN_PRO	Profesionalne instalacije
+Survey.strings::SURVEY_USE_CASE_SHOWS	Nastupi, događanja i instalacije
+Survey.strings::SURVEY_PICKS_PHOTO_SHAPES_BODY	Fotografirajte predmet i izrežite ga kao oblik
+Survey.strings::SURVEY_AGE_45_54	45–54
+UI.strings::Generator	Generator
+UI.strings::General	Općenito
+UI.strings::Static	Statično
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH	Križno šrafiranje
+UI.strings::PHOTO_SHAPE_FINDING_OBJECTS	Traženje objekata…
+UI.strings::Listening for MIDI	Čekanje na MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER	Razbijeni mozaik
+UI.strings::Fill Color	Boja ispune
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS	Prizmatično staklo
+UI.strings::Color Drift	Pomak boje
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL_DETAIL	Spektralni sken osvjetljava oštre dubinske konture.
+UI.strings::Settings	Postavke
+UI.strings::Smooth Squiggle Contours	Glatke valovite konture
+UI.strings::Neon Grid	Neonska mreža
+UI.strings::Time to fall back to zero.	Vrijeme pada natrag na nulu.
+UI.strings::Reveal	Otkrivanje
+UI.strings::Abstract Crystal Soup	Apstraktna kristalna juha
+UI.strings::PHOTO_DEPTH_EFFECT_CHOOSE	Odaberi shader
+UI.strings::PHOTO_SHAPE_TYPE_CHANGE_LATER	Ovo možete promijeniti kasnije.
+UI.strings::Plays the whole shape on every trigger, however short the hit.	Pri svakom okidanju reproducira cijeli oblik, ma koliko udarac bio kratak.
+UI.strings::Done	Gotovo
+UI.strings::Accent Color	Naglasna boja
+UI.strings::Abstract Liquid Wire	Apstraktna tekuća žica
+UI.strings::Fill	Ispuna
+UI.strings::PHOTO_SHAPE_TOOL_ERASE	Briši
+UI.strings::Adjust bands until the meter follows the music	Prilagodi pojaseve dok mjerač ne prati glazbu
+UI.strings::Next	Dalje
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA	Puls staklenih slojeva
+UI.strings::Timing	Vrijeme
+UI.strings::Audio reactive	Reakcija na zvuk
+UI.strings::UI_UNDO	Poništi
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP	Tonski prolaz
+UI.strings::Border and Pin Color	Boja ruba i kutnih točaka
+UI.strings::Corner	Kut
+UI.strings::Soft Blob	Meka masa
+UI.strings::Gift Ribbon	Ukrasna vrpca
+UI.strings::Line Drop	Pad linija
+UI.strings::DEPTH_CUTOUT_TITLE	Provjeri izrez
+UI.strings::Pom Bow	Pompon mašna
+UI.strings::Sketch	Crtež
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES_DETAIL	Razgranate munje pucketaju duž obrisa.
+UI.strings::DEPTH_FINISHING	Priprema oblika…
+UI.strings::Plays a shape on this parameter each time it's triggered — by a hit in the music or a MIDI note.	Pri svakom okidanju reproducira oblik na ovom parametru — udarcem u glazbi ili MIDI notom.
+UI.strings::Draw frame-by-frame animations for your projection.	Crtaj animacije sličicu po sličicu za svoju projekciju.
+UI.strings::Center	Sredina
+UI.strings::Signal Square Tunnel	Kvadratni signalni tunel
+UI.strings::Fader (pitch bend)	Klizač (pitch bend)
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT_DETAIL	Svjetleće struje teku niz padine dubinske površine.
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP_DETAIL	Rotirajući snop otkriva prstenove udaljenosti i jeke oblikovane dubinom.
+UI.strings::Play music in the room	Pusti glazbu u prostoriji
+UI.strings::Gift Bow	Ukrasna mašna
+UI.strings::Adjustment	Prilagodba
+UI.strings::Last Control	Zadnja kontrola
+UI.strings::Looking for 4 tags	Traženje 4 oznake
+UI.strings::Show visuals in mapping	Prikaži vizuale pri mapiranju
+UI.strings::Autosave and Return Home	Automatski spremi i vrati se na početni zaslon
+UI.strings::Telephoto	Telefoto kamera
+UI.strings::BuiltInUltraWideCamera	Ultraširokokutna kamera
+UI.strings::Prismatic Reef	Prizmatični greben
+UI.strings::Hand Control	Upravljanje gestama
+UI.strings::Assign to Buttons	Dodijeli tipkama
+UI.strings::Amoeba Walk	Ameba u pokretu
+UI.strings::Gain	Pojačanje
+UI.strings::MIDI_MONITOR_NOTE_OFF	off
+UI.strings::No visuals yet	Još nema vizuala
+UI.strings::ENV	ENV
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS	Vitraj
+UI.strings::DEPTH_RETAKE	Snimi ponovno
+UI.strings::Wired MIDI	Žični MIDI
+UI.strings::4 tags locked	Zaključane 4 oznake
+UI.strings::Save Draft	Spremi skicu
+UI.strings::Color Spread	Raspon boja
+UI.strings::Terms of Use	Uvjeti korištenja
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL_DETAIL	Suprotni skenovi sudaraju se na dubinskim konturama.
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS	Zviježđa
+UI.strings::Primary Color	Primarna boja
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN	Digitalna kiša
+UI.strings::Eyes	Oči
+UI.strings::Grid Sections	Podjela mreže
+UI.strings::Blob Jello	Želatinozna masa
+UI.strings::Pixel Kaleido Burst	Pikselni kaleidoskopski prasak
+UI.strings::Preparing camera	Priprema kamere
+UI.strings::Remove	Ukloni
+UI.strings::This resets the colors and pattern on this page to their defaults.	Time se boje i uzorak na ovoj stranici vraćaju na zadane vrijednosti.
+UI.strings::Unassigned	Nedodijeljeno
+UI.strings::Camera	Kamera
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO	Puls jeke
+UI.strings::UI_REDO	Ponovi
+UI.strings::Neon Ember	Neonski žar
+UI.strings::Let the lighting follow a live audio feed, mic, line-in, or system output.	Neka rasvjeta prati zvuk uživo, mikrofon, linijski ulaz ili izlaz sustava.
+UI.strings::Full	Puna rezolucija
+UI.strings::Restore to Defaults	Vrati zadane postavke
+UI.strings::Simplex	Simplex
+UI.strings::Edit	Uredi
+UI.strings::0.5x Ultra Wide	Ultraširokokutna 0,5×
+UI.strings::PHOTO_SHAPE_UNDO	Poništi
+UI.strings::Color	Boja
+UI.strings::Skip	Preskoči
+UI.strings::1x Wide	Širokokutna 1×
+UI.strings::Oil Swirl	Uljni vrtlog
+UI.strings::Configure Audio	Postavi zvuk
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE	Puls paralaksnog tkanja
+UI.strings::Pick an input source. You can change this any time in Settings.	Odaberi ulazni izvor. Možeš ga promijeniti bilo kad u Postavkama.
+UI.strings::Adjust Bass, Mid, and Treble bands	Prilagodi basove, srednje i visoke tonove
+UI.strings::Unused	Nekorišteno
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES_DETAIL	Valovi se šire od svakog obrisa i savijaju boje poput vode.
+UI.strings::PHOTO_SHAPE_HINT_OBJECTS	Dodirnite objekt da ga zadržite ili uklonite.
+UI.strings::Bubbles	Mjehurići
+UI.strings::Connections	Veze
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN	Neonski natpis
+UI.strings::Please try again.	Pokušaj ponovno.
+UI.strings::PHOTO_LINE_VISUALS_SUBTITLE	Rade samo s oblicima Linije fotografije.
+UI.strings::Style	Stil
+UI.strings::Device	Uređaj
+UI.strings::Follows the hit: holds while the sound stays above the line, then falls.	Prati udarac: drži se dok je zvuk iznad crte, a zatim pada.
+UI.strings::Pad or key	Pad ili tipka
+UI.strings::Receive wireless video from another device.	Bežično primajte video s drugog uređaja.
+UI.strings::Add Background Image	Dodaj pozadinsku sliku
+UI.strings::No controllable input selected	Nije odabran ulaz za upravljanje
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW	Duga
+UI.strings::Enable Mask Mode	Uključi način maske
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_DETAIL	Rastrgane dubinske linije promjenjivih boja puze po obliku.
+UI.strings::Grid Line Color	Boja linija mreže
+UI.strings::Shape	Oblik
+UI.strings::PHOTO_SHAPE_BRUSH_SIZE	Veličina kista
+UI.strings::Front Camera	Prednja kamera
+UI.strings::How will you drive the show?	Kako želiš upravljati nastupom?
+UI.strings::Pick the source you want to analyze for live audio-reactive effects.	Odaberi izvor zvuka za analizu i efekte koji reagiraju na zvuk uživo.
+UI.strings::Neon	Neon
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_DETAIL	Dugine dubinske linije putuju i pulsiraju zajedno.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_DETAIL	Topli kovani metal pod svjetlom koje se polako pomiče.
+UI.strings::PHOTO_DEPTH_LOADING	Učitavanje fotografije…
+UI.strings::Switch Scene (Backward)	Prebaci scenu (natrag)
+UI.strings::Connected: %@	Povezano: %@
+UI.strings::Abstract Ink Vortex	Apstraktni vrtlog tinte
+UI.strings::UI_IMPORT_FROM_PHOTOS	Uvezi iz Fotografija
+UI.strings::PHOTO_DEPTH_EFFECT_PRISM_GLASS_DETAIL	Staklo duginih boja koje lomi svjetlost, s pokretnim odsjajima na površini.
+UI.strings::Recommended	Preporučeno
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON_DETAIL	Pokretno svjetlo otkriva visinu kroz odsjaje i bačene sjene.
+UI.strings::Filled	Ispunjeno
+UI.strings::Text	Tekst
+UI.strings::Live VJ	VJ uživo
+UI.strings::Overlay Accent	Naglasak preklapanja
+UI.strings::PHOTO_DEPTH_EFFECT_STAINED_GLASS_DETAIL	Svjetleća stakalca u bojama dragulja savijaju se prema dubini objekta.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP_DETAIL	Granica boja iznova prelazi kroz dubinu u jednom smjeru.
+UI.strings::Shader	Shader
+UI.strings::Adjust	Prilagodi
+UI.strings::Controls the local mapping editor shape design.	Određuje izgled oblika u uređivaču mapiranja na ovom uređaju.
+UI.strings::DEPTH_CROP_GUIDE	Povuci kutove za promjenu veličine ili povuci unutar okvira za pomicanje. „Pravokutnik” zadržava ravne rubove; „Slobodno” pomiče svaki kut zasebno.
+UI.strings::Pie Shape	Kružni isječak
+UI.strings::Allow camera access in Settings to use hand and face tracking.	Dopusti pristup kameri u Postavkama za praćenje ruku i lica.
+UI.strings::Timeline	Vremenska crta
+UI.strings::Squiggle Contours	Valovite konture
+UI.strings::Interference	Interferencija
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS	Kristalne fasete
+UI.strings::DEPTH_DETECTION_SUBTITLE	Pretvorite fotografiju u oblik s vizualima koji prate dubinu.
+UI.strings::Monthly	Mjesečno
+UI.strings::No HomeKit light bulbs found.	Nisu pronađene HomeKit žarulje.
+UI.strings::External	Vanjski
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM_DETAIL	Razgranate munje prate reljef uz blagi naknadni sjaj.
+UI.strings::Sine Warp Thing	Sinusno izobličenje
+UI.strings::%.2f Hz	%.2f Hz
+UI.strings::Abstract Plasma Fog	Apstraktna plazmatska magla
+UI.strings::Any	Bilo koja
+UI.strings::Brush Cycle	Ciklus kista
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD	Puls oblaka točaka
+UI.strings::Vhs Tape Contour	Konture VHS vrpce
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL_DETAIL	Hladni povratni sken otkriva fine dubinske stupnjeve.
+UI.strings::Abstract Pulse Veins	Apstraktne pulsirajuće žile
+UI.strings::Listening for Note	Čekanje na notu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_LOOP	Puls pukotine u petlji
+UI.strings::No device connected	Nema povezanog uređaja
+UI.strings::Follows the key: holds while it's down, falls when it lifts.	Prati tipku: drži se dok je pritisnuta, a pada kad se otpusti.
+UI.strings::Recent	Nedavno
+UI.strings::Get notified	Uključi obavijesti
+UI.strings::Play All Visuals	Reproduciraj sve vizuale
+UI.strings::Play Once	Reproduciraj jednom
+UI.strings::Restore Purchases	Obnovi kupnje
+UI.strings::Synthwave Chrome Road	Synthwave kromirana cesta
+UI.strings::Delete	Izbriši
+UI.strings::Tags locked. Capturing...	Oznake zaključane. Snimanje…
+UI.strings::PHOTO_DEPTH_EFFECT_MOSAIC_SHATTER_DETAIL	Slika se raspada u pokretne pločice vitraja.
+UI.strings::PULSE_VISUALS	Puls
+UI.strings::PHOTO_DEPTH_CAPTURE_GUIDE	Snimi ili odaberi fotografiju. Uklonit ćemo pozadinu i izračunati dubinu na tvom uređaju.
+UI.strings::Audio Sync settings are project-wide on all visuals.	Postavke sinkronizacije zvuka vrijede za cijeli projekt i sve vizuale.
+UI.strings::Bend	Bend
+UI.strings::Kaleido2	Kaleidoskop 2
+UI.strings::Chrome Weave	Kromirano tkanje
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES	Plameni rubova
+UI.strings::Psychedelic Velvet Star	Psihodelična baršunasta zvijezda
+UI.strings::DEPTH_CROP_RESET	Poništi obrezivanje
+UI.strings::Get Started	Započni
+UI.strings::Sky	Nebesko plava
+UI.strings::Bend ch %d	Bend kan. %d
+UI.strings::Would you like push notifications?	Želiš li push obavijesti?
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_SLOPE_CURRENT	Puls struja niz padine
+UI.strings::Mapping Design	Izgled mapiranja
+UI.strings::Ask us a question or let us know how we can improve Lazy Lighting.	Postavi pitanje ili nam reci kako možemo poboljšati Lazy Lighting.
+UI.strings::Open Audio MIDI Setup on your Mac	Otvori Audio MIDI Setup na Macu
+UI.strings::DEPTH_REVIEW_GUIDE	Svjetlije je bliže. Dalje dodaje oblik na njegov položaj na fotografiji; za poravnanje ga pomakni i izobliči.
+UI.strings::Smart Bulb	Pametna žarulja
+UI.strings::Template Image Opacity	Neprozirnost slike predloška
+UI.strings::Draw	Crtaj
+UI.strings::Bank Controls	Kontrole banke
+UI.strings::Ambient Glow	Ambijentalni sjaj
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES_DETAIL	Izohipse iscrtane svjetlom i sjenom klize preko slike.
+UI.strings::BuiltInTrueDepthCamera	TrueDepth kamera
+UI.strings::Use the built-in camera or add an external feed.	Koristi ugrađenu kameru ili dodaj vanjski videoizvor.
+UI.strings::Laser Lattice	Laserska rešetka
+UI.strings::Brush Speed	Brzina kista
+UI.strings::Face Tracking adds eye circle controls here.	Praćenje lica ovdje dodaje kontrole krugova oko očiju.
+UI.strings::Onion Skin Frames	Referentne sličice
+UI.strings::Large-scale mapping	Mapiranje velikih površina
+UI.strings::Accent	Naglasna boja
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL_DETAIL	Nježne sedefaste boje svjetlucaju po konturama površine.
+UI.strings::PHOTO_LINES_SUBTITLE	Pretvorite sliku ili fotografiju u oblik s vizualima koji prate njezine linije.
+UI.strings::Clear	Očisti
+UI.strings::Window	Prozor
+UI.strings::Free	Slobodno
+UI.strings::DEPTH_USE_PHOTO	Upotrijebi fotografiju
+UI.strings::On the main device, choose Live Video Input, then Search for Remote Video.	Na glavnom uređaju odaberite „Ulaz videa uživo”, a zatim „Traži udaljeni video”.
+UI.strings::Ready	Spremno
+UI.strings::BEST SIGNAL	Najbolji signal
+UI.strings::Privacy Policy	Pravila privatnosti
+UI.strings::Psychedelic	Psihodelično
+UI.strings::Saved	Spremljeno
+UI.strings::Not assigned	Nije dodijeljeno
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_DETAIL	Dubinske ploče dišu i pale se u kaskadi.
+UI.strings::Info	Informacije
+UI.strings::Stop Cast	Zaustavi emitiranje
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_DETAIL	Spiralne dubinske linije okreću se po površini.
+UI.strings::Sketch Animation	Crtana animacija
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS_DETAIL	Svjetlosni kometi jure duž svake linije na fotografiji.
+UI.strings::Speed	Brzina
+UI.strings::Special Offer	Posebna ponuda
+UI.strings::React to your mapped shapes	Reagiraju na mapirane oblike
+UI.strings::Fade	Blijeđenje
+UI.strings::Looking for body	Traženje tijela
+UI.strings::Neon Ribbons	Neonske vrpce
+UI.strings::No saved sketches yet.	Još nema spremljenih crteža.
+UI.strings::PHOTO_SHAPE_HINT_BRUSH	Bojite da obrišete područja ili ih ponovno dodate. Dva prsta pomiču i zumiraju.
+UI.strings::UI_ERROR_MESSAGE_FORMAT	Pogreška: %1$@
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES	Baršunasti valovi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_DETAIL	Užareni dubinski prstenovi lebde i trepere poput vrućeg ugljena.
+UI.strings::Density	Gustoća
+UI.strings::Your project will be auto-saved.	Projekt će se automatski spremiti.
+UI.strings::Psychedelic Candy Warp	Psihodelični iskrivljeni slatkiši
+UI.strings::PHOTO_DEPTH_DOWNLOAD_FAILED	Model dubine nije moguće preuzeti. Provjeri vezu i dodirni Pokušaj ponovno.
+UI.strings::Warp	Izobličenje
+UI.strings::Triangle	Trokutni val
+UI.strings::White	Bijela
+UI.strings::Auto	Auto
+UI.strings::Switch Scene (Forward)	Prebaci scenu (naprijed)
+UI.strings::Shaders	Shaderi
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE_DETAIL	Pulsirajuće svjetleće stanice klize po fotografiranoj površini.
+UI.strings::External Watermark	Vanjski vodeni žig
+UI.strings::App animations can cause visuals to lag or drop frames.	Animacije aplikacije mogu uzrokovati kašnjenje ili ispuštanje sličica.
+UI.strings::Border Color	Boja ruba
+UI.strings::PHOTO_LINES_FEWER	Manje linija
+UI.strings::Your current session will close.	Trenutačna sesija će se zatvoriti.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL_DETAIL	Vruća fronta za sobom ostavlja užarene slojeve.
+UI.strings::Camera access is needed	Potreban je pristup kameri
+UI.strings::Microphone	Mikrofon
+UI.strings::PHOTO_DEPTH_FAILED	Ovu sliku nije moguće obraditi. Pokušaj ponovno ili se vrati i odaberi drugu fotografiju.
+UI.strings::PHOTO_DEPTH_CLOSE	Zatvori
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS	Oceanski odsjaji
+UI.strings::PHOTO_DEPTH_NO_SUBJECT	Nije pronađen objekt u prvom planu. Vrati se i pokušaj s fotografijom na kojoj se objekt jasnije odvaja od pozadine.
+UI.strings::Line-in or System Output	Linijski ulaz ili izlaz sustava
+UI.strings::LFO	LFO
+UI.strings::Double-click Network in MIDI Studio	U MIDI studiju dvaput klikni Mreža
+UI.strings::Reset	Vrati izvorno
+UI.strings::Oscillo Ring	Oscilirajući prsten
+UI.strings::Synthwave Glow Rain	Synthwave svjetleća kiša
+UI.strings::UI_SAVE	Spremi
+UI.strings::Amoeba Smooth	Glatka ameba
+UI.strings::Ring	Prsten
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP_DETAIL	Slika se gradi od pokretnih stripovskih točkica.
+UI.strings::Turn on notifications to hear about new features and helpful reminders.	Uključi obavijesti o novim značajkama i korisne podsjetnike.
+UI.strings::UI_OPEN	Otvori
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_ORIGINAL	Puls leda (izvornik)
+UI.strings::Sine	Sinusni val
+UI.strings::Mint	Menta
+UI.strings::PHOTO_LINES_TRACING	Praćenje linija…
+UI.strings::Choose Parameter	Odaberi parametar
+UI.strings::DEPTH_CROP_FREE	Slobodno
+UI.strings::Disable app animations	Isključi animacije aplikacije
+UI.strings::Tune the live value chips and tracking markers you see on the camera.	Prilagodite pokazatelje vrijednosti uživo i oznake praćenja na slici kamere.
+UI.strings::Previous Sketches	Prethodni crteži
+UI.strings::UI_CAMERA	Kamera
+UI.strings::Pixel Acid Checker	Psihodelična pikselna šahovnica
+UI.strings::Enable audio reactive	Uključi reakciju na zvuk
+UI.strings::Liquid	Tekućina
+UI.strings::Bluetooth MIDI	Bluetooth MIDI
+UI.strings::Shape Aware	Reakcija na oblike
+UI.strings::Square Sequence Tiles	Pločice s nizom kvadrata
+UI.strings::Output	Izlaz
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS	Plazmatske vrpce
+UI.strings::Tap Learn, then press the button on your controller. Saved on this device for every project.	Dodirni „Nauči” pa pritisni tipku na kontroleru. Dodjela se sprema na ovom uređaju za sve projekte.
+UI.strings::Choose the setup that matches your controller, computer, or hardware.	Odaberi postavke za svoj kontroler, računalo ili uređaj.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_DETAIL	Skupine od tri jeke koje blijede prolaze kroz svaki dubinski sloj.
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT	Bočno svjetlo
+UI.strings::Redo	Ponovi
+UI.strings::Bass	Basovi
+UI.strings::Keep Editing	Nastavi uređivati
+UI.strings::Show Visual	Prikaži vizual
+UI.strings::Checkerboard Sections	Polja šahovnice
+UI.strings::AUD	ZVUK
+UI.strings::Allow microphone access and use room sound to drive the visual controls.	Dopusti mikrofon kako bi zvuk iz prostorije upravljao vizualima.
+UI.strings::Connect the controller with USB or an adapter	Spoji kontroler putem USB-a ili adaptera
+UI.strings::Time to rise to the top.	Vrijeme porasta do vrha.
+UI.strings::Pair controller	Upari kontroler
+UI.strings::Got feedback?	Imaš prijedlog?
+UI.strings::UI_RESET	Vrati izvorno
+UI.strings::Audio • Treble	Zvuk • Visoki
+UI.strings::DEPTH_REMOVING_BACKGROUND	Uklanjanje pozadine…
+UI.strings::Pixel Square Tunnel	Pikselni kvadratni tunel
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RELIEF_BEACON	Puls reljefnog svjetla
+UI.strings::CAMERA_FRONT_NAME_FORMAT	Prednja • %@
+UI.strings::Configure	Konfiguriraj
+UI.strings::Return Home?	Povratak na početnu?
+UI.strings::Cloudscape Drift	Plutajući oblaci
+UI.strings::Pick the tool that feels closest to your current workflow.	Odaberi alat koji najviše odgovara tvojem načinu rada.
+UI.strings::Recent Messages	Nedavne poruke
+UI.strings::Medium	Srednja
+UI.strings::Warp Plasma	Iskrivljena plazma
+UI.strings::Level it holds at while the trigger is on.	Razina na kojoj ostaje dok je okidač aktivan.
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE_DETAIL	Kovano zlato zasja kad blagi val dosegne svaki dubinski sloj.
+UI.strings::What audio should it follow?	Koji zvuk rasvjeta treba pratiti?
+UI.strings::MIDI Monitor	MIDI monitor
+UI.strings::BEST FOR COMPUTER SETUPS	Idealno za računalo
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE	Sonarski puls
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT	Topljenje boje
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM	Roj krijesnica
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER	Puls stepenica
+UI.strings::Use an audio interface, mixer, or routed output for cleaner signal.	Za čišći signal koristi audio sučelje, mikser ili preusmjereni izlaz.
+UI.strings::Ready-made video loops	Gotove videopetlje
+UI.strings::Tap to learn	Dodirni za dodjelu
+UI.strings::Off	Isključeno
+UI.strings::UI_SELECT_PHOTO	Odaberi fotografiju
+UI.strings::Time to fall back to zero once the trigger ends.	Vrijeme pada natrag na nulu nakon što okidač završi.
+UI.strings::Audio	Zvuk
+UI.strings::Grid	Mreža
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_DETAIL	Dva suprotna polja linija stvaraju svijetle sudare.
+UI.strings::PHOTO_DEPTH_EFFECT_RAINBOW_DETAIL	Glatke dugine boje izmjenjuju se kroz cijeli raspon dubine.
+UI.strings::Mid	Srednji
+UI.strings::Ready. Tags found.	Spremno. Oznake pronađene.
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW_DETAIL	Užarene žile rastaljene lave teku kroz površinu oblikovanu dubinom.
+UI.strings::%@ active	Aktivni izvor: %@
+UI.strings::PHOTO_DEPTH_EFFECT_OUTLINE_RIPPLES	Valovi obrisa
+UI.strings::Perfect for animating via timeline or reacting to audio	Idealno za animaciju na vremenskoj crti ili reakciju na zvuk
+UI.strings::Neon Runner	Neonska staza
+UI.strings::Hand Tracking	Praćenje ruku
+UI.strings::NO CABLES	Bez kabela
+UI.strings::Targets	Odredišta
+UI.strings::PHOTO_DEPTH_EFFECT_RADAR_SWEEP	Radarski snop
+UI.strings::LOW LATENCY	Mala latencija
+UI.strings::PHOTO_DEPTH_OK	U redu
+UI.strings::Move a knob, fader or pad — anything the controller sends shows up here.	Upotrijebi regulator, klizač ili pad — sve što kontroler pošalje, prikazat će se ovdje.
+UI.strings::Neon Strands	Neonske niti
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE	Puls polarne svjetlosti
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS	Neonske konture
+UI.strings::Synthwave Wire Tunnel	Synthwave žičani tunel
+UI.strings::Ready. Hold still.	Spremno. Ostanite mirni.
+UI.strings::Cycle Speed	Brzina ciklusa
+UI.strings::Live Performances	Nastupi uživo
+UI.strings::PHOTO_DEPTH_LIBRARY	Odaberi fotografiju
+UI.strings::All	Sve
+UI.strings::Modulation settings are project-wide on all visuals.	Postavke modulacije vrijede za cijeli projekt i sve vizuale.
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH_DETAIL	Slika se u naglim naletima raspada na blokove i razdvojene boje.
+UI.strings::UI_ADD	Dodaj
+UI.strings::Box Grid	Mreža kocki
+UI.strings::DEPTH_DOWNLOADING	Preuzimanje modela dubine…
+UI.strings::Live	Uživo
+UI.strings::UI_BACKGROUND	Pozadina
+UI.strings::Rotation	Rotacija
+UI.strings::Spin	Vrtnja
+UI.strings::PHOTO_SHAPE_HINT_NO_OBJECTS	Nisu pronađeni zasebni objekti. Područja uklonite alatom Briši.
+UI.strings::Nothing received yet	Još ništa nije primljeno
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE_DETAIL	Napukle ledene linije klize i svjetlucaju kroz dubinu.
+UI.strings::OK	U redu
+UI.strings::Applies to the external display output.	Primjenjuje se na prikaz na vanjskom zaslonu.
+UI.strings::We can let you know about new templates, feature drops, and helpful reminders.	Možemo te obavijestiti o novim predlošcima, značajkama i korisnim podsjetnicima.
+UI.strings::Power	Napajanje
+UI.strings::Note	Nota
+UI.strings::Restore	Vrati
+UI.strings::PHOTO_DEPTH_CAMERA_DENIED	Dopusti aplikaciji Lazy Lighting pristup kameri u Postavkama ili odaberi fotografiju u nastavku.
+UI.strings::Synthwave	Synthwave
+UI.strings::Abstract Pulse Web	Apstraktna pulsirajuća mreža
+UI.strings::Microphone access denied	Pristup mikrofonu odbijen
+UI.strings::Geometric	Geometrijsko
+UI.strings::Min	Min.
+UI.strings::Open MIDI settings and confirm it appears	Otvori MIDI postavke i provjeri prikazuje li se uređaj
+UI.strings::PHOTO_DEPTH_EFFECT_PAINT_MELT_DETAIL	Svijetla boja kaplje u prugama dok je rub ne zaustavi.
+UI.strings::Press a button…	Pritisni tipku…
+UI.strings::DEPTH_REVIEW_TITLE	Provjeri dubinu
+UI.strings::Neon Boxes	Neonske kocke
+UI.strings::Projection Mapping	Projekcijsko mapiranje
+UI.strings::Source	Izvor
+UI.strings::Flow Gradient	Tekući gradijent
+UI.strings::Sketch Flow	Tijek crtanja
+UI.strings::Brightness	Svjetlina
+UI.strings::Fit	Prilagodba
+UI.strings::Turbo Lence	Turbulencija
+UI.strings::CAMERAS	Kamere
+UI.strings::Frames Per Second	Sličice u sekundi
+UI.strings::PHOTO_DEPTH_EFFECT_CONSTELLATIONS_DETAIL	Kutovi i spojevi postaju svjetlucave zvijezde povezane u zviježđa.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST	Kozmička prašina
+UI.strings::Photo Library	Fototeka
+UI.strings::MIDI_MONITOR_NOTE_ON	on
+UI.strings::UI_DOWNLOAD	Preuzmi
+UI.strings::PHOTO_DEPTH_CAMERA	Snimi fotografiju
+UI.strings::Controller	Kontroler
+UI.strings::CC	CC
+UI.strings::Annual	Godišnje
+UI.strings::DEPTH_RETRY	Pokušaj ponovno
+UI.strings::Incoming MIDI ready	MIDI ulaz spreman
+UI.strings::Undo	Poništi
+UI.strings::Ball Drop	Padajuće kugle
+UI.strings::Holiday	Blagdani
+UI.strings::%.1f Hz	%.1f Hz
+UI.strings::Treble	Visoki
+UI.strings::DEPTH_SETTING_UP	Priprema prepoznavanja dubine…
+UI.strings::Input	Ulaz
+UI.strings::Open Settings	Otvori Postavke
+UI.strings::REMOTE_VIDEO_CONNECTING_FORMAT	Povezivanje s %@…
+UI.strings::Choose the input source	Odaberi ulazni izvor
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN	Lasersko skeniranje
+UI.strings::How is MIDI connected?	Kako je MIDI povezan?
+UI.strings::Ableton, Logic, Resolume, or another app sending Network MIDI.	Ableton, Logic, Resolume ili druga aplikacija koja šalje mrežni MIDI.
+UI.strings::PHOTO_DEPTH_EFFECT_HALFTONE_POP	Rasterski pop
+UI.strings::Brush Size	Veličina kista
+UI.strings::Visuals & Motion	Vizuali i kretanje
+UI.strings::Connect an interface or routed system output, then choose the source.	Spoji audio sučelje ili preusmjereni izlaz sustava pa odaberi izvor.
+UI.strings::Custom	Prilagođeno
+UI.strings::Shapes	Oblici
+UI.strings::FOUND	Pronađeno
+UI.strings::Move	Kretanje
+UI.strings::Play	Reproduciraj
+UI.strings::Pop-up events	Privremena događanja
+UI.strings::Hue	Nijansa
+UI.strings::UI_SEND	Pošalji
+UI.strings::PHOTO_DEPTH_EFFECT_CRYSTAL_FACETS_DETAIL	Fasete u bojama dragulja hvataju pokretno svjetlo na dubinskoj karti.
+UI.strings::Psychedelic Oil	Psihodelično ulje
+UI.strings::BuiltInWideAngleCamera	Širokokutna kamera
+UI.strings::Brand new to this	Tek počinjem
+UI.strings::Exporting...	Izvoz…
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_DETAIL	Zelene i ljubičaste svjetlosne zavjese savijaju se i lebde s dubinom.
+UI.strings::PHOTO_DEPTH_TITLE	Prepoznavanje dubine
+UI.strings::Dot	Točka
+UI.strings::Return Rate	Brzina povratka
+UI.strings::Solid Color	Puna boja
+UI.strings::Video	Video
+UI.strings::DEPTH_SOURCE_WHOLE_PHOTO	Cijela fotografija
+UI.strings::Band	Pojas
+UI.strings::DEPTH_VISUALS_SUBTITLE	Rade samo s dubinskim oblicima.
+UI.strings::Neon Contour Field	Polje neonskih kontura
+UI.strings::Pixel Plasma Tiles	Pikselne plazmatske pločice
+UI.strings::Random	Nasumično
+UI.strings::Audio Bands	Frekvencijski pojasevi
+UI.strings::Abstract Matter Bloom	Apstraktno cvjetanje materije
+UI.strings::Mask	Maska
+UI.strings::Resume Last Drawing	Nastavi posljednji crtež
+UI.strings::Importing video	Uvoz videa
+UI.strings::Save Current Frame to Photos	Spremi trenutačnu sličicu u Fotografije
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL	Puls jeke (izvornik)
+UI.strings::Watermark	Vodeni žig
+UI.strings::Modulation	Modulacija
+UI.strings::Tracked Parameters	Praćeni parametri
+UI.strings::Eye Indicators	Pokazatelji očiju
+UI.strings::One Shot	One Shot
+UI.strings::Watermark Settings	Postavke vodenog žiga
+UI.strings::Abstract Ribbon Storm	Apstraktna oluja vrpci
+UI.strings::Turn one control at a time.	Okrećite jednu kontrolu odjednom.
+UI.strings::Attack	Napad
+UI.strings::GREAT FOR AMBIENT ROOMS	Idealno za ambijentalnu rasvjetu
+UI.strings::PHOTO_SHAPE_TITLE	Izrez objekta
+UI.strings::3D	3D
+UI.strings::No face-linked parameters yet	Još nema parametara povezanih s licem
+UI.strings::Lavender	Lavanda
+UI.strings::DEPTH_DETECTION_TITLE	Prepoznavanje dubine
+UI.strings::Treb	Visoki
+UI.strings::CTRL	KONTR.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ECHO_ORIGINAL_DETAIL	Nekoliko svijetlih jeka putuje kroz dubinske slojeve.
+UI.strings::Listening for CC	Čekanje na CC
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL	Puls stepenica (izvornik)
+UI.strings::Allow microphone access when prompted	Dopusti pristup mikrofonu kad se zatraži
+UI.strings::Rot	rot.
+UI.strings::Bubble Edge	Rub mjehurića
+UI.strings::Opacity (All)	Neprozirnost (sve)
+UI.strings::PHOTO_DEPTH_EFFECT_RAKING_LIGHT_DETAIL	Niska svjetiljka kruži oko slike i kleše njene poteze u reljef.
+UI.strings::Value Indicators	Pokazatelji vrijednosti
+UI.strings::Abstract Square Tunnel	Apstraktni kvadratni tunel
+UI.strings::Sides	Stranice
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL	Puls pukotine (izvornik)
+UI.strings::Turbulence	Turbulencija
+UI.strings::Trigger	Okidač
+UI.strings::PHOTO_LINES_ADD_SHAPE	Dodaj oblik
+UI.strings::ch %d	kan. %d
+UI.strings::PHOTO_DEPTH_EFFECT_VELVET_WAVES_DETAIL	Oblikovani baršunasti nabori hvataju meko obojeno svjetlo.
+UI.strings::Connect your audio interface or mixer	Spoji audio sučelje ili mikser
+UI.strings::Overlay Indicators	Pokazatelji preko slike
+UI.strings::MIDI controller connected	MIDI kontroler povezan
+UI.strings::Missing Visual	Nedostaje vizual
+UI.strings::How to set up Network MIDI in Ableton / Logic	Postavljanje mrežnog MIDI-ja u Abletonu / Logicu
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW	Puls duge
+UI.strings::Position	Položaj
+UI.strings::No parameters available	Nema dostupnih parametara
+UI.strings::PHOTO_LINES_MORE	Više linija
+UI.strings::Plasma Glow	Plazmatski sjaj
+UI.strings::Visuals	Vizuali
+UI.strings::LIVE VIDEO	Video uživo
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH_BEST	Podržava vizuale dubine
+UI.strings::Synth Tiles	Synth pločice
+UI.strings::Not Now	Ne sada
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD_PULSE	Puls rastaljenog zlata
+UI.strings::USB MIDI Device	USB MIDI uređaj
+UI.strings::Audio • Total	Zvuk • Ukupno
+UI.strings::No active visual	Nema aktivnog vizuala
+UI.strings::Switching camera	Promjena kamere
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE_DETAIL	Reflektirajući krom pojavljuje se dok blagi val prolazi kroz svaki dubinski sloj.
+UI.strings::Background Image	Pozadinska slika
+UI.strings::Neon Pulse	Neonski puls
+UI.strings::Wireless MIDI	Bežični MIDI
+UI.strings::Try again	Pokušaj ponovno
+UI.strings::Taking photo	Snimanje fotografije
+UI.strings::Split Canvas	Podijeli platno
+UI.strings::DAW	DAW
+UI.strings::PHOTO_SHAPE_CUTOUT_TITLE	Vaš izrez
+UI.strings::Professional Install	Profesionalna instalacija
+UI.strings::Enable this iPhone in the Directory list	Uključi ovaj iPhone na popisu Imenik
+UI.strings::Pause All Visuals	Pauziraj sve vizuale
+UI.strings::Customize	Prilagodi
+UI.strings::Close Sketch	Zatvori crtež
+UI.strings::Dual Wide	Dvostruka širokokutna kamera
+UI.strings::Network Session 1	Mrežna sesija 1
+UI.strings::PHOTO_DEPTH_EFFECT_BIOLUMINESCENCE	Bioluminiscencija
+UI.strings::4 tags found	Pronađene 4 oznake
+UI.strings::Neon Aurora	Neonska aurora
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE_DETAIL	Svako područje boje polako mijenja nijansu u vlastitom ritmu.
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RAINBOW_ORIGINAL	Puls duge (izvornik)
+UI.strings::Sine Warp	Sinusno izobličenje
+UI.strings::Videos	Videozapisi
+UI.strings::UI_SELECT_ALL	Odaberi sve
+UI.strings::PHOTO_DEPTH_EFFECT_PLASMA_RIBBONS_DETAIL	Jarke neonske vrpce vijugaju oko fotografirane površine.
+UI.strings::PHOTO_LINE_VISUALS	Linije fotografije
+UI.strings::Watch · 2 min	Pogledaj · 2 min
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_PARALLAX_WEAVE_DETAIL	Istkane svjetlosne niti pomiču se različitim brzinama po dubinskoj površini.
+UI.strings::No Source	Nema izvora
+UI.strings::Start	Pokreni
+UI.strings::Turn on Bluetooth for this device	Uključi Bluetooth na ovom uređaju
+UI.strings::Menu	Izbornik
+UI.strings::Crop	Obreži
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA_PULSE_DETAIL	Meki dim polarne svjetlosti pulsira kroz dubinu fotografije.
+UI.strings::Visual	Vizual
+UI.strings::PHOTO_DEPTH_EFFECT_LIVING_PALETTE	Živa paleta
+UI.strings::Synthwave Neon Sun Bands	Synthwave prugasto neonsko sunce
+UI.strings::PHOTO_DEPTH_EFFECT_DATA_GLITCH	Digitalna greška
+UI.strings::TRACKING_CONTROL_RANGE_FORMAT	Raspon: %@
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE_ORIGINAL	Puls interferencije (izvornik)
+UI.strings::PHOTO_LINES_SENSITIVITY_TITLE	Osjetljivost linija
+UI.strings::Channel %d	Kanal %d
+UI.strings::BuiltInTripleCamera	Trostruka kamera
+UI.strings::Ready. Looking for 4 tags.	Spremno. Traženje 4 oznake.
+UI.strings::Tap to enable microphone	Dodirni za uključivanje mikrofona
+UI.strings::PHOTO_DEPTH_EFFECT_CROSSHATCH_DETAIL	Potezi pera od svjetla prate kist i ponovno crtaju sliku.
+UI.strings::Audio Reactive	Reakcija na zvuk
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ICE	Puls leda
+UI.strings::PHOTO_DEPTH_EFFECT_SONAR_PULSE_DETAIL	Svjetleći sken putuje od udaljenih površina prema bližima.
+UI.strings::Time to settle from the top down to the sustain level.	Vrijeme spuštanja s vrha na razinu održavanja.
+UI.strings::PHOTO_SHAPE_TYPE_DEPTH	Dubina
+UI.strings::UI_PAIR	Upari
+UI.strings::Hand	Ruka
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_SIGN_DETAIL	Svaki obris postaje zujeća, treperava neonska cijev.
+UI.strings::Pixel	Piksel
+UI.strings::PHOTO_SHAPE_TYPE_LINES	Linije
+UI.strings::Searching for main device...	Traženje glavnog uređaja…
+UI.strings::UI_RENAME	Preimenuj
+UI.strings::Icon	Ikona
+UI.strings::Enable Network Session 1 on your Mac and point it at this iPhone.	Uključi mrežnu sesiju 1 na Macu i poveži je s ovim iPhoneom.
+UI.strings::Parameter	Parametar
+UI.strings::VJ Loops	VJ petlje
+UI.strings::Music & DAWs	Glazba i DAW
+UI.strings::PHOTO_DEPTH_EFFECT_ELECTRIC_STORM	Električna oluja
+UI.strings::Waveform	Valni oblik
+UI.strings::FASTEST SETUP	Brzo postavljanje
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT	Puls orbite
+UI.strings::Large	Velika
+UI.strings::Connect your DAW	Poveži DAW
+UI.strings::DEPTH_RETRY_GUIDE	Pokušaj ponovno ili snimi novu fotografiju.
+UI.strings::Distance	Udaljenost
+UI.strings::Loading HomeKit bulbs...	Učitavanje HomeKit žarulja...
+UI.strings::Contours	Konture
+UI.strings::Release	Otpuštanje
+UI.strings::Search for Remote Video	Traži udaljeni video
+UI.strings::Body tracking test	Test praćenja tijela
+UI.strings::Effects	Efekti
+UI.strings::Live Video	Video uživo
+UI.strings::Connect input	Poveži ulaz
+UI.strings::Back	Natrag
+UI.strings::PHOTO_LINES_NONE_FOUND	Nisu pronađene linije. Pomakni klizač prema „Više linija”.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS_DETAIL	Kapi kiše se skupljaju i klize niz staklo, savijajući boje iza njega.
+UI.strings::Abstract Shape Rift	Apstraktni procjep oblika
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW_DETAIL	Boja teče duž vlastitih poteza kista.
+UI.strings::Use as Remote Video	Koristi kao udaljeni video
+UI.strings::Color Explosion	Eksplozija boja
+UI.strings::PHOTO_DEPTH_EFFECT_DIGITAL_RAIN_DETAIL	Stupci svjetlećih znakova padaju niz reljef površine.
+UI.strings::Secondary Color	Sekundarna boja
+UI.strings::PHOTO_DEPTH_EFFECT_OCEAN_CAUSTICS_DETAIL	Svjetlucavo svjetlo poput onog u bazenu teče po dubini tvog objekta.
+UI.strings::Levels Squares	Slojeviti kvadrati
+UI.strings::Bands	Pojasevi
+UI.strings::Neon Polys	Neonski poligoni
+UI.strings::PHOTO_DEPTH_ZOOM_HINT	Raširi prste ili dvaput dodirni za pregled rubova. Šahovnica označava prozirnost.
+UI.strings::Circle Sequence Static	Statični niz krugova
+UI.strings::PHOTO_DEPTH_EFFECT_NEON_CONTOURS_DETAIL	Svjetleće konturne linije putuju po površinama iste dubine.
+UI.strings::Welcome to Lazy Lighting	Dobro došli u Lazy Lighting
+UI.strings::Abstract Cloud Tunnel	Apstraktni tunel oblaka
+UI.strings::Wireless Cast	Bežično emitiranje
+UI.strings::Lazy Lighting Pro	Lazy Lighting Pro
+UI.strings::Dual Camera	Dvostruka kamera
+UI.strings::DEPTH_CROP_RECTANGLE	Pravokutnik
+UI.strings::Square	Pravokutni val
+UI.strings::Torch	Svjetiljka
+UI.strings::Camera output unavailable	Izlaz kamere nije dostupan
+UI.strings::Hardware input	Hardverski ulaz
+UI.strings::PHOTO_DEPTH_EFFECT_MOLTEN_GOLD	Rastaljeno zlato
+UI.strings::Audio • Mid	Zvuk • Srednji
+UI.strings::Audio Input	Audio ulaz
+UI.strings::Close	Zatvori
+UI.strings::PHOTO_DEPTH_EMPTY_MASK	Izrez je prazan. Smanji prag, proširi rub ili poništi prilagodbe.
+UI.strings::Decay	Opadanje
+UI.strings::PHOTO_SHAPE_TAG_DEPTH	Način dubine
+UI.strings::Connect Parameter	Dodijeli parametar
+UI.strings::Return Home	Na početni zaslon
+UI.strings::Map	Mapiranje
+UI.strings::Take a Picture	Snimi fotografiju
+UI.strings::Face	Lice
+UI.strings::FPS	FPS
+UI.strings::BuiltInTelephotoCamera	Telefoto kamera
+UI.strings::Halloween	Noć vještica
+UI.strings::Hue Cycle	Ciklus nijanse
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_GLASS_STRATA_DETAIL	Obojeni stakleni slojevi razdvajaju se i lome svjetlost dok se kreću.
+UI.strings::Press a key on your MIDI device…	Pritisni tipku na MIDI uređaju…
+UI.strings::Tunnel	Tunel
+UI.strings::Oil Flow	Tok ulja
+UI.strings::Flow	Tok
+UI.strings::Audio • Bass	Zvuk • Basovi
+UI.strings::Shows Mask and Cutout controls in the Fit tab.	Prikazuje kontrole maske i izreza na kartici Prilagodba.
+UI.strings::Size	Veličina
+UI.strings::PHOTO_DEPTH_EFFECT_BRUSH_FLOW	Tok kista
+UI.strings::DEPTH_NEXT	Dalje · Dodaj oblik
+UI.strings::Kaleido 2	Kaleidoskop 2
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME	Tekući krom
+UI.strings::Controls	Kontrole
+UI.strings::Reactive	Reaktivno
+UI.strings::PHOTO_DEPTH_EFFECT_IRIDESCENT_PEARL	Svjetlucavi biser
+UI.strings::Select a bulb, then adjust the controls.	Odaberite žarulju pa prilagodite kontrole.
+UI.strings::Tap	Otkucaj tempa
+UI.strings::Neon Smoke	Neonski dim
+UI.strings::Onion Skin	Preklop sličica
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM	Hologram
+UI.strings::Things at home	Predmeti u domu
+UI.strings::Draw your own flowing visuals	Crtaj vlastite tekuće vizuale
+UI.strings::Box Ray	Zrake kocki
+UI.strings::Fairy Lights	Lampice
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT_BEST	Podržava obične vizuale i videozapise
+UI.strings::Glow	Sjaj
+UI.strings::USB MIDI keyboards, drum pads, interfaces, and hardware controllers.	USB MIDI klavijature, bubnjarski padovi, sučelja i hardverski kontroleri.
+UI.strings::UI_RETURN_HOME_AUTOSAVED	Vaš će se projekt automatski spremiti.
+UI.strings::Tap a lighting control and move a knob or key	Dodirni kontrolu rasvjete pa okreni regulator ili pritisni tipku
+UI.strings::Max	Maks.
+UI.strings::FX	Efekti
+UI.strings::Export	Izvezi
+UI.strings::REMOTE_VIDEO_SENDING_FORMAT	Slanje videa na %@
+UI.strings::PHOTO_DEPTH_EFFECT_LIGHTNING_LINES	Munjevite linije
+UI.strings::Save Failed	Spremanje nije uspjelo
+UI.strings::TRACKING VALUE	Vrijednost praćenja
+UI.strings::Liquid Bubbles	Tekući mjehurići
+UI.strings::Look	Izgled
+UI.strings::How do you plan to use Lazy Lighting?	Kako planiraš koristiti Lazy Lighting?
+UI.strings::Saw	Pilasti val
+UI.strings::Dist	udalj.
+UI.strings::Triple Camera	Trostruka kamera
+UI.strings::iPhone Microphone	Mikrofon iPhonea
+UI.strings::UI_TEST_PROJECT_NOT_SAVED	Probni projekt – Promjene se ne spremaju
+UI.strings::Preview	Pregled
+UI.strings::Purchase Failed	Kupnja nije uspjela
+UI.strings::PHOTO_DEPTH_EFFECT_LINE_RUNNERS	Svjetlosni trkači
+UI.strings::DEPTH_CUTOUT_GUIDE	Upotrijebi ovaj izrez za izračun dubine.
+UI.strings::PHOTO_DEPTH_EFFECT_EDGE_FLAMES_DETAIL	Plamenovi se dižu i trepere sa svakog obrisa.
+UI.strings::Opacity	Neprozirnost
+UI.strings::DEPTH_EDIT_CROP	Uredi obrezivanje
+UI.strings::Show Watermark	Prikaži vodeni žig
+UI.strings::PHOTO_SHAPE_TOOL_RESTORE	Dodaj
+UI.strings::VHS Tape Contour	Konture VHS vrpce
+UI.strings::PHOTO_DEPTH_EFFECT_LAVA_FLOW	Tok lave
+UI.strings::Abstract Pulse Core	Apstraktna pulsirajuća jezgra
+UI.strings::Envelope	Ovojnica
+UI.strings::Add visuals on the play screen first	Prvo dodaj vizuale na zaslonu reprodukcije
+UI.strings::PHOTO_DEPTH_EFFECT_HOLOGRAM_DETAIL	Tirkizne linije skeniranja i svjetleći rubovi otkrivaju reljef površine.
+UI.strings::Image	Slika
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_POINT_CLOUD_DETAIL	Oblik postaje točke raspoređene prema dubini koje se okreću u prostoru.
+UI.strings::ADJUSTMENT	Prilagodba
+UI.strings::UI_SHAPE	Oblik
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT_ORIGINAL_DETAIL	Pokretna granica mijenja boje dubinskih stupnjeva.
+UI.strings::Hobby	Hobi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_INTERFERENCE	Puls interferencije
+UI.strings::Display visual on creation	Prikaži vizuale pri izradi
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL_DETAIL	Zakrivljene fronte skena kruže iznad nepomičnih dubinskih linija.
+UI.strings::RECOMMENDED FOR LIVE SETS	Preporučeno za nastupe uživo
+UI.strings::Pixel Rainbow Spiral	Pikselna dugina spirala
+UI.strings::Body Tracking	Praćenje tijela
+UI.strings::Import	Uvezi
+UI.strings::Move a knob or key to test incoming MIDI	Okreni regulator ili pritisni tipku za provjeru MIDI ulaza
+UI.strings::Capturing without tags	Snimanje bez oznaka
+UI.strings::Fires each time the volume rises past the line below.	Okida se svaki put kad glasnoća prijeđe crtu ispod.
+UI.strings::PHOTO_SHAPE_SUBTITLE	Fotografirajte predmet ili sliku.
+UI.strings::Secondary	Sekundarna boja
+UI.strings::Checkerboard	Šahovnica
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER_ORIGINAL	Puls žara (izvornik)
+UI.strings::Wireless Controller	Bežični kontroler
+UI.strings::Connect	Poveži
+UI.strings::BuiltInDualWideCamera	Dvostruka širokokutna kamera
+UI.strings::Restore Defaults?	Vratiti zadane postavke?
+UI.strings::PHOTO_DEPTH_EFFECT_FIREFLY_SWARM_DETAIL	Krijesnice lutaju, trepere i slijeću na linije.
+UI.strings::Indicators	Pokazatelji
+UI.strings::Abstract	Apstraktno
+UI.strings::PHOTO_DEPTH_EFFECT_TOPO_LINES	Izohipse
+UI.strings::Frame Options	Opcije sličice
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_PULSE	Puls tekućeg kroma
+UI.strings::Pattern	Uzorak
+UI.strings::DEPTH_VISUALS	Dubinski vizuali
+UI.strings::Camera unavailable	Kamera nije dostupna
+UI.strings::MIDI	MIDI
+UI.strings::Fires each time the %@ band rises past the line below.	Okida se svaki put kad pojas %@ prijeđe crtu ispod.
+UI.strings::PHOTO_DEPTH_EFFECT_TONE_SWEEP_DETAIL	Svjetlo se penje od najtamnijih tonova do najsvjetlijih odsjaja.
+UI.strings::Mode	Način
+UI.strings::UI_DUPLICATE	Dupliciraj
+UI.strings::UI_EDIT	Uredi
+UI.strings::Gate	Gate
+UI.strings::No hand-linked parameters yet	Još nema parametara povezanih s rukom
+UI.strings::Not sure yet	Još ne znam
+UI.strings::Oscillator	Oscilator
+UI.strings::Put your controller in pairing mode and connect it through Bluetooth MIDI.	Stavi kontroler u način uparivanja i poveži ga putem Bluetooth MIDI-ja.
+UI.strings::DEPTH_CALCULATING	Izračunavanje dubine…
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL	Otkrivanje skice
+UI.strings::Connect audio input	Poveži audio ulaz
+UI.strings::PHOTO_SHAPE_TAG_LINES	Praćenje linija
+UI.strings::Surface Pull	Površinska napetost
+UI.strings::Trigger Point	Točka okidanja
+UI.strings::Open Bluetooth MIDI and pair your controller	Otvori Bluetooth MIDI i upari kontroler
+UI.strings::Dynamics	Dinamika
+UI.strings::Use	Koristi
+UI.strings::Cancel	Odustani
+UI.strings::PHOTO_SHAPE_TYPE_LINES_BEST	Podržava vizuale linija
+UI.strings::VJ Loop %@	VJ petlja %@
+UI.strings::Channel	Kanal
+UI.strings::Connect wired MIDI	Poveži žični MIDI
+UI.strings::Outdoor mapping	Projekcije na otvorenom
+UI.strings::PHOTO_SHAPE_TOOL_OBJECTS	Objekti
+UI.strings::Thickness	Debljina
+UI.strings::Smart Select	Pametni odabir
+UI.strings::Sustain	Održavanje
+UI.strings::DEPTH_SOURCE_SUBJECT	Objekt
+UI.strings::Audio Sync	Sinkronizacija zvuka
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_LADDER_ORIGINAL_DETAIL	Glatke, osjenčane dubinske terase sjaje dok svjetlo prelazi preko njih.
+UI.strings::Export Failed	Izvoz nije uspio
+UI.strings::Tracking	Praćenje
+UI.strings::Sync to BPM	Sinkroniziraj s BPM-om
+UI.strings::Select your first visual	Odaberi prvi vizual
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_RIFT	Puls pukotine
+UI.strings::Continue	Nastavi
+UI.strings::Something else	Nešto drugo
+UI.strings::Use the device mic for room audio and ambient sound.	Koristi mikrofon uređaja za zvuk u prostoriji i iz okoline.
+UI.strings::Parameters	Parametri
+UI.strings::Learn	Nauči
+UI.strings::Manual & Modulators	Ručno i modulatorima
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_EMBER	Puls žara
+UI.strings::Network MIDI	Mrežni MIDI
+UI.strings::PHOTO_DEPTH_EFFECT_PULSE_ORBIT_ORIGINAL	Puls orbite (izvornik)
+UI.strings::REMOTE_VIDEO_LOST_FORMAT	Veza s %@ je izgubljena. Traženje…
+UI.strings::Saturation	Zasićenost
+UI.strings::New Preset	Nova postavka
+UI.strings::Save Drawing	Spremi crtež
+UI.strings::Bluetooth MIDI Controller	Bluetooth MIDI kontroler
+UI.strings::UI_SETTINGS	Postavke
+UI.strings::PHOTO_DEPTH_EFFECT_SKETCH_REVEAL_DETAIL	Linije se same iscrtavaju potez po potez, a zatim nestaju.
+UI.strings::New visuals appear immediately when created.	Novi se vizuali prikazuju odmah nakon izrade.
+UI.strings::PHOTO_DEPTH_EFFECT_AURORA	Polarna svjetlost
+UI.strings::PHOTO_SHAPE_TYPE_CUTOUT	Izrez
+UI.strings::Pixel Solar Flare	Pikselni Sunčev bljesak
+UI.strings::Let us know how we can improve Lazy Lighting.	Reci nam kako možemo poboljšati Lazy Lighting.
+UI.strings::PHOTO_DEPTH_EFFECT_COSMIC_DUST_DETAIL	Treperave zvijezde lebde iznad maglice koju oblikuje dubina.
+UI.strings::Rainbow	Duga
+UI.strings::Art gallery	Umjetnička galerija
+UI.strings::PHOTO_LINES_SENSITIVITY_GUIDE	Pomiči klizač dok se ne pojave linije koje svjetlo treba pratiti.
+UI.strings::Configure Modulation	Postavi modulaciju
+UI.strings::Fractal Ribbons	Fraktalne vrpce
+UI.strings::Trigger scenes and modulate parameters from a controller, DAW, or hardware.	Pokreći scene i moduliraj parametre kontrolerom, DAW-om ili drugim uređajem.
+UI.strings::Add Frame	Dodaj sličicu
+UI.strings::Motion	Kretanje
+UI.strings::What software have you used?	Koji softver koristiš?
+UI.strings::Face Tracking	Praćenje lica
+UI.strings::Mapping Style	Stil mapiranja
+UI.strings::PHOTO_DEPTH_CAMERA_UNAVAILABLE	Ovaj uređaj nema dostupnu kameru. Odaberi fotografiju i isprobaj isti postupak.
+UI.strings::MIDI Learn	MIDI učenje
+UI.strings::Remote Video	Udaljeni video
+UI.strings::CAMERA_BACK_NAME_FORMAT	Stražnja • %@
+UI.strings::PHOTO_DEPTH_EFFECT_LASER_SCAN_DETAIL	Laser prelazi preko i iskri na svakoj liniji koju presiječe.
+UI.strings::New Sketch	Novi crtež
+UI.strings::Device Display	Zaslon uređaja
+UI.strings::Liquid Draw	Tekuće crtanje
+UI.strings::Spectrum	Spektar
+UI.strings::PHOTO_DEPTH_EFFECT_LIQUID_CHROME_DETAIL	Pokretni odsjaji oblikuju poliranu metalnu površinu.
+UI.strings::PHOTO_DEPTH_EFFECT_RAIN_GLASS	Kišno staklo
+UI.strings::Animated procedural visuals	Proceduralno generirani animirani vizuali
+UI.strings::BuiltInDualCamera	Dvostruka kamera
+UI.strings::Crop Clip	Obreži isječak
+UI.strings::Tempo	Tempo
+UI.strings::Knob or fader	Regulator ili klizač
+UI.strings::Bluetooth MIDI controllers and nearby wireless hardware.	Bluetooth MIDI kontroleri i obližnji bežični uređaji.
+UI.strings::Glow Border	Svjetleći rub
+UI.strings::Plug in your controller or MIDI interface, then choose it in MIDI settings.	Spoji kontroler ili MIDI sučelje pa ga odaberi u MIDI postavkama.
+UI.strings::Psychedelic Petal Tunnel	Psihodelični tunel latica
+UI.strings::Blobs	Mrlje
+UI.strings::Disco Texture	Disko tekstura
+UI.strings::No MIDI controller connected	Nijedan MIDI kontroler nije povezan
+UI.strings::Small	Mala
