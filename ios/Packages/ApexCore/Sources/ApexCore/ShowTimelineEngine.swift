@@ -310,9 +310,13 @@ public enum ShowTimelineEngine {
             return document
         }
 
+        let automatedScene = resolved.clip.applyingAutomation(
+            to: resolved.scene,
+            localTicks: resolved.clipLocalTicks
+        )
         var presented = document
-        presented.play.slots = resolved.scene.slots
-        presented.play.activeSlotIndex = resolved.scene.clampedActiveSlotIndex
+        presented.play.slots = automatedScene.slots
+        presented.play.activeSlotIndex = automatedScene.clampedActiveSlotIndex
         return presented
     }
 

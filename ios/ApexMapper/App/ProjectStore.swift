@@ -67,7 +67,19 @@ final class ProjectStore: ObservableObject {
     @Published private(set) var isLooping: Bool = false
     @Published private(set) var isTimelinePreviewActive: Bool = false
     @Published private(set) var missingMediaInputs: [VisualInput] = []
+    @Published var missingMediaBannerDismissed: Bool = false
     @Published private(set) var editingReturnTicks: Int64?
+    @Published var preferences: StudioPreferences = ProjectStore.loadSavedPreferences() {
+        didSet { ProjectStore.savePreferences(preferences) }
+    }
+    @Published var customAdjustPresets: [SlotAdjustPreset] = []
+    #if canImport(UIKit)
+    @Published var mappingBackgroundImage: UIImage?
+    #endif
+    #if canImport(AVFoundation)
+    internal var timelineAudioPlayer: AVAudioPlayer?
+    internal var loadedAudioFileName: String?
+    #endif
 
     let mediaStore: MediaAssetStore
     let videoPool: SlotVideoPlaybackPool?
@@ -423,6 +435,9 @@ final class ProjectStore: ObservableObject {
                 lastVideoInputs = inputs
                 let missing = mediaStore.missingVideoInputs(in: allSlots)
                 videosChanged = videosChanged || missing != missingMediaInputs
+                if missing != missingMediaInputs {
+                    missingMediaBannerDismissed = false
+                }
                 missingMediaInputs = missing
             }
         }
@@ -568,7 +583,9 @@ final class ProjectStore: ObservableObject {
     func updateCorner(
         warpID: String,
         cornerIndex: Int,
-        rawPoint: NormalizedPoint
+        rawPoint: NormalizedPoint,
+        threshold: Double = 0.025,
+        clampToCanvas: Bool = true
     ) {
         guard let warpIdx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
               document.mapping.warpViews[warpIdx].points.indices.contains(cornerIndex) else {
@@ -581,42 +598,64 @@ final class ProjectStore: ObservableObject {
             editingCornerIndex: cornerIndex,
             warpViews: document.mapping.warpViews,
             canvasRect: document.mapping.canvasRect,
-            threshold: 0.025,
-            enabled: isSnappingEnabled
+            threshold: threshold,
+            enabled: isSnappingEnabled,
+            clampToCanvas: clampToCanvas,
+            workspaceBounds: QuadTransformMath.workspaceBounds
         )
 
-        var candidatePoints = document.mapping.warpViews[warpIdx].points
-        candidatePoints[cornerIndex] = snapResult.point
+        var candidateWarp = document.mapping.warpViews[warpIdx]
+        candidateWarp.points[cornerIndex] = snapResult.point
 
-        // Reject moves that invert/collapse the quad into a degenerate polygon
-        guard HomographySolver.solve(quad: candidatePoints) != nil else {
+        // Reject moves that collapse/invert a flat quad, while allowing curved Coons-patch shapes full freedom
+        let valid: Bool
+        if candidateWarp.shapeGeometry.hasCustomContour {
+            valid = QuadTransformMath.isValidWarp(candidateWarp, in: clampToCanvas ? document.mapping.canvasRect : QuadTransformMath.workspaceBounds)
+        } else {
+            valid = HomographySolver.solve(quad: candidateWarp.points) != nil
+        }
+        guard valid else {
             return
         }
 
         selectedCornerIndex = cornerIndex
-        document.mapping.warpViews[warpIdx].points = candidatePoints
+        document.mapping.warpViews[warpIdx] = candidateWarp
         activeSnapTarget = snapResult.target
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
     }
 
-    /// Rigidly translates a quad inside `canvasRect` without distorting its shape.
-    /// Each axis clamps independently: if a quad already spans wider/taller than `canvasRect` on one axis,
-    /// that axis locks to `0` while the fitting axis continues to slide normally.
-    func translateWarp(warpID: String, deltaX: Double, deltaY: Double, baselinePoints: [NormalizedPoint]) {
+    /// Rigidly translates a warp inside `bounds` (defaults to `canvasRect`) without distorting its shape,
+    /// carrying along any added edge points and Bezier handles when `baselineWarp` is provided.
+    func translateWarp(
+        warpID: String,
+        deltaX: Double,
+        deltaY: Double,
+        baselinePoints: [NormalizedPoint],
+        bounds: NormalizedRect? = nil,
+        baselineWarp: WarpView? = nil
+    ) {
         guard let warpIdx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
               baselinePoints.count == 4 else {
             return
         }
 
+        let targetBounds = bounds ?? document.mapping.canvasRect
+        let allPoints = baselineWarp.map { WarpMeshBuilder.allControlPoints(of: $0) } ?? baselinePoints
         let clamped = ProjectionGeometry.clampedTranslation(
-            points: baselinePoints,
+            points: allPoints,
             deltaX: deltaX,
             deltaY: deltaY,
-            to: document.mapping.canvasRect
+            to: targetBounds
         )
 
-        document.mapping.warpViews[warpIdx].points = baselinePoints.map {
-            NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
+        if let baseWarp = baselineWarp {
+            document.mapping.warpViews[warpIdx] = WarpMeshBuilder.transformedWarp(baseWarp) {
+                NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
+            }
+        } else {
+            document.mapping.warpViews[warpIdx].points = baselinePoints.map {
+                NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
+            }
         }
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
     }
@@ -735,6 +774,54 @@ final class ProjectStore: ObservableObject {
             }
         }
         lifecycleObservers.append(backgroundObserver)
+
+        let foregroundObserver = center.addObserver(
+            forName: UIApplication.willEnterForegroundNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.handleForegroundResume()
+            }
+        }
+        lifecycleObservers.append(foregroundObserver)
+
+        let activeObserver = center.addObserver(
+            forName: UIApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.handleForegroundResume()
+            }
+        }
+        lifecycleObservers.append(activeObserver)
         #endif
+    }
+
+    private static let preferencesKey = "com.apexmapper.studioPreferences.v1"
+
+    private static func loadSavedPreferences() -> StudioPreferences {
+        guard let data = UserDefaults.standard.data(forKey: preferencesKey),
+              let decoded = try? JSONDecoder().decode(StudioPreferences.self, from: data) else {
+            return StudioPreferences()
+        }
+        return decoded
+    }
+
+    private static func savePreferences(_ prefs: StudioPreferences) {
+        if let data = try? JSONEncoder().encode(prefs) {
+            UserDefaults.standard.set(data, forKey: preferencesKey)
+        }
+    }
+
+    /// Resumes live-mode video slots when returning to the foreground without restarting a paused timeline.
+    func handleForegroundResume() {
+        if !isTimelinePreviewActive {
+            let videoSlots = presentationDocument.play.slots.filter { $0.input.kind == .video }
+            if !videoSlots.isEmpty {
+                videoPool?.sync(slots: videoSlots, autoplay: true)
+            }
+        }
     }
 }

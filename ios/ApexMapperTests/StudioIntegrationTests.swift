@@ -127,9 +127,87 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(store.scenes.first { $0.id == second }?.slots.first?.input.name, "iris")
         XCTAssertTrue(store.isTimelinePreviewActive)
         XCTAssertFalse(store.isPlaying)
+        XCTAssertTrue(store.canUndoTimeline)
         XCTAssertEqual(store.playheadTicks, 90)
         XCTAssertEqual(store.activeTimelinePosition?.scene.id, first)
         XCTAssertEqual(store.renderedDocument.play.slots.first?.input.name, "aurora")
+        store.undo()
+        XCTAssertEqual(store.scenes.count, 2)
+    }
+
+    func testForegroundResumeRestoresLiveVideoWithoutStartingPausedTimeline() async throws {
+        let store = freshStore()
+        store.loadDemoVideoForActiveSlot()
+        XCTAssertEqual(store.activeSlot?.input.kind, .video)
+        let pool = try XCTUnwrap(store.videoPool)
+        // Explicitly pause the live-mode pool (as happens on interruption/call/Siri), then verify resume restores playback.
+        pool.setPlaying(false)
+        XCTAssertFalse(pool.isPlaying)
+        store.handleForegroundResume()
+        XCTAssertTrue(pool.isPlaying)
+
+        _ = store.appendClip(sceneID: store.activeSceneID)
+        store.enterTimelinePreview()
+        store.pause()
+        store.handlePlaybackInterruption()
+        store.handleForegroundResume()
+        XCTAssertFalse(store.isPlaying)
+        XCTAssertFalse(pool.isPlaying)
+    }
+
+    func testStudioParityAdjustFitShapesAndTimelineAutomation() async throws {
+        let store = freshStore()
+
+        // 1. Adjust parameters, presets & Fit mode
+        store.applyAdjustPreset(SlotAdjustPreset.builtInPresets[1])
+        XCTAssertEqual(store.activeSlot?.adjustParams.density, 0.72)
+        store.setActiveSlotFitMode(.uniform)
+        XCTAssertEqual(store.activeSlot?.adjustParams.fitMode, .uniform)
+        let saved = try XCTUnwrap(store.saveCurrentAsAdjustPreset())
+        XCTAssertEqual(store.customAdjustPresets.last?.id, saved.id)
+
+        // 2. FX card toggle & primary param
+        store.setFXKindEnabled(.tile, enabled: true, preCrop: true)
+        XCTAssertEqual(store.activeSlot?.preCropFX.count, 1)
+        store.setFXParam1(at: 0, value: 4.0, recordUndo: true)
+        XCTAssertEqual(store.activeSlot?.fxStack[0].resolvedParam1, 4.0)
+        store.setFXKindEnabled(.tile, enabled: false, preCrop: true)
+        XCTAssertEqual(store.activeSlot?.preCropFX.count, 0)
+
+        // 3. Add Shape templates (Cube adds 3 faces, Circle sets .sphere + toggleSphere + Flip + Rounded)
+        let initialCount = store.document.mapping.warpViews.count
+        store.addStudioShape(.cube)
+        XCTAssertEqual(store.document.mapping.warpViews.count, initialCount + 3)
+        store.addStudioShape(.circle)
+        XCTAssertEqual(store.selectedWarp?.kind, .sphere)
+        store.toggleSelectedWarpSphere()
+        XCTAssertEqual(store.selectedWarp?.isSphere, true)
+        store.flipSelectedWarpHorizontal()
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.uvFlipH, true)
+        XCTAssertEqual(store.selectedWarp?.needsMeshWarp, true)
+
+        // 4. Timeline parameter automation curve live evaluation during playback & scrubbing
+        let slotID = try XCTUnwrap(store.activeSlot?.slotID)
+        let clip = try XCTUnwrap(store.appendClip(sceneID: store.activeSceneID, durationTicks: 1800))
+        store.addClipParamLane(clipID: clip.id, slotID: slotID, param: .opacity)
+        var lane = try XCTUnwrap(store.clips.first?.paramLanes.first)
+        lane.keyframes = [
+            ParamKeyframe(time: 0.0, value: 0.0),
+            ParamKeyframe(time: 1.0, value: 1.0)
+        ]
+        store.updateClipParamLane(clipID: clip.id, lane: lane, recordUndo: true)
+        store.enterTimelinePreview()
+        store.seek(toTicks: 900)
+        XCTAssertEqual(store.renderedDocument.play.slots.first?.opacity ?? -1, 0.5, accuracy: 0.01)
+
+        // Flatten lane returns to flat constant value
+        store.flattenClipParamLane(clipID: clip.id, laneID: lane.id)
+        store.seek(toTicks: 1500)
+        XCTAssertEqual(store.renderedDocument.play.slots.first?.opacity ?? -1, 0.0, accuracy: 0.01)
+
+        // 5. Missing media banner dismiss & target-slot selection
+        store.dismissMissingMediaBanner()
+        XCTAssertTrue(store.missingMediaBannerDismissed)
     }
 
     func testTimelineHistoryStopsAtProjectChange() async throws {
@@ -210,5 +288,140 @@ final class StudioIntegrationTests: XCTestCase {
             XCTAssertEqual(ShowTimelineMath.ticks(forX: x, pointsPerSecond: zoom, leadingInset: 16, totalTicks: 4800), 2400)
             XCTAssertEqual(ShowTimelineMath.trimmedDuration(original: 1200, translation: -zoom, pointsPerSecond: zoom), 600)
         }
+    }
+
+    func testGranularAddPointBendRoundedFlipAndOffCanvasTransforms() async throws {
+        let store = freshStore()
+        let warp = try XCTUnwrap(store.selectedWarp)
+
+        // 1. Add Point & Bend curve & tangent handle drag & delete with Undo
+        let addedID = try XCTUnwrap(store.addEdgeControlPoint(
+            warpID: warp.warpID,
+            side: 0,
+            insertIndex: 0,
+            position: NormalizedPoint(x: 0.5, y: 0.12),
+            initialCurve: 0.65
+        ))
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.count, 1)
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.first?.curve ?? 0, 0.65, accuracy: 1e-5)
+
+        store.setEdgeControlPointCurve(warpID: warp.warpID, pointID: addedID, curve: 0.9, recordUndo: true)
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.first?.curve ?? 0, 0.9, accuracy: 1e-5)
+
+        store.updateEdgeControlPointHandle(
+            warpID: warp.warpID,
+            pointID: addedID,
+            isOutHandle: true,
+            handlePosition: NormalizedPoint(x: 0.72, y: 0.12),
+            mirrorOpposite: true
+        )
+        XCTAssertNotNil(store.selectedWarp?.shapeGeometry.edgePoints.first?.outHandleOffset)
+        XCTAssertNotNil(store.selectedWarp?.shapeGeometry.edgePoints.first?.inHandleOffset)
+
+        // 2. Off-canvas corner dragging is no longer artificially pinned at canvasRect [0,1]
+        store.updateCorner(
+            warpID: warp.warpID,
+            cornerIndex: 0,
+            rawPoint: NormalizedPoint(x: -0.20, y: -0.15),
+            threshold: 0.01,
+            clampToCanvas: false
+        )
+        XCTAssertEqual(store.selectedWarp?.points[0].x ?? 0, -0.20, accuracy: 1e-5)
+        XCTAssertEqual(store.selectedWarp?.points[0].y ?? 0, -0.15, accuracy: 1e-5)
+
+        // 3. Per-corner Rounded mask + Flip H / V / Rotate 90 / Reset
+        store.toggleSelectedWarpRoundedCorner(index: 1)
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.roundedCorners, [true, false, true, true])
+        store.rotateSelectedWarpUV90()
+        store.flipSelectedWarpHorizontal()
+        store.flipSelectedWarpVertical()
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.uvRotationQuarterTurns, 1)
+        XCTAssertTrue(store.selectedWarp?.shapeGeometry.uvFlipH == true)
+        XCTAssertTrue(store.selectedWarp?.shapeGeometry.uvFlipV == true)
+        store.resetSelectedWarpFlipAndRotation()
+        XCTAssertFalse(store.selectedWarp?.shapeGeometry.hasUVTransform == true)
+
+        // 4. Delete edge control point cleanly
+        store.deleteEdgeControlPoint(warpID: warp.warpID, pointID: addedID)
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.count, 0)
+        store.undo()
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.count, 1)
+    }
+
+    func testExternalDisplaySceneAccessoryAndShowModeTransition() async throws {
+        let store = freshStore()
+        let externalView = ExternalProjectionView(store: store)
+
+        // Map mode shows the external mapping alignment overlay on the projector.
+        XCTAssertEqual(store.editorMode, .mapping)
+        XCTAssertTrue(externalView.showsExternalMappingOverlay)
+
+        // Switching to Play enters clean Show mode (no mapping grid/overlay on projector).
+        store.editorMode = .play
+        XCTAssertFalse(externalView.showsExternalMappingOverlay)
+
+        // Returning to Map restores the external mapping overlay unless calibration test pattern or Timeline is active.
+        store.editorMode = .mapping
+        XCTAssertTrue(externalView.showsExternalMappingOverlay)
+        store.setShowsTestPattern(true)
+        XCTAssertFalse(externalView.showsExternalMappingOverlay)
+        store.setShowsTestPattern(false)
+        _ = store.appendClip(sceneID: store.activeSceneID)
+        store.enterTimelinePreview()
+        XCTAssertFalse(externalView.showsExternalMappingOverlay)
+        store.exitTimelinePreview()
+        XCTAssertTrue(externalView.showsExternalMappingOverlay)
+
+        // On iOS 27+ (when built with Swift 6.4 / iOS 27 SDK), MainEditorHostingController registers the external display scene accessory.
+        let host = MainEditorHostingController(rootView: RootEditorView(store: store))
+        host.loadViewIfNeeded()
+        #if compiler(>=6.4)
+        if #available(iOS 27.0, *) {
+            XCTAssertTrue(host.hasExternalDisplayAccessoryRegistration)
+        }
+        #endif
+    }
+
+    func testBrandAssetsAndLaunchScreenStoryboard() throws {
+        let bundle = Bundle.main
+        let expectedColors = [
+            "LaunchBackground",
+            "ApexMapperObsidian",
+            "ApexMapperWhite",
+            "ApexMapperRed",
+            "ApexMapperOrange",
+            "ApexMapperYellow",
+            "ApexMapperGreen",
+            "ApexMapperCyan",
+            "ApexMapperBlue",
+            "ApexMapperViolet",
+            "ApexMapperMagenta",
+        ]
+        for name in expectedColors {
+            XCTAssertNotNil(UIColor(named: name, in: bundle, compatibleWith: nil), "Missing brand color \(name)")
+        }
+
+        let expectedImages = [
+            "ApexMapperMark",
+            "ApexMapperMarkLight",
+            "ApexMapperLogo",
+            "ApexMapperLogoLight",
+            "ApexMapperHorizontal",
+            "ApexMapperHorizontalLight",
+            "ApexMapperWordmark",
+            "ApexMapperWordmarkLight",
+            "ApexMapperGlyph",
+        ]
+        for name in expectedImages {
+            XCTAssertNotNil(UIImage(named: name, in: bundle, compatibleWith: nil), "Missing brand image \(name)")
+        }
+
+        let storyboard = UIStoryboard(name: "LaunchScreen", bundle: bundle)
+        let vc = try XCTUnwrap(storyboard.instantiateInitialViewController())
+        vc.loadViewIfNeeded()
+        let imageViews = vc.view.subviews.compactMap { $0 as? UIImageView }
+        XCTAssertEqual(imageViews.count, 1)
+        XCTAssertNotNil(imageViews.first?.image)
+        XCTAssertEqual(imageViews.first?.contentMode, .scaleAspectFit)
     }
 }

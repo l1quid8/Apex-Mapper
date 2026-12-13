@@ -1,5 +1,60 @@
+import OSLog
 import SwiftUI
 import UIKit
+
+private let displayLog = Logger(subsystem: "com.apexmapper.ios", category: "ExternalDisplay")
+
+/// Root hosting controller for the main iPhone/iPad editor scene.
+///
+/// On iOS 27+, apps linked against the iOS 27 SDK must explicitly register an external
+/// non-interactive scene accessory (`UISceneAccessory.externalNonInteractive`) so UIKit
+/// connects `ExternalDisplaySceneDelegate` instead of falling back to system Screen Mirroring.
+final class MainEditorHostingController: UIHostingController<RootEditorView> {
+    #if compiler(>=6.4)
+    private var externalDisplayAccessoryRegistration: AnyObject?
+    #endif
+
+    var hasExternalDisplayAccessoryRegistration: Bool {
+        #if compiler(>=6.4)
+        return externalDisplayAccessoryRegistration != nil
+        #else
+        return false
+        #endif
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .black
+        registerExternalDisplayAccessoryIfNeeded()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        registerExternalDisplayAccessoryIfNeeded()
+    }
+
+    private func registerExternalDisplayAccessoryIfNeeded() {
+        #if compiler(>=6.4)
+        guard #available(iOS 27.0, *) else { return }
+        if let existing = externalDisplayAccessoryRegistration as? UISceneAccessoryRegistration {
+            if !existing.isEnabled {
+                existing.isEnabled = true
+            }
+            return
+        }
+        let configuration = UISceneConfiguration(
+            name: "External Display Scene",
+            sessionRole: .windowExternalDisplayNonInteractive
+        )
+        configuration.delegateClass = ExternalDisplaySceneDelegate.self
+        let accessory = UISceneAccessory.externalNonInteractive(sceneConfiguration: configuration)
+        let registration = registerSceneAccessory(accessory)
+        registration.isEnabled = true
+        externalDisplayAccessoryRegistration = registration
+        displayLog.info("Registered iOS 27 external display scene accessory (available=\(registration.isAvailable), enabled=\(registration.isEnabled))")
+        #endif
+    }
+}
 
 final class MainSceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
@@ -12,7 +67,7 @@ final class MainSceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowScene = scene as? UIWindowScene else { return }
         let rootView = RootEditorView(store: ProjectStore.shared)
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = UIHostingController(rootView: rootView)
+        window.rootViewController = MainEditorHostingController(rootView: rootView)
         window.overrideUserInterfaceStyle = .dark
         window.makeKeyAndVisible()
         self.window = window
@@ -44,10 +99,14 @@ final class ExternalDisplaySceneDelegate: UIResponder, UIWindowSceneDelegate {
         windowScene.screen.overscanCompensation = .none
 
         let projectionView = ExternalProjectionView(store: ProjectStore.shared)
+        let hostingController = UIHostingController(rootView: projectionView)
+        hostingController.view.backgroundColor = .black
+
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = UIHostingController(rootView: projectionView)
+        window.rootViewController = hostingController
         window.backgroundColor = .black
-        window.isHidden = false
+        window.overrideUserInterfaceStyle = .dark
+        window.makeKeyAndVisible()
         self.window = window
 
         publishResolution(for: windowScene)
@@ -63,6 +122,17 @@ final class ExternalDisplaySceneDelegate: UIResponder, UIWindowSceneDelegate {
             guard let self, let activeScene = self.connectedWindowScene else { return }
             self.publishResolution(for: activeScene)
         }
+    }
+
+    func sceneWillEnterForeground(_ scene: UIScene) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        windowScene.screen.overscanCompensation = .none
+        publishResolution(for: windowScene)
+    }
+
+    func sceneDidBecomeActive(_ scene: UIScene) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        publishResolution(for: windowScene)
     }
 
     func windowScene(
@@ -81,6 +151,7 @@ final class ExternalDisplaySceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         connectedWindowScene = nil
         window = nil
+        displayLog.info("External display scene disconnected")
         Task { @MainActor in
             ProjectStore.shared.setExternalDisplayConnected(false, resolution: nil)
         }
@@ -88,6 +159,7 @@ final class ExternalDisplaySceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func publishResolution(for windowScene: UIWindowScene) {
         let resolution = Self.pixelResolution(for: windowScene)
+        displayLog.info("External display connected at \(Int(resolution.width))x\(Int(resolution.height))")
         Task { @MainActor in
             ProjectStore.shared.setExternalDisplayConnected(true, resolution: resolution)
         }

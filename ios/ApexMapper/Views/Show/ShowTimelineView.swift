@@ -1,89 +1,144 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import ApexCore
 
-
-/// Show timeline under the preview: transport, zoomable ruler with playhead, clip track and clip toolbar.
+/// Functional CapCut / Lazy Lighting v4.3 multi-track Timeline Editor:
+/// - Transport row: `[Undo] [Redo]` — centered `MM:SS` / `MM:SS` — `[Play/Pause] [Repeat]`
+/// - Aligned time ruler with draggable indigo playhead pill (`0:00`, `1s`, `2s`, `3s`...)
+/// - Scene Track: colored rounded clips (`Scene 1`, `3s · 1 visual`), white selection border, live right-edge trim handle
+/// - Visual Sub-Track under each clip: filmstrip preview + `N param` badge (tap to expand parameter automation lanes!)
+/// - Interactive Parameter Automation Curve Editor (`Opacity` + any param): draggable green keyframes, tap-to-add,
+///   evaluated live during playback & scrubbing, with `Flatten | Delete | Done` context toolbar!
+/// - Audio Track row (when imported)
+/// - Scene Context Toolbar: `Edit` (Duration h/m/s wheel picker), `Split`, `Duplicate`, `Color`, `Delete`, `Open Scene`
+/// - Floating purple `+` button opening `Add to Timeline` sheet (`Music` + all `Scenes`)
 struct ShowTimelineView: View {
     let state: ShowViewState
     let actions: ShowActions
 
-    @State private var pointsPerSecond: CGFloat = ShowTimelineMath.defaultPointsPerSecond
+    @State private var pointsPerSecond: CGFloat = 56
     @GestureState private var pinchScale: CGFloat = 1
     @State private var selectedClipID: String?
+    @State private var expandedVisualClipIDs: Set<String> = []
+    @State private var editingLane: EditingLaneRef?
     @State private var errorMessage: String?
 
-    // Trim session (one gesture = one begin/end pair).
+    @State private var showAddSheet = false
+    @State private var showAudioImporter = false
+    @State private var durationEditClip: TimelineClipModel?
+    @State private var colorEditSceneID: String?
+    @State private var addParamTarget: AddParamTarget?
+
     @State private var trimSession: TrimSession?
     @GestureState private var trimActive = false
-    // Move session.
     @State private var moveSession: MoveSession?
     @GestureState private var moveActive = false
 
     private struct TrimSession { let clipID: String; let originalDuration: Int64; var lastSent: Int64 }
     private struct MoveSession { let clipID: String; let fromIndex: Int; var translation: CGFloat }
+    private struct EditingLaneRef: Equatable { let clipID: String; let laneID: String }
+    private struct AddParamTarget: Identifiable { let id = UUID(); let clipID: String; let slotID: String }
 
-    private let leadingInset: CGFloat = ApexTheme.Space.l
-    private let trailingPadding: CGFloat = 120
-    private let rulerHeight: CGFloat = 28
-    private let trackHeight: CGFloat = 56
+    private let leadingInset: CGFloat = 36
+    private let trailingPadding: CGFloat = 140
+    private let rulerHeight: CGFloat = 34
+    private let sceneTrackHeight: CGFloat = 62
+    private let visualRowHeight: CGFloat = 42
     private static let trackSpace = "showTimelineTrack"
 
     private var pps: CGFloat {
-        // Bound the scrollable surface even when importing exceptionally long shows.
         let seconds = max(ShowTime.seconds(totalTicks), 1)
         return min(ShowTimelineMath.clampedZoom(pointsPerSecond * pinchScale), 1_000_000 / seconds)
     }
+
     private var totalTicks: Int64 { state.totalTicks }
+
     private var selectedClip: TimelineClipModel? {
         guard let id = selectedClipID else { return nil }
         return state.clips.first { $0.id == id }
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            transportBar
-            Divider().overlay(ApexTheme.Palette.hairline)
-            timelineScroller
-            Divider().overlay(ApexTheme.Palette.hairline)
-            if let clip = selectedClip, let index = state.clips.firstIndex(where: { $0.id == clip.id }) {
-                HStack(spacing: 4) {
-                    iconButton("arrow.left", label: "Move clip earlier") { actions.moveClip(clip.id, index - 1) }
-                        .disabled(index == 0)
-                    iconButton("arrow.right", label: "Move clip later") { actions.moveClip(clip.id, index + 1) }
-                        .disabled(index + 1 >= state.clips.count)
-                    Spacer()
-                    iconButton("minus.circle", label: "Shorten by half a second") {
-                        actions.trimClip(clip.id, max(ShowTimelineMath.minimumClipTicks, clip.durationTicks - 300))
-                    }
-                    .disabled(clip.durationTicks <= ShowTimelineMath.minimumClipTicks)
-                    Text(ShowTime.timecode(clip.durationTicks))
-                        .font(ApexTheme.numberFont(14))
-                        .lineLimit(1)
-                        .accessibilityLabel("Clip duration")
-                    iconButton("plus.circle", label: "Extend by half a second") {
-                        extend(clip)
-                    }
-                    Spacer()
-                    iconButton("xmark", label: "Deselect clip") { selectedClipID = nil }
-                }
-                .padding(.horizontal, 8)
-            } else {
-                HStack {
-                    Text(state.clips.isEmpty ? "No clips yet" : "Tap to edit · Hold to reorder")
-                        .font(.footnote)
-                        .foregroundStyle(ApexTheme.Palette.textSecondary)
-                    Spacer()
-                    history
-                }
-                .padding(.horizontal, 12)
+        ZStack(alignment: .bottomTrailing) {
+            VStack(spacing: 0) {
+                transportBar
+                timelineScroller
+                bottomContextBar
             }
-            clipToolbar
+            .background(ApexTheme.Palette.base)
+
+            // Floating purple `+` button matching Lazy Lighting (`Add to Timeline`)
+            Button {
+                showAddSheet = true
+            } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 22, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 52, height: 52)
+                    .background(ApexTheme.Palette.action, in: Circle())
+                    .shadow(color: .black.opacity(0.55), radius: 8, y: 4)
+            }
+            .buttonStyle(ApexPressStyle())
+            .padding(.trailing, 18)
+            .padding(.bottom, (selectedClip != nil || editingLane != nil) ? 86 : 22)
+            .accessibilityLabel("Add to Timeline")
         }
-        .background(ApexTheme.Palette.panel)
-        .alert("Can't Split Clip", isPresented: errorBinding) {
+        .alert("Timeline", isPresented: errorBinding) {
             Button("OK", role: .cancel) {}
         } message: {
             Text(errorMessage ?? "")
+        }
+        .sheet(isPresented: $showAddSheet) {
+            AddToTimelineSheet(
+                scenes: state.scenes,
+                onImportMusic: {
+                    showAddSheet = false
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+                        showAudioImporter = true
+                    }
+                },
+                onAppendScene: { sceneID in
+                    actions.appendClip(sceneID)
+                    showAddSheet = false
+                }
+            )
+            .presentationDetents([.medium, .large])
+        }
+        .sheet(item: $durationEditClip) { clip in
+            ClipDurationPickerSheet(initialTicks: clip.durationTicks) { newTicks in
+                actions.beginTimelineEdit()
+                actions.trimClip(clip.id, newTicks)
+                actions.endTimelineEdit()
+            }
+            .presentationDetents([.height(340)])
+        }
+        .sheet(item: Binding(
+            get: { colorEditSceneID.map { SceneColorSheetID(id: $0) } },
+            set: { colorEditSceneID = $0?.id }
+        )) { target in
+            let currentIdx = state.scenes.first(where: { $0.id == target.id })?.colorIndex ?? 0
+            ClipColorPickerSheet(selectedIndex: currentIdx) { idx in
+                actions.recolorScene(target.id, idx)
+                colorEditSceneID = nil
+            }
+            .presentationDetents([.height(230)])
+        }
+        .sheet(item: $addParamTarget) { target in
+            AddParamLaneSheet { param in
+                actions.addParamLane(target.clipID, target.slotID, param)
+                expandedVisualClipIDs.insert(target.clipID)
+                addParamTarget = nil
+            }
+            .presentationDetents([.medium])
+        }
+        .fileImporter(
+            isPresented: $showAudioImporter,
+            allowedContentTypes: [.audio, .mp3, .mpeg4Audio, .wav, .aiff],
+            allowsMultipleSelection: false
+        ) { result in
+            if case .success(let urls) = result, let url = urls.first {
+                actions.importAudio(url)
+            }
         }
         .onDisappear {
             finishTrim()
@@ -100,144 +155,142 @@ struct ShowTimelineView: View {
         Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })
     }
 
-    // MARK: Transport
+    // MARK: - Transport Bar (Exact Lazy Lighting layout)
 
     private var transportBar: some View {
-        HStack(spacing: ApexTheme.Space.xs) {
-            iconButton("backward.end.fill", label: "Restart", action: actions.restart)
-            iconButton(state.transport.isPlaying ? "pause.fill" : "play.fill",
-                       label: state.transport.isPlaying ? "Pause" : "Play",
-                       tint: ApexTheme.Palette.action) {
+        HStack(spacing: 8) {
+            transportSquare("arrow.uturn.backward", label: "Undo timeline edit", enabled: state.canUndo, action: actions.undo)
+            transportSquare("arrow.uturn.forward", label: "Redo timeline edit", enabled: state.canRedo, action: actions.redo)
+
+            Spacer(minLength: 8)
+
+            VStack(spacing: 1) {
+                Text(ShowTime.shortTimecode(state.transport.playheadTicks))
+                    .font(.system(size: 14, weight: .semibold, design: .monospaced))
+                    .foregroundStyle(.white)
+                Text(ShowTime.shortTimecode(totalTicks))
+                    .font(.system(size: 12, weight: .medium, design: .monospaced))
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Time")
+            .accessibilityValue("\(ShowTime.timecode(state.transport.playheadTicks)) of \(ShowTime.timecode(totalTicks))")
+
+            Spacer(minLength: 8)
+
+            transportSquare(
+                state.transport.isPlaying ? "pause.fill" : "play.fill",
+                label: state.transport.isPlaying ? "Pause" : "Play",
+                enabled: !state.clips.isEmpty,
+                tint: .white
+            ) {
                 state.transport.isPlaying ? actions.pause() : actions.play()
             }
-            .disabled(state.clips.isEmpty)
-            iconButton("repeat", label: "Loop",
-                       tint: state.transport.isLooping ? ApexTheme.Palette.activeTab : ApexTheme.Palette.textSecondary) {
+
+            transportSquare(
+                "repeat",
+                label: "Loop",
+                enabled: true,
+                tint: state.transport.isLooping ? ApexTheme.Palette.activeTab : .white
+            ) {
                 actions.setLooping(!state.transport.isLooping)
             }
             .accessibilityValue(state.transport.isLooping ? "On" : "Off")
             .accessibilityAddTraits(state.transport.isLooping ? .isSelected : [])
-
-            Spacer(minLength: ApexTheme.Space.s)
-
-            HStack(spacing: 4) {
-                Text(ShowTime.timecode(state.transport.playheadTicks))
-                    .foregroundStyle(ApexTheme.Palette.textPrimary)
-                Text("/")
-                    .foregroundStyle(ApexTheme.Palette.textTertiary)
-                Text(ShowTime.timecode(totalTicks))
-                    .foregroundStyle(ApexTheme.Palette.textSecondary)
-            }
-            .font(.system(size: 14, weight: .medium, design: .monospaced))
-            .lineLimit(1)
-            .minimumScaleFactor(0.7)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Time")
-            .accessibilityValue("\(ShowTime.timecode(state.transport.playheadTicks)) of \(ShowTime.timecode(totalTicks))")
         }
-        .padding(.horizontal, ApexTheme.Space.s)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
     }
 
-    private func iconButton(_ systemImage: String, label: String, tint: Color = ApexTheme.Palette.textPrimary,
-                            action: @escaping () -> Void) -> some View {
+    private func transportSquare(
+        _ icon: String,
+        label: String,
+        enabled: Bool,
+        tint: Color = .white,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.system(size: 17, weight: .semibold))
+            Image(systemName: icon)
+                .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(tint)
-                .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
-                .contentShape(Rectangle())
+                .frame(width: 38, height: 38)
+                .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                )
         }
         .buttonStyle(DimWhenDisabledStyle())
+        .disabled(!enabled)
         .accessibilityLabel(label)
     }
 
-    // MARK: Scroller
+    // MARK: - Multi-Track Scroller
 
     private var timelineScroller: some View {
         GeometryReader { geo in
-            let contentWidth = max(geo.size.width,
-                                   ShowTimelineMath.x(forTicks: totalTicks, pointsPerSecond: pps,
-                                                      leadingInset: leadingInset) + trailingPadding)
+            let contentWidth = max(
+                geo.size.width,
+                ShowTimelineMath.x(forTicks: totalTicks, pointsPerSecond: pps, leadingInset: leadingInset) + trailingPadding
+            )
             let pageWidth = max(geo.size.width * 0.75, 160)
             let pages = max(1, Int(ceil(contentWidth / pageWidth)))
-            let currentPage = min(pages - 1, Int(ShowTimelineMath.width(
-                forTicks: state.transport.playheadTicks, pointsPerSecond: pps) / pageWidth))
-            ScrollViewReader { proxy in
-                ScrollView(.horizontal, showsIndicators: false) {
-                    ZStack(alignment: .topLeading) {
-                        VStack(spacing: 0) {
-                            ruler(width: contentWidth, pageWidth: pageWidth, pages: pages)
-                            track(width: contentWidth)
+
+            ScrollView([.horizontal, .vertical], showsIndicators: false) {
+                ZStack(alignment: .topLeading) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ruler(width: contentWidth, pageWidth: pageWidth, pages: pages)
+                        sceneTrackRow(width: contentWidth)
+                        visualAndAutomationTracks(width: contentWidth)
+                        if let audio = state.audioTrack {
+                            audioTrackRow(audio, width: contentWidth)
                         }
-                        playhead
+                        Spacer(minLength: 40)
                     }
-                    .frame(width: contentWidth, alignment: .leading)
+                    .frame(minWidth: contentWidth, alignment: .leading)
+
+                    playheadLine(height: max(geo.size.height, 260))
                 }
-                .onChange(of: currentPage) { _, page in
-                    if state.transport.isPlaying || state.transport.playheadTicks == 0 {
-                        proxy.scrollTo(page, anchor: .leading)
-                    }
-                }
-                .onChange(of: state.transport.isPlaying, initial: true) { _, playing in
-                    if playing || state.transport.playheadTicks > 0 { proxy.scrollTo(currentPage, anchor: .leading) }
-                }
-                .simultaneousGesture(
-                    MagnifyGesture()
-                        .updating($pinchScale) { value, scale, _ in scale = value.magnification }
-                        .onEnded { value in
-                            pointsPerSecond = ShowTimelineMath.clampedZoom(pointsPerSecond * value.magnification)
-                        }
-                )
+                .frame(minWidth: contentWidth, minHeight: geo.size.height, alignment: .topLeading)
             }
+            .simultaneousGesture(
+                MagnifyGesture()
+                    .updating($pinchScale) { value, scale, _ in scale = value.magnification }
+                    .onEnded { value in
+                        pointsPerSecond = ShowTimelineMath.clampedZoom(pointsPerSecond * value.magnification)
+                    }
+            )
         }
-        .frame(height: rulerHeight + trackHeight + ApexTheme.Space.m * 2)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
-    // Separate pages keep the backing stores small and provide stable scroll targets.
+    // MARK: - Ruler & Playhead
+
     private func ruler(width: CGFloat, pageWidth: CGFloat, pages: Int) -> some View {
         let major = ShowTimelineMath.majorTickInterval(pointsPerSecond: pps)
         let minor = major <= 1 ? major / 2 : (major == 2 ? 1 : major / 5)
         return LazyHStack(spacing: 0) {
             ForEach(0..<pages, id: \.self) { page in
-                let origin = CGFloat(page) * pageWidth
-                Canvas { context, size in
-                    let first = max(0, Int(floor((origin - leadingInset - 80) / (minor * pps))))
-                    let last = max(first, Int(ceil((origin + pageWidth) / (minor * pps))))
-                    for step in first...last {
-                        let seconds = Double(step) * minor
-                        let x = leadingInset + seconds * pps - origin
-                        let isMajor = abs((seconds / major).rounded() - seconds / major) < 0.0001
-                        let height: CGFloat = isMajor ? 10 : 5
-                        var line = Path()
-                        line.move(to: CGPoint(x: x, y: size.height - height))
-                        line.addLine(to: CGPoint(x: x, y: size.height))
-                        context.stroke(line, with: .color(.white.opacity(isMajor ? 0.65 : 0.32)), lineWidth: 1)
-                        if isMajor {
-                            let label = Text(ShowTimelineMath.rulerLabel(seconds: seconds))
-                                .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                .foregroundColor(ApexTheme.Palette.textSecondary)
-                            context.draw(label, at: CGPoint(x: x + 3, y: 2), anchor: .topLeading)
-                        }
-                    }
-                }
-                .frame(width: min(pageWidth, width - origin))
-                .id(page)
+                rulerPage(page: page, totalWidth: width, pageWidth: pageWidth, major: major, minor: minor)
             }
         }
-        .frame(width: width, height: rulerHeight + ApexTheme.Space.m)
+        .frame(width: width, height: rulerHeight)
         .contentShape(Rectangle())
         .gesture(
             DragGesture(minimumDistance: 0)
                 .onChanged { value in
                     if state.transport.isPlaying { actions.pause() }
-                    actions.seek(ShowTimelineMath.ticks(forX: value.location.x, pointsPerSecond: pps,
-                                                        leadingInset: leadingInset, totalTicks: totalTicks))
+                    actions.seek(ShowTimelineMath.ticks(
+                        forX: value.location.x,
+                        pointsPerSecond: pps,
+                        leadingInset: leadingInset,
+                        totalTicks: totalTicks
+                    ))
                 }
         )
         .accessibilityElement()
         .accessibilityLabel("Playhead")
         .accessibilityValue(ShowTime.timecode(state.transport.playheadTicks))
-        .accessibilityHint("Swipe up or down to move one second. Drag to scrub.")
         .accessibilityAdjustableAction { direction in
             let step = ShowTime.ticksPerSecond
             let current = state.transport.playheadTicks
@@ -249,128 +302,424 @@ struct ShowTimelineView: View {
         }
     }
 
-    private var playhead: some View {
-        let x = ShowTimelineMath.x(forTicks: state.transport.playheadTicks, pointsPerSecond: pps,
-                                   leadingInset: leadingInset)
-        return ZStack(alignment: .top) {
-            Rectangle()
-                .fill(ApexTheme.Palette.live)
-                .frame(width: 2)
-            Image(systemName: "arrowtriangle.down.fill")
-                .font(.system(size: 10))
-                .foregroundStyle(ApexTheme.Palette.live)
-                .offset(y: rulerHeight - 4)
+    private func rulerPage(
+        page: Int,
+        totalWidth: CGFloat,
+        pageWidth: CGFloat,
+        major: Double,
+        minor: Double
+    ) -> some View {
+        let origin = CGFloat(page) * pageWidth
+        let pageSpan = max(1, min(pageWidth, totalWidth - origin))
+        let tickSpacing = max(minor * Double(pps), 1e-4)
+        let first = max(0, Int(floor((Double(origin - leadingInset) - 40.0) / tickSpacing)))
+        let last = max(first, Int(ceil(Double(origin + pageWidth) / tickSpacing)))
+        let currentPps = Double(pps)
+        let inset = Double(leadingInset)
+        let originDouble = Double(origin)
+
+        return Canvas { context, size in
+            for step in first...last {
+                let seconds = Double(step) * minor
+                let x = CGFloat(inset + seconds * currentPps - originDouble)
+                let ratio = seconds / major
+                let isMajor = abs(ratio.rounded() - ratio) < 0.0001
+                let tickHeight: CGFloat = isMajor ? 10 : 5
+                var line = Path()
+                line.move(to: CGPoint(x: x, y: size.height - tickHeight))
+                line.addLine(to: CGPoint(x: x, y: size.height))
+                context.stroke(line, with: .color(.white.opacity(isMajor ? 0.55 : 0.25)), lineWidth: 1)
+                if isMajor {
+                    let label = Text(ShowTimelineMath.rulerLabel(seconds: seconds))
+                        .font(.system(size: 11, weight: .medium, design: .monospaced))
+                        .foregroundColor(ApexTheme.Palette.textSecondary)
+                    context.draw(label, at: CGPoint(x: x, y: 6), anchor: .top)
+                }
+            }
         }
-        .frame(width: 12, height: rulerHeight + trackHeight + ApexTheme.Space.m * 2)
-        .offset(x: x - 6)
+        .frame(width: pageSpan)
+        .id(page)
+    }
+
+    private func playheadLine(height: CGFloat) -> some View {
+        let x = ShowTimelineMath.x(forTicks: state.transport.playheadTicks, pointsPerSecond: pps, leadingInset: leadingInset)
+        let pillWidth: CGFloat = 60
+        return VStack(spacing: 0) {
+            Text(ShowTime.shortTimecode(state.transport.playheadTicks))
+                .font(.system(size: 11, weight: .bold, design: .monospaced))
+                .foregroundStyle(.white)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 3)
+                .background(ApexTheme.Palette.panel, in: Capsule())
+                .overlay(Capsule().stroke(ApexTheme.Palette.action, lineWidth: 1.5))
+            Rectangle()
+                .fill(ApexTheme.Palette.action)
+                .frame(width: 2, height: max(height - 24, 160))
+        }
+        .frame(width: pillWidth, alignment: .top)
+        .offset(x: x - pillWidth / 2, y: 2)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 
-    // MARK: Track
+    // MARK: - Scene Track
 
-    private func track(width: CGFloat) -> some View {
+    private func sceneTrackRow(width: CGFloat) -> some View {
         ZStack(alignment: .topLeading) {
+            Rectangle()
+                .fill(ApexTheme.Palette.panel.opacity(0.45))
+                .frame(width: width, height: sceneTrackHeight + 8)
+                .contentShape(Rectangle())
+                .onTapGesture {
+                    selectedClipID = nil
+                    editingLane = nil
+                }
+
             if state.clips.isEmpty {
-                Text("Tap Add clip to start your show.")
-                    .font(.footnote)
-                    .foregroundStyle(ApexTheme.Palette.textTertiary)
-                    .frame(height: trackHeight)
-                    .padding(.leading, leadingInset)
+                Button { showAddSheet = true } label: {
+                    Label("Tap + to add a scene to the timeline", systemImage: "plus.circle")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(ApexTheme.Palette.textSecondary)
+                        .frame(height: sceneTrackHeight)
+                        .padding(.leading, leadingInset)
+                }
+                .buttonStyle(.plain)
             }
+
             ForEach(Array(state.clips.enumerated()), id: \.element.id) { index, clip in
-                clipBlock(clip, index: index)
+                sceneClipBlock(clip, index: index)
             }
         }
-        .frame(width: width, height: trackHeight, alignment: .topLeading)
-        .padding(.bottom, ApexTheme.Space.m)
+        .frame(width: width, height: sceneTrackHeight + 8, alignment: .topLeading)
         .coordinateSpace(name: Self.trackSpace)
-        .contentShape(Rectangle())
-        .onTapGesture { selectedClipID = nil }
     }
 
     private func scene(for clip: TimelineClipModel) -> SceneCardModel? {
         state.scenes.first { $0.id == clip.sceneID }
     }
 
-    @ViewBuilder
-    private func clipBlock(_ clip: TimelineClipModel, index: Int) -> some View {
-        let scene = scene(for: clip)
-        let colour = ShowSceneColor.color(scene?.colorIndex ?? 0)
+    private func sceneClipBlock(_ clip: TimelineClipModel, index: Int) -> some View {
+        let sceneModel = scene(for: clip)
+        let colour = ShowSceneColor.color(sceneModel?.colorIndex ?? 0)
         let isSelected = clip.id == selectedClipID
         let isMoving = moveSession?.clipID == clip.id
-        let width = max(4, ShowTimelineMath.width(forTicks: clip.durationTicks, pointsPerSecond: pps))
+        let width = max(24, ShowTimelineMath.width(forTicks: clip.durationTicks, pointsPerSecond: pps))
         let x = ShowTimelineMath.x(forTicks: clip.startTicks, pointsPerSecond: pps, leadingInset: leadingInset)
             + (isMoving ? moveSession?.translation ?? 0 : 0)
+        let secondsText = ShowTimelineMath.rulerLabel(seconds: ShowTime.seconds(clip.durationTicks))
+        let visCount = sceneModel?.visualCount ?? 1
 
-        ZStack(alignment: .leading) {
-            RoundedRectangle(cornerRadius: 6)
-                .fill(colour.opacity(isSelected ? 0.95 : 0.7))
-            RoundedRectangle(cornerRadius: 6)
-                .strokeBorder(isSelected ? Color.white : Color.black.opacity(0.35), lineWidth: isSelected ? 2 : 1)
-            Text(scene?.name ?? "Missing scene")
-                .font(.caption.weight(.semibold))
-                .foregroundStyle(.white)
-                .shadow(color: .black, radius: 1)
-                .lineLimit(1)
-                .padding(.horizontal, 6)
-                .padding(.trailing, isSelected ? 14 : 0)
-                .frame(width: width, alignment: .leading)
-                .clipped()
-            if isSelected { trimHandle(clip, width: width) }
+        return ZStack(alignment: .leading) {
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [colour, colour.opacity(0.78)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(isSelected ? Color.white : Color.black.opacity(0.35), lineWidth: isSelected ? 2.5 : 1)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(sceneModel?.name ?? "Scene")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                Text("\(secondsText) · \(visCount) visual\(visCount == 1 ? "" : "s")")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.white.opacity(0.82))
+                    .lineLimit(1)
+            }
+            .padding(.horizontal, isSelected ? 16 : 10)
+            .frame(width: width, alignment: .leading)
+            .clipped()
+
+            if isSelected {
+                // Left decorative grip bar + Right interactive drag-trim handle
+                HStack(spacing: 0) {
+                    Capsule()
+                        .fill(Color.white)
+                        .frame(width: 3, height: 26)
+                        .padding(.leading, 6)
+                    Spacer(minLength: 0)
+                    ZStack {
+                        Color.clear
+                        Capsule()
+                            .fill(Color.white)
+                            .frame(width: 4, height: 28)
+                    }
+                    .frame(width: 24, height: sceneTrackHeight)
+                    .contentShape(Rectangle().inset(by: -10))
+                    .highPriorityGesture(trimGesture(clip))
+                }
+                .frame(width: width)
+            }
         }
-        .frame(width: width, height: trackHeight)
-        .scaleEffect(isMoving ? 1.04 : 1)
-        .shadow(color: .black.opacity(isMoving ? 0.5 : 0), radius: 6)
+        .frame(width: width, height: sceneTrackHeight)
+        .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .scaleEffect(isMoving ? 1.03 : 1)
         .zIndex(isMoving ? 2 : (isSelected ? 1 : 0))
-        .contentShape(Rectangle())
-        .onTapGesture { selectedClipID = clip.id }
+        .onTapGesture {
+            editingLane = nil
+            selectedClipID = clip.id
+        }
         .gesture(moveGesture(clip, index: index))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(scene?.name ?? "Missing scene") clip \(index + 1) of \(state.clips.count)")
+        .accessibilityLabel("\(sceneModel?.name ?? "Scene") clip \(index + 1) of \(state.clips.count)")
         .accessibilityValue("\(ShowTimelineMath.spokenDuration(clip.durationTicks)), starts at \(ShowTime.timecode(clip.startTicks))")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-        .accessibilityHint("Double-tap to select. Use actions to move, trim or split.")
-        .accessibilityAction { selectedClipID = clip.id }
-        .accessibilityAction(named: "Move left") {
-            if index > 0 { editing { actions.moveClip(clip.id, index - 1) } }
-        }
-        .accessibilityAction(named: "Move right") {
-            if index < state.clips.count - 1 { editing { actions.moveClip(clip.id, index + 1) } }
-        }
-        .accessibilityAction(named: "Trim longer by 0.5 seconds") {
-            editing { extend(clip) }
-        }
-        .accessibilityAction(named: "Trim shorter by 0.5 seconds") {
-            let shorter = max(ShowTimelineMath.minimumClipTicks,
-                              clip.durationTicks - ShowTimelineMath.accessibilityTrimStepTicks)
-            if shorter != clip.durationTicks { editing { actions.trimClip(clip.id, shorter) } }
-        }
-        .accessibilityAction(named: "Split at playhead") { split(clip) }
-        // Move the hit region together with the block, including all its gestures.
-        .offset(x: x)
+        .offset(x: x, y: 4)
         .id(clip.id)
     }
 
-    private func trimHandle(_ clip: TimelineClipModel, width: CGFloat) -> some View {
-        HStack(spacing: 0) {
-            Spacer(minLength: 0)
-            ZStack {
-                Color.clear
-                Capsule()
-                    .fill(Color.white)
-                    .frame(width: 4, height: trackHeight * 0.5)
+    // MARK: - Visual Sub-Track & Parameter Automation Curves
+
+    private func visualAndAutomationTracks(width: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            // Visual clip filmstrip row aligned directly under each Scene clip
+            ZStack(alignment: .topLeading) {
+                ForEach(state.clips) { clip in
+                    visualSubClip(clip)
+                }
             }
-            .frame(width: 22, height: ApexTheme.minTarget)
-            // Widen the touch area past the visible edge to reach 44 pt.
-            .contentShape(Rectangle().inset(by: -11))
-            .highPriorityGesture(trimGesture(clip))
-            .accessibilityHidden(true)
+            .frame(width: width, height: visualRowHeight, alignment: .topLeading)
+
+            // Expanded parameter automation lanes for any expanded clip
+            ForEach(state.clips) { clip in
+                if expandedVisualClipIDs.contains(clip.id) || !clip.paramLanes.isEmpty {
+                    clipAutomationSection(clip, totalWidth: width)
+                }
+            }
         }
-        .frame(width: width)
     }
 
-    // MARK: Gestures
+    private func visualSubClip(_ clip: TimelineClipModel) -> some View {
+        let sceneModel = scene(for: clip)
+        let width = max(24, ShowTimelineMath.width(forTicks: clip.durationTicks, pointsPerSecond: pps))
+        let x = ShowTimelineMath.x(forTicks: clip.startTicks, pointsPerSecond: pps, leadingInset: leadingInset)
+        let laneCount = clip.paramLanes.count
+        let isExpanded = expandedVisualClipIDs.contains(clip.id)
+
+        return Button {
+            if isExpanded {
+                expandedVisualClipIDs.remove(clip.id)
+            } else {
+                expandedVisualClipIDs.insert(clip.id)
+                // Seed a default Opacity curve if none exist yet so user can immediately drag fades!
+                if clip.paramLanes.isEmpty, let firstSlot = sceneModel?.slots.first {
+                    actions.addParamLane(clip.id, firstSlot.slotID, .opacity)
+                }
+            }
+        } label: {
+            ZStack(alignment: .leading) {
+                if let img = sceneModel?.thumbnail {
+                    Color.clear
+                        .frame(width: width, height: visualRowHeight)
+                        .overlay {
+                            Image(uiImage: img)
+                                .resizable()
+                                .scaledToFill()
+                        }
+                        .clipped()
+                        .opacity(0.75)
+                } else {
+                    LinearGradient(
+                        colors: [ApexTheme.Palette.action.opacity(0.4), ApexTheme.Palette.panel],
+                        startPoint: .leading,
+                        endPoint: .trailing
+                    )
+                }
+
+                HStack(spacing: 4) {
+                    Text(laneCount > 0 ? "\(laneCount) param" : "+ param")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Color.black.opacity(0.65), in: Capsule())
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 6)
+            }
+            .frame(width: width, height: visualRowHeight)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(isExpanded ? ApexTheme.Palette.activeTab : Color.white.opacity(0.15), lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+        .frame(width: width, height: visualRowHeight)
+        .accessibilityLabel("Visual track for \(sceneModel?.name ?? "Scene")")
+        .offset(x: x)
+    }
+
+    @ViewBuilder
+    private func clipAutomationSection(_ clip: TimelineClipModel, totalWidth: CGFloat) -> some View {
+        let width = max(80, ShowTimelineMath.width(forTicks: clip.durationTicks, pointsPerSecond: pps))
+        let x = ShowTimelineMath.x(forTicks: clip.startTicks, pointsPerSecond: pps, leadingInset: leadingInset)
+        let firstSlotID = scene(for: clip)?.slots.first?.slotID
+
+        VStack(alignment: .leading, spacing: 6) {
+            ForEach(clip.paramLanes) { lane in
+                let isEditing = editingLane == EditingLaneRef(clipID: clip.id, laneID: lane.id)
+                TimelineParamCurveView(
+                    lane: lane,
+                    isExpanded: isEditing,
+                    onSelect: {
+                        selectedClipID = nil
+                        editingLane = EditingLaneRef(clipID: clip.id, laneID: lane.id)
+                    },
+                    onUpdate: { updatedLane, recordUndo in
+                        actions.updateParamLane(clip.id, updatedLane, recordUndo)
+                    }
+                )
+                .frame(width: width)
+                .offset(x: x)
+            }
+
+            if expandedVisualClipIDs.contains(clip.id), let slotID = firstSlotID {
+                Button {
+                    addParamTarget = AddParamTarget(clipID: clip.id, slotID: slotID)
+                } label: {
+                    Label("Add Parameter Curve", systemImage: "plus")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(ApexTheme.Palette.activeTab)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
+                        .background(ApexTheme.Palette.panel, in: Capsule())
+                        .overlay(Capsule().stroke(ApexTheme.Palette.activeTab.opacity(0.4), lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+                .offset(x: x)
+            }
+        }
+        .frame(width: totalWidth, alignment: .leading)
+    }
+
+    // MARK: - Audio Track Row
+
+    private func audioTrackRow(_ track: ShowAudioTrack, width: CGFloat) -> some View {
+        let barWidth = max(120, CGFloat(track.durationSeconds) * pps)
+        return HStack(spacing: 8) {
+            Image(systemName: "music.note")
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(.white)
+            Text(track.displayName)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+            Spacer(minLength: 4)
+            Button(action: actions.removeAudio) {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.system(size: 14))
+                    .foregroundStyle(.white.opacity(0.75))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Remove audio track")
+        }
+        .padding(.horizontal, 10)
+        .frame(width: min(barWidth, max(width - leadingInset, 140)), height: 36)
+        .background(ApexTheme.Palette.action.opacity(0.55), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .stroke(ApexTheme.Palette.action, lineWidth: 1)
+        )
+        .offset(x: leadingInset)
+    }
+
+    // MARK: - Bottom Context Action Bar (Lazy Lighting exact icons & labels)
+
+    @ViewBuilder
+    private var bottomContextBar: some View {
+        if let activeLane = editingLane {
+            // Parameter curve editing toolbar: Flatten | Delete | Done
+            HStack(spacing: 24) {
+                Spacer(minLength: 0)
+                contextBarButton("Flatten", icon: "minus") {
+                    actions.flattenParamLane(activeLane.clipID, activeLane.laneID)
+                }
+                contextBarButton("Delete", icon: "trash", destructive: true) {
+                    actions.removeParamLane(activeLane.clipID, activeLane.laneID)
+                    editingLane = nil
+                }
+                Spacer(minLength: 0)
+                contextBarButton("Done", icon: "checkmark") {
+                    editingLane = nil
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .background(ApexTheme.Palette.panel.ignoresSafeArea(edges: .bottom))
+        } else if let clip = selectedClip {
+            let canSplit = ShowTimelineMath.canSplit(clip, at: state.transport.playheadTicks)
+            let clipIdx = state.clips.firstIndex(where: { $0.id == clip.id })
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    contextBarButton("Edit", icon: "timer") {
+                        durationEditClip = clip
+                    }
+                    contextBarButton("Split", icon: "scissors", enabled: canSplit) {
+                        split(clip)
+                    }
+                    contextBarButton("Duplicate", icon: "square.on.square") {
+                        actions.duplicateClip(clip.id)
+                    }
+                    contextBarButton("Color", icon: "paintpalette") {
+                        colorEditSceneID = clip.sceneID
+                    }
+                    contextBarButton("Delete", icon: "trash", destructive: true) {
+                        actions.removeClip(clip.id)
+                        selectedClipID = nil
+                    }
+                    Rectangle()
+                        .fill(Color.white.opacity(0.15))
+                        .frame(width: 1, height: 28)
+                    contextBarButton("Open Scene", icon: "slider.horizontal.3") {
+                        actions.openClipScene(clip.id)
+                    }
+                    if let idx = clipIdx {
+                        contextBarButton("Left", icon: "arrow.left", enabled: idx > 0) {
+                            actions.moveClip(clip.id, idx - 1)
+                        }
+                        contextBarButton("Right", icon: "arrow.right", enabled: idx + 1 < state.clips.count) {
+                            actions.moveClip(clip.id, idx + 1)
+                        }
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+            }
+            .background(ApexTheme.Palette.panel.ignoresSafeArea(edges: .bottom))
+        }
+    }
+
+    private func contextBarButton(
+        _ title: String,
+        icon: String,
+        enabled: Bool = true,
+        destructive: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Image(systemName: icon)
+                    .font(.system(size: 19, weight: .regular))
+                Text(title)
+                    .font(.system(size: 11, weight: .medium))
+                    .lineLimit(1)
+            }
+            .foregroundStyle(destructive ? ApexTheme.Palette.destructive : .white)
+            .frame(minWidth: 58, minHeight: 54)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(DimWhenDisabledStyle())
+        .disabled(!enabled)
+    }
+
+    // MARK: - Gestures
 
     private func trimGesture(_ clip: TimelineClipModel) -> some Gesture {
         DragGesture(minimumDistance: 1, coordinateSpace: .named(Self.trackSpace))
@@ -378,13 +727,14 @@ struct ShowTimelineView: View {
             .onChanged { value in
                 if trimSession == nil {
                     actions.beginTimelineEdit()
-                    trimSession = TrimSession(clipID: clip.id, originalDuration: clip.durationTicks,
-                                              lastSent: clip.durationTicks)
+                    trimSession = TrimSession(clipID: clip.id, originalDuration: clip.durationTicks, lastSent: clip.durationTicks)
                 }
                 guard var session = trimSession else { return }
-                let duration = ShowTimelineMath.trimmedDuration(original: session.originalDuration,
-                                                                translation: value.translation.width,
-                                                                pointsPerSecond: pps)
+                let duration = ShowTimelineMath.trimmedDuration(
+                    original: session.originalDuration,
+                    translation: value.translation.width,
+                    pointsPerSecond: pps
+                )
                 if duration != session.lastSent {
                     actions.trimClip(session.clipID, duration)
                     session.lastSent = duration
@@ -392,11 +742,6 @@ struct ShowTimelineView: View {
                 }
             }
             .onEnded { _ in finishTrim() }
-    }
-
-    private func extend(_ clip: TimelineClipModel) {
-        let (next, overflow) = clip.durationTicks.addingReportingOverflow(ShowTimelineMath.accessibilityTrimStepTicks)
-        if !overflow { actions.trimClip(clip.id, next) }
     }
 
     private func finishTrim() {
@@ -426,17 +771,13 @@ struct ShowTimelineView: View {
     private func finishMove() {
         guard let session = moveSession else { return }
         moveSession = nil
-        let target = ShowTimelineMath.reorderTargetIndex(draggingIndex: session.fromIndex,
-                                                         translation: session.translation,
-                                                         clips: state.clips, pointsPerSecond: pps)
+        let target = ShowTimelineMath.reorderTargetIndex(
+            draggingIndex: session.fromIndex,
+            translation: session.translation,
+            clips: state.clips,
+            pointsPerSecond: pps
+        )
         if target != session.fromIndex { actions.moveClip(session.clipID, target) }
-        actions.endTimelineEdit()
-    }
-
-    /// Wraps a discrete edit (VoiceOver action or toolbar) in one undo entry.
-    private func editing(_ body: () -> Void) {
-        actions.beginTimelineEdit()
-        body()
         actions.endTimelineEdit()
     }
 
@@ -448,68 +789,333 @@ struct ShowTimelineView: View {
         }
         if let error = actions.splitClip(clip.id, at) { errorMessage = error }
     }
+}
 
-    // MARK: Clip toolbar
+// MARK: - Interactive Parameter Automation Curve Lane
 
-    private var clipToolbar: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ApexTheme.Space.xs) {
-                if let clip = selectedClip {
-                    let canSplit = ShowTimelineMath.canSplit(clip, at: state.transport.playheadTicks)
-                    toolbarButton("Split", systemImage: "scissors") { split(clip) }
-                        .disabled(!canSplit)
-                        .accessibilityHint(canSplit ? "Splits the clip at the playhead" : "Move the playhead inside the clip first")
-                    toolbarButton("Duplicate", systemImage: "plus.square.on.square") { actions.duplicateClip(clip.id) }
-                    toolbarButton("Remove", systemImage: "trash", tint: ApexTheme.Palette.destructive) {
-                        actions.removeClip(clip.id)
-                        selectedClipID = nil
-                    }
-                    toolbarButton("Open Scene", systemImage: "slider.horizontal.3") { actions.openClipScene(clip.id) }
-                    if let uses = scene(for: clip)?.useCount, uses > 1 {
-                        toolbarButton("Make Unique (\(uses) uses share this scene)", systemImage: "square.on.square.dashed") {
-                            actions.makeUnique(clip.id)
+private struct TimelineParamCurveView: View {
+    let lane: ClipParamLane
+    let isExpanded: Bool
+    let onSelect: () -> Void
+    let onUpdate: (ClipParamLane, Bool) -> Void
+
+    @State private var draggedKeyframeID: String?
+
+    private var curveHeight: CGFloat { isExpanded ? 74 : 26 }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(lane.param.displayName)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(.white)
+                Spacer(minLength: 4)
+                Image(systemName: lane.param.symbolName)
+                    .font(.system(size: 11))
+                    .foregroundStyle(.white.opacity(0.75))
+            }
+            .padding(.horizontal, 8)
+            .padding(.top, 5)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: onSelect)
+
+            GeometryReader { geo in
+                let size = geo.size
+                let sorted = lane.keyframes.sorted { $0.time < $1.time }
+                ZStack(alignment: .topLeading) {
+                    // Green filled gradient under automation curve
+                    Path { p in
+                        guard let first = sorted.first else { return }
+                        p.move(to: CGPoint(x: first.time * size.width, y: size.height))
+                        for kf in sorted {
+                            p.addLine(to: CGPoint(x: kf.time * size.width, y: (1 - kf.value) * size.height))
                         }
-                        .accessibilityHint("Edits to this scene currently change \(uses) clips. Gives this clip its own copy.")
+                        if let last = sorted.last {
+                            p.addLine(to: CGPoint(x: last.time * size.width, y: size.height))
+                        }
+                        p.closeSubpath()
                     }
-                } else {
-                    Text("Pinch to zoom · Drag the ruler to scrub")
-                        .font(.footnote)
-                        .foregroundStyle(ApexTheme.Palette.textSecondary)
-                        .padding(.horizontal, 8)
+                    .fill(
+                        LinearGradient(
+                            colors: [ApexTheme.Palette.activeTab.opacity(0.35), ApexTheme.Palette.activeTab.opacity(0.03)],
+                            startPoint: .top,
+                            endPoint: .bottom
+                        )
+                    )
+
+                    // Crisp green curve stroke
+                    Path { p in
+                        guard let first = sorted.first else { return }
+                        p.move(to: CGPoint(x: first.time * size.width, y: (1 - first.value) * size.height))
+                        for kf in sorted.dropFirst() {
+                            p.addLine(to: CGPoint(x: kf.time * size.width, y: (1 - kf.value) * size.height))
+                        }
+                    }
+                    .stroke(ApexTheme.Palette.activeTab, lineWidth: 2)
+
+                    // Draggable square keyframe nodes
+                    ForEach(sorted) { kf in
+                        let pt = CGPoint(x: kf.time * size.width, y: (1 - kf.value) * size.height)
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(ApexTheme.Palette.activeTab)
+                            .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.black.opacity(0.5), lineWidth: 1))
+                            .frame(width: isExpanded ? 12 : 8, height: isExpanded ? 12 : 8)
+                            .frame(width: 34, height: 34)
+                            .contentShape(Rectangle())
+                            .position(pt)
+                            .gesture(
+                                DragGesture(minimumDistance: 1)
+                                    .onChanged { val in
+                                        let isFirst = draggedKeyframeID != kf.id
+                                        if isFirst {
+                                            draggedKeyframeID = kf.id
+                                            onSelect()
+                                        }
+                                        let nx = SlotAdjustParams.clamp(Double(val.location.x / max(size.width, 1)), 0.0...1.0)
+                                        let ny = SlotAdjustParams.clamp(1.0 - Double(val.location.y / max(size.height, 1)), 0.0...1.0)
+                                        var next = lane
+                                        if let idx = next.keyframes.firstIndex(where: { $0.id == kf.id }) {
+                                            let isEndpoint = idx == 0 || idx == next.keyframes.count - 1
+                                            next.keyframes[idx].time = isEndpoint ? next.keyframes[idx].time : nx
+                                            next.keyframes[idx].value = ny
+                                            next.keyframes.sort { $0.time < $1.time }
+                                            onUpdate(next, isFirst)
+                                        }
+                                    }
+                                    .onEnded { _ in draggedKeyframeID = nil }
+                            )
+                    }
                 }
-                if selectedClip != nil {
-                    history
+                .contentShape(Rectangle())
+                .onTapGesture { loc in
+                    if !isExpanded {
+                        onSelect()
+                        return
+                    }
+                    let nx = SlotAdjustParams.clamp(Double(loc.x / max(size.width, 1)), 0.02...0.98)
+                    let ny = SlotAdjustParams.clamp(1.0 - Double(loc.y / max(size.height, 1)), 0.0...1.0)
+                    var next = lane
+                    next.keyframes.append(ParamKeyframe(time: nx, value: ny))
+                    next.keyframes.sort { $0.time < $1.time }
+                    onUpdate(next, true)
                 }
             }
-            .padding(.horizontal, ApexTheme.Space.s)
+            .frame(height: curveHeight)
+            .padding(.horizontal, 6)
+            .padding(.bottom, 6)
         }
-        .frame(height: ApexTheme.minTarget + ApexTheme.Space.s)
+        .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .stroke(isExpanded ? ApexTheme.Palette.activeTab : Color.white.opacity(0.12), lineWidth: 1)
+        )
+    }
+}
+
+// MARK: - Add to Timeline Sheet (Music + Scenes)
+
+private struct AddToTimelineSheet: View {
+    let scenes: [SceneCardModel]
+    let onImportMusic: () -> Void
+    let onAppendScene: (String) -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Add to Timeline")
+                    .font(.system(size: 18, weight: .bold))
+                    .foregroundStyle(.white)
+                    .padding(.top, 14)
+
+                Button(action: onImportMusic) {
+                    HStack(spacing: 14) {
+                        ZStack {
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .fill(ApexTheme.Palette.action)
+                                .frame(width: 62, height: 40)
+                            Image(systemName: "music.note")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundStyle(.white)
+                        }
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Music")
+                                .font(.system(size: 15, weight: .semibold))
+                                .foregroundStyle(.white)
+                            Text("Import an audio file")
+                                .font(.system(size: 12))
+                                .foregroundStyle(ApexTheme.Palette.textSecondary)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "plus.circle")
+                            .font(.system(size: 20))
+                            .foregroundStyle(ApexTheme.Palette.activeTab)
+                    }
+                    .padding(12)
+                    .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(ApexPressStyle())
+
+                ForEach(scenes) { scene in
+                    Button { onAppendScene(scene.id) } label: {
+                        HStack(spacing: 14) {
+                            Group {
+                                if let img = scene.thumbnail {
+                                    Image(uiImage: img).resizable().scaledToFill()
+                                } else {
+                                    ShowSceneColor.color(scene.colorIndex).opacity(0.6)
+                                }
+                            }
+                            .frame(width: 62, height: 40)
+                            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(scene.name)
+                                    .font(.system(size: 15, weight: .semibold))
+                                    .foregroundStyle(.white)
+                                Text("\(scene.visualCount) visual\(scene.visualCount == 1 ? "" : "s")")
+                                    .font(.system(size: 12))
+                                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "plus.circle")
+                                .font(.system(size: 20))
+                                .foregroundStyle(ApexTheme.Palette.activeTab)
+                        }
+                        .padding(12)
+                        .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                    .buttonStyle(ApexPressStyle())
+                }
+            }
+            .padding(.horizontal, 18)
+            .padding(.bottom, 24)
+        }
+        .background(ApexTheme.Palette.raised.ignoresSafeArea())
+        .preferredColorScheme(.dark)
+    }
+}
+
+// MARK: - Duration Wheel Picker Sheet (Exact Lazy Lighting `Edit` modal)
+
+private struct ClipDurationPickerSheet: View {
+    let initialTicks: Int64
+    let onCommit: (Int64) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var hours: Int
+    @State private var minutes: Int
+    @State private var seconds: Int
+
+    init(initialTicks: Int64, onCommit: @escaping (Int64) -> Void) {
+        self.initialTicks = initialTicks
+        self.onCommit = onCommit
+        let total = max(1, Int(ShowTime.seconds(initialTicks).rounded()))
+        _hours = State(initialValue: total / 3600)
+        _minutes = State(initialValue: (total % 3600) / 60)
+        _seconds = State(initialValue: total % 60)
     }
 
-    private var history: some View {
-        HStack(spacing: 2) {
-            iconButton("arrow.uturn.backward", label: "Undo timeline edit", action: actions.undo)
-                .disabled(!state.canUndo)
-                .opacity(state.canUndo ? 1 : 0.35)
-            iconButton("arrow.uturn.forward", label: "Redo timeline edit", action: actions.redo)
-                .disabled(!state.canRedo)
-                .opacity(state.canRedo ? 1 : 0.35)
-        }
-        .background(ApexTheme.Palette.raised, in: Capsule())
-    }
+    var body: some View {
+        VStack(spacing: 14) {
+            Text("Duration")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(.white)
+                .padding(.top, 16)
 
-    private func toolbarButton(_ title: String, systemImage: String, tint: Color = ApexTheme.Palette.textPrimary,
-                               action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Label(title, systemImage: systemImage)
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(tint)
-                .padding(.horizontal, ApexTheme.Space.m)
-                .frame(minHeight: ApexTheme.minTarget)
-                .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s))
-                .contentShape(Rectangle())
+            HStack(spacing: 0) {
+                Picker("Hours", selection: $hours) {
+                    ForEach(0..<10, id: \.self) { Text("\($0) h").tag($0) }
+                }
+                .pickerStyle(.wheel)
+                Picker("Minutes", selection: $minutes) {
+                    ForEach(0..<60, id: \.self) { Text("\($0) m").tag($0) }
+                }
+                .pickerStyle(.wheel)
+                Picker("Seconds", selection: $seconds) {
+                    ForEach(0..<60, id: \.self) { Text("\($0) s").tag($0) }
+                }
+                .pickerStyle(.wheel)
+            }
+            .frame(height: 170)
+
+            Button {
+                let totalSec = max(1, hours * 3600 + minutes * 60 + seconds)
+                onCommit(Int64(totalSec) * ShowTime.ticksPerSecond)
+                dismiss()
+            } label: {
+                Text("Done")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity, minHeight: 46)
+                    .background(ApexTheme.Palette.action, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .buttonStyle(ApexPressStyle())
+            .padding(.horizontal, 24)
+            .padding(.bottom, 16)
         }
-        .buttonStyle(DimWhenDisabledStyle())
+        .background(ApexTheme.Palette.raised.ignoresSafeArea())
+        .preferredColorScheme(.dark)
+    }
+}
+
+// MARK: - Color Picker & Add Param Lane Sheets
+
+private struct SceneColorSheetID: Identifiable { let id: String }
+
+private struct ClipColorPickerSheet: View {
+    let selectedIndex: Int
+    let onPick: (Int) -> Void
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("Scene Color")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(.white)
+                .padding(.top, 16)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 12) {
+                ForEach(0..<ShowSceneColor.count, id: \.self) { idx in
+                    Button { onPick(idx) } label: {
+                        Circle()
+                            .fill(ShowSceneColor.color(idx))
+                            .frame(width: 44, height: 44)
+                            .overlay {
+                                if ShowSceneColor.wrapped(selectedIndex) == idx {
+                                    Image(systemName: "checkmark")
+                                        .font(.system(size: 16, weight: .bold))
+                                        .foregroundStyle(.white)
+                                }
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(ShowSceneColor.name(idx))
+                }
+            }
+            .padding(.horizontal, 24)
+            Spacer(minLength: 0)
+        }
+        .background(ApexTheme.Palette.raised.ignoresSafeArea())
+        .preferredColorScheme(.dark)
+    }
+}
+
+private struct AddParamLaneSheet: View {
+    let onPick: (TimelineParamKind) -> Void
+
+    var body: some View {
+        NavigationStack {
+            List(TimelineParamKind.allCases) { param in
+                Button { onPick(param) } label: {
+                    Label(param.displayName, systemImage: param.symbolName)
+                        .foregroundStyle(.white)
+                }
+                .listRowBackground(ApexTheme.Palette.panel)
+            }
+            .scrollContentBackground(.hidden)
+            .background(ApexTheme.Palette.base)
+            .navigationTitle("Animate Parameter")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .preferredColorScheme(.dark)
     }
 }
 
@@ -521,42 +1127,3 @@ private struct DimWhenDisabledStyle: ButtonStyle {
             .opacity(isEnabled ? (configuration.isPressed ? 0.6 : 1) : 0.35)
     }
 }
-
-#if DEBUG
-private struct TimelinePreviewHarness: View {
-    @State private var model = ShowPreviewModel()
-    @State private var showScenes = false
-
-    var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                let active = model.state.scenes.first { $0.id == model.state.activeSceneID }
-                SceneChip(name: active?.name ?? "No Scene", colorIndex: active?.colorIndex ?? 0) { showScenes = true }
-                Spacer()
-            }
-            .padding(ApexTheme.Space.s)
-            ApexTheme.Palette.stage
-                .aspectRatio(16.0 / 9.0, contentMode: .fit)
-                .overlay(Text("Preview").foregroundStyle(ApexTheme.Palette.textTertiary))
-            ShowTimelineView(state: model.state, actions: model.actions)
-            Spacer()
-        }
-        .background(ApexTheme.Palette.base)
-        .preferredColorScheme(.dark)
-        .sheet(isPresented: $showScenes) {
-            ScenesSheet(state: model.state, actions: model.actions)
-        }
-    }
-}
-
-#Preview("Timeline") {
-    TimelinePreviewHarness()
-}
-
-#Preview("Timeline empty") {
-    ShowTimelineView(state: ShowViewState(scenes: ShowFixtures.state.scenes, activeSceneID: "scene-a",
-                                      clips: [], transport: TransportState()),
-                 actions: ShowActions())
-        .preferredColorScheme(.dark)
-}
-#endif

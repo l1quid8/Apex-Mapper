@@ -12,6 +12,9 @@ struct VisualBrowserView: View {
 
     @Environment(\.dismiss) private var dismiss
     @State private var filter: VisualBrowserCategory = .all
+    @State private var searchText: String = ""
+    @State private var showSolidColorPicker = false
+    @State private var pickedSolidColor: Color = ApexTheme.Palette.action
     @State private var demoURL: URL?
     @State private var localVideos: [URL] = []
     @State private var showVideoImporter = false
@@ -27,12 +30,16 @@ struct VisualBrowserView: View {
             ScrollViewReader { reader in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
+                        searchBar
                         Text("Visuals")
                             .id("top")
                             .font(.system(size: 21, weight: .semibold))
                             .padding(.horizontal, 18)
+                            .padding(.top, 8)
                         filterBar
-                        if filter == .all {
+                        if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                            searchResultsGrid
+                        } else if filter == .all {
                             ForEach(VisualBrowserCategory.shelves) { category in
                                 shelf(category)
                                     .padding(.bottom, 5.5)
@@ -66,6 +73,38 @@ struct VisualBrowserView: View {
             }
         }
         .task { await loadMedia() }
+        .sheet(isPresented: $showSolidColorPicker) {
+            NavigationStack {
+                VStack(spacing: 20) {
+                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                        .fill(pickedSolidColor)
+                        .frame(height: 140)
+                    ColorPicker("Solid Color", selection: $pickedSolidColor, supportsOpacity: false)
+                        .padding(.horizontal, 16)
+                        .frame(height: 52)
+                        .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 12))
+                    Button {
+                        store.setActiveSlotSolidColor(hex: pickedSolidColor.studioHexString, addingSlot: adding)
+                        showSolidColorPicker = false
+                        dismiss()
+                    } label: {
+                        Text("Apply Solid Color")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .frame(maxWidth: .infinity, minHeight: 48)
+                            .background(ApexTheme.Palette.action, in: RoundedRectangle(cornerRadius: 12))
+                    }
+                    .buttonStyle(ApexPressStyle())
+                    Spacer()
+                }
+                .padding(20)
+                .background(ApexTheme.Palette.base.ignoresSafeArea())
+                .navigationTitle("Solid Color")
+                .navigationBarTitleDisplayMode(.inline)
+            }
+            .presentationDetents([.medium])
+            .preferredColorScheme(.dark)
+        }
     }
 
     // MARK: - Header
@@ -73,29 +112,104 @@ struct VisualBrowserView: View {
     private var header: some View {
         HStack {
             Button { dismiss() } label: {
-                Image(systemName: "xmark").frame(width: 44, height: 44)
+                Image(systemName: "xmark")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(.white)
+                    .frame(width: 36, height: 36)
+                    .background(ApexTheme.Palette.raised, in: Circle())
+                    .frame(width: 44, height: 44)
             }
             .accessibilityLabel("Close visuals")
             Spacer()
             Text("Select Visual").font(.headline)
             Spacer()
-            Button { showVideoImporter = true } label: {
-                Image(systemName: "plus").frame(width: 44, height: 44)
+            Menu {
+                Button { showVideoImporter = true } label: {
+                    Label("Import Video", systemImage: "film")
+                }
+                Button { showSolidColorPicker = true } label: {
+                    Label("Solid Color", systemImage: "paintpalette.fill")
+                }
+                Button { apply(.demoLoop) } label: {
+                    Label("Demo Video Loop", systemImage: "play.rectangle.fill")
+                }
+            } label: {
+                Image(systemName: "plus")
+                    .font(.system(size: 20, weight: .medium))
+                    .foregroundStyle(.white)
+                    .frame(width: 44, height: 44)
             }
-            .accessibilityLabel("Import video from Files")
+            .accessibilityLabel("Import visual")
         }
-        .font(.system(size: 21, weight: .medium))
         .buttonStyle(.plain)
         .padding(.horizontal, 10)
-        .padding(.top, 14)
+        .padding(.top, 12)
         .padding(.bottom, 8)
         .overlay(alignment: .bottom) { Divider() }
+    }
+
+    /// White rounded `Search visuals` bar matching Lazy Lighting's Visual Browser.
+    private var searchBar: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 16, weight: .medium))
+                .foregroundStyle(Color(white: 0.42))
+            TextField(
+                "",
+                text: $searchText,
+                prompt: Text("Search visuals").foregroundStyle(Color(white: 0.45))
+            )
+                .font(.system(size: 15))
+                .foregroundStyle(.black)
+                .tint(ApexTheme.Palette.action)
+                .autocorrectionDisabled()
+            if !searchText.isEmpty {
+                Button { searchText = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(Color(white: 0.5))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.horizontal, 12)
+        .frame(height: 42)
+        .background(Color.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .padding(.horizontal, 16)
+        .padding(.top, 12)
+        .padding(.bottom, 6)
+    }
+
+    private var searchResultsGrid: some View {
+        let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let matches = (items(in: .shaders) + items(in: .video)).filter {
+            $0.title.lowercased().contains(q) || $0.subtitle.lowercased().contains(q)
+        }
+        return VStack(alignment: .leading, spacing: ApexTheme.Space.m) {
+            if matches.isEmpty {
+                Text("No visuals match \"\(searchText)\".")
+                    .font(.footnote)
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+                    .padding(.top, 12)
+            } else {
+                LazyVGrid(
+                    columns: [GridItem(.adaptive(minimum: 150), spacing: ApexTheme.Space.m)],
+                    alignment: .leading,
+                    spacing: ApexTheme.Space.l
+                ) {
+                    ForEach(matches) { item in
+                        tile(item)
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, ApexTheme.Space.l)
+        .padding(.top, 8)
     }
 
     private var filterBar: some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(VisualBrowserCategory.rows, id: \.self) { row in
-                HStack(spacing: 4) {
+                HStack(spacing: 6) {
                     ForEach(row) { category in
                         let isOn = filter == category
                         Button {
@@ -105,10 +219,10 @@ struct VisualBrowserView: View {
                                 .font(.system(size: 13, weight: .medium))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.82)
-                                .padding(.horizontal, 10)
-                                .frame(minWidth: category == .contours ? 104 : 44, minHeight: 29)
+                                .padding(.horizontal, isOn ? 12 : 8)
+                                .frame(minWidth: 44, minHeight: 29)
                                 .background(isOn ? ApexTheme.Palette.action : Color.clear, in: Capsule())
-                                .frame(minHeight: 39)
+                                .frame(minHeight: 38)
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -120,6 +234,7 @@ struct VisualBrowserView: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
+        .padding(.bottom, 4)
     }
 
     private func errorBanner(_ message: String) -> some View {
@@ -211,10 +326,18 @@ struct VisualBrowserView: View {
                 ThumbnailView(subject: thumbnailSubject(for: item), renderSize: CGSize(width: 176, height: shelf == .lines ? 132 : 176))
                     .aspectRatio(shelf == .lines ? 4.0/3.0 : 0.8, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: shelf == .lines ? 2 : 8))
-                    .overlay {
+                    .overlay(alignment: .topTrailing) {
                         if isActive && !adding {
-                            RoundedRectangle(cornerRadius: 8)
-                                .strokeBorder(ApexTheme.Palette.action, lineWidth: 2)
+                            if shelf == nil {
+                                RoundedRectangle(cornerRadius: 8)
+                                    .strokeBorder(ApexTheme.Palette.action, lineWidth: 2)
+                            } else {
+                                Circle()
+                                    .fill(ApexTheme.Palette.action)
+                                    .overlay(Circle().stroke(Color.black.opacity(0.6), lineWidth: 1))
+                                    .frame(width: 8, height: 8)
+                                    .padding(6)
+                            }
                         }
                     }
                     .frame(minHeight: shelf == nil ? 0 : 134)

@@ -107,7 +107,7 @@ extension ProjectStore {
             captured = fallbackScene
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -156,7 +156,7 @@ extension ProjectStore {
             return true
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -179,7 +179,7 @@ extension ProjectStore {
             return nil
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -198,7 +198,7 @@ extension ProjectStore {
             return
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -235,7 +235,7 @@ extension ProjectStore {
         if isPlaying {
             pause()
         }
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -529,6 +529,7 @@ extension ProjectStore {
         setIsPlaying(true)
         lastClockHostTime = startHostTime
         refreshPresentationAndMedia(forceVideoSeek: true, anchorHostTime: startHostTime)
+        syncTimelineAudio(play: true, atTicks: playheadTicks)
         startPlaybackTimer(anchorHostTime: startHostTime)
     }
 
@@ -536,6 +537,7 @@ extension ProjectStore {
         stopPlaybackTimer()
         let wasPlaying = isPlaying
         setIsPlaying(false)
+        syncTimelineAudio(play: false, atTicks: playheadTicks)
 
         if isTimelinePreviewActive {
             videoPool?.setPlaying(false)
@@ -615,6 +617,7 @@ extension ProjectStore {
             lastClockHostTime = now
         }
         refreshPresentationAndMedia(forceVideoSeek: true, anchorHostTime: now)
+        syncTimelineAudio(play: isPlaying, atTicks: clamped)
     }
 
     func stepClock(deltaTicks: Int64, hostTime: CFTimeInterval = CACurrentMediaTime()) {
@@ -648,7 +651,22 @@ extension ProjectStore {
         guard let resolved = activeTimelinePosition else { return }
         if advanced.reachedEnd || didWrap || resolved.clip.id != previousClipID {
             refreshPresentationAndMedia(forceVideoSeek: true, anchorHostTime: hostTime)
+            if advanced.reachedEnd {
+                syncTimelineAudio(play: false, atTicks: advanced.ticks)
+            } else if didWrap {
+                syncTimelineAudio(play: isPlaying, atTicks: advanced.ticks)
+            }
             return
+        }
+
+        // Re-evaluate live parameter automation curves if the active clip has any lanes.
+        if !resolved.clip.paramLanes.isEmpty {
+            let nextPresented = ShowTimelineEngine.presentationDocument(
+                from: document,
+                at: advanced.ticks,
+                useTimeline: true
+            )
+            setPresentationDocument(nextPresented)
         }
 
         // Within one clip its scene and geometry stay the same. Advance only the clocks.
@@ -783,6 +801,7 @@ extension ProjectStore {
         document.play.slots[idx].maskInverse = false
         document.play.slots[idx].fillViewEnabled = false
         document.play.slots[idx].borderGlowEnabled = false
+        document.play.slots[idx].adjustParams = .default
         document.play.slots[idx].fxStack = []
         document.play.slots[idx].fxCropSplitIndex = 0
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
