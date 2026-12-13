@@ -9,6 +9,7 @@ import ApexMedia
 struct RootEditorView: View {
     @ObservedObject var store: ProjectStore
 
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showProjectorSettings = false
     @State private var showGallery = false
     @State private var showBrowser = false
@@ -42,6 +43,10 @@ struct RootEditorView: View {
         }
         .background(ApexTheme.Palette.base.ignoresSafeArea())
         .preferredColorScheme(.dark)
+        .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
+                  initial: true) { _, keepAwake in
+            UIApplication.shared.isIdleTimerDisabled = keepAwake
+        }
         .animation(.easeInOut(duration: 0.2), value: store.editorMode)
         .sheet(isPresented: $showProjectorSettings) {
             ProjectorSettingsSheet(store: store)
@@ -82,14 +87,9 @@ struct RootEditorView: View {
     }
 
     private var playHeader: some View {
-        HStack(spacing: 4) {
-            projectButton
-                .frame(maxWidth: 154)
-            ShowSceneChipButton(store: store)
-                .frame(maxWidth: 108)
-                .layoutPriority(2)
-            Spacer(minLength: 0)
+        HStack(spacing: 2) {
             Button {
+                store.lastOperationError = nil
                 if store.editingReturnTicks != nil { store.returnToTimeline() }
                 else { store.enterTimelinePreview() }
                 timeline = true
@@ -98,6 +98,12 @@ struct RootEditorView: View {
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel(store.editingReturnTicks == nil ? "Timeline" : "Back to Timeline")
+            projectButton
+                .frame(maxWidth: 110)
+            ShowSceneChipButton(store: store)
+                .frame(maxWidth: 100)
+                .layoutPriority(2)
+            Spacer(minLength: 0)
             OutputPill(store: store) { showProjectorSettings = true }
             Button { store.editorMode = .mapping } label: {
                 Image(systemName: "cube.fill")
@@ -108,7 +114,8 @@ struct RootEditorView: View {
             .accessibilityLabel("Return to Map")
         }
         .buttonStyle(.plain)
-        .padding(.horizontal, 10)
+        .padding(.leading, 6)
+        .padding(.trailing, 12)
         .padding(.vertical, 2)
     }
 

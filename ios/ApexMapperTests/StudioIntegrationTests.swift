@@ -112,6 +112,75 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(reopened.activeSceneID, store.activeSceneID)
     }
 
+    func testTimelineCaptureCopiesPresentedSceneAndStaysUnderPlayhead() async throws {
+        let store = freshStore()
+        let first = store.activeSceneID
+        store.setActiveShader(.aurora)
+        let second = store.captureScene().id
+        store.setActiveShader(.iris)
+        _ = store.appendClip(sceneID: first)
+        _ = store.appendClip(sceneID: second)
+        store.seek(toTicks: 90)
+        store.play()
+        let shown = store.captureScene(name: "Still here")
+        XCTAssertEqual(shown.slots.first?.input.name, "aurora")
+        XCTAssertEqual(store.scenes.first { $0.id == second }?.slots.first?.input.name, "iris")
+        XCTAssertTrue(store.isTimelinePreviewActive)
+        XCTAssertFalse(store.isPlaying)
+        XCTAssertEqual(store.playheadTicks, 90)
+        XCTAssertEqual(store.activeTimelinePosition?.scene.id, first)
+        XCTAssertEqual(store.renderedDocument.play.slots.first?.input.name, "aurora")
+    }
+
+    func testTimelineHistoryStopsAtProjectChange() async throws {
+        let store = freshStore()
+        store.loadBuiltInPreset(.calibrationQuad)
+        let actions = ShowBinding.actions(for: store)
+        XCTAssertTrue(store.canUndo)
+        XCTAssertFalse(ShowBinding.state(for: store).canUndo)
+        let project = store.document
+        actions.appendClip(store.activeSceneID)
+        XCTAssertTrue(ShowBinding.state(for: store).canUndo)
+        actions.undo()
+        XCTAssertTrue(ShowBinding.state(for: store).canRedo)
+        XCTAssertFalse(store.canUndoTimeline)
+        actions.undo()
+        XCTAssertEqual(store.document.mapping.warpViews.map(\.warpID), project.mapping.warpViews.map(\.warpID))
+        actions.redo()
+        XCTAssertEqual(store.clips.count, 1)
+        XCTAssertTrue(store.isTimelinePreviewActive)
+        XCTAssertFalse(store.canRedoTimeline)
+    }
+
+    func testLiveMappingDoesNotReanchorVideoDuringPlayback() async throws {
+        let store = freshStore()
+        store.loadDemoVideoForActiveSlot()
+        XCTAssertEqual(store.activeSlot?.input.kind, .video)
+        _ = store.appendClip(sceneID: store.activeSceneID)
+        _ = store.appendClip(sceneID: store.activeSceneID)
+        store.play()
+        store.stepClock(deltaTicks: 60, hostTime: 100)
+        let quad = try XCTUnwrap(store.selectedWarp)
+        store.beginUndoGroup()
+        for step in 1...20 {
+            store.translateWarp(warpID: quad.warpID, deltaX: Double(step) / 1000, deltaY: 0,
+                                baselinePoints: quad.points)
+        }
+        store.endUndoGroup()
+        XCTAssertNotEqual(store.selectedWarp?.points, quad.points)
+        XCTAssertEqual(store.presentationDocument.mapping.warpViews, store.document.mapping.warpViews)
+        XCTAssertTrue(store.isPlaying)
+        XCTAssertEqual(store.renderClock.mediaSeconds(at: 100.25), 0.35, accuracy: 0.0001)
+        if let pool = store.videoPool {
+            XCTAssertTrue(pool.isPlaying)
+            XCTAssertEqual(pool.activeProviderCount, 1)
+        }
+        store.handlePlaybackInterruption()
+        XCTAssertFalse(store.isPlaying)
+        store.exitTimelinePreview()
+        XCTAssertFalse(store.renderClock.isTimelineMode)
+    }
+
     func testPresetImportExportAndFailureDoNotLoseProject() async throws {
         let store = freshStore()
         for preset in PresetLoader.BuiltInPreset.allCases {

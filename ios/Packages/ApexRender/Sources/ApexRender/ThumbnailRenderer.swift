@@ -305,6 +305,9 @@ public final class ThumbnailRenderer: @unchecked Sendable {
                let texture = makeTexture(from: stillImage) {
                 videoTexturesByInput[input] = texture
                 videoTexturesBySlotID[batch.slotID] = texture
+            } else {
+                // Let the next request retry if media is imported or becomes available later.
+                return nil
             }
         }
 

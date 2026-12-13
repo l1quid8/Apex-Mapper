@@ -350,6 +350,10 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             if let externalTex = externalTextureForSlot?(batch) {
                 currentSource = externalTex
                 nextScratch = bufA
+            } else if case .video = batch.source {
+                // Leave the black clear (or the layer underneath) visible while video decodes.
+                // A calibration pattern must never flash through on a timeline cut.
+                continue
             } else {
                 encodeProceduralPass(
                     shader: batch.shader,

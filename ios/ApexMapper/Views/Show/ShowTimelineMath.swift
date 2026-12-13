@@ -55,7 +55,9 @@ enum ShowTimelineMath {
 
     /// A split is valid only when the playhead is strictly inside the clip (never on a boundary).
     static func canSplit(_ clip: TimelineClipModel, at ticks: Int64) -> Bool {
-        ticks >= clip.startTicks + minimumClipTicks && ticks <= clip.startTicks + clip.durationTicks - minimumClipTicks
+        guard ticks >= clip.startTicks, clip.durationTicks >= minimumClipTicks * 2 else { return false }
+        let offset = ticks - clip.startTicks
+        return offset >= minimumClipTicks && offset <= clip.durationTicks - minimumClipTicks
     }
 
     /// Recomputes contiguous start times in order (clips are back to back from zero).
@@ -73,7 +75,9 @@ enum ShowTimelineMath {
 
     /// New duration after dragging a clip's trailing edge by `translation` points. Never below 0.1 s.
     static func trimmedDuration(original: Int64, translation: CGFloat, pointsPerSecond: CGFloat) -> Int64 {
-        max(minimumClipTicks, original + tickDelta(forWidth: translation, pointsPerSecond: pointsPerSecond))
+        let delta = tickDelta(forWidth: translation, pointsPerSecond: pointsPerSecond)
+        let (result, overflow) = original.addingReportingOverflow(delta)
+        return overflow ? original : max(minimumClipTicks, result)
     }
 
     /// Final index (0..<count) a dragged clip should land at, based on its moved centre
@@ -104,14 +108,18 @@ enum ShowTimelineMath {
         for seconds in candidates where CGFloat(seconds) * pointsPerSecond >= minLabelSpacing {
             return seconds
         }
-        return candidates.last!
+        return ceil(majorForLongShow(pointsPerSecond, minLabelSpacing))
+    }
+
+    private static func majorForLongShow(_ scale: CGFloat, _ spacing: CGFloat) -> Double {
+        Double(spacing / max(scale, .leastNormalMagnitude))
     }
 
     /// Short ruler label: "0s", "1.5s", "1:05".
     static func rulerLabel(seconds: Double) -> String {
         if seconds >= 60 {
             let whole = Int(seconds.rounded())
-            return String(format: "%d:%02d", whole / 60, whole % 60)
+            return String(format: "%lld:%02lld", whole / 60, whole % 60)
         }
         if seconds == seconds.rounded() { return "\(Int(seconds))s" }
         return String(format: "%.1fs", seconds)

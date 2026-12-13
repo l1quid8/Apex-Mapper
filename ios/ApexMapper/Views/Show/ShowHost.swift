@@ -52,7 +52,9 @@ enum ShowBinding {
                 playheadTicks: store.playheadTicks,
                 isPlaying: store.isPlaying,
                 isLooping: store.isLooping
-            )
+            ),
+            canUndo: store.canUndoTimeline,
+            canRedo: store.canRedoTimeline
         )
     }
 
@@ -92,13 +94,15 @@ enum ShowBinding {
             pause: { store.pause() },
             restart: { store.restartTimeline() },
             setLooping: { store.setLooping($0) },
-            undo: { store.undo() },
-            // A trim/move gesture is one undo entry: Carbon coalesces snapshots inside an undo group.
-            beginTimelineEdit: {
-                if store.isPlaying { store.pause() }
-                store.beginUndoGroup()
+            undo: { if store.canUndoTimeline { store.undo() } },
+            redo: {
+                guard store.canRedoTimeline else { return }
+                store.redo()
+                if !store.isTimelinePreviewActive { store.enterTimelinePreview() }
             },
-            endTimelineEdit: { store.endUndoGroup() }
+            // A trim/move gesture is one undo entry: Carbon coalesces snapshots inside an undo group.
+            beginTimelineEdit: { store.beginTimelineEdit() },
+            endTimelineEdit: { store.endTimelineEdit() }
         )
     }
 }
@@ -113,6 +117,7 @@ struct ShowSceneChipButton: View {
         let active = store.activeScene
         SceneChip(name: active?.name ?? "No Scene",
                   colorIndex: ShowSceneColor.index(forHex: active?.color ?? "")) {
+            if store.isPlaying { store.pause() }
             showScenes = true
         }
         .sheet(isPresented: $showScenes) {
@@ -273,7 +278,7 @@ struct ShowPreviewStage: View {
                 .stroke(ApexTheme.Palette.hairline, lineWidth: 1)
         )
         .overlay(alignment: .bottomLeading) {
-            Text(store.formattedPlayheadTimecode)
+            Text(store.formattedPlayheadTimecode + "   " + (store.activeTimelinePosition?.scene.name ?? ""))
                 .font(ApexTheme.numberFont(12))
                 .foregroundStyle(ApexTheme.Palette.textSecondary)
                 .padding(ApexTheme.Space.s)

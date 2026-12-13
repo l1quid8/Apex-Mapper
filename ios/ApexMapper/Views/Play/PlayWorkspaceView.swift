@@ -15,6 +15,8 @@ struct PlayWorkspaceView: View {
     @ObservedObject var store: ProjectStore
     var onOpenBrowser: (Bool) -> Void
 
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var compact: Bool { verticalSizeClass == .compact }
     @State private var panel: Panel = .shapes
     /// User-chosen preview height; `nil` uses the default proportion of the available height.
     @State private var previewHeight: CGFloat?
@@ -52,13 +54,16 @@ struct PlayWorkspaceView: View {
         VStack(spacing: 0) {
             assignmentStrip
                 .padding(.horizontal, 16)
-                .padding(.bottom, 12)
+                .padding(.top, compact ? 0 : 4)
+                .padding(.bottom, compact ? 2 : 16)
                 .background(ApexTheme.Palette.panel)
 
             ScrollView(.vertical, showsIndicators: false) {
                 panelContent
                     .id(store.activeSlot?.slotID)
-                    .padding(16)
+                    .padding(.horizontal, 16)
+                    .padding(.top, compact ? 4 : (panel == .shapes ? 23 : 16))
+                    .padding(.bottom, compact ? 4 : 16)
             }
             .frame(maxHeight: .infinity)
 
@@ -240,11 +245,13 @@ struct PlayShapesPanel: View {
     @ObservedObject var store: ProjectStore
     let slot: VisualSlot
     let replace: () -> Void
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var controlSide: CGFloat { verticalSizeClass == .compact ? 44 : 49 }
 
     var body: some View {
         let index = store.activeSlotIndex
         let count = store.document.play.slots.count
-        VStack(spacing: 8) {
+        VStack(spacing: verticalSizeClass == .compact ? 4 : 8) {
             HStack(spacing: 8) {
                 command("square.2.layers.3d.bottom.filled", "Send backward", enabled: index > 0) {
                     store.moveSlot(from: index, to: index - 1)
@@ -275,7 +282,7 @@ struct PlayShapesPanel: View {
                 .font(.system(size: 18))
                 .foregroundStyle(destructive ? ApexTheme.Palette.destructive : Color.white)
                 .opacity(enabled ? 1 : 0.28)
-                .frame(width: 48, height: 48)
+                .frame(width: controlSide, height: controlSide)
                 .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(ApexPressStyle())
@@ -287,7 +294,7 @@ struct PlayShapesPanel: View {
         Button(action: action) {
             Label(label, systemImage: icon)
                 .font(.system(size: 14, weight: .medium))
-                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: controlSide, alignment: .leading)
                 .padding(.horizontal, 16)
                 .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8))
         }
@@ -326,6 +333,7 @@ struct PlaySlotRail: View {
     @ObservedObject var store: ProjectStore
 
     let add: () -> Void
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
 
     var body: some View {
         let slots = store.document.play.slots
@@ -356,7 +364,8 @@ struct PlaySlotRail: View {
         }
         .frame(height: 44)
         .padding(.horizontal, 12)
-        .padding(.bottom, 10)
+        .padding(.top, verticalSizeClass == .compact ? 0 : 6)
+        .padding(.bottom, verticalSizeClass == .compact ? 0 : 4)
     }
 
     private func tile(slot: VisualSlot, index: Int, isActive: Bool, canDelete: Bool) -> some View {

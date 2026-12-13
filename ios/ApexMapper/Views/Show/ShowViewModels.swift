@@ -62,6 +62,7 @@ struct ShowActions {
     var restart: () -> Void = {}
     var setLooping: (Bool) -> Void = { _ in }
     var undo: () -> Void = {}
+    var redo: () -> Void = {}
     /// Called when a trim/move gesture begins so the store can pause and open one undo entry.
     var beginTimelineEdit: () -> Void = {}
     var endTimelineEdit: () -> Void = {}
@@ -72,6 +73,8 @@ struct ShowViewState: Equatable {
     var activeSceneID: String?
     var clips: [TimelineClipModel]
     var transport: TransportState
+    var canUndo = false
+    var canRedo = false
     var totalTicks: Int64 { clips.map { $0.startTicks + $0.durationTicks }.max() ?? 0 }
 }
 

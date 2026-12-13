@@ -28,7 +28,11 @@ struct ShowTimelineView: View {
     private let trackHeight: CGFloat = 56
     private static let trackSpace = "showTimelineTrack"
 
-    private var pps: CGFloat { ShowTimelineMath.clampedZoom(pointsPerSecond * pinchScale) }
+    private var pps: CGFloat {
+        // Bound the scrollable surface even when importing exceptionally long shows.
+        let seconds = max(ShowTime.seconds(totalTicks), 1)
+        return min(ShowTimelineMath.clampedZoom(pointsPerSecond * pinchScale), 1_000_000 / seconds)
+    }
     private var totalTicks: Int64 { state.totalTicks }
     private var selectedClip: TimelineClipModel? {
         guard let id = selectedClipID else { return nil }
@@ -57,12 +61,21 @@ struct ShowTimelineView: View {
                         .lineLimit(1)
                         .accessibilityLabel("Clip duration")
                     iconButton("plus.circle", label: "Extend by half a second") {
-                        actions.trimClip(clip.id, clip.durationTicks + 300)
+                        extend(clip)
                     }
                     Spacer()
                     iconButton("xmark", label: "Deselect clip") { selectedClipID = nil }
                 }
                 .padding(.horizontal, 8)
+            } else {
+                HStack {
+                    Text(state.clips.isEmpty ? "No clips yet" : "Tap to edit · Hold to reorder")
+                        .font(.footnote)
+                        .foregroundStyle(ApexTheme.Palette.textSecondary)
+                    Spacer()
+                    history
+                }
+                .padding(.horizontal, 12)
             }
             clipToolbar
         }
@@ -134,7 +147,7 @@ struct ShowTimelineView: View {
                 .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DimWhenDisabledStyle())
         .accessibilityLabel(label)
     }
 
@@ -145,60 +158,70 @@ struct ShowTimelineView: View {
             let contentWidth = max(geo.size.width,
                                    ShowTimelineMath.x(forTicks: totalTicks, pointsPerSecond: pps,
                                                       leadingInset: leadingInset) + trailingPadding)
+            let pageWidth = max(geo.size.width * 0.75, 160)
+            let pages = max(1, Int(ceil(contentWidth / pageWidth)))
+            let currentPage = min(pages - 1, Int(ShowTimelineMath.width(
+                forTicks: state.transport.playheadTicks, pointsPerSecond: pps) / pageWidth))
             ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                ZStack(alignment: .topLeading) {
-                    VStack(spacing: 0) {
-                        ruler(width: contentWidth)
-                        track(width: contentWidth)
+                ScrollView(.horizontal, showsIndicators: false) {
+                    ZStack(alignment: .topLeading) {
+                        VStack(spacing: 0) {
+                            ruler(width: contentWidth, pageWidth: pageWidth, pages: pages)
+                            track(width: contentWidth)
+                        }
+                        playhead
                     }
-                    playhead
+                    .frame(width: contentWidth, alignment: .leading)
                 }
-                .frame(width: contentWidth, alignment: .leading)
-            }
-            .onChange(of: state.transport.playheadTicks) { before, tick in
-                guard state.transport.isPlaying || tick == 0 else { return }
-                let page = max(1, ShowTime.ticks(Double(geo.size.width * 0.72 / pps)))
-                if tick == 0 || tick / page != before / page || tick < before {
-                    proxy.scrollTo("cursor", anchor: .init(x: 0.12, y: 0.5))
-                }
-            }
-            .simultaneousGesture(
-                MagnifyGesture()
-                    .updating($pinchScale) { value, scale, _ in scale = value.magnification }
-                    .onEnded { value in
-                        pointsPerSecond = ShowTimelineMath.clampedZoom(pointsPerSecond * value.magnification)
+                .onChange(of: currentPage) { _, page in
+                    if state.transport.isPlaying || state.transport.playheadTicks == 0 {
+                        proxy.scrollTo(page, anchor: .leading)
                     }
-            )
+                }
+                .onChange(of: state.transport.isPlaying, initial: true) { _, playing in
+                    if playing || state.transport.playheadTicks > 0 { proxy.scrollTo(currentPage, anchor: .leading) }
+                }
+                .simultaneousGesture(
+                    MagnifyGesture()
+                        .updating($pinchScale) { value, scale, _ in scale = value.magnification }
+                        .onEnded { value in
+                            pointsPerSecond = ShowTimelineMath.clampedZoom(pointsPerSecond * value.magnification)
+                        }
+                )
             }
         }
         .frame(height: rulerHeight + trackHeight + ApexTheme.Space.m * 2)
     }
 
-    private func ruler(width: CGFloat) -> some View {
+    // Separate pages keep the backing stores small and provide stable scroll targets.
+    private func ruler(width: CGFloat, pageWidth: CGFloat, pages: Int) -> some View {
         let major = ShowTimelineMath.majorTickInterval(pointsPerSecond: pps)
         let minor = major <= 1 ? major / 2 : (major == 2 ? 1 : major / 5)
-        let visibleSeconds = Double((width - leadingInset) / pps)
-        return Canvas { context, size in
-            var seconds = 0.0
-            var step = 0
-            while seconds <= visibleSeconds {
-                let x = leadingInset + CGFloat(seconds) * pps
-                let isMajor = abs((seconds / major).rounded() - seconds / major) < 0.0001
-                let height: CGFloat = isMajor ? 10 : 5
-                var line = Path()
-                line.move(to: CGPoint(x: x, y: size.height - height))
-                line.addLine(to: CGPoint(x: x, y: size.height))
-                context.stroke(line, with: .color(isMajor ? ApexTheme.Palette.textSecondary : ApexTheme.Palette.textTertiary),
-                               lineWidth: 1)
-                if isMajor {
-                    let label = Text(ShowTimelineMath.rulerLabel(seconds: seconds))
-                        .font(.system(size: 10, weight: .medium, design: .monospaced))
-                        .foregroundColor(ApexTheme.Palette.textSecondary)
-                    context.draw(label, at: CGPoint(x: x + 3, y: 2), anchor: .topLeading)
+        return LazyHStack(spacing: 0) {
+            ForEach(0..<pages, id: \.self) { page in
+                let origin = CGFloat(page) * pageWidth
+                Canvas { context, size in
+                    let first = max(0, Int(floor((origin - leadingInset - 80) / (minor * pps))))
+                    let last = max(first, Int(ceil((origin + pageWidth) / (minor * pps))))
+                    for step in first...last {
+                        let seconds = Double(step) * minor
+                        let x = leadingInset + seconds * pps - origin
+                        let isMajor = abs((seconds / major).rounded() - seconds / major) < 0.0001
+                        let height: CGFloat = isMajor ? 10 : 5
+                        var line = Path()
+                        line.move(to: CGPoint(x: x, y: size.height - height))
+                        line.addLine(to: CGPoint(x: x, y: size.height))
+                        context.stroke(line, with: .color(.white.opacity(isMajor ? 0.65 : 0.32)), lineWidth: 1)
+                        if isMajor {
+                            let label = Text(ShowTimelineMath.rulerLabel(seconds: seconds))
+                                .font(.system(size: 10, weight: .medium, design: .monospaced))
+                                .foregroundColor(ApexTheme.Palette.textSecondary)
+                            context.draw(label, at: CGPoint(x: x + 3, y: 2), anchor: .topLeading)
+                        }
+                    }
                 }
-                step += 1
-                seconds = Double(step) * minor
+                .frame(width: min(pageWidth, width - origin))
+                .id(page)
             }
         }
         .frame(width: width, height: rulerHeight + ApexTheme.Space.m)
@@ -240,7 +263,6 @@ struct ShowTimelineView: View {
         }
         .frame(width: 12, height: rulerHeight + trackHeight + ApexTheme.Space.m * 2)
         .offset(x: x - 6)
-        .id("cursor")
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
@@ -317,7 +339,7 @@ struct ShowTimelineView: View {
             if index < state.clips.count - 1 { editing { actions.moveClip(clip.id, index + 1) } }
         }
         .accessibilityAction(named: "Trim longer by 0.5 seconds") {
-            editing { actions.trimClip(clip.id, clip.durationTicks + ShowTimelineMath.accessibilityTrimStepTicks) }
+            editing { extend(clip) }
         }
         .accessibilityAction(named: "Trim shorter by 0.5 seconds") {
             let shorter = max(ShowTimelineMath.minimumClipTicks,
@@ -342,7 +364,7 @@ struct ShowTimelineView: View {
             .frame(width: 22, height: ApexTheme.minTarget)
             // Widen the touch area past the visible edge to reach 44 pt.
             .contentShape(Rectangle().inset(by: -11))
-             .highPriorityGesture(trimGesture(clip))
+            .highPriorityGesture(trimGesture(clip))
             .accessibilityHidden(true)
         }
         .frame(width: width)
@@ -370,6 +392,11 @@ struct ShowTimelineView: View {
                 }
             }
             .onEnded { _ in finishTrim() }
+    }
+
+    private func extend(_ clip: TimelineClipModel) {
+        let (next, overflow) = clip.durationTicks.addingReportingOverflow(ShowTimelineMath.accessibilityTrimStepTicks)
+        if !overflow { actions.trimClip(clip.id, next) }
     }
 
     private func finishTrim() {
@@ -445,16 +472,30 @@ struct ShowTimelineView: View {
                         .accessibilityHint("Edits to this scene currently change \(uses) clips. Gives this clip its own copy.")
                     }
                 } else {
-                    Text("Tap to edit · Hold to reorder")
+                    Text("Pinch to zoom · Drag the ruler to scrub")
                         .font(.footnote)
-                        .foregroundStyle(ApexTheme.Palette.textTertiary)
-                        .padding(.horizontal, ApexTheme.Space.s)
+                        .foregroundStyle(ApexTheme.Palette.textSecondary)
+                        .padding(.horizontal, 8)
                 }
-                toolbarButton("Undo", systemImage: "arrow.uturn.backward", action: actions.undo)
+                if selectedClip != nil {
+                    history
+                }
             }
             .padding(.horizontal, ApexTheme.Space.s)
         }
         .frame(height: ApexTheme.minTarget + ApexTheme.Space.s)
+    }
+
+    private var history: some View {
+        HStack(spacing: 2) {
+            iconButton("arrow.uturn.backward", label: "Undo timeline edit", action: actions.undo)
+                .disabled(!state.canUndo)
+                .opacity(state.canUndo ? 1 : 0.35)
+            iconButton("arrow.uturn.forward", label: "Redo timeline edit", action: actions.redo)
+                .disabled(!state.canRedo)
+                .opacity(state.canRedo ? 1 : 0.35)
+        }
+        .background(ApexTheme.Palette.raised, in: Capsule())
     }
 
     private func toolbarButton(_ title: String, systemImage: String, tint: Color = ApexTheme.Palette.textPrimary,

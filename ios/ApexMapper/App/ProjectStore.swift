@@ -81,7 +81,11 @@ final class ProjectStore: ObservableObject {
     private struct UndoSnapshot {
         let document: MappingDocument
         let selectedWarpID: String?
+        var isTimelineEdit = false
     }
+
+    private var synchronizedVideos: [String: VisualInput]?
+    private var lastVideoInputs: Set<VisualInput> = []
 
     private var undoStack: [UndoSnapshot] = []
     private var redoStack: [UndoSnapshot] = []
@@ -105,6 +109,8 @@ final class ProjectStore: ObservableObject {
 
     var canUndo: Bool { !undoStack.isEmpty }
     var canRedo: Bool { !redoStack.isEmpty }
+    var canUndoTimeline: Bool { undoStack.last?.isTimelineEdit == true }
+    var canRedoTimeline: Bool { redoStack.last?.isTimelineEdit == true }
 
     init(
         document: MappingDocument = PresetLoader.makeBuiltIn(.starterCube),
@@ -222,12 +228,13 @@ final class ProjectStore: ObservableObject {
 
     // MARK: - Undo / Redo & Single-Gesture Grouping
 
-    func beginUndoGroup() {
+    func beginUndoGroup(timeline: Bool = false) {
         if undoGroupDepth == 0 {
             hasRecordedSnapshotInCurrentUndoGroup = false
             pendingGroupSnapshot = UndoSnapshot(
                 document: Self.synchronizedSnapshot(document),
-                selectedWarpID: selectedWarpID
+                selectedWarpID: selectedWarpID,
+                isTimelineEdit: timeline
             )
         }
         undoGroupDepth += 1
@@ -246,16 +253,17 @@ final class ProjectStore: ObservableObject {
         }
     }
 
-    func pushUndoSnapshot() {
+    func pushUndoSnapshot(timeline: Bool = false) {
         if undoGroupDepth > 0 {
             if hasRecordedSnapshotInCurrentUndoGroup {
                 return
             }
             hasRecordedSnapshotInCurrentUndoGroup = true
-            let snapshot = pendingGroupSnapshot ?? UndoSnapshot(
+            var snapshot = pendingGroupSnapshot ?? UndoSnapshot(
                 document: Self.synchronizedSnapshot(document),
                 selectedWarpID: selectedWarpID
             )
+            snapshot.isTimelineEdit = snapshot.isTimelineEdit || timeline
             pendingGroupSnapshot = nil
             appendUndoSnapshot(snapshot)
             return
@@ -263,7 +271,8 @@ final class ProjectStore: ObservableObject {
 
         let snapshot = UndoSnapshot(
             document: Self.synchronizedSnapshot(document),
-            selectedWarpID: selectedWarpID
+            selectedWarpID: selectedWarpID,
+            isTimelineEdit: timeline
         )
         appendUndoSnapshot(snapshot)
     }
@@ -286,7 +295,8 @@ final class ProjectStore: ObservableObject {
         pendingGroupSnapshot = nil
 
         let currentSnapshot = Self.synchronizedSnapshot(document)
-        redoStack.append(UndoSnapshot(document: currentSnapshot, selectedWarpID: selectedWarpID))
+        redoStack.append(UndoSnapshot(document: currentSnapshot, selectedWarpID: selectedWarpID,
+                                      isTimelineEdit: previous.isTimelineEdit))
         if redoStack.count > maxUndoDepth {
             redoStack.removeFirst(redoStack.count - maxUndoDepth)
         }
@@ -321,7 +331,8 @@ final class ProjectStore: ObservableObject {
         pendingGroupSnapshot = nil
 
         let currentSnapshot = Self.synchronizedSnapshot(document)
-        undoStack.append(UndoSnapshot(document: currentSnapshot, selectedWarpID: selectedWarpID))
+        undoStack.append(UndoSnapshot(document: currentSnapshot, selectedWarpID: selectedWarpID,
+                                      isTimelineEdit: next.isTimelineEdit))
         if undoStack.count > maxUndoDepth {
             undoStack.removeFirst(undoStack.count - maxUndoDepth)
         }
@@ -396,43 +407,67 @@ final class ProjectStore: ObservableObject {
             at: playheadTicks,
             useTimeline: isTimelinePreviewActive
         )
+        let previousScenes = presentationDocument.play.show?.scenes
+        let previousClips = presentationDocument.play.show?.clips
         presentationDocument = nextPresentation
 
-        var allSlots = document.play.slots
-        if let show = document.play.show {
-            for scene in show.scenes {
-                allSlots.append(contentsOf: scene.slots)
+        // File checks are needed only when the set of referenced videos changes.
+        // Scrubbing or dragging a handle should never probe every file in the show.
+        let videoSlots = nextPresentation.play.slots.filter { $0.input.kind == .video }
+        let references = videoSlots.reduce(into: [String: VisualInput]()) { $0[$1.slotID] = $1.input }
+        var videosChanged = synchronizedVideos != references
+        if videosChanged || scenes != previousScenes {
+            let allSlots = scenes.flatMap(\.slots).filter { $0.input.kind == .video }
+            let inputs = Set(allSlots.map(\.input))
+            if inputs != lastVideoInputs {
+                lastVideoInputs = inputs
+                let missing = mediaStore.missingVideoInputs(in: allSlots)
+                videosChanged = videosChanged || missing != missingMediaInputs
+                missingMediaInputs = missing
             }
         }
-        missingMediaInputs = mediaStore.missingVideoInputs(in: allSlots)
+        synchronizedVideos = references
 
         if isTimelinePreviewActive, let resolved = activeTimelinePosition {
             let effectivePlaying = isPlaying && !resolved.isHoldingLastFrame
-            let clipChanged = (lastResolvedClipID != resolved.clip.id)
-            let mediaOffsetChanged = (lastResolvedMediaSourceTicks != resolved.mediaSourceTicks)
-            videoPool?.sync(slots: nextPresentation.play.slots, autoplay: effectivePlaying)
-            videoPool?.setPlaying(effectivePlaying)
-            if forceVideoSeek || clipChanged || mediaOffsetChanged {
-                videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.0)
+            let clipChanged = lastResolvedClipID != resolved.clip.id
+            let seekRequired = forceVideoSeek || clipChanged || videosChanged ||
+                lastResolvedMediaSourceTicks != resolved.mediaSourceTicks
+            // A geometry/selection edit only changes the document sent to the renderers.
+            if videosChanged {
+                videoPool?.clearTimelineSeekTarget()
+                videoPool?.sync(slots: videoSlots, autoplay: effectivePlaying)
+            } else if videoPool?.isPlaying != effectivePlaying {
+                videoPool?.setPlaying(effectivePlaying)
+            }
+            if seekRequired {
+                videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds)
+                renderClock.syncTimeline(
+                    mediaSeconds: resolved.mediaSourceSeconds,
+                    isPlaying: effectivePlaying,
+                    remainingClipSeconds: resolved.remainingClipSeconds,
+                    hostTime: anchorHostTime
+                )
             }
             lastResolvedClipID = resolved.clip.id
             lastResolvedMediaSourceTicks = resolved.mediaSourceTicks
-            renderClock.syncTimeline(
-                mediaSeconds: resolved.mediaSourceSeconds,
-                isPlaying: effectivePlaying,
-                remainingClipSeconds: resolved.remainingClipSeconds,
-                hostTime: anchorHostTime
-            )
-            preloadUpcomingTimelineClip(after: resolved)
+            if clipChanged || videosChanged || scenes != previousScenes || clips != previousClips {
+                preloadUpcomingTimelineClip(after: resolved)
+            }
         } else {
             lastResolvedClipID = nil
             lastResolvedMediaSourceTicks = nil
-            videoPool?.clearTimelineSeekTarget()
-            videoPool?.clearPreloaded()
-            videoPool?.sync(slots: nextPresentation.play.slots, autoplay: true)
-            videoPool?.setPlaying(true)
-            if renderClock.isTimelineMode {
-                renderClock.setLiveMode(resetEpoch: false, hostTime: anchorHostTime)
+            if renderClock.isTimelineMode || videosChanged {
+                videoPool?.clearTimelineSeekTarget()
+                videoPool?.clearPreloaded()
+                if videosChanged {
+                    videoPool?.sync(slots: videoSlots, autoplay: true)
+                } else {
+                    videoPool?.setPlaying(true)
+                }
+                if renderClock.isTimelineMode {
+                    renderClock.setLiveMode(resetEpoch: false, hostTime: anchorHostTime)
+                }
             }
         }
     }
@@ -453,6 +488,7 @@ final class ProjectStore: ObservableObject {
         }
         guard let upcomingClip,
               let nextScene = show.scene(id: upcomingClip.sceneID) else {
+            videoPool?.clearPreloaded()
             return
         }
         videoPool?.preload(
@@ -675,7 +711,9 @@ final class ProjectStore: ObservableObject {
             forName: AVAudioSession.interruptionNotification,
             object: nil,
             queue: .main
-        ) { [weak self] _ in
+        ) { [weak self] note in
+            guard let kind = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  kind == AVAudioSession.InterruptionType.began.rawValue else { return }
             Task { @MainActor [weak self] in
                 self?.handlePlaybackInterruption()
                 self?.flushRecoverySave()
@@ -685,16 +723,6 @@ final class ProjectStore: ObservableObject {
         #endif
 
         #if canImport(UIKit)
-        let resignObserver = center.addObserver(
-            forName: UIApplication.willResignActiveNotification,
-            object: nil,
-            queue: .main
-        ) { [weak self] _ in
-            Task { @MainActor [weak self] in
-                self?.handlePlaybackInterruption()
-                self?.flushRecoverySave()
-            }
-        }
         let backgroundObserver = center.addObserver(
             forName: UIApplication.didEnterBackgroundNotification,
             object: nil,
@@ -706,7 +734,6 @@ final class ProjectStore: ObservableObject {
                 self?.flushRecoverySave()
             }
         }
-        lifecycleObservers.append(resignObserver)
         lifecycleObservers.append(backgroundObserver)
         #endif
     }

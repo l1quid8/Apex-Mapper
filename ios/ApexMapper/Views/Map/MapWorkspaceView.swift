@@ -32,11 +32,19 @@ struct MapWorkspaceView: View {
                             }
                     }
                 } else {
-                    ZStack(alignment: .bottom) {
+                    VStack(spacing: 0) {
                         workspace
-                            .padding(.bottom, showsPrecision ? min(geo.size.height * 0.42, 240) : 84)
-                        controls(isLandscape: false)
+                        if showsPrecision {
+                            ScrollView {
+                                controls(isLandscape: false)
+                            }
+                            .frame(height: min(geo.size.height * 0.61, 435))
                             .background(ApexTheme.Palette.raised.ignoresSafeArea(edges: .bottom))
+                        } else {
+                            controls(isLandscape: false)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .background(ApexTheme.Palette.raised.ignoresSafeArea(edges: .bottom))
+                        }
                     }
                 }
             }
@@ -54,6 +62,8 @@ struct MapWorkspaceView: View {
 
     // MARK: - Workspace
 
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
     private var workspace: some View {
         ZStack(alignment: .topTrailing) {
             MappingCanvasView(
@@ -61,6 +71,7 @@ struct MapWorkspaceView: View {
                 viewport: $viewport,
                 highlightedCorner: showsPrecision ? precisionTarget.cornerIndex : nil
             )
+            .padding(.top, verticalSizeClass == .compact ? 0 : (showsPrecision ? 36 : (store.selectedWarp != nil ? 56 : 0)))
             .clipped()
 
             HStack(spacing: ApexTheme.Space.s) {

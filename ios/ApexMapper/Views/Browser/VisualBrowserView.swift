@@ -35,6 +35,7 @@ struct VisualBrowserView: View {
                         if filter == .all {
                             ForEach(VisualBrowserCategory.shelves) { category in
                                 shelf(category)
+                                    .padding(.bottom, 5.5)
                             }
                         } else {
                             grid(filter)
@@ -86,7 +87,8 @@ struct VisualBrowserView: View {
         .font(.system(size: 21, weight: .medium))
         .buttonStyle(.plain)
         .padding(.horizontal, 10)
-        .padding(.vertical, 8)
+        .padding(.top, 14)
+        .padding(.bottom, 8)
         .overlay(alignment: .bottom) { Divider() }
     }
 
@@ -104,7 +106,7 @@ struct VisualBrowserView: View {
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.82)
                                 .padding(.horizontal, 10)
-                                .frame(minWidth: 44, minHeight: 29)
+                                .frame(minWidth: category == .contours ? 104 : 44, minHeight: 29)
                                 .background(isOn ? ApexTheme.Palette.action : Color.clear, in: Capsule())
                                 .frame(minHeight: 39)
                                 .contentShape(Rectangle())
