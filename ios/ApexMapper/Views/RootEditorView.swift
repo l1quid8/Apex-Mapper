@@ -12,6 +12,7 @@ struct RootEditorView: View {
     @State private var showProjectorSettings = false
     @State private var showGallery = false
     @State private var showBrowser = false
+    @State private var timeline = false
     @State private var addingVisual = false
 
     private var isPlay: Bool { store.editorMode == .play }
@@ -19,14 +20,16 @@ struct RootEditorView: View {
     var body: some View {
         VStack(spacing: 0) {
             Group {
-                if isPlay { playHeader } else { mapTopBar }
+                if timeline { timelineHeader } else if isPlay { playHeader } else { mapTopBar }
             }
             .background(ApexTheme.Palette.raised.ignoresSafeArea(edges: .top))
 
             banners
 
             Group {
-                if isPlay {
+                if timeline {
+                    ShowHost(store: store) { timeline = false }
+                } else if isPlay {
                     PlayWorkspaceView(store: store) { adding in
                         addingVisual = adding
                         showBrowser = true
@@ -78,28 +81,51 @@ struct RootEditorView: View {
     }
 
     private var playHeader: some View {
-        HStack(spacing: ApexTheme.Space.s) {
-            ApexButton("Map", systemImage: "chevron.left", style: .quiet) {
-                store.editorMode = .mapping
+        HStack(spacing: 4) {
+            projectButton
+                .frame(maxWidth: 148)
+            ShowSceneChipButton(store: store)
+                .layoutPriority(2)
+            Spacer(minLength: 0)
+            Button {
+                if store.editingReturnTicks != nil { store.returnToTimeline() }
+                else { store.enterTimelinePreview() }
+                timeline = true
+            } label: {
+                Image(systemName: store.editingReturnTicks == nil ? "film" : "arrow.uturn.left.circle.fill")
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(store.editingReturnTicks == nil ? "Timeline" : "Back to Timeline")
+            OutputPill(store: store) { showProjectorSettings = true }
+            Button { store.editorMode = .mapping } label: {
+                Image(systemName: "cube.fill")
+                    .frame(width: 38, height: 38)
+                    .background(ApexTheme.Palette.action, in: Circle())
+                    .frame(width: 44, height: 44)
             }
             .accessibilityLabel("Return to Map")
-
-            // Scene chip + Timeline bind here once Carbon's show store API lands
-            // (SceneChip / ScenesSheet / ShowTimelineView in Views/Show).
-
-            Spacer(minLength: ApexTheme.Space.xs)
-
-            OutputPill(store: store) { showProjectorSettings = true }
-            ApexIconButton(
-                systemImage: "arrow.uturn.backward",
-                accessibilityLabel: "Undo",
-                isEnabled: store.canUndo
-            ) {
-                store.undo()
-            }
         }
-        .padding(.horizontal, 14)
+        .buttonStyle(.plain)
+        .padding(.horizontal, 10)
         .padding(.vertical, 2)
+    }
+
+    private var timelineHeader: some View {
+        HStack(spacing: 6) {
+            Button {
+                store.exitTimelinePreview()
+                timeline = false
+            } label: {
+                Label("Play", systemImage: "chevron.left").frame(height: 44)
+            }
+            .accessibilityLabel("Return to visuals")
+            Spacer()
+            Text("Timeline").font(.headline)
+            Spacer()
+            OutputPill(store: store) { showProjectorSettings = true }
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
     }
 
     /// Project name button. Opens the gallery (presets, import and export .mapping.json).

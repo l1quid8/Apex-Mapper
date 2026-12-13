@@ -8,6 +8,7 @@ import ApexMedia
 /// Choosing an item applies it to the active slot and dismisses.
 struct VisualBrowserView: View {
     @ObservedObject var store: ProjectStore
+    var adding = false
 
     @Environment(\.dismiss) private var dismiss
     @State private var filter: VisualBrowserCategory = .all
@@ -308,7 +309,7 @@ struct VisualBrowserView: View {
 
     // MARK: - Catalog
 
-    private var hasSlot: Bool { !store.document.play.slots.isEmpty }
+    private var hasSlot: Bool { adding || !store.document.play.slots.isEmpty }
 
     private func items(in category: VisualBrowserCategory) -> [VisualBrowserItem] {
         switch category {
@@ -359,6 +360,9 @@ struct VisualBrowserView: View {
     private func apply(_ action: VisualBrowserItem.Action) {
         guard hasSlot else { return }
         errorMessage = nil
+        store.beginUndoGroup()
+        defer { store.endUndoGroup() }
+        if adding { store.addSlot() }
         switch action {
         case .shader(let shader):
             store.setActiveShader(shader)

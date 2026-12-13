@@ -157,11 +157,25 @@ struct ShowHost: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            header
-            ShowPreviewStage(store: store)
-                .padding(.horizontal, ApexTheme.Space.l)
-                .padding(.bottom, ApexTheme.Space.s)
-            ShowTimelineHost(store: store, onOpenScene: onOpenScene)
+            GeometryReader { geo in
+                if geo.size.width > geo.size.height {
+                    HStack(spacing: 0) {
+                        ShowPreviewStage(store: store).padding(8)
+                        ScrollView {
+                            header
+                            ShowTimelineHost(store: store, onOpenScene: onOpenScene)
+                        }
+                        .frame(width: max(340, geo.size.width * 0.55))
+                    }
+                } else {
+                    VStack(spacing: 12) {
+                        header
+                        ShowPreviewStage(store: store).padding(.horizontal, 12)
+                        Spacer(minLength: 0)
+                        ShowTimelineHost(store: store, onOpenScene: onOpenScene)
+                    }
+                }
+            }
         }
         .background(ApexTheme.Palette.base)
         .alert("Show", isPresented: errorBinding) {
@@ -175,17 +189,12 @@ struct ShowHost: View {
         HStack(spacing: ApexTheme.Space.s) {
             ShowSceneChipButton(store: store)
             Spacer(minLength: ApexTheme.Space.xs)
-            if store.editingReturnTicks != nil {
-                ApexButton("Back to Timeline", systemImage: "film", style: .quiet) {
-                    store.returnToTimeline()
+            ApexButton("Add clip", systemImage: "plus", style: .quiet) {
+                if store.appendClip(sceneID: store.activeSceneID) != nil {
+                    store.enterTimelinePreview()
                 }
-                .accessibilityHint("Returns to the timeline at the playhead you left from")
-            } else if store.isTimelinePreviewActive && !store.isPlaying {
-                ApexButton("Live", systemImage: "dot.radiowaves.left.and.right", style: .quiet) {
-                    store.exitTimelinePreview()
-                }
-                .accessibilityLabel("Show the live scene instead of the timeline")
             }
+            .accessibilityHint("Adds the selected scene to the end of the timeline")
         }
         .padding(.horizontal, ApexTheme.Space.l)
         .padding(.vertical, ApexTheme.Space.xs)
@@ -207,12 +216,12 @@ struct ShowPreviewStage: View {
             ApexMetalView(
                 document: store.renderedDocument,
                 selectedWarpID: nil,
-                mode: .editor,
+                mode: .externalOutput,
                 videoPool: store.videoPool,
                 showsTestPattern: store.showsTestPattern,
                 renderClock: store.renderClock,
                 // While previewing, Carbon's clock owns the video pool (seeks + play state per clip).
-                syncVideoPool: !store.isTimelinePreviewActive
+                syncVideoPool: false
             )
         }
         .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
@@ -242,6 +251,7 @@ final class SceneThumbnailCache {
 
     func signature(for store: ProjectStore) -> Int {
         var hasher = Hasher()
+        hasher.combine(store.document.mapping)
         for scene in store.scenes { hasher.combine(scene) }
         return hasher.finalize()
     }
@@ -251,7 +261,7 @@ final class SceneThumbnailCache {
         let live = Set(store.scenes.map(\.id))
         images = images.filter { live.contains($0.key) }
         for scene in store.scenes {
-            let key = scene.hashValue
+            let key = scene.hashValue ^ base.mapping.hashValue
             if renderedKeys[scene.id] == key, images[scene.id] != nil { continue }
             var doc = base
             doc.play.slots = scene.slots

@@ -268,9 +268,9 @@ public enum RenderSceneBuilder {
                 resolvedSource = .procedural(.calibrationGrid)
             }
 
-            let targetIDs = slot.selectedWarpIDs.isEmpty
-                ? document.mapping.warpViews.map(\.warpID)
-                : slot.selectedWarpIDs
+            let assigned = slot.assignedIDs(in: document.mapping.warpViews)
+            // The layer list controls stacking. Assignment order is unrelated to z order.
+            let targetIDs = document.mapping.warpViews.map(\.warpID).filter(assigned.contains)
 
             var quads: [RenderQuadCommand] = []
             for warpID in targetIDs {

@@ -165,7 +165,7 @@ final class ProjectStore: ObservableObject {
     }
 
     internal static func synchronizedSnapshot(_ document: MappingDocument) -> MappingDocument {
-        var migrated = ShowTimelineEngine.migratingLegacyShowIfNeeded(in: document)
+        var migrated = document
         ShowTimelineEngine.synchronizeShowFromActiveBank(&migrated.play)
         return migrated
     }
@@ -316,7 +316,9 @@ final class ProjectStore: ObservableObject {
             appendUndoSnapshot(snapshot)
         }
 
-        var updated = ShowTimelineEngine.migratingLegacyShowIfNeeded(in: document)
+        // Migration reads the stored scene back into the slot bank. During an edit the
+        // bank is newer, so migrate only at load time, never before committing an edit.
+        var updated = document
         if syncShowFromActiveBank {
             ShowTimelineEngine.synchronizeShowFromActiveBank(&updated.play)
         } else {

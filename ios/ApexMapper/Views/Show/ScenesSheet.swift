@@ -24,10 +24,11 @@ struct SceneChip: View {
                     .foregroundStyle(ApexTheme.Palette.textSecondary)
             }
             .padding(.horizontal, ApexTheme.Space.m)
-            .frame(minHeight: ApexTheme.minTarget)
-            .background(ApexTheme.Palette.raised, in: Capsule())
+            .frame(height: 32)
+            .background(ApexTheme.Palette.panel, in: Capsule())
             .overlay(Capsule().strokeBorder(ApexTheme.Palette.hairline))
-            .contentShape(Capsule())
+            .frame(height: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Scene: \(name)")
