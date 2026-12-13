@@ -26,6 +26,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     private let fxPipeline: MTLRenderPipelineState
     private let warpPipeline: MTLRenderPipelineState
     private let maskWritePipeline: MTLRenderPipelineState
+    private let testPatternPipeline: MTLRenderPipelineState
     private let stencilDisabledState: MTLDepthStencilState
     private let stencilWriteState: MTLDepthStencilState
     private let stencilKeepInsideState: MTLDepthStencilState
@@ -38,6 +39,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
     private let stateLock = NSLock()
     private var batches: [RenderSlotBatch] = []
+    private var projectionConfig = RenderProjectionConfig()
 
     /// Compiles `ApexShaders.metal` from the package bundle for a given Metal device.
     public static func makeShaderLibrary(device: MTLDevice) throws -> MTLLibrary {
@@ -72,7 +74,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
                   let cropFn = library.makeFunction(name: "apex_crop_fragment"),
                   let fxFn = library.makeFunction(name: "apex_post_fx_fragment"),
                   let warpFn = library.makeFunction(name: "apex_quad_warp_fragment"),
-                  let maskFn = library.makeFunction(name: "apex_quad_mask_fragment") else {
+                  let maskFn = library.makeFunction(name: "apex_quad_mask_fragment"),
+                  let testPatternFn = library.makeFunction(name: "apex_test_pattern_fragment") else {
                 return nil
             }
 
@@ -121,6 +124,13 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             maskDesc.stencilAttachmentPixelFormat = .stencil8
             self.maskWritePipeline = try device.makeRenderPipelineState(descriptor: maskDesc)
 
+            // Wall calibration test-pattern pipeline (no stencil needed)
+            let testPatternDesc = MTLRenderPipelineDescriptor()
+            testPatternDesc.vertexFunction = vertexFn
+            testPatternDesc.fragmentFunction = testPatternFn
+            testPatternDesc.colorAttachments[0].pixelFormat = colorPixelFormat
+            self.testPatternPipeline = try device.makeRenderPipelineState(descriptor: testPatternDesc)
+
             // Depth/stencil states
             let disabledDesc = MTLDepthStencilDescriptor()
             guard let disabledState = device.makeDepthStencilState(descriptor: disabledDesc) else { return nil }
@@ -163,9 +173,14 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             document: document,
             selectedWarpID: mode == .editor ? selectedWarpID : nil
         )
+        let config = RenderProjectionConfig(
+            aspectRatio: mode == .externalOutput ? document.mapping.projection.aspect.ratio : nil,
+            showsTestPattern: document.mapping.projection.showsTestPattern
+        )
         videoPool.sync(slots: document.play.slots)
         stateLock.lock()
         batches = compiled
+        projectionConfig = config
         stateLock.unlock()
     }
 
@@ -200,6 +215,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
         stateLock.lock()
         let currentBatches = batches
+        let currentProjection = projectionConfig
         stateLock.unlock()
 
         let now = CACurrentMediaTime()
@@ -207,6 +223,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
         encodeFrame(
             batches: currentBatches,
+            projection: currentProjection,
             into: commandBuffer,
             targetTexture: drawable.texture,
             stencilTexture: passDesc.stencilAttachment.texture,
@@ -227,6 +244,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         targetTexture: MTLTexture,
         stencilTexture: MTLTexture? = nil,
         elapsed: Float = 0,
+        projection: RenderProjectionConfig = RenderProjectionConfig(),
         externalTextureForSlot: ((RenderSlotBatch) -> MTLTexture?)? = nil
     ) -> Bool {
         guard let commandBuffer = commandQueue.makeCommandBuffer() else {
@@ -234,6 +252,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         }
         encodeFrame(
             batches: batches,
+            projection: projection,
             into: commandBuffer,
             targetTexture: targetTexture,
             stencilTexture: stencilTexture,
@@ -247,6 +266,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
     private func encodeFrame(
         batches currentBatches: [RenderSlotBatch],
+        projection: RenderProjectionConfig,
         into commandBuffer: MTLCommandBuffer,
         targetTexture: MTLTexture,
         stencilTexture: MTLTexture?,
@@ -256,9 +276,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         ensureOffscreenTextures()
         guard let bufA = offscreenA, let bufB = offscreenB else { return }
 
-        let renderSize = SIMD2<Float>(Float(targetTexture.width), Float(targetTexture.height))
-
-        // Clear destination target
+        // Clear full destination target (so letterbox / pillarbox bars stay pure black on projector output).
         let clearPass = MTLRenderPassDescriptor()
         clearPass.colorAttachments[0].texture = targetTexture
         clearPass.colorAttachments[0].loadAction = .clear
@@ -274,6 +292,44 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         }
         if let clearEnc = commandBuffer.makeRenderCommandEncoder(descriptor: clearPass) {
             clearEnc.endEncoding()
+        }
+
+        // Compute integer-aligned letterbox / pillarbox viewport and scissor rect inside targetTexture.
+        let targetBounds = CGSize(width: targetTexture.width, height: targetTexture.height)
+        let fitted = ProjectionGeometry.fittedRect(in: targetBounds, aspectRatio: projection.aspectRatio)
+        guard fitted.width >= 1, fitted.height >= 1 else { return }
+
+        let originX = max(0, min(targetTexture.width - 1, Int(fitted.minX.rounded())))
+        let originY = max(0, min(targetTexture.height - 1, Int(fitted.minY.rounded())))
+        let vpWidth = max(1, min(targetTexture.width - originX, Int(fitted.width.rounded())))
+        let vpHeight = max(1, min(targetTexture.height - originY, Int(fitted.height.rounded())))
+        let viewport = MTLViewport(
+            originX: Double(originX),
+            originY: Double(originY),
+            width: Double(vpWidth),
+            height: Double(vpHeight),
+            znear: 0.0,
+            zfar: 1.0
+        )
+        let scissor = MTLScissorRect(x: originX, y: originY, width: vpWidth, height: vpHeight)
+        let renderSize = SIMD2<Float>(Float(vpWidth), Float(vpHeight))
+
+        // Calibration test pattern replaces content inside the letterboxed projection viewport.
+        if projection.showsTestPattern {
+            let testPass = MTLRenderPassDescriptor()
+            testPass.colorAttachments[0].texture = targetTexture
+            testPass.colorAttachments[0].loadAction = .load
+            testPass.colorAttachments[0].storeAction = .store
+            if let enc = commandBuffer.makeRenderCommandEncoder(descriptor: testPass) {
+                enc.setViewport(viewport)
+                enc.setScissorRect(scissor)
+                enc.setRenderPipelineState(testPatternPipeline)
+                var uniforms = TestPatternUniforms(resolution: renderSize, time: elapsed)
+                enc.setFragmentBytes(&uniforms, length: MemoryLayout<TestPatternUniforms>.stride, index: 0)
+                enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+                enc.endEncoding()
+            }
+            return
         }
 
         for batch in currentBatches {
@@ -360,6 +416,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             guard let enc = commandBuffer.makeRenderCommandEncoder(descriptor: compositePass) else {
                 continue
             }
+            enc.setViewport(viewport)
+            enc.setScissorRect(scissor)
 
             let useMask = !batch.maskQuads.isEmpty && stencilTexture != nil
             if useMask {

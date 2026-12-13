@@ -10,6 +10,7 @@ final class ApexRenderTests: XCTestCase {
         XCTAssertEqual(MemoryLayout<ProceduralUniforms>.stride, 48)
         XCTAssertEqual(MemoryLayout<CropUniforms>.stride, 16)
         XCTAssertEqual(MemoryLayout<FXUniforms>.stride, 32)
+        XCTAssertEqual(MemoryLayout<TestPatternUniforms>.stride, 16)
     }
 
     func testSceneBuilderCompilesBackToFrontBatchesAndSkipsInvisibleQuads() {
@@ -57,6 +58,7 @@ final class ApexRenderTests: XCTestCase {
         XCTAssertNotNil(library.makeFunction(name: "apex_post_fx_fragment"))
         XCTAssertNotNil(library.makeFunction(name: "apex_quad_warp_fragment"))
         XCTAssertNotNil(library.makeFunction(name: "apex_quad_mask_fragment"))
+        XCTAssertNotNil(library.makeFunction(name: "apex_test_pattern_fragment"))
 
         let renderer = ApexMetalRenderer(device: device, mode: .editor)
         XCTAssertNotNil(renderer)
@@ -271,7 +273,150 @@ final class ApexRenderTests: XCTestCase {
         XCTAssertGreaterThan(tileBRCorner.b, 220)
     }
 
+    func testExternalOutputLetterboxAndPillarboxLeavePureBlackBars() throws {
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let renderer = ApexMetalRenderer(device: device, mode: .externalOutput) else {
+            throw XCTSkip("No Metal device available in this environment")
+        }
+
+        let solidRed = try makeSolidTexture(device: device, size: 16, r: 255, g: 0, b: 0)
+        let fullUnitQuad = WarpView(
+            warpID: "Q-FULL",
+            kind: .quad,
+            points: [
+                NormalizedPoint(x: 0, y: 0),
+                NormalizedPoint(x: 1, y: 0),
+                NormalizedPoint(x: 1, y: 1),
+                NormalizedPoint(x: 0, y: 1)
+            ]
+        )
+        let slot = VisualSlot(
+            slotID: "S-RED",
+            name: "Red",
+            input: VisualInput(kind: .video, name: "synthetic", ext: "mp4"),
+            cropRect: .unit,
+            opacity: 1.0,
+            selectedWarpIDs: ["Q-FULL"]
+        )
+        let doc = MappingDocument(
+            name: "Letterbox Test",
+            mapping: MappingSection(canvasRect: .unit, warpViews: [fullUnitQuad]),
+            play: PlaySection(activeSlotIndex: 0, slots: [slot])
+        )
+        let batches = RenderSceneBuilder.buildBatches(document: doc)
+
+        // 1. 16:9 content inside 128x96 (4:3) target -> 128x72 centered vertically (12px black bars top & bottom)
+        let targetLetter = try makeRenderTarget(device: device, width: 128, height: 96)
+        let stencilLetter = try makeStencilTarget(device: device, width: 128, height: 96)
+        XCTAssertTrue(renderer.renderOffscreen(
+            batches: batches,
+            targetTexture: targetLetter,
+            stencilTexture: stencilLetter,
+            elapsed: 0,
+            projection: RenderProjectionConfig(aspectRatio: 16.0 / 9.0, showsTestPattern: false)
+        ) { _ in solidRed })
+
+        let topBar = readBGRA(from: targetLetter, x: 64, y: 4)
+        let bottomBar = readBGRA(from: targetLetter, x: 64, y: 91)
+        let centerLetter = readBGRA(from: targetLetter, x: 64, y: 48)
+        XCTAssertEqual(topBar.r, 0)
+        XCTAssertEqual(topBar.g, 0)
+        XCTAssertEqual(topBar.b, 0)
+        XCTAssertEqual(bottomBar.r, 0)
+        XCTAssertEqual(bottomBar.g, 0)
+        XCTAssertEqual(bottomBar.b, 0)
+        XCTAssertGreaterThan(centerLetter.r, 230)
+        XCTAssertLessThan(centerLetter.g, 15)
+
+        // 2. 4:3 content inside 128x72 (16:9) target -> 96x72 centered horizontally (16px black bars left & right)
+        let targetPillar = try makeRenderTarget(device: device, width: 128, height: 72)
+        let stencilPillar = try makeStencilTarget(device: device, width: 128, height: 72)
+        XCTAssertTrue(renderer.renderOffscreen(
+            batches: batches,
+            targetTexture: targetPillar,
+            stencilTexture: stencilPillar,
+            elapsed: 0,
+            projection: RenderProjectionConfig(aspectRatio: 4.0 / 3.0, showsTestPattern: false)
+        ) { _ in solidRed })
+
+        let leftBar = readBGRA(from: targetPillar, x: 4, y: 36)
+        let rightBar = readBGRA(from: targetPillar, x: 123, y: 36)
+        let centerPillar = readBGRA(from: targetPillar, x: 64, y: 36)
+        XCTAssertEqual(leftBar.r, 0)
+        XCTAssertEqual(leftBar.g, 0)
+        XCTAssertEqual(leftBar.b, 0)
+        XCTAssertEqual(rightBar.r, 0)
+        XCTAssertEqual(rightBar.g, 0)
+        XCTAssertEqual(rightBar.b, 0)
+        XCTAssertGreaterThan(centerPillar.r, 230)
+        XCTAssertLessThan(centerPillar.g, 15)
+    }
+
+    func testCalibrationTestPatternRendersInsideLetterboxedViewportOnly() throws {
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let renderer = ApexMetalRenderer(device: device, mode: .externalOutput) else {
+            throw XCTSkip("No Metal device available in this environment")
+        }
+
+        // 4:3 test pattern inside 128x72 (16:9) target -> active viewport x in [16, 112), y in [0, 72)
+        let target = try makeRenderTarget(device: device, width: 128, height: 72)
+        XCTAssertTrue(renderer.renderOffscreen(
+            batches: [],
+            targetTexture: target,
+            stencilTexture: nil,
+            elapsed: 0,
+            projection: RenderProjectionConfig(aspectRatio: 4.0 / 3.0, showsTestPattern: true)
+        ))
+
+        // Outside the pillarboxed viewport must remain pure black
+        let leftBar = readBGRA(from: target, x: 4, y: 36)
+        let rightBar = readBGRA(from: target, x: 123, y: 36)
+        XCTAssertEqual(leftBar.r, 0)
+        XCTAssertEqual(leftBar.g, 0)
+        XCTAssertEqual(leftBar.b, 0)
+        XCTAssertEqual(rightBar.r, 0)
+        XCTAssertEqual(rightBar.g, 0)
+        XCTAssertEqual(rightBar.b, 0)
+
+        // Center crosshair inside the viewport must be bright white/neutral
+        let center = readBGRA(from: target, x: 64, y: 36)
+        XCTAssertGreaterThan(center.r, 180)
+        XCTAssertGreaterThan(center.g, 180)
+        XCTAssertGreaterThan(center.b, 180)
+
+        // Left framing edge at x=16 must show the bright lime/beam framing border
+        let border = readBGRA(from: target, x: 16, y: 36)
+        XCTAssertGreaterThan(border.g, 200)
+        XCTAssertGreaterThan(border.r, 160)
+    }
+
     // MARK: - GPU Test Helpers
+
+    private func makeSolidTexture(device: MTLDevice, size: Int, r: UInt8, g: UInt8, b: UInt8) throws -> MTLTexture {
+        let desc = MTLTextureDescriptor.texture2DDescriptor(
+            pixelFormat: .bgra8Unorm,
+            width: size,
+            height: size,
+            mipmapped: false
+        )
+        desc.usage = [.shaderRead]
+        desc.storageMode = .shared
+        let tex = try XCTUnwrap(device.makeTexture(descriptor: desc))
+        var pixels = [UInt8](repeating: 0, count: size * size * 4)
+        for i in 0..<(size * size) {
+            pixels[i * 4 + 0] = b
+            pixels[i * 4 + 1] = g
+            pixels[i * 4 + 2] = r
+            pixels[i * 4 + 3] = 255
+        }
+        tex.replace(
+            region: MTLRegionMake2D(0, 0, size, size),
+            mipmapLevel: 0,
+            withBytes: pixels,
+            bytesPerRow: size * 4
+        )
+        return tex
+    }
 
     private func makeFourQuadrantTexture(device: MTLDevice, size: Int) throws -> MTLTexture {
         let desc = MTLTextureDescriptor.texture2DDescriptor(
@@ -312,10 +457,14 @@ final class ApexRenderTests: XCTestCase {
     }
 
     private func makeRenderTarget(device: MTLDevice, size: Int) throws -> MTLTexture {
+        try makeRenderTarget(device: device, width: size, height: size)
+    }
+
+    private func makeRenderTarget(device: MTLDevice, width: Int, height: Int) throws -> MTLTexture {
         let desc = MTLTextureDescriptor.texture2DDescriptor(
             pixelFormat: .bgra8Unorm,
-            width: size,
-            height: size,
+            width: width,
+            height: height,
             mipmapped: false
         )
         desc.usage = [.renderTarget, .shaderRead]
@@ -324,10 +473,14 @@ final class ApexRenderTests: XCTestCase {
     }
 
     private func makeStencilTarget(device: MTLDevice, size: Int) throws -> MTLTexture {
+        try makeStencilTarget(device: device, width: size, height: size)
+    }
+
+    private func makeStencilTarget(device: MTLDevice, width: Int, height: Int) throws -> MTLTexture {
         let desc = MTLTextureDescriptor.texture2DDescriptor(
             pixelFormat: .stencil8,
-            width: size,
-            height: size,
+            width: width,
+            height: height,
             mipmapped: false
         )
         desc.usage = [.renderTarget]

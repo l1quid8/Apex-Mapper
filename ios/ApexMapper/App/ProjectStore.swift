@@ -123,16 +123,15 @@ final class ProjectStore: ObservableObject {
             return
         }
 
-        let minX = baselinePoints.map(\.x).min() ?? 0
-        let maxX = baselinePoints.map(\.x).max() ?? 1
-        let minY = baselinePoints.map(\.y).min() ?? 0
-        let maxY = baselinePoints.map(\.y).max() ?? 1
-
-        let clampedDX = min(max(deltaX, -minX), 1.0 - maxX)
-        let clampedDY = min(max(deltaY, -minY), 1.0 - maxY)
+        let clamped = ProjectionGeometry.clampedTranslation(
+            points: baselinePoints,
+            deltaX: deltaX,
+            deltaY: deltaY,
+            to: document.mapping.canvasRect
+        )
 
         document.mapping.warpViews[warpIdx].points = baselinePoints.map {
-            NormalizedPoint(x: $0.x + clampedDX, y: $0.y + clampedDY)
+            NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
         }
     }
 
