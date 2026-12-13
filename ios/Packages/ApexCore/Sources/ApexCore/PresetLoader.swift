@@ -68,6 +68,23 @@ public enum PresetLoader {
         return try encoder.encode(documentToEncode)
     }
 
+    /// Three rhombi with equal projected edge lengths, sharing exact seam vertices.
+    public static func isometricCube(in canvas: NormalizedRect, aspect: Double, height: Double)
+        -> (top: [NormalizedPoint], left: [NormalizedPoint], right: [NormalizedPoint]) {
+        let halfWidth = 3.0.squareRoot() / 2
+        let edge = min(height / 2, canvas.h / 2, canvas.w * aspect / (2 * halfWidth))
+        let dx = edge * halfWidth / aspect
+        let x = canvas.midX, y = canvas.midY
+        let top = NormalizedPoint(x: x, y: y - edge)
+        let center = NormalizedPoint(x: x, y: y)
+        let bottom = NormalizedPoint(x: x, y: y + edge)
+        let tl = NormalizedPoint(x: x - dx, y: y - edge / 2)
+        let tr = NormalizedPoint(x: x + dx, y: y - edge / 2)
+        let bl = NormalizedPoint(x: x - dx, y: y + edge / 2)
+        let br = NormalizedPoint(x: x + dx, y: y + edge / 2)
+        return ([top, tr, center, tl], [tl, center, bottom, bl], [center, tr, br, bottom])
+    }
+
     /// Clean-room starter documents built directly in ApexCore.
     public static func makeBuiltIn(_ preset: BuiltInPreset) -> MappingDocument {
         let timestamp = "2026-12-12T00:00:00Z"
@@ -77,38 +94,10 @@ public enum PresetLoader {
             let leftID = "11111111-1111-4111-8111-111111111102"
             let rightID = "11111111-1111-4111-8111-111111111103"
 
-            // Isometric 3-face cube with exact shared inner vertex (0.50, 0.50) and seam corners.
-            let top = WarpView(
-                warpID: topID,
-                kind: .quad,
-                points: [
-                    NormalizedPoint(x: 0.50, y: 0.20),
-                    NormalizedPoint(x: 0.78, y: 0.35),
-                    NormalizedPoint(x: 0.50, y: 0.50),
-                    NormalizedPoint(x: 0.22, y: 0.35)
-                ],
-                isSelected: true
-            )
-            let left = WarpView(
-                warpID: leftID,
-                kind: .quad,
-                points: [
-                    NormalizedPoint(x: 0.22, y: 0.35),
-                    NormalizedPoint(x: 0.50, y: 0.50),
-                    NormalizedPoint(x: 0.50, y: 0.82),
-                    NormalizedPoint(x: 0.24, y: 0.67)
-                ]
-            )
-            let right = WarpView(
-                warpID: rightID,
-                kind: .quad,
-                points: [
-                    NormalizedPoint(x: 0.50, y: 0.50),
-                    NormalizedPoint(x: 0.78, y: 0.35),
-                    NormalizedPoint(x: 0.76, y: 0.67),
-                    NormalizedPoint(x: 0.50, y: 0.82)
-                ]
-            )
+            let faces = isometricCube(in: .unit, aspect: 16.0 / 9.0, height: 0.62)
+            let top = WarpView(warpID: topID, kind: .quad, points: faces.top, isSelected: true)
+            let left = WarpView(warpID: leftID, kind: .quad, points: faces.left)
+            let right = WarpView(warpID: rightID, kind: .quad, points: faces.right)
 
             let slot = VisualSlot(
                 slotID: "22222222-2222-4222-8222-222222222201",

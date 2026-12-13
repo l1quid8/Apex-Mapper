@@ -58,13 +58,16 @@ struct ShapeThumbnailStrip: View {
     @ObservedObject var store: ProjectStore
     var onTapAdd: (() -> Void)? = nil
 
+    private static let miniSize: CGFloat = 38
+
     var body: some View {
+        let miniPaths = store.preferences.miniMapThumbnails ? makeMiniPaths() : nil
         HStack(spacing: ApexTheme.Space.s) {
             ScrollViewReader { proxy in
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: ApexTheme.Space.s) {
                         ForEach(Array(store.document.mapping.warpViews.enumerated()), id: \.element.warpID) { index, warp in
-                            tile(warp: warp, index: index)
+                            tile(warp: warp, index: index, miniPaths: miniPaths)
                                 .id(warp.warpID)
                         }
                     }
@@ -99,21 +102,17 @@ struct ShapeThumbnailStrip: View {
         .padding(.vertical, ApexTheme.Space.s)
     }
 
-    private func tile(warp: WarpView, index: Int) -> some View {
+    private func tile(warp: WarpView, index: Int, miniPaths: [Path]?) -> some View {
         let isSelected = warp.warpID == store.selectedWarpID
-        let useMiniMap = store.preferences.miniMapThumbnails
         return Button {
             store.selectWarp(isSelected ? nil : warp.warpID)
         } label: {
             ZStack {
-                if useMiniMap {
-                    miniMapGlyph(for: warp, isSelected: isSelected)
-                        .frame(width: 38, height: 38)
+                if let miniPaths {
+                    miniMapGlyph(for: warp, isSelected: isSelected, paths: miniPaths)
+                        .frame(width: Self.miniSize, height: Self.miniSize)
                 } else {
-                    ShapeGlyph(
-                        points: WarpMeshBuilder.outlinePolyline(for: warp, stepsPerSegment: 8),
-                        isCircle: warp.kind == .sphere
-                    )
+                    ShapeGlyph(warp: warp, canvasAspect: store.effectiveCanvasAspectRatio)
                         .fill(.white.opacity(warp.isVisible ? (isSelected ? 1 : 0.65) : 0.15))
                         .frame(width: 34, height: 34)
                 }
@@ -136,27 +135,23 @@ struct ShapeThumbnailStrip: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    /// Lazy Lighting-style mini-map thumbnail showing all project shapes faintly with this shape highlighted solid white.
-    private func miniMapGlyph(for warp: WarpView, isSelected: Bool) -> some View {
+    /// Every tile uses the same fit, including contours dragged outside the canvas.
+    private func makeMiniPaths() -> [Path] {
         let allWarps = store.document.mapping.warpViews
-        // Compute a shared bounding box across all shapes (clamped to at least [0,1]) so off-canvas shapes still fit cleanly.
-        let allPolys = allWarps.map { (warp: $0, poly: WarpMeshBuilder.outlinePolyline(for: $0, stepsPerSegment: 8)) }
-        let allPts = allPolys.flatMap(\.poly)
-        let minX = min(0.0, allPts.map(\.x).min() ?? 0.0)
-        let maxX = max(1.0, allPts.map(\.x).max() ?? 1.0)
-        let minY = min(0.0, allPts.map(\.y).min() ?? 0.0)
-        let maxY = max(1.0, allPts.map(\.y).max() ?? 1.0)
-        let spanX = max(maxX - minX, 1e-4)
-        let spanY = max(maxY - minY, 1e-4)
-        let span = max(spanX, spanY)
-        let padX = (span - spanX) * 0.5
-        let padY = (span - spanY) * 0.5
+        let shapes = allWarps.map { ShapeGlyph(warp: $0, canvasAspect: store.effectiveCanvasAspectRatio) }
+        let bounds = shapes.reduce(CGRect(x: 0, y: 0, width: 1, height: 1)) {
+            $0.union($1.outline.boundingRect)
+        }
+        let tile = CGRect(x: 0, y: 0, width: Self.miniSize, height: Self.miniSize)
+        return shapes.map { $0.path(in: tile, bounds: bounds) }
+    }
 
-        return Canvas { ctx, size in
-            for entry in allPolys {
-                let path = normalizedPath(for: entry.warp, poly: entry.poly, minX: minX - padX, minY: minY - padY, span: span, in: size)
-                if entry.warp.warpID == warp.warpID {
-                    ctx.fill(path, with: .color(.white.opacity(entry.warp.isVisible ? (isSelected ? 0.95 : 0.72) : 0.18)))
+    private func miniMapGlyph(for warp: WarpView, isSelected: Bool, paths: [Path]) -> some View {
+        let allWarps = store.document.mapping.warpViews
+        return Canvas { ctx, _ in
+            for (item, path) in zip(allWarps, paths) {
+                if item.warpID == warp.warpID {
+                    ctx.fill(path, with: .color(.white.opacity(item.isVisible ? (isSelected ? 0.95 : 0.72) : 0.18)))
                     ctx.stroke(path, with: .color(.white.opacity(0.95)), lineWidth: 1.0)
                 } else {
                     ctx.stroke(path, with: .color(.white.opacity(0.24)), lineWidth: 0.75)
@@ -164,34 +159,37 @@ struct ShapeThumbnailStrip: View {
             }
         }
     }
+}
 
-    private func normalizedPath(
-        for warp: WarpView,
-        poly: [NormalizedPoint],
-        minX: Double,
-        minY: Double,
-        span: Double,
-        in size: CGSize
-    ) -> Path {
-        guard poly.count >= 3 else { return Path() }
-        if warp.kind == .sphere, let bb = warp.boundingBox {
-            let rect = CGRect(
-                x: CGFloat((bb.x - minX) / span) * size.width,
-                y: CGFloat((bb.y - minY) / span) * size.height,
-                width: CGFloat(bb.w / span) * size.width,
-                height: CGFloat(bb.h / span) * size.height
-            )
-            return Path(ellipseIn: rect)
+/// Fit one outline or a shared mini-map in projector space. A normalized X unit
+/// spans the full canvas width, while a Y unit spans only the canvas height.
+struct ShapeGlyph: Shape {
+    let outline: Path
+    let canvasAspect: Double
+
+    init(warp: WarpView, canvasAspect: Double) {
+        self.canvasAspect = canvasAspect
+        if warp.kind == .sphere, let box = warp.boundingBox {
+            outline = Path(ellipseIn: CGRect(x: box.x, y: box.y, width: box.w, height: box.h))
+        } else {
+            let points = WarpMeshBuilder.outlinePolyline(for: warp, stepsPerSegment: 10)
+            outline = Path { path in
+                guard points.count >= 3 else { return }
+                path.addLines(points.map { CGPoint(x: $0.x, y: $0.y) })
+                path.closeSubpath()
+            }
         }
-        var path = Path()
-        for (i, p) in poly.enumerated() {
-            let pt = CGPoint(
-                x: CGFloat((p.x - minX) / span) * size.width,
-                y: CGFloat((p.y - minY) / span) * size.height
-            )
-            if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
-        }
-        path.closeSubpath()
-        return path
+    }
+
+    func path(in rect: CGRect) -> Path {
+        path(in: rect, bounds: outline.boundingRect)
+    }
+
+    func path(in rect: CGRect, bounds: CGRect) -> Path {
+        guard !bounds.isEmpty, !rect.isEmpty, canvasAspect > 0, canvasAspect.isFinite else { return Path() }
+        let scale = min(rect.width / (bounds.width * canvasAspect), rect.height / bounds.height)
+        return outline.applying(CGAffineTransform(translationX: rect.midX, y: rect.midY)
+            .scaledBy(x: scale * canvasAspect, y: scale)
+            .translatedBy(x: -bounds.midX, y: -bounds.midY))
     }
 }

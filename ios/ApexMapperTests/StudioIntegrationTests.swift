@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 import ApexCore
 import ApexMedia
 import ApexRender
@@ -13,6 +14,61 @@ final class StudioIntegrationTests: XCTestCase {
         addTeardownBlock { try? FileManager.default.removeItem(at: root) }
         return ProjectStore(mediaStore: MediaAssetStore(mediaDirectory: root.appendingPathComponent("Media")),
                             recoveryStore: ProjectRecoveryStore(directoryURL: root))
+    }
+
+    func testProjectedTemplatesAndShapeGlyphs() async throws {
+        let store = freshStore()
+        store.externalDisplayResolution = CGSize(width: 1080, height: 1920)
+        let starter = PresetLoader.makeBuiltIn(.starterCube).mapping.warpViews
+
+        for mode in CanvasAspect.allCases {
+            store.setProjectionAspect(mode)
+            let aspect = mode.ratio ?? 9.0 / 16.0
+            for template in [ProjectStore.StudioShapeTemplate.square, .circle] {
+                let warp = try XCTUnwrap(store.addStudioShape(template).first)
+                let box = try XCTUnwrap(warp.boundingBox)
+                XCTAssertEqual(box.w * aspect, box.h, accuracy: 1e-8)
+            }
+
+            let cube = store.addStudioShape(.cube)
+            for faces in mode == .widescreen ? [starter, cube] : [cube] {
+                XCTAssertEqual(faces[0].points[2], faces[1].points[1])
+                XCTAssertEqual(faces[0].points[2], faces[2].points[0])
+                let edge = faces[0].points[2].y - faces[0].points[0].y
+                XCTAssertGreaterThan(edge, 0)
+                for face in faces {
+                    for (a, b) in zip(face.points, face.points.dropFirst() + [face.points[0]]) {
+                        XCTAssertEqual(hypot((a.x - b.x) * aspect, a.y - b.y), edge, accuracy: 1e-8)
+                    }
+                }
+                let glyph = ShapeGlyph(warp: faces[0], canvasAspect: aspect)
+                for rect in [CGRect(x: 0, y: 0, width: 28, height: 28),
+                             CGRect(x: 8, y: 13, width: 240, height: 90)] {
+                    let fit = glyph.path(in: rect).boundingRect
+                    XCTAssertEqual(fit.width / fit.height, CGFloat(3).squareRoot(), accuracy: 1e-5)
+                    XCTAssertEqual(fit.midX, rect.midX, accuracy: 0.001)
+                    XCTAssertEqual(fit.midY, rect.midY, accuracy: 0.001)
+                }
+            }
+        }
+    }
+
+    func testEditedEllipseInPlayAndOffCanvasMiniMap() async throws {
+        let warp = WarpView(kind: .sphere, points: [
+            .init(x: -0.25, y: 0.25), .init(x: 0.25, y: 0.25),
+            .init(x: 0.25, y: 0.75), .init(x: -0.25, y: 0.75)
+        ])
+        let glyph = ShapeGlyph(warp: warp, canvasAspect: 16.0 / 9.0)
+        let tile = CGRect(x: 0, y: 0, width: 40, height: 40)
+        let fit = glyph.path(in: tile).boundingRect
+        XCTAssertEqual(fit.width, 40, accuracy: 1e-5)
+        XCTAssertEqual(fit.height, 22.5, accuracy: 1e-5)
+        let bounds = CGRect(x: 0, y: 0, width: 1, height: 1).union(glyph.outline.boundingRect)
+        let mini = glyph.path(in: tile, bounds: bounds).boundingRect
+        XCTAssertEqual(mini.minX, 0, accuracy: 1e-5)
+        XCTAssertEqual(mini.midY, 20, accuracy: 1e-5)
+        XCTAssertEqual(mini.width, 16, accuracy: 1e-5)
+        XCTAssertEqual(mini.height, 9, accuracy: 1e-5)
     }
 
     func testSlotEditsSurviveRecallAndUndo() async throws {
