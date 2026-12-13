@@ -19,6 +19,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     public let device: MTLDevice
     public let mode: RenderSurfaceMode
     public let videoPool: SlotVideoPlaybackPool
+    public let renderClock: SharedRenderClock?
 
     private let commandQueue: MTLCommandQueue
     private let proceduralPipeline: MTLRenderPipelineState
@@ -59,11 +60,13 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         device: MTLDevice,
         colorPixelFormat: MTLPixelFormat = .bgra8Unorm,
         mode: RenderSurfaceMode = .editor,
-        videoPool: SlotVideoPlaybackPool? = nil
+        videoPool: SlotVideoPlaybackPool? = nil,
+        renderClock: SharedRenderClock? = nil
     ) {
         self.device = device
         self.mode = mode
         self.videoPool = videoPool ?? SlotVideoPlaybackPool(device: device)
+        self.renderClock = renderClock
         guard let queue = device.makeCommandQueue() else { return nil }
         self.commandQueue = queue
 
@@ -171,7 +174,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     public func update(
         document: MappingDocument,
         selectedWarpID: String? = nil,
-        showsTestPattern: Bool = false
+        showsTestPattern: Bool = false,
+        syncVideoPool: Bool = true
     ) {
         let compiled = RenderSceneBuilder.buildBatches(
             document: document,
@@ -181,7 +185,9 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             aspectRatio: mode == .externalOutput ? document.mapping.projection.aspect.ratio : nil,
             showsTestPattern: showsTestPattern
         )
-        videoPool.sync(slots: document.play.slots)
+        if syncVideoPool {
+            videoPool.sync(slots: document.play.slots)
+        }
         stateLock.lock()
         batches = compiled
         projectionConfig = config
@@ -223,7 +229,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         stateLock.unlock()
 
         let now = CACurrentMediaTime()
-        let elapsed = Float(now - startTime)
+        let elapsed = renderClock?.elapsedSeconds(at: now) ?? Float(now - startTime)
 
         encodeFrame(
             batches: currentBatches,

@@ -1,3 +1,5 @@
+import AVFoundation
+import CoreGraphics
 import Foundation
 import ApexCore
 
@@ -108,6 +110,63 @@ public final class MediaAssetStore: @unchecked Sendable {
             }
         }
 
+        return nil
+    }
+
+    /// Returns `true` when `input` is non-video or its video asset resolves to a readable file URL.
+    public func isVideoAvailable(for input: VisualInput, bundles: [Bundle] = [.main]) -> Bool {
+        guard case .videoAsset(let name, let ext) = VisualCatalog.resolve(input) else {
+            return true
+        }
+        return resolveVideoURL(name: name, ext: ext, bundles: bundles) != nil
+    }
+
+    /// Returns deduplicated video `VisualInput`s from `slots` whose assets cannot be resolved, preserving order.
+    public func missingVideoInputs(in slots: [VisualSlot], bundles: [Bundle] = [.main]) -> [VisualInput] {
+        var missing: [VisualInput] = []
+        var seen: Set<VisualInput> = []
+        for slot in slots {
+            guard case .videoAsset(let name, let ext) = VisualCatalog.resolve(slot.input) else {
+                continue
+            }
+            if resolveVideoURL(name: name, ext: ext, bundles: bundles) == nil {
+                if seen.insert(slot.input).inserted {
+                    missing.append(slot.input)
+                }
+            }
+        }
+        return missing
+    }
+
+    /// Synchronously extracts a single still-frame `CGImage` from a resolved video input using `AVAssetImageGenerator`
+    /// without spawning an `AVPlayer`.
+    public func extractVideoStillFrame(
+        for input: VisualInput,
+        atSeconds seconds: Double = 0,
+        maximumSize: CGSize = CGSize(width: 320, height: 320),
+        bundles: [Bundle] = [.main]
+    ) -> CGImage? {
+        guard case .videoAsset(let name, let ext) = VisualCatalog.resolve(input),
+              let url = resolveVideoURL(name: name, ext: ext, bundles: bundles) else {
+            return nil
+        }
+
+        let asset = AVURLAsset(url: url)
+        let generator = AVAssetImageGenerator(asset: asset)
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = maximumSize
+        let tolerance = CMTime(seconds: 0.1, preferredTimescale: 600)
+        generator.requestedTimeToleranceBefore = tolerance
+        generator.requestedTimeToleranceAfter = tolerance
+
+        let safeSeconds = seconds.isFinite ? max(0, seconds) : 0
+        let requestedTime = CMTime(seconds: safeSeconds, preferredTimescale: 600)
+        if let image = try? generator.copyCGImage(at: requestedTime, actualTime: nil) {
+            return image
+        }
+        if safeSeconds > 0 {
+            return try? generator.copyCGImage(at: .zero, actualTime: nil)
+        }
         return nil
     }
 }

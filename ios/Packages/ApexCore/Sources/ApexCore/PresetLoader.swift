@@ -12,17 +12,60 @@ public enum PresetLoader {
 
     public static func decode(from data: Data) throws -> MappingDocument {
         let decoder = JSONDecoder()
-        return try decoder.decode(MappingDocument.self, from: data)
+        let decoded = try decoder.decode(MappingDocument.self, from: data)
+        try ShowTimelineEngine.validate(document: decoded)
+        return decoded
+    }
+
+    /// Decodes a document, validates any embedded show section, and migrates legacy files
+    /// (without `play.show`) into a synchronized single-scene show ready for editing.
+    public static func decodeForEditing(from data: Data) throws -> MappingDocument {
+        let decoded = try decode(from: data)
+        return ShowTimelineEngine.migratingLegacyShowIfNeeded(in: decoded)
+    }
+
+    /// Decodes, validates, and migrates a `.mapping.json` payload into a typed import outcome.
+    public static func importDocument(from data: Data) -> Result<MappingImportSuccess, MappingImportError> {
+        let decoded: MappingDocument
+        do {
+            decoded = try JSONDecoder().decode(MappingDocument.self, from: data)
+        } catch {
+            return .failure(.invalidJSON(error.localizedDescription))
+        }
+
+        do {
+            try ShowTimelineEngine.validate(document: decoded)
+        } catch let validationError as ShowValidationError {
+            return .failure(.validationFailed(validationError))
+        } catch {
+            return .failure(.invalidJSON(error.localizedDescription))
+        }
+
+        let wasLegacy = (decoded.play.show == nil)
+        let migrated = ShowTimelineEngine.migratingLegacyShowIfNeeded(in: decoded)
+        return .success(
+            MappingImportSuccess(
+                document: migrated,
+                migratedLegacyShow: wasLegacy,
+                warpCount: migrated.mapping.warpViews.count,
+                sceneCount: migrated.play.show?.scenes.count ?? 1,
+                clipCount: migrated.play.show?.clips.count ?? 0
+            )
+        )
     }
 
     public static func encode(_ document: MappingDocument, prettyPrinted: Bool = true) throws -> Data {
+        var documentToEncode = document
+        if documentToEncode.play.show != nil {
+            ShowTimelineEngine.synchronizeActiveBankFromShow(&documentToEncode.play)
+        }
         let encoder = JSONEncoder()
         if prettyPrinted {
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         } else {
             encoder.outputFormatting = [.sortedKeys]
         }
-        return try encoder.encode(document)
+        return try encoder.encode(documentToEncode)
     }
 
     /// Clean-room starter documents built directly in ApexCore.

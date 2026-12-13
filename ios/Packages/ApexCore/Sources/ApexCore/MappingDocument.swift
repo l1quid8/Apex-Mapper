@@ -414,6 +414,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
     public var fxStack: [FXItem]
     /// Splits `fxStack` into pre-crop (`0..<fxCropSplitIndex`) and post-crop (`fxCropSplitIndex...`).
     public var fxCropSplitIndex: Int
+    public var isVisible: Bool
     public var isBankActive: Bool
     public var videoCropUsesFittedCanvasCoordinates: Bool
     public var extraFields: [String: JSONValue]
@@ -443,6 +444,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
         borderGlowEnabled: Bool = false,
         fxStack: [FXItem] = [],
         fxCropSplitIndex: Int = 0,
+        isVisible: Bool = true,
         isBankActive: Bool = false,
         videoCropUsesFittedCanvasCoordinates: Bool = true,
         extraFields: [String: JSONValue] = [:]
@@ -459,6 +461,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
         self.borderGlowEnabled = borderGlowEnabled
         self.fxStack = fxStack
         self.fxCropSplitIndex = fxCropSplitIndex
+        self.isVisible = isVisible
         self.isBankActive = isBankActive
         self.videoCropUsesFittedCanvasCoordinates = videoCropUsesFittedCanvasCoordinates
         self.extraFields = extraFields
@@ -467,7 +470,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
     private static let knownKeys: Set<String> = [
         "slotID", "name", "input", "cropRect", "opacity", "selectedWarpIDs",
         "maskWarpIDs", "maskInverse", "fillViewEnabled", "borderGlowEnabled",
-        "fxStack", "fxCropSplitIndex", "isBankActive", "videoCropUsesFittedCanvasCoordinates"
+        "fxStack", "fxCropSplitIndex", "isVisible", "isBankActive", "videoCropUsesFittedCanvasCoordinates"
     ]
 
     public init(from decoder: Decoder) throws {
@@ -484,6 +487,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
         self.borderGlowEnabled = try container.decodeIfPresent(Bool.self, forKey: DynamicCodingKey("borderGlowEnabled")) ?? false
         self.fxStack = try container.decodeIfPresent([FXItem].self, forKey: DynamicCodingKey("fxStack")) ?? []
         self.fxCropSplitIndex = try container.decodeIfPresent(Int.self, forKey: DynamicCodingKey("fxCropSplitIndex")) ?? 0
+        self.isVisible = try container.decodeIfPresent(Bool.self, forKey: DynamicCodingKey("isVisible")) ?? true
         self.isBankActive = try container.decodeIfPresent(Bool.self, forKey: DynamicCodingKey("isBankActive")) ?? false
         self.videoCropUsesFittedCanvasCoordinates = try container.decodeIfPresent(
             Bool.self,
@@ -506,6 +510,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
         try container.encode(borderGlowEnabled, forKey: DynamicCodingKey("borderGlowEnabled"))
         try container.encode(fxStack, forKey: DynamicCodingKey("fxStack"))
         try container.encode(fxCropSplitIndex, forKey: DynamicCodingKey("fxCropSplitIndex"))
+        try container.encode(isVisible, forKey: DynamicCodingKey("isVisible"))
         try container.encode(isBankActive, forKey: DynamicCodingKey("isBankActive"))
         try container.encode(videoCropUsesFittedCanvasCoordinates, forKey: DynamicCodingKey("videoCropUsesFittedCanvasCoordinates"))
         try container.encodeUnknownFields(extraFields)
@@ -516,24 +521,28 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
 public struct PlaySection: Equatable, Hashable, Sendable, Codable {
     public var activeSlotIndex: Int
     public var slots: [VisualSlot]
+    public var show: ShowSection?
     public var extraFields: [String: JSONValue]
 
     public init(
         activeSlotIndex: Int = 0,
         slots: [VisualSlot] = [],
+        show: ShowSection? = nil,
         extraFields: [String: JSONValue] = [:]
     ) {
         self.activeSlotIndex = activeSlotIndex
         self.slots = slots
+        self.show = show
         self.extraFields = extraFields
     }
 
-    private static let knownKeys: Set<String> = ["activeSlotIndex", "slots"]
+    private static let knownKeys: Set<String> = ["activeSlotIndex", "slots", "show"]
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: DynamicCodingKey.self)
         self.activeSlotIndex = try container.decodeIfPresent(Int.self, forKey: DynamicCodingKey("activeSlotIndex")) ?? 0
         self.slots = try container.decodeIfPresent([VisualSlot].self, forKey: DynamicCodingKey("slots")) ?? []
+        self.show = try container.decodeIfPresent(ShowSection.self, forKey: DynamicCodingKey("show"))
         self.extraFields = try container.decodeUnknownFields(excluding: Self.knownKeys)
     }
 
@@ -541,6 +550,9 @@ public struct PlaySection: Equatable, Hashable, Sendable, Codable {
         var container = encoder.container(keyedBy: DynamicCodingKey.self)
         try container.encode(activeSlotIndex, forKey: DynamicCodingKey("activeSlotIndex"))
         try container.encode(slots, forKey: DynamicCodingKey("slots"))
+        if let show {
+            try container.encode(show, forKey: DynamicCodingKey("show"))
+        }
         try container.encodeUnknownFields(extraFields)
     }
 }
