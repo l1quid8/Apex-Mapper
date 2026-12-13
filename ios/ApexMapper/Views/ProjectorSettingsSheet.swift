@@ -18,16 +18,16 @@ struct ProjectorSettingsSheet: View {
 
     @State private var nudgeStep: NudgeStep = .medium
 
-    private let surfaceBase = Color(red: 0.039, green: 0.043, blue: 0.051)
-    private let surfacePanel = Color(red: 0.078, green: 0.086, blue: 0.102)
-    private let surfaceRaised = Color(red: 0.118, green: 0.129, blue: 0.153)
-    private let accentBeam = Color(red: 0.843, green: 1.0, blue: 0.243)
-    private let liveRed = Color(red: 1.0, green: 0.271, blue: 0.227)
+    private let surfaceBase = ApexTheme.Palette.base
+    private let surfaceRaised = ApexTheme.Palette.raised
+    private let accentBeam = ApexTheme.Palette.activeTab
+    private let liveRed = ApexTheme.Palette.live
+    private let textSecondary = ApexTheme.Palette.textSecondary
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: ApexTheme.Space.l) {
                     connectionCard
                     aspectSection
                     calibrationSection
@@ -75,11 +75,11 @@ struct ProjectorSettingsSheet: View {
                         if let letterboxed = store.letterboxedOutputResolutionLabel {
                             Text("Projected area \(letterboxed) · black letterbox bars")
                                 .font(.caption.monospacedDigit())
-                                .foregroundStyle(Color.white.opacity(0.56))
+                                .foregroundStyle(textSecondary)
                         } else {
                             Text("Clean full-frame output · zero editor chrome")
                                 .font(.caption)
-                                .foregroundStyle(Color.white.opacity(0.56))
+                                .foregroundStyle(textSecondary)
                         }
                     } else {
                         Text("No external display")
@@ -87,14 +87,14 @@ struct ProjectorSettingsSheet: View {
                             .foregroundStyle(.white)
                         Text("Connect USB-C to HDMI or start Screen Mirroring over AirPlay.")
                             .font(.caption)
-                            .foregroundStyle(Color.white.opacity(0.56))
+                            .foregroundStyle(textSecondary)
                     }
                 }
 
                 Spacer(minLength: 8)
             }
 
-            Divider().overlay(Color.white.opacity(0.1))
+            Rectangle().fill(ApexTheme.Palette.hairline).frame(height: 1)
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top, spacing: 10) {
@@ -108,7 +108,7 @@ struct ProjectorSettingsSheet: View {
                             .foregroundStyle(.white)
                         Text("Plug in a USB-C to HDMI cable or adapter. The dedicated projector window opens automatically with minimal lag.")
                             .font(.caption2)
-                            .foregroundStyle(Color.white.opacity(0.56))
+                            .foregroundStyle(textSecondary)
                     }
                 }
 
@@ -123,65 +123,37 @@ struct ProjectorSettingsSheet: View {
                             .foregroundStyle(.white)
                         Text("Open Control Center → Screen Mirroring and choose your Apple TV or AirPlay display (~200 ms latency).")
                             .font(.caption2)
-                            .foregroundStyle(Color.white.opacity(0.56))
+                            .foregroundStyle(textSecondary)
                     }
                 }
             }
         }
-        .padding(14)
-        .background(surfacePanel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.white.opacity(0.10), lineWidth: 1)
-        )
+        .apexPanel()
     }
 
     private var aspectSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("CANVAS ASPECT")
-                .font(.system(size: 11, weight: .semibold))
-                .tracking(0.8)
-                .foregroundStyle(Color.white.opacity(0.56))
+            ApexSectionLabel("Canvas Aspect")
 
-            HStack(spacing: 8) {
-                ForEach(CanvasAspect.allCases) { aspect in
-                    let isSelected = store.projectionSettings.aspect == aspect
-                    Button {
-                        store.setProjectionAspect(aspect)
-                    } label: {
-                        Text(aspect.displayName)
-                            .font(.subheadline.weight(.semibold).monospacedDigit())
-                            .frame(maxWidth: .infinity, minHeight: 44)
-                            .background(
-                                isSelected ? accentBeam : surfaceRaised,
-                                in: RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            )
-                            .foregroundStyle(isSelected ? Color.black : Color.white.opacity(0.92))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Canvas aspect \(aspect.displayName)")
-                    .accessibilityAddTraits(isSelected ? .isSelected : [])
-                }
-            }
+            ApexSegmented(
+                selection: Binding(
+                    get: { store.projectionSettings.aspect },
+                    set: { store.setProjectionAspect($0) }
+                ),
+                options: CanvasAspect.allCases,
+                accessibilityPrefix: "Canvas aspect"
+            ) { $0.displayName }
 
             Text("Editor and projector lock to the same rectangle with true black bars outside the frame. Saved with the project.")
                 .font(.caption)
-                .foregroundStyle(Color.white.opacity(0.56))
+                .foregroundStyle(textSecondary)
         }
-        .padding(14)
-        .background(surfacePanel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.white.opacity(0.10), lineWidth: 1)
-        )
+        .apexPanel()
     }
 
     private var calibrationSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("WALL ALIGNMENT")
-                .font(.system(size: 11, weight: .semibold))
-                .tracking(0.8)
-                .foregroundStyle(Color.white.opacity(0.56))
+            ApexSectionLabel("Wall Alignment")
 
             Button {
                 store.toggleTestPattern()
@@ -209,7 +181,7 @@ struct ProjectorSettingsSheet: View {
                         .background(
                             store.showsTestPattern
                                 ? Color.black.opacity(0.18)
-                                : Color.white.opacity(0.08),
+                                : ApexTheme.Palette.hairline,
                             in: Capsule()
                         )
                 }
@@ -224,43 +196,22 @@ struct ProjectorSettingsSheet: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Toggle calibration test pattern")
         }
-        .padding(14)
-        .background(surfacePanel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.white.opacity(0.10), lineWidth: 1)
-        )
+        .apexPanel()
     }
 
     private var nudgeSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack {
-                Text("NUDGE ALL QUADS")
-                    .font(.system(size: 11, weight: .semibold))
-                    .tracking(0.8)
-                    .foregroundStyle(Color.white.opacity(0.56))
+                ApexSectionLabel("Nudge All Quads")
 
                 Spacer()
 
-                HStack(spacing: 6) {
-                    ForEach(NudgeStep.allCases) { step in
-                        let selected = nudgeStep == step
-                        Button {
-                            nudgeStep = step
-                        } label: {
-                            Text(step.label)
-                                .font(.caption.weight(.semibold).monospacedDigit())
-                                .padding(.horizontal, 10)
-                                .padding(.vertical, 6)
-                                .background(
-                                    selected ? accentBeam : surfaceRaised,
-                                    in: Capsule()
-                                )
-                                .foregroundStyle(selected ? Color.black : Color.white.opacity(0.85))
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
+                ApexSegmented(
+                    selection: $nudgeStep,
+                    options: NudgeStep.allCases,
+                    accessibilityPrefix: "Nudge step"
+                ) { $0.label }
+                .frame(width: 180)
             }
 
             HStack(spacing: 16) {
@@ -276,18 +227,13 @@ struct ProjectorSettingsSheet: View {
                             store.nudgeAllWarps(deltaX: -d.dx, deltaY: 0)
                         }
 
-                        Button {
+                        ApexIconButton(
+                            systemImage: "arrow.uturn.backward",
+                            accessibilityLabel: "Undo nudge",
+                            isEnabled: store.canUndo
+                        ) {
                             store.undo()
-                        } label: {
-                            Image(systemName: "arrow.uturn.backward")
-                                .font(.subheadline.weight(.semibold))
-                                .frame(width: 52, height: 44)
-                                .background(surfaceRaised, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                                .foregroundStyle(store.canUndo ? Color.white : Color.white.opacity(0.28))
                         }
-                        .buttonStyle(.plain)
-                        .disabled(!store.canUndo)
-                        .accessibilityLabel("Undo nudge")
 
                         nudgeButton(systemImage: "chevron.right", label: "Nudge mapping right") {
                             let d = store.normalizedNudgeDelta(pixelStep: nudgeStep.rawValue)
@@ -307,31 +253,14 @@ struct ProjectorSettingsSheet: View {
                         .foregroundStyle(.white)
                     Text("Moves every quad together and stops cleanly at the canvas boundary so nothing spills off the wall.")
                         .font(.caption)
-                        .foregroundStyle(Color.white.opacity(0.56))
+                        .foregroundStyle(textSecondary)
                 }
             }
         }
-        .padding(14)
-        .background(surfacePanel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.white.opacity(0.10), lineWidth: 1)
-        )
+        .apexPanel()
     }
 
     private func nudgeButton(systemImage: String, label: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.headline.weight(.semibold))
-                .frame(width: 52, height: 44)
-                .background(surfaceRaised, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(Color.white.opacity(0.12), lineWidth: 1)
-                )
-                .foregroundStyle(.white)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(label)
+        ApexIconButton(systemImage: systemImage, accessibilityLabel: label, action: action)
     }
 }
