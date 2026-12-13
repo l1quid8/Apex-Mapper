@@ -127,7 +127,9 @@ extension ProjectStore {
         )
         document.mapping.warpViews.append(copy)
         if !document.play.slots.isEmpty {
-            document.play.slots[activeSlotIndex].selectedWarpIDs.append(newID)
+            if let slot = activeSlot, !slot.usesAllShapes {
+                document.play.slots[activeSlotIndex].assignShapes(slot.selectedWarpIDs + [newID])
+            }
         }
         selectWarp(newID)
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)

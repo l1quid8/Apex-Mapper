@@ -421,6 +421,26 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
 
     public var id: String { slotID }
 
+    /// Legacy files use an empty array for "all". Explicitly clearing a slot must not
+    /// make it project onto every shape. Preserve the distinction across round trips.
+    public var usesAllShapes: Bool {
+        selectedWarpIDs.isEmpty && extraFields["apexExplicitSelection"] != .bool(true)
+    }
+
+    public func assignedIDs(in warps: [WarpView]) -> Set<String> {
+        usesAllShapes ? Set(warps.map(\.warpID)) : Set(selectedWarpIDs)
+    }
+
+    public mutating func assignShapes(_ ids: [String]) {
+        selectedWarpIDs = ids
+        extraFields["apexExplicitSelection"] = ids.isEmpty ? .bool(true) : nil
+    }
+
+    public mutating func removeAssignment(_ id: String) {
+        if selectedWarpIDs.contains(id) { assignShapes(selectedWarpIDs.filter { $0 != id }) }
+        maskWarpIDs.removeAll { $0 == id }
+    }
+
     public var preCropFX: ArraySlice<FXItem> {
         let clamped = min(max(fxCropSplitIndex, 0), fxStack.count)
         return fxStack[..<clamped]

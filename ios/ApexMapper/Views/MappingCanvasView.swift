@@ -25,7 +25,6 @@ struct MappingCanvasView: View {
     /// Named canvas space so drag locations are measured from the canvas origin, not from the
     /// handle view's own centre (a local-space drag jumps by half a handle on first touch).
     private static let canvasSpace = "mappingCanvas"
-    private static let stageInset: CGFloat = ApexTheme.Space.xl
 
     private let cornerLabels = ["TL", "TR", "BR", "BL"]
 
@@ -63,7 +62,7 @@ struct MappingCanvasView: View {
 
     private func fittedRect(in size: CGSize) -> CGRect {
         guard viewport != nil else { return CGRect(origin: .zero, size: size) }
-        let inset = Self.stageInset
+        let inset = min(size.width * 0.1, 54)
         let availW = max(size.width - inset * 2, 1)
         let availH = max(size.height - inset * 2, 1)
         let aspect = CGFloat(max(store.effectiveCanvasAspectRatio, 0.01))
@@ -85,15 +84,33 @@ struct MappingCanvasView: View {
             ZStack(alignment: .topLeading) {
                 // Live Metal homography renderer, scaled as a whole by the editor-local viewport.
                 ApexMetalView(
-                    document: store.document,
-                    selectedWarpID: store.editorMode == .mapping ? store.selectedWarpID : nil,
+                    document: store.presentationDocument,
+                    selectedWarpID: nil,
                     mode: .editor,
                     videoPool: store.videoPool,
-                    showsTestPattern: store.showsTestPattern
+                    showsTestPattern: store.showsTestPattern,
+                    renderClock: store.renderClock,
+                    syncVideoPool: false
                 )
                 .frame(width: fitted.width, height: fitted.height)
                 .overlay {
                     if viewport != nil {
+                        if !store.showsTestPattern {
+                            Canvas { context, size in
+                                let pitch = max(size.width / 16, 4)
+                                var lines = Path()
+                                for x in stride(from: pitch, to: size.width, by: pitch) {
+                                    lines.move(to: CGPoint(x: x, y: 0))
+                                    lines.addLine(to: CGPoint(x: x, y: size.height))
+                                }
+                                for y in stride(from: pitch, to: size.height, by: pitch) {
+                                    lines.move(to: CGPoint(x: 0, y: y))
+                                    lines.addLine(to: CGPoint(x: size.width, y: y))
+                                }
+                                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white.opacity(0.07)))
+                                context.stroke(lines, with: .color(.white.opacity(0.09)), lineWidth: 0.6)
+                            }
+                        }
                         Rectangle().stroke(Color.white.opacity(0.14), lineWidth: 1 / max(vp.zoom, 1))
                     }
                 }
@@ -112,9 +129,7 @@ struct MappingCanvasView: View {
             .onTapGesture { location in
                 guard store.editorMode == .mapping, map.isUsable else { return }
                 let norm = map.normalized(location)
-                if let hit = hitTestWarp(at: norm) {
-                    store.selectWarp(hit)
-                }
+                store.selectWarp(hitTestWarp(at: norm))
             }
             .gesture(panGesture(fitted: fitted), including: viewport != nil ? .all : .subviews)
             .simultaneousGesture(magnifyGesture(fitted: fitted), including: viewport != nil ? .all : .subviews)
@@ -201,7 +216,6 @@ struct MappingCanvasView: View {
         map: StageMapping
     ) -> some View {
         let pts = warp.points.map { map.screen($0) }
-        let hue = ApexTheme.quadColor(index: index)
 
         return ZStack(alignment: .topLeading) {
             Path { path in
@@ -213,25 +227,17 @@ struct MappingCanvasView: View {
                 path.closeSubpath()
             }
             .stroke(
-                warp.isVisible ? hue.opacity(isSelected ? 1 : 0.7) : hue.opacity(0.35),
+                Color.white.opacity(isSelected ? 1 : 0.18),
                 style: StrokeStyle(
-                    lineWidth: isSelected ? 2.4 : 1.3,
+                    lineWidth: isSelected ? 1.6 : 0.75,
                     dash: warp.isVisible ? [] : [5, 5]
                 )
             )
             .allowsHitTesting(false)
 
-            // Center label pill + whole-quad drag handle
-            if let center = warp.centroid {
-                Text("Q\(index + 1)")
-                    .font(.caption2.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(isSelected ? Color.black : Color.white.opacity(0.9))
-                    .padding(.horizontal, 7)
-                    .padding(.vertical, 3)
-                    .background(
-                        Capsule().fill(isSelected ? Color.white : Color.black.opacity(0.6))
-                    )
-                    .overlay(Capsule().stroke(hue, lineWidth: isSelected ? 0 : 1))
+            // The drag target stays transparent so it never obscures the projected image.
+            if let center = warp.centroid, warp.isVisible {
+                Color.clear
                     .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
                     .contentShape(Rectangle())
                     .position(map.screen(center))
@@ -256,9 +262,7 @@ struct MappingCanvasView: View {
                                 store.endInteractiveDrag()
                             }
                     )
-                    // Hidden quads stay selectable from the shape strip, but their centre pill
-                    // must not swallow drags aimed at whatever is underneath.
-                    .allowsHitTesting(warp.isVisible)
+                    .accessibilityElement()
                     .accessibilityLabel("Move quad \(index + 1)")
             }
         }
@@ -274,31 +278,17 @@ struct MappingCanvasView: View {
         let isHighlighted = highlightedCorner == cornerIndex
         return ZStack {
             Circle()
-                .fill(Color.white.opacity(isHighlighted ? 0.22 : 0.08))
-                .frame(width: 44, height: 44)
-            Circle()
-                .stroke(Color.white, lineWidth: 2.5)
-                .background(Circle().fill(Color.black.opacity(0.35)))
-                .frame(width: 14, height: 14)
+                .stroke(isHighlighted ? ApexTheme.Palette.activeTab : Color.white, lineWidth: 1.8)
+                .background(Circle().fill(.black.opacity(0.09)))
+                .frame(width: 34, height: 34)
                 .shadow(color: .black.opacity(0.7), radius: 2)
-            if isHighlighted {
-                Circle()
-                    .stroke(ApexTheme.Palette.activeTab, lineWidth: 2)
-                    .frame(width: 26, height: 26)
-            }
-            Text(cornerLabels[cornerIndex])
-                .font(.system(size: 9, weight: .bold, design: .monospaced))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 3)
-                .background(Color.black.opacity(0.75), in: RoundedRectangle(cornerRadius: 3))
-                .offset(y: -20)
         }
         .frame(width: 44, height: 44)
         .contentShape(Circle())
         .position(pos)
         .accessibilityLabel("Quad corner \(cornerLabels[cornerIndex])")
         .gesture(
-            DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.canvasSpace))
+            DragGesture(minimumDistance: 2, coordinateSpace: .named(Self.canvasSpace))
                 .onChanged { value in
                     if !isCornerDragging {
                         isCornerDragging = true
@@ -321,18 +311,12 @@ struct MappingCanvasView: View {
         let screen = warp.points.map { map.screen($0) }
         let center = QuadTransformMath.centroid(warp.points)
         let centerScreen = map.screen(center)
-        let topMid = CGPoint(x: (screen[0].x + screen[1].x) / 2, y: (screen[0].y + screen[1].y) / 2)
-        let rotatePos = pushed(topMid, awayFrom: centerScreen, by: 34, fallback: CGVector(dx: 0, dy: -1))
-        let scalePos = pushed(screen[2], awayFrom: centerScreen, by: 32, fallback: CGVector(dx: 0.7, dy: 0.7))
+        let extent = max(22, map.origin.x + map.width - 4)
+        let x = min(extent, max(screen[1].x, screen[2].x) + 30)
+        let rotatePos = CGPoint(x: x, y: max(22, screen[1].y - 38))
+        let scalePos = CGPoint(x: x, y: screen[2].y + 38)
 
         ZStack(alignment: .topLeading) {
-            Path { path in
-                path.move(to: topMid)
-                path.addLine(to: rotatePos)
-            }
-            .stroke(ApexTheme.Palette.action.opacity(0.8), lineWidth: 1.5)
-            .allowsHitTesting(false)
-
             grip(systemImage: "arrow.clockwise", position: rotatePos)
                 .gesture(rotateGesture(warp: warp, center: center, centerScreen: centerScreen, map: map))
                 .accessibilityLabel("Rotate quad")
@@ -366,30 +350,15 @@ struct MappingCanvasView: View {
         ZStack {
             Circle()
                 .fill(ApexTheme.Palette.action)
-                .frame(width: 24, height: 24)
-                .overlay(Circle().stroke(Color.white.opacity(0.9), lineWidth: 1.5))
+                .frame(width: 33, height: 33)
                 .shadow(color: .black.opacity(0.6), radius: 2)
             Image(systemName: systemImage)
-                .font(.system(size: 11, weight: .bold))
+                .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(.white)
         }
         .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
         .contentShape(Circle())
         .position(position)
-    }
-
-    private func pushed(_ point: CGPoint, awayFrom center: CGPoint, by distance: CGFloat, fallback: CGVector) -> CGPoint {
-        var dx = point.x - center.x
-        var dy = point.y - center.y
-        let len = (dx * dx + dy * dy).squareRoot()
-        if len < 0.5 {
-            dx = fallback.dx
-            dy = fallback.dy
-        } else {
-            dx /= len
-            dy /= len
-        }
-        return CGPoint(x: point.x + dx * distance, y: point.y + dy * distance)
     }
 
     private func beginGrip(warp: WarpView, center: NormalizedPoint, centerScreen: CGPoint, start: CGPoint) -> GripBaseline {

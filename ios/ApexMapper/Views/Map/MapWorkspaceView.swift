@@ -21,7 +21,9 @@ struct MapWorkspaceView: View {
                 if isLandscape {
                     HStack(spacing: 0) {
                         workspace
-                        controls(isLandscape: true)
+                        ScrollView {
+                            controls(isLandscape: true)
+                        }
                             .frame(width: ApexTheme.inspectorWidth)
                             .frame(maxHeight: .infinity, alignment: .bottom)
                             .background(ApexTheme.Palette.panel)
@@ -32,11 +34,17 @@ struct MapWorkspaceView: View {
                 } else {
                     VStack(spacing: 0) {
                         workspace
-                        controls(isLandscape: false)
-                            .background(ApexTheme.Palette.panel)
-                            .overlay(alignment: .top) {
-                                Rectangle().fill(ApexTheme.Palette.hairline).frame(height: 1)
+                        if showsPrecision {
+                            ScrollView {
+                                controls(isLandscape: false)
                             }
+                            .frame(height: min(geo.size.height * 0.61, 435))
+                            .background(ApexTheme.Palette.raised.ignoresSafeArea(edges: .bottom))
+                        } else {
+                            controls(isLandscape: false)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .background(ApexTheme.Palette.raised.ignoresSafeArea(edges: .bottom))
+                        }
                     }
                 }
             }
@@ -54,6 +62,8 @@ struct MapWorkspaceView: View {
 
     // MARK: - Workspace
 
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
     private var workspace: some View {
         ZStack(alignment: .topTrailing) {
             MappingCanvasView(
@@ -61,29 +71,17 @@ struct MapWorkspaceView: View {
                 viewport: $viewport,
                 highlightedCorner: showsPrecision ? precisionTarget.cornerIndex : nil
             )
+            .padding(.top, verticalSizeClass == .compact ? 0 : (showsPrecision ? 36 : (store.selectedWarp != nil ? 56 : 0)))
             .clipped()
 
             HStack(spacing: ApexTheme.Space.s) {
-                ApexIconButton(
-                    systemImage: "arrow.uturn.backward",
-                    accessibilityLabel: "Undo",
-                    isEnabled: store.canUndo
-                ) {
-                    store.undo()
-                }
-                ApexIconButton(
-                    systemImage: "dot.squareshape.split.2x2",
-                    accessibilityLabel: store.isSnappingEnabled ? "Snapping on" : "Snapping off",
-                    isActive: store.isSnappingEnabled
-                ) {
-                    store.isSnappingEnabled.toggle()
-                }
+                StageHistory(store: store)
                 zoomButton
             }
-            .padding(ApexTheme.Space.m)
+            .padding(ApexTheme.Space.s)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(ApexTheme.Palette.stage)
+        .background(ApexTheme.Palette.base)
         .clipped()
     }
 
@@ -99,19 +97,12 @@ struct MapWorkspaceView: View {
                 }
             }
         } label: {
-            Text(zoom < 1.05 ? "1×" : String(format: "%.1f×", Double(zoom)))
-                .font(ApexTheme.numberFont(13))
-                .foregroundStyle(isZoomed ? Color.black : ApexTheme.Palette.textPrimary)
-                .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
-                .padding(.horizontal, 2)
-                .background(
-                    isZoomed ? ApexTheme.Palette.activeTab : ApexTheme.Palette.raised,
-                    in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s + 2, style: .continuous)
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: ApexTheme.Radius.s + 2, style: .continuous)
-                        .stroke(ApexTheme.Palette.hairline, lineWidth: 1)
-                )
+            Image(systemName: isZoomed ? "arrow.down.right.and.arrow.up.left" : "plus.magnifyingglass")
+                .font(.system(size: 16))
+                .foregroundStyle(Color.white)
+                .frame(width: 44, height: 44)
+                .background(ApexTheme.Palette.raised, in: Circle())
+                .shadow(color: .black.opacity(0.45), radius: 3, y: 2)
         }
         .buttonStyle(ApexPressStyle())
         .accessibilityLabel("Stage zoom")
@@ -142,26 +133,19 @@ struct MapWorkspaceView: View {
 
     private func toolRow(selected: WarpView) -> some View {
         let warps = store.document.mapping.warpViews
-        let index = warps.firstIndex(where: { $0.warpID == selected.warpID }) ?? 0
         let canDuplicate = QuadDuplicator.duplicatedCopy(
             of: selected.points,
             canvasRect: store.document.mapping.canvasRect
         ) != nil
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: ApexTheme.Space.s) {
-                HStack(spacing: 6) {
-                    Circle().fill(ApexTheme.quadColor(index: index)).frame(width: 10, height: 10)
-                    Text("Q\(index + 1)")
-                        .font(ApexTheme.numberFont(13))
-                        .foregroundStyle(ApexTheme.Palette.textPrimary)
-                }
-                .padding(.horizontal, ApexTheme.Space.s)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("Selected quad \(index + 1)")
-
                 toolButton("Duplicate", systemImage: "plus.square.on.square", isEnabled: canDuplicate) {
                     store.duplicateSelectedQuad()
                 }
+                toolButton("Delete", systemImage: "trash", isEnabled: warps.count > 1, isDestructive: true) {
+                    store.deleteSelectedQuad()
+                }
+                Divider().frame(height: 28)
                 toolButton(
                     selected.isVisible ? "Hide" : "Show",
                     systemImage: selected.isVisible ? "eye.slash" : "eye"
@@ -174,15 +158,15 @@ struct MapWorkspaceView: View {
                 toolButton("Layers", systemImage: "square.3.layers.3d") {
                     showsLayers = true
                 }
-                toolButton("Delete", systemImage: "trash", isEnabled: warps.count > 1, isDestructive: true) {
-                    store.deleteSelectedQuad()
+                toolButton("Snap", systemImage: "dot.squareshape.split.2x2", isActive: store.isSnappingEnabled) {
+                    store.isSnappingEnabled.toggle()
                 }
                 toolButton("Deselect", systemImage: "xmark") {
                     store.selectWarp(nil)
                 }
             }
             .padding(.horizontal, ApexTheme.Space.m)
-            .padding(.vertical, ApexTheme.Space.s)
+            .padding(.vertical, 8)
         }
     }
 
@@ -195,25 +179,21 @@ struct MapWorkspaceView: View {
         action: @escaping () -> Void
     ) -> some View {
         let foreground: Color = isActive
-            ? .black
+            ? .white
             : (isDestructive ? ApexTheme.Palette.destructive : ApexTheme.Palette.textPrimary)
         return Button(action: action) {
-            VStack(spacing: 3) {
+            VStack(spacing: 10) {
                 Image(systemName: systemImage)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.system(size: 19, weight: .regular))
                 Text(title)
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 11, weight: .regular))
                     .lineLimit(1)
             }
             .foregroundStyle(foreground)
-            .frame(minWidth: 60, minHeight: 50)
+            .frame(minWidth: 58, minHeight: 68)
             .background(
-                isActive ? ApexTheme.Palette.activeTab : ApexTheme.Palette.raised,
-                in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s + 2, style: .continuous)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: ApexTheme.Radius.s + 2, style: .continuous)
-                    .stroke(isDestructive ? ApexTheme.Palette.destructive.opacity(0.4) : ApexTheme.Palette.hairline, lineWidth: 1)
+                isActive ? ApexTheme.Palette.action : Color.clear,
+                in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s)
             )
             .contentShape(Rectangle())
         }

@@ -9,21 +9,32 @@ import ApexMedia
 struct RootEditorView: View {
     @ObservedObject var store: ProjectStore
 
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showProjectorSettings = false
     @State private var showGallery = false
     @State private var showBrowser = false
+    @State private var timeline = false
+    @State private var addingVisual = false
 
     private var isPlay: Bool { store.editorMode == .play }
 
     var body: some View {
         VStack(spacing: 0) {
-            if isPlay { playHeader } else { mapTopBar }
+            Group {
+                if timeline { timelineHeader } else if isPlay { playHeader } else { mapTopBar }
+            }
+            .background(ApexTheme.Palette.raised.ignoresSafeArea(edges: .top))
 
             banners
 
             Group {
-                if isPlay {
-                    PlayWorkspaceView(store: store, onOpenBrowser: { showBrowser = true })
+                if timeline {
+                    ShowHost(store: store) { timeline = false }
+                } else if isPlay {
+                    PlayWorkspaceView(store: store) { adding in
+                        addingVisual = adding
+                        showBrowser = true
+                    }
                 } else {
                     MapWorkspaceView(store: store)
                 }
@@ -32,6 +43,10 @@ struct RootEditorView: View {
         }
         .background(ApexTheme.Palette.base.ignoresSafeArea())
         .preferredColorScheme(.dark)
+        .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
+                  initial: true) { _, keepAwake in
+            UIApplication.shared.isIdleTimerDisabled = keepAwake
+        }
         .animation(.easeInOut(duration: 0.2), value: store.editorMode)
         .sheet(isPresented: $showProjectorSettings) {
             ProjectorSettingsSheet(store: store)
@@ -39,8 +54,9 @@ struct RootEditorView: View {
         .fullScreenCover(isPresented: $showGallery) {
             GalleryView(store: store)
         }
-        .fullScreenCover(isPresented: $showBrowser) {
-            VisualBrowserView(store: store)
+        .sheet(isPresented: $showBrowser) {
+            VisualBrowserView(store: store, adding: addingVisual)
+                .presentationDetents([.large])
         }
     }
 
@@ -51,38 +67,74 @@ struct RootEditorView: View {
             projectButton
             Spacer(minLength: ApexTheme.Space.xs)
             OutputPill(store: store) { showProjectorSettings = true }
-            ApexButton("Play", systemImage: "play.fill", style: .inverse) {
+            Button {
                 store.editorMode = .play
+            } label: {
+                HStack(spacing: 9) {
+                    Text("Play")
+                    Image(systemName: "chevron.right")
+                }
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.black)
+                .frame(width: 74, height: 36)
+                .background(.white, in: RoundedRectangle(cornerRadius: 10))
+                .frame(height: 44)
             }
             .accessibilityLabel("Enter Play mode")
         }
-        .padding(.horizontal, ApexTheme.Space.l)
-        .padding(.vertical, ApexTheme.Space.xs)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 2)
     }
 
     private var playHeader: some View {
-        HStack(spacing: ApexTheme.Space.s) {
-            ApexButton("Map", systemImage: "chevron.left", style: .quiet) {
-                store.editorMode = .mapping
+        HStack(spacing: 2) {
+            Button {
+                store.lastOperationError = nil
+                if store.editingReturnTicks != nil { store.returnToTimeline() }
+                else { store.enterTimelinePreview() }
+                timeline = true
+            } label: {
+                Image(systemName: store.editingReturnTicks == nil ? "film" : "arrow.uturn.left.circle.fill")
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(store.editingReturnTicks == nil ? "Timeline" : "Back to Timeline")
+            projectButton
+                .frame(maxWidth: 110)
+            ShowSceneChipButton(store: store)
+                .frame(maxWidth: 100)
+                .layoutPriority(2)
+            Spacer(minLength: 0)
+            OutputPill(store: store) { showProjectorSettings = true }
+            Button { store.editorMode = .mapping } label: {
+                Image(systemName: "cube.fill")
+                    .frame(width: 38, height: 38)
+                    .background(ApexTheme.Palette.action, in: Circle())
+                    .frame(width: 44, height: 44)
             }
             .accessibilityLabel("Return to Map")
-
-            // Scene chip + Timeline bind here once Carbon's show store API lands
-            // (SceneChip / ScenesSheet / ShowTimelineView in Views/Show).
-
-            Spacer(minLength: ApexTheme.Space.xs)
-
-            OutputPill(store: store) { showProjectorSettings = true }
-            ApexIconButton(
-                systemImage: "arrow.uturn.backward",
-                accessibilityLabel: "Undo",
-                isEnabled: store.canUndo
-            ) {
-                store.undo()
-            }
         }
-        .padding(.horizontal, ApexTheme.Space.l)
-        .padding(.vertical, ApexTheme.Space.xs)
+        .buttonStyle(.plain)
+        .padding(.leading, 6)
+        .padding(.trailing, 12)
+        .padding(.vertical, 2)
+    }
+
+    private var timelineHeader: some View {
+        HStack(spacing: 6) {
+            Button {
+                store.exitTimelinePreview()
+                timeline = false
+            } label: {
+                Label("Play", systemImage: "chevron.left").frame(height: 44)
+            }
+            .accessibilityLabel("Return to visuals")
+            Spacer()
+            Text("Timeline").font(.headline)
+            Spacer()
+            OutputPill(store: store) { showProjectorSettings = true }
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
     }
 
     /// Project name button. Opens the gallery (presets, import and export .mapping.json).
@@ -91,11 +143,15 @@ struct RootEditorView: View {
             showGallery = true
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "square.grid.2x2.fill")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(ApexTheme.Palette.action)
+                if !isPlay {
+                    Image(systemName: "square.grid.2x2")
+                        .font(.system(size: 18, weight: .regular))
+                        .foregroundStyle(.white)
+                        .padding(.trailing, 6)
+                }
                 Text(store.document.name)
                     .font(.system(size: 15, weight: .semibold))
+                    .minimumScaleFactor(0.78)
                     .foregroundStyle(ApexTheme.Palette.textPrimary)
                     .lineLimit(1)
                     .truncationMode(.tail)
@@ -103,7 +159,7 @@ struct RootEditorView: View {
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(ApexTheme.Palette.textSecondary)
             }
-            .padding(.horizontal, ApexTheme.Space.m)
+            .padding(.horizontal, 3)
             .frame(minHeight: ApexTheme.minTarget)
             .contentShape(Rectangle())
         }

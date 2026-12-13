@@ -142,6 +142,106 @@ static float3 rotateHue(float3 color, float angleRadians) {
     return saturate(color * cosA + cross(k, color) * sinA + k * dot(k, color) * (1.0 - cosA));
 }
 
+// Analytic source patterns. The gallery and both live surfaces run the same shader.
+// IDs follow StarterShaderID.shaderIndex. All animation is a function of show time.
+static float3 spectral(float phase) {
+    return 0.54 + 0.46 * cos(6.2831853 * (phase + float3(0.0, 0.35, 0.67)));
+}
+
+static float beam(float distance) {
+    float d = abs(distance);
+    return exp(-d * 190.0) + 0.25 * exp(-d * 35.0);
+}
+
+static float3 studioPattern(float2 uv, float t, uint id) {
+    float2 p = 2.0 * uv - 1.0;
+    float r = length(p);
+    float a = atan2(p.y, p.x + 1e-6);
+    if (id == 3) {
+        float3 light = float3(0.018);
+        for (int i = 0; i < 5; i++) {
+            float n = float(i);
+            float y = p.y - 0.29 * (n - 2.0) - 0.11 * sin(5.2*p.x + t + 0.7*n);
+            float x = fract(uv.x*5.0 + n*0.33 - t*0.2) - 0.5;
+            float3 hue = mix(float3(0.36,0.65,1), float3(1,0.64,0.18), n*0.25);
+            light += hue * (0.55*beam(y) + 2.0*exp(-length(float2(x,y))*34.0));
+        }
+        return light;
+    }
+    if (id == 4) {
+        float h = p.y + 0.12*sin(4.0*p.x+t) + 0.04*sin(18.0*p.x+7.0*p.y-t*2.0);
+        float3 hue = mix(float3(0.08,0.32,0.68), float3(1,0.1,0.45), smoothstep(-1.0,0.15,h));
+        hue = mix(hue, float3(1,0.77,0.13), smoothstep(0.12,0.9,h));
+        return hue * (0.66 + 0.34*sin(132.0*h+5.0*cos(8.0*p.x+t)));
+    }
+    if (id == 5) {
+        float3 col = float3(0.1,0.1,0.19);
+        for (int i = 0; i < 6; i++) {
+            float n = float(i);
+            float y = -0.65 + n*0.28 + 0.13*sin(p.x*(3.0+n*0.4)+t*0.34+n);
+            float3 hue = mix(float3(0.95,0.43,0.66), float3(0.07,0.04,0.15), n/5.0);
+            if (p.y > y) col = hue;
+        }
+        return col;
+    }
+    if (id == 6) {
+        float wave = sin(9*p.x+t) * cos(5*p.y-t);
+        float h = abs(fract(12*p.y+wave)-0.5);
+        return float3(0.6,0.85,1) * exp(-h*12.0) * (0.8+0.35*wave);
+    }
+    if (id >= 7 && id <= 14) {
+        if (id == 7) {
+            float dist = r - 0.84 - 0.035*sin(7*a+t*2);
+            float trail = fract(a/6.2831853+t*0.18);
+            return float3(0.18,0.97,1.0) * beam(dist) * smoothstep(0.1,1.0,trail);
+        }
+        float z = sqrt(max(0.0, 0.9-r*r));
+        float clip = 1.0-smoothstep(0.94,0.95,r);
+        float w = p.x*cos(t*0.4)+p.y*sin(t*0.4);
+        float k = z+0.32*sin(w*5.0+t+sin(p.y*4.0)) + 0.14*cos(7.0*p.y-t);
+        float3 topLight = float3(pow(max(0.0,dot(float3(p,z),float3(-0.4,-0.65,0.7))),20.0));
+        if (id == 11) return clip * (spectral(k*0.7+t*0.1) + topLight);
+        if (id == 13) {
+            float m = pow(abs(sin(6*k + t)),8.0);
+            return clip * (mix(float3(0.07,0.09,0.13),float3(1,0.94,0.76),m) + topLight + 0.22*r*r);
+        }
+        if (id == 14) return clip * (0.22 + 0.78*spectral(1.7*k+t*0.2) + topLight);
+        float n = id == 9 ? 19.0 : 9.0;
+        if (id == 10) k = r+0.16*cos(6.0*a+t)*r;
+        float d = abs(fract(k*n - 0.36*t) - 0.5);
+        float3 hue = id == 8 ? float3(1,0.54,0.09) : id == 9 ? float3(0.33,0.68,1)
+                   : id == 10 ? float3(1,0.12,0.53) : spectral(k*0.25+0.15);
+        return clip * hue * (exp(-d*8.0)*1.4 + beam(r-0.94));
+    }
+    float box = max(abs(p.x),abs(p.y));
+    if (id == 15) return spectral(uv.x*0.3+t*0.1) * (beam(box-0.96) + beam(box-fract(t*0.3)));
+    if (id == 16) {
+        float2 q = abs(p+0.14*sin(4.0*p.yx+t));
+        return spectral(p.y*0.35+t*0.18) * (beam(q.x-0.55)+beam(q.y-0.7));
+    }
+    if (id == 17) return spectral(r*0.5-t*0.12)*exp(-abs(fract(r*6.0-t*0.5)-0.5)*9.0);
+    if (id == 18) return spectral(r*0.4+t*0.07) * smoothstep(0.0,1.0,cos(a*16+r*15-t*2)) * smoothstep(0.05,0.22,r);
+    if (id == 19) {
+        float2 q = float2(5,5)*p;
+        float2 cell = float2(1,1.73205);
+        float2 b = (fract(q/cell)-0.5)*cell;
+        float2 c = (fract(q/cell+0.5)-0.5)*cell;
+        float2 d = abs(dot(b,b)<dot(c,c) ? b : c);
+        float h = max(d.x,dot(d,float2(0.5,0.866025)));
+        return spectral(r*0.55-t*0.15) * (0.12+exp(-abs(h-0.45)*32.0));
+    }
+    if (id == 20) return spectral(abs(sin(5*a+t))*r + 0.6*r + 0.12*t);
+    if (id == 21) return spectral(0.5*sin(4*p.x+t+cos(5*p.y+t))+0.5*cos(3*p.y-t));
+    if (id == 22) return spectral(0.26*sin(10*r-t*2) + 0.5*cos(4*p.y-t) + 0.12*sin(7*a)*r);
+    if (id == 23) {
+        float depth = log(max(r,0.01)) - t*0.5;
+        float g = abs(fract(4*depth) - 0.5);
+        return spectral(depth*0.2) * (exp(-g*16.0) + pow(abs(cos(12*a+t)),48.0)) * smoothstep(0.01,0.32,r);
+    }
+    float y = p.y + 0.42*sin(3*p.x+t) + 0.07*sin(16*p.x-t*2);
+    return mix(float3(0,1,0.74), float3(0.56,0.16,1), smoothstep(-0.25,0.44,y)) * exp(-abs(y)*2.5);
+}
+
 fragment float4 apex_procedural_fragment(
     FullscreenVertexOut in [[stage_in]],
     constant ProceduralUniforms& u [[buffer(0)]]
@@ -152,7 +252,9 @@ fragment float4 apex_procedural_fragment(
     float intensity = u.paramA.w;
 
     float3 rgb;
-    if (u.shaderIndex == 1) {
+    if (u.shaderIndex >= 3) {
+        rgb = studioPattern(in.uv, t, u.shaderIndex);
+    } else if (u.shaderIndex == 1) {
         rgb = evalFlowGradient(in.uv, t, scale, warpAmt, intensity);
     } else if (u.shaderIndex == 2) {
         rgb = evalCalibrationGrid(in.uv, t, scale, warpAmt, intensity);

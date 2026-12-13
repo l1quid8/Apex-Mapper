@@ -354,6 +354,7 @@ public final class VideoFrameProvider: @unchecked Sendable {
     public func seek(
         toSeconds seconds: Double,
         toleranceSeconds: Double = 0.02,
+        skippingPendingSeek: Bool = false,
         completion: (@Sendable (Bool) -> Void)? = nil
     ) {
         let clampedRaw = seconds.isFinite ? max(0, seconds) : 0
@@ -362,6 +363,13 @@ public final class VideoFrameProvider: @unchecked Sendable {
         let safeTolerance = toleranceSeconds.isFinite ? max(0, toleranceSeconds) : 0
 
         lock.lock()
+        // A periodic drift check must never cancel the decoder's pending seek.
+        // Explicit transport commands can still supersede one immediately.
+        if skippingPendingSeek && (_isSeekInFlight || _pendingDeferredSeek != nil) {
+            lock.unlock()
+            completion?(false)
+            return
+        }
         let p = player
         let itemReady = p?.currentItem?.status == .readyToPlay
         _lastRawSeekSeconds = clampedRaw

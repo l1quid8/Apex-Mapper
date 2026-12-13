@@ -23,14 +23,9 @@ struct PlayAdjustPanel: View {
 
     private var sourceRow: some View {
         HStack(spacing: ApexTheme.Space.m) {
-            ZStack {
-                RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                    .fill(PlayStyle.sourceGradient(for: slot.input))
-                Image(systemName: PlayStyle.sourceSymbol(for: slot.input))
-                    .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.9))
-            }
-            .frame(width: 48, height: 48)
+            ThumbnailView(subject: .render(.source(slot.input)))
+                .clipShape(RoundedRectangle(cornerRadius: 8))
+                .frame(width: 48, height: 48)
             .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 2) {
@@ -193,13 +188,9 @@ struct PlayCropEditor: View {
                 width: crop.w * size.width, height: crop.h * size.height
             )
             ZStack(alignment: .topLeading) {
-                // Source stand-in
-                RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                    .fill(PlayStyle.sourceGradient(for: input))
-                Image(systemName: PlayStyle.sourceSymbol(for: input))
-                    .font(.system(size: 34, weight: .semibold))
-                    .foregroundStyle(Color.white.opacity(0.35))
+                ThumbnailView(subject: .render(.source(input)), renderSize: CGSize(width: 384, height: 216))
                     .frame(width: size.width, height: size.height)
+                    .allowsHitTesting(false)
 
                 // Dim everything outside the crop
                 Path { p in

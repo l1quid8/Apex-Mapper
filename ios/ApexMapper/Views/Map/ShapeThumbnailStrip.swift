@@ -80,7 +80,7 @@ struct ShapeThumbnailStrip: View {
                 accessibilityLabel: "Add quad",
                 tint: .white,
                 fill: ApexTheme.Palette.action,
-                size: 52
+                size: 46
             ) {
                 store.addQuad()
             }
@@ -91,35 +91,19 @@ struct ShapeThumbnailStrip: View {
 
     private func tile(warp: WarpView, index: Int) -> some View {
         let isSelected = warp.warpID == store.selectedWarpID
-        let color = ApexTheme.quadColor(index: index)
         return Button {
-            store.selectWarp(warp.warpID)
+            store.selectWarp(isSelected ? nil : warp.warpID)
         } label: {
-            VStack(spacing: 3) {
-                QuadThumbnail(
-                    points: warp.points,
-                    color: color,
-                    isVisible: warp.isVisible,
-                    canvasAspect: store.effectiveCanvasAspectRatio
-                )
-                .frame(width: 58, height: 34)
-                HStack(spacing: 3) {
-                    if !warp.isVisible {
-                        Image(systemName: "eye.slash")
-                            .font(.system(size: 8, weight: .bold))
-                    }
-                    Text("Q\(index + 1)")
-                        .font(ApexTheme.numberFont(10))
+            ShapeGlyph(points: warp.points)
+                .fill(.white.opacity(warp.isVisible ? (isSelected ? 1 : 0.6) : 0.15))
+                .frame(width: 36, height: 36)
+                .frame(width: 48, height: 48)
+                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
+                .overlay {
+                    if !warp.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
+                    RoundedRectangle(cornerRadius: 6)
+                        .stroke(isSelected ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
                 }
-                .foregroundStyle(isSelected ? ApexTheme.Palette.textPrimary : ApexTheme.Palette.textSecondary)
-            }
-            .padding(5)
-            .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
-            .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                    .stroke(isSelected ? Color.white : ApexTheme.Palette.hairline, lineWidth: isSelected ? 2 : 1)
-            )
             .contentShape(Rectangle())
         }
         .buttonStyle(ApexPressStyle())

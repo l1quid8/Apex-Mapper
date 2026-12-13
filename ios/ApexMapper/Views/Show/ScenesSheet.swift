@@ -11,23 +11,22 @@ struct SceneChip: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: ApexTheme.Space.s) {
-                Circle()
-                    .fill(ShowSceneColor.color(colorIndex))
-                    .frame(width: 10, height: 10)
+            HStack(spacing: 5) {
                 Text(name)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.system(size: 13, weight: .medium))
+                    .minimumScaleFactor(0.8)
                     .foregroundStyle(ApexTheme.Palette.textPrimary)
                     .lineLimit(1)
                 Image(systemName: "chevron.down")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(ApexTheme.Palette.textSecondary)
             }
-            .padding(.horizontal, ApexTheme.Space.m)
-            .frame(minHeight: ApexTheme.minTarget)
-            .background(ApexTheme.Palette.raised, in: Capsule())
+            .padding(.horizontal, 10)
+            .frame(height: 32)
+            .background(ApexTheme.Palette.panel, in: Capsule())
             .overlay(Capsule().strokeBorder(ApexTheme.Palette.hairline))
-            .contentShape(Capsule())
+            .frame(height: 44)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel("Scene: \(name)")
@@ -52,9 +51,36 @@ struct ScenesSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
+                Button(action: actions.captureScene) {
+                    Label("Capture current look as a scene", systemImage: "plus")
+                        .font(.subheadline.weight(.semibold))
+                        .frame(maxWidth: .infinity, minHeight: 46)
+                        .background(ApexTheme.Palette.action, in: RoundedRectangle(cornerRadius: 10))
+                        .foregroundStyle(.white)
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .accessibilityLabel("Capture current visuals as a new scene")
+
                 LazyVGrid(columns: columns, spacing: ApexTheme.Space.m) {
                     ForEach(Array(state.scenes.enumerated()), id: \.element.id) { index, scene in
-                        card(scene, index: index)
+                        VStack(spacing: 2) {
+                            card(scene, index: index)
+                            HStack {
+                                Button { actions.appendClip(scene.id) } label: {
+                                    Label("Add clip", systemImage: "film")
+                                        .font(.footnote.weight(.medium))
+                                        .frame(maxWidth: .infinity, minHeight: 44)
+                                }
+                                .accessibilityLabel("Add \(scene.name) to Timeline")
+                                Menu { menu(for: scene) } label: {
+                                    Image(systemName: "ellipsis").frame(width: 44, height: 44)
+                                }
+                                .accessibilityLabel("Options for \(scene.name)")
+                            }
+                            .foregroundStyle(.white)
+                            .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 8))
+                        }
                     }
                 }
                 .padding(ApexTheme.Space.l)
@@ -70,20 +96,12 @@ struct ScenesSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(ApexTheme.Palette.panel, for: .navigationBar)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(action: actions.captureScene) {
-                        Label("Capture", systemImage: "camera.viewfinder")
-                            .labelStyle(.titleAndIcon)
-                    }
-                    .frame(minHeight: ApexTheme.minTarget)
-                    .accessibilityLabel("Capture current visuals as a new scene")
-                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                         .frame(minHeight: ApexTheme.minTarget)
                 }
             }
-            .tint(ApexTheme.Palette.action)
+            .tint(.white)
         }
         .preferredColorScheme(.dark)
         .alert("Rename Scene", isPresented: renameBinding, presenting: renaming) { scene in

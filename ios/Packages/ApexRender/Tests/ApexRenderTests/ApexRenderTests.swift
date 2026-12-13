@@ -47,6 +47,39 @@ final class ApexRenderTests: XCTestCase {
         XCTAssertEqual(batch.postCropFX.map(\.kind), [.crt])
     }
 
+    func testUnavailableVideoStaysDarkAndMissingThumbnailCanRecover() async throws {
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let renderer = ApexMetalRenderer(device: device, mode: .externalOutput) else {
+            throw XCTSkip("Metal unavailable on this host")
+        }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let media = MediaAssetStore(mediaDirectory: directory)
+        let thumbnails = try XCTUnwrap(ThumbnailRenderer(device: device, mediaStore: media))
+        let video = VisualInput(kind: .video, name: MediaAssetStore.demoLoopName, ext: "mp4")
+        var doc = PresetLoader.makeBuiltIn(.calibrationQuad)
+        doc.play.slots[0].input = video
+        doc.play.slots[0].fxStack = [FXItem.make(.invert)]
+        let target = try makeRenderTarget(device: device, size: 32)
+        let stencil = try makeStencilTarget(device: device, size: 32)
+        let batches = RenderSceneBuilder.buildBatches(document: doc)
+        XCTAssertEqual(batches.count, 1)
+        XCTAssertTrue(renderer.renderOffscreen(batches: batches, targetTexture: target, stencilTexture: stencil))
+        for y in 0..<32 {
+            for x in 0..<32 {
+                let px = readBGRA(from: target, x: x, y: y)
+                XCTAssertEqual(max(px.r, px.g, px.b), 0)
+            }
+        }
+        let request = ThumbnailRequest.source(video, elapsed: 0.25)
+        let size = CGSize(width: 96, height: 64)
+        let missing = await thumbnails.cgImage(for: request, size: size)
+        XCTAssertNil(missing)
+        _ = try media.ensureDemoLoopVideo()
+        let recovered = await thumbnails.cgImage(for: request, size: size)
+        XCTAssertTrue(hasNonBlackPixels(try XCTUnwrap(recovered)))
+    }
+
     func testMetalShaderLibraryCompilesWhenGPUAvailable() throws {
         guard let device = MTLCreateSystemDefaultDevice() else {
             throw XCTSkip("No Metal device available in this environment")
