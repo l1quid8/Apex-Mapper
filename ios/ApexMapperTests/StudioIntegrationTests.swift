@@ -381,4 +381,47 @@ final class StudioIntegrationTests: XCTestCase {
         }
         #endif
     }
+
+    func testBrandAssetsAndLaunchScreenStoryboard() throws {
+        let bundle = Bundle.main
+        let expectedColors = [
+            "LaunchBackground",
+            "ApexMapperObsidian",
+            "ApexMapperWhite",
+            "ApexMapperRed",
+            "ApexMapperOrange",
+            "ApexMapperYellow",
+            "ApexMapperGreen",
+            "ApexMapperCyan",
+            "ApexMapperBlue",
+            "ApexMapperViolet",
+            "ApexMapperMagenta",
+        ]
+        for name in expectedColors {
+            XCTAssertNotNil(UIColor(named: name, in: bundle, compatibleWith: nil), "Missing brand color \(name)")
+        }
+
+        let expectedImages = [
+            "ApexMapperMark",
+            "ApexMapperMarkLight",
+            "ApexMapperLogo",
+            "ApexMapperLogoLight",
+            "ApexMapperHorizontal",
+            "ApexMapperHorizontalLight",
+            "ApexMapperWordmark",
+            "ApexMapperWordmarkLight",
+            "ApexMapperGlyph",
+        ]
+        for name in expectedImages {
+            XCTAssertNotNil(UIImage(named: name, in: bundle, compatibleWith: nil), "Missing brand image \(name)")
+        }
+
+        let storyboard = UIStoryboard(name: "LaunchScreen", bundle: bundle)
+        let vc = try XCTUnwrap(storyboard.instantiateInitialViewController())
+        vc.loadViewIfNeeded()
+        let imageViews = vc.view.subviews.compactMap { $0 as? UIImageView }
+        XCTAssertEqual(imageViews.count, 1)
+        XCTAssertNotNil(imageViews.first?.image)
+        XCTAssertEqual(imageViews.first?.contentMode, .scaleAspectFit)
+    }
 }
