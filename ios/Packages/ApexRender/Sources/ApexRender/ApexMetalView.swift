@@ -11,19 +11,25 @@ public struct ApexMetalView: UIViewRepresentable {
     public let mode: RenderSurfaceMode
     public let videoPool: SlotVideoPlaybackPool?
     public let showsTestPattern: Bool
+    public let renderClock: SharedRenderClock?
+    public let syncVideoPool: Bool
 
     public init(
         document: MappingDocument,
         selectedWarpID: String? = nil,
         mode: RenderSurfaceMode = .editor,
         videoPool: SlotVideoPlaybackPool? = nil,
-        showsTestPattern: Bool = false
+        showsTestPattern: Bool = false,
+        renderClock: SharedRenderClock? = nil,
+        syncVideoPool: Bool = true
     ) {
         self.document = document
         self.selectedWarpID = selectedWarpID
         self.mode = mode
         self.videoPool = videoPool
         self.showsTestPattern = showsTestPattern
+        self.renderClock = renderClock
+        self.syncVideoPool = syncVideoPool
     }
 
     public final class Coordinator {
@@ -49,14 +55,16 @@ public struct ApexMetalView: UIViewRepresentable {
                device: device,
                colorPixelFormat: view.colorPixelFormat,
                mode: mode,
-               videoPool: videoPool
+               videoPool: videoPool,
+               renderClock: renderClock
            ) {
             view.device = device
             view.delegate = renderer
             renderer.update(
                 document: document,
                 selectedWarpID: selectedWarpID,
-                showsTestPattern: showsTestPattern
+                showsTestPattern: showsTestPattern,
+                syncVideoPool: syncVideoPool
             )
             context.coordinator.renderer = renderer
         }
@@ -67,7 +75,8 @@ public struct ApexMetalView: UIViewRepresentable {
         context.coordinator.renderer?.update(
             document: document,
             selectedWarpID: selectedWarpID,
-            showsTestPattern: showsTestPattern
+            showsTestPattern: showsTestPattern,
+            syncVideoPool: syncVideoPool
         )
     }
 }

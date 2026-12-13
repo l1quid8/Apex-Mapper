@@ -390,7 +390,265 @@ final class ApexRenderTests: XCTestCase {
         XCTAssertGreaterThan(border.r, 160)
     }
 
+    func testSharedRenderClockLiveTimelinePauseClampAndReset() {
+        let clock = SharedRenderClock(epochHostTime: 100.0)
+        XCTAssertFalse(clock.isTimelineMode)
+        XCTAssertTrue(clock.isPlaying)
+
+        // Live free-run mode
+        XCTAssertEqual(clock.elapsedSeconds(at: 100.0), 0.0, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: 102.5), 2.5, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: 95.0), 0.0, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: .nan), 0.0, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: .infinity), 0.0, accuracy: 1e-4)
+
+        // Timeline paused freeze
+        clock.syncTimeline(mediaSeconds: 3.25, isPlaying: false, remainingClipSeconds: 5.0, hostTime: 200.0)
+        XCTAssertTrue(clock.isTimelineMode)
+        XCTAssertFalse(clock.isPlaying)
+        XCTAssertEqual(clock.elapsedSeconds(at: 200.0), 3.25, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: 215.0), 3.25, accuracy: 1e-4)
+
+        // Negative and non-finite media offsets clamp safely to 0
+        clock.syncTimeline(mediaSeconds: -4.0, isPlaying: false, hostTime: 200.0)
+        XCTAssertEqual(clock.elapsedSeconds(at: 205.0), 0.0, accuracy: 1e-4)
+        clock.syncTimeline(mediaSeconds: .nan, isPlaying: false, hostTime: 200.0)
+        XCTAssertEqual(clock.elapsedSeconds(at: 205.0), 0.0, accuracy: 1e-4)
+
+        // Timeline playing advance + clip-end clamp
+        clock.syncTimeline(mediaSeconds: 1.5, isPlaying: true, remainingClipSeconds: 2.0, hostTime: 300.0)
+        XCTAssertTrue(clock.isTimelineMode)
+        XCTAssertTrue(clock.isPlaying)
+        XCTAssertEqual(clock.elapsedSeconds(at: 299.0), 1.5, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: 300.0), 1.5, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: 301.25), 2.75, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: 302.0), 3.5, accuracy: 1e-4)
+        XCTAssertEqual(clock.elapsedSeconds(at: 310.0), 3.5, accuracy: 1e-4)
+
+        // Switching back to live mode without epoch reset keeps original epoch (100.0)
+        clock.setLiveMode(resetEpoch: false, hostTime: 400.0)
+        XCTAssertFalse(clock.isTimelineMode)
+        XCTAssertTrue(clock.isPlaying)
+        XCTAssertEqual(clock.elapsedSeconds(at: 105.0), 5.0, accuracy: 1e-4)
+
+        // Switching back to live mode with epoch reset anchors to new hostTime
+        clock.setLiveMode(resetEpoch: true, hostTime: 400.0)
+        XCTAssertEqual(clock.elapsedSeconds(at: 401.75), 1.75, accuracy: 1e-4)
+    }
+
+    func testApexMetalRendererAcceptsSharedClockAndOptionalVideoSync() throws {
+        guard let device = MTLCreateSystemDefaultDevice() else {
+            throw XCTSkip("No Metal device available in this environment")
+        }
+        let clock = SharedRenderClock(epochHostTime: 50.0)
+        let pool = SlotVideoPlaybackPool(device: device)
+        let renderer = try XCTUnwrap(ApexMetalRenderer(
+            device: device,
+            mode: .externalOutput,
+            videoPool: pool,
+            renderClock: clock
+        ))
+        XCTAssertTrue(renderer.renderClock === clock)
+
+        let doc = PresetLoader.makeBuiltIn(.starterCube)
+        renderer.update(document: doc, selectedWarpID: nil, showsTestPattern: false, syncVideoPool: false)
+        XCTAssertEqual(pool.activeProviderCount, 0)
+    }
+
+    func testThumbnailRendererRendersNonBlankImagesForDocumentSlotSourceAndFXPreview() async throws {
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let thumbRenderer = ThumbnailRenderer(device: device) else {
+            throw XCTSkip("No Metal device available in this environment")
+        }
+
+        let doc = PresetLoader.makeBuiltIn(.starterCube)
+        let docImage = await thumbRenderer.cgImage(for: .document(doc, elapsed: 0.5), size: CGSize(width: 96, height: 64))
+        let unwrappedDoc = try XCTUnwrap(docImage)
+        XCTAssertEqual(unwrappedDoc.width, 96)
+        XCTAssertEqual(unwrappedDoc.height, 64)
+        XCTAssertTrue(hasNonBlackPixels(unwrappedDoc), "Document thumbnail should be non-blank")
+
+        let scene = ShowScene(
+            id: "scene-1",
+            name: "Main Look",
+            color: "#D8FF3D",
+            slots: doc.play.slots,
+            activeSlotIndex: 0
+        )
+        let sceneImage = await thumbRenderer.cgImage(
+            for: .scene(scene, mapping: doc.mapping, elapsed: 0.5),
+            size: CGSize(width: 96, height: 64)
+        )
+        let unwrappedScene = try XCTUnwrap(sceneImage)
+        XCTAssertEqual(unwrappedScene.width, 96)
+        XCTAssertEqual(unwrappedScene.height, 64)
+        XCTAssertTrue(hasNonBlackPixels(unwrappedScene), "Scene thumbnail should be non-blank")
+
+        var fadedSlot = doc.play.slots[0]
+        fadedSlot.opacity = 0.0
+        let slotImage = await thumbRenderer.cgImage(for: .slot(fadedSlot, elapsed: 0.5), size: CGSize(width: 64, height: 64))
+        let unwrappedSlot = try XCTUnwrap(slotImage)
+        XCTAssertEqual(unwrappedSlot.width, 64)
+        XCTAssertEqual(unwrappedSlot.height, 64)
+        XCTAssertTrue(hasNonBlackPixels(unwrappedSlot), "Slot thumbnail should clamp opacity >= 0.25 and render non-blank")
+
+        let sourceInput = VisualInput(kind: .shader, name: "flowGradient")
+        let sourceImage = await thumbRenderer.cgImage(for: .source(sourceInput, elapsed: 0.5), size: CGSize(width: 64, height: 64))
+        let unwrappedSource = try XCTUnwrap(sourceImage)
+        XCTAssertEqual(unwrappedSource.width, 64)
+        XCTAssertEqual(unwrappedSource.height, 64)
+        XCTAssertTrue(hasNonBlackPixels(unwrappedSource), "Source thumbnail should be non-blank")
+
+        let fxItem = FXItem.make(.invert, isEnabled: true, intensity: 1.0)
+        let fxImage = await thumbRenderer.cgImage(
+            for: .fxPreview(input: sourceInput, cropRect: .unit, fx: fxItem, elapsed: 0.5),
+            size: CGSize(width: 64, height: 64)
+        )
+        let unwrappedFX = try XCTUnwrap(fxImage)
+        XCTAssertEqual(unwrappedFX.width, 64)
+        XCTAssertEqual(unwrappedFX.height, 64)
+        XCTAssertTrue(hasNonBlackPixels(unwrappedFX), "FX preview thumbnail should be non-blank")
+        XCTAssertNotEqual(
+            readCGImageBytes(unwrappedSource),
+            readCGImageBytes(unwrappedFX),
+            "Inverted FX preview should differ from raw source thumbnail"
+        )
+
+        // Verify size clamping to 16...1024 per axis
+        let clampedImage = await thumbRenderer.cgImage(for: .source(sourceInput, elapsed: 0.5), size: CGSize(width: 4, height: 2048))
+        let unwrappedClamped = try XCTUnwrap(clampedImage)
+        XCTAssertEqual(unwrappedClamped.width, 16)
+        XCTAssertEqual(unwrappedClamped.height, 1024)
+    }
+
+    func testThumbnailRendererCacheHitMissAndInvalidation() async throws {
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let thumbRenderer = ThumbnailRenderer(device: device) else {
+            throw XCTSkip("No Metal device available in this environment")
+        }
+
+        let input = VisualInput(kind: .shader, name: "discoTexture")
+        let sizeSmall = CGSize(width: 64, height: 64)
+        let sizeLarge = CGSize(width: 96, height: 96)
+
+        XCTAssertEqual(thumbRenderer.renderCount, 0)
+
+        let first = await thumbRenderer.cgImage(for: .source(input, elapsed: 0.5), size: sizeSmall)
+        XCTAssertNotNil(first)
+        XCTAssertEqual(thumbRenderer.renderCount, 1)
+
+        // Identical request + size -> cache hit, renderCount must NOT increment
+        let second = await thumbRenderer.cgImage(for: .source(input, elapsed: 0.5), size: sizeSmall)
+        XCTAssertNotNil(second)
+        XCTAssertEqual(thumbRenderer.renderCount, 1)
+
+        // Different size -> cache miss, renderCount MUST increment
+        let resized = await thumbRenderer.cgImage(for: .source(input, elapsed: 0.5), size: sizeLarge)
+        XCTAssertNotNil(resized)
+        XCTAssertEqual(thumbRenderer.renderCount, 2)
+
+        // Different FX -> cache miss, renderCount MUST increment
+        let fxA = FXItem.make(.crt, isEnabled: true, intensity: 0.8, param1: 1.0)
+        let fxB = FXItem.make(.invert, isEnabled: true, intensity: 1.0)
+        let fxImgA = await thumbRenderer.cgImage(for: .fxPreview(input: input, fx: fxA, elapsed: 0.5), size: sizeSmall)
+        XCTAssertNotNil(fxImgA)
+        XCTAssertEqual(thumbRenderer.renderCount, 3)
+
+        let fxImgB = await thumbRenderer.cgImage(for: .fxPreview(input: input, fx: fxB, elapsed: 0.5), size: sizeSmall)
+        XCTAssertNotNil(fxImgB)
+        XCTAssertEqual(thumbRenderer.renderCount, 4)
+
+        // Repeating fxA hits cache
+        let fxImgARepeat = await thumbRenderer.cgImage(for: .fxPreview(input: input, fx: fxA, elapsed: 0.5), size: sizeSmall)
+        XCTAssertNotNil(fxImgARepeat)
+        XCTAssertEqual(thumbRenderer.renderCount, 4)
+
+        // Clearing cache forces a fresh GPU render
+        thumbRenderer.clearCache()
+        let afterClear = await thumbRenderer.cgImage(for: .source(input, elapsed: 0.5), size: sizeSmall)
+        XCTAssertNotNil(afterClear)
+        XCTAssertEqual(thumbRenderer.renderCount, 5)
+    }
+
+    func testThumbnailRendererConcurrentRequestsCompleteSafely() async throws {
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let thumbRenderer = ThumbnailRenderer(device: device) else {
+            throw XCTSkip("No Metal device available in this environment")
+        }
+
+        let docCube = PresetLoader.makeBuiltIn(.starterCube)
+        let docDual = PresetLoader.makeBuiltIn(.dualPanels)
+        let requests: [ThumbnailRequest] = [
+            .document(docCube, elapsed: 0.5),
+            .document(docDual, elapsed: 0.5),
+            .slot(docCube.play.slots[0], elapsed: 0.25),
+            .source(VisualInput(kind: .shader, name: "discoTexture"), elapsed: 0.5),
+            .source(VisualInput(kind: .shader, name: "flowGradient"), elapsed: 0.5),
+            .source(VisualInput(kind: .shader, name: "calibrationGrid"), elapsed: 0.5),
+            .fxPreview(input: VisualInput(kind: .shader, name: "discoTexture"), fx: FXItem.make(.tile, intensity: 1.0, param1: 2.0), elapsed: 0.5),
+            .fxPreview(input: VisualInput(kind: .shader, name: "flowGradient"), fx: FXItem.make(.invert, intensity: 1.0), elapsed: 0.5)
+        ]
+
+        let size = CGSize(width: 64, height: 48)
+        let results: [CGImage?] = await withTaskGroup(of: CGImage?.self) { group in
+            for i in 0..<16 {
+                let req = requests[i % requests.count]
+                group.addTask {
+                    await thumbRenderer.cgImage(for: req, size: size)
+                }
+            }
+            var collected: [CGImage?] = []
+            for await img in group {
+                collected.append(img)
+            }
+            return collected
+        }
+
+        XCTAssertEqual(results.count, 16)
+        for image in results {
+            let unwrapped = try XCTUnwrap(image)
+            XCTAssertEqual(unwrapped.width, 64)
+            XCTAssertEqual(unwrapped.height, 48)
+            XCTAssertTrue(hasNonBlackPixels(unwrapped))
+        }
+    }
+
     // MARK: - GPU Test Helpers
+
+    private func readCGImageBytes(_ image: CGImage) -> [UInt8] {
+        let width = image.width
+        let height = image.height
+        let bytesPerRow = width * 4
+        var bytes = [UInt8](repeating: 0, count: bytesPerRow * height)
+        let colorSpace = CGColorSpaceCreateDeviceRGB()
+        let bitmapInfo = CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.premultipliedFirst.rawValue
+        bytes.withUnsafeMutableBytes { rawBuffer in
+            guard let baseAddress = rawBuffer.baseAddress,
+                  let ctx = CGContext(
+                    data: baseAddress,
+                    width: width,
+                    height: height,
+                    bitsPerComponent: 8,
+                    bytesPerRow: bytesPerRow,
+                    space: colorSpace,
+                    bitmapInfo: bitmapInfo
+                  ) else { return }
+            ctx.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        }
+        return bytes
+    }
+
+    private func hasNonBlackPixels(_ image: CGImage) -> Bool {
+        let bytes = readCGImageBytes(image)
+        var i = 0
+        while i + 3 < bytes.count {
+            if bytes[i] > 10 || bytes[i + 1] > 10 || bytes[i + 2] > 10 {
+                return true
+            }
+            i += 4
+        }
+        return false
+    }
 
     private func makeSolidTexture(device: MTLDevice, size: Int, r: UInt8, g: UInt8, b: UInt8) throws -> MTLTexture {
         let desc = MTLTextureDescriptor.texture2DDescriptor(

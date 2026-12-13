@@ -15,6 +15,10 @@ public final class VideoFrameProvider: @unchecked Sendable {
     private var currentTexture: MTLTexture?
     private var _loadedURL: URL?
     private var _isPaused: Bool = false
+    private var _loopEnabled: Bool = true
+    private var _lastSeekTargetSeconds: Double?
+    private var _cachedDurationSeconds: Double?
+    private var _needsSeekFrameRefresh: Bool = false
     private var _loadCount: Int = 0
 
     public var loadedURL: URL? {
@@ -35,10 +39,54 @@ public final class VideoFrameProvider: @unchecked Sendable {
         return player?.allowsExternalPlayback
     }
 
+    internal var isLoopEnabled: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return _loopEnabled
+    }
+
     public var isPaused: Bool {
         lock.lock()
         defer { lock.unlock() }
         return _isPaused
+    }
+
+    public var currentPlaybackSeconds: Double {
+        lock.lock()
+        let p = player
+        lock.unlock()
+        guard let time = p?.currentTime(), time.isValid, time.isNumeric else {
+            return 0
+        }
+        let secs = CMTimeGetSeconds(time)
+        return secs.isFinite && secs >= 0 ? secs : 0
+    }
+
+    public var durationSeconds: Double? {
+        lock.lock()
+        let item = player?.currentItem
+        let cached = _cachedDurationSeconds
+        lock.unlock()
+
+        if let item {
+            let duration = item.duration
+            if duration.isValid && duration.isNumeric {
+                let secs = CMTimeGetSeconds(duration)
+                if secs.isFinite && secs > 0 {
+                    return secs
+                }
+            }
+        }
+        if let cached, cached.isFinite && cached > 0 {
+            return cached
+        }
+        return nil
+    }
+
+    public var lastSeekTargetSeconds: Double? {
+        lock.lock()
+        defer { lock.unlock() }
+        return _lastSeekTargetSeconds
     }
 
     public init?(device: MTLDevice) {
@@ -55,7 +103,7 @@ public final class VideoFrameProvider: @unchecked Sendable {
         stop()
     }
 
-    public func load(url: URL, loop: Bool = true) {
+    public func load(url: URL, loop: Bool = true, autoplay: Bool = true) {
         let item = AVPlayerItem(url: url)
         let pixelAttributes: [String: Any] = [
             kCVPixelBufferPixelFormatTypeKey as String: Int(kCVPixelFormatType_32BGRA),
@@ -77,9 +125,14 @@ public final class VideoFrameProvider: @unchecked Sendable {
                 forName: .AVPlayerItemDidPlayToEndTime,
                 object: item,
                 queue: .main
-            ) { [weak newPlayer] _ in
-                newPlayer?.seek(to: .zero)
-                newPlayer?.play()
+            ) { [weak self, weak newPlayer] _ in
+                guard let self, let activePlayer = newPlayer else { return }
+                self.lock.lock()
+                let shouldLoop = self._loopEnabled && !self._isPaused && self.player === activePlayer
+                self.lock.unlock()
+                guard shouldLoop else { return }
+                activePlayer.seek(to: .zero)
+                activePlayer.play()
             }
         }
 
@@ -93,7 +146,11 @@ public final class VideoFrameProvider: @unchecked Sendable {
         currentCVTexture = nil
         currentTexture = nil
         _loadedURL = url
-        _isPaused = false
+        _isPaused = !autoplay
+        _loopEnabled = loop
+        _lastSeekTargetSeconds = 0
+        _cachedDurationSeconds = nil
+        _needsSeekFrameRefresh = !autoplay
         _loadCount += 1
         lock.unlock()
 
@@ -105,7 +162,30 @@ public final class VideoFrameProvider: @unchecked Sendable {
             CVMetalTextureCacheFlush(cache, 0)
         }
 
-        newPlayer.play()
+        Task { [weak self, weak newPlayer] in
+            if let duration = try? await item.asset.load(.duration),
+               duration.isValid,
+               duration.isNumeric {
+                let secs = CMTimeGetSeconds(duration)
+                if secs.isFinite && secs > 0, let activePlayer = newPlayer {
+                    self?.cacheDurationIfActive(secs, for: activePlayer)
+                }
+            }
+        }
+
+        if autoplay {
+            newPlayer.play()
+        } else {
+            newPlayer.pause()
+        }
+    }
+
+    private func cacheDurationIfActive(_ seconds: Double, for activePlayer: AVPlayer) {
+        lock.lock()
+        if player === activePlayer {
+            _cachedDurationSeconds = seconds
+        }
+        lock.unlock()
     }
 
     public func play() {
@@ -124,6 +204,63 @@ public final class VideoFrameProvider: @unchecked Sendable {
         p?.pause()
     }
 
+    public func setPlaying(_ playing: Bool) {
+        if playing {
+            play()
+        } else {
+            pause()
+        }
+    }
+
+    internal func normalizedTargetSeconds(for seconds: Double) -> Double {
+        let clamped = seconds.isFinite ? max(0, seconds) : 0
+        lock.lock()
+        let loopEnabled = _loopEnabled
+        lock.unlock()
+
+        if let duration = durationSeconds, duration.isFinite, duration > 0.001 {
+            if loopEnabled {
+                var wrapped = clamped.truncatingRemainder(dividingBy: duration)
+                if wrapped < 0 {
+                    wrapped += duration
+                }
+                if wrapped >= duration {
+                    wrapped = 0
+                }
+                return wrapped
+            } else {
+                return min(clamped, duration)
+            }
+        }
+        return clamped
+    }
+
+    public func seek(
+        toSeconds seconds: Double,
+        toleranceSeconds: Double = 0.02,
+        completion: (@Sendable (Bool) -> Void)? = nil
+    ) {
+        let target = normalizedTargetSeconds(for: seconds)
+        let safeTolerance = toleranceSeconds.isFinite ? max(0, toleranceSeconds) : 0
+
+        lock.lock()
+        let p = player
+        _lastSeekTargetSeconds = target
+        _needsSeekFrameRefresh = true
+        lock.unlock()
+
+        guard let p else {
+            completion?(false)
+            return
+        }
+
+        let cmTime = CMTime(seconds: target, preferredTimescale: 600)
+        let tolerance = CMTime(seconds: safeTolerance, preferredTimescale: 600)
+        p.seek(to: cmTime, toleranceBefore: tolerance, toleranceAfter: tolerance) { finished in
+            completion?(finished)
+        }
+    }
+
     public func stop() {
         lock.lock()
         let oldObserver = loopObserver
@@ -136,6 +273,10 @@ public final class VideoFrameProvider: @unchecked Sendable {
         currentTexture = nil
         _loadedURL = nil
         _isPaused = false
+        _loopEnabled = true
+        _lastSeekTargetSeconds = nil
+        _cachedDurationSeconds = nil
+        _needsSeekFrameRefresh = false
         lock.unlock()
 
         if let oldObserver {
@@ -148,21 +289,58 @@ public final class VideoFrameProvider: @unchecked Sendable {
     }
 
     /// Returns the newest BGRA Metal texture for the given host time, or the last decoded frame.
-    public func currentMetalTexture(for hostTime: CFTimeInterval = CACurrentMediaTime()) -> MTLTexture? {
+    public func currentMetalTexture(
+        for hostTime: CFTimeInterval = CACurrentMediaTime(),
+        preferredItemTime: CMTime? = nil
+    ) -> MTLTexture? {
         lock.lock()
+        let activePlayer = player
         let output = videoOutput
         let cache = textureCache
         let fallback = currentTexture
+        let paused = _isPaused
+        let needsSeekRefresh = _needsSeekFrameRefresh
         lock.unlock()
 
         guard let output, let cache else {
             return fallback
         }
 
-        let itemTime = output.itemTime(forHostTime: hostTime)
-        guard itemTime.isValid,
-              output.hasNewPixelBuffer(forItemTime: itemTime),
-              let pixelBuffer = output.copyPixelBuffer(forItemTime: itemTime, itemTimeForDisplay: nil) else {
+        var candidateTimes: [CMTime] = []
+        if let preferredItemTime, preferredItemTime.isValid, preferredItemTime.isNumeric {
+            candidateTimes.append(preferredItemTime)
+        }
+        let hostItemTime = output.itemTime(forHostTime: hostTime)
+        if paused || needsSeekRefresh || preferredItemTime != nil {
+            if let playerTime = activePlayer?.currentTime(), playerTime.isValid, playerTime.isNumeric {
+                candidateTimes.append(playerTime)
+            }
+            if hostItemTime.isValid, hostItemTime.isNumeric {
+                candidateTimes.append(hostItemTime)
+            }
+        } else if hostItemTime.isValid, hostItemTime.isNumeric {
+            candidateTimes.append(hostItemTime)
+        }
+
+        var pixelBuffer: CVPixelBuffer?
+        for time in candidateTimes {
+            if output.hasNewPixelBuffer(forItemTime: time),
+               let copied = output.copyPixelBuffer(forItemTime: time, itemTimeForDisplay: nil) {
+                pixelBuffer = copied
+                break
+            }
+        }
+
+        if pixelBuffer == nil && (preferredItemTime != nil || needsSeekRefresh || fallback == nil) {
+            for time in candidateTimes {
+                if let copied = output.copyPixelBuffer(forItemTime: time, itemTimeForDisplay: nil) {
+                    pixelBuffer = copied
+                    break
+                }
+            }
+        }
+
+        guard let pixelBuffer else {
             return fallback
         }
 
@@ -193,6 +371,7 @@ public final class VideoFrameProvider: @unchecked Sendable {
         if videoOutput === output {
             currentCVTexture = cvTexture
             currentTexture = mtlTexture
+            _needsSeekFrameRefresh = false
         }
         let result = currentTexture
         lock.unlock()
