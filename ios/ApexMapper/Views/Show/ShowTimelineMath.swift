@@ -1,4 +1,5 @@
 import SwiftUI
+import ApexCore
 
 /// Pure, view-independent timeline geometry and validation helpers.
 /// Everything here is deterministic so it can be unit tested without SwiftUI.
@@ -128,17 +129,42 @@ enum ShowTimelineMath {
     }
 }
 
-/// Human names for `ApexTheme.sceneColors`, used for VoiceOver and the colour menu.
+/// Scene colours are Carbon's persisted swatches (`ShowScenePalette.swatchHexes`), so the colour a
+/// user picks is exactly what is saved in `.mapping.json` and what every surface draws.
 enum ShowSceneColor {
-    static let names = ["Violet", "Mint", "Orange", "Blue", "Pink", "Yellow", "Green", "Lilac"]
+    static let names = ["Violet", "Mint", "Sky", "Amber", "Rose", "Lilac", "Teal", "Coral"]
+    static let colors: [Color] = ShowScenePalette.swatchHexes.map(color(hex:))
+
+    static var count: Int { max(1, ShowScenePalette.swatchHexes.count) }
 
     static func wrapped(_ index: Int) -> Int {
-        let count = ApexTheme.sceneColors.count
-        return ((index % count) + count) % count
+        ((index % count) + count) % count
+    }
+
+    static func color(_ index: Int) -> Color {
+        colors.isEmpty ? .purple : colors[wrapped(index)]
     }
 
     static func name(_ index: Int) -> String {
         let i = wrapped(index)
         return names.indices.contains(i) ? names[i] : "Colour \(i + 1)"
+    }
+
+    /// Palette index for a stored hex; unknown or custom hexes fall back to the first swatch.
+    static func index(forHex hex: String) -> Int {
+        let key = hex.uppercased()
+        return ShowScenePalette.swatchHexes.firstIndex { $0.uppercased() == key } ?? 0
+    }
+
+    static func hex(forIndex index: Int) -> String {
+        ShowScenePalette.colorHex(forIndex: index)
+    }
+
+    private static func color(hex: String) -> Color {
+        let digits = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        guard digits.count == 6, let value = UInt32(digits, radix: 16) else { return .purple }
+        return Color(red: Double((value >> 16) & 0xFF) / 255,
+                     green: Double((value >> 8) & 0xFF) / 255,
+                     blue: Double(value & 0xFF) / 255)
     }
 }

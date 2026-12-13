@@ -1,23 +1,16 @@
 import SwiftUI
+import ApexCore
 
 // Views-side value inputs for Scenes and Timeline.
 // Carbon (ApexCore/ProjectStore) owns the real ShowScene/ShowClip types; the shell maps
 // those into these values and wires the closures. Show views never touch the store directly.
 
-/// 600 ticks per second, matching Carbon's Int64 show clock.
-enum ShowTime {
-    static let ticksPerSecond: Int64 = 600
-
-    static func seconds(_ ticks: Int64) -> Double { Double(ticks) / Double(ticksPerSecond) }
-    static func ticks(_ seconds: Double) -> Int64 { Int64((seconds * Double(ticksPerSecond)).rounded()) }
-
-    /// "m:ss.ff" timecode with frames at 30 fps for display.
-    static func timecode(_ ticks: Int64) -> String {
-        let clamped = max(0, ticks)
-        let totalSeconds = clamped / ticksPerSecond
-        let frames = (clamped % ticksPerSecond) / 20
-        return String(format: "%d:%02d.%02d", totalSeconds / 60, totalSeconds % 60, frames)
-    }
+/// View-side conveniences over Carbon's `ApexCore.ShowTime` (600 ticks per second).
+extension ShowTime {
+    static func seconds(_ ticks: Int64) -> Double { seconds(for: ticks) }
+    static func ticks(_ seconds: Double) -> Int64 { ticks(for: seconds) }
+    /// Display timecode; delegates to Carbon so every surface formats time identically.
+    static func timecode(_ ticks: Int64) -> String { formatTimecode(ticks: ticks) }
 }
 
 struct SceneCardModel: Identifiable, Equatable {
