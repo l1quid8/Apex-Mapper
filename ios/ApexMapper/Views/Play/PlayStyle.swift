@@ -7,45 +7,6 @@ import ApexMedia
 enum PlayStyle {
     static let chipHeight: CGFloat = ApexTheme.minTarget
 
-    /// Representative tile (gradient + SF Symbol) for a slot's source. Real thumbnails are owned elsewhere.
-    static func sourceGradient(for input: VisualInput) -> LinearGradient {
-        let colors: [Color]
-        switch input.kind {
-        case .shader:
-            switch StarterShaderID(rawValue: input.name) {
-            case .discoTexture:
-                colors = [ApexTheme.quadColor(index: 4), ApexTheme.quadColor(index: 0)]
-            case .flowGradient:
-                colors = [ApexTheme.quadColor(index: 3), ApexTheme.quadColor(index: 1)]
-            case .calibrationGrid:
-                colors = [ApexTheme.Palette.raised, ApexTheme.Palette.panel]
-            case .none:
-                colors = [ApexTheme.Palette.raised, ApexTheme.Palette.panel]
-            }
-        case .video:
-            colors = [ApexTheme.quadColor(index: 2), ApexTheme.quadColor(index: 4)]
-        default:
-            colors = [ApexTheme.Palette.raised, ApexTheme.Palette.panel]
-        }
-        return LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing)
-    }
-
-    static func sourceSymbol(for input: VisualInput) -> String {
-        switch input.kind {
-        case .shader:
-            switch StarterShaderID(rawValue: input.name) {
-            case .discoTexture: return "sparkles"
-            case .flowGradient: return "water.waves"
-            case .calibrationGrid: return "squareshape.split.3x3"
-            case .none: return "wand.and.stars"
-            }
-        case .video: return "film"
-        case .image: return "photo"
-        case .camera: return "camera"
-        default: return "questionmark.square.dashed"
-        }
-    }
-
     static func sourceTitle(for input: VisualInput) -> String {
         switch input.kind {
         case .shader:

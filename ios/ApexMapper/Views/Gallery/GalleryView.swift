@@ -79,7 +79,7 @@ struct GalleryView: View {
                 case .success(let urls):
                     guard let url = urls.first else { return }
                     store.importMappingDocument(from: url)
-                    if let message = store.statusMessage, message.hasPrefix("Preset import failed") {
+                    if let message = store.lastOperationError {
                         errorMessage = message
                     } else {
                         dismiss()

@@ -64,6 +64,12 @@ extension ProjectStore {
         }
 
         var working = Self.synchronizedSnapshot(document)
+        // Capture what the projector is showing, even when a different scene is selected
+        // in the live editor. Keep the timeline preview parked on the same frame.
+        if isTimelinePreviewActive {
+            working.play.slots = presentationDocument.play.slots
+            working.play.activeSlotIndex = presentationDocument.play.activeSlotIndex
+        }
         let captured: ShowScene
         do {
             captured = try ShowTimelineEngine.captureScene(
@@ -101,9 +107,8 @@ extension ProjectStore {
             captured = fallbackScene
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
-        setIsTimelinePreviewActive(false)
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
         return captured
@@ -151,7 +156,7 @@ extension ProjectStore {
             return true
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -174,7 +179,7 @@ extension ProjectStore {
             return nil
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -193,7 +198,7 @@ extension ProjectStore {
             return
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -230,7 +235,7 @@ extension ProjectStore {
         if isPlaying {
             pause()
         }
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -249,7 +254,7 @@ extension ProjectStore {
         if isPlaying {
             pause()
         }
-        beginUndoGroup()
+        beginUndoGroup(timeline: true)
     }
 
     /// Closes the single-gesture undo group opened by `beginTimelineEdit()` and flushes recovery if edited.
@@ -280,7 +285,7 @@ extension ProjectStore {
             return nil
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         lastOperationError = nil
         commitDocumentMutation(
@@ -313,7 +318,7 @@ extension ProjectStore {
             return true
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         lastOperationError = nil
         commitDocumentMutation(
@@ -353,7 +358,7 @@ extension ProjectStore {
         }
 
         if recordUndo {
-            pushUndoSnapshot()
+            pushUndoSnapshot(timeline: true)
         }
         document = working
         lastOperationError = nil
@@ -393,7 +398,7 @@ extension ProjectStore {
             return .failure(fallback)
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         lastOperationError = nil
         commitDocumentMutation(
@@ -418,7 +423,7 @@ extension ProjectStore {
             return nil
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         lastOperationError = nil
         commitDocumentMutation(
@@ -442,7 +447,7 @@ extension ProjectStore {
             return false
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         lastOperationError = nil
         commitDocumentMutation(
@@ -471,7 +476,7 @@ extension ProjectStore {
             return nil
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         lastOperationError = nil
         commitDocumentMutation(
@@ -524,6 +529,7 @@ extension ProjectStore {
         setIsPlaying(true)
         lastClockHostTime = startHostTime
         refreshPresentationAndMedia(forceVideoSeek: true, anchorHostTime: startHostTime)
+        syncTimelineAudio(play: true, atTicks: playheadTicks)
         startPlaybackTimer(anchorHostTime: startHostTime)
     }
 
@@ -531,6 +537,7 @@ extension ProjectStore {
         stopPlaybackTimer()
         let wasPlaying = isPlaying
         setIsPlaying(false)
+        syncTimelineAudio(play: false, atTicks: playheadTicks)
 
         if isTimelinePreviewActive {
             videoPool?.setPlaying(false)
@@ -560,10 +567,13 @@ extension ProjectStore {
 
     func setLooping(_ looping: Bool) {
         setIsLooping(looping)
+        if isTimelinePreviewActive, let resolved = activeTimelinePosition {
+            preloadUpcomingTimelineClip(after: resolved)
+        }
     }
 
     func toggleLooping() {
-        setIsLooping(!isLooping)
+        setLooping(!isLooping)
     }
 
     func enterTimelinePreview() {
@@ -607,6 +617,7 @@ extension ProjectStore {
             lastClockHostTime = now
         }
         refreshPresentationAndMedia(forceVideoSeek: true, anchorHostTime: now)
+        syncTimelineAudio(play: isPlaying, atTicks: clamped)
     }
 
     func stepClock(deltaTicks: Int64, hostTime: CFTimeInterval = CACurrentMediaTime()) {
@@ -636,63 +647,38 @@ extension ProjectStore {
         if advanced.reachedEnd {
             stopPlaybackTimer()
             setIsPlaying(false)
-            let finalPresentation = ShowTimelineEngine.presentationDocument(
-                from: document,
-                at: playheadTicks,
-                useTimeline: true
-            )
-            setPresentationDocument(finalPresentation)
-
-            if let resolved = activeTimelinePosition {
-                videoPool?.sync(slots: finalPresentation.play.slots, autoplay: false)
-                videoPool?.setPlaying(false)
-                videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.0)
-                lastResolvedClipID = resolved.clip.id
-                lastResolvedMediaSourceTicks = resolved.mediaSourceTicks
-                renderClock.syncTimeline(
-                    mediaSeconds: resolved.mediaSourceSeconds,
-                    isPlaying: false,
-                    remainingClipSeconds: resolved.remainingClipSeconds,
-                    hostTime: hostTime
-                )
-            } else {
-                videoPool?.setPlaying(false)
+        }
+        guard let resolved = activeTimelinePosition else { return }
+        if advanced.reachedEnd || didWrap || resolved.clip.id != previousClipID {
+            refreshPresentationAndMedia(forceVideoSeek: true, anchorHostTime: hostTime)
+            if advanced.reachedEnd {
+                syncTimelineAudio(play: false, atTicks: advanced.ticks)
+            } else if didWrap {
+                syncTimelineAudio(play: isPlaying, atTicks: advanced.ticks)
             }
             return
         }
 
-        let nextPresentation = ShowTimelineEngine.presentationDocument(
-            from: document,
-            at: playheadTicks,
-            useTimeline: true
-        )
-        setPresentationDocument(nextPresentation)
-
-        if let resolved = activeTimelinePosition {
-            let clipChanged = (resolved.clip.id != previousClipID)
-            let effectivePlaying = isPlaying && !resolved.isHoldingLastFrame
-
-            if clipChanged {
-                videoPool?.sync(slots: nextPresentation.play.slots, autoplay: effectivePlaying)
-                videoPool?.setPlaying(effectivePlaying)
-                videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.0)
-                preloadUpcomingTimelineClip(after: resolved)
-            } else if didWrap {
-                videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.0)
-                preloadUpcomingTimelineClip(after: resolved)
-            } else {
-                videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.12)
-            }
-
-            lastResolvedClipID = resolved.clip.id
-            lastResolvedMediaSourceTicks = resolved.mediaSourceTicks
-            renderClock.syncTimeline(
-                mediaSeconds: resolved.mediaSourceSeconds,
-                isPlaying: effectivePlaying,
-                remainingClipSeconds: resolved.remainingClipSeconds,
-                hostTime: hostTime
+        // Re-evaluate live parameter automation curves if the active clip has any lanes.
+        if !resolved.clip.paramLanes.isEmpty {
+            let nextPresented = ShowTimelineEngine.presentationDocument(
+                from: document,
+                at: advanced.ticks,
+                useTimeline: true
             )
+            setPresentationDocument(nextPresented)
         }
+
+        // Within one clip its scene and geometry stay the same. Advance only the clocks.
+        videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.12)
+        lastResolvedClipID = resolved.clip.id
+        lastResolvedMediaSourceTicks = resolved.mediaSourceTicks
+        renderClock.syncTimeline(
+            mediaSeconds: resolved.mediaSourceSeconds,
+            isPlaying: isPlaying && !resolved.isHoldingLastFrame,
+            remainingClipSeconds: resolved.remainingClipSeconds,
+            hostTime: hostTime
+        )
     }
 
     func handlePlaybackInterruption() {
@@ -815,6 +801,7 @@ extension ProjectStore {
         document.play.slots[idx].maskInverse = false
         document.play.slots[idx].fillViewEnabled = false
         document.play.slots[idx].borderGlowEnabled = false
+        document.play.slots[idx].adjustParams = .default
         document.play.slots[idx].fxStack = []
         document.play.slots[idx].fxCropSplitIndex = 0
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)

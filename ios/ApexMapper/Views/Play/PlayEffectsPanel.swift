@@ -1,309 +1,485 @@
 import SwiftUI
 import ApexCore
 
-/// Effects panel: one ordered FX chain with a fixed crop marker (pre-crop left, post-crop right),
-/// a detail card for the tapped effect and an add-effect grid of every `PostFXKind`.
+/// Effects panel matching Lazy Lighting v4.3:
+/// `Pre-Crop | Post-Crop` segmented pill + mint-green `About Effects` button,
+/// followed by a vertical list of rounded toggle cards (Tile, Slide, Kaleidoscope, Rotate, Zoom, Blur,
+/// B&W, Invert, Color Cycle, plus CRT / Fisheye / Vintage). Enabled effects float to the top with
+/// inline sliders and reorder controls when 2+ effects are active in the current bucket.
 struct PlayEffectsPanel: View {
     @ObservedObject var store: ProjectStore
     let slot: VisualSlot
 
-    @State private var selectedIndex: Int?
-    @State private var addBeforeCrop = false
-    @State private var isEditingIntensity = false
+    @State private var viewingPreCrop = true
+    @State private var showAboutEffects = false
+    @State private var activeUndoFXKey: String?
+
+    /// Exact Lazy Lighting effect order first, followed by extra Apex FX.
+    private static let orderedKinds: [PostFXKind] = [
+        .tile, .slide, .kaleido, .rotate, .zoom, .gaussianBlur, .blackAndWhite, .invert, .colorCycle,
+        .crt, .fisheye, .vintage
+    ]
 
     private var split: Int { min(max(slot.fxCropSplitIndex, 0), slot.fxStack.count) }
 
-    private var validSelection: Int? {
-        guard let selectedIndex, slot.fxStack.indices.contains(selectedIndex) else { return nil }
-        return selectedIndex
+    private var bucketIndices: Range<Int> {
+        viewingPreCrop ? (0..<split) : (split..<slot.fxStack.count)
     }
 
     var body: some View {
-        VStack(spacing: ApexTheme.Space.l) {
-            VStack(spacing: ApexTheme.Space.s) {
-                HStack {
-                    PlaySectionLabel(text: "Chain")
-                    Text("\(slot.fxStack.count)")
-                        .font(ApexTheme.numberFont(12))
-                        .foregroundStyle(ApexTheme.Palette.textSecondary)
-                }
-                chain
+        let activeEntries: [(index: Int, item: FXItem)] = bucketIndices.map { ($0, slot.fxStack[$0]) }
+        let activeKinds = Set(activeEntries.compactMap { $0.item.postFXKind })
+        let inactiveKinds = Self.orderedKinds.filter { !activeKinds.contains($0) }
+        let canReorder = activeEntries.count > 1
+
+        VStack(spacing: 10) {
+            topHeader
+
+            // Active effects in execution order (top to bottom)
+            ForEach(Array(activeEntries.enumerated()), id: \.element.index) { localPos, entry in
+                activeEffectCard(
+                    stackIndex: entry.index,
+                    localPosition: localPos,
+                    bucketCount: activeEntries.count,
+                    item: entry.item,
+                    showReorder: canReorder
+                )
             }
 
-            if let index = validSelection {
-                detailCard(index: index, item: slot.fxStack[index])
+            // Inactive effects ready to tap/toggle ON
+            ForEach(inactiveKinds) { kind in
+                inactiveEffectRow(kind: kind)
             }
-
-            addGrid
         }
-        .onChange(of: slot.slotID) { selectedIndex = nil }
-    }
-
-    // MARK: Chain
-
-    private var chain: some View {
-        let split = split
-        return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ApexTheme.Space.s) {
-                if split == 0 {
-                    emptySide("Before crop")
-                }
-                ForEach(0..<split, id: \.self) { idx in
-                    chainChip(index: idx, item: slot.fxStack[idx], isPreCrop: true)
-                }
-
-                cropMarker
-
-                ForEach(split..<slot.fxStack.count, id: \.self) { idx in
-                    chainChip(index: idx, item: slot.fxStack[idx], isPreCrop: false)
-                }
-                if split == slot.fxStack.count {
-                    emptySide("After crop")
-                }
-            }
-            .padding(.vertical, 2)
+        .sheet(isPresented: $showAboutEffects) {
+            AboutEffectsSheet()
+                .presentationDetents([.medium, .large])
         }
     }
 
-    private var cropMarker: some View {
-        VStack(spacing: 2) {
-            Image(systemName: "scissors")
-                .font(.system(size: 14, weight: .bold))
-            Text("CROP")
-                .font(.system(size: 9, weight: .heavy))
-                .tracking(0.8)
-        }
-        .foregroundStyle(ApexTheme.Palette.activeTab)
-        .frame(width: 48, height: 56)
-        .background(
-            RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                .stroke(ApexTheme.Palette.activeTab.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
-        )
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Crop boundary. Effects to the left run before the crop, to the right after it.")
-    }
+    // MARK: - Top Segmented Bar + About Effects
 
-    private func emptySide(_ text: String) -> some View {
-        Text(text)
-            .font(.system(size: 11, weight: .medium))
-            .foregroundStyle(ApexTheme.Palette.textTertiary)
-            .padding(.horizontal, ApexTheme.Space.m)
-            .frame(height: 56)
-            .background(
-                RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                    .stroke(ApexTheme.Palette.hairline, style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
-            )
-            .accessibilityHidden(true)
-    }
+    private var topHeader: some View {
+        HStack(spacing: 10) {
+            HStack(spacing: 2) {
+                bucketSegment("Pre-Crop", isSelected: viewingPreCrop) { viewingPreCrop = true }
+                bucketSegment("Post-Crop", isSelected: !viewingPreCrop) { viewingPreCrop = false }
+            }
+            .padding(3)
+            .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 11, style: .continuous))
 
-    private func chainChip(index: Int, item: FXItem, isPreCrop: Bool) -> some View {
-        let selected = validSelection == index
-        let kind = item.postFXKind
-        return Button {
-            selectedIndex = selected ? nil : index
-        } label: {
-            VStack(spacing: 4) {
-                Image(systemName: kind?.symbolName ?? "questionmark.square.dashed")
-                    .font(.system(size: 16, weight: .semibold))
-                Text(kind?.displayName ?? item.kind)
-                    .font(.system(size: 11, weight: .semibold))
+            Button {
+                showAboutEffects = true
+            } label: {
+                Text("About Effects")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(ApexTheme.Palette.activeTab)
                     .lineLimit(1)
+                    .frame(minHeight: 40)
             }
-            .foregroundStyle(item.isEnabled ? ApexTheme.Palette.textPrimary : ApexTheme.Palette.textTertiary)
-            .frame(minWidth: 64, minHeight: 56)
-            .padding(.horizontal, ApexTheme.Space.xs)
-            .background(
-                ApexTheme.Palette.raised.opacity(item.isEnabled ? 1 : 0.5),
-                in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                    .stroke(selected ? ApexTheme.Palette.activeTab : Color.clear, lineWidth: 2)
-            )
-            .overlay(alignment: .topTrailing) {
-                if !item.isEnabled {
-                    Image(systemName: "pause.circle.fill")
-                        .font(.system(size: 10))
-                        .foregroundStyle(ApexTheme.Palette.textSecondary)
-                        .padding(3)
-                }
-            }
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityLabel("About Effects")
+        }
+        .padding(.bottom, 4)
+    }
+
+    private func bucketSegment(_ title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(isSelected ? .white : ApexTheme.Palette.textSecondary)
+                .frame(maxWidth: .infinity, minHeight: 36)
+                .background(isSelected ? ApexTheme.Palette.action : Color.clear, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(kind?.displayName ?? item.kind)
-        .accessibilityValue(
-            "\(isPreCrop ? "Before crop" : "After crop"), \(item.isEnabled ? "on" : "off"), intensity \(Int((item.resolvedIntensity * 100).rounded())) percent"
-        )
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
-    // MARK: Detail
+    // MARK: - Active Effect Card (Expanded with Inline Sliders)
 
-    private func detailCard(index: Int, item: FXItem) -> some View {
-        let isPreCrop = index < split
-        let name = item.postFXKind?.displayName ?? item.kind
-        return VStack(spacing: ApexTheme.Space.s) {
-            HStack(spacing: ApexTheme.Space.s) {
-                Image(systemName: item.postFXKind?.symbolName ?? "questionmark.square.dashed")
-                    .foregroundStyle(ApexTheme.Palette.activeTab)
-                Text(name)
+    private func activeEffectCard(
+        stackIndex: Int,
+        localPosition: Int,
+        bucketCount: Int,
+        item: FXItem,
+        showReorder: Bool
+    ) -> some View {
+        let kind = item.postFXKind
+        let title = displayTitle(for: kind, fallback: item.kind)
+        return VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                if showReorder {
+                    Menu {
+                        Button {
+                            _ = store.moveFX(from: stackIndex, to: stackIndex - 1)
+                        } label: {
+                            Label("Move Up", systemImage: "arrow.up")
+                        }
+                        .disabled(localPosition == 0)
+                        Button {
+                            _ = store.moveFX(from: stackIndex, to: stackIndex + 1)
+                        } label: {
+                            Label("Move Down", systemImage: "arrow.down")
+                        }
+                        .disabled(localPosition + 1 >= bucketCount)
+                        Divider()
+                        Button {
+                            store.moveFXAcrossCropBoundary(at: stackIndex)
+                        } label: {
+                            Label(viewingPreCrop ? "Move to Post-Crop" : "Move to Pre-Crop", systemImage: "arrow.left.arrow.right")
+                        }
+                        Button(role: .destructive) {
+                            store.removeFX(at: stackIndex)
+                        } label: {
+                            Label("Remove", systemImage: "trash")
+                        }
+                    } label: {
+                        Image(systemName: "line.3.horizontal")
+                            .font(.system(size: 14, weight: .medium))
+                            .foregroundStyle(ApexTheme.Palette.textTertiary)
+                            .frame(width: 24, height: 32)
+                    }
+                    .accessibilityLabel("Reorder \(title)")
+                }
+
+                Image(systemName: symbolName(for: kind))
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(.white)
+                    .frame(width: 22)
+
+                Text(title)
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(ApexTheme.Palette.textPrimary)
-                Text(isPreCrop ? "BEFORE CROP" : "AFTER CROP")
-                    .font(ApexTheme.sectionLabelFont())
-                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+                    .foregroundStyle(.white)
+
                 Spacer(minLength: 0)
+
                 Toggle("", isOn: Binding(
                     get: { item.isEnabled },
-                    set: { newValue in
-                        if newValue != item.isEnabled { store.toggleFXEnabled(at: index) }
+                    set: { isOn in
+                        if !isOn {
+                            store.removeFX(at: stackIndex)
+                        } else if !item.isEnabled {
+                            store.toggleFXEnabled(at: stackIndex)
+                        }
                     }
                 ))
                 .labelsHidden()
                 .tint(ApexTheme.Palette.action)
-                .accessibilityLabel(item.isEnabled ? "Disable effect" : "Enable effect")
+                .accessibilityLabel(title)
             }
-            .frame(minHeight: ApexTheme.minTarget)
 
-            HStack(spacing: ApexTheme.Space.m) {
-                Text("Intensity")
-                    .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(ApexTheme.Palette.textSecondary)
-                Slider(
+            if item.isEnabled, let kind {
+                effectSliders(stackIndex: stackIndex, kind: kind, item: item)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
+        .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(Color.white.opacity(0.08), lineWidth: 1)
+        )
+    }
+
+    @ViewBuilder
+    private func effectSliders(stackIndex: Int, kind: PostFXKind, item: FXItem) -> some View {
+        switch kind {
+        case .tile:
+            nestedSliderRow(
+                label: "Tiles",
+                value: Binding(
+                    get: { min(max(item.resolvedParam1, 2.0), 10.0) },
+                    set: { store.setFXParam1(at: stackIndex, value: $0.rounded()) }
+                ),
+                range: 2.0...10.0,
+                step: 1.0,
+                display: "\(Int(min(max(item.resolvedParam1, 2.0), 10.0).rounded()))",
+                undoKey: "tile-\(stackIndex)"
+            )
+        case .slide:
+            nestedSliderRow(
+                label: "Speed",
+                value: Binding(
+                    get: { min(max(item.resolvedParam1, -1.0), 1.0) },
+                    set: { store.setFXParam1(at: stackIndex, value: $0) }
+                ),
+                range: -1.0...1.0,
+                step: nil,
+                display: "\(Int((item.resolvedParam1 * 100).rounded()))",
+                undoKey: "slide-\(stackIndex)"
+            )
+        case .kaleido:
+            nestedSliderRow(
+                label: "Slices",
+                value: Binding(
+                    get: { min(max(item.resolvedParam1, 2.0), 64.0) },
+                    set: { store.setFXParam1(at: stackIndex, value: $0.rounded()) }
+                ),
+                range: 2.0...64.0,
+                step: 1.0,
+                display: "\(Int(min(max(item.resolvedParam1, 2.0), 64.0).rounded()))",
+                undoKey: "kaleido-\(stackIndex)"
+            )
+        case .rotate:
+            nestedSliderRow(
+                label: "Speed",
+                value: Binding(
+                    get: { min(max(item.resolvedParam1, -1.0), 1.0) },
+                    set: { store.setFXParam1(at: stackIndex, value: $0) }
+                ),
+                range: -1.0...1.0,
+                step: nil,
+                display: "\(Int((item.resolvedParam1 * 100).rounded()))",
+                undoKey: "rotate-\(stackIndex)"
+            )
+        case .zoom:
+            nestedSliderRow(
+                label: "Amount",
+                value: Binding(
+                    get: { min(max(item.resolvedParam1, 0.5), 4.0) },
+                    set: { store.setFXParam1(at: stackIndex, value: $0) }
+                ),
+                range: 0.5...4.0,
+                step: nil,
+                display: String(format: "%.1fx", min(max(item.resolvedParam1, 0.5), 4.0)),
+                undoKey: "zoom-\(stackIndex)"
+            )
+        case .gaussianBlur:
+            nestedSliderRow(
+                label: "Blur",
+                value: Binding(
+                    get: { min(max(item.resolvedParam1, 0.0), 8.0) },
+                    set: { store.setFXParam1(at: stackIndex, value: $0) }
+                ),
+                range: 0.0...8.0,
+                step: nil,
+                display: "\(Int((item.resolvedParam1 * 12.5).rounded()))",
+                undoKey: "blur-\(stackIndex)"
+            )
+        case .blackAndWhite:
+            nestedSliderRow(
+                label: "Amount",
+                value: Binding(
+                    get: { item.resolvedIntensity },
+                    set: { store.setFXIntensity(at: stackIndex, intensity: $0) }
+                ),
+                range: 0.0...1.0,
+                step: nil,
+                display: "\(Int((item.resolvedIntensity * 100).rounded()))",
+                undoKey: "bw-\(stackIndex)"
+            )
+        case .invert:
+            EmptyView()
+        case .colorCycle:
+            VStack(spacing: 8) {
+                nestedSliderRow(
+                    label: "Speed",
+                    value: Binding(
+                        get: { min(max(item.resolvedParam1, 0.0), 2.0) },
+                        set: { store.setFXParam1(at: stackIndex, value: $0) }
+                    ),
+                    range: 0.0...2.0,
+                    step: nil,
+                    display: "\(Int((item.resolvedParam1 * 50).rounded()))",
+                    undoKey: "cc-speed-\(stackIndex)"
+                )
+                nestedSliderRow(
+                    label: "Amount",
                     value: Binding(
                         get: { item.resolvedIntensity },
-                        set: { store.setFXIntensity(at: index, intensity: $0) }
+                        set: { store.setFXIntensity(at: stackIndex, intensity: $0) }
                     ),
-                    in: 0.0...1.0,
-                    onEditingChanged: { editing in
-                        if editing && !isEditingIntensity {
-                            store.pushUndoSnapshot()
-                        }
-                        isEditingIntensity = editing
-                    }
+                    range: 0.0...1.0,
+                    step: nil,
+                    display: "\(Int((item.resolvedIntensity * 100).rounded()))",
+                    undoKey: "cc-amt-\(stackIndex)"
                 )
-                .tint(ApexTheme.Palette.action)
-                .disabled(!item.isEnabled)
-                .frame(minHeight: ApexTheme.minTarget)
-                .accessibilityLabel("Effect intensity")
-                .accessibilityValue("\(Int((item.resolvedIntensity * 100).rounded())) percent")
-                Text("\(Int((item.resolvedIntensity * 100).rounded()))%")
-                    .font(ApexTheme.numberFont(12))
-                    .foregroundStyle(ApexTheme.Palette.textPrimary)
-                    .frame(width: 40, alignment: .trailing)
             }
-
-            HStack(spacing: ApexTheme.Space.s) {
-                Button {
-                    let currentSplit = split
-                    store.moveFXAcrossCropBoundary(at: index)
-                    // Pre-crop items land first after the crop; post-crop items land last before it.
-                    selectedIndex = isPreCrop ? max(currentSplit - 1, 0) : currentSplit
-                } label: {
-                    PlayChipLabel(
-                        title: isPreCrop ? "Move After Crop" : "Move Before Crop",
-                        systemImage: isPreCrop ? "arrow.right" : "arrow.left"
-                    )
-                    .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Switch between Pre-Crop and Post-Crop")
-                .accessibilityValue(isPreCrop ? "Pre-Crop" : "Post-Crop")
-
-                Button {
-                    store.removeFX(at: index)
-                    selectedIndex = nil
-                } label: {
-                    PlayChipLabel(title: "Remove", systemImage: "trash", tint: ApexTheme.Palette.destructive)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Remove effect")
-            }
+        case .crt, .fisheye, .vintage:
+            nestedSliderRow(
+                label: "Amount",
+                value: Binding(
+                    get: { item.resolvedIntensity },
+                    set: { store.setFXIntensity(at: stackIndex, intensity: $0) }
+                ),
+                range: 0.0...1.0,
+                step: nil,
+                display: "\(Int((item.resolvedIntensity * 100).rounded()))",
+                undoKey: "fx-\(stackIndex)"
+            )
         }
-        .padding(ApexTheme.Space.m)
-        .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous))
     }
 
-    // MARK: Add grid
+    private func nestedSliderRow(
+        label: String,
+        value: Binding<Double>,
+        range: ClosedRange<Double>,
+        step: Double?,
+        display: String,
+        undoKey: String
+    ) -> some View {
+        HStack(spacing: 10) {
+            Text(label)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(ApexTheme.Palette.textPrimary)
+                .frame(width: 72, alignment: .leading)
 
-    private var addGrid: some View {
-        VStack(spacing: ApexTheme.Space.s) {
-            HStack(spacing: ApexTheme.Space.s) {
-                PlaySectionLabel(text: "Add effect")
-                placementPicker
-            }
-
-            LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: ApexTheme.Space.s), count: 4),
-                spacing: ApexTheme.Space.s
-            ) {
-                ForEach(PostFXKind.allCases) { kind in
-                    Button {
-                        add(kind)
-                    } label: {
-                        VStack(spacing: 4) {
-                            Image(systemName: kind.symbolName)
-                                .font(.system(size: 18, weight: .semibold))
-                            Text(kind.displayName)
-                                .font(.system(size: 11, weight: .semibold))
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.8)
-                        }
-                        .foregroundStyle(ApexTheme.Palette.textPrimary)
-                        .frame(maxWidth: .infinity, minHeight: 60)
-                        .background(
-                            ApexTheme.Palette.panel,
-                            in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                        )
-                        .contentShape(Rectangle())
+            Group {
+                if let step {
+                    Slider(value: value, in: range, step: step) { editing in
+                        handleUndoEditing(editing, key: undoKey)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Add \(kind.displayName)")
-                    .accessibilityHint(addBeforeCrop ? "Adds before the crop" : "Adds after the crop")
+                } else {
+                    Slider(value: value, in: range) { editing in
+                        handleUndoEditing(editing, key: undoKey)
+                    }
                 }
             }
+            .tint(ApexTheme.Palette.action)
+
+            Text(display)
+                .font(ApexTheme.numberFont(13))
+                .foregroundStyle(ApexTheme.Palette.textPrimary)
+                .frame(width: 40, alignment: .trailing)
+        }
+        .padding(.horizontal, 12)
+        .frame(minHeight: 46)
+        .background(Color.white.opacity(0.03), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                .stroke(Color.white.opacity(0.10), lineWidth: 1)
+        )
+    }
+
+    private func handleUndoEditing(_ editing: Bool, key: String) {
+        if editing && activeUndoFXKey != key {
+            activeUndoFXKey = key
+            store.pushUndoSnapshot()
+        } else if !editing && activeUndoFXKey == key {
+            activeUndoFXKey = nil
         }
     }
 
-    private var placementPicker: some View {
-        HStack(spacing: 2) {
-            placementButton(title: "Before", value: true)
-            placementButton(title: "After", value: false)
-        }
-        .padding(2)
-        .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous))
-        .fixedSize()
-    }
+    // MARK: - Inactive Effect Row
 
-    private func placementButton(title: String, value: Bool) -> some View {
-        let selected = addBeforeCrop == value
+    private func inactiveEffectRow(kind: PostFXKind) -> some View {
+        let title = displayTitle(for: kind, fallback: kind.displayName)
         return Button {
-            addBeforeCrop = value
+            store.setFXKindEnabled(kind, enabled: true, preCrop: viewingPreCrop)
         } label: {
-            Text(title)
-                .font(.system(size: 12, weight: .semibold))
-                .padding(.horizontal, ApexTheme.Space.m)
-                .frame(minHeight: ApexTheme.minTarget - 4)
-                .foregroundStyle(selected ? Color.black : ApexTheme.Palette.textSecondary)
-                .background(
-                    RoundedRectangle(cornerRadius: ApexTheme.Radius.s - 2, style: .continuous)
-                        .fill(selected ? ApexTheme.Palette.activeTab : Color.clear)
-                )
-                .contentShape(Rectangle())
+            HStack(spacing: 12) {
+                Image(systemName: symbolName(for: kind))
+                    .font(.system(size: 16, weight: .medium))
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+                    .frame(width: 22)
+                Text(title)
+                    .font(.system(size: 15, weight: .medium))
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 52)
+            .background(ApexTheme.Palette.panel.opacity(0.72), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Add \(title.lowercased()) crop")
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .buttonStyle(ApexPressStyle())
+        .accessibilityLabel("Add \(title)")
+        .accessibilityHint(viewingPreCrop ? "Adds to Pre-Crop effects" : "Adds to Post-Crop effects")
     }
 
-    private func add(_ kind: PostFXKind) {
-        let insertAt = split
-        store.addFXToActiveSlot(kind, preCrop: addBeforeCrop)
-        if addBeforeCrop {
-            selectedIndex = insertAt
-        } else {
-            selectedIndex = (store.activeSlot?.fxStack.count ?? 1) - 1
+    private func displayTitle(for kind: PostFXKind?, fallback: String) -> String {
+        guard let kind else { return fallback }
+        switch kind {
+        case .kaleido: return "Kaleidoscope"
+        default: return kind.displayName
+        }
+    }
+
+    private func symbolName(for kind: PostFXKind?) -> String {
+        guard let kind else { return "sparkles" }
+        switch kind {
+        case .tile: return "square.grid.3x3.fill"
+        case .slide: return "arrow.left.and.right"
+        case .kaleido: return "hexagon.fill"
+        case .rotate: return "rotate.right"
+        case .zoom: return "plus.magnifyingglass"
+        case .gaussianBlur: return "drop"
+        case .blackAndWhite: return "circle.lefthalf.filled"
+        case .invert: return "circle.righthalf.filled"
+        case .colorCycle: return "paintpalette.fill"
+        default: return kind.symbolName
+        }
+    }
+}
+
+// MARK: - About Effects Sheet ("FX and Crop")
+
+private struct AboutEffectsSheet: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    explainerBlock(
+                        title: "Pre-Crop",
+                        body: "Effects run on the whole visual first, then the crop cuts out your part, so the effect can get cut off at the crop edges.",
+                        isPostCrop: false
+                    )
+                    explainerBlock(
+                        title: "Post-Crop",
+                        body: "The crop happens first, then effects run on just the cropped part, so the effect fits inside the crop.",
+                        isPostCrop: true
+                    )
+                }
+                .padding(20)
+            }
+            .background(ApexTheme.Palette.base.ignoresSafeArea())
+            .navigationTitle("FX and Crop")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button { dismiss() } label: {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 13, weight: .bold))
+                            .foregroundStyle(.white)
+                            .frame(width: 32, height: 32)
+                            .background(ApexTheme.Palette.raised, in: Circle())
+                    }
+                    .accessibilityLabel("Close")
+                }
+            }
+        }
+        .preferredColorScheme(.dark)
+    }
+
+    private func explainerBlock(title: String, body: String, isPostCrop: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(title)
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(.white)
+            Text(body)
+                .font(.system(size: 14))
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
+            ZStack {
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(Color.black)
+                    .frame(height: 100)
+                let spread: CGFloat = isPostCrop ? 18 : 42
+                ZStack {
+                    ForEach([(CGFloat(-1), CGFloat(-1)), (1, -1), (-1, 1), (1, 1)], id: \.0) { pair in
+                        Circle()
+                            .fill(ApexTheme.Palette.action.opacity(isPostCrop ? 0.9 : 0.45))
+                            .overlay(Circle().stroke(ApexTheme.Palette.activeTab, lineWidth: 1.5).padding(4))
+                            .frame(width: 34, height: 34)
+                            .offset(x: pair.0 * spread, y: pair.1 * 20)
+                    }
+                    Rectangle()
+                        .stroke(Color.white, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                        .frame(width: 78, height: 78)
+                }
+            }
         }
     }
 }

@@ -6,7 +6,8 @@ import ApexMedia
 
 final class ApexRenderTests: XCTestCase {
     func testUniformMemoryLayoutsMatchMetalSpec() {
-        XCTAssertEqual(MemoryLayout<WarpUniforms>.stride, 96)
+        XCTAssertEqual(MemoryLayout<WarpUniforms>.stride, 128)
+        XCTAssertEqual(MemoryLayout<WarpMeshVertex>.stride, 16)
         XCTAssertEqual(MemoryLayout<ProceduralUniforms>.stride, 48)
         XCTAssertEqual(MemoryLayout<CropUniforms>.stride, 16)
         XCTAssertEqual(MemoryLayout<FXUniforms>.stride, 32)
@@ -45,6 +46,39 @@ final class ApexRenderTests: XCTestCase {
         XCTAssertFalse(batch.isUnitCrop)
         XCTAssertEqual(batch.preCropFX.map(\.kind), [.tile])
         XCTAssertEqual(batch.postCropFX.map(\.kind), [.crt])
+    }
+
+    func testUnavailableVideoStaysDarkAndMissingThumbnailCanRecover() async throws {
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let renderer = ApexMetalRenderer(device: device, mode: .externalOutput) else {
+            throw XCTSkip("Metal unavailable on this host")
+        }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let media = MediaAssetStore(mediaDirectory: directory)
+        let thumbnails = try XCTUnwrap(ThumbnailRenderer(device: device, mediaStore: media))
+        let video = VisualInput(kind: .video, name: MediaAssetStore.demoLoopName, ext: "mp4")
+        var doc = PresetLoader.makeBuiltIn(.calibrationQuad)
+        doc.play.slots[0].input = video
+        doc.play.slots[0].fxStack = [FXItem.make(.invert)]
+        let target = try makeRenderTarget(device: device, size: 32)
+        let stencil = try makeStencilTarget(device: device, size: 32)
+        let batches = RenderSceneBuilder.buildBatches(document: doc)
+        XCTAssertEqual(batches.count, 1)
+        XCTAssertTrue(renderer.renderOffscreen(batches: batches, targetTexture: target, stencilTexture: stencil))
+        for y in 0..<32 {
+            for x in 0..<32 {
+                let px = readBGRA(from: target, x: x, y: y)
+                XCTAssertEqual(max(px.r, px.g, px.b), 0)
+            }
+        }
+        let request = ThumbnailRequest.source(video, elapsed: 0.25)
+        let size = CGSize(width: 96, height: 64)
+        let missing = await thumbnails.cgImage(for: request, size: size)
+        XCTAssertNil(missing)
+        _ = try media.ensureDemoLoopVideo()
+        let recovered = await thumbnails.cgImage(for: request, size: size)
+        XCTAssertTrue(hasNonBlackPixels(try XCTUnwrap(recovered)))
     }
 
     func testMetalShaderLibraryCompilesWhenGPUAvailable() throws {
@@ -772,6 +806,63 @@ final class ApexRenderTests: XCTestCase {
         desc.usage = [.renderTarget]
         desc.storageMode = .private
         return try XCTUnwrap(device.makeTexture(descriptor: desc))
+    }
+
+    func testCurvedCoonsPatchMeshRendersArchAboveFlatTopEdge() throws {
+        guard let device = MTLCreateSystemDefaultDevice() else {
+            throw XCTSkip("Metal device unavailable")
+        }
+        guard let renderer = ApexMetalRenderer(device: device, mode: .externalOutput) else {
+            XCTFail("Failed to initialize renderer")
+            return
+        }
+
+        // Square from y=0.4..0.8 with a top Bend arch reaching y=0.1 at x=0.5
+        var warp = WarpView(
+            warpID: "curved",
+            kind: .quad,
+            points: [
+                NormalizedPoint(x: 0.25, y: 0.40),
+                NormalizedPoint(x: 0.75, y: 0.40),
+                NormalizedPoint(x: 0.75, y: 0.80),
+                NormalizedPoint(x: 0.25, y: 0.80)
+            ]
+        )
+        warp.shapeGeometry = WarpShapeGeometry(edgePoints: [
+            WarpEdgeControlPoint(
+                id: "top-bend",
+                side: 0,
+                position: NormalizedPoint(x: 0.50, y: 0.10),
+                curve: 0.80
+            )
+        ])
+
+        let doc = MappingDocument(
+            name: "BentMeshTest",
+            mapping: MappingSection(warpViews: [warp]),
+            play: PlaySection(
+                activeSlotIndex: 0,
+                slots: [VisualSlot(input: VisualSlot.solidColorInput(hex: "#00FF66"), selectedWarpIDs: ["curved"])]
+            )
+        )
+
+        let batches = RenderSceneBuilder.buildBatches(document: doc)
+        XCTAssertEqual(batches.count, 1)
+        XCTAssertEqual(batches[0].quads.count, 1)
+        XCTAssertFalse(batches[0].quads[0].meshVertices.isEmpty)
+
+        let target = try makeRenderTarget(device: device, size: 128)
+        let ok = renderer.renderOffscreen(batches: batches, targetTexture: target, elapsed: 0.0)
+        XCTAssertTrue(ok)
+
+        // Pixel inside the upward curved arch (x=0.5, y=0.22 -> pixel 64, 28) should be bright green!
+        let archPx = readBGRA(from: target, x: 64, y: 28)
+        XCTAssertGreaterThan(archPx.g, 200, "Curved arch should render visual above original flat top edge")
+        XCTAssertLessThan(archPx.r, 30)
+
+        // Pixel far outside the arch (x=0.5, y=0.03 -> pixel 64, 4) should stay pure black!
+        let outsidePx = readBGRA(from: target, x: 64, y: 4)
+        XCTAssertEqual(outsidePx.g, 0)
     }
 
     private func readBGRA(from texture: MTLTexture, x: Int, y: Int) -> (b: UInt8, g: UInt8, r: UInt8, a: UInt8) {

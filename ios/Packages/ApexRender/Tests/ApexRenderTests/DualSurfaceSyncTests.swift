@@ -247,6 +247,37 @@ final class DualSurfaceSyncTests: XCTestCase {
         XCTAssertEqual(normalBytes, resumedBytes, "Disabling calibration test pattern must restore exact show output")
     }
 
+    func testBrowserSourcesAreVisibleDistinctAndAnimated() async throws {
+        guard let device = MTLCreateSystemDefaultDevice() else { throw XCTSkip("Requires Metal") }
+        let renderer = try XCTUnwrap(ThumbnailRenderer(device: device))
+        var stills = Set<Data>()
+        for shader in StarterShaderID.allCases {
+            let input = VisualInput(kind: .shader, name: shader.rawValue)
+            let size = CGSize(width: 128, height: 128)
+            let a = await renderer.cgImage(for: .source(input, elapsed: 0.5), size: size)
+            let b = await renderer.cgImage(for: .source(input, elapsed: 1.75), size: size)
+            let pixels = readCGImageBytes(try XCTUnwrap(a))
+            XCTAssertTrue(hasVisibleColor(pixels), shader.rawValue)
+            XCTAssertTrue(stills.insert(Data(pixels)).inserted, "Duplicate preview for \(shader.rawValue)")
+            if shader.shaderIndex >= 3 {
+                XCTAssertNotEqual(Data(pixels), Data(readCGImageBytes(try XCTUnwrap(b))), shader.rawValue)
+            }
+        }
+    }
+
+    func testExplicitClearDoesNotFallBackToLegacyAllWarps() throws {
+        var doc = PresetLoader.makeBuiltIn(.starterCube)
+        doc.play.slots = [VisualSlot(input: VisualInput(kind: .shader, name: "flowGradient"))]
+        XCTAssertEqual(RenderSceneBuilder.buildBatches(document: doc).first?.quads.count, 3)
+        doc.play.slots[0].assignShapes([])
+        let cleared = try JSONDecoder().decode(MappingDocument.self, from: JSONEncoder().encode(doc))
+        XCTAssertTrue(RenderSceneBuilder.buildBatches(document: cleared).flatMap(\.quads).isEmpty)
+        let first = doc.mapping.warpViews[0].warpID
+        doc.play.slots[0].assignShapes([first])
+        ShowTimelineEngine.removeWarpReferences(warpID: first, in: &doc)
+        XCTAssertTrue(RenderSceneBuilder.buildBatches(document: doc).flatMap(\.quads).isEmpty)
+    }
+
     func testThumbnailRendererRendersDistinctCachedCGImagesForSceneAVsSceneB() async throws {
         guard let device = MTLCreateSystemDefaultDevice(),
               let thumbnailRenderer = ThumbnailRenderer(device: device) else {

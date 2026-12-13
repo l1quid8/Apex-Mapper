@@ -60,6 +60,8 @@ struct StageMapping {
 /// so it can be applied with `ProjectStore.translateWarp(deltaX: 0, deltaY: 0, baselinePoints:)`.
 enum QuadTransformMath {
     private static let epsilon = 1e-9
+    /// Generous editor work bounds allowing shapes to extend smoothly beyond the `[0, 1]` projector frame (clipped at output).
+    static let workspaceBounds = NormalizedRect(x: -1.5, y: -1.5, w: 4.0, h: 4.0)
 
     static func centroid(_ points: [NormalizedPoint]) -> NormalizedPoint {
         guard !points.isEmpty else { return NormalizedPoint(x: 0.5, y: 0.5) }
@@ -80,6 +82,75 @@ enum QuadTransformMath {
 
     static func isValid(_ points: [NormalizedPoint], in rect: NormalizedRect) -> Bool {
         points.count == 4 && isInside(points, rect) && HomographySolver.solve(quad: points) != nil
+    }
+
+    static func polygonArea(_ points: [NormalizedPoint]) -> Double {
+        guard points.count >= 3 else { return 0 }
+        var sum = 0.0
+        for i in points.indices {
+            let a = points[i]
+            let b = points[(i + 1) % points.count]
+            sum += (a.x * b.y - b.x * a.y)
+        }
+        return abs(sum) * 0.5
+    }
+
+    /// Validates a warp (supporting both flat quads and curved/multi-point Coons shapes) inside `rect`.
+    static func isValidWarp(_ warp: WarpView, in rect: NormalizedRect) -> Bool {
+        let all = WarpMeshBuilder.allControlPoints(of: warp)
+        guard warp.points.count == 4, isInside(all, rect) else { return false }
+        if warp.shapeGeometry.hasCustomContour {
+            return polygonArea(WarpMeshBuilder.outlinePolyline(for: warp, stepsPerSegment: 6)) > 1e-5
+        }
+        return HomographySolver.solve(quad: warp.points) != nil
+    }
+
+    /// Rotates a whole warp (corners, added points, and Bezier tangent handles) about `center`, clamped only to `rect`.
+    static func rotatedWarp(
+        _ baseline: WarpView,
+        about center: NormalizedPoint,
+        radians: Double,
+        aspect: Double,
+        in rect: NormalizedRect = workspaceBounds
+    ) -> WarpView? {
+        let a = aspect > 0 && aspect.isFinite ? aspect : 1
+        let c = cos(radians)
+        let s = sin(radians)
+        let candidate = WarpMeshBuilder.transformedWarp(baseline) { p in
+            let dx = (p.x - center.x) * a
+            let dy = p.y - center.y
+            return NormalizedPoint(x: center.x + (dx * c - dy * s) / a, y: center.y + dx * s + dy * c)
+        }
+        return isValidWarp(candidate, in: rect) ? candidate : nil
+    }
+
+    /// Scales a whole warp (corners, added points, and Bezier tangent handles) about `center`, clamped only to `rect`.
+    static func scaledWarp(
+        _ baseline: WarpView,
+        about center: NormalizedPoint,
+        factor: Double,
+        aspect: Double,
+        in rect: NormalizedRect = workspaceBounds
+    ) -> WarpView? {
+        guard factor.isFinite else { return nil }
+        let a = aspect > 0 && aspect.isFinite ? aspect : 1
+        var shortest = Double.greatestFiniteMagnitude
+        for i in baseline.points.indices {
+            let p = baseline.points[i]
+            let q = baseline.points[(i + 1) % baseline.points.count]
+            let dx = (p.x - q.x) * a
+            let dy = p.y - q.y
+            shortest = min(shortest, (dx * dx + dy * dy).squareRoot())
+        }
+        let minFactor = shortest > epsilon ? min(0.015 / shortest, 1) : 0.1
+        let clampedFactor = min(max(factor, minFactor), 8.0)
+        let candidate = WarpMeshBuilder.transformedWarp(baseline) { p in
+            NormalizedPoint(
+                x: center.x + (p.x - center.x) * clampedFactor,
+                y: center.y + (p.y - center.y) * clampedFactor
+            )
+        }
+        return isValidWarp(candidate, in: rect) ? candidate : nil
     }
 
     /// Rotates about `center` in aspect-corrected space so the on-screen (and projected) shape stays rigid.

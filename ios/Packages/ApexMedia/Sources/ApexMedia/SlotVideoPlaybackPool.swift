@@ -58,8 +58,10 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         var providersToStop: [VideoFrameProvider] = []
         var providersToLoad: [(VideoFrameProvider, URL)] = []
         var providersToApplyTransport: [VideoFrameProvider] = []
+        var promotedProviders: [VideoFrameProvider] = []
 
         stateLock.lock()
+        let transportChanged = autoplay.map { $0 != _isPlaying } ?? false
         if let autoplay {
             _isPlaying = autoplay
         }
@@ -79,7 +81,7 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
                 if desiredURLBySlotID[slotID] != url || existing.loadedURL?.standardizedFileURL != url {
                     desiredURLBySlotID[slotID] = url
                     providersToLoad.append((existing, url))
-                } else if autoplay != nil {
+                } else if transportChanged {
                     providersToApplyTransport.append(existing)
                 }
             } else if let preloaded = preloadedProvidersBySlotID.removeValue(forKey: slotID) {
@@ -88,7 +90,7 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
                 providersBySlotID[slotID] = preloaded
                 desiredURLBySlotID[slotID] = url
                 if preloadedURL == url && preloaded.loadedURL?.standardizedFileURL == url {
-                    providersToApplyTransport.append(preloaded)
+                    promotedProviders.append(preloaded)
                 } else {
                     providersToLoad.append((preloaded, url))
                 }
@@ -103,7 +105,11 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         for provider in providersToStop {
             provider.stop()
         }
+        // Keep existing players on their current frames when only the geometry changed.
         for provider in providersToApplyTransport {
+            provider.setPlaying(effectivePlaying)
+        }
+        for provider in promotedProviders {
             if let pendingTargetSeek {
                 provider.seek(toSeconds: pendingTargetSeek, toleranceSeconds: 0.01)
             }
@@ -260,7 +266,8 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
                     continue
                 }
             }
-            provider.seek(toSeconds: clampedSeconds, toleranceSeconds: tolerance)
+            provider.seek(toSeconds: clampedSeconds, toleranceSeconds: tolerance,
+                          skippingPendingSeek: safeThreshold > 0)
         }
     }
 

@@ -310,9 +310,13 @@ public enum ShowTimelineEngine {
             return document
         }
 
+        let automatedScene = resolved.clip.applyingAutomation(
+            to: resolved.scene,
+            localTicks: resolved.clipLocalTicks
+        )
         var presented = document
-        presented.play.slots = resolved.scene.slots
-        presented.play.activeSlotIndex = resolved.scene.clampedActiveSlotIndex
+        presented.play.slots = automatedScene.slots
+        presented.play.activeSlotIndex = automatedScene.clampedActiveSlotIndex
         return presented
     }
 
@@ -1020,14 +1024,12 @@ public enum ShowTimelineEngine {
 
     public static func removeWarpReferences(warpID: String, in document: inout MappingDocument) {
         for slotIndex in document.play.slots.indices {
-            document.play.slots[slotIndex].selectedWarpIDs.removeAll { $0 == warpID }
-            document.play.slots[slotIndex].maskWarpIDs.removeAll { $0 == warpID }
+            document.play.slots[slotIndex].removeAssignment(warpID)
         }
         if var show = document.play.show {
             for sceneIndex in show.scenes.indices {
                 for slotIndex in show.scenes[sceneIndex].slots.indices {
-                    show.scenes[sceneIndex].slots[slotIndex].selectedWarpIDs.removeAll { $0 == warpID }
-                    show.scenes[sceneIndex].slots[slotIndex].maskWarpIDs.removeAll { $0 == warpID }
+                    show.scenes[sceneIndex].slots[slotIndex].removeAssignment(warpID)
                 }
             }
             document.play.show = show

@@ -24,6 +24,29 @@ public enum StarterShaderID: String, CaseIterable, Identifiable, Sendable {
     case discoTexture = "discoTexture"
     case flowGradient = "flowGradient"
     case calibrationGrid = "calibrationGrid"
+    case starStrings
+    case thermalTide
+    case duskHills
+    case silverWeave
+    case iceBow
+    case amberEcho
+    case ionField
+    case rosePetal
+    case spectrumOrb
+    case indigoCore
+    case mercury
+    case opal
+    case trace
+    case laserGate
+    case ripple
+    case iris
+    case honeycomb
+    case spinGlass
+    case chromaticSilk
+    case mirage
+    case starTunnel
+    case aurora
+
 
     public var id: String { rawValue }
 
@@ -32,6 +55,29 @@ public enum StarterShaderID: String, CaseIterable, Identifiable, Sendable {
         case .discoTexture: return "Disco Prism"
         case .flowGradient: return "Flow Gradient"
         case .calibrationGrid: return "Calibration Grid"
+        case .starStrings: return "Star Strings"
+        case .thermalTide: return "Thermal Tide"
+        case .duskHills: return "Dusk Hills"
+        case .silverWeave: return "Silver Weave"
+        case .iceBow: return "Ice Bow"
+        case .amberEcho: return "Amber Echo"
+        case .ionField: return "Ion Field"
+        case .rosePetal: return "Rose Petal"
+        case .spectrumOrb: return "Spectrum Orb"
+        case .indigoCore: return "Indigo Core"
+        case .mercury: return "Mercury"
+        case .opal: return "Opal"
+        case .trace: return "Trace"
+        case .laserGate: return "Laser Gate"
+        case .ripple: return "Ripple"
+        case .iris: return "Iris"
+        case .honeycomb: return "Honeycomb"
+        case .spinGlass: return "Spin Glass"
+        case .chromaticSilk: return "Chromatic Silk"
+        case .mirage: return "Mirage"
+        case .starTunnel: return "Star Tunnel"
+        case .aurora: return "Aurora"
+
         }
     }
 
@@ -40,6 +86,29 @@ public enum StarterShaderID: String, CaseIterable, Identifiable, Sendable {
         case .discoTexture: return 0
         case .flowGradient: return 1
         case .calibrationGrid: return 2
+        case .starStrings: return 3
+        case .thermalTide: return 4
+        case .duskHills: return 5
+        case .silverWeave: return 6
+        case .iceBow: return 7
+        case .amberEcho: return 8
+        case .ionField: return 9
+        case .rosePetal: return 10
+        case .spectrumOrb: return 11
+        case .indigoCore: return 12
+        case .mercury: return 13
+        case .opal: return 14
+        case .trace: return 15
+        case .laserGate: return 16
+        case .ripple: return 17
+        case .iris: return 18
+        case .honeycomb: return 19
+        case .spinGlass: return 20
+        case .chromaticSilk: return 21
+        case .mirage: return 22
+        case .starTunnel: return 23
+        case .aurora: return 24
+
         }
     }
 
@@ -66,6 +135,8 @@ public enum StarterShaderID: String, CaseIterable, Identifiable, Sendable {
                 ShaderParameterDescriptor(id: "warp", label: "Crosshair", minValue: 0.0, maxValue: 1.0, defaultValue: 1.0),
                 ShaderParameterDescriptor(id: "intensity", label: "Brightness", minValue: 0.2, maxValue: 1.5, defaultValue: 1.0)
             ]
+        default:
+            return [ShaderParameterDescriptor(id: "speed", label: "Speed", minValue: 0, maxValue: 3, defaultValue: 1)]
         }
     }
 }

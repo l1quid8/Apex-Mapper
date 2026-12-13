@@ -27,8 +27,7 @@ targets:
         CFBundleDisplayName: Apex Mapper
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "1"
-        UILaunchScreen:
-          UIColorName: LaunchBackground
+        UILaunchStoryboardName: LaunchScreen
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
           - UIInterfaceOrientationLandscapeLeft
@@ -62,10 +61,26 @@ targets:
       - package: ApexRender
       - package: ApexMedia
 
+  ApexMapperTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ApexMapperTests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_VERSION: "5.10"
+        PRODUCT_BUNDLE_IDENTIFIER: com.apexmapper.ios.tests
+    dependencies:
+      - target: ApexMapper
+
 schemes:
   ApexMapper:
     build:
       targets:
         ApexMapper: all
+    test:
+      targets:
+        - ApexMapperTests
     run:
       config: Debug

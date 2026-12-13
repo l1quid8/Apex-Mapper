@@ -22,12 +22,11 @@ struct ThumbnailView: View {
     }
 
     var body: some View {
-        ZStack {
-            ApexTheme.Palette.stage
+        ApexTheme.Palette.stage.overlay {
             if let image {
                 Image(uiImage: image)
                     .resizable()
-                    .scaledToFill()
+                    .scaledToFit()
                     .transition(.opacity)
             } else if failed {
                 Image(systemName: "eye.slash")
@@ -47,6 +46,8 @@ struct ThumbnailView: View {
                 failed = false
                 return
             }
+            image = nil
+            failed = false
             let result = await provider.thumbnail(for: subject, pointSize: renderSize, scale: displayScale)
             guard !Task.isCancelled else { return }
             withAnimation(.easeOut(duration: 0.18)) {

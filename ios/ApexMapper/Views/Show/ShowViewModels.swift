@@ -11,6 +11,15 @@ extension ShowTime {
     static func ticks(_ seconds: Double) -> Int64 { ticks(for: seconds) }
     /// Display timecode; delegates to Carbon so every surface formats time identically.
     static func timecode(_ ticks: Int64) -> String { formatTimecode(ticks: ticks) }
+
+    /// Short MM:SS timecode matching Lazy Lighting's Timeline transport readout.
+    static func shortTimecode(_ ticks: Int64) -> String {
+        let clamped = max(Int64(0), ticks)
+        let totalSeconds = clamped / ticksPerSecond
+        let minutes = totalSeconds / 60
+        let seconds = totalSeconds % 60
+        return String(format: "%02lld:%02lld", minutes, seconds)
+    }
 }
 
 struct SceneCardModel: Identifiable, Equatable {
@@ -20,6 +29,9 @@ struct SceneCardModel: Identifiable, Equatable {
     var thumbnail: UIImage?
     /// Number of timeline clips that reference this scene.
     var useCount: Int
+    var visualCount: Int = 1
+    var shapeCount: Int = 1
+    var slots: [VisualSlot] = []
 }
 
 struct TimelineClipModel: Identifiable, Equatable {
@@ -28,6 +40,7 @@ struct TimelineClipModel: Identifiable, Equatable {
     var startTicks: Int64       // position on the show timeline (contiguous, derived)
     var durationTicks: Int64
     var sourceStartTicks: Int64 // clip-local media offset
+    var paramLanes: [ClipParamLane] = []
 }
 
 struct TransportState: Equatable {
@@ -56,15 +69,25 @@ struct ShowActions {
     var makeUnique: (String) -> Void = { _ in }
     var openClipScene: (String) -> Void = { _ in }
 
+    var addParamLane: (String, String, TimelineParamKind) -> Void = { _, _, _ in }
+    var updateParamLane: (String, ClipParamLane, Bool) -> Void = { _, _, _ in }
+    var flattenParamLane: (String, String) -> Void = { _, _ in }
+    var removeParamLane: (String, String) -> Void = { _, _ in }
+
+    var importAudio: (URL) -> Void = { _ in }
+    var removeAudio: () -> Void = {}
+
     var seek: (Int64) -> Void = { _ in }
     var play: () -> Void = {}
     var pause: () -> Void = {}
     var restart: () -> Void = {}
     var setLooping: (Bool) -> Void = { _ in }
     var undo: () -> Void = {}
+    var redo: () -> Void = {}
     /// Called when a trim/move gesture begins so the store can pause and open one undo entry.
     var beginTimelineEdit: () -> Void = {}
     var endTimelineEdit: () -> Void = {}
+    var openTimeline: () -> Void = {}
 }
 
 struct ShowViewState: Equatable {
@@ -72,6 +95,9 @@ struct ShowViewState: Equatable {
     var activeSceneID: String?
     var clips: [TimelineClipModel]
     var transport: TransportState
+    var audioTrack: ShowAudioTrack? = nil
+    var canUndo = false
+    var canRedo = false
     var totalTicks: Int64 { clips.map { $0.startTicks + $0.durationTicks }.max() ?? 0 }
 }
 
@@ -79,8 +105,8 @@ struct ShowViewState: Equatable {
 enum ShowFixtures {
     static let state = ShowViewState(
         scenes: [
-            SceneCardModel(id: "scene-a", name: "Scene 1", colorIndex: 0, thumbnail: nil, useCount: 2),
-            SceneCardModel(id: "scene-b", name: "Scene 2", colorIndex: 1, thumbnail: nil, useCount: 1),
+            SceneCardModel(id: "scene-a", name: "Scene 1", colorIndex: 0, thumbnail: nil, useCount: 2, visualCount: 1, shapeCount: 3),
+            SceneCardModel(id: "scene-b", name: "Scene 2", colorIndex: 1, thumbnail: nil, useCount: 1, visualCount: 2, shapeCount: 3),
         ],
         activeSceneID: "scene-a",
         clips: [

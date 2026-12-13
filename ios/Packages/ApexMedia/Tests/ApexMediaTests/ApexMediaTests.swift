@@ -308,6 +308,14 @@ final class ApexMediaTests: XCTestCase {
         pool.seekAll(toSeconds: 0.92, onlyIfDriftExceeds: 0.3)
         XCTAssertEqual(p1.lastSeekTargetSeconds ?? -1, 0.9, accuracy: 0.01)
 
+        // Geometry or selection updates must not send the remembered 0.92 target
+        // to an already synchronized player, even with an explicit autoplay argument.
+        pool.sync(slots: [slot1], autoplay: false)
+        XCTAssertEqual(p1.lastSeekTargetSeconds ?? -1, 0.9, accuracy: 0.001)
+        pool.sync(slots: [slot1], autoplay: true)
+        XCTAssertEqual(p1.lastSeekTargetSeconds ?? -1, 0.9, accuracy: 0.001)
+        pool.setPlaying(false)
+
         // Adding a new slot while paused & in timeline mode should start paused at pending seek target (0.92)
         pool.sync(slots: [slot1, slot2])
         let p2 = try XCTUnwrap(pool.provider(forSlotID: "slot-2"))

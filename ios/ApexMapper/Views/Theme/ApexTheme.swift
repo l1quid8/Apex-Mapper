@@ -5,12 +5,13 @@ import SwiftUI
 enum ApexTheme {
     enum Palette {
         static let stage = SwiftUI.Color.black
-        static let base = SwiftUI.Color(red: 0.055, green: 0.058, blue: 0.066)      // app background
-        static let panel = SwiftUI.Color(red: 0.11, green: 0.115, blue: 0.13)       // charcoal panels
-        static let raised = SwiftUI.Color(red: 0.18, green: 0.185, blue: 0.21)      // lighter square controls
+        static let base = SwiftUI.Color(red: 19/255, green: 18/255, blue: 26/255)      // app background
+        static let panel = SwiftUI.Color(red: 30/255, green: 29/255, blue: 36/255)       // charcoal panels
+        static let raised = SwiftUI.Color(red: 44/255, green: 45/255, blue: 55/255)      // lighter square controls
+        static let chrome = SwiftUI.Color(red: 44/255, green: 43/255, blue: 51/255)
         static let hairline = SwiftUI.Color.white.opacity(0.10)
-        static let action = SwiftUI.Color(red: 0.55, green: 0.36, blue: 1.0)        // violet actions
-        static let activeTab = SwiftUI.Color(red: 0.40, green: 0.96, blue: 0.78)    // mint active tab
+        static let action = SwiftUI.Color(red: 90/255, green: 77/255, blue: 224/255)        // violet actions
+        static let activeTab = SwiftUI.Color(red: 0.42, green: 1, blue: 0.65)    // mint active tab
         static let destructive = SwiftUI.Color(red: 1.0, green: 0.27, blue: 0.23)   // red destructive
         static let live = SwiftUI.Color(red: 1.0, green: 0.27, blue: 0.23)          // on-air output
         static let snap = SwiftUI.Color(red: 1.0, green: 0.31, blue: 0.85)
