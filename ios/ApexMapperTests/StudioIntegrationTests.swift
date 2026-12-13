@@ -347,4 +347,38 @@ final class StudioIntegrationTests: XCTestCase {
         store.undo()
         XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.count, 1)
     }
+
+    func testExternalDisplaySceneAccessoryAndShowModeTransition() async throws {
+        let store = freshStore()
+        let externalView = ExternalProjectionView(store: store)
+
+        // Map mode shows the external mapping alignment overlay on the projector.
+        XCTAssertEqual(store.editorMode, .mapping)
+        XCTAssertTrue(externalView.showsExternalMappingOverlay)
+
+        // Switching to Play enters clean Show mode (no mapping grid/overlay on projector).
+        store.editorMode = .play
+        XCTAssertFalse(externalView.showsExternalMappingOverlay)
+
+        // Returning to Map restores the external mapping overlay unless calibration test pattern or Timeline is active.
+        store.editorMode = .mapping
+        XCTAssertTrue(externalView.showsExternalMappingOverlay)
+        store.setShowsTestPattern(true)
+        XCTAssertFalse(externalView.showsExternalMappingOverlay)
+        store.setShowsTestPattern(false)
+        _ = store.appendClip(sceneID: store.activeSceneID)
+        store.enterTimelinePreview()
+        XCTAssertFalse(externalView.showsExternalMappingOverlay)
+        store.exitTimelinePreview()
+        XCTAssertTrue(externalView.showsExternalMappingOverlay)
+
+        // On iOS 27+ (when built with Swift 6.4 / iOS 27 SDK), MainEditorHostingController registers the external display scene accessory.
+        let host = MainEditorHostingController(rootView: RootEditorView(store: store))
+        host.loadViewIfNeeded()
+        #if compiler(>=6.4)
+        if #available(iOS 27.0, *) {
+            XCTAssertTrue(host.hasExternalDisplayAccessoryRegistration)
+        }
+        #endif
+    }
 }
