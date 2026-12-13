@@ -175,4 +175,218 @@ final class ApexMediaTests: XCTestCase {
         XCTAssertNil(provider2.loadedURL)
         XCTAssertNil(pool.texture(forSlotID: "slot-2"))
     }
+
+    func testVideoFrameProviderLoadPausedSeekAndResume() async throws {
+        guard let device = MTLCreateSystemDefaultDevice() else {
+            throw XCTSkip("No Metal device available on this host")
+        }
+
+        let tempRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ApexProviderSeek-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: tempRoot) }
+
+        let store = MediaAssetStore(mediaDirectory: tempRoot)
+        let demoInput = try store.ensureDemoLoopVideo()
+        let url = try XCTUnwrap(store.resolveVideoURL(name: demoInput.name, ext: demoInput.ext ?? "mp4"))
+
+        let provider = try XCTUnwrap(VideoFrameProvider(device: device))
+        provider.load(url: url, loop: true, autoplay: false)
+
+        XCTAssertTrue(provider.isPaused)
+        XCTAssertEqual(provider.allowsExternalPlayback, false)
+        XCTAssertEqual(provider.lastSeekTargetSeconds, 0)
+
+        // Wait briefly for asset duration to become available (demo loop is 2.0s @ 30fps)
+        let durationDeadline = Date().addingTimeInterval(2.0)
+        while provider.durationSeconds == nil && Date() < durationDeadline {
+            try await Task.sleep(nanoseconds: 25_000_000)
+        }
+        let duration = try XCTUnwrap(provider.durationSeconds, "Demo clip duration should load")
+        XCTAssertEqual(duration, 2.0, accuracy: 0.1)
+
+        // Forward seek while paused
+        let forwardDone = expectation(description: "forward seek")
+        provider.seek(toSeconds: 0.75) { _ in
+            forwardDone.fulfill()
+        }
+        await fulfillment(of: [forwardDone], timeout: 3.0)
+        XCTAssertTrue(provider.isPaused)
+        XCTAssertEqual(provider.lastSeekTargetSeconds ?? -1, 0.75, accuracy: 0.001)
+
+        // Verify paused scrub decodes a Metal texture via preferredItemTime / currentTime
+        var scrubbedTexture: MTLTexture?
+        let seekTime = CMTime(seconds: 0.75, preferredTimescale: 600)
+        let texDeadline = Date().addingTimeInterval(3.0)
+        while Date() < texDeadline {
+            if let tex = provider.currentMetalTexture(preferredItemTime: seekTime) {
+                scrubbedTexture = tex
+                break
+            }
+            try await Task.sleep(nanoseconds: 40_000_000)
+        }
+        let tex = try XCTUnwrap(scrubbedTexture, "Paused seek should decode a Metal texture")
+        XCTAssertEqual(tex.width, 256)
+        XCTAssertEqual(tex.height, 256)
+
+        // Backward scrub
+        let backwardDone = expectation(description: "backward seek")
+        provider.seek(toSeconds: 0.25) { _ in
+            backwardDone.fulfill()
+        }
+        await fulfillment(of: [backwardDone], timeout: 3.0)
+        XCTAssertEqual(provider.lastSeekTargetSeconds ?? -1, 0.25, accuracy: 0.001)
+
+        // Looping wrap past duration
+        provider.seek(toSeconds: duration + 0.5)
+        XCTAssertEqual(provider.lastSeekTargetSeconds ?? -1, 0.5, accuracy: 0.02)
+
+        // Negative & non-finite clamp to 0
+        provider.seek(toSeconds: -3.0)
+        XCTAssertEqual(provider.lastSeekTargetSeconds, 0)
+        provider.seek(toSeconds: .nan)
+        XCTAssertEqual(provider.lastSeekTargetSeconds, 0)
+
+        // Resume and pause via setPlaying
+        provider.setPlaying(true)
+        XCTAssertFalse(provider.isPaused)
+        provider.setPlaying(false)
+        XCTAssertTrue(provider.isPaused)
+
+        // Non-looping load clamps seek to duration
+        provider.load(url: url, loop: false, autoplay: false)
+        let nonLoopDeadline = Date().addingTimeInterval(2.0)
+        while provider.durationSeconds == nil && Date() < nonLoopDeadline {
+            try await Task.sleep(nanoseconds: 25_000_000)
+        }
+        let nonLoopDuration = try XCTUnwrap(provider.durationSeconds)
+        provider.seek(toSeconds: nonLoopDuration + 5.0)
+        XCTAssertEqual(provider.lastSeekTargetSeconds ?? -1, nonLoopDuration, accuracy: 0.02)
+        XCTAssertEqual(provider.allowsExternalPlayback, false)
+
+        provider.stop()
+    }
+
+    func testSlotVideoPlaybackPoolTransportAndSeekPropagation() async throws {
+        guard let device = MTLCreateSystemDefaultDevice() else {
+            throw XCTSkip("No Metal device available on this host")
+        }
+
+        let tempRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ApexPoolTransport-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: tempRoot) }
+
+        let store = MediaAssetStore(mediaDirectory: tempRoot)
+        let clip = try store.ensureDemoLoopVideo()
+        let slot1 = VisualSlot(slotID: "slot-1", name: "Slot 1", input: clip)
+        let slot2 = VisualSlot(slotID: "slot-2", name: "Slot 2", input: clip)
+        let slot3 = VisualSlot(slotID: "slot-3", name: "Slot 3", input: clip)
+
+        let pool = SlotVideoPlaybackPool(device: device, mediaStore: store)
+        XCTAssertTrue(pool.isPlaying)
+
+        // Initial sync starts playing by default
+        pool.sync(slots: [slot1])
+        let p1 = try XCTUnwrap(pool.provider(forSlotID: "slot-1"))
+        XCTAssertFalse(p1.isPaused)
+        XCTAssertEqual(p1.allowsExternalPlayback, false)
+
+        // Pause pool and seek all to 0.9s
+        pool.setPlaying(false)
+        XCTAssertFalse(pool.isPlaying)
+        XCTAssertTrue(p1.isPaused)
+
+        pool.seekAll(toSeconds: 0.9)
+        XCTAssertEqual(p1.lastSeekTargetSeconds ?? -1, 0.9, accuracy: 0.01)
+
+        // Wait briefly for p1's AVPlayer currentTime to settle near 0.9s
+        let settleDeadline = Date().addingTimeInterval(2.0)
+        while abs(p1.currentPlaybackSeconds - 0.9) > 0.15 && Date() < settleDeadline {
+            try await Task.sleep(nanoseconds: 25_000_000)
+        }
+
+        // Seeking within drift threshold should skip re-seeking p1
+        pool.seekAll(toSeconds: 0.92, onlyIfDriftExceeds: 0.3)
+        XCTAssertEqual(p1.lastSeekTargetSeconds ?? -1, 0.9, accuracy: 0.01)
+
+        // Adding a new slot while paused & in timeline mode should start paused at pending seek target (0.92)
+        pool.sync(slots: [slot1, slot2])
+        let p2 = try XCTUnwrap(pool.provider(forSlotID: "slot-2"))
+        XCTAssertTrue(p2.isPaused)
+        XCTAssertEqual(p2.allowsExternalPlayback, false)
+        XCTAssertEqual(p2.lastSeekTargetSeconds ?? -1, 0.92, accuracy: 0.01)
+
+        // Resume propagates to all active providers
+        pool.setPlaying(true)
+        XCTAssertTrue(pool.isPlaying)
+        XCTAssertFalse(p1.isPaused)
+        XCTAssertFalse(p2.isPaused)
+
+        // Clearing timeline seek target prevents newly synced slots from auto-seeking
+        pool.clearTimelineSeekTarget()
+        pool.sync(slots: [slot1, slot2, slot3], autoplay: false)
+        let p3 = try XCTUnwrap(pool.provider(forSlotID: "slot-3"))
+        XCTAssertTrue(p3.isPaused)
+        XCTAssertEqual(p3.lastSeekTargetSeconds, 0)
+
+        pool.stopAll()
+    }
+
+    func testMediaAssetStoreMissingMediaDiagnosticsAndAvailability() throws {
+        let tempRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ApexMissingMedia-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: tempRoot) }
+
+        let store = MediaAssetStore(mediaDirectory: tempRoot)
+        let demoInput = try store.ensureDemoLoopVideo()
+        let shaderInput = VisualInput(kind: .shader, name: "discoTexture")
+        let missingA = VisualInput(kind: .video, name: "missing-clip-16x91", ext: "mp4")
+        let missingB = VisualInput(kind: .video, name: "missing-clip-berry", ext: "mov")
+
+        XCTAssertTrue(store.isVideoAvailable(for: demoInput, bundles: []))
+        XCTAssertTrue(store.isVideoAvailable(for: shaderInput, bundles: []))
+        XCTAssertFalse(store.isVideoAvailable(for: missingA, bundles: []))
+        XCTAssertFalse(store.isVideoAvailable(for: missingB, bundles: []))
+
+        let slots = [
+            VisualSlot(slotID: "s1", name: "Valid", input: demoInput),
+            VisualSlot(slotID: "s2", name: "Shader", input: shaderInput),
+            VisualSlot(slotID: "s3", name: "Missing A1", input: missingA),
+            VisualSlot(slotID: "s4", name: "Missing B", input: missingB),
+            VisualSlot(slotID: "s5", name: "Missing A Duplicate", input: missingA)
+        ]
+
+        let missing = store.missingVideoInputs(in: slots, bundles: [])
+        XCTAssertEqual(missing, [missingA, missingB])
+
+        if let device = MTLCreateSystemDefaultDevice() {
+            let pool = SlotVideoPlaybackPool(device: device, mediaStore: store)
+            XCTAssertEqual(pool.missingMedia(for: slots), [missingA, missingB])
+        }
+    }
+
+    func testMediaAssetStoreExtractsVideoStillFrame() throws {
+        let tempRoot = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ApexStillFrame-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: tempRoot) }
+
+        let store = MediaAssetStore(mediaDirectory: tempRoot)
+        let demoInput = try store.ensureDemoLoopVideo()
+        let missingInput = VisualInput(kind: .video, name: "no-such-video", ext: "mp4")
+        let shaderInput = VisualInput(kind: .shader, name: "discoTexture")
+
+        let still = store.extractVideoStillFrame(
+            for: demoInput,
+            atSeconds: 0.5,
+            maximumSize: CGSize(width: 128, height: 128),
+            bundles: []
+        )
+        let cgImage = try XCTUnwrap(still, "Should extract a real CGImage from the generated demo loop")
+        XCTAssertGreaterThan(cgImage.width, 0)
+        XCTAssertGreaterThan(cgImage.height, 0)
+        XCTAssertLessThanOrEqual(cgImage.width, 128)
+        XCTAssertLessThanOrEqual(cgImage.height, 128)
+
+        XCTAssertNil(store.extractVideoStillFrame(for: missingInput, bundles: []))
+        XCTAssertNil(store.extractVideoStillFrame(for: shaderInput, bundles: []))
+    }
 }

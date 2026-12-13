@@ -516,24 +516,28 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
 public struct PlaySection: Equatable, Hashable, Sendable, Codable {
     public var activeSlotIndex: Int
     public var slots: [VisualSlot]
+    public var show: ShowSection?
     public var extraFields: [String: JSONValue]
 
     public init(
         activeSlotIndex: Int = 0,
         slots: [VisualSlot] = [],
+        show: ShowSection? = nil,
         extraFields: [String: JSONValue] = [:]
     ) {
         self.activeSlotIndex = activeSlotIndex
         self.slots = slots
+        self.show = show
         self.extraFields = extraFields
     }
 
-    private static let knownKeys: Set<String> = ["activeSlotIndex", "slots"]
+    private static let knownKeys: Set<String> = ["activeSlotIndex", "slots", "show"]
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: DynamicCodingKey.self)
         self.activeSlotIndex = try container.decodeIfPresent(Int.self, forKey: DynamicCodingKey("activeSlotIndex")) ?? 0
         self.slots = try container.decodeIfPresent([VisualSlot].self, forKey: DynamicCodingKey("slots")) ?? []
+        self.show = try container.decodeIfPresent(ShowSection.self, forKey: DynamicCodingKey("show"))
         self.extraFields = try container.decodeUnknownFields(excluding: Self.knownKeys)
     }
 
@@ -541,6 +545,9 @@ public struct PlaySection: Equatable, Hashable, Sendable, Codable {
         var container = encoder.container(keyedBy: DynamicCodingKey.self)
         try container.encode(activeSlotIndex, forKey: DynamicCodingKey("activeSlotIndex"))
         try container.encode(slots, forKey: DynamicCodingKey("slots"))
+        if let show {
+            try container.encode(show, forKey: DynamicCodingKey("show"))
+        }
         try container.encodeUnknownFields(extraFields)
     }
 }
