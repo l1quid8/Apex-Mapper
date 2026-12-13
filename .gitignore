@@ -7,3 +7,4 @@ ios/**/DerivedData/
 ios/**/.build/
 ios/**/.swiftpm/
 *.xcuserstate
+ios/build-sim/
