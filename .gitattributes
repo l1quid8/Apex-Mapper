@@ -1,7 +1,4 @@
-*.ipa filter=lfs diff=lfs merge=lfs -text
-*.bin filter=lfs diff=lfs merge=lfs -text
-*.car filter=lfs diff=lfs merge=lfs -text
-*.metallib filter=lfs diff=lfs merge=lfs -text
-app/LazyLighting filter=lfs diff=lfs merge=lfs -text
-*.framework/FBSDKCoreKit filter=lfs diff=lfs merge=lfs -text
+# The IPA and the extracted app bundle are big binaries, not source. Keep them
+# in LFS so the history stays usable.
+lazylighting/LazyLighting.ipa filter=lfs diff=lfs merge=lfs -text
 lazylighting/app/** filter=lfs diff=lfs merge=lfs -text
