@@ -389,4 +389,93 @@ final class ApexMediaTests: XCTestCase {
         XCTAssertNil(store.extractVideoStillFrame(for: missingInput, bundles: []))
         XCTAssertNil(store.extractVideoStillFrame(for: shaderInput, bundles: []))
     }
+
+    func testVideoFrameProviderDeferredSeekWrapsAfterDurationLoads() async throws {
+        guard let device = MTLCreateSystemDefaultDevice() else {
+            throw XCTSkip("No Metal GPU available")
+        }
+
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ApexDeferredSeek-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let store = MediaAssetStore(mediaDirectory: tempDir)
+        let demoInput = try store.ensureDemoLoopVideo()
+        let url = try XCTUnwrap(store.resolveVideoURL(name: demoInput.name, ext: demoInput.ext ?? "mp4"))
+
+        let provider = try XCTUnwrap(VideoFrameProvider(device: device))
+        defer { provider.stop() }
+
+        // Load paused and immediately seek past the ~2s clip duration before async duration finishes loading.
+        provider.load(url: url, loop: true, autoplay: false)
+        provider.seek(toSeconds: 5.5, toleranceSeconds: 0.01)
+
+        var resolvedDuration: Double?
+        for _ in 0..<60 {
+            if let dur = provider.durationSeconds,
+               let target = provider.lastSeekTargetSeconds,
+               target < dur {
+                resolvedDuration = dur
+                break
+            }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+
+        let duration = try XCTUnwrap(resolvedDuration, "Expected duration and wrapped seek target")
+        let expectedWrapped = 5.5.truncatingRemainder(dividingBy: duration)
+        let actualTarget = try XCTUnwrap(provider.lastSeekTargetSeconds)
+        XCTAssertEqual(actualTarget, expectedWrapped, accuracy: 0.05)
+    }
+
+    func testSlotVideoPlaybackPoolPreloadPromotionEvictionAndClear() throws {
+        guard let device = MTLCreateSystemDefaultDevice() else {
+            throw XCTSkip("No Metal GPU available")
+        }
+
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("ApexPreloadPool-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        let store = MediaAssetStore(mediaDirectory: tempDir)
+        let demoInput = try store.ensureDemoLoopVideo()
+        let pool = SlotVideoPlaybackPool(device: device, mediaStore: store)
+        defer { pool.stopAll() }
+
+        let slotA = VisualSlot(slotID: "slot-a", name: "A", input: demoInput)
+        let slotB = VisualSlot(slotID: "slot-b", name: "B", input: demoInput)
+        let slotC = VisualSlot(slotID: "slot-c", name: "C", input: demoInput)
+        let slotD = VisualSlot(slotID: "slot-d", name: "D", input: demoInput)
+
+        // Start active playback on slotA
+        pool.sync(slots: [slotA], autoplay: true)
+        XCTAssertEqual(pool.activeProviderCount, 1)
+        XCTAssertEqual(pool.preloadedProviderCount, 0)
+
+        // Preload upcoming slotB at clip offset 0.5s
+        pool.preload(slots: [slotB], targetSeconds: 0.5, maxPreloaded: 2)
+        XCTAssertEqual(pool.preloadedProviderCount, 1)
+        let preloadedB = try XCTUnwrap(pool.preloadedProvider(forSlotID: "slot-b"))
+        XCTAssertTrue(preloadedB.isPaused)
+        XCTAssertEqual(preloadedB.loadCount, 1)
+
+        // Cut to slotB: must promote exact preloaded provider instance with zero reload
+        pool.sync(slots: [slotB], autoplay: true)
+        XCTAssertEqual(pool.activeProviderCount, 1)
+        XCTAssertEqual(pool.preloadedProviderCount, 0)
+        let promotedB = try XCTUnwrap(pool.provider(forSlotID: "slot-b"))
+        XCTAssertTrue(preloadedB === promotedB, "Expected preload promotion without cold AVPlayer recreation")
+        XCTAssertEqual(promotedB.loadCount, 1)
+        XCTAssertFalse(promotedB.isPaused)
+
+        // Bounded preload eviction when cap is exceeded
+        pool.preload(slots: [slotA, slotC, slotD], targetSeconds: 0.25, maxPreloaded: 2)
+        XCTAssertEqual(pool.preloadedProviderCount, 2)
+        XCTAssertNil(pool.preloadedProvider(forSlotID: "slot-a"))
+        XCTAssertNotNil(pool.preloadedProvider(forSlotID: "slot-c"))
+        XCTAssertNotNil(pool.preloadedProvider(forSlotID: "slot-d"))
+
+        pool.clearPreloaded()
+        XCTAssertEqual(pool.preloadedProviderCount, 0)
+        XCTAssertEqual(pool.activeProviderCount, 1)
+    }
 }

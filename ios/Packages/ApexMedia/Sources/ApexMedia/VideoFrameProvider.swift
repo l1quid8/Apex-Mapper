@@ -11,14 +11,19 @@ public final class VideoFrameProvider: @unchecked Sendable {
     private var player: AVPlayer?
     private var videoOutput: AVPlayerItemVideoOutput?
     private var loopObserver: NSObjectProtocol?
+    private var itemStatusObservation: NSKeyValueObservation?
     private var currentCVTexture: CVMetalTexture?
     private var currentTexture: MTLTexture?
     private var _loadedURL: URL?
     private var _isPaused: Bool = false
     private var _loopEnabled: Bool = true
     private var _lastSeekTargetSeconds: Double?
+    private var _lastRawSeekSeconds: Double?
+    private var _pendingDeferredSeek: (rawSeconds: Double, toleranceSeconds: Double)?
     private var _cachedDurationSeconds: Double?
     private var _needsSeekFrameRefresh: Bool = false
+    private var _isSeekInFlight: Bool = false
+    private var _seekGeneration: UInt64 = 0
     private var _loadCount: Int = 0
 
     public var loadedURL: URL? {
@@ -136,11 +141,25 @@ public final class VideoFrameProvider: @unchecked Sendable {
             }
         }
 
+        let newStatusObservation = item.observe(\.status, options: [.new]) { [weak self, weak newPlayer] observedItem, _ in
+            guard let self, let activePlayer = newPlayer, observedItem.status == .readyToPlay else { return }
+            let itemDuration = observedItem.duration
+            if itemDuration.isValid && itemDuration.isNumeric {
+                let secs = CMTimeGetSeconds(itemDuration)
+                if secs.isFinite && secs > 0 {
+                    self.cacheDurationIfActive(secs, for: activePlayer)
+                }
+            }
+            self.flushDeferredSeekIfNeeded(for: activePlayer)
+        }
+
         lock.lock()
         let oldObserver = loopObserver
+        let oldStatusObservation = itemStatusObservation
         let oldPlayer = player
         let cache = textureCache
         loopObserver = newObserver
+        itemStatusObservation = newStatusObservation
         player = newPlayer
         videoOutput = output
         currentCVTexture = nil
@@ -149,11 +168,16 @@ public final class VideoFrameProvider: @unchecked Sendable {
         _isPaused = !autoplay
         _loopEnabled = loop
         _lastSeekTargetSeconds = 0
+        _lastRawSeekSeconds = 0
+        _pendingDeferredSeek = nil
         _cachedDurationSeconds = nil
         _needsSeekFrameRefresh = !autoplay
+        _isSeekInFlight = false
+        _seekGeneration &+= 1
         _loadCount += 1
         lock.unlock()
 
+        oldStatusObservation?.invalidate()
         if let oldObserver {
             NotificationCenter.default.removeObserver(oldObserver)
         }
@@ -181,11 +205,91 @@ public final class VideoFrameProvider: @unchecked Sendable {
     }
 
     private func cacheDurationIfActive(_ seconds: Double, for activePlayer: AVPlayer) {
+        var reseekRequest: (rawSeconds: Double, toleranceSeconds: Double)?
         lock.lock()
         if player === activePlayer {
             _cachedDurationSeconds = seconds
+            if let pending = _pendingDeferredSeek {
+                reseekRequest = pending
+            } else if let raw = _lastRawSeekSeconds, let prevTarget = _lastSeekTargetSeconds {
+                let normalized = Self.computeNormalizedTarget(
+                    rawSeconds: raw,
+                    duration: seconds,
+                    loopEnabled: _loopEnabled
+                )
+                if abs(normalized - prevTarget) > 0.005 {
+                    reseekRequest = (rawSeconds: raw, toleranceSeconds: 0.01)
+                }
+            }
         }
         lock.unlock()
+
+        if let reseekRequest {
+            reissueNormalizedSeek(
+                rawSeconds: reseekRequest.rawSeconds,
+                toleranceSeconds: reseekRequest.toleranceSeconds,
+                for: activePlayer
+            )
+        }
+    }
+
+    private func flushDeferredSeekIfNeeded(for activePlayer: AVPlayer) {
+        lock.lock()
+        guard player === activePlayer, let pending = _pendingDeferredSeek else {
+            lock.unlock()
+            return
+        }
+        lock.unlock()
+
+        reissueNormalizedSeek(
+            rawSeconds: pending.rawSeconds,
+            toleranceSeconds: pending.toleranceSeconds,
+            for: activePlayer
+        )
+    }
+
+    private func reissueNormalizedSeek(
+        rawSeconds: Double,
+        toleranceSeconds: Double,
+        for activePlayer: AVPlayer
+    ) {
+        let target = normalizedTargetSeconds(for: rawSeconds)
+        let safeTolerance = toleranceSeconds.isFinite ? max(0, toleranceSeconds) : 0
+
+        lock.lock()
+        guard player === activePlayer else {
+            lock.unlock()
+            return
+        }
+        let isReady = activePlayer.currentItem?.status == .readyToPlay
+        let hasDuration = _cachedDurationSeconds != nil || {
+            if let d = activePlayer.currentItem?.duration, d.isValid, d.isNumeric {
+                let s = CMTimeGetSeconds(d)
+                return s.isFinite && s > 0.001
+            }
+            return false
+        }()
+        if isReady && hasDuration {
+            _pendingDeferredSeek = nil
+        }
+        _lastSeekTargetSeconds = target
+        _needsSeekFrameRefresh = true
+        _isSeekInFlight = true
+        _seekGeneration &+= 1
+        let generation = _seekGeneration
+        lock.unlock()
+
+        let cmTime = CMTime(seconds: target, preferredTimescale: 600)
+        let tolerance = CMTime(seconds: safeTolerance, preferredTimescale: 600)
+        activePlayer.seek(to: cmTime, toleranceBefore: tolerance, toleranceAfter: tolerance) { [weak self, weak activePlayer] _ in
+            guard let self, let activePlayer else { return }
+            self.lock.lock()
+            if self.player === activePlayer && self._seekGeneration == generation {
+                self._isSeekInFlight = false
+                self._needsSeekFrameRefresh = true
+            }
+            self.lock.unlock()
+        }
     }
 
     public func play() {
@@ -219,20 +323,32 @@ public final class VideoFrameProvider: @unchecked Sendable {
         lock.unlock()
 
         if let duration = durationSeconds, duration.isFinite, duration > 0.001 {
-            if loopEnabled {
-                var wrapped = clamped.truncatingRemainder(dividingBy: duration)
-                if wrapped < 0 {
-                    wrapped += duration
-                }
-                if wrapped >= duration {
-                    wrapped = 0
-                }
-                return wrapped
-            } else {
-                return min(clamped, duration)
-            }
+            return Self.computeNormalizedTarget(
+                rawSeconds: clamped,
+                duration: duration,
+                loopEnabled: loopEnabled
+            )
         }
         return clamped
+    }
+
+    private static func computeNormalizedTarget(
+        rawSeconds: Double,
+        duration: Double,
+        loopEnabled: Bool
+    ) -> Double {
+        if loopEnabled {
+            var wrapped = rawSeconds.truncatingRemainder(dividingBy: duration)
+            if wrapped < 0 {
+                wrapped += duration
+            }
+            if wrapped >= duration {
+                wrapped = 0
+            }
+            return wrapped
+        } else {
+            return min(rawSeconds, duration)
+        }
     }
 
     public func seek(
@@ -240,13 +356,25 @@ public final class VideoFrameProvider: @unchecked Sendable {
         toleranceSeconds: Double = 0.02,
         completion: (@Sendable (Bool) -> Void)? = nil
     ) {
-        let target = normalizedTargetSeconds(for: seconds)
+        let clampedRaw = seconds.isFinite ? max(0, seconds) : 0
+        let knownDuration = durationSeconds
+        let target = normalizedTargetSeconds(for: clampedRaw)
         let safeTolerance = toleranceSeconds.isFinite ? max(0, toleranceSeconds) : 0
 
         lock.lock()
         let p = player
+        let itemReady = p?.currentItem?.status == .readyToPlay
+        _lastRawSeekSeconds = clampedRaw
         _lastSeekTargetSeconds = target
         _needsSeekFrameRefresh = true
+        _isSeekInFlight = (p != nil)
+        _seekGeneration &+= 1
+        let generation = _seekGeneration
+        if p != nil && (!itemReady || knownDuration == nil) {
+            _pendingDeferredSeek = (rawSeconds: clampedRaw, toleranceSeconds: safeTolerance)
+        } else {
+            _pendingDeferredSeek = nil
+        }
         lock.unlock()
 
         guard let p else {
@@ -256,7 +384,15 @@ public final class VideoFrameProvider: @unchecked Sendable {
 
         let cmTime = CMTime(seconds: target, preferredTimescale: 600)
         let tolerance = CMTime(seconds: safeTolerance, preferredTimescale: 600)
-        p.seek(to: cmTime, toleranceBefore: tolerance, toleranceAfter: tolerance) { finished in
+        p.seek(to: cmTime, toleranceBefore: tolerance, toleranceAfter: tolerance) { [weak self, weak p] finished in
+            if let self, let activePlayer = p {
+                self.lock.lock()
+                if self.player === activePlayer && self._seekGeneration == generation {
+                    self._isSeekInFlight = false
+                    self._needsSeekFrameRefresh = true
+                }
+                self.lock.unlock()
+            }
             completion?(finished)
         }
     }
@@ -264,9 +400,11 @@ public final class VideoFrameProvider: @unchecked Sendable {
     public func stop() {
         lock.lock()
         let oldObserver = loopObserver
+        let oldStatusObservation = itemStatusObservation
         let oldPlayer = player
         let cache = textureCache
         loopObserver = nil
+        itemStatusObservation = nil
         player = nil
         videoOutput = nil
         currentCVTexture = nil
@@ -275,10 +413,15 @@ public final class VideoFrameProvider: @unchecked Sendable {
         _isPaused = false
         _loopEnabled = true
         _lastSeekTargetSeconds = nil
+        _lastRawSeekSeconds = nil
+        _pendingDeferredSeek = nil
         _cachedDurationSeconds = nil
         _needsSeekFrameRefresh = false
+        _isSeekInFlight = false
+        _seekGeneration &+= 1
         lock.unlock()
 
+        oldStatusObservation?.invalidate()
         if let oldObserver {
             NotificationCenter.default.removeObserver(oldObserver)
         }
@@ -368,10 +511,14 @@ public final class VideoFrameProvider: @unchecked Sendable {
 
         lock.lock()
         // Only store if this output is still the active one (not stopped/replaced mid-copy).
+        // Do not clear `_needsSeekFrameRefresh` while a seek is still in flight so the
+        // post-seek decoded frame is guaranteed to be copied on the next draw pass.
         if videoOutput === output {
             currentCVTexture = cvTexture
             currentTexture = mtlTexture
-            _needsSeekFrameRefresh = false
+            if !_isSeekInFlight {
+                _needsSeekFrameRefresh = false
+            }
         }
         let result = currentTexture
         lock.unlock()

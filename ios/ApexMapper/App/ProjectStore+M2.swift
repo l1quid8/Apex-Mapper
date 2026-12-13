@@ -39,12 +39,94 @@ extension ProjectStore {
     }
 
     func deleteActiveSlot() {
-        guard document.play.slots.count > 1 else { return }
+        guard let active = activeSlot else { return }
+        _ = removeSlot(id: active.slotID)
+    }
+
+    @discardableResult
+    func removeSlot(id: String) -> Bool {
+        var working = Self.synchronizedSnapshot(document)
+        guard ShowTimelineEngine.removeSlot(id: id, in: &working.play) != nil else {
+            return false
+        }
         pushUndoSnapshot()
-        let idx = activeSlotIndex
-        document.play.slots.remove(at: idx)
-        document.play.activeSlotIndex = min(idx, document.play.slots.count - 1)
+        document = working
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    @discardableResult
+    func duplicateActiveSlot() -> VisualSlot? {
+        guard let active = activeSlot else { return nil }
+        return duplicateSlot(id: active.slotID)
+    }
+
+    @discardableResult
+    func moveSlot(id: String, toIndex destinationIndex: Int) -> Bool {
+        guard document.play.slots.count > 1 else { return false }
+        let targetIndex = min(max(destinationIndex, 0), document.play.slots.count - 1)
+        var working = Self.synchronizedSnapshot(document)
+        guard ShowTimelineEngine.moveSlot(id: id, toIndex: targetIndex, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    @discardableResult
+    func moveSlot(from sourceIndex: Int, to destinationIndex: Int) -> Bool {
+        var working = Self.synchronizedSnapshot(document)
+        guard ShowTimelineEngine.moveSlot(from: sourceIndex, to: destinationIndex, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    @discardableResult
+    func moveSlots(fromOffsets: IndexSet, toOffset: Int) -> Bool {
+        var working = Self.synchronizedSnapshot(document)
+        guard ShowTimelineEngine.moveSlots(fromOffsets: fromOffsets, toOffset: toOffset, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    @discardableResult
+    func setSlotVisibility(id: String, isVisible: Bool) -> Bool {
+        var working = Self.synchronizedSnapshot(document)
+        guard ShowTimelineEngine.setSlotVisibility(id: id, isVisible: isVisible, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    @discardableResult
+    func toggleSlotVisibility(id: String) -> Bool {
+        var working = Self.synchronizedSnapshot(document)
+        guard ShowTimelineEngine.toggleSlotVisibility(id: id, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    @discardableResult
+    func toggleActiveSlotVisibility() -> Bool {
+        guard let active = activeSlot else { return false }
+        return toggleSlotVisibility(id: active.slotID)
     }
 
     // MARK: - Video Sources
@@ -112,10 +194,14 @@ extension ProjectStore {
     }
 
     func setFXIntensity(at fxIndex: Int, intensity: Double) {
-        guard !document.play.slots.isEmpty else { return }
+        guard !document.play.slots.isEmpty, intensity.isFinite else { return }
         let idx = activeSlotIndex
         guard document.play.slots[idx].fxStack.indices.contains(fxIndex) else { return }
         let clamped = min(max(intensity, 0.0), 1.0)
+        if let existing = document.play.slots[idx].fxStack[fxIndex].params["intensity"],
+           abs(existing - clamped) <= 1e-6 {
+            return
+        }
         document.play.slots[idx].fxStack[fxIndex].params["intensity"] = clamped
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: false)
     }
@@ -156,31 +242,124 @@ extension ProjectStore {
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
     }
 
+    /// Reorders an effect within the same side of the crop boundary (both pre-crop or both post-crop).
+    @discardableResult
+    func moveFX(from sourceIndex: Int, to destinationIndex: Int) -> Bool {
+        guard !document.play.slots.isEmpty else { return false }
+        let idx = activeSlotIndex
+        var updatedSlot = document.play.slots[idx]
+        guard ShowTimelineEngine.moveFXWithinSameSide(
+            in: &updatedSlot,
+            from: sourceIndex,
+            to: destinationIndex
+        ) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document.play.slots[idx] = updatedSlot
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    /// Reorders an effect using side-local indices (`0..<preCropFX.count` or `0..<postCropFX.count`).
+    @discardableResult
+    func moveFX(fromLocalIndex sourceLocal: Int, toLocalIndex destinationLocal: Int, preCrop: Bool) -> Bool {
+        guard !document.play.slots.isEmpty else { return false }
+        let idx = activeSlotIndex
+        var updatedSlot = document.play.slots[idx]
+        guard ShowTimelineEngine.moveFX(
+            in: &updatedSlot,
+            fromLocalIndex: sourceLocal,
+            toLocalIndex: destinationLocal,
+            preCrop: preCrop
+        ) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document.play.slots[idx] = updatedSlot
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    /// Reorders effects within either the pre-crop or post-crop list using SwiftUI `IndexSet` + `toOffset`.
+    @discardableResult
+    func moveFX(fromOffsets: IndexSet, toOffset: Int, preCrop: Bool) -> Bool {
+        guard !document.play.slots.isEmpty else { return false }
+        let idx = activeSlotIndex
+        var updatedSlot = document.play.slots[idx]
+        guard ShowTimelineEngine.moveFX(
+            in: &updatedSlot,
+            fromOffsets: fromOffsets,
+            toOffset: toOffset,
+            preCrop: preCrop
+        ) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document.play.slots[idx] = updatedSlot
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return true
+    }
+
     // MARK: - Preset (.mapping.json) Import / Export
 
-    func importMappingDocument(from url: URL) {
+    @discardableResult
+    func importMappingDocument(from url: URL) -> Result<MappingImportSuccess, MappingImportError> {
         let accessing = url.startAccessingSecurityScopedResource()
         defer {
             if accessing {
                 url.stopAccessingSecurityScopedResource()
             }
         }
+        let data: Data
         do {
-            let data = try Data(contentsOf: url)
-            let decoded = try PresetLoader.decodeForEditing(from: data)
+            data = try Data(contentsOf: url)
+        } catch {
+            let failure = MappingImportError.unreadableFile(error.localizedDescription)
+            setLastMappingImportResult(.failure(failure))
+            lastOperationError = failure.localizedDescription
+            statusMessage = "Preset import failed: \(failure.localizedDescription)"
+            return .failure(failure)
+        }
+        return importMappingDocument(from: data)
+    }
+
+    @discardableResult
+    func importMappingDocument(from data: Data) -> Result<MappingImportSuccess, MappingImportError> {
+        let result = PresetLoader.importDocument(from: data)
+        switch result {
+        case .success(let imported):
             pause()
             pushUndoSnapshot()
-            document = ShowTimelineEngine.migratingLegacyShowIfNeeded(in: decoded)
-            selectedWarpID = document.mapping.warpViews.first?.warpID
+            var nextDocument = imported.document
+            let preferredWarpID = nextDocument.mapping.warpViews.first(where: \.isSelected)?.warpID
+                ?? nextDocument.mapping.warpViews.first?.warpID
+            for idx in nextDocument.mapping.warpViews.indices {
+                nextDocument.mapping.warpViews[idx].isSelected = (nextDocument.mapping.warpViews[idx].warpID == preferredWarpID)
+            }
+            document = nextDocument
+            selectedWarpID = preferredWarpID
             selectedCornerIndex = nil
             activeSnapTarget = nil
             resetTransportToStart(exitTimelinePreview: true)
             lastOperationError = nil
-            statusMessage = "Imported \"\(document.name)\" (\(document.mapping.warpViews.count) quads, \(scenes.count) scenes)"
+            let updatedSuccess = MappingImportSuccess(
+                document: nextDocument,
+                migratedLegacyShow: imported.migratedLegacyShow,
+                warpCount: imported.warpCount,
+                sceneCount: imported.sceneCount,
+                clipCount: imported.clipCount
+            )
+            setLastMappingImportResult(.success(updatedSuccess))
+            statusMessage = "Imported \"\(document.name)\" (\(imported.warpCount) quads, \(imported.sceneCount) scenes)"
             commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
-        } catch {
+            return .success(updatedSuccess)
+
+        case .failure(let error):
+            setLastMappingImportResult(.failure(error))
             lastOperationError = error.localizedDescription
             statusMessage = "Preset import failed: \(error.localizedDescription)"
+            return .failure(error)
         }
     }
 

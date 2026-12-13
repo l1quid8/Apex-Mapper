@@ -111,6 +111,10 @@ extension ProjectStore {
 
     @discardableResult
     func recallScene(id: String) -> Bool {
+        if id == activeSceneID && !isTimelinePreviewActive && !isPlaying {
+            lastOperationError = nil
+            return true
+        }
         var working = Self.synchronizedSnapshot(document)
         do {
             try ShowTimelineEngine.recallScene(id: id, in: &working)
@@ -122,8 +126,10 @@ extension ProjectStore {
         if isPlaying {
             pause()
         }
-        pushUndoSnapshot()
-        document = working
+        if working != document {
+            pushUndoSnapshot()
+            document = working
+        }
         setIsTimelinePreviewActive(false)
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -138,6 +144,11 @@ extension ProjectStore {
         } catch {
             recordOperationError(error)
             return false
+        }
+
+        guard working != document else {
+            lastOperationError = nil
+            return true
         }
 
         pushUndoSnapshot()
@@ -189,15 +200,13 @@ extension ProjectStore {
     }
 
     func moveScenes(fromOffsets: IndexSet, toOffset: Int) {
-        guard !fromOffsets.isEmpty, scenes.count > 1 else { return }
         var working = Self.synchronizedSnapshot(document)
-        guard var show = working.play.show else { return }
-        var reordered = show.scenes
-        reordered.move(fromOffsets: fromOffsets, toOffset: toOffset)
-        guard reordered != show.scenes else { return }
+        guard var show = working.play.show,
+              ShowTimelineEngine.safeMove(in: &show.scenes, fromOffsets: fromOffsets, toOffset: toOffset) else {
+            return
+        }
 
         pushUndoSnapshot()
-        show.scenes = reordered
         working.play.show = show
         document = working
         lastOperationError = nil
@@ -235,6 +244,19 @@ extension ProjectStore {
 
     // MARK: - Timeline Clip Commands (by ID)
 
+    /// Pauses active timeline playback and opens a single-gesture undo group for continuous timeline edits.
+    func beginTimelineEdit() {
+        if isPlaying {
+            pause()
+        }
+        beginUndoGroup()
+    }
+
+    /// Closes the single-gesture undo group opened by `beginTimelineEdit()` and flushes recovery if edited.
+    func endTimelineEdit() {
+        endUndoGroup()
+    }
+
     @discardableResult
     func appendClip(
         sceneID: String,
@@ -261,7 +283,11 @@ extension ProjectStore {
         pushUndoSnapshot()
         document = working
         lastOperationError = nil
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        commitDocumentMutation(
+            syncShowFromActiveBank: false,
+            scheduleImmediateRecovery: true,
+            forceVideoSeek: isTimelinePreviewActive
+        )
         return clip
     }
 
@@ -271,6 +297,7 @@ extension ProjectStore {
             pause()
         }
         if let sourceIndex = clips.firstIndex(where: { $0.id == id }), sourceIndex == destinationIndex {
+            lastOperationError = nil
             return true
         }
         var working = Self.synchronizedSnapshot(document)
@@ -281,10 +308,19 @@ extension ProjectStore {
             return false
         }
 
+        guard working != document else {
+            lastOperationError = nil
+            return true
+        }
+
         pushUndoSnapshot()
         document = working
         lastOperationError = nil
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        commitDocumentMutation(
+            syncShowFromActiveBank: false,
+            scheduleImmediateRecovery: true,
+            forceVideoSeek: isTimelinePreviewActive
+        )
         return true
     }
 
@@ -311,12 +347,21 @@ extension ProjectStore {
             return false
         }
 
+        guard working != document else {
+            lastOperationError = nil
+            return true
+        }
+
         if recordUndo {
             pushUndoSnapshot()
         }
         document = working
         lastOperationError = nil
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo)
+        commitDocumentMutation(
+            syncShowFromActiveBank: false,
+            scheduleImmediateRecovery: recordUndo,
+            forceVideoSeek: isTimelinePreviewActive
+        )
         return true
     }
 
@@ -351,7 +396,11 @@ extension ProjectStore {
         pushUndoSnapshot()
         document = working
         lastOperationError = nil
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        commitDocumentMutation(
+            syncShowFromActiveBank: false,
+            scheduleImmediateRecovery: true,
+            forceVideoSeek: isTimelinePreviewActive
+        )
         return .success(pair)
     }
 
@@ -372,7 +421,11 @@ extension ProjectStore {
         pushUndoSnapshot()
         document = working
         lastOperationError = nil
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        commitDocumentMutation(
+            syncShowFromActiveBank: false,
+            scheduleImmediateRecovery: true,
+            forceVideoSeek: isTimelinePreviewActive
+        )
         return copy
     }
 
@@ -392,7 +445,11 @@ extension ProjectStore {
         pushUndoSnapshot()
         document = working
         lastOperationError = nil
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        commitDocumentMutation(
+            syncShowFromActiveBank: false,
+            scheduleImmediateRecovery: true,
+            forceVideoSeek: isTimelinePreviewActive
+        )
         return true
     }
 
@@ -417,7 +474,11 @@ extension ProjectStore {
         pushUndoSnapshot()
         document = working
         lastOperationError = nil
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        commitDocumentMutation(
+            syncShowFromActiveBank: false,
+            scheduleImmediateRecovery: true,
+            forceVideoSeek: isTimelinePreviewActive
+        )
         return (scene: result.scene, clip: result.clip)
     }
 
@@ -427,10 +488,11 @@ extension ProjectStore {
             recordOperationError(ShowOperationError.clipNotFound(id))
             return nil
         }
-        setEditingReturnTicks(playheadTicks)
+        let savedTicks = playheadTicks
         guard recallScene(id: clip.sceneID) else {
             return nil
         }
+        setEditingReturnTicks(savedTicks)
         return activeScene
     }
 
@@ -453,15 +515,16 @@ extension ProjectStore {
         let total = totalTimelineTicks
         guard total > 0 else { return }
 
-        if !isLooping && playheadTicks >= total {
+        if playheadTicks >= total {
             setPlayheadTicks(0)
         }
 
+        let startHostTime = CACurrentMediaTime()
         setIsTimelinePreviewActive(true)
         setIsPlaying(true)
-        lastClockHostTime = CACurrentMediaTime()
-        refreshPresentationAndMedia(forceVideoSeek: true)
-        startPlaybackTimer()
+        lastClockHostTime = startHostTime
+        refreshPresentationAndMedia(forceVideoSeek: true, anchorHostTime: startHostTime)
+        startPlaybackTimer(anchorHostTime: startHostTime)
     }
 
     func pause() {
@@ -536,23 +599,24 @@ extension ProjectStore {
             return
         }
 
+        let now = CACurrentMediaTime()
         let clamped = min(max(Int64(0), ticks), total)
         setPlayheadTicks(clamped)
         setIsTimelinePreviewActive(true)
         if isPlaying {
-            lastClockHostTime = CACurrentMediaTime()
+            lastClockHostTime = now
         }
-        refreshPresentationAndMedia(forceVideoSeek: true)
+        refreshPresentationAndMedia(forceVideoSeek: true, anchorHostTime: now)
     }
 
-    func stepClock(deltaTicks: Int64) {
+    func stepClock(deltaTicks: Int64, hostTime: CFTimeInterval = CACurrentMediaTime()) {
         guard deltaTicks > 0 else { return }
         let total = totalTimelineTicks
         guard !clips.isEmpty, total > 0 else {
             pause()
             setPlayheadTicks(0)
             setIsTimelinePreviewActive(false)
-            refreshPresentationAndMedia(forceVideoSeek: false)
+            refreshPresentationAndMedia(forceVideoSeek: false, anchorHostTime: hostTime)
             return
         }
 
@@ -584,10 +648,12 @@ extension ProjectStore {
                 videoPool?.setPlaying(false)
                 videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.0)
                 lastResolvedClipID = resolved.clip.id
+                lastResolvedMediaSourceTicks = resolved.mediaSourceTicks
                 renderClock.syncTimeline(
                     mediaSeconds: resolved.mediaSourceSeconds,
                     isPlaying: false,
-                    remainingClipSeconds: resolved.remainingClipSeconds
+                    remainingClipSeconds: resolved.remainingClipSeconds,
+                    hostTime: hostTime
                 )
             } else {
                 videoPool?.setPlaying(false)
@@ -610,17 +676,21 @@ extension ProjectStore {
                 videoPool?.sync(slots: nextPresentation.play.slots, autoplay: effectivePlaying)
                 videoPool?.setPlaying(effectivePlaying)
                 videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.0)
+                preloadUpcomingTimelineClip(after: resolved)
             } else if didWrap {
                 videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.0)
+                preloadUpcomingTimelineClip(after: resolved)
             } else {
                 videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.12)
             }
 
             lastResolvedClipID = resolved.clip.id
+            lastResolvedMediaSourceTicks = resolved.mediaSourceTicks
             renderClock.syncTimeline(
                 mediaSeconds: resolved.mediaSourceSeconds,
                 isPlaying: effectivePlaying,
-                remainingClipSeconds: resolved.remainingClipSeconds
+                remainingClipSeconds: resolved.remainingClipSeconds,
+                hostTime: hostTime
             )
         }
     }
@@ -635,31 +705,73 @@ extension ProjectStore {
 
     // MARK: - Scene/Slot-Safe Video Import & Active Slot Adjustments
 
-    func importVideo(from url: URL, targetSceneID: String, targetSlotID: String) {
+    func importVideo(
+        from url: URL,
+        targetSceneID: String,
+        targetSlotID: String,
+        completion: ((Result<VideoImportSuccess, VideoImportError>) -> Void)? = nil
+    ) {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            let result = await self.importVideoAsync(
+                from: url,
+                targetSceneID: targetSceneID,
+                targetSlotID: targetSlotID
+            )
+            completion?(result)
+        }
+    }
+
+    @discardableResult
+    func importVideoAsync(
+        from url: URL,
+        targetSceneID: String,
+        targetSlotID: String
+    ) async -> Result<VideoImportSuccess, VideoImportError> {
         let store = mediaStore
-        Task.detached(priority: .userInitiated) {
+        let copyResult: Result<VisualInput, Error> = await Task.detached(priority: .userInitiated) {
             do {
-                let imported = try store.importVideo(from: url)
-                await MainActor.run { [weak self] in
-                    guard let self else { return }
-                    let applied = self.setSlotInput(
-                        imported,
-                        sceneID: targetSceneID,
-                        slotID: targetSlotID
-                    )
-                    if applied {
-                        self.lastOperationError = nil
-                        self.statusMessage = "Loaded video \(imported.name)"
-                    } else {
-                        self.statusMessage = "Imported \(imported.name), but target slot was removed"
-                    }
-                }
+                return .success(try store.importVideo(from: url))
             } catch {
-                await MainActor.run { [weak self] in
-                    self?.lastOperationError = error.localizedDescription
-                    self?.statusMessage = "Import failed: \(error.localizedDescription)"
-                }
+                return .failure(error)
             }
+        }.value
+
+        switch copyResult {
+        case .success(let imported):
+            let applied = setSlotInput(
+                imported,
+                sceneID: targetSceneID,
+                slotID: targetSlotID
+            )
+            if applied {
+                let success = VideoImportSuccess(
+                    input: imported,
+                    sceneID: targetSceneID,
+                    slotID: targetSlotID
+                )
+                setLastVideoImportResult(.success(success))
+                lastOperationError = nil
+                statusMessage = "Loaded video \(imported.name)"
+                return .success(success)
+            } else {
+                let failure = VideoImportError.targetSlotMissing(
+                    sceneID: targetSceneID,
+                    slotID: targetSlotID,
+                    importedInput: imported
+                )
+                setLastVideoImportResult(.failure(failure))
+                lastOperationError = failure.localizedDescription
+                statusMessage = "Imported \(imported.name), but target slot was removed"
+                return .failure(failure)
+            }
+
+        case .failure(let error):
+            let failure = VideoImportError.copyFailed(error.localizedDescription)
+            setLastVideoImportResult(.failure(failure))
+            lastOperationError = failure.localizedDescription
+            statusMessage = failure.localizedDescription
+            return .failure(failure)
         }
     }
 
@@ -681,17 +793,16 @@ extension ProjectStore {
         return true
     }
 
-    func duplicateSlot(id: String) {
-        guard let idx = document.play.slots.firstIndex(where: { $0.slotID == id }) else { return }
+    @discardableResult
+    func duplicateSlot(id: String) -> VisualSlot? {
+        var working = Self.synchronizedSnapshot(document)
+        guard let copy = ShowTimelineEngine.duplicateSlot(id: id, in: &working.play) else {
+            return nil
+        }
         pushUndoSnapshot()
-        var copy = document.play.slots[idx]
-        copy.slotID = UUID().uuidString
-        copy.name = copy.name.isEmpty
-            ? "Slot \(document.play.slots.count + 1)"
-            : "\(copy.name) Copy"
-        document.play.slots.insert(copy, at: idx + 1)
-        document.play.activeSlotIndex = idx + 1
+        document = working
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        return copy
     }
 
     func resetActiveSlotAdjustments() {
@@ -745,7 +856,9 @@ extension ProjectStore {
         if clips.isEmpty {
             setPlayheadTicks(0)
             setIsTimelinePreviewActive(false)
+            setEditingReturnTicks(nil)
             lastResolvedClipID = nil
+            lastResolvedMediaSourceTicks = nil
             return
         }
         let total = totalTimelineTicks
@@ -754,20 +867,24 @@ extension ProjectStore {
         } else if playheadTicks < 0 {
             setPlayheadTicks(0)
         }
+        if let returnTicks = editingReturnTicks {
+            setEditingReturnTicks(min(max(Int64(0), returnTicks), total))
+        }
     }
 
     internal func resetTransportToStart(exitTimelinePreview: Bool) {
         setPlayheadTicks(0)
         setEditingReturnTicks(nil)
         lastResolvedClipID = nil
+        lastResolvedMediaSourceTicks = nil
         if exitTimelinePreview || clips.isEmpty {
             setIsTimelinePreviewActive(false)
         }
     }
 
-    private func startPlaybackTimer() {
+    private func startPlaybackTimer(anchorHostTime: CFTimeInterval = CACurrentMediaTime()) {
         stopPlaybackTimer()
-        lastClockHostTime = CACurrentMediaTime()
+        lastClockHostTime = anchorHostTime
         let timer = Timer(timeInterval: 1.0 / 60.0, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 self?.handlePlaybackTimerTick()
@@ -796,15 +913,16 @@ extension ProjectStore {
             let deltaTicks = Int64(floor(0.25 * Double(ShowTime.ticksPerSecond)))
             lastClockHostTime = now
             if deltaTicks > 0 {
-                stepClock(deltaTicks: deltaTicks)
+                stepClock(deltaTicks: deltaTicks, hostTime: now)
             }
             return
         }
         let deltaTicks = Int64(floor(rawDelta * Double(ShowTime.ticksPerSecond)))
         guard deltaTicks > 0 else { return }
         // Advance anchor by the exact consumed ticks so fractional sub-tick remainders accumulate with zero drift.
-        lastClockHostTime = previous + ShowTime.seconds(for: deltaTicks)
-        stepClock(deltaTicks: deltaTicks)
+        let nextAnchor = previous + ShowTime.seconds(for: deltaTicks)
+        lastClockHostTime = nextAnchor
+        stepClock(deltaTicks: deltaTicks, hostTime: nextAnchor)
     }
 
     private func recordOperationError(_ error: Error) {
