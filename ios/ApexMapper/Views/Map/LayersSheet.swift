@@ -2,7 +2,7 @@ import SwiftUI
 import ApexCore
 
 /// Layer list: select, show/hide and delete shapes. Listed top-most first (the canvas draws and
-/// hit-tests later shapes on top). Reordering is not offered: ProjectStore has no reorder action yet.
+/// hit-tests later shapes on top). Translate the reversed display order back to document indices.
 struct LayersSheet: View {
     @ObservedObject var store: ProjectStore
     @Environment(\.dismiss) private var dismiss
@@ -33,15 +33,22 @@ struct LayersSheet: View {
             .padding(.horizontal, ApexTheme.Space.l)
             .padding(.bottom, ApexTheme.Space.xs)
 
-            ScrollView {
-                LazyVStack(spacing: ApexTheme.Space.s) {
-                    ForEach(rows, id: \.warp.warpID) { row in
-                        layerRow(index: row.index, warp: row.warp)
-                    }
+            List {
+                ForEach(rows, id: \.warp.warpID) { row in
+                    layerRow(index: row.index, warp: row.warp)
+                        .listRowInsets(EdgeInsets(top: 3, leading: 8, bottom: 3, trailing: 8))
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                 }
-                .padding(.horizontal, ApexTheme.Space.l)
-                .padding(.bottom, ApexTheme.Space.l)
+                .onMove { indices, destination in
+                    let count = rows.count
+                    store.moveWarp(fromOffsets: IndexSet(indices.map { count - 1 - $0 }),
+                                   toOffset: count - destination)
+                }
             }
+            .listStyle(.plain)
+            .environment(\.editMode, .constant(.active))
+            .scrollContentBackground(.hidden)
         }
         .background(ApexTheme.Palette.base.ignoresSafeArea())
         .presentationDetents([.medium, .large])
@@ -53,11 +60,11 @@ struct LayersSheet: View {
         let isSelected = warp.warpID == store.selectedWarpID
         let color = ApexTheme.quadColor(index: index)
         let canDelete = store.document.mapping.warpViews.count > 1
-        return HStack(spacing: ApexTheme.Space.m) {
+        return HStack(spacing: 4) {
             Button {
                 store.selectWarp(warp.warpID)
             } label: {
-                HStack(spacing: ApexTheme.Space.m) {
+                HStack(spacing: 4) {
                     QuadThumbnail(
                         points: warp.points,
                         color: color,
@@ -87,7 +94,7 @@ struct LayersSheet: View {
                 systemImage: warp.isVisible ? "eye" : "eye.slash",
                 accessibilityLabel: warp.isVisible ? "Hide quad \(index + 1)" : "Show quad \(index + 1)"
             ) {
-                toggleVisibility(of: warp.warpID)
+                store.toggleWarpVisibility(id: warp.warpID)
             }
 
             ApexIconButton(
@@ -96,8 +103,7 @@ struct LayersSheet: View {
                 isEnabled: canDelete,
                 tint: ApexTheme.Palette.destructive
             ) {
-                store.selectWarp(warp.warpID)
-                store.deleteSelectedQuad()
+                store.deleteWarp(id: warp.warpID)
             }
         }
         .padding(ApexTheme.Space.s)
@@ -106,13 +112,5 @@ struct LayersSheet: View {
             RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous)
                 .stroke(isSelected ? Color.white : ApexTheme.Palette.hairline, lineWidth: isSelected ? 2 : 1)
         )
-    }
-
-    /// The store toggles the selected quad only, so target it and then restore the prior selection.
-    private func toggleVisibility(of warpID: String) {
-        let previous = store.selectedWarpID
-        store.selectWarp(warpID)
-        store.toggleVisibilityForSelectedQuad()
-        if previous != warpID { store.selectWarp(previous) }
     }
 }

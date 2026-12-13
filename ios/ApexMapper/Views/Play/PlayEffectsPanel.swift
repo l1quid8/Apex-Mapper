@@ -235,7 +235,7 @@ struct PlayEffectsPanel: View {
             }
 
             LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: ApexTheme.Space.s), count: 4),
+                columns: Array(repeating: GridItem(.flexible(), spacing: ApexTheme.Space.s), count: 3),
                 spacing: ApexTheme.Space.s
             ) {
                 ForEach(PostFXKind.allCases) { kind in
@@ -243,13 +243,18 @@ struct PlayEffectsPanel: View {
                         add(kind)
                     } label: {
                         VStack(spacing: 4) {
-                            Image(systemName: kind.symbolName)
-                                .font(.system(size: 18, weight: .semibold))
+                            ThumbnailView(subject: .render(.fxPreview(
+                                input: slot.input, cropRect: addBeforeCrop ? .unit : slot.cropRect,
+                                fx: FXItem.make(kind)
+                            )), renderSize: CGSize(width: 116, height: 66))
+                            .aspectRatio(16.0 / 9, contentMode: .fit)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
                             Text(kind.displayName)
                                 .font(.system(size: 11, weight: .semibold))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.8)
                         }
+                        .padding(.bottom, 6)
                         .foregroundStyle(ApexTheme.Palette.textPrimary)
                         .frame(maxWidth: .infinity, minHeight: 60)
                         .background(

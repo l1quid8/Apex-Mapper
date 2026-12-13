@@ -13,9 +13,9 @@ struct PlayWorkspaceView: View {
     }
 
     @ObservedObject var store: ProjectStore
-    var onOpenBrowser: () -> Void
+    var onOpenBrowser: (Bool) -> Void
 
-    @State private var panel: Panel = .adjust
+    @State private var panel: Panel = .shapes
     /// User-chosen preview height; `nil` uses the default proportion of the available height.
     @State private var previewHeight: CGFloat?
     @State private var gripBaseline: CGFloat?
@@ -24,41 +24,50 @@ struct PlayWorkspaceView: View {
 
     var body: some View {
         GeometryReader { geo in
-            let available = geo.size.height
-            let maxPreview = max(Self.minPreview, available * 0.6)
-            let height = min(max(previewHeight ?? available * 0.3, Self.minPreview), maxPreview)
-
-            VStack(spacing: 0) {
-                preview
-                    .frame(height: height)
-                    .padding(.horizontal, ApexTheme.Space.m)
-                    .padding(.top, ApexTheme.Space.s)
-
-                grip(currentHeight: height, maxHeight: maxPreview)
-
-                assignmentStrip
-                    .padding(.bottom, ApexTheme.Space.s)
-
-                panelTabs
-                    .padding(.horizontal, ApexTheme.Space.m)
-                    .padding(.bottom, ApexTheme.Space.s)
-
-                ScrollView(.vertical, showsIndicators: false) {
-                    panelContent
-                        .padding(.horizontal, ApexTheme.Space.m)
-                        .padding(.bottom, ApexTheme.Space.m)
+            if geo.size.width > geo.size.height {
+                HStack(spacing: 0) {
+                    preview.padding(8)
+                    inspector.frame(width: min(geo.size.width * 0.52, 360))
                 }
-                .frame(maxHeight: .infinity)
-
-                Rectangle()
-                    .fill(ApexTheme.Palette.hairline)
-                    .frame(height: 1)
-
-                PlaySlotRail(store: store)
+            } else {
+                let maximum = max(Self.minPreview, min(geo.size.height - 235, geo.size.height * 0.6))
+                let ideal = min((geo.size.width - 18) * 9/16, geo.size.height * 0.34)
+                let height = min(max(previewHeight ?? ideal, Self.minPreview), maximum)
+                VStack(spacing: 0) {
+                    preview
+                        .frame(height: height)
+                        .padding(.horizontal, 9)
+                        .padding(.top, 8)
+                        .background(ApexTheme.Palette.panel)
+                    grip(currentHeight: height, maxHeight: maximum)
+                        .background(ApexTheme.Palette.panel)
+                    inspector
+                }
             }
-            .frame(width: geo.size.width, height: geo.size.height)
         }
         .background(ApexTheme.Palette.base)
+    }
+
+    private var inspector: some View {
+        VStack(spacing: 0) {
+            assignmentStrip
+                .padding(.horizontal, 16)
+                .padding(.bottom, 12)
+                .background(ApexTheme.Palette.panel)
+
+            ScrollView(.vertical, showsIndicators: false) {
+                panelContent
+                    .id(store.activeSlot?.slotID)
+                    .padding(16)
+            }
+            .frame(maxHeight: .infinity)
+
+            VStack(spacing: 0) {
+                panelTabs
+                PlaySlotRail(store: store) { onOpenBrowser(true) }
+            }
+            .background(ApexTheme.Palette.chrome.ignoresSafeArea(edges: .bottom))
+        }
     }
 
     // MARK: - Preview
@@ -67,20 +76,21 @@ struct PlayWorkspaceView: View {
         ZStack {
             ApexTheme.Palette.stage
             ApexMetalView(
-                document: store.document,
+                document: store.presentationDocument,
                 selectedWarpID: nil,
-                mode: .editor,
+                mode: .externalOutput,
                 videoPool: store.videoPool,
-                showsTestPattern: store.showsTestPattern
+                showsTestPattern: store.showsTestPattern,
+                renderClock: store.renderClock,
+                syncVideoPool: false
             )
+            .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Live preview")
         }
-        .clipShape(RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous)
-                .stroke(ApexTheme.Palette.hairline, lineWidth: 1)
-        )
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Live preview")
+        .overlay(alignment: .topTrailing) {
+            StageHistory(store: store).padding(8)
+        }
     }
 
     private func grip(currentHeight: CGFloat, maxHeight: CGFloat) -> some View {
@@ -88,7 +98,7 @@ struct PlayWorkspaceView: View {
             .fill(ApexTheme.Palette.textTertiary)
             .frame(width: 40, height: 5)
             .frame(maxWidth: .infinity)
-            .frame(height: 28)
+            .frame(height: 26)
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 2)
@@ -117,50 +127,45 @@ struct PlayWorkspaceView: View {
 
     // MARK: - Assignment strip
 
-    private var assignedIDs: Set<String> {
-        Set(store.activeSlot?.selectedWarpIDs ?? [])
-    }
-
     private var assignmentStrip: some View {
-        let assigned = assignedIDs
         let warps = store.document.mapping.warpViews
-        return ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: ApexTheme.Space.s) {
-                ForEach(Array(warps.enumerated()), id: \.element.warpID) { idx, warp in
-                    let isOn = assigned.contains(warp.warpID)
-                    let color = ApexTheme.quadColor(index: idx)
-                    Button {
-                        store.toggleWarpAssignmentInActiveSlot(warp.warpID)
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: isOn ? "checkmark" : "square.dashed")
-                                .font(.system(size: 11, weight: .bold))
-                            Text("Shape \(idx + 1)")
-                                .font(ApexTheme.numberFont(13))
+        let selected = store.activeSlot?.assignedIDs(in: warps) ?? []
+        return HStack(spacing: 8) {
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 6) {
+                    ForEach(Array(warps.enumerated()), id: \.element.warpID) { index, warp in
+                        let isOn = selected.contains(warp.warpID)
+                        Button {
+                            store.setAssignedShapes(isOn ? selected.subtracting([warp.warpID]) : selected.union([warp.warpID]))
+                        } label: {
+                            ShapeGlyph(points: warp.points)
+                                .fill(.white.opacity(isOn ? 1 : 0.45))
+                                .frame(width: 28, height: 28)
+                                .frame(width: 40, height: 40)
+                                .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 6))
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 6).stroke(isOn ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
+                                }
+                                .frame(width: 44, height: 44)
+                                .opacity(warp.isVisible ? 1 : 0.5)
                         }
-                        .padding(.horizontal, ApexTheme.Space.m)
-                        .frame(minHeight: ApexTheme.minTarget)
-                        .foregroundStyle(isOn ? Color.black : color)
-                        .background(
-                            RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                                .fill(isOn ? color : ApexTheme.Palette.panel)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                                .stroke(color.opacity(isOn ? 0 : 0.7), lineWidth: 1.5)
-                        )
-                        .opacity(warp.isVisible ? 1 : 0.5)
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Shape \(index + 1)")
+                        .accessibilityValue(isOn ? "Assigned to active slot" : "Not assigned")
+                        .accessibilityAddTraits(isOn ? .isSelected : [])
                     }
-                    .buttonStyle(.plain)
-                    .disabled(store.activeSlot == nil)
-                    .accessibilityLabel("Shape \(idx + 1)")
-                    .accessibilityValue(isOn ? "Assigned to active slot" : "Not assigned")
-                    .accessibilityHint("Toggles whether the active slot plays on this shape")
-                    .accessibilityAddTraits(isOn ? .isSelected : [])
                 }
             }
-            .padding(.horizontal, ApexTheme.Space.m)
+            Button(selected.isEmpty ? "All" : "Clear") {
+                store.setAssignedShapes(selected.isEmpty ? Set(warps.map(\.warpID)) : [])
+            }
+            .font(.system(size: 14, weight: .medium))
+            .foregroundStyle(.white)
+            .frame(width: 62, height: 44)
+            .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 7))
         }
+        .frame(height: 44)
+        .disabled(store.activeSlot == nil)
     }
 
     // MARK: - Panel tabs
@@ -186,12 +191,8 @@ struct PlayWorkspaceView: View {
                                 )
                         }
                     }
-                    .frame(maxWidth: .infinity, minHeight: ApexTheme.minTarget - 4)
-                    .foregroundStyle(selected ? Color.black : ApexTheme.Palette.textSecondary)
-                    .background(
-                        RoundedRectangle(cornerRadius: ApexTheme.Radius.s - 2, style: .continuous)
-                            .fill(selected ? ApexTheme.Palette.activeTab : Color.clear)
-                    )
+                    .frame(maxWidth: .infinity, minHeight: ApexTheme.minTarget)
+                    .foregroundStyle(selected ? ApexTheme.Palette.activeTab : ApexTheme.Palette.textSecondary)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -199,11 +200,7 @@ struct PlayWorkspaceView: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
             }
         }
-        .padding(2)
-        .background(
-            ApexTheme.Palette.panel,
-            in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-        )
+        .padding(.horizontal, 12)
     }
 
     @ViewBuilder
@@ -211,9 +208,9 @@ struct PlayWorkspaceView: View {
         if let slot = store.activeSlot {
             switch panel {
             case .shapes:
-                PlayShapesPanel(store: store, slot: slot)
+                PlayShapesPanel(store: store, slot: slot) { onOpenBrowser(false) }
             case .adjust:
-                PlayAdjustPanel(store: store, slot: slot, onOpenBrowser: onOpenBrowser)
+                PlayAdjustPanel(store: store, slot: slot) { onOpenBrowser(false) }
             case .effects:
                 PlayEffectsPanel(store: store, slot: slot)
             }
@@ -223,7 +220,7 @@ struct PlayWorkspaceView: View {
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(ApexTheme.Palette.textSecondary)
                 Button {
-                    store.addSlot()
+                    onOpenBrowser(true)
                 } label: {
                     PlayChipLabel(title: "Add Slot", systemImage: "plus", tint: ApexTheme.Palette.action)
                 }
@@ -238,77 +235,68 @@ struct PlayWorkspaceView: View {
 
 // MARK: - Shapes panel
 
-/// Detailed per-shape assignment list for the active slot.
+/// The visual commands apply to the active slot, not the shared mapping.
 struct PlayShapesPanel: View {
     @ObservedObject var store: ProjectStore
     let slot: VisualSlot
+    let replace: () -> Void
 
     var body: some View {
-        let warps = store.document.mapping.warpViews
-        let assigned = Set(slot.selectedWarpIDs)
-        let count = warps.filter { assigned.contains($0.warpID) }.count
-
-        VStack(spacing: ApexTheme.Space.s) {
-            HStack {
-                PlaySectionLabel(text: "Plays on")
-                Text("\(count) of \(warps.count)")
-                    .font(ApexTheme.numberFont(12))
-                    .foregroundStyle(ApexTheme.Palette.textSecondary)
-            }
-
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 140), spacing: ApexTheme.Space.s)], spacing: ApexTheme.Space.s) {
-                ForEach(Array(warps.enumerated()), id: \.element.warpID) { idx, warp in
-                    let isOn = assigned.contains(warp.warpID)
-                    let color = ApexTheme.quadColor(index: idx)
-                    Button {
-                        store.toggleWarpAssignmentInActiveSlot(warp.warpID)
-                    } label: {
-                        HStack(spacing: ApexTheme.Space.s) {
-                            ShapeGlyph(points: warp.points)
-                                .stroke(color, lineWidth: 1.5)
-                                .background(ShapeGlyph(points: warp.points).fill(color.opacity(isOn ? 0.35 : 0)))
-                                .frame(width: 28, height: 28)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Shape \(idx + 1)")
-                                    .font(ApexTheme.numberFont(13))
-                                    .foregroundStyle(ApexTheme.Palette.textPrimary)
-                                Text(warp.isVisible ? (isOn ? "Assigned" : "Off") : "Hidden")
-                                    .font(.system(size: 11))
-                                    .foregroundStyle(ApexTheme.Palette.textSecondary)
-                            }
-                            Spacer(minLength: 0)
-                            Image(systemName: isOn ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(isOn ? ApexTheme.Palette.activeTab : ApexTheme.Palette.textTertiary)
-                        }
-                        .padding(.horizontal, ApexTheme.Space.m)
-                        .frame(minHeight: 52)
-                        .background(
-                            ApexTheme.Palette.panel,
-                            in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                        )
-                        .overlay(
-                            RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
-                                .stroke(isOn ? color.opacity(0.8) : ApexTheme.Palette.hairline, lineWidth: 1)
-                        )
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Shape \(idx + 1)")
-                    .accessibilityValue(isOn ? "Assigned to active slot" : "Not assigned")
-                    .accessibilityAddTraits(isOn ? .isSelected : [])
+        let index = store.activeSlotIndex
+        let count = store.document.play.slots.count
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                command("square.2.layers.3d.bottom.filled", "Send backward", enabled: index > 0) {
+                    store.shiftVisual(by: -1)
                 }
+                command("square.2.layers.3d.top.filled", "Bring forward", enabled: index + 1 < count) {
+                    store.shiftVisual(by: 1)
+                }
+                Spacer(minLength: 0)
+                command(slot.opacity == 0 ? "eye" : "eye.slash", slot.opacity == 0 ? "Show visual" : "Hide visual") {
+                    store.toggleVisualOpacity()
+                }
+                command("plus.square.on.square", "Duplicate visual") { store.duplicateSlot(id: slot.slotID) }
+                command("trash", "Delete visual", enabled: count > 1, destructive: true) { store.deleteActiveSlot() }
             }
-
-            Text("Tap shapes to choose where this slot plays. Geometry is edited in Map.")
-                .font(.system(size: 12))
-                .foregroundStyle(ApexTheme.Palette.textTertiary)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(spacing: 8) {
+                row("Replace Visual", "arrow.left.arrow.right", action: replace)
+                command("arrow.left", "Previous visual") { store.cycleShader(by: -1) }
+                command("arrow.right", "Next visual") { store.cycleShader(by: 1) }
+            }
+            row("Reset Visual", "arrow.counterclockwise", action: store.resetActiveSlotAdjustments)
         }
+    }
+
+    private func command(_ icon: String, _ name: String, enabled: Bool = true, destructive: Bool = false,
+                         action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 18))
+                .foregroundStyle(destructive ? ApexTheme.Palette.destructive : Color.white)
+                .opacity(enabled ? 1 : 0.28)
+                .frame(width: 48, height: 48)
+                .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8))
+        }
+        .buttonStyle(ApexPressStyle())
+        .accessibilityLabel(name)
+        .disabled(!enabled)
+    }
+
+    private func row(_ label: String, _ icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(label, systemImage: icon)
+                .font(.system(size: 14, weight: .medium))
+                .frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)
+                .padding(.horizontal, 16)
+                .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8))
+        }
+        .buttonStyle(ApexPressStyle())
     }
 }
 
 /// Normalised quad outline scaled into its own frame.
-private struct ShapeGlyph: Shape {
+struct ShapeGlyph: Shape {
     let points: [NormalizedPoint]
 
     func path(in rect: CGRect) -> Path {
@@ -337,78 +325,53 @@ private struct ShapeGlyph: Shape {
 struct PlaySlotRail: View {
     @ObservedObject var store: ProjectStore
 
+    let add: () -> Void
+
     var body: some View {
         let slots = store.document.play.slots
-        let active = store.activeSlotIndex
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: ApexTheme.Space.s) {
-                    ForEach(Array(slots.enumerated()), id: \.element.slotID) { idx, slot in
-                        tile(slot: slot, index: idx, isActive: idx == active, canDelete: slots.count > 1)
-                            .id(slot.slotID)
+        HStack(spacing: 8) {
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 10) {
+                        ForEach(Array(slots.enumerated()), id: \.element.slotID) { idx, slot in
+                            tile(slot: slot, index: idx, isActive: idx == store.activeSlotIndex, canDelete: slots.count > 1)
+                                .id(slot.slotID)
+                        }
                     }
-
-                    Button {
-                        store.addSlot()
-                    } label: {
-                        Image(systemName: "plus")
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundStyle(Color.white)
-                            .frame(width: 56, height: 56)
-                            .background(
-                                ApexTheme.Palette.action,
-                                in: RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous)
-                            )
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Add Visual Slot")
+                    .padding(.horizontal, 2)
                 }
-                .padding(.horizontal, ApexTheme.Space.m)
-                .padding(.vertical, ApexTheme.Space.s)
-            }
-            .onChange(of: store.document.play.slots.count) {
-                if let id = store.activeSlot?.slotID {
-                    withAnimation { proxy.scrollTo(id, anchor: .center) }
+                .onChange(of: store.activeSlot?.slotID, initial: true) { _, id in
+                    if let id { proxy.scrollTo(id, anchor: .center) }
                 }
             }
+            Button(action: add) {
+                Image(systemName: "plus")
+                    .font(.system(size: 18))
+                    .foregroundStyle(Color.white)
+                    .frame(width: 68, height: 40)
+                    .background(ApexTheme.Palette.action, in: RoundedRectangle(cornerRadius: 7))
+                    .frame(height: 44)
+            }
+            .accessibilityLabel("Add Visual Slot")
         }
-        .background(ApexTheme.Palette.panel)
+        .frame(height: 44)
+        .padding(.horizontal, 12)
+        .padding(.bottom, 10)
     }
 
     private func tile(slot: VisualSlot, index: Int, isActive: Bool, canDelete: Bool) -> some View {
         Button {
             store.selectSlot(at: index)
         } label: {
-            VStack(spacing: 4) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous)
-                        .fill(PlayStyle.sourceGradient(for: slot.input))
-                    Image(systemName: PlayStyle.sourceSymbol(for: slot.input))
-                        .font(.system(size: 18, weight: .semibold))
-                        .foregroundStyle(Color.white.opacity(0.9))
-                    if !slot.fxStack.isEmpty {
-                        Image(systemName: "wand.and.stars")
-                            .font(.system(size: 9, weight: .bold))
-                            .foregroundStyle(Color.white)
-                            .padding(3)
-                            .background(Color.black.opacity(0.5), in: Circle())
-                            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                            .padding(4)
-                    }
+            ThumbnailView(subject: .render(.slot(slot)), renderSize: CGSize(width: 96, height: 54))
+                .frame(width: 68, height: 38)
+                .clipShape(RoundedRectangle(cornerRadius: 7))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 7).stroke(isActive ? Color.white : Color.clear, lineWidth: 2)
+                    if slot.opacity == 0 { Image(systemName: "eye.slash").foregroundStyle(.white) }
                 }
-                .frame(width: 56, height: 56)
-                .overlay(
-                    RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous)
-                        .stroke(isActive ? ApexTheme.Palette.activeTab : ApexTheme.Palette.hairline,
-                                lineWidth: isActive ? 2.5 : 1)
-                )
-                Text(slot.name.isEmpty ? "Slot \(index + 1)" : slot.name)
-                    .font(ApexTheme.numberFont(10))
-                    .foregroundStyle(isActive ? ApexTheme.Palette.textPrimary : ApexTheme.Palette.textSecondary)
-                    .lineLimit(1)
-                    .frame(width: 60)
-            }
-            .contentShape(Rectangle())
+                .frame(height: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .contextMenu {

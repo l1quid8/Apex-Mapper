@@ -3,7 +3,7 @@ import SwiftUI
 // Shell-only chrome: output pill, on-air banner and status banner.
 // Owned by the shell lane; mode workspaces never render these themselves.
 
-/// "No output" / "● LIVE W×H" pill. Tapping opens projector settings.
+/// Compact output indicator. The live banner carries the full resolution.
 struct OutputPill: View {
     @ObservedObject var store: ProjectStore
     let action: () -> Void
@@ -11,32 +11,14 @@ struct OutputPill: View {
     var body: some View {
         let live = store.isExternalDisplayConnected
         Button(action: action) {
-            HStack(spacing: 6) {
-                Circle()
-                    .fill(live ? ApexTheme.Palette.live : ApexTheme.Palette.textTertiary)
-                    .frame(width: 7, height: 7)
-                if live {
-                    Text(store.externalDisplayResolutionLabel.map { "LIVE \($0)" } ?? "LIVE")
-                        .font(.system(size: 12, weight: .bold).monospacedDigit())
-                        .foregroundStyle(ApexTheme.Palette.live)
-                        .lineLimit(1)
-                } else {
-                    Text("No output")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(ApexTheme.Palette.textSecondary)
-                        .lineLimit(1)
-                }
-            }
-            .padding(.horizontal, ApexTheme.Space.m)
-            .frame(height: 32)
-            .background(
-                live ? ApexTheme.Palette.live.opacity(0.16) : ApexTheme.Palette.raised,
-                in: Capsule()
-            )
-            .overlay(
-                Capsule().stroke(live ? ApexTheme.Palette.live.opacity(0.4) : ApexTheme.Palette.hairline, lineWidth: 1)
-            )
-            .frame(minHeight: ApexTheme.minTarget)
+            Circle()
+                .fill(live ? ApexTheme.Palette.live : Color.white)
+                .frame(width: 13, height: 13)
+                .padding(6)
+                .background(.white.opacity(0.12), in: Circle())
+                .frame(width: 36, height: 36)
+                .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
+                .frame(width: 44, height: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(ApexPressStyle())
@@ -127,5 +109,31 @@ struct StatusBanner: View {
             RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
                 .stroke(ApexTheme.Palette.hairline, lineWidth: 1)
         )
+    }
+}
+
+/// Keep the same undo/redo targets on both surfaces, outside the projected frame.
+struct StageHistory: View {
+    @ObservedObject var store: ProjectStore
+
+    var body: some View {
+        HStack(spacing: 0) {
+            Button(action: store.undo) {
+                Image(systemName: "arrow.counterclockwise")
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .disabled(!store.canUndo)
+            .accessibilityLabel("Undo")
+            Button(action: store.redo) {
+                Image(systemName: "arrow.clockwise")
+                    .frame(width: 44, height: 44).contentShape(Rectangle())
+            }
+            .disabled(!store.canRedo)
+            .accessibilityLabel("Redo")
+        }
+        .font(.system(size: 16))
+        .buttonStyle(.plain)
+        .background(ApexTheme.Palette.raised.opacity(0.92), in: Capsule())
+        .shadow(color: .black.opacity(0.45), radius: 3, y: 2)
     }
 }

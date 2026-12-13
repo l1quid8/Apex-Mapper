@@ -7,11 +7,13 @@ struct ExternalProjectionView: View {
 
     var body: some View {
         ApexMetalView(
-            document: store.document,
+            document: store.presentationDocument,
             selectedWarpID: nil,
             mode: .externalOutput,
             videoPool: store.videoPool,
-            showsTestPattern: store.showsTestPattern
+            showsTestPattern: store.showsTestPattern,
+            renderClock: store.renderClock,
+            syncVideoPool: false
         )
         .ignoresSafeArea()
         .background(Color.black)

@@ -25,13 +25,12 @@ struct PrecisionPad: View {
     private static let cornerSpoken = ["top left", "top right", "bottom right", "bottom left"]
 
     var body: some View {
-        HStack(alignment: .center, spacing: ApexTheme.Space.m) {
+        VStack(spacing: 8) {
             VStack(alignment: .leading, spacing: ApexTheme.Space.s) {
                 ApexSectionLabel("Precision")
                 targetPicker
                 readout
             }
-            Spacer(minLength: 0)
             dPad
         }
         .padding(ApexTheme.Space.m)
@@ -57,7 +56,7 @@ struct PrecisionPad: View {
             Text(title)
                 .font(.system(size: 12, weight: .bold, design: .monospaced))
                 .foregroundStyle(isOn ? Color.black : ApexTheme.Palette.textPrimary)
-                .frame(width: 40, height: ApexTheme.minTarget)
+                .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
                 .background(
                     isOn ? ApexTheme.Palette.activeTab : ApexTheme.Palette.raised,
                     in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)

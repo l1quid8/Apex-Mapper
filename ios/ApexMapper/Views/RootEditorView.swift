@@ -12,18 +12,25 @@ struct RootEditorView: View {
     @State private var showProjectorSettings = false
     @State private var showGallery = false
     @State private var showBrowser = false
+    @State private var addingVisual = false
 
     private var isPlay: Bool { store.editorMode == .play }
 
     var body: some View {
         VStack(spacing: 0) {
-            if isPlay { playHeader } else { mapTopBar }
+            Group {
+                if isPlay { playHeader } else { mapTopBar }
+            }
+            .background(ApexTheme.Palette.raised.ignoresSafeArea(edges: .top))
 
             banners
 
             Group {
                 if isPlay {
-                    PlayWorkspaceView(store: store, onOpenBrowser: { showBrowser = true })
+                    PlayWorkspaceView(store: store) { adding in
+                        addingVisual = adding
+                        showBrowser = true
+                    }
                 } else {
                     MapWorkspaceView(store: store)
                 }
@@ -40,7 +47,7 @@ struct RootEditorView: View {
             GalleryView(store: store)
         }
         .fullScreenCover(isPresented: $showBrowser) {
-            VisualBrowserView(store: store)
+            VisualBrowserView(store: store, adding: addingVisual)
         }
     }
 
@@ -51,13 +58,23 @@ struct RootEditorView: View {
             projectButton
             Spacer(minLength: ApexTheme.Space.xs)
             OutputPill(store: store) { showProjectorSettings = true }
-            ApexButton("Play", systemImage: "play.fill", style: .inverse) {
+            Button {
                 store.editorMode = .play
+            } label: {
+                HStack(spacing: 9) {
+                    Text("Play")
+                    Image(systemName: "chevron.right")
+                }
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.black)
+                .frame(width: 74, height: 36)
+                .background(.white, in: RoundedRectangle(cornerRadius: 10))
+                .frame(height: 44)
             }
             .accessibilityLabel("Enter Play mode")
         }
-        .padding(.horizontal, ApexTheme.Space.l)
-        .padding(.vertical, ApexTheme.Space.xs)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 2)
     }
 
     private var playHeader: some View {
@@ -81,8 +98,8 @@ struct RootEditorView: View {
                 store.undo()
             }
         }
-        .padding(.horizontal, ApexTheme.Space.l)
-        .padding(.vertical, ApexTheme.Space.xs)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 2)
     }
 
     /// Project name button. Opens the gallery (presets, import and export .mapping.json).
@@ -91,9 +108,10 @@ struct RootEditorView: View {
             showGallery = true
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: "square.grid.2x2.fill")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(ApexTheme.Palette.action)
+                Image(systemName: "square.grid.2x2")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundStyle(.white)
+                    .padding(.trailing, 8)
                 Text(store.document.name)
                     .font(.system(size: 15, weight: .semibold))
                     .foregroundStyle(ApexTheme.Palette.textPrimary)
@@ -103,7 +121,7 @@ struct RootEditorView: View {
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(ApexTheme.Palette.textSecondary)
             }
-            .padding(.horizontal, ApexTheme.Space.m)
+            .padding(.horizontal, 3)
             .frame(minHeight: ApexTheme.minTarget)
             .contentShape(Rectangle())
         }

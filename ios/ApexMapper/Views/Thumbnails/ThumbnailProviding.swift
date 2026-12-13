@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import ApexRender
 import ApexCore
 import ApexMedia
 
@@ -12,6 +13,7 @@ enum ThumbnailSubject: Hashable, Sendable {
     case video(URL)
     /// A full mapping document composited through its quads, letterboxed to its projector aspect.
     case document(MappingDocument)
+    case render(ThumbnailRequest)
 }
 
 /// Produces still thumbnails for the browser and gallery.
@@ -26,11 +28,11 @@ protocol ThumbnailProviding: Sendable {
 }
 
 private struct ThumbnailProviderKey: EnvironmentKey {
-    static let defaultValue: any ThumbnailProviding = ThumbnailRenderer.shared
+    static let defaultValue: any ThumbnailProviding = StudioThumbnails()
 }
 
 extension EnvironmentValues {
-    /// Thumbnail source used by `ThumbnailView`. Defaults to the views-side `ThumbnailRenderer`.
+    /// Thumbnail source used by `ThumbnailView`. Defaults to the shared Metal renderer for stills.
     var thumbnailProvider: any ThumbnailProviding {
         get { self[ThumbnailProviderKey.self] }
         set { self[ThumbnailProviderKey.self] = newValue }
