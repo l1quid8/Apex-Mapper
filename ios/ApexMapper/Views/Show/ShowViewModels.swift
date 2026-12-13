@@ -41,7 +41,6 @@ struct TransportState: Equatable {
     var playheadTicks: Int64 = 0
     var isPlaying = false
     var isLooping = false
-    var totalTicks: Int64 { 0 }
 }
 
 /// Every Scenes/Timeline command, by ID. The shell binds these to the store; previews use fixtures.
