@@ -67,7 +67,19 @@ final class ProjectStore: ObservableObject {
     @Published private(set) var isLooping: Bool = false
     @Published private(set) var isTimelinePreviewActive: Bool = false
     @Published private(set) var missingMediaInputs: [VisualInput] = []
+    @Published var missingMediaBannerDismissed: Bool = false
     @Published private(set) var editingReturnTicks: Int64?
+    @Published var preferences: StudioPreferences = ProjectStore.loadSavedPreferences() {
+        didSet { ProjectStore.savePreferences(preferences) }
+    }
+    @Published var customAdjustPresets: [SlotAdjustPreset] = []
+    #if canImport(UIKit)
+    @Published var mappingBackgroundImage: UIImage?
+    #endif
+    #if canImport(AVFoundation)
+    internal var timelineAudioPlayer: AVAudioPlayer?
+    internal var loadedAudioFileName: String?
+    #endif
 
     let mediaStore: MediaAssetStore
     let videoPool: SlotVideoPlaybackPool?
@@ -423,6 +435,9 @@ final class ProjectStore: ObservableObject {
                 lastVideoInputs = inputs
                 let missing = mediaStore.missingVideoInputs(in: allSlots)
                 videosChanged = videosChanged || missing != missingMediaInputs
+                if missing != missingMediaInputs {
+                    missingMediaBannerDismissed = false
+                }
                 missingMediaInputs = missing
             }
         }
@@ -746,7 +761,34 @@ final class ProjectStore: ObservableObject {
             }
         }
         lifecycleObservers.append(foregroundObserver)
+
+        let activeObserver = center.addObserver(
+            forName: UIApplication.didBecomeActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.handleForegroundResume()
+            }
+        }
+        lifecycleObservers.append(activeObserver)
         #endif
+    }
+
+    private static let preferencesKey = "com.apexmapper.studioPreferences.v1"
+
+    private static func loadSavedPreferences() -> StudioPreferences {
+        guard let data = UserDefaults.standard.data(forKey: preferencesKey),
+              let decoded = try? JSONDecoder().decode(StudioPreferences.self, from: data) else {
+            return StudioPreferences()
+        }
+        return decoded
+    }
+
+    private static func savePreferences(_ prefs: StudioPreferences) {
+        if let data = try? JSONEncoder().encode(prefs) {
+            UserDefaults.standard.set(data, forKey: preferencesKey)
+        }
     }
 
     /// Resumes live-mode video slots when returning to the foreground without restarting a paused timeline.

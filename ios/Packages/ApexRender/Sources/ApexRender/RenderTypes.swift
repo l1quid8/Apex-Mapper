@@ -9,6 +9,8 @@ public enum RenderSurfaceMode: Equatable, Hashable, Sendable {
     case editor
     /// Clean external display / projector output (pure black outside mapped quads, zero UI chrome).
     case externalOutput
+    /// Live full-bleed preview of a single slot's unwarped source (with pre-crop FX) for Play Source/Split and Fit views.
+    case sourcePreview
 }
 
 /// Frame-level projector configuration controlling viewport letterboxing and calibration output.
@@ -38,7 +40,7 @@ public struct TestPatternUniforms: Equatable, Sendable {
 }
 
 /// GPU uniform buffer for the homography quad warp fragment shader.
-/// Byte layout matches `WarpUniforms` in `ApexShaders.metal` (96 bytes).
+/// Byte layout matches `WarpUniforms` in `ApexShaders.metal` (112 bytes).
 public struct WarpUniforms: Equatable, Sendable {
     public var homographyInverse: simd_float3x3
     public var cropRect: SIMD4<Float>
@@ -46,6 +48,8 @@ public struct WarpUniforms: Equatable, Sendable {
     public var opacity: Float
     public var borderGlow: Float
     public var tintColor: SIMD4<Float>
+    /// x = cornerRadius (0...0.5), y = shapeMode (0=quad, 1=circle, 2=sphere), z = 0, w = 0
+    public var shapeParams: SIMD4<Float>
 
     public init(
         homographyInverse: simd_float3x3,
@@ -53,7 +57,8 @@ public struct WarpUniforms: Equatable, Sendable {
         renderSize: SIMD2<Float> = SIMD2(1080, 1920),
         opacity: Float = 1.0,
         borderGlow: Float = 0.0,
-        tintColor: SIMD4<Float> = SIMD4(1, 1, 1, 0)
+        tintColor: SIMD4<Float> = SIMD4(1, 1, 1, 0),
+        shapeParams: SIMD4<Float> = .zero
     ) {
         self.homographyInverse = homographyInverse
         self.cropRect = cropRect
@@ -61,6 +66,7 @@ public struct WarpUniforms: Equatable, Sendable {
         self.opacity = opacity
         self.borderGlow = borderGlow
         self.tintColor = tintColor
+        self.shapeParams = shapeParams
     }
 }
 
@@ -153,11 +159,21 @@ public struct RenderQuadCommand: Equatable, Sendable {
     public let warpID: String
     public let homographyInverse: simd_float3x3
     public let isSelected: Bool
+    public let cornerRadius: Float
+    public let shapeMode: Float
 
-    public init(warpID: String, homographyInverse: simd_float3x3, isSelected: Bool) {
+    public init(
+        warpID: String,
+        homographyInverse: simd_float3x3,
+        isSelected: Bool,
+        cornerRadius: Float = 0,
+        shapeMode: Float = 0
+    ) {
         self.warpID = warpID
         self.homographyInverse = homographyInverse
         self.isSelected = isSelected
+        self.cornerRadius = cornerRadius
+        self.shapeMode = shapeMode
     }
 }
 
@@ -174,6 +190,8 @@ public struct RenderSlotBatch: Equatable, Sendable {
     public let quads: [RenderQuadCommand]
     public let maskQuads: [RenderQuadCommand]
     public let maskInverse: Bool
+    public let adjustParams: SlotAdjustParams
+    public let solidColor: SIMD4<Float>?
 
     /// Primary or fallback procedural starter shader for this slot.
     public var shader: StarterShaderID {
@@ -191,7 +209,9 @@ public struct RenderSlotBatch: Equatable, Sendable {
         borderGlow: Float,
         quads: [RenderQuadCommand],
         maskQuads: [RenderQuadCommand],
-        maskInverse: Bool
+        maskInverse: Bool,
+        adjustParams: SlotAdjustParams = .default,
+        solidColor: SIMD4<Float>? = nil
     ) {
         self.slotID = slotID
         self.source = source
@@ -204,6 +224,8 @@ public struct RenderSlotBatch: Equatable, Sendable {
         self.quads = quads
         self.maskQuads = maskQuads
         self.maskInverse = maskInverse
+        self.adjustParams = adjustParams
+        self.solidColor = solidColor
     }
 
     public init(
@@ -274,15 +296,32 @@ public enum RenderSceneBuilder {
             let targetIDs = document.mapping.warpViews.map(\.warpID).filter(assigned.contains)
 
             var quads: [RenderQuadCommand] = []
+            if slot.fillViewEnabled {
+                quads.append(RenderQuadCommand(
+                    warpID: "__background_fill__",
+                    homographyInverse: matrix_identity_float3x3,
+                    isSelected: false,
+                    cornerRadius: 0,
+                    shapeMode: 0
+                ))
+            }
             for warpID in targetIDs {
                 guard let warp = warpsByID[warpID], warp.isVisible,
                       let h = homographiesByID[warpID] else {
                     continue
                 }
+                let shapeMode: Float
+                if warp.kind == .sphere {
+                    shapeMode = warp.isSphere ? 2.0 : 1.0
+                } else {
+                    shapeMode = 0.0
+                }
                 quads.append(RenderQuadCommand(
                     warpID: warpID,
                     homographyInverse: h.quadToUnit,
-                    isSelected: warpID == selectedWarpID
+                    isSelected: warpID == selectedWarpID,
+                    cornerRadius: Float(min(max(warp.cornerRadius, 0), 0.5)),
+                    shapeMode: shapeMode
                 ))
             }
             guard !quads.isEmpty else { continue }
@@ -293,10 +332,13 @@ public enum RenderSceneBuilder {
                       let h = homographiesByID[maskID] else {
                     continue
                 }
+                let shapeMode: Float = warp.kind == .sphere ? (warp.isSphere ? 2.0 : 1.0) : 0.0
                 maskQuads.append(RenderQuadCommand(
                     warpID: maskID,
                     homographyInverse: h.quadToUnit,
-                    isSelected: false
+                    isSelected: false,
+                    cornerRadius: Float(min(max(warp.cornerRadius, 0), 0.5)),
+                    shapeMode: shapeMode
                 ))
             }
 
@@ -310,6 +352,9 @@ public enum RenderSceneBuilder {
 
             let preFX = compileFX(slot.preCropFX)
             let postFX = compileFX(slot.postCropFX)
+            let adjust = slot.adjustParams
+            let solidRGBA = slot.parsedSolidColorHex.flatMap(Self.parseHexRGBA)
+            let effectiveGlow = Float(max(adjust.glow, slot.borderGlowEnabled ? 0.6 : 0.0))
 
             batches.append(RenderSlotBatch(
                 slotID: slot.slotID,
@@ -319,14 +364,61 @@ public enum RenderSceneBuilder {
                 preCropFX: preFX,
                 postCropFX: postFX,
                 opacity: clampedOpacity,
-                borderGlow: slot.borderGlowEnabled ? 1.0 : 0.0,
+                borderGlow: effectiveGlow,
                 quads: quads,
                 maskQuads: maskQuads,
-                maskInverse: slot.maskInverse
+                maskInverse: slot.maskInverse,
+                adjustParams: adjust,
+                solidColor: solidRGBA
             ))
         }
 
         return batches
+    }
+
+    /// Compiles a single-slot full-bleed batch for live Source / Fit preview views.
+    public static func buildSourcePreviewBatch(slot: VisualSlot) -> RenderSlotBatch {
+        let resolvedSource: RenderVisualSource
+        switch VisualCatalog.resolve(slot.input) {
+        case .starterShader(let shader):
+            resolvedSource = .procedural(shader)
+        case .videoAsset(let name, let ext):
+            resolvedSource = .video(name: name, ext: ext, fallback: .calibrationGrid)
+        case .imageAsset, .unresolved:
+            resolvedSource = .procedural(.calibrationGrid)
+        }
+        let adjust = slot.adjustParams
+        let solidRGBA = slot.parsedSolidColorHex.flatMap(Self.parseHexRGBA)
+        return RenderSlotBatch(
+            slotID: slot.slotID,
+            source: resolvedSource,
+            cropRect: SIMD4<Float>(0, 0, 1, 1),
+            isUnitCrop: true,
+            preCropFX: compileFX(slot.preCropFX),
+            postCropFX: [],
+            opacity: Float(min(max(slot.opacity, 0.0), 1.0)),
+            borderGlow: 0,
+            quads: [
+                RenderQuadCommand(
+                    warpID: "__source_preview__",
+                    homographyInverse: matrix_identity_float3x3,
+                    isSelected: false
+                )
+            ],
+            maskQuads: [],
+            maskInverse: false,
+            adjustParams: adjust,
+            solidColor: solidRGBA
+        )
+    }
+
+    private static func parseHexRGBA(_ hex: String) -> SIMD4<Float>? {
+        let cleaned = hex.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: "#", with: "")
+        guard cleaned.count == 6, let val = UInt32(cleaned, radix: 16) else { return nil }
+        let r = Float((val >> 16) & 0xFF) / 255.0
+        let g = Float((val >> 8) & 0xFF) / 255.0
+        let b = Float(val & 0xFF) / 255.0
+        return SIMD4<Float>(r, g, b, 1.0)
     }
 
     private static func compileFX(_ slice: ArraySlice<FXItem>) -> [RenderFXStage] {

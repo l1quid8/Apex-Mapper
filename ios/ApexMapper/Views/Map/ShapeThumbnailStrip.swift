@@ -53,9 +53,10 @@ struct QuadThumbnail: View {
     }
 }
 
-/// Anchored horizontal strip of every shape plus the violet add button.
+/// Anchored horizontal strip of every shape plus the violet `+` button (opens Add Shape sheet).
 struct ShapeThumbnailStrip: View {
     @ObservedObject var store: ProjectStore
+    var onTapAdd: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: ApexTheme.Space.s) {
@@ -82,12 +83,16 @@ struct ShapeThumbnailStrip: View {
 
             ApexIconButton(
                 systemImage: "plus",
-                accessibilityLabel: "Add quad",
+                accessibilityLabel: "Add shape",
                 tint: .white,
                 fill: ApexTheme.Palette.action,
                 size: 46
             ) {
-                store.addQuad()
+                if let onTapAdd {
+                    onTapAdd()
+                } else {
+                    store.addQuad()
+                }
             }
         }
         .padding(.horizontal, ApexTheme.Space.m)
@@ -96,27 +101,69 @@ struct ShapeThumbnailStrip: View {
 
     private func tile(warp: WarpView, index: Int) -> some View {
         let isSelected = warp.warpID == store.selectedWarpID
+        let useMiniMap = store.preferences.miniMapThumbnails
         return Button {
             store.selectWarp(isSelected ? nil : warp.warpID)
         } label: {
-            ShapeGlyph(points: warp.points)
-                .fill(.white.opacity(warp.isVisible ? (isSelected ? 1 : 0.6) : 0.15))
-                .frame(width: 36, height: 36)
-                .frame(width: 48, height: 48)
-                .background(
-                    isSelected ? ApexTheme.Palette.action.opacity(0.28) : Color.white.opacity(0.06),
-                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
-                )
-                .overlay {
-                    if !warp.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
-                    RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(isSelected ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
+            ZStack {
+                if useMiniMap {
+                    miniMapGlyph(for: warp, isSelected: isSelected)
+                        .frame(width: 38, height: 38)
+                } else {
+                    ShapeGlyph(points: warp.points, isCircle: warp.kind == .sphere)
+                        .fill(.white.opacity(warp.isVisible ? (isSelected ? 1 : 0.65) : 0.15))
+                        .frame(width: 34, height: 34)
                 }
+            }
+            .frame(width: 48, height: 48)
+            .background(
+                isSelected ? ApexTheme.Palette.action.opacity(0.32) : Color.white.opacity(0.08),
+                in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+            )
+            .overlay {
+                if !warp.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
+                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                    .stroke(isSelected ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(ApexPressStyle())
         .accessibilityLabel("Quad \(index + 1)")
         .accessibilityValue(warp.isVisible ? "Visible" : "Hidden")
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    /// Lazy Lighting-style mini-map thumbnail showing all project shapes faintly with this shape highlighted solid white.
+    private func miniMapGlyph(for warp: WarpView, isSelected: Bool) -> some View {
+        let allWarps = store.document.mapping.warpViews
+        return Canvas { ctx, size in
+            for w in allWarps {
+                let path = normalizedPath(for: w, in: size)
+                if w.warpID == warp.warpID {
+                    ctx.fill(path, with: .color(.white.opacity(w.isVisible ? (isSelected ? 0.95 : 0.72) : 0.18)))
+                    ctx.stroke(path, with: .color(.white.opacity(0.95)), lineWidth: 1.0)
+                } else {
+                    ctx.stroke(path, with: .color(.white.opacity(0.24)), lineWidth: 0.75)
+                }
+            }
+        }
+    }
+
+    private func normalizedPath(for warp: WarpView, in size: CGSize) -> Path {
+        guard warp.points.count >= 3 else { return Path() }
+        if warp.kind == .sphere, let bb = warp.boundingBox {
+            let rect = CGRect(
+                x: bb.x * size.width, y: bb.y * size.height,
+                width: bb.w * size.width, height: bb.h * size.height
+            )
+            return Path(ellipseIn: rect)
+        }
+        var path = Path()
+        for (i, p) in warp.points.enumerated() {
+            let pt = CGPoint(x: CGFloat(p.x) * size.width, y: CGFloat(p.y) * size.height)
+            if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
+        }
+        path.closeSubpath()
+        return path
     }
 }

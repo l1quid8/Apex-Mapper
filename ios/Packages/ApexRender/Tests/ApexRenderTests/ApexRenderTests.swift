@@ -6,7 +6,7 @@ import ApexMedia
 
 final class ApexRenderTests: XCTestCase {
     func testUniformMemoryLayoutsMatchMetalSpec() {
-        XCTAssertEqual(MemoryLayout<WarpUniforms>.stride, 96)
+        XCTAssertEqual(MemoryLayout<WarpUniforms>.stride, 112)
         XCTAssertEqual(MemoryLayout<ProceduralUniforms>.stride, 48)
         XCTAssertEqual(MemoryLayout<CropUniforms>.stride, 16)
         XCTAssertEqual(MemoryLayout<FXUniforms>.stride, 32)

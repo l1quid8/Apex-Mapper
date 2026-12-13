@@ -1,9 +1,10 @@
 import SwiftUI
 import ApexCore
 
-/// Map-mode body below the shell top bar: near-black workspace with the fitted canvas (editor-local
-/// pinch zoom / pan), history, snapping and zoom in the top right, a contextual tool row while a quad is
-/// selected, and the anchored shape strip. Portrait stacks; landscape moves the controls to a side column.
+/// Map-mode body matching Lazy Lighting v4.3:
+/// Near-black workspace with fitted checkerboard/grid mapping canvas, Undo/Redo + Zoom pills,
+/// Lazy Lighting contextual shape options (`Duplicate`, `Delete`, `|`, `Hide`, `Rounded` / `Sphere`,
+/// `Flip`, `Precision`, `Layers`, `Snap`), and anchored shape deck with Add Shape sheet.
 struct MapWorkspaceView: View {
     @ObservedObject var store: ProjectStore
 
@@ -11,6 +12,7 @@ struct MapWorkspaceView: View {
     @State private var showsPrecision = false
     @State private var precisionTarget: PrecisionTarget = .corner(0)
     @State private var showsLayers = false
+    @State private var showsAddShape = false
 
     private static let quickZoom: CGFloat = 2
 
@@ -24,12 +26,12 @@ struct MapWorkspaceView: View {
                         ScrollView {
                             controls(isLandscape: true)
                         }
-                            .frame(width: ApexTheme.inspectorWidth)
-                            .frame(maxHeight: .infinity, alignment: .bottom)
-                            .background(ApexTheme.Palette.panel)
-                            .overlay(alignment: .leading) {
-                                Rectangle().fill(ApexTheme.Palette.hairline).frame(width: 1)
-                            }
+                        .frame(width: ApexTheme.inspectorWidth)
+                        .frame(maxHeight: .infinity, alignment: .bottom)
+                        .background(ApexTheme.Palette.panel)
+                        .overlay(alignment: .leading) {
+                            Rectangle().fill(ApexTheme.Palette.hairline).frame(width: 1)
+                        }
                     }
                 } else {
                     VStack(spacing: 0) {
@@ -53,11 +55,15 @@ struct MapWorkspaceView: View {
         .sheet(isPresented: $showsLayers) {
             LayersSheet(store: store)
         }
+        .sheet(isPresented: $showsAddShape) {
+            AddShapeSheet(store: store)
+                .presentationDetents([.medium, .large])
+        }
         .onChange(of: store.selectedWarpID) { _, id in
             if id == nil { showsPrecision = false }
         }
-        .animation(.easeInOut(duration: 0.18), value: store.selectedWarpID == nil)
-        .animation(.easeInOut(duration: 0.18), value: showsPrecision)
+        .animation(store.preferences.disableAppAnimations ? nil : .easeInOut(duration: 0.18), value: store.selectedWarpID == nil)
+        .animation(store.preferences.disableAppAnimations ? nil : .easeInOut(duration: 0.18), value: showsPrecision)
     }
 
     // MARK: - Workspace
@@ -71,7 +77,7 @@ struct MapWorkspaceView: View {
                 viewport: $viewport,
                 highlightedCorner: showsPrecision ? precisionTarget.cornerIndex : nil
             )
-            .padding(.top, verticalSizeClass == .compact ? 0 : (showsPrecision ? 36 : (store.selectedWarp != nil ? 56 : 0)))
+            .padding(.top, verticalSizeClass == .compact ? 0 : (showsPrecision ? 36 : (store.selectedWarp != nil ? 44 : 0)))
             .clipped()
 
             HStack(spacing: ApexTheme.Space.s) {
@@ -97,7 +103,7 @@ struct MapWorkspaceView: View {
                 }
             }
         } label: {
-            Image(systemName: isZoomed ? "arrow.down.right.and.arrow.up.left" : "plus.magnifyingglass")
+            Image(systemName: isZoomed ? "minus.magnifyingglass" : "plus.magnifyingglass")
                 .font(.system(size: 16))
                 .foregroundStyle(Color.white)
                 .frame(width: 44, height: 44)
@@ -107,7 +113,6 @@ struct MapWorkspaceView: View {
         .buttonStyle(ApexPressStyle())
         .accessibilityLabel("Stage zoom")
         .accessibilityValue("\(Int((zoom * 100).rounded())) percent")
-        .accessibilityHint(isZoomed ? "Resets the stage view" : "Zooms the stage to 200 percent. Pinch to zoom, drag empty space to pan")
     }
 
     // MARK: - Controls
@@ -127,7 +132,9 @@ struct MapWorkspaceView: View {
                     .transition(.opacity)
                 Rectangle().fill(ApexTheme.Palette.hairline).frame(height: 1)
             }
-            ShapeThumbnailStrip(store: store)
+            ShapeThumbnailStrip(store: store) {
+                showsAddShape = true
+            }
         }
     }
 
@@ -137,9 +144,12 @@ struct MapWorkspaceView: View {
             of: selected.points,
             canvasRect: store.document.mapping.canvasRect
         ) != nil
+        let isCircle = selected.kind == .sphere
+        let isRounded = selected.cornerRadius > 0.01
+
         return ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: ApexTheme.Space.s) {
-                toolButton("Duplicate", systemImage: "plus.square.on.square", isEnabled: canDuplicate) {
+                toolButton("Duplicate", systemImage: "square.on.square", isEnabled: canDuplicate) {
                     store.duplicateSelectedQuad()
                 }
                 toolButton("Delete", systemImage: "trash", isEnabled: warps.count > 1, isDestructive: true) {
@@ -155,6 +165,18 @@ struct MapWorkspaceView: View {
                 ) {
                     store.toggleVisibilityForSelectedQuad()
                 }
+                if isCircle {
+                    toolButton("Sphere", systemImage: "rotate.3d", isActive: selected.isSphere) {
+                        store.toggleSelectedWarpSphere()
+                    }
+                } else {
+                    toolButton("Rounded", systemImage: "square.dashed", isActive: isRounded) {
+                        store.toggleSelectedWarpRounded()
+                    }
+                }
+                toolButton("Flip", systemImage: "arrow.left.arrow.right") {
+                    store.flipSelectedWarpHorizontal()
+                }
                 toolButton("Precision", systemImage: "scope", isActive: showsPrecision) {
                     showsPrecision.toggle()
                 }
@@ -163,9 +185,6 @@ struct MapWorkspaceView: View {
                 }
                 toolButton("Snap", systemImage: "dot.squareshape.split.2x2", isActive: store.isSnappingEnabled) {
                     store.isSnappingEnabled.toggle()
-                }
-                toolButton("Deselect", systemImage: "xmark") {
-                    store.selectWarp(nil)
                 }
             }
             .padding(.horizontal, ApexTheme.Space.m)
@@ -185,7 +204,7 @@ struct MapWorkspaceView: View {
             ? .white
             : (isDestructive ? ApexTheme.Palette.destructive : ApexTheme.Palette.textPrimary)
         return Button(action: action) {
-            VStack(spacing: 10) {
+            VStack(spacing: 8) {
                 Image(systemName: systemImage)
                     .font(.system(size: 19, weight: .regular))
                 Text(title)

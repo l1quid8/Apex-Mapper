@@ -95,6 +95,16 @@ struct MappingCanvasView: View {
                 .frame(width: fitted.width, height: fitted.height)
                 .overlay {
                     if viewport != nil {
+                        #if canImport(UIKit)
+                        if let bgImage = store.mappingBackgroundImage {
+                            Image(uiImage: bgImage)
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: fitted.width, height: fitted.height)
+                                .clipped()
+                                .opacity(0.45)
+                        }
+                        #endif
                         if !store.showsTestPattern {
                             Canvas { context, size in
                                 let pitch = max(size.width / 16, 4)
@@ -107,11 +117,15 @@ struct MappingCanvasView: View {
                                     lines.move(to: CGPoint(x: 0, y: y))
                                     lines.addLine(to: CGPoint(x: size.width, y: y))
                                 }
-                                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white.opacity(0.07)))
-                                context.stroke(lines, with: .color(.white.opacity(0.09)), lineWidth: 0.6)
+                                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white.opacity(0.06)))
+                                context.stroke(lines, with: .color(.white.opacity(0.10)), lineWidth: 0.6)
                             }
                         }
-                        Rectangle().stroke(Color.white.opacity(0.14), lineWidth: 1 / max(vp.zoom, 1))
+                        Rectangle()
+                            .stroke(
+                                store.preferences.showBorder ? Color.white : Color.white.opacity(0.16),
+                                lineWidth: (store.preferences.showBorder ? 2.0 : 1.0) / max(vp.zoom, 1)
+                            )
                     }
                 }
                 .scaleEffect(vp.zoom)
@@ -216,9 +230,17 @@ struct MappingCanvasView: View {
         map: StageMapping
     ) -> some View {
         let pts = warp.points.map { map.screen($0) }
+        let style = store.preferences.deviceMappingStyle
+        let primaryColor = Color(studioHex: style.primaryColorHex)
+        let secondaryColor = Color(studioHex: style.secondaryColorHex)
+        let borderColor = Color(studioHex: style.borderColorHex)
 
-        return ZStack(alignment: .topLeading) {
-            Path { path in
+        let shapePath = Path { path in
+            if warp.kind == .sphere, let bb = warp.boundingBox {
+                let tl = map.screen(NormalizedPoint(x: bb.minX, y: bb.minY))
+                let br = map.screen(NormalizedPoint(x: bb.maxX, y: bb.maxY))
+                path.addEllipse(in: CGRect(x: min(tl.x, br.x), y: min(tl.y, br.y), width: abs(br.x - tl.x), height: abs(br.y - tl.y)))
+            } else {
                 guard let first = pts.first else { return }
                 path.move(to: first)
                 for pt in pts.dropFirst() {
@@ -226,14 +248,76 @@ struct MappingCanvasView: View {
                 }
                 path.closeSubpath()
             }
-            .stroke(
-                Color.white.opacity(isSelected ? 1 : 0.18),
-                style: StrokeStyle(
-                    lineWidth: isSelected ? 1.6 : 0.75,
-                    dash: warp.isVisible ? [] : [5, 5]
+        }
+
+        let quadFramePath = Path { path in
+            guard let first = pts.first else { return }
+            path.move(to: first)
+            for pt in pts.dropFirst() { path.addLine(to: pt) }
+            path.closeSubpath()
+        }
+
+        return ZStack(alignment: .topLeading) {
+            // Lazy Lighting indigo checkerboard / grid / solid fill inside each mapped surface
+            if warp.isVisible {
+                Canvas { ctx, _ in
+                    ctx.clip(to: shapePath)
+                    let bounds = shapePath.boundingRect
+                    guard bounds.width > 1, bounds.height > 1 else { return }
+                    let n = max(2, style.checkerboardSections)
+                    switch style.pattern {
+                    case .fill:
+                        ctx.fill(Path(bounds), with: .color(primaryColor.opacity(style.opacity * 0.85)))
+                    case .grid:
+                        ctx.fill(Path(bounds), with: .color(primaryColor.opacity(style.opacity * 0.65)))
+                        let dx = bounds.width / CGFloat(n)
+                        let dy = bounds.height / CGFloat(n)
+                        var grid = Path()
+                        for i in 1..<n {
+                            let gx = bounds.minX + CGFloat(i) * dx
+                            let gy = bounds.minY + CGFloat(i) * dy
+                            grid.move(to: CGPoint(x: gx, y: bounds.minY))
+                            grid.addLine(to: CGPoint(x: gx, y: bounds.maxY))
+                            grid.move(to: CGPoint(x: bounds.minX, y: gy))
+                            grid.addLine(to: CGPoint(x: bounds.maxX, y: gy))
+                        }
+                        ctx.stroke(grid, with: .color(secondaryColor.opacity(style.opacity)), lineWidth: 0.9)
+                    case .checkerboard:
+                        let cellW = bounds.width / CGFloat(n)
+                        let cellH = bounds.height / CGFloat(n)
+                        for r in 0..<n {
+                            for c in 0..<n {
+                                let cell = CGRect(
+                                    x: bounds.minX + CGFloat(c) * cellW,
+                                    y: bounds.minY + CGFloat(r) * cellH,
+                                    width: cellW + 0.5,
+                                    height: cellH + 0.5
+                                )
+                                let fillColor = (r + c).isMultiple(of: 2) ? primaryColor : secondaryColor
+                                ctx.fill(Path(cell), with: .color(fillColor.opacity(style.opacity * 0.88)))
+                            }
+                        }
+                    }
+                }
+                .allowsHitTesting(false)
+            }
+
+            shapePath
+                .stroke(
+                    borderColor.opacity(isSelected ? 1.0 : 0.45),
+                    style: StrokeStyle(
+                        lineWidth: isSelected ? 1.8 : 1.0,
+                        dash: warp.isVisible ? [] : [5, 5]
+                    )
                 )
-            )
-            .allowsHitTesting(false)
+                .allowsHitTesting(false)
+
+            // For circles, also show the 4-corner bounding frame when selected (matches Lazy Lighting)
+            if isSelected && warp.kind == .sphere {
+                quadFramePath
+                    .stroke(borderColor.opacity(0.9), lineWidth: 1.4)
+                    .allowsHitTesting(false)
+            }
 
             // The drag target stays transparent so it never obscures the projected image.
             if let center = warp.centroid, warp.isVisible {
@@ -276,14 +360,25 @@ struct MappingCanvasView: View {
     ) -> some View {
         let pos = map.screen(point)
         let isHighlighted = highlightedCorner == cornerIndex
+        let style = store.preferences.deviceMappingStyle
+        let pinDiameter = CGFloat(style.pinSize)
+        let borderColor = Color(studioHex: style.borderColorHex)
+        let isSnappedToPeer = store.document.mapping.warpViews.contains { other in
+            other.warpID != warpID && other.points.contains { $0.distance(to: point) < 0.008 }
+        }
         return ZStack {
             Circle()
-                .stroke(isHighlighted ? ApexTheme.Palette.activeTab : Color.white, lineWidth: 1.8)
-                .background(Circle().fill(.black.opacity(0.09)))
-                .frame(width: 34, height: 34)
+                .stroke(isHighlighted ? ApexTheme.Palette.activeTab : borderColor, lineWidth: 2.0)
+                .background(Circle().fill(.black.opacity(0.08)))
+                .frame(width: pinDiameter, height: pinDiameter)
                 .shadow(color: .black.opacity(0.7), radius: 2)
+            if isSnappedToPeer {
+                Circle()
+                    .fill(ApexTheme.Palette.action)
+                    .frame(width: min(pinDiameter * 0.45, 16), height: min(pinDiameter * 0.45, 16))
+            }
         }
-        .frame(width: 44, height: 44)
+        .frame(width: max(44, pinDiameter + 8), height: max(44, pinDiameter + 8))
         .contentShape(Circle())
         .position(pos)
         .accessibilityLabel("Quad corner \(cornerLabels[cornerIndex])")

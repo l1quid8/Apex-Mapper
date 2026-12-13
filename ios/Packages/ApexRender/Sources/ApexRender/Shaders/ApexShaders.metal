@@ -13,6 +13,7 @@ struct WarpUniforms {
     float opacity;
     float borderGlow;
     float4 tintColor;
+    float4 shapeParams; // x=cornerRadius, y=shapeMode(0=quad,1=circle,2=sphere)
 };
 
 struct ProceduralUniforms {
@@ -279,20 +280,40 @@ fragment float4 apex_procedural_fragment(
     FullscreenVertexOut in [[stage_in]],
     constant ProceduralUniforms& u [[buffer(0)]]
 ) {
+    if (u.shaderIndex == 999) {
+        return float4(saturate(u.paramB.rgb), 1.0);
+    }
+
     float t = u.time * u.paramA.x;
     float scale = u.paramA.y;
     float warpAmt = u.paramA.z;
     float intensity = u.paramA.w;
+    float hueShift = u.paramB.x;
+    float satMult = u.paramB.y > 0.0001 ? u.paramB.y : 1.0;
+    float densityScale = u.paramB.z > 0.0001 ? u.paramB.z : 1.0;
+    float brightnessMult = u.paramB.w > 0.0001 ? u.paramB.w : 1.0;
 
+    float2 scaledUV = (in.uv - 0.5) * densityScale + 0.5;
     float3 rgb;
     if (u.shaderIndex >= 3) {
-        rgb = studioPattern(in.uv, t, u.shaderIndex);
+        rgb = studioPattern(scaledUV, t, u.shaderIndex);
     } else if (u.shaderIndex == 1) {
-        rgb = evalFlowGradient(in.uv, t, scale, warpAmt, intensity);
+        rgb = evalFlowGradient(scaledUV, t, scale, warpAmt, intensity);
     } else if (u.shaderIndex == 2) {
-        rgb = evalCalibrationGrid(in.uv, t, scale, warpAmt, intensity);
+        rgb = evalCalibrationGrid(scaledUV, t, scale, warpAmt, intensity);
     } else {
-        rgb = evalDiscoPrism(in.uv, t, scale, warpAmt, intensity);
+        rgb = evalDiscoPrism(scaledUV, t, scale, warpAmt, intensity);
+    }
+
+    if (abs(hueShift) > 0.001) {
+        rgb = rotateHue(rgb, hueShift * 6.2831853);
+    }
+    if (abs(satMult - 1.0) > 0.001) {
+        float luma = dot(rgb, float3(0.2126, 0.7152, 0.0722));
+        rgb = saturate(mix(float3(luma), rgb, satMult));
+    }
+    if (abs(brightnessMult - 1.0) > 0.001) {
+        rgb = saturate(rgb * brightnessMult);
     }
     return float4(rgb, 1.0);
 }
@@ -455,11 +476,36 @@ fragment float4 apex_quad_warp_fragment(
         discard_fragment();
     }
 
+    float shapeAlpha = 1.0;
+    float2 sampleUV = quadUV;
+    if (u.shapeParams.y >= 0.5) {
+        // Circle (1) or Sphere-warped circle (2)
+        float2 c = (quadUV - 0.5) * 2.0;
+        float dist = length(c);
+        if (dist > 1.0) {
+            discard_fragment();
+        }
+        shapeAlpha = 1.0 - smoothstep(0.98, 1.0, dist);
+        if (u.shapeParams.y >= 1.5) {
+            float z = sqrt(max(1.0 - dist * dist, 0.001));
+            float2 sphered = c / (0.55 + 0.45 * z);
+            sampleUV = clamp(sphered * 0.5 + 0.5, 0.0, 1.0);
+        }
+    } else if (u.shapeParams.x > 0.002) {
+        float r = clamp(u.shapeParams.x, 0.0, 0.5);
+        float2 q = abs(quadUV - 0.5) - (0.5 - r);
+        float sdf = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+        if (sdf > 0.005) {
+            discard_fragment();
+        }
+        shapeAlpha = 1.0 - smoothstep(-0.004, 0.005, sdf);
+    }
+
     constexpr sampler linearSampler(mag_filter::linear, min_filter::linear, address::clamp_to_edge);
-    float2 croppedUV = u.cropRect.xy + quadUV * u.cropRect.zw;
+    float2 croppedUV = u.cropRect.xy + sampleUV * u.cropRect.zw;
     float4 color = sourceTex.sample(linearSampler, croppedUV);
 
-    // Optional soft interior border glow matching borderGlowEnabled
+    // Optional soft interior border glow matching borderGlowEnabled / Glow slider
     if (u.borderGlow > 0.01) {
         float edge = min(min(quadUV.x, 1.0 - quadUV.x), min(quadUV.y, 1.0 - quadUV.y));
         float glow = exp(-edge * 34.0) * u.borderGlow;
@@ -471,7 +517,7 @@ fragment float4 apex_quad_warp_fragment(
         color.rgb = mix(color.rgb, u.tintColor.rgb, u.tintColor.a);
     }
 
-    float alpha = saturate(color.a * u.opacity);
+    float alpha = saturate(color.a * u.opacity * shapeAlpha);
     return float4(color.rgb, alpha);
 }
 
@@ -486,6 +532,13 @@ fragment void apex_quad_mask_fragment(
     float2 quadUV = projected.xy / projected.z;
     if (quadUV.x < 0.0 || quadUV.x > 1.0 || quadUV.y < 0.0 || quadUV.y > 1.0) {
         discard_fragment();
+    }
+    if (u.shapeParams.y >= 0.5) {
+        if (length((quadUV - 0.5) * 2.0) > 1.0) { discard_fragment(); }
+    } else if (u.shapeParams.x > 0.002) {
+        float r = clamp(u.shapeParams.x, 0.0, 0.5);
+        float2 q = abs(quadUV - 0.5) - (0.5 - r);
+        if (length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r > 0.0) { discard_fragment(); }
     }
 }
 

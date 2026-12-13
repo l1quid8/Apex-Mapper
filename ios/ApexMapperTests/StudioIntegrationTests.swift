@@ -139,20 +139,75 @@ final class StudioIntegrationTests: XCTestCase {
         let store = freshStore()
         store.loadDemoVideoForActiveSlot()
         XCTAssertEqual(store.activeSlot?.input.kind, .video)
-        store.handlePlaybackInterruption()
+        let pool = try XCTUnwrap(store.videoPool)
+        // Explicitly pause the live-mode pool (as happens on interruption/call/Siri), then verify resume restores playback.
+        pool.setPlaying(false)
+        XCTAssertFalse(pool.isPlaying)
         store.handleForegroundResume()
-        if let pool = store.videoPool {
-            XCTAssertTrue(pool.isPlaying)
-        }
+        XCTAssertTrue(pool.isPlaying)
+
         _ = store.appendClip(sceneID: store.activeSceneID)
         store.enterTimelinePreview()
         store.pause()
         store.handlePlaybackInterruption()
         store.handleForegroundResume()
         XCTAssertFalse(store.isPlaying)
-        if let pool = store.videoPool {
-            XCTAssertFalse(pool.isPlaying)
-        }
+        XCTAssertFalse(pool.isPlaying)
+    }
+
+    func testStudioParityAdjustFitShapesAndTimelineAutomation() async throws {
+        let store = freshStore()
+
+        // 1. Adjust parameters, presets & Fit mode
+        store.applyAdjustPreset(SlotAdjustPreset.builtInPresets[1])
+        XCTAssertEqual(store.activeSlot?.adjustParams.density, 0.72)
+        store.setActiveSlotFitMode(.uniform)
+        XCTAssertEqual(store.activeSlot?.adjustParams.fitMode, .uniform)
+        let saved = try XCTUnwrap(store.saveCurrentAsAdjustPreset())
+        XCTAssertEqual(store.customAdjustPresets.last?.id, saved.id)
+
+        // 2. FX card toggle & primary param
+        store.setFXKindEnabled(.tile, enabled: true, preCrop: true)
+        XCTAssertEqual(store.activeSlot?.preCropFX.count, 1)
+        store.setFXParam1(at: 0, value: 4.0, recordUndo: true)
+        XCTAssertEqual(store.activeSlot?.fxStack[0].resolvedParam1, 4.0)
+        store.setFXKindEnabled(.tile, enabled: false, preCrop: true)
+        XCTAssertEqual(store.activeSlot?.preCropFX.count, 0)
+
+        // 3. Add Shape templates (Cube adds 3 faces, Circle sets .sphere + toggleSphere + Flip + Rounded)
+        let initialCount = store.document.mapping.warpViews.count
+        store.addStudioShape(.cube)
+        XCTAssertEqual(store.document.mapping.warpViews.count, initialCount + 3)
+        store.addStudioShape(.circle)
+        XCTAssertEqual(store.selectedWarp?.kind, .sphere)
+        store.toggleSelectedWarpSphere()
+        XCTAssertEqual(store.selectedWarp?.isSphere, true)
+        let beforeFlip = try XCTUnwrap(store.selectedWarp?.points)
+        store.flipSelectedWarpHorizontal()
+        XCTAssertEqual(store.selectedWarp?.points[0], beforeFlip[1])
+
+        // 4. Timeline parameter automation curve live evaluation during playback & scrubbing
+        let slotID = try XCTUnwrap(store.activeSlot?.slotID)
+        let clip = try XCTUnwrap(store.appendClip(sceneID: store.activeSceneID, durationTicks: 1800))
+        store.addClipParamLane(clipID: clip.id, slotID: slotID, param: .opacity)
+        var lane = try XCTUnwrap(store.clips.first?.paramLanes.first)
+        lane.keyframes = [
+            ParamKeyframe(time: 0.0, value: 0.0),
+            ParamKeyframe(time: 1.0, value: 1.0)
+        ]
+        store.updateClipParamLane(clipID: clip.id, lane: lane, recordUndo: true)
+        store.enterTimelinePreview()
+        store.seek(toTicks: 900)
+        XCTAssertEqual(store.renderedDocument.play.slots.first?.opacity ?? -1, 0.5, accuracy: 0.01)
+
+        // Flatten lane returns to flat constant value
+        store.flattenClipParamLane(clipID: clip.id, laneID: lane.id)
+        store.seek(toTicks: 1500)
+        XCTAssertEqual(store.renderedDocument.play.slots.first?.opacity ?? -1, 0.0, accuracy: 0.01)
+
+        // 5. Missing media banner dismiss & target-slot selection
+        store.dismissMissingMediaBanner()
+        XCTAssertTrue(store.missingMediaBannerDismissed)
     }
 
     func testTimelineHistoryStopsAtProjectChange() async throws {

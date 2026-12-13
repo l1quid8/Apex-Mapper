@@ -2,14 +2,25 @@ import SwiftUI
 import ApexCore
 import ApexRender
 
-/// Play-mode body under the shell header: inset live preview, resize grip, shape assignment strip,
-/// contextual Shapes / Adjust / Effects panels and the bottom slot rail.
+/// Play-mode body matching Lazy Lighting v4.3:
+/// - Inset live preview with Undo/Redo pill (Shapes/Fit) or 3-mode Projector/Visual/Split switcher (Adjust/Effects)
+/// - Draggable preview resize grabber
+/// - Shape assignment strip (shown in Shapes tab) with Background Fill toggle + shape tiles + All/Clear pill
+/// - 4 bottom tabs: `Shapes` | `Adjust` | `Fit` | `Effects` (mint green active color + active dot on Effects)
+/// - Bottom visual slot rail with `+` button
 struct PlayWorkspaceView: View {
     enum Panel: String, CaseIterable, Identifiable {
         case shapes = "Shapes"
         case adjust = "Adjust"
+        case fit = "Fit"
         case effects = "Effects"
         var id: String { rawValue }
+    }
+
+    enum PreviewDisplayMode: String, CaseIterable {
+        case projector
+        case visual
+        case split
     }
 
     @ObservedObject var store: ProjectStore
@@ -18,11 +29,15 @@ struct PlayWorkspaceView: View {
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     private var compact: Bool { verticalSizeClass == .compact }
     @State private var panel: Panel = .shapes
-    /// User-chosen preview height; `nil` uses the default proportion of the available height.
+    @State private var previewMode: PreviewDisplayMode = .projector
     @State private var previewHeight: CGFloat?
     @State private var gripBaseline: CGFloat?
 
     private static let minPreview: CGFloat = 120
+
+    private var showsPreviewModeSwitcher: Bool {
+        panel == .adjust || panel == .effects
+    }
 
     var body: some View {
         GeometryReader { geo in
@@ -33,7 +48,7 @@ struct PlayWorkspaceView: View {
                 }
             } else {
                 let maximum = max(Self.minPreview, min(geo.size.height - 235, geo.size.height * 0.6))
-                let ideal = min((geo.size.width - 18) * 9/16, geo.size.height * 0.34)
+                let ideal = min((geo.size.width - 18) * 9 / 16, geo.size.height * 0.34)
                 let height = min(max(previewHeight ?? ideal, Self.minPreview), maximum)
                 VStack(spacing: 0) {
                     preview
@@ -52,17 +67,19 @@ struct PlayWorkspaceView: View {
 
     private var inspector: some View {
         VStack(spacing: 0) {
-            assignmentStrip
-                .padding(.horizontal, 16)
-                .padding(.top, compact ? 0 : 4)
-                .padding(.bottom, compact ? 2 : 16)
-                .background(ApexTheme.Palette.panel)
+            if panel == .shapes {
+                assignmentStrip
+                    .padding(.horizontal, 16)
+                    .padding(.top, compact ? 0 : 4)
+                    .padding(.bottom, compact ? 2 : 12)
+                    .background(ApexTheme.Palette.panel)
+            }
 
             ScrollView(.vertical, showsIndicators: false) {
                 panelContent
-                    .id(store.activeSlot?.slotID)
+                    .id("\(store.activeSlot?.slotID ?? "none")-\(panel.rawValue)")
                     .padding(.horizontal, 16)
-                    .padding(.top, compact ? 4 : (panel == .shapes ? 23 : 16))
+                    .padding(.top, compact ? 4 : (panel == .shapes ? 18 : 12))
                     .padding(.bottom, compact ? 4 : 16)
             }
             .frame(maxHeight: .infinity)
@@ -80,22 +97,96 @@ struct PlayWorkspaceView: View {
     private var preview: some View {
         ZStack {
             ApexTheme.Palette.stage
-            ApexMetalView(
-                document: store.presentationDocument,
-                selectedWarpID: nil,
-                mode: .externalOutput,
-                videoPool: store.videoPool,
-                showsTestPattern: store.showsTestPattern,
-                renderClock: store.renderClock,
-                syncVideoPool: false
-            )
-            .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Live preview")
+            if showsPreviewModeSwitcher {
+                switch previewMode {
+                case .projector:
+                    projectorMetalView
+                case .visual:
+                    sourceMetalView
+                case .split:
+                    HStack(spacing: 2) {
+                        projectorMetalView
+                        sourceMetalView
+                    }
+                }
+            } else {
+                projectorMetalView
+            }
         }
         .overlay(alignment: .topTrailing) {
-            StageHistory(store: store).padding(8)
+            if showsPreviewModeSwitcher {
+                HStack(alignment: .top, spacing: 6) {
+                    StageHistory(store: store)
+                    previewModeSwitcher
+                }
+                .padding(8)
+            } else {
+                StageHistory(store: store).padding(8)
+            }
         }
+    }
+
+    private var projectorMetalView: some View {
+        ApexMetalView(
+            document: store.presentationDocument,
+            selectedWarpID: nil,
+            mode: .externalOutput,
+            videoPool: store.videoPool,
+            showsTestPattern: store.showsTestPattern,
+            renderClock: store.renderClock,
+            syncVideoPool: false
+        )
+        .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Live preview")
+    }
+
+    private var sourceMetalView: some View {
+        ApexMetalView(
+            document: store.presentationDocument,
+            selectedWarpID: nil,
+            mode: .sourcePreview,
+            videoPool: store.videoPool,
+            showsTestPattern: false,
+            renderClock: store.renderClock,
+            syncVideoPool: false
+        )
+        .aspectRatio(16.0 / 9.0, contentMode: .fit)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Visual source preview")
+    }
+
+    private var previewModeSwitcher: some View {
+        VStack(spacing: 4) {
+            VStack(spacing: 0) {
+                modeIconButton("videoprojector.fill", label: "Projector preview", active: previewMode == .projector) {
+                    previewMode = .projector
+                }
+                modeIconButton("photo", label: "Visual preview", active: previewMode == .visual) {
+                    previewMode = .visual
+                }
+            }
+            .background(ApexTheme.Palette.raised.opacity(0.92), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+
+            modeIconButton("square.split.2x1", label: "Split preview", active: previewMode == .split) {
+                previewMode = .split
+            }
+            .background(ApexTheme.Palette.raised.opacity(0.92), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        }
+        .shadow(color: .black.opacity(0.45), radius: 3, y: 2)
+    }
+
+    private func modeIconButton(_ icon: String, label: String, active: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(.white)
+                .frame(width: 32, height: 32)
+                .background(active ? ApexTheme.Palette.action : Color.clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(active ? .isSelected : [])
     }
 
     private func grip(currentHeight: CGFloat, maxHeight: CGFloat) -> some View {
@@ -135,15 +226,37 @@ struct PlayWorkspaceView: View {
     private var assignmentStrip: some View {
         let warps = store.document.mapping.warpViews
         let selected = store.activeSlot?.assignedIDs(in: warps) ?? []
+        let bgFillOn = store.activeSlot?.fillViewEnabled == true
         return HStack(spacing: 8) {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
+                    // Lazy Lighting's Background Fill toggle button on the far left of the shape row
+                    Button {
+                        store.toggleActiveSlotBackgroundFill()
+                    } label: {
+                        Image(systemName: "rectangle.inset.filled")
+                            .font(.system(size: 18, weight: .regular))
+                            .foregroundStyle(bgFillOn ? .white : Color.white.opacity(0.75))
+                            .frame(width: 56, height: 40)
+                            .background(
+                                bgFillOn ? ApexTheme.Palette.action.opacity(0.35) : ApexTheme.Palette.raised,
+                                in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            )
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                    .stroke(bgFillOn ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
+                            }
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Background fill")
+                    .accessibilityAddTraits(bgFillOn ? .isSelected : [])
+
                     ForEach(Array(warps.enumerated()), id: \.element.warpID) { index, warp in
                         let isOn = selected.contains(warp.warpID)
                         Button {
                             store.toggleWarpAssignmentInActiveSlot(warp.warpID)
                         } label: {
-                            ShapeGlyph(points: warp.points)
+                            ShapeGlyph(points: warp.points, isCircle: warp.kind == .sphere)
                                 .fill(.white.opacity(isOn ? 1 : 0.45))
                                 .frame(width: 28, height: 28)
                                 .frame(width: 40, height: 40)
@@ -165,22 +278,24 @@ struct PlayWorkspaceView: View {
                     }
                 }
             }
-            Button(selected.isEmpty ? "All" : "Clear") {
-                store.setAssignedShapes(selected.isEmpty ? Set(warps.map(\.warpID)) : [])
+            Button(selected.count == warps.count && !warps.isEmpty ? "Clear" : "All") {
+                let allSelected = selected.count == warps.count && !warps.isEmpty
+                store.setAssignedShapes(allSelected ? [] : Set(warps.map(\.warpID)))
             }
             .font(.system(size: 14, weight: .medium))
             .foregroundStyle(.white)
-            .frame(width: 62, height: 44)
-            .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 7))
+            .frame(width: 62, height: 40)
+            .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8))
         }
         .frame(height: 44)
         .disabled(store.activeSlot == nil)
     }
 
-    // MARK: - Panel tabs
+    // MARK: - 4-Tab Panel Bar (`Shapes | Adjust | Fit | Effects`)
 
     private var panelTabs: some View {
-        HStack(spacing: 4) {
+        let hasActiveFX = store.activeSlot?.fxStack.contains(where: \.isEnabled) == true
+        return HStack(spacing: 4) {
             ForEach(Panel.allCases) { item in
                 let selected = panel == item
                 Button {
@@ -189,15 +304,11 @@ struct PlayWorkspaceView: View {
                     HStack(spacing: 4) {
                         Text(item.rawValue)
                             .font(.system(size: 13, weight: .semibold))
-                        if item == .effects, let count = store.activeSlot?.fxStack.count, count > 0 {
-                            Text("\(count)")
-                                .font(ApexTheme.numberFont(11))
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 1)
-                                .background(
-                                    selected ? Color.black.opacity(0.2) : ApexTheme.Palette.raised,
-                                    in: Capsule()
-                                )
+                        if item == .effects && hasActiveFX {
+                            Circle()
+                                .fill(ApexTheme.Palette.activeTab)
+                                .frame(width: 6, height: 6)
+                                .offset(y: -4)
                         }
                     }
                     .frame(maxWidth: .infinity, minHeight: ApexTheme.minTarget)
@@ -220,6 +331,8 @@ struct PlayWorkspaceView: View {
                 PlayShapesPanel(store: store, slot: slot) { onOpenBrowser(false) }
             case .adjust:
                 PlayAdjustPanel(store: store, slot: slot) { onOpenBrowser(false) }
+            case .fit:
+                PlayFitPanel(store: store, slot: slot)
             case .effects:
                 PlayEffectsPanel(store: store, slot: slot)
             }
@@ -327,11 +440,15 @@ struct PlayShapesPanel: View {
     }
 }
 
-/// Normalised quad outline scaled into its own frame.
+/// Normalised quad or circle outline scaled into its own frame.
 struct ShapeGlyph: Shape {
     let points: [NormalizedPoint]
+    var isCircle: Bool = false
 
     func path(in rect: CGRect) -> Path {
+        if isCircle {
+            return Path(ellipseIn: rect.insetBy(dx: 1, dy: 1))
+        }
         guard points.count >= 3 else { return Path(rect) }
         let xs = points.map(\.x), ys = points.map(\.y)
         let minX = xs.min() ?? 0, maxX = xs.max() ?? 1
@@ -398,7 +515,7 @@ struct PlaySlotRail: View {
             store.selectSlot(at: index)
         } label: {
             ThumbnailView(subject: .render(.slot(slot)), renderSize: CGSize(width: 96, height: 54))
-                .frame(width: 68, height: 38)
+                .frame(width: 56, height: 40)
                 .clipShape(RoundedRectangle(cornerRadius: 7))
                 .overlay {
                     RoundedRectangle(cornerRadius: 7).stroke(isActive ? Color.white : Color.clear, lineWidth: 2)

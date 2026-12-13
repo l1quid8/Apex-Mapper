@@ -177,13 +177,24 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         showsTestPattern: Bool = false,
         syncVideoPool: Bool = true
     ) {
-        let compiled = RenderSceneBuilder.buildBatches(
-            document: document,
-            selectedWarpID: mode == .editor ? selectedWarpID : nil
-        )
+        let compiled: [RenderSlotBatch]
+        if mode == .sourcePreview {
+            let slots = document.play.slots
+            let idx = min(max(document.play.activeSlotIndex, 0), max(slots.count - 1, 0))
+            if slots.indices.contains(idx) {
+                compiled = [RenderSceneBuilder.buildSourcePreviewBatch(slot: slots[idx])]
+            } else {
+                compiled = []
+            }
+        } else {
+            compiled = RenderSceneBuilder.buildBatches(
+                document: document,
+                selectedWarpID: mode == .editor ? selectedWarpID : nil
+            )
+        }
         let config = RenderProjectionConfig(
             aspectRatio: mode == .externalOutput ? document.mapping.projection.aspect.ratio : nil,
-            showsTestPattern: showsTestPattern
+            showsTestPattern: mode == .sourcePreview ? false : showsTestPattern
         )
         if syncVideoPool {
             videoPool.sync(slots: document.play.slots)
@@ -357,6 +368,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             } else {
                 encodeProceduralPass(
                     shader: batch.shader,
+                    adjust: batch.adjustParams,
+                    solidColor: batch.solidColor,
                     elapsed: elapsed,
                     destination: bufA,
                     commandBuffer: commandBuffer
@@ -441,7 +454,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
                 for maskQuad in batch.maskQuads {
                     var uniforms = WarpUniforms(
                         homographyInverse: maskQuad.homographyInverse,
-                        renderSize: renderSize
+                        renderSize: renderSize,
+                        shapeParams: SIMD4<Float>(maskQuad.cornerRadius, maskQuad.shapeMode, 0, 0)
                     )
                     enc.setFragmentBytes(&uniforms, length: MemoryLayout<WarpUniforms>.stride, index: 0)
                     enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
@@ -466,7 +480,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
                     borderGlow: batch.borderGlow,
                     tintColor: quad.isSelected
                         ? SIMD4<Float>(0.35, 0.85, 1.0, 0.08)
-                        : SIMD4<Float>(0, 0, 0, 0)
+                        : SIMD4<Float>(0, 0, 0, 0),
+                    shapeParams: SIMD4<Float>(quad.cornerRadius, quad.shapeMode, 0, 0)
                 )
                 enc.setFragmentBytes(&uniforms, length: MemoryLayout<WarpUniforms>.stride, index: 0)
                 enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
@@ -478,6 +493,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
     private func encodeProceduralPass(
         shader: StarterShaderID,
+        adjust: SlotAdjustParams,
+        solidColor: SIMD4<Float>?,
         elapsed: Float,
         destination: MTLTexture,
         commandBuffer: MTLCommandBuffer
@@ -489,17 +506,39 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         guard let enc = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else { return }
         enc.setRenderPipelineState(proceduralPipeline)
         let defaults = shader.parameters.map(\.defaultValue)
-        var uniforms = ProceduralUniforms(
-            time: elapsed,
-            shaderIndex: shader.shaderIndex,
-            resolution: SIMD2<Float>(Float(destination.width), Float(destination.height)),
-            paramA: SIMD4<Float>(
-                defaults.indices.contains(0) ? defaults[0] : 1.0,
-                defaults.indices.contains(1) ? defaults[1] : 5.0,
-                defaults.indices.contains(2) ? defaults[2] : 0.65,
-                defaults.indices.contains(3) ? defaults[3] : 1.0
+        let baseSpeed = defaults.indices.contains(0) ? defaults[0] : 1.0
+        let baseScale = defaults.indices.contains(1) ? defaults[1] : 5.0
+        let baseWarp = defaults.indices.contains(2) ? defaults[2] : 0.65
+        let baseIntensity = defaults.indices.contains(3) ? defaults[3] : 1.0
+
+        var uniforms: ProceduralUniforms
+        if let solid = solidColor {
+            uniforms = ProceduralUniforms(
+                time: elapsed,
+                shaderIndex: 999,
+                resolution: SIMD2<Float>(Float(destination.width), Float(destination.height)),
+                paramA: SIMD4<Float>(1, 1, 1, 1),
+                paramB: solid
             )
-        )
+        } else {
+            uniforms = ProceduralUniforms(
+                time: elapsed,
+                shaderIndex: shader.shaderIndex,
+                resolution: SIMD2<Float>(Float(destination.width), Float(destination.height)),
+                paramA: SIMD4<Float>(
+                    baseSpeed * adjust.shaderSpeedMultiplier,
+                    baseScale,
+                    baseWarp,
+                    baseIntensity
+                ),
+                paramB: SIMD4<Float>(
+                    Float(adjust.hue),
+                    adjust.shaderSaturationMultiplier,
+                    adjust.shaderScaleMultiplier,
+                    adjust.shaderBrightnessMultiplier
+                )
+            )
+        }
         enc.setFragmentBytes(&uniforms, length: MemoryLayout<ProceduralUniforms>.stride, index: 0)
         enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
         enc.endEncoding()
