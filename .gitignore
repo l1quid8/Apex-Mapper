@@ -1,3 +1,9 @@
 .DS_Store
 __pycache__/
 *.pyc
+ios/ApexMapper.xcodeproj/
+ios/build/
+ios/**/DerivedData/
+ios/**/.build/
+ios/**/.swiftpm/
+*.xcuserstate
