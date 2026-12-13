@@ -613,6 +613,34 @@ final class ApexRenderTests: XCTestCase {
         }
     }
 
+    func testHiddenSlotSkippedBySceneBuilderWhileThumbnailStillRenders() async throws {
+        var doc = PresetLoader.makeBuiltIn(.calibrationQuad)
+        doc.play.slots[0].isVisible = false
+
+        let batches = RenderSceneBuilder.buildBatches(document: doc, selectedWarpID: nil)
+        XCTAssertTrue(batches.isEmpty, "Hidden slots must not emit GPU render batches")
+
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let thumbnails = ThumbnailRenderer(device: device) else {
+            throw XCTSkip("No Metal GPU available")
+        }
+
+        let image = await thumbnails.cgImage(
+            for: .slot(doc.play.slots[0], elapsed: 0.5),
+            size: CGSize(width: 64, height: 64)
+        )
+        let unwrapped = try XCTUnwrap(image, "Hidden slots should still render recognizable rail thumbnails")
+        XCTAssertTrue(hasNonBlackPixels(unwrapped))
+    }
+
+    func testSharedRenderClockDoublePrecisionAndAnchorHostTime() {
+        let clock = SharedRenderClock(epochHostTime: 100.0)
+        clock.syncTimeline(mediaSeconds: 1.25, isPlaying: true, remainingClipSeconds: 0.75, hostTime: 250.5)
+        XCTAssertEqual(clock.anchorHostTime, 250.5, accuracy: 1e-9)
+        XCTAssertEqual(clock.mediaSeconds(at: 250.75), 1.50, accuracy: 1e-9)
+        XCTAssertEqual(clock.mediaSeconds(at: 255.0), 2.00, accuracy: 1e-9)
+    }
+
     // MARK: - GPU Test Helpers
 
     private func readCGImageBytes(_ image: CGImage) -> [UInt8] {

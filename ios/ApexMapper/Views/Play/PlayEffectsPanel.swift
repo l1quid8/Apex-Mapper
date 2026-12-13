@@ -194,6 +194,22 @@ struct PlayEffectsPanel: View {
                     .frame(width: 40, alignment: .trailing)
             }
 
+            HStack {
+                Button {
+                    if store.moveFX(from: index, to: index - 1) { selectedIndex = index - 1 }
+                } label: {
+                    Label("Earlier", systemImage: "arrow.left").frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .disabled(index <= (isPreCrop ? 0 : split))
+                Button {
+                    if store.moveFX(from: index, to: index + 1) { selectedIndex = index + 1 }
+                } label: {
+                    Label("Later", systemImage: "arrow.right").frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .disabled(index + 1 >= (isPreCrop ? split : slot.fxStack.count))
+            }
+            .font(.footnote.weight(.medium))
+            .buttonStyle(.plain)
             HStack(spacing: ApexTheme.Space.s) {
                 Button {
                     let currentSplit = split

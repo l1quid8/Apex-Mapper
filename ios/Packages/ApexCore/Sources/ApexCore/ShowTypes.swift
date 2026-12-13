@@ -290,9 +290,11 @@ public struct ResolvedTimelinePosition: Equatable, Hashable, Sendable {
     }
 }
 
-/// Structural integrity errors reported when decoding or validating a `ShowSection`.
+/// Structural integrity errors reported when decoding or validating a `ShowSection` or `MappingDocument`.
 public enum ShowValidationError: Error, Equatable, LocalizedError, Sendable {
     case unsupportedSchemaVersion(Int)
+    case emptyWarpID
+    case duplicateWarpID(String)
     case noScenes
     case emptySceneID
     case duplicateSceneID(String)
@@ -311,6 +313,10 @@ public enum ShowValidationError: Error, Equatable, LocalizedError, Sendable {
         switch self {
         case .unsupportedSchemaVersion(let version):
             return "Unsupported show schema version: \(version)."
+        case .emptyWarpID:
+            return "Mapping contains a warp with an empty ID."
+        case .duplicateWarpID(let warpID):
+            return "Mapping contains duplicate warp ID '\(warpID)'."
         case .noScenes:
             return "Show must contain at least one scene."
         case .emptySceneID:
@@ -354,6 +360,8 @@ public enum ShowOperationError: Error, Equatable, LocalizedError, Sendable {
     case invalidDestinationIndex(Int)
     case timelineOverflow
     case emptySceneName
+    case emptyIdentifier(kind: String)
+    case duplicateIdentifier(kind: String, id: String)
 
     public var errorDescription: String? {
         switch self {
@@ -380,6 +388,51 @@ public enum ShowOperationError: Error, Equatable, LocalizedError, Sendable {
             return "Operation would overflow 64-bit timeline ticks."
         case .emptySceneName:
             return "Scene name must not be empty."
+        case .emptyIdentifier(let kind):
+            return "\(kind.capitalized) identifier must not be empty."
+        case .duplicateIdentifier(let kind, let id):
+            return "Duplicate \(kind) identifier '\(id)'."
+        }
+    }
+}
+
+/// Typed success payload returned when importing a `.mapping.json` document.
+public struct MappingImportSuccess: Equatable, Sendable {
+    public let document: MappingDocument
+    public let migratedLegacyShow: Bool
+    public let warpCount: Int
+    public let sceneCount: Int
+    public let clipCount: Int
+
+    public init(
+        document: MappingDocument,
+        migratedLegacyShow: Bool,
+        warpCount: Int,
+        sceneCount: Int,
+        clipCount: Int
+    ) {
+        self.document = document
+        self.migratedLegacyShow = migratedLegacyShow
+        self.warpCount = warpCount
+        self.sceneCount = sceneCount
+        self.clipCount = clipCount
+    }
+}
+
+/// Typed failure reported when reading, decoding, or validating an imported `.mapping.json` document.
+public enum MappingImportError: Error, Equatable, LocalizedError, Sendable {
+    case unreadableFile(String)
+    case invalidJSON(String)
+    case validationFailed(ShowValidationError)
+
+    public var errorDescription: String? {
+        switch self {
+        case .unreadableFile(let detail):
+            return "Could not read mapping file: \(detail)"
+        case .invalidJSON(let detail):
+            return "Invalid mapping JSON: \(detail)"
+        case .validationFailed(let validationError):
+            return validationError.localizedDescription
         }
     }
 }

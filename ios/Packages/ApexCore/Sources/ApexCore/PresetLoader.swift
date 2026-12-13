@@ -13,9 +13,7 @@ public enum PresetLoader {
     public static func decode(from data: Data) throws -> MappingDocument {
         let decoder = JSONDecoder()
         let decoded = try decoder.decode(MappingDocument.self, from: data)
-        if let show = decoded.play.show {
-            try ShowTimelineEngine.validate(show: show)
-        }
+        try ShowTimelineEngine.validate(document: decoded)
         return decoded
     }
 
@@ -24,6 +22,36 @@ public enum PresetLoader {
     public static func decodeForEditing(from data: Data) throws -> MappingDocument {
         let decoded = try decode(from: data)
         return ShowTimelineEngine.migratingLegacyShowIfNeeded(in: decoded)
+    }
+
+    /// Decodes, validates, and migrates a `.mapping.json` payload into a typed import outcome.
+    public static func importDocument(from data: Data) -> Result<MappingImportSuccess, MappingImportError> {
+        let decoded: MappingDocument
+        do {
+            decoded = try JSONDecoder().decode(MappingDocument.self, from: data)
+        } catch {
+            return .failure(.invalidJSON(error.localizedDescription))
+        }
+
+        do {
+            try ShowTimelineEngine.validate(document: decoded)
+        } catch let validationError as ShowValidationError {
+            return .failure(.validationFailed(validationError))
+        } catch {
+            return .failure(.invalidJSON(error.localizedDescription))
+        }
+
+        let wasLegacy = (decoded.play.show == nil)
+        let migrated = ShowTimelineEngine.migratingLegacyShowIfNeeded(in: decoded)
+        return .success(
+            MappingImportSuccess(
+                document: migrated,
+                migratedLegacyShow: wasLegacy,
+                warpCount: migrated.mapping.warpViews.count,
+                sceneCount: migrated.play.show?.scenes.count ?? 1,
+                clipCount: migrated.play.show?.clips.count ?? 0
+            )
+        )
     }
 
     public static func encode(_ document: MappingDocument, prettyPrinted: Bool = true) throws -> Data {

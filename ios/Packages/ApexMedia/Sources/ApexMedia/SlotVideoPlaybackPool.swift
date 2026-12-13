@@ -14,6 +14,9 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
     private let stateLock = NSLock()
     private var providersBySlotID: [String: VideoFrameProvider] = [:]
     private var desiredURLBySlotID: [String: URL] = [:]
+    private var preloadedProvidersBySlotID: [String: VideoFrameProvider] = [:]
+    private var preloadedURLBySlotID: [String: URL] = [:]
+    private var preloadedOrder: [String] = []
     private var _isPlaying: Bool = true
     private var _targetSeekSeconds: Double?
 
@@ -38,7 +41,8 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         stopAll()
     }
 
-    /// Synchronizes active video players with the document's current slots.
+    /// Synchronizes active video players with the document's current slots, promoting any
+    /// matching preloaded providers so timeline cuts start cleanly without cold player creation.
     public func sync(slots: [VisualSlot], autoplay: Bool? = nil) {
         var desiredURLs: [String: URL] = [:]
         for slot in slots {
@@ -53,9 +57,13 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
 
         var providersToStop: [VideoFrameProvider] = []
         var providersToLoad: [(VideoFrameProvider, URL)] = []
+        var providersToApplyTransport: [VideoFrameProvider] = []
 
         stateLock.lock()
-        let effectivePlaying = autoplay ?? _isPlaying
+        if let autoplay {
+            _isPlaying = autoplay
+        }
+        let effectivePlaying = _isPlaying
         let pendingTargetSeek = _targetSeekSeconds
 
         // Remove providers for slots that are no longer backed by a resolved video asset
@@ -65,12 +73,24 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
             providersToStop.append(provider)
         }
 
-        // Create or reload providers for desired video slots
+        // Create, promote from preload cache, or reload providers for desired video slots
         for (slotID, url) in desiredURLs {
             if let existing = providersBySlotID[slotID] {
                 if desiredURLBySlotID[slotID] != url || existing.loadedURL?.standardizedFileURL != url {
                     desiredURLBySlotID[slotID] = url
                     providersToLoad.append((existing, url))
+                } else if autoplay != nil {
+                    providersToApplyTransport.append(existing)
+                }
+            } else if let preloaded = preloadedProvidersBySlotID.removeValue(forKey: slotID) {
+                let preloadedURL = preloadedURLBySlotID.removeValue(forKey: slotID)
+                preloadedOrder.removeAll { $0 == slotID }
+                providersBySlotID[slotID] = preloaded
+                desiredURLBySlotID[slotID] = url
+                if preloadedURL == url && preloaded.loadedURL?.standardizedFileURL == url {
+                    providersToApplyTransport.append(preloaded)
+                } else {
+                    providersToLoad.append((preloaded, url))
                 }
             } else if let created = VideoFrameProvider(device: device) {
                 providersBySlotID[slotID] = created
@@ -83,11 +103,120 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         for provider in providersToStop {
             provider.stop()
         }
+        for provider in providersToApplyTransport {
+            if let pendingTargetSeek {
+                provider.seek(toSeconds: pendingTargetSeek, toleranceSeconds: 0.01)
+            }
+            provider.setPlaying(effectivePlaying)
+        }
         for (provider, url) in providersToLoad {
             provider.load(url: url, loop: true, autoplay: effectivePlaying)
             if let pendingTargetSeek {
                 provider.seek(toSeconds: pendingTargetSeek, toleranceSeconds: 0.01)
             }
+        }
+    }
+
+    /// Preloads upcoming video slots as paused, pre-seeked providers so timeline cuts promote
+    /// an already-decoded `VideoFrameProvider` with zero cold `AVPlayer` flash.
+    public func preload(
+        slots: [VisualSlot],
+        targetSeconds: Double? = nil,
+        maxPreloaded: Int = 6
+    ) {
+        let cap = max(0, maxPreloaded)
+        guard cap > 0 else {
+            clearPreloaded()
+            return
+        }
+
+        let safeTarget: Double? = targetSeconds.map { $0.isFinite ? max(0, $0) : 0 }
+
+        var desiredPreload: [(slotID: String, url: URL)] = []
+        var seen: Set<String> = []
+        for slot in slots {
+            guard seen.insert(slot.slotID).inserted else { continue }
+            if case .videoAsset(let name, let ext) = VisualCatalog.resolve(slot.input),
+               let url = mediaStore.resolveVideoURL(name: name, ext: ext) {
+                desiredPreload.append((slotID: slot.slotID, url: url.standardizedFileURL))
+            }
+        }
+
+        syncLock.lock()
+        defer { syncLock.unlock() }
+
+        var providersToLoad: [(VideoFrameProvider, URL)] = []
+        var providersToSeek: [VideoFrameProvider] = []
+        var providersToStop: [VideoFrameProvider] = []
+
+        stateLock.lock()
+        for entry in desiredPreload {
+            // Skip slots already active with the same URL
+            if let activeURL = desiredURLBySlotID[entry.slotID], activeURL == entry.url {
+                continue
+            }
+
+            if let existing = preloadedProvidersBySlotID[entry.slotID] {
+                preloadedOrder.removeAll { $0 == entry.slotID }
+                preloadedOrder.append(entry.slotID)
+                if preloadedURLBySlotID[entry.slotID] != entry.url || existing.loadedURL?.standardizedFileURL != entry.url {
+                    preloadedURLBySlotID[entry.slotID] = entry.url
+                    providersToLoad.append((existing, entry.url))
+                } else if safeTarget != nil {
+                    providersToSeek.append(existing)
+                }
+            } else if let created = VideoFrameProvider(device: device) {
+                preloadedProvidersBySlotID[entry.slotID] = created
+                preloadedURLBySlotID[entry.slotID] = entry.url
+                preloadedOrder.append(entry.slotID)
+                providersToLoad.append((created, entry.url))
+            }
+        }
+
+        // Evict oldest preloaded entries beyond bounded capacity
+        while preloadedOrder.count > cap {
+            let evictedID = preloadedOrder.removeFirst()
+            preloadedURLBySlotID.removeValue(forKey: evictedID)
+            if let evicted = preloadedProvidersBySlotID.removeValue(forKey: evictedID) {
+                providersToStop.append(evicted)
+            }
+        }
+        stateLock.unlock()
+
+        for provider in providersToStop {
+            provider.stop()
+        }
+        for (provider, url) in providersToLoad {
+            provider.load(url: url, loop: true, autoplay: false)
+            if let safeTarget {
+                provider.seek(toSeconds: safeTarget, toleranceSeconds: 0.02)
+            }
+        }
+        if let safeTarget {
+            for provider in providersToSeek {
+                provider.pause()
+                if let lastSeek = provider.lastSeekTargetSeconds, abs(lastSeek - safeTarget) <= 0.02 {
+                    continue
+                }
+                provider.seek(toSeconds: safeTarget, toleranceSeconds: 0.02)
+            }
+        }
+    }
+
+    /// Stops and releases all preloaded (inactive) video providers.
+    public func clearPreloaded() {
+        syncLock.lock()
+        defer { syncLock.unlock() }
+
+        stateLock.lock()
+        let all = Array(preloadedProvidersBySlotID.values)
+        preloadedProvidersBySlotID.removeAll()
+        preloadedURLBySlotID.removeAll()
+        preloadedOrder.removeAll()
+        stateLock.unlock()
+
+        for provider in all {
+            provider.stop()
         }
     }
 
@@ -162,6 +291,13 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         return providersBySlotID.count
     }
 
+    /// Returns the number of preloaded (standby) video slot players currently warmed.
+    public var preloadedProviderCount: Int {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return preloadedProvidersBySlotID.count
+    }
+
     /// Internal lookup used by unit tests to verify provider reuse vs. replacement.
     internal func provider(forSlotID slotID: String) -> VideoFrameProvider? {
         stateLock.lock()
@@ -169,15 +305,24 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         return providersBySlotID[slotID]
     }
 
-    /// Stops and releases all active video players.
+    internal func preloadedProvider(forSlotID slotID: String) -> VideoFrameProvider? {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return preloadedProvidersBySlotID[slotID]
+    }
+
+    /// Stops and releases all active and preloaded video players.
     public func stopAll() {
         syncLock.lock()
         defer { syncLock.unlock() }
 
         stateLock.lock()
-        let all = Array(providersBySlotID.values)
+        let all = Array(providersBySlotID.values) + Array(preloadedProvidersBySlotID.values)
         providersBySlotID.removeAll()
         desiredURLBySlotID.removeAll()
+        preloadedProvidersBySlotID.removeAll()
+        preloadedURLBySlotID.removeAll()
+        preloadedOrder.removeAll()
         stateLock.unlock()
 
         for provider in all {

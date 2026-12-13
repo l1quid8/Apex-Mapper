@@ -136,7 +136,7 @@ struct PlayWorkspaceView: View {
                     ForEach(Array(warps.enumerated()), id: \.element.warpID) { index, warp in
                         let isOn = selected.contains(warp.warpID)
                         Button {
-                            store.setAssignedShapes(isOn ? selected.subtracting([warp.warpID]) : selected.union([warp.warpID]))
+                            store.toggleWarpAssignmentInActiveSlot(warp.warpID)
                         } label: {
                             ShapeGlyph(points: warp.points)
                                 .fill(.white.opacity(isOn ? 1 : 0.45))
@@ -247,14 +247,14 @@ struct PlayShapesPanel: View {
         VStack(spacing: 8) {
             HStack(spacing: 8) {
                 command("square.2.layers.3d.bottom.filled", "Send backward", enabled: index > 0) {
-                    store.shiftVisual(by: -1)
+                    store.moveSlot(from: index, to: index - 1)
                 }
                 command("square.2.layers.3d.top.filled", "Bring forward", enabled: index + 1 < count) {
-                    store.shiftVisual(by: 1)
+                    store.moveSlot(from: index, to: index + 1)
                 }
                 Spacer(minLength: 0)
-                command(slot.opacity == 0 ? "eye" : "eye.slash", slot.opacity == 0 ? "Show visual" : "Hide visual") {
-                    store.toggleVisualOpacity()
+                command(!slot.isVisible ? "eye" : "eye.slash", !slot.isVisible ? "Show visual" : "Hide visual") {
+                    store.toggleActiveSlotVisibility()
                 }
                 command("plus.square.on.square", "Duplicate visual") { store.duplicateSlot(id: slot.slotID) }
                 command("trash", "Delete visual", enabled: count > 1, destructive: true) { store.deleteActiveSlot() }
@@ -368,7 +368,7 @@ struct PlaySlotRail: View {
                 .clipShape(RoundedRectangle(cornerRadius: 7))
                 .overlay {
                     RoundedRectangle(cornerRadius: 7).stroke(isActive ? Color.white : Color.clear, lineWidth: 2)
-                    if slot.opacity == 0 { Image(systemName: "eye.slash").foregroundStyle(.white) }
+                    if !slot.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
                 }
                 .frame(height: 44)
                 .contentShape(Rectangle())

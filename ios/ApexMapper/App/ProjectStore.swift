@@ -20,6 +20,28 @@ enum EditorMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+/// Typed success payload for scene/slot-targeted async video import.
+struct VideoImportSuccess: Equatable, Sendable {
+    let input: VisualInput
+    let sceneID: String
+    let slotID: String
+}
+
+/// Typed failure reported by async video import.
+enum VideoImportError: Error, Equatable, LocalizedError, Sendable {
+    case copyFailed(String)
+    case targetSlotMissing(sceneID: String, slotID: String, importedInput: VisualInput)
+
+    var errorDescription: String? {
+        switch self {
+        case .copyFailed(let detail):
+            return "Import failed: \(detail)"
+        case .targetSlotMissing(_, _, let input):
+            return "Imported \(input.name), but target slot was removed."
+        }
+    }
+}
+
 /// Shared application state synchronized between the Main editor scene and External Display output scene.
 @MainActor
 final class ProjectStore: ObservableObject {
@@ -38,6 +60,8 @@ final class ProjectStore: ObservableObject {
     @Published var showsTestPattern: Bool = false
     @Published var statusMessage: String?
     @Published var lastOperationError: String?
+    @Published private(set) var lastMappingImportResult: Result<MappingImportSuccess, MappingImportError>?
+    @Published private(set) var lastVideoImportResult: Result<VideoImportSuccess, VideoImportError>?
     @Published private(set) var playheadTicks: Int64 = 0
     @Published private(set) var isPlaying: Bool = false
     @Published private(set) var isLooping: Bool = false
@@ -71,6 +95,7 @@ final class ProjectStore: ObservableObject {
     nonisolated(unsafe) internal var playbackTimer: Timer?
     internal var lastClockHostTime: CFTimeInterval?
     internal var lastResolvedClipID: String?
+    internal var lastResolvedMediaSourceTicks: Int64?
 
     nonisolated(unsafe) private var recoverySaveTask: Task<Void, Never>?
     private let recoveryDebounceNanoseconds: UInt64 = 250_000_000
@@ -156,6 +181,14 @@ final class ProjectStore: ObservableObject {
 
     internal func setMissingMediaInputs(_ inputs: [VisualInput]) {
         missingMediaInputs = inputs
+    }
+
+    internal func setLastMappingImportResult(_ result: Result<MappingImportSuccess, MappingImportError>?) {
+        lastMappingImportResult = result
+    }
+
+    internal func setLastVideoImportResult(_ result: Result<VideoImportSuccess, VideoImportError>?) {
+        lastVideoImportResult = result
     }
 
     internal static func normalizedDocument(_ document: MappingDocument) -> MappingDocument {
@@ -258,13 +291,18 @@ final class ProjectStore: ObservableObject {
             redoStack.removeFirst(redoStack.count - maxUndoDepth)
         }
 
-        let restored = Self.normalizedDocument(previous.document)
-        document = restored
+        var restored = Self.normalizedDocument(previous.document)
+        let resolvedWarpID: String?
         if let prevWarp = previous.selectedWarpID, restored.warpView(id: prevWarp) != nil {
-            selectedWarpID = prevWarp
+            resolvedWarpID = prevWarp
         } else {
-            selectedWarpID = restored.mapping.warpViews.first?.warpID
+            resolvedWarpID = restored.mapping.warpViews.first?.warpID
         }
+        for idx in restored.mapping.warpViews.indices {
+            restored.mapping.warpViews[idx].isSelected = (restored.mapping.warpViews[idx].warpID == resolvedWarpID)
+        }
+        document = restored
+        selectedWarpID = resolvedWarpID
         selectedCornerIndex = nil
         activeSnapTarget = nil
 
@@ -288,13 +326,18 @@ final class ProjectStore: ObservableObject {
             undoStack.removeFirst(undoStack.count - maxUndoDepth)
         }
 
-        let restored = Self.normalizedDocument(next.document)
-        document = restored
+        var restored = Self.normalizedDocument(next.document)
+        let resolvedWarpID: String?
         if let nextWarp = next.selectedWarpID, restored.warpView(id: nextWarp) != nil {
-            selectedWarpID = nextWarp
+            resolvedWarpID = nextWarp
         } else {
-            selectedWarpID = restored.mapping.warpViews.first?.warpID
+            resolvedWarpID = restored.mapping.warpViews.first?.warpID
         }
+        for idx in restored.mapping.warpViews.indices {
+            restored.mapping.warpViews[idx].isSelected = (restored.mapping.warpViews[idx].warpID == resolvedWarpID)
+        }
+        document = restored
+        selectedWarpID = resolvedWarpID
         selectedCornerIndex = nil
         activeSnapTarget = nil
 
@@ -307,7 +350,8 @@ final class ProjectStore: ObservableObject {
 
     internal func commitDocumentMutation(
         syncShowFromActiveBank: Bool = true,
-        scheduleImmediateRecovery: Bool = false
+        scheduleImmediateRecovery: Bool = false,
+        forceVideoSeek: Bool = false
     ) {
         if undoGroupDepth > 0 && !hasRecordedSnapshotInCurrentUndoGroup,
            let snapshot = pendingGroupSnapshot {
@@ -316,8 +360,16 @@ final class ProjectStore: ObservableObject {
             appendUndoSnapshot(snapshot)
         }
 
-        // Migration reads the stored scene back into the slot bank. During an edit the
-        // bank is newer, so migrate only at load time, never before committing an edit.
+        if syncShowFromActiveBank {
+            if isPlaying {
+                pause()
+            }
+            if isTimelinePreviewActive {
+                setIsTimelinePreviewActive(false)
+            }
+        }
+
+        // During an edit the bank is newer. Migration would replace it with stale scene data.
         var updated = document
         if syncShowFromActiveBank {
             ShowTimelineEngine.synchronizeShowFromActiveBank(&updated.play)
@@ -331,11 +383,14 @@ final class ProjectStore: ObservableObject {
         document = updated
 
         clampTransportToTimeline()
-        refreshPresentationAndMedia(forceVideoSeek: false)
+        refreshPresentationAndMedia(forceVideoSeek: forceVideoSeek)
         scheduleRecoverySave(immediate: immediateRecovery)
     }
 
-    internal func refreshPresentationAndMedia(forceVideoSeek: Bool) {
+    internal func refreshPresentationAndMedia(
+        forceVideoSeek: Bool,
+        anchorHostTime: CFTimeInterval = CACurrentMediaTime()
+    ) {
         let nextPresentation = ShowTimelineEngine.presentationDocument(
             from: document,
             at: playheadTicks,
@@ -353,26 +408,57 @@ final class ProjectStore: ObservableObject {
 
         if isTimelinePreviewActive, let resolved = activeTimelinePosition {
             let effectivePlaying = isPlaying && !resolved.isHoldingLastFrame
+            let clipChanged = (lastResolvedClipID != resolved.clip.id)
+            let mediaOffsetChanged = (lastResolvedMediaSourceTicks != resolved.mediaSourceTicks)
             videoPool?.sync(slots: nextPresentation.play.slots, autoplay: effectivePlaying)
             videoPool?.setPlaying(effectivePlaying)
-            if forceVideoSeek || lastResolvedClipID != resolved.clip.id {
+            if forceVideoSeek || clipChanged || mediaOffsetChanged {
                 videoPool?.seekAll(toSeconds: resolved.mediaSourceSeconds, onlyIfDriftExceeds: 0.0)
             }
             lastResolvedClipID = resolved.clip.id
+            lastResolvedMediaSourceTicks = resolved.mediaSourceTicks
             renderClock.syncTimeline(
                 mediaSeconds: resolved.mediaSourceSeconds,
                 isPlaying: effectivePlaying,
-                remainingClipSeconds: resolved.remainingClipSeconds
+                remainingClipSeconds: resolved.remainingClipSeconds,
+                hostTime: anchorHostTime
             )
+            preloadUpcomingTimelineClip(after: resolved)
         } else {
             lastResolvedClipID = nil
+            lastResolvedMediaSourceTicks = nil
             videoPool?.clearTimelineSeekTarget()
+            videoPool?.clearPreloaded()
             videoPool?.sync(slots: nextPresentation.play.slots, autoplay: true)
             videoPool?.setPlaying(true)
             if renderClock.isTimelineMode {
-                renderClock.setLiveMode(resetEpoch: false)
+                renderClock.setLiveMode(resetEpoch: false, hostTime: anchorHostTime)
             }
         }
+    }
+
+    internal func preloadUpcomingTimelineClip(after resolved: ResolvedTimelinePosition) {
+        guard let show = document.play.show, !show.clips.isEmpty else {
+            videoPool?.clearPreloaded()
+            return
+        }
+        let nextIndex = resolved.clipIndex + 1
+        let upcomingClip: ShowClip?
+        if show.clips.indices.contains(nextIndex) {
+            upcomingClip = show.clips[nextIndex]
+        } else if isLooping, show.clips.count > 1, let first = show.clips.first {
+            upcomingClip = first
+        } else {
+            upcomingClip = nil
+        }
+        guard let upcomingClip,
+              let nextScene = show.scene(id: upcomingClip.sceneID) else {
+            return
+        }
+        videoPool?.preload(
+            slots: nextScene.slots,
+            targetSeconds: ShowTime.seconds(for: upcomingClip.sourceStartTicks)
+        )
     }
 
     internal func scheduleRecoverySave(immediate: Bool) {
@@ -522,7 +608,9 @@ final class ProjectStore: ObservableObject {
         )
         document.mapping.warpViews.append(quad)
         if !document.play.slots.isEmpty {
-            document.play.slots[activeSlotIndex].selectedWarpIDs.append(newID)
+            if let slot = activeSlot, !slot.usesAllShapes {
+                document.play.slots[activeSlotIndex].assignShapes(slot.selectedWarpIDs + [newID])
+            }
         }
         selectWarp(newID)
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
@@ -551,8 +639,10 @@ final class ProjectStore: ObservableObject {
     }
 
     func setActiveSlotOpacity(_ opacity: Double) {
-        guard !document.play.slots.isEmpty else { return }
-        document.play.slots[activeSlotIndex].opacity = min(max(opacity, 0.0), 1.0)
+        guard !document.play.slots.isEmpty, opacity.isFinite else { return }
+        let clamped = min(max(opacity, 0.0), 1.0)
+        guard abs(document.play.slots[activeSlotIndex].opacity - clamped) > 1e-6 else { return }
+        document.play.slots[activeSlotIndex].opacity = clamped
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: false)
     }
 
@@ -564,15 +654,10 @@ final class ProjectStore: ObservableObject {
     }
 
     func toggleWarpAssignmentInActiveSlot(_ warpID: String) {
-        guard !document.play.slots.isEmpty else { return }
-        pushUndoSnapshot()
-        let idx = activeSlotIndex
-        if let existing = document.play.slots[idx].selectedWarpIDs.firstIndex(of: warpID) {
-            document.play.slots[idx].selectedWarpIDs.remove(at: existing)
-        } else {
-            document.play.slots[idx].selectedWarpIDs.append(warpID)
-        }
-        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+        guard let slot = activeSlot else { return }
+        var ids = slot.assignedIDs(in: document.mapping.warpViews)
+        if !ids.insert(warpID).inserted { ids.remove(warpID) }
+        setAssignedShapes(ids)
     }
 
     func setExternalDisplayConnected(_ connected: Bool, resolution: CGSize?) {
@@ -617,6 +702,7 @@ final class ProjectStore: ObservableObject {
         ) { [weak self] _ in
             Task { @MainActor [weak self] in
                 self?.handlePlaybackInterruption()
+                self?.videoPool?.clearPreloaded()
                 self?.flushRecoverySave()
             }
         }

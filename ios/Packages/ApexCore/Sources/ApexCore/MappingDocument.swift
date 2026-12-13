@@ -414,6 +414,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
     public var fxStack: [FXItem]
     /// Splits `fxStack` into pre-crop (`0..<fxCropSplitIndex`) and post-crop (`fxCropSplitIndex...`).
     public var fxCropSplitIndex: Int
+    public var isVisible: Bool
     public var isBankActive: Bool
     public var videoCropUsesFittedCanvasCoordinates: Bool
     public var extraFields: [String: JSONValue]
@@ -463,6 +464,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
         borderGlowEnabled: Bool = false,
         fxStack: [FXItem] = [],
         fxCropSplitIndex: Int = 0,
+        isVisible: Bool = true,
         isBankActive: Bool = false,
         videoCropUsesFittedCanvasCoordinates: Bool = true,
         extraFields: [String: JSONValue] = [:]
@@ -479,6 +481,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
         self.borderGlowEnabled = borderGlowEnabled
         self.fxStack = fxStack
         self.fxCropSplitIndex = fxCropSplitIndex
+        self.isVisible = isVisible
         self.isBankActive = isBankActive
         self.videoCropUsesFittedCanvasCoordinates = videoCropUsesFittedCanvasCoordinates
         self.extraFields = extraFields
@@ -487,7 +490,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
     private static let knownKeys: Set<String> = [
         "slotID", "name", "input", "cropRect", "opacity", "selectedWarpIDs",
         "maskWarpIDs", "maskInverse", "fillViewEnabled", "borderGlowEnabled",
-        "fxStack", "fxCropSplitIndex", "isBankActive", "videoCropUsesFittedCanvasCoordinates"
+        "fxStack", "fxCropSplitIndex", "isVisible", "isBankActive", "videoCropUsesFittedCanvasCoordinates"
     ]
 
     public init(from decoder: Decoder) throws {
@@ -504,6 +507,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
         self.borderGlowEnabled = try container.decodeIfPresent(Bool.self, forKey: DynamicCodingKey("borderGlowEnabled")) ?? false
         self.fxStack = try container.decodeIfPresent([FXItem].self, forKey: DynamicCodingKey("fxStack")) ?? []
         self.fxCropSplitIndex = try container.decodeIfPresent(Int.self, forKey: DynamicCodingKey("fxCropSplitIndex")) ?? 0
+        self.isVisible = try container.decodeIfPresent(Bool.self, forKey: DynamicCodingKey("isVisible")) ?? true
         self.isBankActive = try container.decodeIfPresent(Bool.self, forKey: DynamicCodingKey("isBankActive")) ?? false
         self.videoCropUsesFittedCanvasCoordinates = try container.decodeIfPresent(
             Bool.self,
@@ -526,6 +530,7 @@ public struct VisualSlot: Identifiable, Equatable, Hashable, Sendable, Codable {
         try container.encode(borderGlowEnabled, forKey: DynamicCodingKey("borderGlowEnabled"))
         try container.encode(fxStack, forKey: DynamicCodingKey("fxStack"))
         try container.encode(fxCropSplitIndex, forKey: DynamicCodingKey("fxCropSplitIndex"))
+        try container.encode(isVisible, forKey: DynamicCodingKey("isVisible"))
         try container.encode(isBankActive, forKey: DynamicCodingKey("isBankActive"))
         try container.encode(videoCropUsesFittedCanvasCoordinates, forKey: DynamicCodingKey("videoCropUsesFittedCanvasCoordinates"))
         try container.encodeUnknownFields(extraFields)

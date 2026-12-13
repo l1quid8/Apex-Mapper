@@ -58,7 +58,7 @@ public enum ShowTimelineEngine {
     // MARK: - Validation
 
     public static func validate(show: ShowSection) throws {
-        guard show.version >= 1 else {
+        guard show.version >= 1 && show.version <= ShowSection.currentSchemaVersion else {
             throw ShowValidationError.unsupportedSchemaVersion(show.version)
         }
         guard !show.scenes.isEmpty else {
@@ -128,6 +128,31 @@ public enum ShowTimelineEngine {
     }
 
     public static func validate(document: MappingDocument) throws {
+        var warpIDs = Set<String>()
+        warpIDs.reserveCapacity(document.mapping.warpViews.count)
+        for warp in document.mapping.warpViews {
+            let trimmedWarpID = warp.warpID.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmedWarpID.isEmpty else {
+                throw ShowValidationError.emptyWarpID
+            }
+            guard warpIDs.insert(warp.warpID).inserted else {
+                throw ShowValidationError.duplicateWarpID(warp.warpID)
+            }
+        }
+
+        let legacySceneLabel = document.play.show?.activeSceneID ?? defaultMigratedSceneID
+        var bankSlotIDs = Set<String>()
+        bankSlotIDs.reserveCapacity(document.play.slots.count)
+        for slot in document.play.slots {
+            let trimmedSlotID = slot.slotID.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmedSlotID.isEmpty else {
+                throw ShowValidationError.emptySlotID(sceneID: legacySceneLabel)
+            }
+            guard bankSlotIDs.insert(slot.slotID).inserted else {
+                throw ShowValidationError.duplicateSlotID(sceneID: legacySceneLabel, slotID: slot.slotID)
+            }
+        }
+
         if let show = document.play.show {
             try validate(show: show)
         }
@@ -307,6 +332,14 @@ public enum ShowTimelineEngine {
         activate: Bool = true,
         in show: inout ShowSection
     ) throws -> ShowScene {
+        let trimmedID = id.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedID.isEmpty else {
+            throw ShowOperationError.emptyIdentifier(kind: "scene")
+        }
+        guard !show.scenes.contains(where: { $0.id == id }) else {
+            throw ShowOperationError.duplicateIdentifier(kind: "scene", id: id)
+        }
+
         let resolvedName: String
         if let name {
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -456,6 +489,13 @@ public enum ShowTimelineEngine {
         guard let index = show.scenes.firstIndex(where: { $0.id == sceneID }) else {
             throw ShowOperationError.sceneNotFound(sceneID)
         }
+        let trimmedNewID = newID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedNewID.isEmpty else {
+            throw ShowOperationError.emptyIdentifier(kind: "scene")
+        }
+        guard !show.scenes.contains(where: { $0.id == newID }) else {
+            throw ShowOperationError.duplicateIdentifier(kind: "scene", id: newID)
+        }
         let resolvedName: String?
         if let name {
             let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -580,6 +620,13 @@ public enum ShowTimelineEngine {
         id: String = UUID().uuidString,
         in show: inout ShowSection
     ) throws -> ShowClip {
+        let trimmedClipID = id.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedClipID.isEmpty else {
+            throw ShowOperationError.emptyIdentifier(kind: "clip")
+        }
+        guard !show.clips.contains(where: { $0.id == id }) else {
+            throw ShowOperationError.duplicateIdentifier(kind: "clip", id: id)
+        }
         guard show.scenes.contains(where: { $0.id == sceneID }) else {
             throw ShowOperationError.sceneNotFound(sceneID)
         }
@@ -691,6 +738,9 @@ public enum ShowTimelineEngine {
         var candidateTotal: Int64 = 0
         for (i, clip) in show.clips.enumerated() {
             let dur = (i == index) ? newDuration : clip.durationTicks
+            guard dur > 0 else {
+                throw ShowOperationError.invalidClipDuration(dur)
+            }
             let (next, overflow) = candidateTotal.addingReportingOverflow(dur)
             if overflow {
                 throw ShowOperationError.timelineOverflow
@@ -731,11 +781,19 @@ public enum ShowTimelineEngine {
         rightClipID: String = UUID().uuidString,
         in show: inout ShowSection
     ) throws -> (left: ShowClip, right: ShowClip) {
+        let trimmedRightID = rightClipID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedRightID.isEmpty else {
+            throw ShowOperationError.emptyIdentifier(kind: "clip")
+        }
+        guard !show.clips.contains(where: { $0.id == rightClipID }) else {
+            throw ShowOperationError.duplicateIdentifier(kind: "clip", id: rightClipID)
+        }
+
+        let total = try checkedTotalDuration(for: show.clips)
         let intervals = clipIntervals(for: show.clips)
-        guard let last = intervals.last else {
+        guard !intervals.isEmpty else {
             throw ShowOperationError.splitOutOfBounds(ticks: timelineTicks)
         }
-        let total = last.endTicks
 
         if timelineTicks < 0 || timelineTicks > total {
             throw ShowOperationError.splitOutOfBounds(ticks: timelineTicks)
@@ -749,6 +807,12 @@ public enum ShowTimelineEngine {
         }
         if timelineTicks == target.startTicks {
             throw ShowOperationError.splitAtBoundary(ticks: timelineTicks)
+        }
+        guard target.clip.sourceStartTicks >= 0 else {
+            throw ShowOperationError.invalidSourceStart(target.clip.sourceStartTicks)
+        }
+        guard target.clip.durationTicks > 0 else {
+            throw ShowOperationError.invalidClipDuration(target.clip.durationTicks)
         }
 
         let leftDuration = timelineTicks - target.startTicks
@@ -804,7 +868,24 @@ public enum ShowTimelineEngine {
         guard let index = show.clips.firstIndex(where: { $0.id == clipID }) else {
             throw ShowOperationError.clipNotFound(clipID)
         }
+        let trimmedNewID = newID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedNewID.isEmpty else {
+            throw ShowOperationError.emptyIdentifier(kind: "clip")
+        }
+        guard !show.clips.contains(where: { $0.id == newID }) else {
+            throw ShowOperationError.duplicateIdentifier(kind: "clip", id: newID)
+        }
         let original = show.clips[index]
+        guard original.durationTicks > 0 else {
+            throw ShowOperationError.invalidClipDuration(original.durationTicks)
+        }
+        guard original.sourceStartTicks >= 0 else {
+            throw ShowOperationError.invalidSourceStart(original.sourceStartTicks)
+        }
+        let (_, sourceOverflow) = original.sourceStartTicks.addingReportingOverflow(original.durationTicks)
+        if sourceOverflow {
+            throw ShowOperationError.timelineOverflow
+        }
         let currentTotal = try checkedTotalDuration(for: show.clips)
         let (_, overflow) = currentTotal.addingReportingOverflow(original.durationTicks)
         if overflow {
@@ -869,6 +950,13 @@ public enum ShowTimelineEngine {
     ) throws -> (clip: ShowClip, scene: ShowScene) {
         guard let clipIndex = show.clips.firstIndex(where: { $0.id == clipID }) else {
             throw ShowOperationError.clipNotFound(clipID)
+        }
+        let trimmedNewSceneID = newSceneID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedNewSceneID.isEmpty else {
+            throw ShowOperationError.emptyIdentifier(kind: "scene")
+        }
+        guard !show.scenes.contains(where: { $0.id == newSceneID }) else {
+            throw ShowOperationError.duplicateIdentifier(kind: "scene", id: newSceneID)
         }
         let originalSceneID = show.clips[clipIndex].sceneID
         guard let sceneIndex = show.scenes.firstIndex(where: { $0.id == originalSceneID }) else {
@@ -942,6 +1030,293 @@ public enum ShowTimelineEngine {
             }
             document.play.show = show
         }
+    }
+
+    // MARK: - Layer Reorder, Same-Side Effect Reorder, and Slot Operations
+
+    /// Safely moves elements at `fromOffsets` to `toOffset` (matching SwiftUI `List.onMove` semantics)
+    /// without crashing on out-of-bounds indices.
+    @discardableResult
+    public static func safeMove<T: Equatable>(
+        in array: inout [T],
+        fromOffsets: IndexSet,
+        toOffset: Int
+    ) -> Bool {
+        guard !fromOffsets.isEmpty, array.count > 1 else { return false }
+        guard toOffset >= 0 && toOffset <= array.count else { return false }
+        guard fromOffsets.allSatisfy({ array.indices.contains($0) }) else { return false }
+
+        let sortedIndices = fromOffsets.sorted()
+        let moving = sortedIndices.map { array[$0] }
+        let removedBeforeDestination = sortedIndices.reduce(0) { $0 + ($1 < toOffset ? 1 : 0) }
+        let adjustedDestination = min(max(toOffset - removedBeforeDestination, 0), array.count - moving.count)
+
+        var updated = array
+        for index in sortedIndices.reversed() {
+            updated.remove(at: index)
+        }
+        updated.insert(contentsOf: moving, at: adjustedDestination)
+        guard updated != array else { return false }
+        array = updated
+        return true
+    }
+
+    @discardableResult
+    public static func moveWarp(
+        from sourceIndex: Int,
+        to destinationIndex: Int,
+        in document: inout MappingDocument
+    ) -> Bool {
+        guard document.mapping.warpViews.indices.contains(sourceIndex),
+              document.mapping.warpViews.indices.contains(destinationIndex),
+              sourceIndex != destinationIndex else {
+            return false
+        }
+        let moved = document.mapping.warpViews.remove(at: sourceIndex)
+        document.mapping.warpViews.insert(moved, at: destinationIndex)
+        return true
+    }
+
+    @discardableResult
+    public static func moveWarp(
+        id warpID: String,
+        toIndex destinationIndex: Int,
+        in document: inout MappingDocument
+    ) -> Bool {
+        guard let sourceIndex = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
+              document.mapping.warpViews.indices.contains(destinationIndex),
+              sourceIndex != destinationIndex else {
+            return false
+        }
+        let moved = document.mapping.warpViews.remove(at: sourceIndex)
+        document.mapping.warpViews.insert(moved, at: destinationIndex)
+        return true
+    }
+
+    @discardableResult
+    public static func moveWarps(
+        fromOffsets: IndexSet,
+        toOffset: Int,
+        in document: inout MappingDocument
+    ) -> Bool {
+        safeMove(in: &document.mapping.warpViews, fromOffsets: fromOffsets, toOffset: toOffset)
+    }
+
+    /// Reorders an effect strictly within the same side of `fxCropSplitIndex` (either both pre-crop or both post-crop).
+    /// Returns `false` if indices are out of bounds, identical, or cross the crop boundary.
+    @discardableResult
+    public static func moveFXWithinSameSide(
+        in slot: inout VisualSlot,
+        from sourceIndex: Int,
+        to destinationIndex: Int
+    ) -> Bool {
+        guard slot.fxStack.indices.contains(sourceIndex),
+              slot.fxStack.indices.contains(destinationIndex),
+              sourceIndex != destinationIndex else {
+            return false
+        }
+        let split = min(max(slot.fxCropSplitIndex, 0), slot.fxStack.count)
+        let sourceIsPreCrop = sourceIndex < split
+        let destinationIsPreCrop = destinationIndex < split
+        guard sourceIsPreCrop == destinationIsPreCrop else {
+            return false
+        }
+        let item = slot.fxStack.remove(at: sourceIndex)
+        slot.fxStack.insert(item, at: destinationIndex)
+        slot.fxCropSplitIndex = split
+        return true
+    }
+
+    /// Reorders an effect using side-local indices (`0..<preCropFX.count` or `0..<postCropFX.count`),
+    /// leaving `fxCropSplitIndex` invariant.
+    @discardableResult
+    public static func moveFX(
+        in slot: inout VisualSlot,
+        fromLocalIndex sourceLocal: Int,
+        toLocalIndex destinationLocal: Int,
+        preCrop: Bool
+    ) -> Bool {
+        let split = min(max(slot.fxCropSplitIndex, 0), slot.fxStack.count)
+        let baseOffset = preCrop ? 0 : split
+        let sideCount = preCrop ? split : (slot.fxStack.count - split)
+        guard sideCount > 1,
+              (0..<sideCount).contains(sourceLocal),
+              (0..<sideCount).contains(destinationLocal),
+              sourceLocal != destinationLocal else {
+            return false
+        }
+        return moveFXWithinSameSide(
+            in: &slot,
+            from: baseOffset + sourceLocal,
+            to: baseOffset + destinationLocal
+        )
+    }
+
+    /// Reorders effects within the pre-crop or post-crop section using SwiftUI `IndexSet` + `toOffset` semantics.
+    @discardableResult
+    public static func moveFX(
+        in slot: inout VisualSlot,
+        fromOffsets: IndexSet,
+        toOffset: Int,
+        preCrop: Bool
+    ) -> Bool {
+        let split = min(max(slot.fxCropSplitIndex, 0), slot.fxStack.count)
+        var sliceArray = preCrop ? Array(slot.fxStack[..<split]) : Array(slot.fxStack[split...])
+        guard safeMove(in: &sliceArray, fromOffsets: fromOffsets, toOffset: toOffset) else {
+            return false
+        }
+        if preCrop {
+            slot.fxStack.replaceSubrange(0..<split, with: sliceArray)
+        } else {
+            slot.fxStack.replaceSubrange(split..<slot.fxStack.count, with: sliceArray)
+        }
+        slot.fxCropSplitIndex = split
+        return true
+    }
+
+    @discardableResult
+    public static func moveSlot(
+        from sourceIndex: Int,
+        to destinationIndex: Int,
+        in play: inout PlaySection
+    ) -> Bool {
+        guard play.slots.indices.contains(sourceIndex),
+              play.slots.indices.contains(destinationIndex),
+              sourceIndex != destinationIndex else {
+            return false
+        }
+        let activeID = play.slots.indices.contains(play.activeSlotIndex)
+            ? play.slots[play.activeSlotIndex].slotID
+            : nil
+        let moved = play.slots.remove(at: sourceIndex)
+        play.slots.insert(moved, at: destinationIndex)
+        if let activeID, let newActive = play.slots.firstIndex(where: { $0.slotID == activeID }) {
+            play.activeSlotIndex = newActive
+        } else {
+            play.activeSlotIndex = clampSlotIndex(play.activeSlotIndex, slotCount: play.slots.count)
+        }
+        if play.show != nil {
+            synchronizeShowFromActiveBank(&play)
+        }
+        return true
+    }
+
+    @discardableResult
+    public static func moveSlot(
+        id slotID: String,
+        toIndex destinationIndex: Int,
+        in play: inout PlaySection
+    ) -> Bool {
+        guard let sourceIndex = play.slots.firstIndex(where: { $0.slotID == slotID }) else {
+            return false
+        }
+        return moveSlot(from: sourceIndex, to: destinationIndex, in: &play)
+    }
+
+    @discardableResult
+    public static func moveSlots(
+        fromOffsets: IndexSet,
+        toOffset: Int,
+        in play: inout PlaySection
+    ) -> Bool {
+        let activeID = play.slots.indices.contains(play.activeSlotIndex)
+            ? play.slots[play.activeSlotIndex].slotID
+            : nil
+        guard safeMove(in: &play.slots, fromOffsets: fromOffsets, toOffset: toOffset) else {
+            return false
+        }
+        if let activeID, let newActive = play.slots.firstIndex(where: { $0.slotID == activeID }) {
+            play.activeSlotIndex = newActive
+        } else {
+            play.activeSlotIndex = clampSlotIndex(play.activeSlotIndex, slotCount: play.slots.count)
+        }
+        if play.show != nil {
+            synchronizeShowFromActiveBank(&play)
+        }
+        return true
+    }
+
+    @discardableResult
+    public static func duplicateSlot(
+        id slotID: String,
+        newID: String = UUID().uuidString,
+        in play: inout PlaySection
+    ) -> VisualSlot? {
+        let trimmedID = newID.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedID.isEmpty,
+              !play.slots.contains(where: { $0.slotID == newID }),
+              let index = play.slots.firstIndex(where: { $0.slotID == slotID }) else {
+            return nil
+        }
+        var copy = play.slots[index]
+        copy.slotID = newID
+        copy.name = copy.name.isEmpty
+            ? "Slot \(play.slots.count + 1)"
+            : "\(copy.name) Copy"
+        play.slots.insert(copy, at: index + 1)
+        play.activeSlotIndex = index + 1
+        if play.show != nil {
+            synchronizeShowFromActiveBank(&play)
+        }
+        return copy
+    }
+
+    @discardableResult
+    public static func setSlotVisibility(
+        id slotID: String,
+        isVisible: Bool,
+        in play: inout PlaySection
+    ) -> Bool {
+        guard let index = play.slots.firstIndex(where: { $0.slotID == slotID }),
+              play.slots[index].isVisible != isVisible else {
+            return false
+        }
+        play.slots[index].isVisible = isVisible
+        if play.show != nil {
+            synchronizeShowFromActiveBank(&play)
+        }
+        return true
+    }
+
+    @discardableResult
+    public static func toggleSlotVisibility(
+        id slotID: String,
+        in play: inout PlaySection
+    ) -> Bool {
+        guard let index = play.slots.firstIndex(where: { $0.slotID == slotID }) else {
+            return false
+        }
+        play.slots[index].isVisible.toggle()
+        if play.show != nil {
+            synchronizeShowFromActiveBank(&play)
+        }
+        return true
+    }
+
+    @discardableResult
+    public static func removeSlot(
+        id slotID: String,
+        in play: inout PlaySection
+    ) -> VisualSlot? {
+        guard play.slots.count > 1,
+              let index = play.slots.firstIndex(where: { $0.slotID == slotID }) else {
+            return nil
+        }
+        let activeID = play.slots.indices.contains(play.activeSlotIndex)
+            ? play.slots[play.activeSlotIndex].slotID
+            : nil
+        let removed = play.slots.remove(at: index)
+        if activeID == slotID {
+            play.activeSlotIndex = min(index, play.slots.count - 1)
+        } else if let activeID, let newActive = play.slots.firstIndex(where: { $0.slotID == activeID }) {
+            play.activeSlotIndex = newActive
+        } else {
+            play.activeSlotIndex = clampSlotIndex(play.activeSlotIndex, slotCount: play.slots.count)
+        }
+        if play.show != nil {
+            synchronizeShowFromActiveBank(&play)
+        }
+        return removed
     }
 
     // MARK: - Private Helpers

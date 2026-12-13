@@ -50,29 +50,42 @@ extension ProjectStore {
 
     // MARK: - Layer Reordering & Visibility
 
-    func moveWarp(fromOffsets: IndexSet, toOffset: Int) {
-        guard !fromOffsets.isEmpty, document.mapping.warpViews.count > 1 else { return }
-        var reordered = document.mapping.warpViews
-        reordered.move(fromOffsets: fromOffsets, toOffset: toOffset)
-        guard reordered != document.mapping.warpViews else { return }
-
+    @discardableResult
+    func moveWarp(fromOffsets: IndexSet, toOffset: Int) -> Bool {
+        var working = document
+        guard ShowTimelineEngine.moveWarps(fromOffsets: fromOffsets, toOffset: toOffset, in: &working) else {
+            return false
+        }
         pushUndoSnapshot()
-        document.mapping.warpViews = reordered
+        document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        return true
     }
 
-    func moveWarp(id: String, toIndex destinationIndex: Int) {
-        guard document.mapping.warpViews.count > 1,
-              let sourceIndex = document.mapping.warpViews.firstIndex(where: { $0.warpID == id }) else {
-            return
+    @discardableResult
+    func moveWarp(from sourceIndex: Int, to destinationIndex: Int) -> Bool {
+        var working = document
+        guard ShowTimelineEngine.moveWarp(from: sourceIndex, to: destinationIndex, in: &working) else {
+            return false
         }
-        let targetIndex = min(max(destinationIndex, 0), document.mapping.warpViews.count - 1)
-        guard sourceIndex != targetIndex else { return }
-
         pushUndoSnapshot()
-        let moved = document.mapping.warpViews.remove(at: sourceIndex)
-        document.mapping.warpViews.insert(moved, at: targetIndex)
+        document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        return true
+    }
+
+    @discardableResult
+    func moveWarp(id: String, toIndex destinationIndex: Int) -> Bool {
+        guard document.mapping.warpViews.count > 1 else { return false }
+        let targetIndex = min(max(destinationIndex, 0), document.mapping.warpViews.count - 1)
+        var working = document
+        guard ShowTimelineEngine.moveWarp(id: id, toIndex: targetIndex, in: &working) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        return true
     }
 
     func setWarpVisibility(id: String, isVisible: Bool) {
@@ -114,7 +127,9 @@ extension ProjectStore {
         )
         document.mapping.warpViews.append(copy)
         if !document.play.slots.isEmpty {
-            document.play.slots[activeSlotIndex].selectedWarpIDs.append(newID)
+            if let slot = activeSlot, !slot.usesAllShapes {
+                document.play.slots[activeSlotIndex].assignShapes(slot.selectedWarpIDs + [newID])
+            }
         }
         selectWarp(newID)
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)

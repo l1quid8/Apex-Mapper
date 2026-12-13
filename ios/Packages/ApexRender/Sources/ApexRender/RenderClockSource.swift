@@ -30,6 +30,12 @@ public final class SharedRenderClock: @unchecked Sendable {
         return _isPlaying
     }
 
+    public var anchorHostTime: CFTimeInterval {
+        lock.lock()
+        defer { lock.unlock() }
+        return _anchorHostTime
+    }
+
     /// Switches back to continuous live free-running time (shared epoch across all screens).
     public func setLiveMode(resetEpoch: Bool = false, hostTime: CFTimeInterval = CACurrentMediaTime()) {
         lock.lock()
@@ -71,8 +77,8 @@ public final class SharedRenderClock: @unchecked Sendable {
         }
     }
 
-    /// Deterministic shader/FX time in seconds at `hostTime`.
-    public func elapsedSeconds(at hostTime: CFTimeInterval = CACurrentMediaTime()) -> Float {
+    /// High-precision deterministic media/shader time in seconds at `hostTime`.
+    public func mediaSeconds(at hostTime: CFTimeInterval = CACurrentMediaTime()) -> Double {
         lock.lock()
         defer { lock.unlock() }
 
@@ -80,12 +86,12 @@ public final class SharedRenderClock: @unchecked Sendable {
             guard hostTime.isFinite else { return 0 }
             let delta = hostTime - _epochHostTime
             guard delta.isFinite else { return 0 }
-            return Float(max(0.0, delta))
+            return max(0.0, delta)
         }
 
         let base = max(0.0, _baseMediaSeconds)
         guard _isPlaying else {
-            return Float(base)
+            return base
         }
 
         let rawDelta: Double = hostTime.isFinite ? (hostTime - _anchorHostTime) : 0
@@ -95,6 +101,11 @@ public final class SharedRenderClock: @unchecked Sendable {
         }
         let total = base + delta
         guard total.isFinite else { return 0 }
-        return Float(max(0.0, total))
+        return max(0.0, total)
+    }
+
+    /// Deterministic shader/FX time in seconds at `hostTime`.
+    public func elapsedSeconds(at hostTime: CFTimeInterval = CACurrentMediaTime()) -> Float {
+        Float(mediaSeconds(at: hostTime))
     }
 }

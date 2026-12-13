@@ -177,6 +177,7 @@ public final class ThumbnailRenderer: @unchecked Sendable {
         case .slot(let slot, let elapsed):
             var adjusted = slot
             adjusted.selectedWarpIDs = [unitQuadID]
+            adjusted.isVisible = true
             let safeOpacity = slot.opacity.isFinite ? max(slot.opacity, 0.25) : 1.0
             adjusted.opacity = min(safeOpacity, 1.0)
             adjusted.maskWarpIDs = []

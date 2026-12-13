@@ -255,6 +255,7 @@ public enum RenderSceneBuilder {
         var batches: [RenderSlotBatch] = []
         // First slot draws back-most, matching .mapping.json stacking order.
         for slot in document.play.slots {
+            guard slot.isVisible else { continue }
             let clampedOpacity = Float(min(max(slot.opacity, 0.0), 1.0))
             guard clampedOpacity > 0.001 else { continue }
 

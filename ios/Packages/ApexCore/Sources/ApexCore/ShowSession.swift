@@ -120,9 +120,20 @@ public struct ShowSession: Equatable, Sendable {
         }
     }
 
+    public mutating func beginTimelineEdit() {
+        isPlaying = false
+        beginUndoGroup()
+    }
+
+    public mutating func endTimelineEdit() {
+        endUndoGroup()
+    }
+
     @discardableResult
     public mutating func undo() -> Bool {
         guard let previous = undoStack.popLast() else { return false }
+        undoGroupDepth = 0
+        undoGroupCapturedSnapshot = false
         redoStack.append(Snapshot(document: document, selectedWarpID: selectedWarpID))
         document = ShowTimelineEngine.migratingLegacyShowIfNeeded(in: previous.document)
         selectedWarpID = previous.selectedWarpID
@@ -134,6 +145,8 @@ public struct ShowSession: Equatable, Sendable {
     @discardableResult
     public mutating func redo() -> Bool {
         guard let next = redoStack.popLast() else { return false }
+        undoGroupDepth = 0
+        undoGroupCapturedSnapshot = false
         undoStack.append(Snapshot(document: document, selectedWarpID: selectedWarpID))
         document = ShowTimelineEngine.migratingLegacyShowIfNeeded(in: next.document)
         selectedWarpID = next.selectedWarpID
@@ -199,6 +212,159 @@ public struct ShowSession: Equatable, Sendable {
         return true
     }
 
+    // MARK: - Layer, Effect & Slot Commands
+
+    @discardableResult
+    public mutating func moveWarp(id warpID: String, toIndex destinationIndex: Int) -> Bool {
+        var working = document
+        guard ShowTimelineEngine.moveWarp(id: warpID, toIndex: destinationIndex, in: &working) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        return true
+    }
+
+    @discardableResult
+    public mutating func moveWarps(fromOffsets: IndexSet, toOffset: Int) -> Bool {
+        var working = document
+        guard ShowTimelineEngine.moveWarps(fromOffsets: fromOffsets, toOffset: toOffset, in: &working) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        return true
+    }
+
+    @discardableResult
+    public mutating func moveFXWithinSameSide(
+        slotID: String? = nil,
+        from sourceIndex: Int,
+        to destinationIndex: Int
+    ) -> Bool {
+        var working = document
+        let targetIndex: Int?
+        if let slotID {
+            targetIndex = working.play.slots.firstIndex(where: { $0.slotID == slotID })
+        } else {
+            targetIndex = working.play.slots.isEmpty
+                ? nil
+                : min(max(working.play.activeSlotIndex, 0), working.play.slots.count - 1)
+        }
+        guard let idx = targetIndex,
+              ShowTimelineEngine.moveFXWithinSameSide(
+                in: &working.play.slots[idx],
+                from: sourceIndex,
+                to: destinationIndex
+              ) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        ShowTimelineEngine.synchronizeShowFromActiveBank(&document.play)
+        isPlaying = false
+        isTimelinePreviewActive = false
+        return true
+    }
+
+    @discardableResult
+    public mutating func moveFX(
+        slotID: String? = nil,
+        fromLocalIndex sourceLocal: Int,
+        toLocalIndex destinationLocal: Int,
+        preCrop: Bool
+    ) -> Bool {
+        var working = document
+        let targetIndex: Int?
+        if let slotID {
+            targetIndex = working.play.slots.firstIndex(where: { $0.slotID == slotID })
+        } else {
+            targetIndex = working.play.slots.isEmpty
+                ? nil
+                : min(max(working.play.activeSlotIndex, 0), working.play.slots.count - 1)
+        }
+        guard let idx = targetIndex,
+              ShowTimelineEngine.moveFX(
+                in: &working.play.slots[idx],
+                fromLocalIndex: sourceLocal,
+                toLocalIndex: destinationLocal,
+                preCrop: preCrop
+              ) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        ShowTimelineEngine.synchronizeShowFromActiveBank(&document.play)
+        isPlaying = false
+        isTimelinePreviewActive = false
+        return true
+    }
+
+    @discardableResult
+    public mutating func moveSlot(id slotID: String, toIndex destinationIndex: Int) -> Bool {
+        var working = document
+        guard ShowTimelineEngine.moveSlot(id: slotID, toIndex: destinationIndex, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        isPlaying = false
+        isTimelinePreviewActive = false
+        return true
+    }
+
+    @discardableResult
+    public mutating func moveSlots(fromOffsets: IndexSet, toOffset: Int) -> Bool {
+        var working = document
+        guard ShowTimelineEngine.moveSlots(fromOffsets: fromOffsets, toOffset: toOffset, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        isPlaying = false
+        isTimelinePreviewActive = false
+        return true
+    }
+
+    @discardableResult
+    public mutating func duplicateSlot(id slotID: String, newID: String = UUID().uuidString) -> VisualSlot? {
+        var working = document
+        guard let copy = ShowTimelineEngine.duplicateSlot(id: slotID, newID: newID, in: &working.play) else {
+            return nil
+        }
+        pushUndoSnapshot()
+        document = working
+        isPlaying = false
+        isTimelinePreviewActive = false
+        return copy
+    }
+
+    @discardableResult
+    public mutating func setSlotVisibility(id slotID: String, isVisible: Bool) -> Bool {
+        var working = document
+        guard ShowTimelineEngine.setSlotVisibility(id: slotID, isVisible: isVisible, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        isPlaying = false
+        isTimelinePreviewActive = false
+        return true
+    }
+
+    @discardableResult
+    public mutating func toggleSlotVisibility(id slotID: String) -> Bool {
+        var working = document
+        guard ShowTimelineEngine.toggleSlotVisibility(id: slotID, in: &working.play) else {
+            return false
+        }
+        pushUndoSnapshot()
+        document = working
+        isPlaying = false
+        isTimelinePreviewActive = false
+        return true
+    }
+
     // MARK: - Scene Commands
 
     @discardableResult
@@ -247,8 +413,10 @@ public struct ShowSession: Equatable, Sendable {
             color: color,
             in: &working
         )
-        pushUndoSnapshot()
-        document = working
+        if working != document {
+            pushUndoSnapshot()
+            document = working
+        }
         return updated
     }
 
@@ -281,8 +449,10 @@ public struct ShowSession: Equatable, Sendable {
     public mutating func moveScene(id sceneID: String, toIndex destinationIndex: Int) throws {
         var working = document
         try ShowTimelineEngine.moveScene(id: sceneID, toIndex: destinationIndex, in: &working)
-        pushUndoSnapshot()
-        document = working
+        if working != document {
+            pushUndoSnapshot()
+            document = working
+        }
     }
 
     public mutating func removeScene(id sceneID: String) throws {
@@ -321,9 +491,11 @@ public struct ShowSession: Equatable, Sendable {
     public mutating func moveClip(id clipID: String, toIndex destinationIndex: Int) throws {
         var working = document
         try ShowTimelineEngine.moveClip(id: clipID, toIndex: destinationIndex, in: &working)
-        pushUndoSnapshot()
-        document = working
         isPlaying = false
+        if working != document {
+            pushUndoSnapshot()
+            document = working
+        }
         clampPlayheadAndPreview()
     }
 
@@ -340,9 +512,11 @@ public struct ShowSession: Equatable, Sendable {
             durationTicks: durationTicks,
             in: &working
         )
-        pushUndoSnapshot()
-        document = working
         isPlaying = false
+        if working != document {
+            pushUndoSnapshot()
+            document = working
+        }
         clampPlayheadAndPreview()
         return trimmed
     }
@@ -426,11 +600,15 @@ public struct ShowSession: Equatable, Sendable {
     }
 
     public mutating func play() {
-        guard totalTimelineTicks > 0 else {
+        let total = totalTimelineTicks
+        guard total > 0 else {
             isPlaying = false
             isTimelinePreviewActive = false
             playheadTicks = 0
             return
+        }
+        if playheadTicks >= total {
+            playheadTicks = 0
         }
         isPlaying = true
         isTimelinePreviewActive = true
