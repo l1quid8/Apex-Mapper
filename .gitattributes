@@ -1,7 +1,6 @@
-*.ipa filter=lfs diff=lfs merge=lfs -text
-*.bin filter=lfs diff=lfs merge=lfs -text
-*.car filter=lfs diff=lfs merge=lfs -text
-*.metallib filter=lfs diff=lfs merge=lfs -text
-app/LazyLighting filter=lfs diff=lfs merge=lfs -text
-*.framework/FBSDKCoreKit filter=lfs diff=lfs merge=lfs -text
+# Big binaries, not source: keep them in LFS so the history stays usable.
+# The extracted app bundle is one blanket rule; everything under it is binary.
+lazylighting/LazyLighting.ipa filter=lfs diff=lfs merge=lfs -text
 lazylighting/app/** filter=lfs diff=lfs merge=lfs -text
+# LLVM bitcode. The .ll disassembly beside it is text and stays plain.
+lazylighting/bitcode/*.bc filter=lfs diff=lfs merge=lfs -text

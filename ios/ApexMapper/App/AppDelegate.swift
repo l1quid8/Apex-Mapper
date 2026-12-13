@@ -14,11 +14,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         configurationForConnecting connectingSceneSession: UISceneSession,
         options: UIScene.ConnectionOptions
     ) -> UISceneConfiguration {
-        let externalRoles: Set<UISceneSession.Role> = [
-            .windowExternalDisplayNonInteractive,
-            UISceneSession.Role(rawValue: "UIWindowSceneSessionRoleExternalDisplay")
-        ]
-        if externalRoles.contains(connectingSceneSession.role) {
+        // On iOS 17+, wired and wireless projection use the same non-interactive role.
+        if connectingSceneSession.role == .windowExternalDisplayNonInteractive {
             let config = UISceneConfiguration(
                 name: "External Display Scene",
                 sessionRole: connectingSceneSession.role

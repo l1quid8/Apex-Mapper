@@ -31,7 +31,7 @@ final class ProjectStore: ObservableObject {
         SlotVideoPlaybackPool(device: $0, mediaStore: .shared)
     }
 
-    private var undoStack: [MappingDocument] = []
+    private var undoStack: [(document: MappingDocument, selectedWarpID: String?)] = []
     private let maxUndoDepth = 30
 
     var canUndo: Bool { !undoStack.isEmpty }
@@ -57,7 +57,7 @@ final class ProjectStore: ObservableObject {
     }
 
     func pushUndoSnapshot() {
-        undoStack.append(document)
+        undoStack.append((document, selectedWarpID))
         if undoStack.count > maxUndoDepth {
             undoStack.removeFirst(undoStack.count - maxUndoDepth)
         }
@@ -65,10 +65,8 @@ final class ProjectStore: ObservableObject {
 
     func undo() {
         guard let previous = undoStack.popLast() else { return }
-        document = previous
-        if let selectedWarpID, document.warpView(id: selectedWarpID) == nil {
-            self.selectedWarpID = document.mapping.warpViews.first?.warpID
-        }
+        document = previous.document
+        selectedWarpID = previous.selectedWarpID
         activeSnapTarget = nil
     }
 
@@ -166,12 +164,15 @@ final class ProjectStore: ObservableObject {
     }
 
     func duplicateSelectedQuad() {
-        guard let current = selectedWarp else { return }
+        guard let current = selectedWarp,
+              let shifted = QuadDuplicator.duplicatedCopy(
+                  of: current.points,
+                  canvasRect: document.mapping.canvasRect
+              ) else {
+            return
+        }
         pushUndoSnapshot()
         let newID = UUID().uuidString
-        let shifted = current.points.map {
-            NormalizedPoint(x: min($0.x + 0.05, 0.98), y: min($0.y + 0.05, 0.98))
-        }
         let copy = WarpView(
             warpID: newID,
             kind: current.kind,
@@ -179,7 +180,8 @@ final class ProjectStore: ObservableObject {
             cornerRadius: current.cornerRadius,
             isSphere: current.isSphere,
             isVisible: true,
-            isSelected: true
+            isSelected: true,
+            extraFields: current.extraFields
         )
         document.mapping.warpViews.append(copy)
         if !document.play.slots.isEmpty {
