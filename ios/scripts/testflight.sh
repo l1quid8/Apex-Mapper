@@ -12,6 +12,13 @@
 # Set APEX_ARCHIVE_ONLY=1 to stop after the archive, with no upload and no key.
 set -eu
 
+# Xcode's export step runs /usr/bin/rsync, which starts a second rsync found
+# through PATH. A Homebrew rsync there rejects Apple's --extended-attributes
+# flag and the export stops with "exportArchive Copy failed", so the system
+# tools go first.
+PATH="/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+export PATH
+
 cd "$(dirname "$0")/.."
 
 BUILD_NUMBER="${BUILD_NUMBER:-$(git rev-list --count HEAD)}"
