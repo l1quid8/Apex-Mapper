@@ -491,6 +491,36 @@ final class StudioIntegrationTests: XCTestCase {
         #endif
     }
 
+    func testReleaseMetadataAndPrivacyManifest() throws {
+        let bundle = Bundle.main
+        let info = try XCTUnwrap(bundle.infoDictionary)
+        // Answers Apple's export-compliance question so an upload doesn't wait on it.
+        XCTAssertEqual(info["ITSAppUsesNonExemptEncryption"] as? Bool, false)
+        let version = try XCTUnwrap(info["CFBundleShortVersionString"] as? String)
+        let build = try XCTUnwrap(info["CFBundleVersion"] as? String)
+        XCTAssertFalse(version.isEmpty || version.contains("$"), "Unresolved version \(version)")
+        XCTAssertFalse(build.isEmpty || build.contains("$"), "Unresolved build \(build)")
+
+        let url = try XCTUnwrap(bundle.url(forResource: "PrivacyInfo", withExtension: "xcprivacy"))
+        let manifest = try XCTUnwrap(
+            PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil) as? [String: Any]
+        )
+        XCTAssertEqual(manifest["NSPrivacyTracking"] as? Bool, false)
+        XCTAssertEqual((manifest["NSPrivacyCollectedDataTypes"] as? [Any])?.count, 0)
+        XCTAssertEqual((manifest["NSPrivacyTrackingDomains"] as? [Any])?.count, 0)
+        let accessed = try XCTUnwrap(manifest["NSPrivacyAccessedAPITypes"] as? [[String: Any]])
+        let reasons = Dictionary(uniqueKeysWithValues: accessed.compactMap { entry -> (String, [String])? in
+            guard let type = entry["NSPrivacyAccessedAPIType"] as? String,
+                  let codes = entry["NSPrivacyAccessedAPITypeReasons"] as? [String] else { return nil }
+            return (type, codes)
+        })
+        XCTAssertEqual(reasons, [
+            "NSPrivacyAccessedAPICategoryUserDefaults": ["CA92.1"],
+            "NSPrivacyAccessedAPICategoryFileTimestamp": ["C617.1"],
+            "NSPrivacyAccessedAPICategorySystemBootTime": ["35F9.1"],
+        ])
+    }
+
     func testBrandAssetsAndLaunchScreenStoryboard() throws {
         let bundle = Bundle.main
         let expectedColors = [
