@@ -10,7 +10,8 @@ struct ExternalProjectionView: View {
             document: store.document,
             selectedWarpID: nil,
             mode: .externalOutput,
-            videoPool: store.videoPool
+            videoPool: store.videoPool,
+            showsTestPattern: store.showsTestPattern
         )
         .ignoresSafeArea()
         .background(Color.black)

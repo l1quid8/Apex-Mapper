@@ -135,6 +135,7 @@ final class ApexMediaTests: XCTestCase {
         let provider1 = try XCTUnwrap(pool.provider(forSlotID: "slot-1"))
         XCTAssertEqual(provider1.loadedURL?.standardizedFileURL, urlA)
         XCTAssertEqual(provider1.loadCount, 1)
+        XCTAssertEqual(provider1.allowsExternalPlayback, false)
 
         // 2. Re-syncing identical slot reuses provider without double-loading
         pool.sync(slots: [slot1A])

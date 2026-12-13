@@ -1,29 +1,8 @@
 import SwiftUI
-import AVKit
 import ApexCore
 
-/// Native AirPlay route picker allowing wireless output to an Apple TV / AirPlay receiver without leaving the app.
-struct AirPlayRoutePickerView: UIViewRepresentable {
-    var activeTintColor: UIColor = UIColor(red: 0.843, green: 1.0, blue: 0.243, alpha: 1.0)
-    var tintColor: UIColor = UIColor.white.withAlphaComponent(0.92)
-
-    func makeUIView(context: Context) -> AVRoutePickerView {
-        let picker = AVRoutePickerView()
-        picker.prioritizesVideoDevices = true
-        picker.activeTintColor = activeTintColor
-        picker.tintColor = tintColor
-        picker.backgroundColor = .clear
-        return picker
-    }
-
-    func updateUIView(_ uiView: AVRoutePickerView, context: Context) {
-        uiView.activeTintColor = activeTintColor
-        uiView.tintColor = tintColor
-    }
-}
-
-/// Projector output configuration sheet: display status, USB-C/HDMI & AirPlay routing, canvas aspect,
-/// calibration test pattern toggle, and whole-mapping wall alignment nudge pad.
+/// Projector output configuration sheet: display status, USB-C/HDMI & AirPlay setup guidance,
+/// canvas aspect, calibration test pattern toggle, and whole-mapping wall alignment nudge pad.
 struct ProjectorSettingsSheet: View {
     @ObservedObject var store: ProjectStore
     @Environment(\.dismiss) private var dismiss
@@ -106,7 +85,7 @@ struct ProjectorSettingsSheet: View {
                         Text("No external display")
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.white)
-                        Text("Plug in USB-C to HDMI or pick an AirPlay receiver below.")
+                        Text("Connect USB-C to HDMI or start Screen Mirroring over AirPlay.")
                             .font(.caption)
                             .foregroundStyle(Color.white.opacity(0.56))
                     }
@@ -117,26 +96,36 @@ struct ProjectorSettingsSheet: View {
 
             Divider().overlay(Color.white.opacity(0.1))
 
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("AirPlay Display")
-                        .font(.subheadline.weight(.medium))
-                        .foregroundStyle(.white)
-                    Text("Wired USB-C/HDMI connects automatically; AirPlay adds ~200 ms latency.")
-                        .font(.caption2)
-                        .foregroundStyle(Color.white.opacity(0.56))
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "cable.connector")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(accentBeam)
+                        .frame(width: 22)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("USB-C / HDMI (Recommended)")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.white)
+                        Text("Plug in a USB-C to HDMI cable or adapter. The dedicated projector window opens automatically with minimal lag.")
+                            .font(.caption2)
+                            .foregroundStyle(Color.white.opacity(0.56))
+                    }
                 }
 
-                Spacer(minLength: 8)
-
-                AirPlayRoutePickerView()
-                    .frame(width: 44, height: 44)
-                    .background(surfaceRaised, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(Color.white.opacity(0.12), lineWidth: 1)
-                    )
-                    .accessibilityLabel("Choose AirPlay display")
+                HStack(alignment: .top, spacing: 10) {
+                    Image(systemName: "airplayvideo")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.white.opacity(0.85))
+                        .frame(width: 22)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("AirPlay / Apple TV")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.white)
+                        Text("Open Control Center → Screen Mirroring and choose your Apple TV or AirPlay display (~200 ms latency).")
+                            .font(.caption2)
+                            .foregroundStyle(Color.white.opacity(0.56))
+                    }
+                }
             }
         }
         .padding(14)
@@ -200,7 +189,7 @@ struct ProjectorSettingsSheet: View {
                 HStack(spacing: 12) {
                     Image(systemName: "grid")
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(store.projectionSettings.showsTestPattern ? Color.black : accentBeam)
+                        .foregroundStyle(store.showsTestPattern ? Color.black : accentBeam)
                         .frame(width: 32)
 
                     VStack(alignment: .leading, spacing: 2) {
@@ -213,12 +202,12 @@ struct ProjectorSettingsSheet: View {
 
                     Spacer()
 
-                    Text(store.projectionSettings.showsTestPattern ? "ON" : "OFF")
+                    Text(store.showsTestPattern ? "ON" : "OFF")
                         .font(.caption.weight(.bold).monospacedDigit())
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
                         .background(
-                            store.projectionSettings.showsTestPattern
+                            store.showsTestPattern
                                 ? Color.black.opacity(0.18)
                                 : Color.white.opacity(0.08),
                             in: Capsule()
@@ -227,10 +216,10 @@ struct ProjectorSettingsSheet: View {
                 .padding(12)
                 .frame(maxWidth: .infinity, minHeight: 56)
                 .background(
-                    store.projectionSettings.showsTestPattern ? accentBeam : surfaceRaised,
+                    store.showsTestPattern ? accentBeam : surfaceRaised,
                     in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                 )
-                .foregroundStyle(store.projectionSettings.showsTestPattern ? Color.black : Color.white)
+                .foregroundStyle(store.showsTestPattern ? Color.black : Color.white)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Toggle calibration test pattern")

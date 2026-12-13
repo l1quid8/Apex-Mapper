@@ -110,10 +110,10 @@ struct RootEditorView: View {
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
                     .background(
-                        store.projectionSettings.showsTestPattern ? accentBeam : Color.white.opacity(0.10),
+                        store.showsTestPattern ? accentBeam : Color.white.opacity(0.10),
                         in: Capsule()
                     )
-                    .foregroundStyle(store.projectionSettings.showsTestPattern ? Color.black : Color.white)
+                    .foregroundStyle(store.showsTestPattern ? Color.black : Color.white)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Toggle projector test pattern")

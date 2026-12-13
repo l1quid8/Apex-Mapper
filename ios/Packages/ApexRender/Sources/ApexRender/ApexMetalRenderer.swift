@@ -168,14 +168,18 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         ensureOffscreenTextures()
     }
 
-    public func update(document: MappingDocument, selectedWarpID: String? = nil) {
+    public func update(
+        document: MappingDocument,
+        selectedWarpID: String? = nil,
+        showsTestPattern: Bool = false
+    ) {
         let compiled = RenderSceneBuilder.buildBatches(
             document: document,
             selectedWarpID: mode == .editor ? selectedWarpID : nil
         )
         let config = RenderProjectionConfig(
             aspectRatio: mode == .externalOutput ? document.mapping.projection.aspect.ratio : nil,
-            showsTestPattern: document.mapping.projection.showsTestPattern
+            showsTestPattern: showsTestPattern
         )
         videoPool.sync(slots: document.play.slots)
         stateLock.lock()

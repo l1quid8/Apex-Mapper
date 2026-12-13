@@ -24,7 +24,8 @@ struct MappingCanvasView: View {
                     document: store.document,
                     selectedWarpID: store.editorMode == .mapping ? store.selectedWarpID : nil,
                     mode: .editor,
-                    videoPool: store.videoPool
+                    videoPool: store.videoPool,
+                    showsTestPattern: store.showsTestPattern
                 )
 
                 // Interactive vector overlays (Mapping mode only)

@@ -19,7 +19,6 @@ final class ProjectionSettingsTests: XCTestCase {
         """
         let doc = try JSONDecoder().decode(MappingDocument.self, from: Data(legacyJSON.utf8))
         XCTAssertEqual(doc.mapping.projection.aspect, .widescreen)
-        XCTAssertFalse(doc.mapping.projection.showsTestPattern)
     }
 
     func testProjectionSettingsRoundTripsAndPreservesUnknownFields() throws {
@@ -31,7 +30,6 @@ final class ProjectionSettingsTests: XCTestCase {
             "warpViews": [],
             "projection": {
               "aspect": "4:3",
-              "showsTestPattern": true,
               "futureFlag": "keep-me"
             }
           },
@@ -43,7 +41,6 @@ final class ProjectionSettingsTests: XCTestCase {
         """
         let decoded = try JSONDecoder().decode(MappingDocument.self, from: Data(rawJSON.utf8))
         XCTAssertEqual(decoded.mapping.projection.aspect, .standard)
-        XCTAssertTrue(decoded.mapping.projection.showsTestPattern)
         XCTAssertEqual(decoded.mapping.projection.extraFields["futureFlag"], .string("keep-me"))
 
         let encoded = try JSONEncoder().encode(decoded)

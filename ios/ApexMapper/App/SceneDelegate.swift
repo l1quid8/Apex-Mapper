@@ -37,6 +37,8 @@ final class ExternalDisplaySceneDelegate: UIResponder, UIWindowSceneDelegate {
     ) {
         guard let windowScene = scene as? UIWindowScene else { return }
         self.connectedWindowScene = windowScene
+        // Disable TV/projector overscan inset so mapped quads reach the true framebuffer edges.
+        windowScene.screen.overscanCompensation = .none
 
         let projectionView = ExternalProjectionView(store: ProjectStore.shared)
         let window = UIWindow(windowScene: windowScene)

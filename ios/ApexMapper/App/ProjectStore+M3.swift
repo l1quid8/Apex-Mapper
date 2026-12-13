@@ -62,12 +62,12 @@ extension ProjectStore {
     }
 
     func setShowsTestPattern(_ enabled: Bool) {
-        guard document.mapping.projection.showsTestPattern != enabled else { return }
-        document.mapping.projection.showsTestPattern = enabled
+        guard showsTestPattern != enabled else { return }
+        showsTestPattern = enabled
     }
 
     func toggleTestPattern() {
-        document.mapping.projection.showsTestPattern.toggle()
+        showsTestPattern.toggle()
     }
 
     /// Translates every warp in the document as one rigid group, clamped inside `canvasRect`.

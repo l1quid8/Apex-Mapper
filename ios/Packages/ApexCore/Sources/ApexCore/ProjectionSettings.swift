@@ -66,35 +66,30 @@ public enum CanvasAspect: Equatable, Hashable, Sendable, Codable, CaseIterable, 
 /// Projector output configuration saved with the document (`mapping.projection`).
 ///
 /// Every field decodes with a default so older `.mapping.json` files keep loading unchanged.
+/// Transient rig state (such as the calibration test pattern) lives in app runtime state, not here.
 public struct ProjectionSettings: Equatable, Hashable, Sendable, Codable {
     public var aspect: CanvasAspect
-    /// Throws a calibration grid and crosshair instead of project content.
-    public var showsTestPattern: Bool
     public var extraFields: [String: JSONValue]
 
     public init(
         aspect: CanvasAspect = .widescreen,
-        showsTestPattern: Bool = false,
         extraFields: [String: JSONValue] = [:]
     ) {
         self.aspect = aspect
-        self.showsTestPattern = showsTestPattern
         self.extraFields = extraFields
     }
 
-    private static let knownKeys: Set<String> = ["aspect", "showsTestPattern"]
+    private static let knownKeys: Set<String> = ["aspect"]
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: DynamicCodingKey.self)
         self.aspect = try container.decodeIfPresent(CanvasAspect.self, forKey: DynamicCodingKey("aspect")) ?? .widescreen
-        self.showsTestPattern = try container.decodeIfPresent(Bool.self, forKey: DynamicCodingKey("showsTestPattern")) ?? false
         self.extraFields = try container.decodeUnknownFields(excluding: Self.knownKeys)
     }
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: DynamicCodingKey.self)
         try container.encode(aspect, forKey: DynamicCodingKey("aspect"))
-        try container.encode(showsTestPattern, forKey: DynamicCodingKey("showsTestPattern"))
         try container.encodeUnknownFields(extraFields)
     }
 }

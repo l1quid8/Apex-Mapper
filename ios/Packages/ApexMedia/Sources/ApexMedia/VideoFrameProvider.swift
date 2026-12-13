@@ -29,6 +29,12 @@ public final class VideoFrameProvider: @unchecked Sendable {
         return _loadCount
     }
 
+    internal var allowsExternalPlayback: Bool? {
+        lock.lock()
+        defer { lock.unlock() }
+        return player?.allowsExternalPlayback
+    }
+
     public var isPaused: Bool {
         lock.lock()
         defer { lock.unlock() }
@@ -61,6 +67,9 @@ public final class VideoFrameProvider: @unchecked Sendable {
         let newPlayer = AVPlayer(playerItem: item)
         newPlayer.isMuted = true
         newPlayer.actionAtItemEnd = .none
+        // Never allow AVPlayer to hijack an AirPlay / external display with raw unmapped video;
+        // frames must stay in AVPlayerItemVideoOutput for Metal homography warping.
+        newPlayer.allowsExternalPlayback = false
 
         var newObserver: NSObjectProtocol?
         if loop {
