@@ -10,7 +10,9 @@ struct MappingFileDocument: FileDocument {
     var data: Data
 
     init(document: MappingDocument) {
-        self.data = (try? PresetLoader.encode(document, prettyPrinted: true)) ?? Data("{}".utf8)
+        var synced = ShowTimelineEngine.migratingLegacyShowIfNeeded(in: document)
+        ShowTimelineEngine.synchronizeShowFromActiveBank(&synced.play)
+        self.data = (try? PresetLoader.encode(synced, prettyPrinted: true)) ?? Data("{}".utf8)
     }
 
     init(configuration: ReadConfiguration) throws {

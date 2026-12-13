@@ -14,6 +14,20 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
     private let stateLock = NSLock()
     private var providersBySlotID: [String: VideoFrameProvider] = [:]
     private var desiredURLBySlotID: [String: URL] = [:]
+    private var _isPlaying: Bool = true
+    private var _targetSeekSeconds: Double?
+
+    public var isPlaying: Bool {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return _isPlaying
+    }
+
+    internal var targetSeekSeconds: Double? {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return _targetSeekSeconds
+    }
 
     public init(device: MTLDevice, mediaStore: MediaAssetStore = .shared) {
         self.device = device
@@ -25,7 +39,7 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
     }
 
     /// Synchronizes active video players with the document's current slots.
-    public func sync(slots: [VisualSlot]) {
+    public func sync(slots: [VisualSlot], autoplay: Bool? = nil) {
         var desiredURLs: [String: URL] = [:]
         for slot in slots {
             if case .videoAsset(let name, let ext) = VisualCatalog.resolve(slot.input),
@@ -41,6 +55,9 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
         var providersToLoad: [(VideoFrameProvider, URL)] = []
 
         stateLock.lock()
+        let effectivePlaying = autoplay ?? _isPlaying
+        let pendingTargetSeek = _targetSeekSeconds
+
         // Remove providers for slots that are no longer backed by a resolved video asset
         for (slotID, provider) in providersBySlotID where desiredURLs[slotID] == nil {
             providersBySlotID.removeValue(forKey: slotID)
@@ -67,8 +84,67 @@ public final class SlotVideoPlaybackPool: @unchecked Sendable {
             provider.stop()
         }
         for (provider, url) in providersToLoad {
-            provider.load(url: url, loop: true)
+            provider.load(url: url, loop: true, autoplay: effectivePlaying)
+            if let pendingTargetSeek {
+                provider.seek(toSeconds: pendingTargetSeek, toleranceSeconds: 0.01)
+            }
         }
+    }
+
+    /// Pauses or resumes all active video slot players and updates pool transport state.
+    public func setPlaying(_ playing: Bool) {
+        stateLock.lock()
+        _isPlaying = playing
+        let providers = Array(providersBySlotID.values)
+        stateLock.unlock()
+
+        for provider in providers {
+            provider.setPlaying(playing)
+        }
+    }
+
+    /// Seeks all active video slot players to a synchronized timeline offset (wrapping/clamping per clip).
+    /// When `onlyIfDriftExceeds > 0`, skips seeking providers whose current playback time is already within tolerance.
+    public func seekAll(toSeconds seconds: Double, onlyIfDriftExceeds threshold: Double = 0.0) {
+        let clampedSeconds = seconds.isFinite ? max(0, seconds) : 0
+        let safeThreshold = threshold.isFinite ? max(0, threshold) : 0
+
+        stateLock.lock()
+        _targetSeekSeconds = clampedSeconds
+        let providers = Array(providersBySlotID.values)
+        stateLock.unlock()
+
+        let tolerance = safeThreshold > 0 ? 0.05 : 0.01
+        for provider in providers {
+            if safeThreshold > 0 {
+                let expected = provider.normalizedTargetSeconds(for: clampedSeconds)
+                let current = provider.currentPlaybackSeconds
+                var drift = abs(expected - current)
+                if provider.isLoopEnabled,
+                   let duration = provider.durationSeconds,
+                   duration.isFinite,
+                   duration > 0.001,
+                   drift < duration {
+                    drift = min(drift, duration - drift)
+                }
+                if drift <= safeThreshold {
+                    continue
+                }
+            }
+            provider.seek(toSeconds: clampedSeconds, toleranceSeconds: tolerance)
+        }
+    }
+
+    /// Resets the stored timeline seek target when returning to free-running live playback.
+    public func clearTimelineSeekTarget() {
+        stateLock.lock()
+        _targetSeekSeconds = nil
+        stateLock.unlock()
+    }
+
+    /// Returns deduplicated video inputs referenced by `slots` that cannot currently be resolved on disk.
+    public func missingMedia(for slots: [VisualSlot]) -> [VisualInput] {
+        mediaStore.missingVideoInputs(in: slots)
     }
 
     /// Fetches the current Metal texture for a video slot, if decoded and ready.

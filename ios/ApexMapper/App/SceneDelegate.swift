@@ -17,6 +17,16 @@ final class MainSceneDelegate: UIResponder, UIWindowSceneDelegate {
         window.makeKeyAndVisible()
         self.window = window
     }
+
+    func sceneWillResignActive(_ scene: UIScene) {
+        ProjectStore.shared.handlePlaybackInterruption()
+        ProjectStore.shared.flushRecoverySave()
+    }
+
+    func sceneDidEnterBackground(_ scene: UIScene) {
+        ProjectStore.shared.handlePlaybackInterruption()
+        ProjectStore.shared.flushRecoverySave()
+    }
 }
 
 final class ExternalDisplaySceneDelegate: UIResponder, UIWindowSceneDelegate {

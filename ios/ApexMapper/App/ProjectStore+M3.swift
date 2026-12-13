@@ -59,6 +59,7 @@ extension ProjectStore {
         guard document.mapping.projection.aspect != aspect else { return }
         pushUndoSnapshot()
         document.mapping.projection.aspect = aspect
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
 
     func setShowsTestPattern(_ enabled: Bool) {
@@ -89,6 +90,7 @@ extension ProjectStore {
                 NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
             }
         }
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
 
     /// Converts a pixel nudge step into normalized X/Y deltas scaled to the active projector picture.

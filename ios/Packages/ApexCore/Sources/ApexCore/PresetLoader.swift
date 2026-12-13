@@ -12,17 +12,32 @@ public enum PresetLoader {
 
     public static func decode(from data: Data) throws -> MappingDocument {
         let decoder = JSONDecoder()
-        return try decoder.decode(MappingDocument.self, from: data)
+        let decoded = try decoder.decode(MappingDocument.self, from: data)
+        if let show = decoded.play.show {
+            try ShowTimelineEngine.validate(show: show)
+        }
+        return decoded
+    }
+
+    /// Decodes a document, validates any embedded show section, and migrates legacy files
+    /// (without `play.show`) into a synchronized single-scene show ready for editing.
+    public static func decodeForEditing(from data: Data) throws -> MappingDocument {
+        let decoded = try decode(from: data)
+        return ShowTimelineEngine.migratingLegacyShowIfNeeded(in: decoded)
     }
 
     public static func encode(_ document: MappingDocument, prettyPrinted: Bool = true) throws -> Data {
+        var documentToEncode = document
+        if documentToEncode.play.show != nil {
+            ShowTimelineEngine.synchronizeActiveBankFromShow(&documentToEncode.play)
+        }
         let encoder = JSONEncoder()
         if prettyPrinted {
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         } else {
             encoder.outputFormatting = [.sortedKeys]
         }
-        return try encoder.encode(document)
+        return try encoder.encode(documentToEncode)
     }
 
     /// Clean-room starter documents built directly in ApexCore.
