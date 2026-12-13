@@ -136,7 +136,7 @@ export class Renderer {
   refreshTiles(frame: HTMLElement) {
     const tiles = new Set(
       frame.querySelectorAll<HTMLCanvasElement>(
-        "canvas[data-slot],canvas[data-scene],canvas[data-shader],canvas[data-raw]",
+        "canvas[data-slot],canvas[data-scene],canvas[data-shader],canvas[data-raw],canvas[data-example]",
       ),
     );
     for (const tile of this.tracked)
@@ -248,7 +248,7 @@ export class Renderer {
           ),
         ),
         w = Math.max(1, Math.round(h * app.aspect));
-      const image = gpu.render(doc, w, h, time, app.videos);
+      const image = gpu.render(doc, w, h, time, app.media);
       ctx.drawImage(image, r.x, r.y, r.w, r.h);
       if (mirror) output!.drawImage(image, ext!.x, ext!.y, ext!.w, ext!.h);
       if (
@@ -264,7 +264,7 @@ export class Renderer {
           ctx.clip();
         }
         ctx.drawImage(
-          gpu.render(doc, w, h, time, app.videos, slot, true),
+          gpu.render(doc, w, h, time, app.media, slot, true),
           r.x,
           r.y,
           r.w,
@@ -284,7 +284,14 @@ export class Renderer {
           key = JSON.stringify(d);
         let slot: Slot | undefined,
           scene: Project = doc;
-        if (d.shader !== undefined)
+        if (d.example) {
+          slot = createSlot("Tile comparison", "discoTexture");
+          slot.fxStack = [
+            { kind: "fx_tile", isEnabled: true, params: { tiles: 2 } },
+          ];
+          slot.fxCropSplitIndex = d.example === "Pre" ? 1 : 0;
+          slot.cropRect = { x: 0.25, y: 0.25, w: 0.5, h: 0.5 };
+        } else if (d.shader !== undefined)
           slot = createSlot("", names[Number(d.shader)] ?? d.shader);
         else if (d.raw) slot = doc.play.slots[doc.play.activeSlotIndex];
         else if (d.slot) slot = doc.play.slots.find((s) => s.slotID === d.slot);
@@ -295,7 +302,7 @@ export class Renderer {
         const c = prepare(tile, 160, 90);
         const image =
           seen.get(key) ??
-          gpu.render(scene, 160, 90, time, app.videos, slot, !!d.raw);
+          gpu.render(scene, 160, 90, time, app.media, slot, !!d.raw);
         c.drawImage(image, 0, image.height - 90, 160, 90, 0, 0, 160, 90);
         seen.set(key, tile);
       }

@@ -25,7 +25,7 @@ export function Vault({ app }: Props) {
         : structuredClone(app.slot);
     slot.name = name;
     slot.input = { ...slot.input, ...input };
-    if (input.kind !== "video") delete slot.input.ext;
+    if (!["video", "image"].includes(input.kind)) delete slot.input.ext;
     if (input.name.startsWith("solid:"))
       slot.apexAdjust.solidColorHex = input.name.slice(6);
     else delete slot.apexAdjust.solidColorHex;
@@ -44,6 +44,29 @@ export function Vault({ app }: Props) {
     app.toast(slot.name);
   }
   function video(file: File) {
+    if (file.type.startsWith("image/")) {
+      const img = new Image(),
+        url = URL.createObjectURL(file);
+      img.onload = () => {
+        const old = app.media.get(file.name);
+        if (old instanceof HTMLVideoElement) old.pause();
+        if (old) URL.revokeObjectURL(old.src);
+        app.media.set(file.name, img);
+        apply(
+          make(file.name, {
+            kind: "image",
+            name: file.name,
+            ext: file.name.split(".").pop(),
+          }),
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        app.toast("Cannot decode this image");
+      };
+      img.src = url;
+      return;
+    }
     const v = document.createElement("video"),
       url = URL.createObjectURL(file);
     v.playsInline = true;
@@ -51,12 +74,12 @@ export function Vault({ app }: Props) {
     v.muted = app.preferences.muteImportedVideos;
     v.onloadeddata = () => {
       v.onloadeddata = null;
-      const old = app.videos.get(file.name);
+      const old = app.media.get(file.name);
       if (old) {
-        old.pause();
+        if (old instanceof HTMLVideoElement) old.pause();
         URL.revokeObjectURL(old.src);
       }
-      app.videos.set(file.name, v);
+      app.media.set(file.name, v);
       v.play().catch(() => {
         v.muted = true;
         v.play().catch(() => app.toast("Video playback blocked"));
@@ -83,10 +106,19 @@ export function Vault({ app }: Props) {
     }
   }
   const media = () =>
-    ["apex-demo-pulse.mp4", ...app.videos.keys()]
+    ["apex-demo-pulse.mp4", ...app.media.keys()]
       .filter((name) =>
         words.every((w) =>
-          (name + " videos demo video loop").toLowerCase().includes(w),
+          (
+            name +
+            (name === "apex-demo-pulse.mp4"
+              ? " demo video loop"
+              : app.media.get(name) instanceof HTMLImageElement
+                ? " photo image"
+                : " videos")
+          )
+            .toLowerCase()
+            .includes(w),
         ),
       )
       .map((name) => (
@@ -94,11 +126,22 @@ export function Vault({ app }: Props) {
           key={name}
           onClick={() =>
             apply(
-              make(name, { kind: "video", name, ext: name.split(".").pop() }),
+              make(name, {
+                kind:
+                  app.media.get(name) instanceof HTMLImageElement
+                    ? "image"
+                    : "video",
+                name,
+                ext: name.split(".").pop(),
+              }),
             )
           }
         >
-          <Video />
+          {app.media.get(name) instanceof HTMLImageElement ? (
+            <img width="48" height="36" alt="" src={app.media.get(name)!.src} />
+          ) : (
+            <Video />
+          )}
           {name === "apex-demo-pulse.mp4" ? "Demo Video Loop" : name}
         </button>
       ));
@@ -203,10 +246,10 @@ export function Vault({ app }: Props) {
       <div className="row scroll">
         <label className="file">
           <Upload />
-          Import video
+          Import video or photo
           <input
             type="file"
-            accept=".mp4,.mov,.m4v,video/*"
+            accept=".mp4,.mov,.m4v,video/*,image/*"
             onChange={(e) => {
               const f = e.target.files?.[0];
               if (f) video(f);

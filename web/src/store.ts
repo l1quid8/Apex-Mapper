@@ -39,7 +39,7 @@ export class Studio {
   monitor = "Projector";
   wipe = 0.5;
   audition: Slot | null = null;
-  videos = new Map<string, HTMLVideoElement>();
+  media = new Map<string, HTMLVideoElement | HTMLImageElement>();
   playheadTicks = 0;
   interrupted = false;
   isPlaying = false;
@@ -143,9 +143,9 @@ export class Studio {
   get missing() {
     return this.doc.play.slots.filter(
       (s) =>
-        s.input.kind === "video" &&
+        ["video", "image"].includes(s.input.kind) &&
         !s.input.name.includes("apex-demo-pulse") &&
-        !this.videos.has(s.input.name),
+        !this.media.has(s.input.name),
     );
   }
   hit = (x: number, y: number) =>
@@ -366,7 +366,8 @@ export class Studio {
   interrupt = () => {
     this.interrupted = true;
     for (const a of tracks.values()) a.pause();
-    for (const v of this.videos.values()) v.pause();
+    for (const v of this.media.values())
+      if (v instanceof HTMLVideoElement) v.pause();
     this.isPlaying = false;
     this.audition = null;
     this.end();

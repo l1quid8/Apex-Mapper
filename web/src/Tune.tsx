@@ -31,6 +31,18 @@ export function Tune({ app }: Props) {
     s = app.slot,
     [x, y] = axes[axis];
   useEffect(() => app.refresh(), [pos, mixer, detail]);
+  useEffect(() => {
+    if (!pos) return;
+    const ro = new ResizeObserver(() => {
+      const node = app.frame.querySelector<HTMLElement>(".tuner");
+      if (!node) return;
+      const x = clamp(pos.x, 0, app.frame.clientWidth - node.offsetWidth);
+      const y = clamp(pos.y, 0, app.frame.clientHeight - node.offsetHeight);
+      if (x !== pos.x || y !== pos.y) place(pt(x, y));
+    });
+    ro.observe(app.frame);
+    return () => ro.disconnect();
+  }, [pos, app]);
   function read(k: Param) {
     return k === "opacity" ? s.opacity : s.apexAdjust[k];
   }

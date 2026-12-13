@@ -72,6 +72,10 @@ export function Effects({ app }: Props) {
             dy = e.clientY - origin.current.y;
           if (Math.hypot(dx, dy) > 7) {
             origin.current.moved = true;
+            const rail = e.currentTarget.parentElement!,
+              bounds = rail.getBoundingClientRect();
+            if (e.clientX < bounds.left + 32) rail.scrollLeft -= 16;
+            if (e.clientX > bounds.right - 32) rail.scrollLeft += 16;
             e.currentTarget.style.transform =
               "translate(" +
               dx +
@@ -156,11 +160,25 @@ export function Effects({ app }: Props) {
         </button>
       </header>
       {help && (
-        <p>
-          Pre-crop effects shape the full source. Post-crop effects repeat or
-          distort the cropped region. Drag a node over the scissors to compare.
-          Flick up to remove.
-        </p>
+        <>
+          <div className="gateStudy">
+            {["Pre", "Post"].map((where) => (
+              <figure key={where}>
+                <canvas data-example={where} />
+                <figcaption>
+                  {where === "Pre"
+                    ? "Tile → Center crop"
+                    : "Center crop → Tile"}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p>
+            Pre-crop effects shape the full source. Post-crop effects repeat or
+            distort the cropped region. Drag a node over the scissors to
+            compare. Flick up to remove.
+          </p>
+        </>
       )}
       {palette ? (
         <div className="palette">
@@ -224,6 +242,20 @@ export function Effects({ app }: Props) {
           </div>
         )
       )}
+      <div className="row scroll lens">
+        {["Projector", "Raw", "Split"].map((v) => (
+          <button
+            key={v}
+            className={app.monitor === v ? "on" : ""}
+            onClick={() => {
+              app.monitor = v;
+              app.refresh();
+            }}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
       <div className="row scroll signal">
         <small>Source</small>
         {list.slice(0, gate).map((_, i) => node(i))}

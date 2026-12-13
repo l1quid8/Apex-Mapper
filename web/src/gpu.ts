@@ -35,7 +35,7 @@ void main(){
  else if(selector==-1) color=texture(src,uv).rgb;
  else if(selector==-2){
    float r=length((uv-.5)*vec2(1.7778,1.));
-   float f=fract(clockTime*.5);
+   float f=fract(clockTime*tune.x);
    color=vec3(.02,.04,.12)+vec3(.05,.87,1.)*exp(-abs(r-.52*f)*100.)+vec3(.93,.1,.46)*pow(abs(sin((uv.x+uv.y+f)*18.84956)),16.);
  }else color=visual(selector,p,clockTime*tune.x*2.);
  vec3 k=vec3(.577350269);
@@ -63,13 +63,23 @@ uniform vec3 transformUV;
 uniform vec2 fit;
 void main(){
  vec2 v=uv-.5;
+ float coverage=1.;
  if(shape.x>0.){
    float r=length(v)*2.;
    if(r>1.) discard;
-   if(shape.x>1. && r>.0001)v*=asin(r)*.63661977/r;
+   coverage=1.-smoothstep(.98,1.,r);
+   if(shape.x>1.) {
+     float z=sqrt(max(1.-r*r,.001));
+     v=clamp(v/(.55+.45*z),vec2(-.5),vec2(.5));
+   }
  }else{
    float r=v.y<0.?(v.x<0.?radius.x:radius.y):(v.x<0.?radius.w:radius.z);
-   if(length(max(abs(v)-.5+r,0.))>r)discard;
+   if(r>.002){
+     vec2 q=abs(v)-(.5-r);
+     float sdf=length(max(q,0.))+min(max(q.x,q.y),0.)-r;
+     if(sdf>.005)discard;
+     coverage=1.-smoothstep(-.004,.005,sdf);
+   }
  }
  v*=transformUV.xy;
  for(int i=0;i<3;i++){if(float(i)<transformUV.z)v=vec2(v.y,-v.x);}
@@ -78,7 +88,7 @@ void main(){
  vec3 c=texture(src,v+.5).rgb;
  float edge=.5-max(abs(uv.x-.5),abs(uv.y-.5));
  c+=vec3(.55,.85,1.)*exp(-edge*34.)*shape.y*.65;
- frag=vec4(c,shape.z);
+ frag=vec4(c,shape.z*coverage);
 }`;
 export function mesh(w: Warp) {
   const g = w.apexShapeGeometry,
@@ -264,7 +274,7 @@ export class GPU {
     width: number,
     height: number,
     time: number,
-    videos: Map<string, HTMLVideoElement>,
+    media: Map<string, HTMLVideoElement | HTMLImageElement>,
     preview?: Slot,
     raw = false,
   ) {
@@ -289,7 +299,15 @@ export class GPU {
       if (!preview && !slot.isVisible) continue;
       const a = slot.apexAdjust,
         name = slot.input.name,
-        video = videos.get(name);
+        video = media.get(name),
+        ready =
+          video instanceof HTMLImageElement
+            ? video.complete && !!video.naturalWidth
+            : video && video.readyState >= 2,
+        sourceAspect =
+          video instanceof HTMLImageElement
+            ? video.naturalWidth / video.naturalHeight
+            : video?.videoWidth && video.videoWidth / video.videoHeight;
       let id = name.startsWith("solid:") ? 999 : names.indexOf(name);
       if (
         slot.input.kind === "video" &&
@@ -297,12 +315,12 @@ export class GPU {
         !video
       )
         id = -2;
-      else if (id === -1 && (!video || video.readyState < 2)) continue;
+      else if (id === -1 && !ready) continue;
       gl.disable(gl.BLEND);
       gl.disable(gl.STENCIL_TEST);
       gl.bindFramebuffer(gl.FRAMEBUFFER, targets[0].fb);
       gl.bindTexture(gl.TEXTURE_2D, this.video);
-      if (video && video.readyState >= 2)
+      if (video && ready)
         gl.texImage2D(
           gl.TEXTURE_2D,
           0,
@@ -378,10 +396,7 @@ export class GPU {
         const ratio =
           (d(0, 1) + d(2, 3)) /
           (d(0, 3) + d(1, 2)) /
-          ((((video?.videoWidth && video.videoWidth / video.videoHeight) ||
-            16 / 9) *
-            crop.w) /
-            crop.h);
+          (((sourceAspect || 16 / 9) * crop.w) / crop.h);
         const factor = mask || raw || a.fitMode === "Crop" ? 1 : ratio;
         const k =
           a.fitMode === "Aspect" ? Math.min(1, factor) : Math.max(1, factor);

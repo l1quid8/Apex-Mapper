@@ -93,7 +93,7 @@ export function Stage({ app }: Props) {
       offset: Point;
       on: boolean;
     } | null>(null),
-    last = useRef({ t: 0, p: pt(0, 0) }),
+    last = useRef({ t: -Infinity, p: pt(0, 0) }),
     layer = useRef(-1);
   useEffect(
     () => () => {
@@ -299,7 +299,7 @@ export function Stage({ app }: Props) {
         if (i >= 0) {
           setSide(i);
           if (
-            performance.now() - last.current.t < 330 &&
+            e.timeStamp - last.current.t < 420 &&
             dist(p, last.current.p) < 20
           ) {
             insert(
@@ -463,7 +463,7 @@ export function Stage({ app }: Props) {
         at(p);
         if (d.kind === "body" || d.kind === "point")
           app.open(d.kind === "body" ? "Surface" : "Bend");
-        if (d.kind === "edge") last.current = { t: performance.now(), p };
+        if (d.kind === "edge") last.current = { t: e.timeStamp, p };
         if (d.kind === "empty") app.open("");
       } else if (
         d.kind === "point" &&
@@ -534,8 +534,11 @@ export function Stage({ app }: Props) {
         onPointerCancel={finish}
         onContextMenu={(e) => {
           e.preventDefault();
-          at(position(e, app.frame));
-          app.open("Forge");
+          const a = position(e, app.frame);
+          at(a);
+          const v = app.hit(a.x, a.y);
+          if (v) select(v);
+          app.open(v ? "Surface" : "Forge");
         }}
         onWheel={(e) => {
           app.zoom = clamp(app.zoom * Math.exp(-e.deltaY * 0.002), 1, 5);

@@ -178,7 +178,8 @@ function Frame() {
       ? Math.min(1, (size[0] - 20) / width, (size[1] - 20) / height)
       : 1;
   const contacts = useRef(new Map<number, { start: Point; end: Point }>()),
-    lastTap = useRef(-500),
+    lastTap = useRef(-Infinity),
+    chordStart = useRef(0),
     two = useRef(false);
   function up(e: PointerEvent) {
     const m = contacts.current,
@@ -198,11 +199,16 @@ function Frame() {
       ) {
         u.x < 0 ? app.undo() : app.redo();
       } else if (dist(u, pt(0, 0)) < 14 && dist(v, pt(0, 0)) < 14) {
-        if (performance.now() - lastTap.current < 340) {
+        // Measure the gap from the previous release, excluding press duration.
+        if (e.timeStamp - chordStart.current > 420) lastTap.current = -Infinity;
+        else if (chordStart.current - lastTap.current < 500) {
           app.black = !app.black;
           app.refresh();
-          lastTap.current = -500;
-        } else lastTap.current = performance.now();
+          lastTap.current = -Infinity;
+          contacts.current.clear();
+          two.current = false;
+          app.end();
+        } else lastTap.current = e.timeStamp;
       }
     } else if (
       !two.current &&
@@ -289,7 +295,8 @@ function Frame() {
           tick(app, dt / 1000);
           const doc = app.current(),
             time = sourceTime(app, elapsed);
-          for (const [name, v] of app.videos) {
+          for (const [name, v] of app.media) {
+            if (!(v instanceof HTMLVideoElement)) continue;
             const active = doc.play.slots.find(
               (s) => s.input.name === name && s.isVisible,
             );
@@ -382,7 +389,8 @@ function Frame() {
     function visible() {
       if (document.hidden) {
         app.interrupt();
-        for (const v of app.videos.values()) v.pause();
+        for (const v of app.media.values())
+          if (v instanceof HTMLVideoElement) v.pause();
       }
       then = performance.now();
     }
@@ -456,12 +464,15 @@ function Frame() {
             }
             onPointerDownCapture={(e) => {
               app.interrupted = false;
-              for (const v of app.videos.values())
+              for (const v of app.media.values())
                 if (v.dataset.blocked) delete v.dataset.blocked;
               if (e.pointerType !== "touch") return;
               const a = position(e, app.frame);
               contacts.current.set(e.pointerId, { start: a, end: a });
-              if (contacts.current.size === 2) two.current = true;
+              if (contacts.current.size === 2) {
+                two.current = true;
+                chordStart.current = e.timeStamp;
+              }
             }}
             onPointerMoveCapture={(e) => {
               const a = contacts.current.get(e.pointerId);

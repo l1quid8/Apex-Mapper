@@ -395,6 +395,10 @@ export function Show({ app }: Props) {
                       m.set(e.pointerId, [e.clientX, e.clientY]);
                       if (m.size === 2) {
                         const [a, b] = [...m.values()];
+                        const id = (e.target as Element).closest<HTMLElement>(
+                          "[data-clip]",
+                        )?.dataset.clip;
+                        if (id != null) select(clips[+id].id);
                         pinch.current = {
                           zoom,
                           x: Math.abs(a[0] - b[0]),
@@ -405,6 +409,7 @@ export function Show({ app }: Props) {
                     onPointerMoveCapture={(e) => {
                       const m = touch.current;
                       if (m.size !== 2) return;
+                      e.stopPropagation();
                       m.set(e.pointerId, [e.clientX, e.clientY]);
                       const [a, b] = [...m.values()],
                         q = pinch.current;
@@ -495,7 +500,7 @@ export function Show({ app }: Props) {
                                 }}
                                 onClick={() => {
                                   select(c.id);
-                                  seek(total(clips.slice(0, i)));
+                                  seek(total(clips.slice(0, clips.indexOf(c))));
                                   if (detent === 2) expand(c);
                                 }}
                                 onDoubleClick={() => expand(c)}
@@ -529,7 +534,10 @@ export function Show({ app }: Props) {
                                           60,
                                           Math.round(
                                             drag.current.t +
-                                              ((e.clientX - drag.current.x) *
+                                              ((((e.clientX - drag.current.x) *
+                                                app.frame.clientWidth) /
+                                                app.frame.getBoundingClientRect()
+                                                  .width) *
                                                 600) /
                                                 zoom,
                                           ),

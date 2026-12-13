@@ -238,3 +238,101 @@ test("stencil, explicit none, live JSON validation, external grid and device fra
   await button(p, "Revert").click();
   expect(await doc(p)).toEqual(before);
 });
+
+test("two-finger double tap uses the gap between releases and presses", async ({
+  page: p,
+}) => {
+  await mode(p, "Stage");
+  const session = await p.context().newCDPSession(p);
+  for (let i = 0; i < 2; i++) {
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [
+        { x: 360, y: 255, id: 0 },
+        { x: 420, y: 255, id: 1 },
+      ],
+    });
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+  }
+  await expect(p.locator(".restore")).toBeVisible();
+  await p.locator(".restore").click();
+  await expect(p.locator(".orb")).toBeVisible();
+});
+test("drag-to-patch, XY changes, raw wipe, FX crossing and recovery reset", async ({
+  page: p,
+}) => {
+  const slot = p.locator(".slot.active");
+  const r = (await slot.boundingBox())!,
+    frame = (await p.locator(".frame").boundingBox())!;
+  const target = {
+    x: frame.x + frame.width * 0.5,
+    y: frame.y + frame.height * 0.4,
+  };
+  await drag(
+    p,
+    slot,
+    target.x - r.x - r.width / 2,
+    target.y - r.y - r.height / 2,
+  );
+  expect((await doc(p)).play.slots[0].selectedWarpIDs).toHaveLength(2);
+  await button(p.locator(".deckTools"), "Tune").click();
+  await drag(p, p.locator(".pad"), 25, 21);
+  expect((await doc(p)).play.slots[0].apexAdjust.hue).toBeGreaterThan(0.5);
+  await button(p, "Split").click();
+  const wipe = p.locator(".wipe");
+  await expect(wipe).toBeVisible();
+  const x = (await wipe.boundingBox())!.x;
+  await drag(p, wipe, 35, 0);
+  expect((await wipe.boundingBox())!.x).toBeGreaterThan(x + 20);
+  await button(p, "Projector").click();
+  await button(p, "Close tuner").click();
+  await button(p.locator(".deckTools"), "FX").click();
+  await p.getByTitle("Add pre-crop effect").click();
+  await button(p, "Tile").click();
+  const tile = p.locator("[data-node]").first(),
+    a = (await tile.boundingBox())!,
+    b = (await p.locator(".gate").boundingBox())!;
+  await drag(p, tile, b.x + b.width + 15 - a.x - a.width / 2, 0);
+  expect((await doc(p)).play.slots[0].fxCropSplitIndex).toBe(0);
+  await p.getByTitle("About FX and crop").click();
+  await expect(p.locator("canvas[data-example]")).toHaveCount(2);
+  await button(p, "Close effects").click();
+  await p.getByText("Simulations & recovery").click();
+  await button(p, "Simulate corrupt recovery").click();
+  expect((await doc(p)).play.slots[0].fxStack.length).toBe(0);
+  await p.keyboard.press("Control+z");
+  expect((await doc(p)).play.slots[0].fxStack.length).toBe(1);
+  await button(p, "Clear recovery").click();
+  await p.reload();
+  expect((await doc(p)).play.slots[0].fxStack.length).toBe(0);
+});
+
+test("imported photo survives as metadata, reports missing media after reload and opens replacement", async ({
+  page: p,
+}) => {
+  const png = await p.locator(".stage").screenshot();
+  await button(p.locator(".deckTools"), "Vault").click();
+  await p
+    .locator(".vault input[type=file]")
+    .setInputFiles({ name: "wall.png", mimeType: "image/png", buffer: png });
+  await expect(p.locator(".vault")).toHaveCount(0);
+  const s = (await doc(p)).play.slots[0];
+  expect(s.input).toMatchObject({
+    kind: "image",
+    name: "wall.png",
+    ext: "png",
+  });
+  await expect
+    .poll(() => p.evaluate(() => localStorage.getItem("aperture.mapping.v1")))
+    .toContain("wall.png");
+  await p.reload();
+  await expect(p.locator(".missing")).toContainText("wall.png");
+  await button(p, "Replace").click();
+  await p.getByPlaceholder("Search visuals").fill("warp stars");
+  await button(p, "Warp Stars").click();
+  await expect(p.locator(".missing")).toHaveCount(0);
+  expect((await doc(p)).play.slots[0].input.kind).toBe("shader");
+});

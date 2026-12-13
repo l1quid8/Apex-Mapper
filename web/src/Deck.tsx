@@ -78,7 +78,8 @@ export function Deck({ app }: Props) {
         (names.indexOf(s.input.name) + library.length + step) % library.length
       ];
     app.edit(item.title, () => {
-      s.input = { kind: "shader", name: item.name };
+      s.input = { ...s.input, kind: "shader", name: item.name };
+      delete s.input.ext;
       s.name = item.title;
       delete s.apexAdjust.solidColorHex;
     });
