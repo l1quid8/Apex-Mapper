@@ -22,7 +22,8 @@ let package = Package(
             name: "ApexRender",
             dependencies: ["ApexCore", "ApexMedia"],
             resources: [
-                .copy("Shaders/ApexShaders.metal")
+                .copy("Shaders/ApexShaders.metal"),
+                .copy("Shaders/ApexVisualLibrary.metal")
             ]
         ),
         .testTarget(

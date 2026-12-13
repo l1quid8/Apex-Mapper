@@ -47,6 +47,33 @@ public enum StarterShaderID: String, CaseIterable, Identifiable, Sendable {
     case starTunnel
     case aurora
 
+    // Christmas set, drawn by ApexVisualLibrary.metal.
+    case firstSnow
+    case candyCane
+    case peppermintSwirl
+    case twinkleLights
+    case frostCrystals
+    case holidayPlaid
+    case baubles
+    case tinselTree
+    case northStar
+    case giftWrap
+    case nordicKnit
+    case icicleDrip
+
+    // Studio additions, drawn by ApexVisualLibrary.metal.
+    case emberFire
+    case lavaLamp
+    case poolLight
+    case nebula
+    case warpStars
+    case dataRain
+    case mosaic
+    case neonMaze
+    case retroGrid
+    case sunburst
+    case pulseBars
+    case fireworks
 
     public var id: String { rawValue }
 
@@ -77,7 +104,30 @@ public enum StarterShaderID: String, CaseIterable, Identifiable, Sendable {
         case .mirage: return "Mirage"
         case .starTunnel: return "Star Tunnel"
         case .aurora: return "Aurora"
-
+        case .firstSnow: return "First Snow"
+        case .candyCane: return "Candy Cane"
+        case .peppermintSwirl: return "Peppermint Swirl"
+        case .twinkleLights: return "Twinkle Lights"
+        case .frostCrystals: return "Frost Crystals"
+        case .holidayPlaid: return "Holiday Plaid"
+        case .baubles: return "Baubles"
+        case .tinselTree: return "Tinsel Tree"
+        case .northStar: return "North Star"
+        case .giftWrap: return "Gift Wrap"
+        case .nordicKnit: return "Nordic Knit"
+        case .icicleDrip: return "Icicle Drip"
+        case .emberFire: return "Ember Fire"
+        case .lavaLamp: return "Lava Lamp"
+        case .poolLight: return "Pool Light"
+        case .nebula: return "Nebula"
+        case .warpStars: return "Warp Stars"
+        case .dataRain: return "Data Rain"
+        case .mosaic: return "Mosaic"
+        case .neonMaze: return "Neon Maze"
+        case .retroGrid: return "Retro Grid"
+        case .sunburst: return "Sunburst"
+        case .pulseBars: return "Pulse Bars"
+        case .fireworks: return "Fireworks"
         }
     }
 
@@ -108,7 +158,71 @@ public enum StarterShaderID: String, CaseIterable, Identifiable, Sendable {
         case .mirage: return 22
         case .starTunnel: return 23
         case .aurora: return 24
+        case .firstSnow: return 25
+        case .candyCane: return 26
+        case .peppermintSwirl: return 27
+        case .twinkleLights: return 28
+        case .frostCrystals: return 29
+        case .holidayPlaid: return 30
+        case .baubles: return 31
+        case .tinselTree: return 32
+        case .northStar: return 33
+        case .giftWrap: return 34
+        case .nordicKnit: return 35
+        case .icicleDrip: return 36
+        case .emberFire: return 37
+        case .lavaLamp: return 38
+        case .poolLight: return 39
+        case .nebula: return 40
+        case .warpStars: return 41
+        case .dataRain: return 42
+        case .mosaic: return 43
+        case .neonMaze: return 44
+        case .retroGrid: return 45
+        case .sunburst: return 46
+        case .pulseBars: return 47
+        case .fireworks: return 48
+        }
+    }
 
+    /// First `shaderIndex` drawn by `ApexVisualLibrary.metal` instead of `ApexShaders.metal`.
+    public static let firstLibraryShaderIndex: UInt32 = 25
+
+    /// `true` for visuals that live in the visual library, which the renderer compiles in the background.
+    public var isLibraryVisual: Bool {
+        shaderIndex >= Self.firstLibraryShaderIndex
+    }
+
+    /// Extra lowercase words the Visual Browser search accepts for this visual, besides its name
+    /// and the shelves it sits on.
+    public var searchTerms: [String] {
+        let christmas = ["christmas", "xmas", "holiday", "festive", "winter"]
+        switch self {
+        case .firstSnow: return christmas + ["snow", "snowfall", "snowflakes"]
+        case .candyCane: return christmas + ["candy", "stripes", "peppermint"]
+        case .peppermintSwirl: return christmas + ["candy", "mint", "swirl", "spiral"]
+        case .twinkleLights: return christmas + ["fairy lights", "string lights", "bulbs"]
+        case .frostCrystals: return christmas + ["snowflake", "ice", "frozen"]
+        case .holidayPlaid: return christmas + ["tartan", "check", "fabric"]
+        case .baubles: return christmas + ["ornaments", "decorations", "balls"]
+        case .tinselTree: return christmas + ["christmas tree", "star", "garland"]
+        case .northStar: return christmas + ["bethlehem", "night sky", "stars"]
+        case .giftWrap: return christmas + ["present", "wrapping paper", "ribbon", "bow", "birthday"]
+        case .nordicKnit: return christmas + ["sweater", "jumper", "fair isle", "wool"]
+        case .icicleDrip: return christmas + ["icicles", "meteor lights", "rain"]
+        case .emberFire: return ["flames", "fireplace", "hearth", "campfire", "yule"]
+        case .lavaLamp: return ["blobs", "wax", "retro"]
+        case .poolLight: return ["water", "caustics", "ocean", "underwater"]
+        case .nebula: return ["space", "galaxy", "cosmic", "clouds"]
+        case .warpStars: return ["space", "hyperspace", "starfield"]
+        case .dataRain: return ["code", "digital", "matrix"]
+        case .mosaic: return ["tiles", "squares", "blocks"]
+        case .neonMaze: return ["tubes", "paths", "labyrinth"]
+        case .retroGrid: return ["synthwave", "outrun", "vaporwave", "80s", "sunset"]
+        case .sunburst: return ["rays", "sun", "retro"]
+        case .pulseBars: return ["equalizer", "music", "audio", "meter"]
+        case .fireworks: return ["new year", "celebration", "party", "sparks"]
+        default: return []
         }
     }
 

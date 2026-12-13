@@ -18,6 +18,46 @@ final class ApexMediaTests: XCTestCase {
         }
     }
 
+    func testVisualLibraryNamesAndShaderSlotsStayStable() {
+        // The raw name is written into .mapping.json and the slot is compiled into the Metal
+        // dispatcher, so neither can change once a visual has shipped.
+        let library: [(StarterShaderID, String, UInt32)] = [
+            (.firstSnow, "firstSnow", 25), (.candyCane, "candyCane", 26),
+            (.peppermintSwirl, "peppermintSwirl", 27), (.twinkleLights, "twinkleLights", 28),
+            (.frostCrystals, "frostCrystals", 29), (.holidayPlaid, "holidayPlaid", 30),
+            (.baubles, "baubles", 31), (.tinselTree, "tinselTree", 32),
+            (.northStar, "northStar", 33), (.giftWrap, "giftWrap", 34),
+            (.nordicKnit, "nordicKnit", 35), (.icicleDrip, "icicleDrip", 36),
+            (.emberFire, "emberFire", 37), (.lavaLamp, "lavaLamp", 38),
+            (.poolLight, "poolLight", 39), (.nebula, "nebula", 40),
+            (.warpStars, "warpStars", 41), (.dataRain, "dataRain", 42),
+            (.mosaic, "mosaic", 43), (.neonMaze, "neonMaze", 44),
+            (.retroGrid, "retroGrid", 45), (.sunburst, "sunburst", 46),
+            (.pulseBars, "pulseBars", 47), (.fireworks, "fireworks", 48)
+        ]
+        for (shader, name, slot) in library {
+            XCTAssertEqual(shader.rawValue, name)
+            XCTAssertEqual(shader.shaderIndex, slot, name)
+            XCTAssertTrue(shader.isLibraryVisual, name)
+        }
+        XCTAssertEqual(Set(library.map(\.0)), Set(StarterShaderID.allCases.filter(\.isLibraryVisual)))
+        XCTAssertEqual(StarterShaderID.firstLibraryShaderIndex, 25)
+        XCTAssertFalse(StarterShaderID.aurora.isLibraryVisual)
+        XCTAssertFalse(StarterShaderID.discoTexture.isLibraryVisual)
+
+        let all = StarterShaderID.allCases
+        XCTAssertEqual(all.map(\.shaderIndex).sorted(), Array(0..<UInt32(all.count)), "Every slot is used exactly once")
+        XCTAssertEqual(Set(all.map(\.displayName)).count, all.count, "Display names are unique")
+        for shader in all {
+            for term in shader.searchTerms {
+                XCTAssertEqual(term, term.lowercased(), shader.rawValue)
+                XCTAssertFalse(term.isEmpty, shader.rawValue)
+            }
+        }
+        XCTAssertTrue(StarterShaderID.firstSnow.searchTerms.contains("christmas"))
+        XCTAssertTrue(StarterShaderID.aurora.searchTerms.isEmpty)
+    }
+
     func testVideoInputNamesArePreservedVerbatim() {
         let quirkyNames = [
             "xmas-illustrated-pattern-forest-down-12s-16x91",

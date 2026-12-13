@@ -21,6 +21,9 @@ struct VisualBrowserView: View {
     @State private var errorMessage: String?
     @State private var loading = false
 
+    /// Fixed for the life of the sheet so shelves never reorder under the user's finger.
+    private let shelfOrder = VisualBrowserCategory.shelves(on: Date())
+
     private static let videoExtensions: Set<String> = ["mp4", "mov", "m4v"]
 
     var body: some View {
@@ -40,7 +43,7 @@ struct VisualBrowserView: View {
                         if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                             searchResultsGrid
                         } else if filter == .all {
-                            ForEach(VisualBrowserCategory.shelves) { category in
+                            ForEach(shelfOrder) { category in
                                 shelf(category)
                                     .padding(.bottom, 5.5)
                             }
@@ -180,10 +183,7 @@ struct VisualBrowserView: View {
     }
 
     private var searchResultsGrid: some View {
-        let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let matches = (items(in: .shaders) + items(in: .video)).filter {
-            $0.title.lowercased().contains(q) || $0.subtitle.lowercased().contains(q)
-        }
+        let matches = (items(in: .shaders) + items(in: .video)).filter { $0.matches(searchText) }
         return VStack(alignment: .leading, spacing: ApexTheme.Space.m) {
             if matches.isEmpty {
                 Text("No visuals match \"\(searchText)\".")
@@ -406,7 +406,13 @@ struct VisualBrowserView: View {
             return result
         default:
             return category.sources.map {
-                VisualBrowserItem(id: "shader:\($0.rawValue)", title: $0.displayName, subtitle: "Shader", action: .shader($0))
+                VisualBrowserItem(
+                    id: "shader:\($0.rawValue)",
+                    title: $0.displayName,
+                    subtitle: "Shader",
+                    keywords: $0.browserKeywords,
+                    action: .shader($0)
+                )
             }
         }
     }
@@ -508,29 +514,59 @@ struct VisualBrowserView: View {
 enum VisualBrowserCategory: String, CaseIterable, Identifiable {
     case all = "All", lines = "Light Lines", pulse = "Pulse", orbs = "Orb visuals"
     case contours = "Contours", video = "Videos", abstract = "Abstract", neon = "Neon"
-    case geometric = "Geometric", psychedelic = "Psychedelic", shaders = "Shaders"
+    case geometric = "Geometric", psychedelic = "Psychedelic", christmas = "Christmas", shaders = "Shaders"
 
     var id: String { rawValue }
     var title: String { rawValue }
 
     static let rows: [[Self]] = [
-        [.all, .lines, .pulse, .orbs], [.contours, .video, .abstract, .neon], [.geometric, .psychedelic, .shaders]
+        [.all, .lines, .pulse, .orbs], [.contours, .video, .abstract, .neon],
+        [.geometric, .psychedelic, .christmas, .shaders]
     ]
-    static let shelves: [Self] = [.lines, .pulse, .orbs, .contours, .video, .abstract, .neon, .geometric, .psychedelic]
+    /// Every shelf, in its out-of-season order.
+    static let shelves: [Self] = [
+        .lines, .pulse, .orbs, .contours, .video, .abstract, .neon, .geometric, .psychedelic, .christmas
+    ]
+
+    /// Shelves in display order for `date`. The Christmas shelf leads from 15 November to
+    /// 6 January and closes the list for the rest of the year.
+    static func shelves(on date: Date, calendar: Calendar = .current) -> [Self] {
+        let parts = calendar.dateComponents([.month, .day], from: date)
+        let month = parts.month ?? 1
+        let day = parts.day ?? 1
+        let inSeason = (month == 11 && day >= 15) || month == 12 || (month == 1 && day <= 6)
+        guard inSeason else { return shelves }
+        return [.christmas] + shelves.filter { $0 != .christmas }
+    }
 
     var sources: [StarterShaderID] {
         switch self {
         case .all, .video: return []
-        case .lines: return [.starStrings, .thermalTide, .duskHills, .silverWeave]
-        case .pulse: return [.iceBow, .amberEcho, .ionField, .rosePetal]
-        case .orbs: return [.spectrumOrb, .indigoCore, .mercury, .opal]
-        case .contours: return [.trace, .laserGate, .ripple, .iris]
-        case .abstract: return [.aurora, .flowGradient, .chromaticSilk, .mirage]
-        case .neon: return [.laserGate, .starTunnel, .iceBow, .rosePetal]
-        case .geometric: return [.honeycomb, .spinGlass, .discoTexture, .calibrationGrid]
-        case .psychedelic: return [.mirage, .starTunnel, .chromaticSilk, .spinGlass]
+        case .lines: return [.starStrings, .thermalTide, .duskHills, .silverWeave, .dataRain, .icicleDrip, .pulseBars]
+        case .pulse: return [.iceBow, .amberEcho, .ionField, .rosePetal, .fireworks, .warpStars, .emberFire]
+        case .orbs: return [.spectrumOrb, .indigoCore, .mercury, .opal, .lavaLamp, .peppermintSwirl]
+        case .contours: return [.trace, .laserGate, .ripple, .iris, .neonMaze, .poolLight]
+        case .abstract: return [.aurora, .flowGradient, .chromaticSilk, .mirage, .nebula, .poolLight, .emberFire]
+        case .neon: return [.laserGate, .starTunnel, .iceBow, .rosePetal, .retroGrid, .neonMaze, .dataRain]
+        case .geometric:
+            return [.honeycomb, .spinGlass, .discoTexture, .calibrationGrid, .mosaic, .sunburst, .retroGrid]
+        case .psychedelic: return [.mirage, .starTunnel, .chromaticSilk, .spinGlass, .lavaLamp, .sunburst, .nebula]
+        case .christmas:
+            return [
+                .firstSnow, .twinkleLights, .tinselTree, .candyCane, .frostCrystals, .giftWrap, .baubles,
+                .nordicKnit, .northStar, .icicleDrip, .holidayPlaid, .peppermintSwirl, .emberFire
+            ]
         case .shaders: return StarterShaderID.allCases
         }
+    }
+}
+
+extension StarterShaderID {
+    /// Lowercase words the browser search accepts for this shader besides its name:
+    /// the shelves it sits on, then its own search terms.
+    var browserKeywords: [String] {
+        VisualBrowserCategory.shelves.filter { $0.sources.contains(self) }.map { $0.title.lowercased() }
+            + searchTerms
     }
 }
 
@@ -545,5 +581,15 @@ struct VisualBrowserItem: Identifiable, Hashable {
     let id: String
     let title: String
     let subtitle: String
+    var keywords: [String] = []
     let action: Action
+
+    /// `true` when every word of `query` appears in the title, subtitle or keywords.
+    /// "snow christmas" and "Christmas snow" find the same visuals.
+    func matches(_ query: String) -> Bool {
+        let words = query.lowercased().split(whereSeparator: \.isWhitespace)
+        guard !words.isEmpty else { return true }
+        let haystack = ([title, subtitle] + keywords).joined(separator: " ").lowercased()
+        return words.allSatisfy { haystack.contains($0) }
+    }
 }

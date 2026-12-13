@@ -9,7 +9,8 @@ import ApexMedia
 ///
 /// Pipeline per frame:
 /// 1. Resolve each slot's source texture (live `AVPlayer` video texture via `SlotVideoPlaybackPool`
-///    or built-in procedural starter shader rendered into an offscreen buffer).
+///    or built-in procedural starter shader rendered into an offscreen buffer). Visuals from
+///    `ApexVisualLibrary.metal` use a shared pipeline that compiles in the background.
 /// 2. Run pre-crop FX stages (`batch.preCropFX`) via ping-pong offscreen textures.
 /// 3. If `batch.postCropFX` is non-empty, materialize `batch.cropRect` into `[0, 1]^2` and run
 ///    post-crop FX stages (`batch.postCropFX`) inside the cropped frame.
@@ -23,6 +24,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
     private let commandQueue: MTLCommandQueue
     private let proceduralPipeline: MTLRenderPipelineState
+    private let visualLibrary: VisualLibraryPipeline
     private let cropPipeline: MTLRenderPipelineState
     private let fxPipeline: MTLRenderPipelineState
     private let warpPipeline: MTLRenderPipelineState
@@ -69,6 +71,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         self.mode = mode
         self.videoPool = videoPool ?? SlotVideoPlaybackPool(device: device)
         self.renderClock = renderClock
+        self.visualLibrary = VisualLibraryPipeline.shared(for: device)
         guard let queue = device.makeCommandQueue() else { return nil }
         self.commandQueue = queue
 
@@ -185,6 +188,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
         super.init()
         ensureOffscreenTextures()
+        // Build the visual library shortly after start-up, away from the first frames.
+        visualLibrary.prewarm(after: 1.0)
     }
 
     public func update(
@@ -264,7 +269,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             into: commandBuffer,
             targetTexture: drawable.texture,
             stencilTexture: passDesc.stencilAttachment.texture,
-            elapsed: elapsed
+            elapsed: elapsed,
+            waitsForVisualLibrary: false
         ) { [videoPool] batch in
             guard case .video = batch.source else { return nil }
             return videoPool.texture(forSlotID: batch.slotID, hostTime: now)
@@ -275,6 +281,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     }
 
     /// Headless render entry point used for deterministic GPU verification and offscreen export.
+    /// It waits for the visual library to finish compiling when a batch needs it, so call it off
+    /// the main thread.
     @discardableResult
     public func renderOffscreen(
         batches: [RenderSlotBatch],
@@ -294,6 +302,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             targetTexture: targetTexture,
             stencilTexture: stencilTexture,
             elapsed: elapsed,
+            waitsForVisualLibrary: true,
             externalTextureForSlot: externalTextureForSlot
         )
         commandBuffer.commit()
@@ -308,6 +317,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         targetTexture: MTLTexture,
         stencilTexture: MTLTexture?,
         elapsed: Float,
+        waitsForVisualLibrary: Bool,
         externalTextureForSlot: ((RenderSlotBatch) -> MTLTexture?)?
     ) {
         ensureOffscreenTextures()
@@ -382,14 +392,19 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
                 // A calibration pattern must never flash through on a timeline cut.
                 continue
             } else {
-                encodeProceduralPass(
+                guard encodeProceduralPass(
                     shader: batch.shader,
                     adjust: batch.adjustParams,
                     solidColor: batch.solidColor,
                     elapsed: elapsed,
                     destination: bufA,
-                    commandBuffer: commandBuffer
-                )
+                    commandBuffer: commandBuffer,
+                    waitsForVisualLibrary: waitsForVisualLibrary
+                ) else {
+                    // The visual library is still compiling. Like undecoded video, the slot stays
+                    // dark for these frames instead of flashing a stand-in pattern.
+                    continue
+                }
                 currentSource = bufA
                 nextScratch = bufB
             }
@@ -519,20 +534,33 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         }
     }
 
+    /// Renders a slot's procedural source into `destination`.
+    /// Returns `false` without drawing when the visual needs a pipeline that is not built yet.
     private func encodeProceduralPass(
         shader: StarterShaderID,
         adjust: SlotAdjustParams,
         solidColor: SIMD4<Float>?,
         elapsed: Float,
         destination: MTLTexture,
-        commandBuffer: MTLCommandBuffer
-    ) {
+        commandBuffer: MTLCommandBuffer,
+        waitsForVisualLibrary: Bool
+    ) -> Bool {
+        let pipeline: MTLRenderPipelineState
+        if solidColor == nil, shader.isLibraryVisual {
+            guard let libraryPipeline = visualLibrary.pipeline(wait: waitsForVisualLibrary) else {
+                return false
+            }
+            pipeline = libraryPipeline
+        } else {
+            pipeline = proceduralPipeline
+        }
+
         let pass = MTLRenderPassDescriptor()
         pass.colorAttachments[0].texture = destination
         pass.colorAttachments[0].loadAction = .dontCare
         pass.colorAttachments[0].storeAction = .store
-        guard let enc = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else { return }
-        enc.setRenderPipelineState(proceduralPipeline)
+        guard let enc = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else { return false }
+        enc.setRenderPipelineState(pipeline)
         let defaults = shader.parameters.map(\.defaultValue)
         let baseSpeed = defaults.indices.contains(0) ? defaults[0] : 1.0
         let baseScale = defaults.indices.contains(1) ? defaults[1] : 5.0
@@ -570,6 +598,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         enc.setFragmentBytes(&uniforms, length: MemoryLayout<ProceduralUniforms>.stride, index: 0)
         enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
         enc.endEncoding()
+        return true
     }
 
     private func encodeCropPass(

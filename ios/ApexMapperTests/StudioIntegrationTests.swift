@@ -290,6 +290,59 @@ final class StudioIntegrationTests: XCTestCase {
         }
     }
 
+    func testChristmasShelfLeadsInSeasonAndSearchFindsVisualsByTheme() async throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "UTC"))
+        func noon(_ year: Int, _ month: Int, _ day: Int) throws -> Date {
+            try XCTUnwrap(calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 12)))
+        }
+        let everyShelf = VisualBrowserCategory.shelves
+        for inSeason in [try noon(2026, 11, 15), try noon(2026, 12, 13), try noon(2026, 12, 25), try noon(2027, 1, 6)] {
+            let order = VisualBrowserCategory.shelves(on: inSeason, calendar: calendar)
+            XCTAssertEqual(order.first, .christmas)
+            XCTAssertEqual(order.count, everyShelf.count)
+            XCTAssertEqual(Set(order), Set(everyShelf))
+            XCTAssertEqual(Array(order.dropFirst()), everyShelf.filter { $0 != .christmas })
+        }
+        for outOfSeason in [try noon(2026, 11, 14), try noon(2027, 1, 7), try noon(2027, 7, 4)] {
+            XCTAssertEqual(VisualBrowserCategory.shelves(on: outOfSeason, calendar: calendar), everyShelf)
+        }
+        XCTAssertEqual(everyShelf.last, .christmas)
+        XCTAssertEqual(Set(VisualBrowserCategory.rows.flatMap { $0 }), Set(VisualBrowserCategory.allCases))
+        XCTAssertEqual(VisualBrowserCategory.rows.flatMap { $0 }.count, VisualBrowserCategory.allCases.count)
+        for shelf in everyShelf {
+            XCTAssertEqual(Set(shelf.sources).count, shelf.sources.count, "\(shelf.title) lists a visual twice")
+        }
+
+        func item(_ shader: StarterShaderID) -> VisualBrowserItem {
+            VisualBrowserItem(id: shader.rawValue, title: shader.displayName, subtitle: "Shader",
+                              keywords: shader.browserKeywords, action: .shader(shader))
+        }
+        func find(_ query: String) -> Set<StarterShaderID> {
+            Set(StarterShaderID.allCases.filter { item($0).matches(query) })
+        }
+        XCTAssertEqual(find("christmas"), Set(VisualBrowserCategory.christmas.sources))
+        XCTAssertEqual(find("xmas").count, 12)
+        XCTAssertEqual(find("snow"), [.firstSnow, .frostCrystals])
+        XCTAssertEqual(find("  Snow   XMAS "), find("snow"))
+        XCTAssertEqual(find("christmas tree"), [.tinselTree])
+        XCTAssertEqual(find("neon"), Set(VisualBrowserCategory.neon.sources))
+        XCTAssertTrue(find("fire").isSuperset(of: [.emberFire, .fireworks]))
+        XCTAssertEqual(find(""), Set(StarterShaderID.allCases))
+        XCTAssertTrue(find("no such visual").isEmpty)
+
+        // A library visual is an ordinary slot source: it applies, undoes and survives export.
+        let store = freshStore()
+        store.setActiveShader(.tinselTree)
+        XCTAssertEqual(store.activeSlot?.input, VisualInput(kind: .shader, name: "tinselTree"))
+        let exported = try PresetLoader.decodeForEditing(from: store.makeExportDocument().data)
+        XCTAssertEqual(exported.play.slots[store.activeSlotIndex].input.name, "tinselTree")
+        XCTAssertEqual(VisualCatalog.resolve(exported.play.slots[store.activeSlotIndex].input), .starterShader(.tinselTree))
+        XCTAssertEqual(PlayStyle.sourceTitle(for: exported.play.slots[store.activeSlotIndex].input), "Tinsel Tree")
+        store.undo()
+        XCTAssertNotEqual(store.activeSlot?.input.name, "tinselTree")
+    }
+
     func testGranularAddPointBendRoundedFlipAndOffCanvasTransforms() async throws {
         let store = freshStore()
         let warp = try XCTUnwrap(store.selectedWarp)
