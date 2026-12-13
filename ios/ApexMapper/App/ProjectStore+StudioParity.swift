@@ -207,31 +207,17 @@ extension ProjectStore {
         let created: [WarpView]
 
         switch template {
-        case .square:
-            let w = min(0.32, canvas.w * 0.45)
-            let h = min(0.42, canvas.h * 0.52)
+        case .square, .circle:
+            let aspect = effectiveCanvasAspectRatio
+            let halfHeight = min(template == .square ? 0.21 : 0.26, canvas.h * 0.34, canvas.w * aspect * 0.24)
+            let halfWidth = halfHeight / aspect
             created = [WarpView(
-                kind: .quad,
+                kind: template == .square ? .quad : .sphere,
                 points: [
-                    NormalizedPoint(x: cx - w / 2, y: cy - h / 2),
-                    NormalizedPoint(x: cx + w / 2, y: cy - h / 2),
-                    NormalizedPoint(x: cx + w / 2, y: cy + h / 2),
-                    NormalizedPoint(x: cx - w / 2, y: cy + h / 2)
-                ],
-                isVisible: true,
-                isSelected: true
-            )]
-
-        case .circle:
-            let rX = min(0.16, canvas.w * 0.24)
-            let rY = min(0.26, canvas.h * 0.34)
-            created = [WarpView(
-                kind: .sphere,
-                points: [
-                    NormalizedPoint(x: cx - rX, y: cy - rY),
-                    NormalizedPoint(x: cx + rX, y: cy - rY),
-                    NormalizedPoint(x: cx + rX, y: cy + rY),
-                    NormalizedPoint(x: cx - rX, y: cy + rY)
+                    NormalizedPoint(x: cx - halfWidth, y: cy - halfHeight),
+                    NormalizedPoint(x: cx + halfWidth, y: cy - halfHeight),
+                    NormalizedPoint(x: cx + halfWidth, y: cy + halfHeight),
+                    NormalizedPoint(x: cx - halfWidth, y: cy + halfHeight)
                 ],
                 isSphere: false,
                 isVisible: true,
@@ -271,22 +257,11 @@ extension ProjectStore {
             )]
 
         case .cube:
-            // 3-face convex isometric cube (top, left, right)
-            let dx = min(0.15, canvas.w * 0.20)
-            let dyTop = min(0.10, canvas.h * 0.14)
-            let dySide = min(0.24, canvas.h * 0.30)
-            let topPt = NormalizedPoint(x: cx, y: cy - dySide * 0.72)
-            let midPt = NormalizedPoint(x: cx, y: cy - dySide * 0.72 + dyTop * 2)
-            let leftTop = NormalizedPoint(x: cx - dx, y: cy - dySide * 0.72 + dyTop)
-            let rightTop = NormalizedPoint(x: cx + dx, y: cy - dySide * 0.72 + dyTop)
-            let leftBot = NormalizedPoint(x: cx - dx, y: leftTop.y + dySide)
-            let midBot = NormalizedPoint(x: cx, y: midPt.y + dySide)
-            let rightBot = NormalizedPoint(x: cx + dx, y: rightTop.y + dySide)
-
+            let faces = PresetLoader.isometricCube(in: canvas, aspect: effectiveCanvasAspectRatio, height: 0.44)
             created = [
-                WarpView(kind: .cube, points: [topPt, rightTop, midPt, leftTop], isVisible: true, isSelected: false),
-                WarpView(kind: .cube, points: [leftTop, midPt, midBot, leftBot], isVisible: true, isSelected: false),
-                WarpView(kind: .cube, points: [midPt, rightTop, rightBot, midBot], isVisible: true, isSelected: true)
+                WarpView(kind: .cube, points: faces.top, isVisible: true, isSelected: false),
+                WarpView(kind: .cube, points: faces.left, isVisible: true, isSelected: false),
+                WarpView(kind: .cube, points: faces.right, isVisible: true, isSelected: true)
             ]
 
         case .box:

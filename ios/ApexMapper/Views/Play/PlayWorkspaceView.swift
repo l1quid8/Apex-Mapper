@@ -260,10 +260,7 @@ struct PlayWorkspaceView: View {
                         Button {
                             store.toggleWarpAssignmentInActiveSlot(warp.warpID)
                         } label: {
-                            ShapeGlyph(
-                                points: WarpMeshBuilder.outlinePolyline(for: warp, stepsPerSegment: 8),
-                                isCircle: warp.kind == .sphere
-                            )
+                            ShapeGlyph(warp: warp, canvasAspect: store.effectiveCanvasAspectRatio)
                                 .fill(.white.opacity(isOn ? 1 : 0.45))
                                 .frame(width: 28, height: 28)
                                 .frame(width: 40, height: 40)
@@ -472,34 +469,6 @@ struct PlayShapesPanel: View {
                 .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8))
         }
         .buttonStyle(ApexPressStyle())
-    }
-}
-
-/// Normalised quad or circle outline scaled into its own frame.
-struct ShapeGlyph: Shape {
-    let points: [NormalizedPoint]
-    var isCircle: Bool = false
-
-    func path(in rect: CGRect) -> Path {
-        if isCircle {
-            return Path(ellipseIn: rect.insetBy(dx: 1, dy: 1))
-        }
-        guard points.count >= 3 else { return Path(rect) }
-        let xs = points.map(\.x), ys = points.map(\.y)
-        let minX = xs.min() ?? 0, maxX = xs.max() ?? 1
-        let minY = ys.min() ?? 0, maxY = ys.max() ?? 1
-        let span = max(maxX - minX, maxY - minY, 1e-6)
-        let ox = (span - (maxX - minX)) / 2, oy = (span - (maxY - minY)) / 2
-        var path = Path()
-        for (i, p) in points.enumerated() {
-            let pt = CGPoint(
-                x: rect.minX + CGFloat((p.x - minX + ox) / span) * rect.width,
-                y: rect.minY + CGFloat((p.y - minY + oy) / span) * rect.height
-            )
-            if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
-        }
-        path.closeSubpath()
-        return path
     }
 }
 

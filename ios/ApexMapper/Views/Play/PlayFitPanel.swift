@@ -65,10 +65,7 @@ struct PlayFitPanel: View {
                 // Optional shape outline overlay inside crop
                 if store.preferences.showShapeOutlineInCrop,
                    let outlineWarp = store.selectedWarp ?? store.document.mapping.warpViews.first {
-                    ShapeGlyph(
-                        points: WarpMeshBuilder.outlinePolyline(for: outlineWarp, stepsPerSegment: 10),
-                        isCircle: outlineWarp.kind == .sphere
-                    )
+                    ShapeGlyph(warp: outlineWarp, canvasAspect: store.effectiveCanvasAspectRatio)
                         .stroke(Color.white.opacity(0.45), style: StrokeStyle(lineWidth: 1.2, dash: [4, 3]))
                         .frame(width: r.width, height: r.height)
                         .offset(x: r.minX, y: r.minY)
@@ -254,7 +251,7 @@ struct PlayFitPanel: View {
                         Button {
                             store.toggleMaskWarpInActiveSlot(warp.warpID)
                         } label: {
-                            ShapeGlyph(points: warp.points)
+                            ShapeGlyph(warp: warp, canvasAspect: store.effectiveCanvasAspectRatio)
                                 .fill(isMasked ? ApexTheme.Palette.activeTab : Color.white.opacity(0.45))
                                 .frame(width: 24, height: 24)
                                 .frame(width: 42, height: 42)
