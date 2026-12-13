@@ -563,4 +563,14 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertNotNil(imageViews.first?.image)
         XCTAssertEqual(imageViews.first?.contentMode, .scaleAspectFit)
     }
+
+    func testBrandFooterVersionText() {
+        XCTAssertEqual(
+            BrandFooter.versionText(info: ["CFBundleShortVersionString": "0.1.0", "CFBundleVersion": "56"]),
+            "Version 0.1.0 (56)"
+        )
+        XCTAssertEqual(BrandFooter.versionText(info: ["CFBundleShortVersionString": "0.1.0"]), "Version 0.1.0")
+        XCTAssertEqual(BrandFooter.versionText(info: ["CFBundleVersion": "56"]), "Build 56")
+        XCTAssertEqual(BrandFooter.versionText(info: [:]), "Apex Mapper")
+    }
 }

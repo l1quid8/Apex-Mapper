@@ -25,6 +25,8 @@ struct GalleryView: View {
             }
             ScrollView {
                 VStack(alignment: .leading, spacing: ApexTheme.Space.xl) {
+                    BrandLockup(height: 40)
+                        .frame(maxWidth: .infinity)
                     currentProject
                     presetSection
                 }
@@ -119,6 +121,8 @@ struct GalleryView: View {
     private func headerActionLabel(_ title: String, systemImage: String, filled: Bool) -> some View {
         Label(title, systemImage: systemImage)
             .font(.subheadline.weight(.semibold))
+            .lineLimit(1)
+            .fixedSize()
             .foregroundStyle(filled ? Color.white : ApexTheme.Palette.textPrimary)
             .padding(.horizontal, ApexTheme.Space.m)
             .frame(minHeight: ApexTheme.minTarget)

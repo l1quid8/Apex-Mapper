@@ -522,6 +522,8 @@ struct GeneralSettingsSheet: View {
                         .padding(14)
                         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
+
+                    BrandFooter()
                 }
                 .padding(16)
             }
