@@ -297,9 +297,21 @@ public struct VisualInput: Equatable, Hashable, Sendable, Codable {
 /// Permissive post-FX entry in `play.slots[].fxStack`.
 /// Accepts either a plain string wire name (e.g. `"kaleidoscope"`) or an object with `kind`/`type`/`name`/`id` and `params`.
 public struct FXItem: Equatable, Hashable, Sendable, Codable {
-    public var kind: String
-    public var isEnabled: Bool
-    public var params: [String: Double]
+    public var kind: String {
+        didSet {
+            if kind != oldValue { rawValue = nil }
+        }
+    }
+    public var isEnabled: Bool {
+        didSet {
+            if isEnabled != oldValue { rawValue = nil }
+        }
+    }
+    public var params: [String: Double] {
+        didSet {
+            if params != oldValue { rawValue = nil }
+        }
+    }
     public var rawValue: JSONValue?
 
     public init(

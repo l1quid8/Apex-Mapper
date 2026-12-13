@@ -23,6 +23,18 @@ struct ProceduralUniforms {
     float4 paramB; // hueShift, saturation, gridDensity, unused
 };
 
+struct CropUniforms {
+    float4 cropRect; // x, y, w, h
+};
+
+struct FXUniforms {
+    uint effectKind;
+    float time;
+    float intensity;
+    float param1;
+    float4 aux;
+};
+
 vertex FullscreenVertexOut apex_fullscreen_vertex(uint vid [[vertex_id]]) {
     constexpr float2 positions[4] = {
         float2(-1.0,  1.0),
@@ -117,6 +129,13 @@ static float3 evalCalibrationGrid(float2 uv, float t, float divisions, float cro
     return saturate(col * intensity);
 }
 
+static float3 rotateHue(float3 color, float angleRadians) {
+    float3 k = float3(0.57735027);
+    float cosA = cos(angleRadians);
+    float sinA = sin(angleRadians);
+    return saturate(color * cosA + cross(k, color) * sinA + k * dot(k, color) * (1.0 - cosA));
+}
+
 fragment float4 apex_procedural_fragment(
     FullscreenVertexOut in [[stage_in]],
     constant ProceduralUniforms& u [[buffer(0)]]
@@ -135,6 +154,149 @@ fragment float4 apex_procedural_fragment(
         rgb = evalDiscoPrism(in.uv, t, scale, warpAmt, intensity);
     }
     return float4(rgb, 1.0);
+}
+
+fragment float4 apex_crop_fragment(
+    FullscreenVertexOut in [[stage_in]],
+    texture2d<float, access::sample> sourceTex [[texture(0)]],
+    constant CropUniforms& u [[buffer(0)]]
+) {
+    constexpr sampler linearSampler(mag_filter::linear, min_filter::linear, address::clamp_to_edge);
+    float2 croppedUV = u.cropRect.xy + in.uv * u.cropRect.zw;
+    return sourceTex.sample(linearSampler, croppedUV);
+}
+
+fragment float4 apex_post_fx_fragment(
+    FullscreenVertexOut in [[stage_in]],
+    texture2d<float, access::sample> sourceTex [[texture(0)]],
+    constant FXUniforms& u [[buffer(0)]]
+) {
+    constexpr sampler linearSampler(mag_filter::linear, min_filter::linear, address::clamp_to_edge);
+    float amt = saturate(u.intensity);
+    float2 uv = in.uv;
+    float4 base = sourceTex.sample(linearSampler, uv);
+    if (amt <= 0.0) {
+        return base;
+    }
+
+    switch (u.effectKind) {
+        case 1: { // blackAndWhite
+            float luma = dot(base.rgb, float3(0.2126, 0.7152, 0.0722));
+            return float4(mix(base.rgb, float3(luma), amt), base.a);
+        }
+        case 2: { // invert
+            return float4(mix(base.rgb, 1.0 - base.rgb, amt), base.a);
+        }
+        case 3: { // colorCycle
+            float speed = max(u.param1, 0.05);
+            float angle = (u.time * speed + 0.25) * 6.2831853;
+            float3 cycled = rotateHue(base.rgb, angle);
+            return float4(mix(base.rgb, cycled, amt), base.a);
+        }
+        case 4: { // kaleido
+            float slices = clamp(round(u.param1), 2.0, 16.0);
+            float2 centered = uv - 0.5;
+            float r = length(centered);
+            float theta = atan2(centered.y, centered.x);
+            float sector = 6.2831853 / slices;
+            theta = fmod(theta + 6.2831853, sector);
+            if (theta > sector * 0.5) {
+                theta = sector - theta;
+            }
+            float2 kUV = clamp(float2(cos(theta), sin(theta)) * r + 0.5, 0.0, 1.0);
+            float4 fxColor = sourceTex.sample(linearSampler, kUV);
+            return mix(base, fxColor, amt);
+        }
+        case 5: { // tile
+            float tiles = clamp(u.param1, 1.0, 8.0);
+            float2 safeUV = clamp(uv, 0.0, 1.0 - 1e-5);
+            float2 tiledUV = fract(safeUV * tiles);
+            float4 fxColor = sourceTex.sample(linearSampler, tiledUV);
+            return mix(base, fxColor, amt);
+        }
+        case 6: { // zoom
+            float factor = clamp(u.param1, 0.5, 4.0);
+            float2 zoomedUV = clamp((uv - 0.5) / factor + 0.5, 0.0, 1.0);
+            float4 fxColor = sourceTex.sample(linearSampler, zoomedUV);
+            return mix(base, fxColor, amt);
+        }
+        case 7: { // crt
+            float2 centered = uv * 2.0 - 1.0;
+            float r2 = dot(centered, centered);
+            float2 curved = centered * (1.0 + 0.14 * amt * r2);
+            float2 crtUV = curved * 0.5 + 0.5;
+            if (crtUV.x < 0.0 || crtUV.x > 1.0 || crtUV.y < 0.0 || crtUV.y > 1.0) {
+                return mix(base, float4(0.0, 0.0, 0.0, 1.0), amt);
+            }
+            float chroma = 0.006 * amt;
+            float rCh = sourceTex.sample(linearSampler, crtUV + float2(chroma, 0.0)).r;
+            float gCh = sourceTex.sample(linearSampler, crtUV).g;
+            float bCh = sourceTex.sample(linearSampler, crtUV - float2(chroma, 0.0)).b;
+            float scanFreq = max(u.param1, 0.5) * 140.0;
+            float scanline = 0.78 + 0.22 * sin(crtUV.y * scanFreq * 3.14159265);
+            float vignette = saturate(1.0 - 0.35 * r2);
+            float3 crtRGB = float3(rCh, gCh, bCh) * scanline * vignette;
+            return float4(mix(base.rgb, crtRGB, amt), base.a);
+        }
+        case 8: { // fisheye
+            float2 centered = uv * 2.0 - 1.0;
+            float r = length(centered);
+            float strength = clamp(u.param1, 0.2, 3.0);
+            float nr = pow(min(r, 1.4142), 1.0 + strength * 0.65 * amt);
+            float2 dir = (r > 1e-5) ? (centered / r) : float2(0.0);
+            float2 fishUV = clamp(dir * nr * 0.5 + 0.5, 0.0, 1.0);
+            float4 fxColor = sourceTex.sample(linearSampler, fishUV);
+            return mix(base, fxColor, amt);
+        }
+        case 9: { // vintage
+            float3 sepia = float3(
+                dot(base.rgb, float3(0.393, 0.769, 0.189)),
+                dot(base.rgb, float3(0.349, 0.686, 0.168)),
+                dot(base.rgb, float3(0.272, 0.534, 0.131))
+            );
+            float2 c = uv - 0.5;
+            float vig = saturate(1.0 - dot(c, c) * 1.15);
+            float grain = fract(sin(dot(uv * 180.0 + u.time * 13.0, float2(12.9898, 78.233))) * 43758.5453);
+            float3 retro = saturate(sepia * vig + (grain - 0.5) * 0.08);
+            return float4(mix(base.rgb, retro, amt), base.a);
+        }
+        case 10: { // rotate
+            float speed = u.param1;
+            float angle = u.time * speed * 6.2831853;
+            float ca = cos(angle);
+            float sa = sin(angle);
+            float2 centered = uv - 0.5;
+            float2 rotUV = clamp(float2(centered.x * ca - centered.y * sa, centered.x * sa + centered.y * ca) + 0.5, 0.0, 1.0);
+            float4 fxColor = sourceTex.sample(linearSampler, rotUV);
+            return mix(base, fxColor, amt);
+        }
+        case 11: { // slide
+            float speed = u.param1;
+            constexpr sampler repeatSampler(mag_filter::linear, min_filter::linear, address::repeat);
+            float2 shifted = uv + float2(u.time * speed, 0.0);
+            float4 fxColor = sourceTex.sample(repeatSampler, shifted);
+            return mix(base, fxColor, amt);
+        }
+        case 12: { // gaussianBlur
+            float2 texel = float2(1.0 / max(float(sourceTex.get_width()), 1.0),
+                                  1.0 / max(float(sourceTex.get_height()), 1.0));
+            float radius = clamp(u.param1, 0.5, 8.0) * amt;
+            float2 dx = float2(texel.x * radius, 0.0);
+            float2 dy = float2(0.0, texel.y * radius);
+            float4 sum = base * 0.25;
+            sum += sourceTex.sample(linearSampler, uv + dx) * 0.125;
+            sum += sourceTex.sample(linearSampler, uv - dx) * 0.125;
+            sum += sourceTex.sample(linearSampler, uv + dy) * 0.125;
+            sum += sourceTex.sample(linearSampler, uv - dy) * 0.125;
+            sum += sourceTex.sample(linearSampler, uv + dx + dy) * 0.0625;
+            sum += sourceTex.sample(linearSampler, uv - dx + dy) * 0.0625;
+            sum += sourceTex.sample(linearSampler, uv + dx - dy) * 0.0625;
+            sum += sourceTex.sample(linearSampler, uv - dx - dy) * 0.0625;
+            return sum;
+        }
+        default:
+            return base;
+    }
 }
 
 fragment float4 apex_quad_warp_fragment(

@@ -2,17 +2,38 @@ import AVFoundation
 import CoreVideo
 import Metal
 
-/// Lightweight `AVPlayer` + `CVMetalTextureCache` video texture provider scaffold.
-/// Designed for M2 video slot playback with looping and zero external SDK dependencies.
-public final class VideoFrameProvider {
+/// Thread-safe `AVPlayer` + `CVMetalTextureCache` video texture provider.
+/// Decodes looping BGRA frames directly into zero-copy Metal textures with zero external SDK dependencies.
+public final class VideoFrameProvider: @unchecked Sendable {
     private let device: MTLDevice
+    private let lock = NSLock()
     private var textureCache: CVMetalTextureCache?
     private var player: AVPlayer?
     private var videoOutput: AVPlayerItemVideoOutput?
     private var loopObserver: NSObjectProtocol?
+    private var currentCVTexture: CVMetalTexture?
     private var currentTexture: MTLTexture?
+    private var _loadedURL: URL?
+    private var _isPaused: Bool = false
+    private var _loadCount: Int = 0
 
-    public private(set) var loadedURL: URL?
+    public var loadedURL: URL? {
+        lock.lock()
+        defer { lock.unlock() }
+        return _loadedURL
+    }
+
+    internal var loadCount: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return _loadCount
+    }
+
+    public var isPaused: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return _isPaused
+    }
 
     public init?(device: MTLDevice) {
         self.device = device
@@ -29,7 +50,6 @@ public final class VideoFrameProvider {
     }
 
     public func load(url: URL, loop: Bool = true) {
-        stop()
         let item = AVPlayerItem(url: url)
         let pixelAttributes: [String: Any] = [
             kCVPixelBufferPixelFormatTypeKey as String: Int(kCVPixelFormatType_32BGRA),
@@ -38,61 +58,109 @@ public final class VideoFrameProvider {
         let output = AVPlayerItemVideoOutput(pixelBufferAttributes: pixelAttributes)
         item.add(output)
 
-        let player = AVPlayer(playerItem: item)
-        player.isMuted = true
-        player.actionAtItemEnd = .none
+        let newPlayer = AVPlayer(playerItem: item)
+        newPlayer.isMuted = true
+        newPlayer.actionAtItemEnd = .none
 
+        var newObserver: NSObjectProtocol?
         if loop {
-            loopObserver = NotificationCenter.default.addObserver(
+            newObserver = NotificationCenter.default.addObserver(
                 forName: .AVPlayerItemDidPlayToEndTime,
                 object: item,
                 queue: .main
-            ) { [weak player] _ in
-                player?.seek(to: .zero)
-                player?.play()
+            ) { [weak newPlayer] _ in
+                newPlayer?.seek(to: .zero)
+                newPlayer?.play()
             }
         }
 
-        self.player = player
-        self.videoOutput = output
-        self.loadedURL = url
-        player.play()
+        lock.lock()
+        let oldObserver = loopObserver
+        let oldPlayer = player
+        let cache = textureCache
+        loopObserver = newObserver
+        player = newPlayer
+        videoOutput = output
+        currentCVTexture = nil
+        currentTexture = nil
+        _loadedURL = url
+        _isPaused = false
+        _loadCount += 1
+        lock.unlock()
+
+        if let oldObserver {
+            NotificationCenter.default.removeObserver(oldObserver)
+        }
+        oldPlayer?.pause()
+        if let cache {
+            CVMetalTextureCacheFlush(cache, 0)
+        }
+
+        newPlayer.play()
     }
 
     public func play() {
-        player?.play()
+        lock.lock()
+        let p = player
+        _isPaused = false
+        lock.unlock()
+        p?.play()
     }
 
     public func pause() {
-        player?.pause()
+        lock.lock()
+        let p = player
+        _isPaused = true
+        lock.unlock()
+        p?.pause()
     }
 
     public func stop() {
-        if let loopObserver {
-            NotificationCenter.default.removeObserver(loopObserver)
-            self.loopObserver = nil
-        }
-        player?.pause()
+        lock.lock()
+        let oldObserver = loopObserver
+        let oldPlayer = player
+        let cache = textureCache
+        loopObserver = nil
         player = nil
         videoOutput = nil
+        currentCVTexture = nil
         currentTexture = nil
-        loadedURL = nil
+        _loadedURL = nil
+        _isPaused = false
+        lock.unlock()
+
+        if let oldObserver {
+            NotificationCenter.default.removeObserver(oldObserver)
+        }
+        oldPlayer?.pause()
+        if let cache {
+            CVMetalTextureCacheFlush(cache, 0)
+        }
     }
 
-    /// Returns the newest BGRA Metal texture for the current host time, or the last decoded frame.
+    /// Returns the newest BGRA Metal texture for the given host time, or the last decoded frame.
     public func currentMetalTexture(for hostTime: CFTimeInterval = CACurrentMediaTime()) -> MTLTexture? {
-        guard let output = videoOutput, let cache = textureCache else {
-            return currentTexture
+        lock.lock()
+        let output = videoOutput
+        let cache = textureCache
+        let fallback = currentTexture
+        lock.unlock()
+
+        guard let output, let cache else {
+            return fallback
         }
 
         let itemTime = output.itemTime(forHostTime: hostTime)
-        guard output.hasNewPixelBuffer(forItemTime: itemTime),
+        guard itemTime.isValid,
+              output.hasNewPixelBuffer(forItemTime: itemTime),
               let pixelBuffer = output.copyPixelBuffer(forItemTime: itemTime, itemTimeForDisplay: nil) else {
-            return currentTexture
+            return fallback
         }
 
         let width = CVPixelBufferGetWidth(pixelBuffer)
         let height = CVPixelBufferGetHeight(pixelBuffer)
+        guard width > 0, height > 0 else { return fallback }
+
         var cvTexture: CVMetalTexture?
         let status = CVMetalTextureCacheCreateTextureFromImage(
             kCFAllocatorDefault,
@@ -105,12 +173,21 @@ public final class VideoFrameProvider {
             0,
             &cvTexture
         )
-        guard status == kCVReturnSuccess, let cvTexture,
+        guard status == kCVReturnSuccess,
+              let cvTexture,
               let mtlTexture = CVMetalTextureGetTexture(cvTexture) else {
-            return currentTexture
+            return fallback
         }
 
-        currentTexture = mtlTexture
-        return mtlTexture
+        lock.lock()
+        // Only store if this output is still the active one (not stopped/replaced mid-copy).
+        if videoOutput === output {
+            currentCVTexture = cvTexture
+            currentTexture = mtlTexture
+        }
+        let result = currentTexture
+        lock.unlock()
+
+        return result
     }
 }

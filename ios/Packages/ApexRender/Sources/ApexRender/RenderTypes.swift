@@ -62,6 +62,66 @@ public struct ProceduralUniforms: Equatable, Sendable {
     }
 }
 
+/// GPU uniform buffer for the intermediate crop pass (`apex_crop_fragment`, 16 bytes).
+public struct CropUniforms: Equatable, Sendable {
+    public var cropRect: SIMD4<Float>
+
+    public init(cropRect: SIMD4<Float> = SIMD4(0, 0, 1, 1)) {
+        self.cropRect = cropRect
+    }
+}
+
+/// GPU uniform buffer for post-FX stages (`apex_post_fx_fragment`, 32 bytes).
+public struct FXUniforms: Equatable, Sendable {
+    public var effectKind: UInt32
+    public var time: Float
+    public var intensity: Float
+    public var param1: Float
+    public var aux: SIMD4<Float>
+
+    public init(
+        effectKind: UInt32,
+        time: Float,
+        intensity: Float,
+        param1: Float,
+        aux: SIMD4<Float> = .zero
+    ) {
+        self.effectKind = effectKind
+        self.time = time
+        self.intensity = intensity
+        self.param1 = param1
+        self.aux = aux
+    }
+}
+
+/// Compiled GPU post-FX stage inside a slot's pre-crop or post-crop chain.
+public struct RenderFXStage: Equatable, Sendable {
+    public let kind: PostFXKind
+    public let intensity: Float
+    public let param1: Float
+
+    public init(kind: PostFXKind, intensity: Float, param1: Float) {
+        self.kind = kind
+        self.intensity = intensity
+        self.param1 = param1
+    }
+}
+
+/// Resolved visual input source for a render slot batch.
+public enum RenderVisualSource: Equatable, Sendable {
+    case procedural(StarterShaderID)
+    case video(name: String, ext: String, fallback: StarterShaderID)
+
+    public var fallbackShader: StarterShaderID {
+        switch self {
+        case .procedural(let shader):
+            return shader
+        case .video(_, _, let fallback):
+            return fallback
+        }
+    }
+}
+
 /// Resolved, GPU-ready draw command for a single warped quad inside a slot.
 public struct RenderQuadCommand: Equatable, Sendable {
     public let warpID: String
@@ -78,13 +138,47 @@ public struct RenderQuadCommand: Equatable, Sendable {
 /// Resolved, GPU-ready draw batch for one visual slot in back-to-front order.
 public struct RenderSlotBatch: Equatable, Sendable {
     public let slotID: String
-    public let shader: StarterShaderID
+    public let source: RenderVisualSource
     public let cropRect: SIMD4<Float>
+    public let isUnitCrop: Bool
+    public let preCropFX: [RenderFXStage]
+    public let postCropFX: [RenderFXStage]
     public let opacity: Float
     public let borderGlow: Float
     public let quads: [RenderQuadCommand]
     public let maskQuads: [RenderQuadCommand]
     public let maskInverse: Bool
+
+    /// Primary or fallback procedural starter shader for this slot.
+    public var shader: StarterShaderID {
+        source.fallbackShader
+    }
+
+    public init(
+        slotID: String,
+        source: RenderVisualSource,
+        cropRect: SIMD4<Float>,
+        isUnitCrop: Bool = true,
+        preCropFX: [RenderFXStage] = [],
+        postCropFX: [RenderFXStage] = [],
+        opacity: Float,
+        borderGlow: Float,
+        quads: [RenderQuadCommand],
+        maskQuads: [RenderQuadCommand],
+        maskInverse: Bool
+    ) {
+        self.slotID = slotID
+        self.source = source
+        self.cropRect = cropRect
+        self.isUnitCrop = isUnitCrop
+        self.preCropFX = preCropFX
+        self.postCropFX = postCropFX
+        self.opacity = opacity
+        self.borderGlow = borderGlow
+        self.quads = quads
+        self.maskQuads = maskQuads
+        self.maskInverse = maskInverse
+    }
 
     public init(
         slotID: String,
@@ -96,14 +190,19 @@ public struct RenderSlotBatch: Equatable, Sendable {
         maskQuads: [RenderQuadCommand],
         maskInverse: Bool
     ) {
-        self.slotID = slotID
-        self.shader = shader
-        self.cropRect = cropRect
-        self.opacity = opacity
-        self.borderGlow = borderGlow
-        self.quads = quads
-        self.maskQuads = maskQuads
-        self.maskInverse = maskInverse
+        self.init(
+            slotID: slotID,
+            source: .procedural(shader),
+            cropRect: cropRect,
+            isUnitCrop: abs(cropRect.x) < 1e-4 && abs(cropRect.y) < 1e-4 && abs(cropRect.z - 1) < 1e-4 && abs(cropRect.w - 1) < 1e-4,
+            preCropFX: [],
+            postCropFX: [],
+            opacity: opacity,
+            borderGlow: borderGlow,
+            quads: quads,
+            maskQuads: maskQuads,
+            maskInverse: maskInverse
+        )
     }
 }
 
@@ -133,13 +232,14 @@ public enum RenderSceneBuilder {
             let clampedOpacity = Float(min(max(slot.opacity, 0.0), 1.0))
             guard clampedOpacity > 0.001 else { continue }
 
-            let resolvedShader: StarterShaderID
+            let resolvedSource: RenderVisualSource
             switch VisualCatalog.resolve(slot.input) {
             case .starterShader(let shader):
-                resolvedShader = shader
-            case .videoAsset, .imageAsset, .unresolved:
-                // M1 fallback until M2 wires live AVPlayer/image textures
-                resolvedShader = .calibrationGrid
+                resolvedSource = .procedural(shader)
+            case .videoAsset(let name, let ext):
+                resolvedSource = .video(name: name, ext: ext, fallback: .calibrationGrid)
+            case .imageAsset, .unresolved:
+                resolvedSource = .procedural(.calibrationGrid)
             }
 
             let targetIDs = slot.selectedWarpIDs.isEmpty
@@ -173,17 +273,24 @@ public enum RenderSceneBuilder {
                 ))
             }
 
+            let clampedCrop = slot.cropRect.clampedCrop()
             let crop = SIMD4<Float>(
-                Float(slot.cropRect.x),
-                Float(slot.cropRect.y),
-                Float(max(slot.cropRect.w, 1e-4)),
-                Float(max(slot.cropRect.h, 1e-4))
+                Float(clampedCrop.x),
+                Float(clampedCrop.y),
+                Float(clampedCrop.w),
+                Float(clampedCrop.h)
             )
+
+            let preFX = compileFX(slot.preCropFX)
+            let postFX = compileFX(slot.postCropFX)
 
             batches.append(RenderSlotBatch(
                 slotID: slot.slotID,
-                shader: resolvedShader,
+                source: resolvedSource,
                 cropRect: crop,
+                isUnitCrop: clampedCrop.isUnitCrop,
+                preCropFX: preFX,
+                postCropFX: postFX,
                 opacity: clampedOpacity,
                 borderGlow: slot.borderGlowEnabled ? 1.0 : 0.0,
                 quads: quads,
@@ -193,5 +300,18 @@ public enum RenderSceneBuilder {
         }
 
         return batches
+    }
+
+    private static func compileFX(_ slice: ArraySlice<FXItem>) -> [RenderFXStage] {
+        slice.compactMap { item in
+            guard item.isEnabled, let kind = item.postFXKind else {
+                return nil
+            }
+            return RenderFXStage(
+                kind: kind,
+                intensity: Float(item.resolvedIntensity),
+                param1: Float(item.resolvedParam1)
+            )
+        }
     }
 }

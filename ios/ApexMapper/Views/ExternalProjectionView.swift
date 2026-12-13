@@ -9,7 +9,8 @@ struct ExternalProjectionView: View {
         ApexMetalView(
             document: store.document,
             selectedWarpID: nil,
-            mode: .externalOutput
+            mode: .externalOutput,
+            videoPool: store.videoPool
         )
         .ignoresSafeArea()
         .background(Color.black)

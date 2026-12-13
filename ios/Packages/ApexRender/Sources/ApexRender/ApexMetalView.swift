@@ -2,21 +2,25 @@
 import SwiftUI
 import MetalKit
 import ApexCore
+import ApexMedia
 
 /// SwiftUI bridge hosting a live Metal `MTKView` backed by `ApexMetalRenderer`.
 public struct ApexMetalView: UIViewRepresentable {
     public let document: MappingDocument
     public let selectedWarpID: String?
     public let mode: RenderSurfaceMode
+    public let videoPool: SlotVideoPlaybackPool?
 
     public init(
         document: MappingDocument,
         selectedWarpID: String? = nil,
-        mode: RenderSurfaceMode = .editor
+        mode: RenderSurfaceMode = .editor,
+        videoPool: SlotVideoPlaybackPool? = nil
     ) {
         self.document = document
         self.selectedWarpID = selectedWarpID
         self.mode = mode
+        self.videoPool = videoPool
     }
 
     public final class Coordinator {
@@ -37,8 +41,13 @@ public struct ApexMetalView: UIViewRepresentable {
         view.isPaused = false
         view.backgroundColor = .black
 
-        if let device = MTLCreateSystemDefaultDevice(),
-           let renderer = ApexMetalRenderer(device: device, colorPixelFormat: view.colorPixelFormat, mode: mode) {
+        if let device = videoPool?.device ?? MTLCreateSystemDefaultDevice(),
+           let renderer = ApexMetalRenderer(
+               device: device,
+               colorPixelFormat: view.colorPixelFormat,
+               mode: mode,
+               videoPool: videoPool
+           ) {
             view.device = device
             view.delegate = renderer
             renderer.update(document: document, selectedWarpID: selectedWarpID)
