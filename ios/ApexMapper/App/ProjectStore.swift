@@ -1,0 +1,240 @@
+import Foundation
+import CoreGraphics
+import ApexCore
+import ApexMedia
+
+/// Editor workspace mode matching `.mapping.json`'s `lastMode`.
+enum EditorMode: String, CaseIterable, Identifiable {
+    case mapping = "Mapping"
+    case play = "Play"
+
+    var id: String { rawValue }
+}
+
+/// Shared application state synchronized between the Main editor scene and External Display output scene.
+@MainActor
+final class ProjectStore: ObservableObject {
+    static let shared = ProjectStore()
+
+    @Published var document: MappingDocument
+    @Published var editorMode: EditorMode = .mapping
+    @Published var selectedWarpID: String?
+    @Published var isSnappingEnabled: Bool = true
+    @Published var activeSnapTarget: SnapTarget?
+    @Published var isExternalDisplayConnected: Bool = false
+    @Published var externalDisplayResolution: CGSize?
+
+    private var undoStack: [MappingDocument] = []
+    private let maxUndoDepth = 30
+
+    var canUndo: Bool { !undoStack.isEmpty }
+
+    init(document: MappingDocument = PresetLoader.makeBuiltIn(.starterCube)) {
+        self.document = document
+        self.selectedWarpID = document.mapping.warpViews.first?.warpID
+    }
+
+    var selectedWarp: WarpView? {
+        guard let selectedWarpID else { return nil }
+        return document.warpView(id: selectedWarpID)
+    }
+
+    var activeSlotIndex: Int {
+        guard !document.play.slots.isEmpty else { return 0 }
+        return min(max(document.play.activeSlotIndex, 0), document.play.slots.count - 1)
+    }
+
+    var activeSlot: VisualSlot? {
+        guard !document.play.slots.isEmpty else { return nil }
+        return document.play.slots[activeSlotIndex]
+    }
+
+    func pushUndoSnapshot() {
+        undoStack.append(document)
+        if undoStack.count > maxUndoDepth {
+            undoStack.removeFirst(undoStack.count - maxUndoDepth)
+        }
+    }
+
+    func undo() {
+        guard let previous = undoStack.popLast() else { return }
+        document = previous
+        if let selectedWarpID, document.warpView(id: selectedWarpID) == nil {
+            self.selectedWarpID = document.mapping.warpViews.first?.warpID
+        }
+        activeSnapTarget = nil
+    }
+
+    func loadBuiltInPreset(_ preset: PresetLoader.BuiltInPreset) {
+        pushUndoSnapshot()
+        let next = PresetLoader.makeBuiltIn(preset)
+        document = next
+        selectedWarpID = next.mapping.warpViews.first?.warpID
+        activeSnapTarget = nil
+    }
+
+    func selectWarp(_ warpID: String?) {
+        selectedWarpID = warpID
+        for idx in document.mapping.warpViews.indices {
+            document.mapping.warpViews[idx].isSelected = (document.mapping.warpViews[idx].warpID == warpID)
+        }
+    }
+
+    func updateCorner(
+        warpID: String,
+        cornerIndex: Int,
+        rawPoint: NormalizedPoint
+    ) {
+        guard let warpIdx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
+              document.mapping.warpViews[warpIdx].points.indices.contains(cornerIndex) else {
+            return
+        }
+
+        let snapResult = CornerSnapper.snap(
+            candidate: rawPoint,
+            editingWarpID: warpID,
+            editingCornerIndex: cornerIndex,
+            warpViews: document.mapping.warpViews,
+            canvasRect: document.mapping.canvasRect,
+            threshold: 0.025,
+            enabled: isSnappingEnabled
+        )
+
+        var candidatePoints = document.mapping.warpViews[warpIdx].points
+        candidatePoints[cornerIndex] = snapResult.point
+
+        // Reject moves that invert/collapse the quad into a degenerate polygon
+        guard HomographySolver.solve(quad: candidatePoints) != nil else {
+            return
+        }
+
+        document.mapping.warpViews[warpIdx].points = candidatePoints
+        activeSnapTarget = snapResult.target
+    }
+
+    func translateWarp(warpID: String, deltaX: Double, deltaY: Double, baselinePoints: [NormalizedPoint]) {
+        guard let warpIdx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
+              baselinePoints.count == 4 else {
+            return
+        }
+
+        let minX = baselinePoints.map(\.x).min() ?? 0
+        let maxX = baselinePoints.map(\.x).max() ?? 1
+        let minY = baselinePoints.map(\.y).min() ?? 0
+        let maxY = baselinePoints.map(\.y).max() ?? 1
+
+        let clampedDX = min(max(deltaX, -minX), 1.0 - maxX)
+        let clampedDY = min(max(deltaY, -minY), 1.0 - maxY)
+
+        document.mapping.warpViews[warpIdx].points = baselinePoints.map {
+            NormalizedPoint(x: $0.x + clampedDX, y: $0.y + clampedDY)
+        }
+    }
+
+    func endInteractiveDrag() {
+        activeSnapTarget = nil
+    }
+
+    func addQuad() {
+        pushUndoSnapshot()
+        let offset = Double(document.mapping.warpViews.count % 4) * 0.04
+        let newID = UUID().uuidString
+        let quad = WarpView(
+            warpID: newID,
+            kind: .quad,
+            points: [
+                NormalizedPoint(x: 0.25 + offset, y: 0.25 + offset),
+                NormalizedPoint(x: 0.65 + offset, y: 0.25 + offset),
+                NormalizedPoint(x: 0.65 + offset, y: 0.65 + offset),
+                NormalizedPoint(x: 0.25 + offset, y: 0.65 + offset)
+            ],
+            isVisible: true,
+            isSelected: true
+        )
+        document.mapping.warpViews.append(quad)
+        if !document.play.slots.isEmpty {
+            document.play.slots[activeSlotIndex].selectedWarpIDs.append(newID)
+        }
+        selectWarp(newID)
+    }
+
+    func duplicateSelectedQuad() {
+        guard let current = selectedWarp else { return }
+        pushUndoSnapshot()
+        let newID = UUID().uuidString
+        let shifted = current.points.map {
+            NormalizedPoint(x: min($0.x + 0.05, 0.98), y: min($0.y + 0.05, 0.98))
+        }
+        let copy = WarpView(
+            warpID: newID,
+            kind: current.kind,
+            points: shifted,
+            cornerRadius: current.cornerRadius,
+            isSphere: current.isSphere,
+            isVisible: true,
+            isSelected: true
+        )
+        document.mapping.warpViews.append(copy)
+        if !document.play.slots.isEmpty {
+            document.play.slots[activeSlotIndex].selectedWarpIDs.append(newID)
+        }
+        selectWarp(newID)
+    }
+
+    func toggleVisibilityForSelectedQuad() {
+        guard let selectedWarpID,
+              let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == selectedWarpID }) else {
+            return
+        }
+        pushUndoSnapshot()
+        document.mapping.warpViews[idx].isVisible.toggle()
+    }
+
+    func deleteSelectedQuad() {
+        guard let selectedWarpID,
+              document.mapping.warpViews.count > 1,
+              let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == selectedWarpID }) else {
+            return
+        }
+        pushUndoSnapshot()
+        document.mapping.warpViews.remove(at: idx)
+        for sIdx in document.play.slots.indices {
+            document.play.slots[sIdx].selectedWarpIDs.removeAll { $0 == selectedWarpID }
+            document.play.slots[sIdx].maskWarpIDs.removeAll { $0 == selectedWarpID }
+        }
+        selectWarp(document.mapping.warpViews.first?.warpID)
+    }
+
+    func setActiveShader(_ shader: StarterShaderID) {
+        guard !document.play.slots.isEmpty else { return }
+        pushUndoSnapshot()
+        document.play.slots[activeSlotIndex].input = VisualInput(kind: .shader, name: shader.rawValue)
+    }
+
+    func setActiveSlotOpacity(_ opacity: Double) {
+        guard !document.play.slots.isEmpty else { return }
+        document.play.slots[activeSlotIndex].opacity = min(max(opacity, 0.0), 1.0)
+    }
+
+    func toggleActiveSlotBorderGlow() {
+        guard !document.play.slots.isEmpty else { return }
+        pushUndoSnapshot()
+        document.play.slots[activeSlotIndex].borderGlowEnabled.toggle()
+    }
+
+    func toggleWarpAssignmentInActiveSlot(_ warpID: String) {
+        guard !document.play.slots.isEmpty else { return }
+        pushUndoSnapshot()
+        let idx = activeSlotIndex
+        if let existing = document.play.slots[idx].selectedWarpIDs.firstIndex(of: warpID) {
+            document.play.slots[idx].selectedWarpIDs.remove(at: existing)
+        } else {
+            document.play.slots[idx].selectedWarpIDs.append(warpID)
+        }
+    }
+
+    func setExternalDisplayConnected(_ connected: Bool, resolution: CGSize?) {
+        isExternalDisplayConnected = connected
+        externalDisplayResolution = resolution
+    }
+}

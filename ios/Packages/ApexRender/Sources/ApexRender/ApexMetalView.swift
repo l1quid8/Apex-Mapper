@@ -1,0 +1,54 @@
+#if canImport(UIKit)
+import SwiftUI
+import MetalKit
+import ApexCore
+
+/// SwiftUI bridge hosting a live Metal `MTKView` backed by `ApexMetalRenderer`.
+public struct ApexMetalView: UIViewRepresentable {
+    public let document: MappingDocument
+    public let selectedWarpID: String?
+    public let mode: RenderSurfaceMode
+
+    public init(
+        document: MappingDocument,
+        selectedWarpID: String? = nil,
+        mode: RenderSurfaceMode = .editor
+    ) {
+        self.document = document
+        self.selectedWarpID = selectedWarpID
+        self.mode = mode
+    }
+
+    public final class Coordinator {
+        var renderer: ApexMetalRenderer?
+    }
+
+    public func makeCoordinator() -> Coordinator {
+        Coordinator()
+    }
+
+    public func makeUIView(context: Context) -> MTKView {
+        let view = MTKView()
+        view.colorPixelFormat = .bgra8Unorm
+        view.depthStencilPixelFormat = .stencil8
+        view.framebufferOnly = true
+        view.preferredFramesPerSecond = 60
+        view.enableSetNeedsDisplay = false
+        view.isPaused = false
+        view.backgroundColor = .black
+
+        if let device = MTLCreateSystemDefaultDevice(),
+           let renderer = ApexMetalRenderer(device: device, colorPixelFormat: view.colorPixelFormat, mode: mode) {
+            view.device = device
+            view.delegate = renderer
+            renderer.update(document: document, selectedWarpID: selectedWarpID)
+            context.coordinator.renderer = renderer
+        }
+        return view
+    }
+
+    public func updateUIView(_ uiView: MTKView, context: Context) {
+        context.coordinator.renderer?.update(document: document, selectedWarpID: selectedWarpID)
+    }
+}
+#endif
