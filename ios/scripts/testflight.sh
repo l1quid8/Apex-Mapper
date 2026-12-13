@@ -6,6 +6,9 @@
 # The key file is read from ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8
 # unless ASC_KEY_PATH says otherwise. The build number defaults to the commit
 # count, so every commit on main gets a higher number than the one before it.
+# Uploads are refused from commits that are not on origin/main, because a
+# branch's higher commit count would block later main builds; set
+# APEX_ALLOW_OFF_MAIN=1 to upload anyway.
 # Set APEX_ARCHIVE_ONLY=1 to stop after the archive, with no upload and no key.
 set -eu
 
@@ -23,6 +26,14 @@ if [ -z "${APEX_ARCHIVE_ONLY:-}" ]; then
   if [ -n "$(git status --porcelain -- .)" ]; then
     echo "ios/ has uncommitted changes; commit them so the build matches a commit." >&2
     exit 1
+  fi
+  if [ -z "${APEX_ALLOW_OFF_MAIN:-}" ]; then
+    git fetch --quiet origin main || echo "Could not fetch origin/main; using the local copy." >&2
+    if ! git merge-base --is-ancestor HEAD origin/main; then
+      echo "HEAD is not on origin/main. Build numbers come from the commit count, so" >&2
+      echo "upload from main, or set APEX_ALLOW_OFF_MAIN=1 to upload anyway." >&2
+      exit 1
+    fi
   fi
 fi
 
