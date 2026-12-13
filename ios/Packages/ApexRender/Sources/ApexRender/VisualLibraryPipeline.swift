@@ -1,5 +1,6 @@
 import Foundation
 import Metal
+import OSLog
 
 /// Shared, lazily built render pipeline for `ApexVisualLibrary.metal`.
 ///
@@ -15,6 +16,7 @@ final class VisualLibraryPipeline: @unchecked Sendable {
         case failed(Error)
     }
 
+    private static let log = Logger(subsystem: "com.apexmapper.ios", category: "VisualLibrary")
     private static let registryLock = NSLock()
     private static var registry: [UInt64: VisualLibraryPipeline] = [:]
 
@@ -30,8 +32,8 @@ final class VisualLibraryPipeline: @unchecked Sendable {
         return created
     }
 
-    /// Compiles `ApexVisualLibrary.metal` from the package bundle for a given Metal device.
-    static func makeLibrary(device: MTLDevice) throws -> MTLLibrary {
+    /// The text of `ApexVisualLibrary.metal` from the package bundle.
+    static func shaderSource() throws -> String {
         guard let url = Bundle.module.url(forResource: "ApexVisualLibrary", withExtension: "metal") else {
             throw NSError(
                 domain: "ApexRender",
@@ -39,8 +41,12 @@ final class VisualLibraryPipeline: @unchecked Sendable {
                 userInfo: [NSLocalizedDescriptionKey: "Missing ApexVisualLibrary.metal in ApexRender bundle"]
             )
         }
-        let source = try String(contentsOf: url, encoding: .utf8)
-        return try device.makeLibrary(source: source, options: MTLCompileOptions())
+        return try String(contentsOf: url, encoding: .utf8)
+    }
+
+    /// Compiles `ApexVisualLibrary.metal` for a given Metal device.
+    static func makeLibrary(device: MTLDevice) throws -> MTLLibrary {
+        try device.makeLibrary(source: shaderSource(), options: MTLCompileOptions())
     }
 
     private let build: () throws -> MTLRenderPipelineState
@@ -99,10 +105,17 @@ final class VisualLibraryPipeline: @unchecked Sendable {
 
         // Offscreen callers wait on this at user-initiated priority, so the build runs there too.
         DispatchQueue.global(qos: .userInitiated).async { [self] in
+            let started = ProcessInfo.processInfo.systemUptime
             let built: State
             do {
                 built = .ready(try build())
+                let milliseconds = Int(((ProcessInfo.processInfo.systemUptime - started) * 1000).rounded())
+                Self.log.notice("Visual library ready after \(milliseconds) ms")
             } catch {
+                // The only other sign of a failed build is a slot that never lights up.
+                Self.log.error(
+                    "Visual library build failed, so its visuals stay dark: \(error.localizedDescription, privacy: .public)"
+                )
                 built = .failed(error)
             }
             condition.lock()

@@ -14,6 +14,8 @@ using namespace metal;
 //   t   show time multiplied by the slot speed. It can stand still or run backwards.
 // Empty areas stay black. A projector adds no light there, so the visual sits on the wall
 // without a lit rectangle around it.
+// Patterns call `vlPow`, `vlSmooth`, `vlAngle` and `vlMod`, never the built-ins they replace:
+// Metal leaves those undefined for inputs that turn up here. VisualLibraryTests enforces it.
 
 struct LibraryVertexOut {
     float4 position [[position]];
@@ -108,6 +110,29 @@ static float vlMod(float x, float y) {
     return x - y * floor(x / y);
 }
 
+// The Metal spec leaves `pow`, `smoothstep` and `atan2` undefined for inputs these patterns
+// produce, so the three helpers below stand in for them everywhere in this file.
+
+// `pow` for a base that is meant to be positive. Fast-math `pow` is exp2(y * log2(x)), which has
+// no answer at or below zero, and rounding can carry a base such as sin(pi * k) just under it.
+static float vlPow(float base, float exponent) {
+    return pow(max(base, 1e-6), exponent);
+}
+
+// `smoothstep` with its formula written out, so the edges may come in either order. The built-in
+// is undefined when edge0 > edge1, and most fades here run from the outer edge inwards.
+static float vlSmooth(float edge0, float edge1, float x) {
+    float k = saturate((x - edge0) / (edge1 - edge0));
+    return k * k * (3.0 - 2.0 * k);
+}
+
+// Angle of `p` from the +x axis. `atan2(0, 0)` is undefined and can come back NaN, which would
+// leave a hole in the pixel at the exact centre of a pattern, so that one point gets angle 0.
+static float vlAngle(float2 p) {
+    if (p.x == 0.0 && p.y == 0.0) { return 0.0; }
+    return atan2(p.y, p.x);
+}
+
 static float vlNoise(float2 p) {
     float2 i = floor(p);
     float2 f = p - i;
@@ -137,7 +162,7 @@ static float vlSegment(float2 p, float2 a, float2 b) {
 
 // 1 inside a...b, with soft edges `aa` wide.
 static float vlBand(float k, float a, float b, float aa) {
-    return smoothstep(a - aa, a + aa, k) * (1.0 - smoothstep(b - aa, b + aa, k));
+    return vlSmooth(a - aa, a + aa, k) * (1.0 - vlSmooth(b - aa, b + aa, k));
 }
 
 static float3 vlSpectrum(float phase) {
@@ -157,7 +182,7 @@ static float3 vlBulbColor(float n) {
 // Signed distance to a five-point star with one tip up. Negative inside.
 static float vlStar(float2 p, float outer, float inner) {
     float sector = VL_TAU / 5.0;
-    float a = atan2(p.x, -p.y);
+    float a = vlAngle(float2(-p.y, p.x));
     a = abs(fract(a / sector + 0.5) - 0.5) * sector;
     float2 w = length(p) * float2(cos(a), sin(a));
     float2 tip = float2(outer, 0.0);
@@ -191,7 +216,7 @@ static float3 vlFirstSnow(float2 uv, float t) {
         float room = min(centre.x - radius, 1.0 - radius - centre.x);
         centre.x += 0.7 * room * sin(t * (0.6 + rnd.x) + rnd.y * VL_TAU);
         float d = length(q - cell - centre);
-        float flake = smoothstep(radius, radius * mix(0.05, 0.55, focus), d);
+        float flake = vlSmooth(radius, radius * mix(0.05, 0.55, focus), d);
         float twinkle = 0.8 + 0.2 * sin(t * 3.0 * (0.5 + rnd.x) + rnd.z * 40.0);
         float3 tint = mix(float3(0.70, 0.85, 1.0), float3(1.0), focus);
         col += tint * flake * twinkle * mix(0.32, 1.0, focus);
@@ -205,7 +230,7 @@ static float3 vlCandyCane(float2 uv, float t) {
     float x = uv.x * canes;
     float index = floor(x);
     float s = 2.0 * (x - index) - 1.0;
-    float body = 1.0 - smoothstep(0.88, 0.95, abs(s));
+    float body = 1.0 - vlSmooth(0.88, 0.95, abs(s));
     float theta = asin(clamp(s / 0.95, -1.0, 1.0));
     float hand = vlMod(index, 2.0) < 0.5 ? 1.0 : -1.0;
     float k = fract(hand * theta / VL_PI + uv.y * canes - t * 0.35);
@@ -218,7 +243,11 @@ static float3 vlCandyCane(float2 uv, float t) {
     col = mix(col, red, vlBand(k, 0.49, 0.545, aa));
     col = mix(col, float3(0.05, 0.55, 0.22), vlBand(k, 0.61, 0.665, aa));
     col = mix(col, red, vlBand(k, 0.73, 0.785, aa));
-    float gloss = exp(-pow((s + 0.36) / 0.10, 2.0)) * 0.55 + exp(-pow((s - 0.58) / 0.07, 2.0)) * 0.12;
+    // Two highlights across each cane. The offsets are negative on one side, so they are
+    // squared by multiplying.
+    float nearLight = (s + 0.36) / 0.10;
+    float farLight = (s - 0.58) / 0.07;
+    float gloss = exp(-nearLight * nearLight) * 0.55 + exp(-farLight * farLight) * 0.12;
     return (col * (0.30 + 0.70 * facing) + gloss) * body;
 }
 
@@ -226,7 +255,7 @@ static float3 vlCandyCane(float2 uv, float t) {
 static float3 vlPeppermintSwirl(float2 uv, float t) {
     float2 p = 2.0 * uv - 1.0;
     float r = length(p);
-    float a = atan2(p.y, p.x);
+    float a = vlAngle(p);
     float twist = 1.9 + 0.5 * sin(t * 0.5);
     float k = fract((a + twist * r - t * 0.45) / VL_TAU * 6.0);
     float aa = 0.0045 / max(r, 0.03);
@@ -235,7 +264,7 @@ static float3 vlPeppermintSwirl(float2 uv, float t) {
     col = mix(col, red, vlBand(k, 0.04, 0.44, aa));
     col = mix(col, red, vlBand(k, 0.60, 0.665, aa));
     col = mix(col, red, vlBand(k, 0.775, 0.84, aa));
-    col = mix(col, float3(0.98, 0.96, 0.94), smoothstep(0.10, 0.06, r));
+    col = mix(col, float3(0.98, 0.96, 0.94), vlSmooth(0.10, 0.06, r));
     float dome = 0.80 + 0.20 * cos(min(r, 1.4) * 1.3);
     float2 h = p - float2(-0.36, -0.40);
     return col * dome + exp(-dot(h, h) * 9.0) * 0.30;
@@ -258,7 +287,7 @@ static float3 vlTwinkleLights(float2 uv, float t) {
         float sag = 0.085 + 0.03 * rr;
         float sp = fract(xs / span);
         float wire = top + sag * 4.0 * sp * (1.0 - sp);
-        col += float3(0.03, 0.11, 0.05) * smoothstep(0.0045, 0.0015, abs(uv.y - wire));
+        col += float3(0.03, 0.11, 0.05) * vlSmooth(0.0045, 0.0015, abs(uv.y - wire));
         float first = floor(xs / spacing - 0.5);
         for (int m = 0; m <= 1; m++) {
             float n = first + float(m);
@@ -267,7 +296,7 @@ static float3 vlTwinkleLights(float2 uv, float t) {
             float by = top + sag * 4.0 * bsp * (1.0 - bsp) + 0.022;
             float2 d = float2(xs - bx, (uv.y - by) * 0.78);
             float h = vlRand(float2(n, row * 7.0 + 3.0));
-            float twinkle = 0.40 + 0.60 * smoothstep(-0.35, 0.8, sin(t * (1.1 + 2.3 * h) + h * 40.0));
+            float twinkle = 0.40 + 0.60 * vlSmooth(-0.35, 0.8, sin(t * (1.1 + 2.3 * h) + h * 40.0));
             float3 tint = vlBulbColor(n + row * 2.0);
             float core = exp(-dot(d, d) / (0.0135 * 0.0135));
             float halo = exp(-length(d) / 0.030) * 0.55;
@@ -297,7 +326,7 @@ static float3 vlFrostCrystals(float2 uv, float t) {
         float2 d = q - cell - centre;
         float spin = t * mix(-0.22, 0.22, vlPart(h1, 0u)) + vlPart(h1, 1u) * VL_TAU;
         float sector = VL_TAU / 6.0;
-        float ang = atan2(d.y, d.x) + spin;
+        float ang = vlAngle(d) + spin;
         ang = abs(fract(ang / sector + 0.5) - 0.5) * sector;
         // One 30 degree wedge of the flake, with the arm running along +x from 0 to 1.
         float2 w = length(d) * float2(cos(ang), sin(ang)) / size;
@@ -313,7 +342,7 @@ static float3 vlFrostCrystals(float2 uv, float t) {
         dist *= size;
         float px = cells / 768.0;
         float weight = i == 0 ? 2.6 : 1.7;
-        float core = smoothstep(weight * px, 0.5 * weight * px, dist);
+        float core = vlSmooth(weight * px, 0.5 * weight * px, dist);
         float glow = exp(-dist * 46.0) * 0.45;
         float shimmer = 0.75 + 0.25 * sin(t * 1.3 + vlPart(h0, 0u) * 30.0);
         float level = (i == 0 ? 1.0 : 0.5) * shimmer;
@@ -339,8 +368,8 @@ static float3 vlHolidayPlaid(float2 uv, float t) {
     float3 warp = vlTartanThread(q.x);
     float3 weft = vlTartanThread(q.y + 0.31);
     float rib = abs(fract((q.x + q.y) * 32.0) - 0.5) * 2.0;
-    float3 col = mix(warp, weft, mix(0.5, smoothstep(0.3, 0.7, rib), 0.7));
-    float sheen = pow(0.5 + 0.5 * sin((uv.x - uv.y) * 2.2 + t * 0.6), 6.0);
+    float3 col = mix(warp, weft, mix(0.5, vlSmooth(0.3, 0.7, rib), 0.7));
+    float sheen = vlPow(0.5 + 0.5 * sin((uv.x - uv.y) * 2.2 + t * 0.6), 6.0);
     return col * (0.80 + 0.38 * sheen) * (0.92 + 0.08 * vlNoise(q * 140.0));
 }
 
@@ -376,7 +405,7 @@ static float3 vlBaubles(float2 uv, float t) {
         if (kind > 2.5) base = float3(0.10, 0.30, 0.88);
         if (kind > 3.5) base = float3(0.76, 0.79, 0.86);
 
-        float cord = smoothstep(0.0034, 0.0012, vlSegment(uv, pivot, centre - axis * radius * 1.2));
+        float cord = vlSmooth(0.0034, 0.0012, vlSegment(uv, pivot, centre - axis * radius * 1.2));
         col = mix(col, float3(0.50, 0.40, 0.16), cord);
         col += base * exp(-max(d - radius, 0.0) * 42.0) * 0.20;
         if (d > radius * 1.3) { continue; }
@@ -385,12 +414,12 @@ static float3 vlBaubles(float2 uv, float t) {
         float capShade = 0.55 + 0.45 * cos(across / (radius * 0.24) * 1.4);
         col = mix(col, float3(0.95, 0.76, 0.30) * capShade, cap);
 
-        float ball = smoothstep(radius, radius - 0.0035, d);
+        float ball = vlSmooth(radius, radius - 0.0035, d);
         float2 nxy = rel / radius;
         float3 nrm = float3(nxy, sqrt(max(1.0 - dot(nxy, nxy), 0.0)));
         float diffuse = max(dot(nrm, light), 0.0);
-        float shine = pow(max(dot(nrm, halfway), 0.0), 70.0);
-        float rim = pow(1.0 - nrm.z, 3.0);
+        float shine = vlPow(dot(nrm, halfway), 70.0);
+        float rim = vlPow(1.0 - nrm.z, 3.0);
         float3 paint = base;
         if (rnd.x > 0.4) {
             // A band around the middle, edged in white. Gold baubles get a red one.
@@ -419,14 +448,14 @@ static float3 vlTinselTree(float2 uv, float t) {
     if (h > -0.06 && h < 1.06 && abs(x) < halfWidth * hc + 0.07) {
         float onTree = step(0.0, h) * step(h, 1.0);
         float within = abs(x) / max(hc * halfWidth, 0.001);
-        col += float3(0.0, 0.075, 0.030) * smoothstep(1.05, 0.15, within) * (0.5 + 0.5 * hc) * onTree;
+        col += float3(0.0, 0.075, 0.030) * vlSmooth(1.05, 0.15, within) * (0.5 + 0.5 * hc) * onTree;
 
         // Tinsel: a second, slower helix drawn as one continuous thread.
         float phaseG = VL_TAU * 4.5 * hc + t * 0.55 + 1.0;
         float xg = halfWidth * hc * sin(phaseG);
         float slope = (halfWidth * sin(phaseG) + halfWidth * hc * cos(phaseG) * VL_TAU * 4.5) / height;
         float dg = abs(x - xg) / sqrt(1.0 + slope * slope);
-        float frontG = smoothstep(-1.0, 1.0, cos(phaseG));
+        float frontG = vlSmooth(-1.0, 1.0, cos(phaseG));
         float glint = 0.62 + 0.38 * sin(hc * 400.0 + t * 5.0) * sin(hc * 131.0 - t * 3.0);
         col += float3(1.0, 0.80, 0.36) * exp(-dg * 420.0) * mix(0.12, 0.75, frontG) * glint * onTree;
 
@@ -437,11 +466,11 @@ static float3 vlTinselTree(float2 uv, float t) {
             if (n < 1.0 || n > bulbs) { continue; }
             float hn = n / bulbs;
             float phase = VL_TAU * 7.0 * hn - t * 0.9;
-            float front = smoothstep(-1.0, 1.0, cos(phase));
+            float front = vlSmooth(-1.0, 1.0, cos(phase));
             float2 d = uv - float2(0.5 + halfWidth * hn * sin(phase), top + hn * height);
             float size = mix(0.0060, 0.0105, front);
             float rnd = vlRand(float2(n, 3.0));
-            float twinkle = 0.45 + 0.55 * smoothstep(-0.4, 0.9, sin(t * (1.0 + 2.5 * rnd) + rnd * 50.0));
+            float twinkle = 0.45 + 0.55 * vlSmooth(-0.4, 0.9, sin(t * (1.0 + 2.5 * rnd) + rnd * 50.0));
             float3 tint = vlBulbColor(n);
             float core = exp(-dot(d, d) / (size * size));
             float halo = exp(-length(d) / (size * 1.9)) * 0.32;
@@ -454,8 +483,8 @@ static float3 vlTinselTree(float2 uv, float t) {
     if (sr < 0.42) {
         float sd = vlStar(sp, 0.054, 0.023);
         float pulse = 0.85 + 0.15 * sin(t * 2.2);
-        col += float3(1.0, 0.86, 0.42) * (smoothstep(0.002, -0.002, sd) + 0.55 * exp(-max(sd, 0.0) * 42.0) * pulse);
-        col += float3(1.0, 0.80, 0.40) * pow(abs(cos(atan2(sp.y, sp.x) * 4.0 + t * 0.3)), 24.0)
+        col += float3(1.0, 0.86, 0.42) * (vlSmooth(0.002, -0.002, sd) + 0.55 * exp(-max(sd, 0.0) * 42.0) * pulse);
+        col += float3(1.0, 0.80, 0.40) * vlPow(abs(cos(vlAngle(sp) * 4.0 + t * 0.3)), 24.0)
             * exp(-sr * 15.0) * 0.5 * pulse;
     }
 
@@ -472,10 +501,10 @@ static float3 vlNorthStar(float2 uv, float t) {
         float2 q = uv * cells + float(i) * 19.0;
         float2 cell = floor(q);
         float2 rnd = vlRand2(cell);
-        float mag = pow(vlRand(cell, 3u), 5.0);
+        float mag = vlPow(vlRand(cell, 3u), 5.0);
         float d = length(q - cell - (0.15 + 0.7 * rnd));
         float twinkle = 0.6 + 0.4 * sin(t * (1.5 + 3.0 * rnd.x) + rnd.y * 30.0);
-        float s = smoothstep((i == 0 ? 0.11 : 0.15) * (0.4 + 0.6 * mag), 0.0, d);
+        float s = vlSmooth((i == 0 ? 0.11 : 0.15) * (0.4 + 0.6 * mag), 0.0, d);
         col += mix(float3(0.65, 0.80, 1.0), float3(1.0, 0.90, 0.75), rnd.x) * s * s * (0.4 + 0.9 * mag) * twinkle;
     }
     float2 d = uv - float2(0.5, 0.40);
@@ -497,14 +526,14 @@ static float3 vlSatin(float across, float along, float t) {
     float3 gold = float3(0.98, 0.74, 0.22);
     float fold = 0.70 + 0.30 * cos(across * 2.4);
     float stitch = 1.0 - 0.35 * vlBand(abs(across), 0.74, 0.86, 0.04);
-    float sheen = pow(0.5 + 0.5 * sin(along * 9.0 - t * 1.1), 8.0);
+    float sheen = vlPow(0.5 + 0.5 * sin(along * 9.0 - t * 1.1), 8.0);
     return gold * fold * stitch + float3(1.0, 0.95, 0.75) * sheen * 0.30;
 }
 
 // Half-width of a bow loop at `a` (0 at the knot, 1 at the tip): pinched in, round at the end.
 static float vlLoopWidth(float a, float width) {
     if (a <= 0.0 || a >= 1.0) { return -1.0; }
-    return width * 1.5 * pow(a, 0.75) * sqrt(1.0 - a * a * a);
+    return width * 1.5 * vlPow(a, 0.75) * sqrt(1.0 - a * a * a);
 }
 
 // 34. Foil-dot wrapping paper tied with a gold ribbon and bow. Made for boxes and cubes.
@@ -512,18 +541,18 @@ static float3 vlGiftWrap(float2 uv, float t) {
     float2 q = uv * 9.0;
     q.x += 0.5 * vlMod(floor(q.y), 2.0);
     float2 f = fract(q) - 0.5;
-    float sheen = pow(0.5 + 0.5 * sin((uv.x + uv.y) * 3.2 - t * 1.3), 6.0);
+    float sheen = vlPow(0.5 + 0.5 * sin((uv.x + uv.y) * 3.2 - t * 1.3), 6.0);
     float3 paper = float3(0.60, 0.03, 0.07) * (0.92 + 0.08 * sin((uv.x - uv.y) * 150.0));
     float3 foil = mix(float3(0.95, 0.93, 0.88), float3(1.0, 0.85, 0.45), sheen);
-    float3 col = mix(paper, foil, smoothstep(0.26, 0.22, length(f))) * (0.88 + 0.30 * sheen);
+    float3 col = mix(paper, foil, vlSmooth(0.26, 0.22, length(f))) * (0.88 + 0.30 * sheen);
 
     float2 p = uv - 0.5;
     float halfBand = 0.07;
-    float bandH = smoothstep(halfBand, halfBand - 0.004, abs(p.y));
-    float bandV = smoothstep(halfBand, halfBand - 0.004, abs(p.x));
-    col *= 1.0 - 0.35 * smoothstep(halfBand + 0.018, halfBand, abs(p.y)) * (1.0 - bandH);
+    float bandH = vlSmooth(halfBand, halfBand - 0.004, abs(p.y));
+    float bandV = vlSmooth(halfBand, halfBand - 0.004, abs(p.x));
+    col *= 1.0 - 0.35 * vlSmooth(halfBand + 0.018, halfBand, abs(p.y)) * (1.0 - bandH);
     col = mix(col, vlSatin(p.y / halfBand, p.x, t), bandH);
-    col *= 1.0 - 0.35 * smoothstep(halfBand + 0.018, halfBand, abs(p.x)) * (1.0 - bandV);
+    col *= 1.0 - 0.35 * vlSmooth(halfBand + 0.018, halfBand, abs(p.x)) * (1.0 - bandV);
     col = mix(col, vlSatin(p.x / halfBand, p.y, t), bandV);
 
     if (abs(p.x) > 0.36 || p.y < -0.24 || p.y > 0.34) { return col; }
@@ -541,9 +570,9 @@ static float3 vlGiftWrap(float2 uv, float t) {
     float off = dot(tr, float2(-tailDir.y, tailDir.x));
     float tailHalf = 0.036;
     float notch = tailLength - 0.045 * (1.0 - abs(off) / tailHalf);
-    float tail = smoothstep(tailHalf, tailHalf - 0.004, abs(off)) * step(0.0, run) * smoothstep(notch, notch - 0.004, run);
-    col *= 1.0 - 0.30 * smoothstep(tailHalf + 0.02, tailHalf, abs(off)) * step(0.0, run) * step(run, notch) * (1.0 - tail);
-    float3 tailShade = mix(deep, gold, 0.62 + 0.38 * cos(off / tailHalf * 1.3 + 0.5 * side)) * (0.78 + 0.22 * smoothstep(0.0, 0.12, run));
+    float tail = vlSmooth(tailHalf, tailHalf - 0.004, abs(off)) * step(0.0, run) * vlSmooth(notch, notch - 0.004, run);
+    col *= 1.0 - 0.30 * vlSmooth(tailHalf + 0.02, tailHalf, abs(off)) * step(0.0, run) * step(run, notch) * (1.0 - tail);
+    float3 tailShade = mix(deep, gold, saturate(0.62 + 0.38 * cos(off / tailHalf * 1.3 + 0.5 * side))) * (0.78 + 0.22 * vlSmooth(0.0, 0.12, run));
     col = mix(col, tailShade, tail);
 
     float breathe = 1.0 + 0.03 * sin(t * 1.5);
@@ -552,20 +581,20 @@ static float3 vlGiftWrap(float2 uv, float t) {
     float loopReach = 0.29 * breathe;
     float a = local.x / loopReach;
     float w = vlLoopWidth(a, 0.082);
-    float loop = smoothstep(w, w - 0.004, abs(local.y)) * step(0.0, w);
-    float shadow = smoothstep(w + 0.022, w, abs(local.y - 0.008)) * step(0.0, w);
+    float loop = vlSmooth(w, w - 0.004, abs(local.y)) * step(0.0, w);
+    float shadow = vlSmooth(w + 0.022, w, abs(local.y - 0.008)) * step(0.0, w);
     col *= 1.0 - 0.32 * shadow * (1.0 - loop);
     float edge = w > 0.0 ? saturate(1.0 - abs(local.y) / w) : 0.0;
-    float3 loopShade = mix(deep, gold, 0.45 + 0.55 * sin(saturate(a) * VL_PI)) * (0.80 + 0.30 * smoothstep(0.0, 0.5, edge));
-    loopShade += float3(1.0, 0.95, 0.75) * 0.22 * smoothstep(0.55, 0.95, edge) * step(local.y, 0.0);
+    float3 loopShade = mix(deep, gold, saturate(0.45 + 0.55 * sin(saturate(a) * VL_PI))) * (0.80 + 0.30 * vlSmooth(0.0, 0.5, edge));
+    loopShade += float3(1.0, 0.95, 0.75) * 0.22 * vlSmooth(0.55, 0.95, edge) * step(local.y, 0.0);
     col = mix(col, loopShade, loop);
     // The opening of the loop shows the darker inside of the ribbon.
     float wi = vlLoopWidth((a - 0.36) / 0.50, 0.036);
-    float inner = smoothstep(wi, wi - 0.005, abs(local.y)) * step(0.0, wi);
+    float inner = vlSmooth(wi, wi - 0.005, abs(local.y)) * step(0.0, wi);
     col = mix(col, deep * (0.75 + 0.5 * saturate(a)), inner);
 
     float2 kq = abs(p) - float2(0.036, 0.044);
-    float knot = smoothstep(0.014, 0.010, length(max(kq, 0.0)) + min(max(kq.x, kq.y), 0.0));
+    float knot = vlSmooth(0.014, 0.010, length(max(kq, 0.0)) + min(max(kq.x, kq.y), 0.0));
     col = mix(col, gold * (0.82 + 0.26 * cos(p.x * 38.0)) , knot);
     return col;
 }
@@ -609,8 +638,8 @@ static float3 vlNordicKnit(float2 uv, float t) {
         yarn = speck ? cream : red;
     }
 
-    float strand = 0.58 + 0.42 * pow(sin(VL_PI * fy), 0.7);
-    float groove = 0.80 + 0.20 * smoothstep(0.0, 0.14, fx) * smoothstep(1.0, 0.86, fx);
+    float strand = 0.58 + 0.42 * vlPow(sin(VL_PI * fy), 0.7);
+    float groove = 0.80 + 0.20 * vlSmooth(0.0, 0.14, fx) * vlSmooth(1.0, 0.86, fx);
     float fuzz = 0.93 + 0.07 * vlNoise(q * 3.0);
     return yarn * strand * groove * fuzz;
 }
@@ -626,8 +655,8 @@ static float3 vlIcicleDrip(float2 uv, float t) {
     float len = mix(0.45, 0.95, rnd.y);
     float speed = mix(0.35, 0.65, rnd.z);
     float cycle = len + 0.55;
-    float lit = 1.0 - smoothstep(len - 0.004, len + 0.004, uv.y);
-    float bead = 0.70 + 0.30 * smoothstep(0.5, 0.15, abs(fract(uv.y * 64.0) - 0.5));
+    float lit = 1.0 - vlSmooth(len - 0.004, len + 0.004, uv.y);
+    float bead = 0.70 + 0.30 * vlSmooth(0.5, 0.15, abs(fract(uv.y * 64.0) - 0.5));
     float beam = exp(-abs(dx) * 300.0) * bead + 0.45 * exp(-abs(dx) * 70.0);
     float3 col = float3(0.10, 0.35, 1.0) * 0.11 * lit * beam;
     // Two drops share each strand, half a cycle apart.
@@ -654,13 +683,13 @@ static float3 vlEmberFire(float2 uv, float t) {
     float2 q = float2(uv.x * 4.2, uv.y * 1.7 + t * 1.25);
     q.x += (vlNoise(float2(uv.y * 1.6 - t * 0.5, 3.0 + t * 0.1)) - 0.5) * 1.2 * height;
     float flame = vlFbm(q, 4) * 1.2 + vlNoise(q * float2(2.4, 1.9) + float2(11.0, t * 1.3)) * 0.34;
-    float falloff = height * (1.05 + 0.5 * pow(abs(uv.x - 0.5) * 2.0, 2.0));
+    float falloff = height * (1.05 + 0.5 * vlPow(abs(uv.x - 0.5) * 2.0, 2.0));
     float heat = saturate((flame - 0.27) * 1.45 - falloff * 1.40);
     heat *= 0.93 + 0.07 * sin(t * 11.0 + uv.x * 3.0);
-    float3 col = float3(0.90, 0.12, 0.02) * smoothstep(0.0, 0.35, heat);
-    col += float3(0.90, 0.45, 0.05) * smoothstep(0.20, 0.62, heat);
-    col += float3(0.30, 0.50, 0.15) * smoothstep(0.55, 0.92, heat);
-    col += float3(0.20, 0.20, 0.50) * smoothstep(0.90, 1.0, heat);
+    float3 col = float3(0.90, 0.12, 0.02) * vlSmooth(0.0, 0.35, heat);
+    col += float3(0.90, 0.45, 0.05) * vlSmooth(0.20, 0.62, heat);
+    col += float3(0.30, 0.50, 0.15) * vlSmooth(0.55, 0.92, heat);
+    col += float3(0.20, 0.20, 0.50) * vlSmooth(0.90, 1.0, heat);
     for (int i = 0; i < 2; i++) {
         float cells = i == 0 ? 9.0 : 15.0;
         float2 e = uv * cells;
@@ -672,7 +701,7 @@ static float3 vlEmberFire(float2 uv, float t) {
         float2 rnd = float2(vlPart(h, 0u), vlPart(h, 1u));
         float d = length(e - cell - (0.2 + 0.6 * rnd));
         float flicker = 0.5 + 0.5 * sin(t * 9.0 * (0.5 + rnd.x) + rnd.y * 40.0);
-        col += float3(1.0, 0.55, 0.12) * smoothstep(0.08, 0.0, d) * flicker * smoothstep(1.0, 0.25, height);
+        col += float3(1.0, 0.55, 0.12) * vlSmooth(0.08, 0.0, d) * flicker * vlSmooth(1.0, 0.25, height);
     }
     return col;
 }
@@ -690,11 +719,11 @@ static float3 vlLavaLamp(float2 uv, float t) {
         float2 d = p - c;
         field += radius * radius / (dot(d, d) + 1e-4);
     }
-    float surface = smoothstep(0.95, 1.08, field);
-    float3 wax = mix(float3(1.0, 0.20, 0.42), float3(1.0, 0.72, 0.12), smoothstep(1.0, 2.6, field));
+    float surface = vlSmooth(0.95, 1.08, field);
+    float3 wax = mix(float3(1.0, 0.20, 0.42), float3(1.0, 0.72, 0.12), vlSmooth(1.0, 2.6, field));
     // The lamp is lit from its base.
-    wax *= 0.80 + 0.30 * smoothstep(-1.0, 1.0, p.y);
-    float3 liquid = float3(0.40, 0.05, 0.50) * smoothstep(0.25, 1.0, field) * 0.5;
+    wax *= 0.80 + 0.30 * vlSmooth(-1.0, 1.0, p.y);
+    float3 liquid = float3(0.40, 0.05, 0.50) * vlSmooth(0.25, 1.0, field) * 0.5;
     return mix(liquid, wax, surface);
 }
 
@@ -729,8 +758,8 @@ static float3 vlPoolLight(float2 uv, float t) {
     q += 0.21 * bend;
     float2 a = vlCells(q, t * 0.9);
     float2 b = vlCells(q * 1.7 + 11.0 + 0.25 * bend.yx, t * 1.2 + 4.0);
-    float webA = pow(saturate(1.0 - (a.y - a.x) * 2.6), 6.0);
-    float webB = pow(saturate(1.0 - (b.y - b.x) * 2.6), 6.0);
+    float webA = vlPow(saturate(1.0 - (a.y - a.x) * 2.6), 6.0);
+    float webB = vlPow(saturate(1.0 - (b.y - b.x) * 2.6), 6.0);
     float light = (webA * 0.9 + webB * 0.40 + webA * webB * 1.3) * (0.80 + 0.20 * bend.x * bend.y);
     float3 water = float3(0.0, 0.09, 0.19) + float3(0.0, 0.03, 0.05) * bend.x;
     return water + float3(0.42, 0.93, 1.0) * light;
@@ -743,15 +772,15 @@ static float3 vlNebula(float2 uv, float t) {
     float2 qa = q + 3.2 * warp;
     float cloud = vlFbm(qa + float2(1.7, 9.2 + t * 0.03), 5);
     float veil = vlNoise(qa * 0.9 + float2(8.3, 2.8));
-    float3 col = mix(float3(0.10, 0.02, 0.30), float3(0.85, 0.12, 0.55), smoothstep(0.25, 0.75, veil));
-    col = mix(col, float3(0.10, 0.65, 0.85), smoothstep(0.45, 0.80, warp.y) * 0.8);
-    col *= smoothstep(0.32, 0.78, cloud) * 1.3;
-    col += float3(1.0, 0.85, 0.70) * pow(cloud, 6.0) * 1.6;
+    float3 col = mix(float3(0.10, 0.02, 0.30), float3(0.85, 0.12, 0.55), vlSmooth(0.25, 0.75, veil));
+    col = mix(col, float3(0.10, 0.65, 0.85), vlSmooth(0.45, 0.80, warp.y) * 0.8);
+    col *= vlSmooth(0.32, 0.78, cloud) * 1.3;
+    col += float3(1.0, 0.85, 0.70) * vlPow(cloud, 6.0) * 1.6;
     float2 s = uv * 26.0;
     float2 cell = floor(s);
     uint h = vlHash(cell);
     float2 rnd = float2(vlPart(h, 0u), vlPart(h, 1u));
-    float star = smoothstep(0.09, 0.0, length(s - cell - (0.15 + 0.7 * rnd))) * pow(vlPart(h, 2u), 6.0);
+    float star = vlSmooth(0.09, 0.0, length(s - cell - (0.15 + 0.7 * rnd))) * vlPow(vlPart(h, 2u), 6.0);
     col += float3(0.85, 0.92, 1.0) * star * (0.6 + 0.4 * sin(t * (1.5 + 3.0 * rnd.x) + rnd.y * 30.0));
     return col;
 }
@@ -760,7 +789,7 @@ static float3 vlNebula(float2 uv, float t) {
 static float3 vlWarpStars(float2 uv, float t) {
     float2 p = 2.0 * uv - 1.0;
     float r = length(p);
-    float a = atan2(p.y, p.x);
+    float a = vlAngle(p);
     float3 col = float3(0.10, 0.22, 0.55) * exp(-r * 3.5) * 0.12;
     for (int i = 0; i < 3; i++) {
         float layer = float(i);
@@ -769,7 +798,7 @@ static float3 vlWarpStars(float2 uv, float t) {
         float sector = floor(s);
         float2 rnd = vlRand2(float2(sector, 50.0 + layer));
         float life = fract(rnd.y + t * (0.25 + 0.35 * rnd.x));
-        float head = pow(life, 2.3) * 1.55;
+        float head = vlPow(life, 2.3) * 1.55;
         float streak = 0.012 + 0.07 * head;
         float along = head - r;
         float body = along > 0.0 ? exp(-along / streak) : exp(along * 90.0);
@@ -777,7 +806,7 @@ static float3 vlWarpStars(float2 uv, float t) {
         float across = abs(s - sector - 0.5 - offset) / sectors * VL_TAU * r;
         float width = 0.0022 + 0.006 * head;
         float trace = exp(-across * across / (width * width));
-        float bright = smoothstep(0.0, 0.25, life) * (1.0 - smoothstep(0.92, 1.0, life));
+        float bright = vlSmooth(0.0, 0.25, life) * (1.0 - vlSmooth(0.92, 1.0, life));
         col += mix(float3(0.60, 0.80, 1.0), float3(1.0, 0.90, 0.80), rnd.x) * trace * body * bright * 1.3;
     }
     return col;
@@ -790,7 +819,7 @@ static float3 vlDataRain(float2 uv, float t) {
     float2 f = q - cell;
     float2 g = floor(f * float2(4.0, 6.0));
     float2 sf = fract(f * float2(4.0, 6.0)) - 0.5;
-    float pip = smoothstep(0.48, 0.30, max(abs(sf.x), abs(sf.y)));
+    float pip = vlSmooth(0.48, 0.30, max(abs(sf.x), abs(sf.y)));
     float inGlyph = step(g.x, 2.5) * step(g.y, 4.5);
     float3 col = float3(0.0);
     for (int i = 0; i < 2; i++) {
@@ -828,7 +857,7 @@ static float3 vlMosaic(float2 uv, float t) {
     float phase = t * mix(0.25, 0.70, rnd.x) + rnd.y * 10.0;
     float cycle = floor(phase);
     float k = phase - cycle;
-    float envelope = smoothstep(0.0, 0.18, k) * (1.0 - smoothstep(0.55, 0.95, k));
+    float envelope = vlSmooth(0.0, 0.18, k) * (1.0 - vlSmooth(0.55, 0.95, k));
     float pick = vlRand(cell + cycle * 17.0, 4u) * 5.0;
     float3 tint = float3(0.0, 0.85, 0.75);
     if (pick > 1.0) tint = float3(1.0, 0.15, 0.60);
@@ -836,8 +865,8 @@ static float3 vlMosaic(float2 uv, float t) {
     if (pick > 3.0) tint = float3(0.50, 0.30, 1.0);
     if (pick > 4.0) tint = float3(0.92, 0.95, 1.0);
     float edge = min(min(f.x, 1.0 - f.x), min(f.y, 1.0 - f.y));
-    float tile = smoothstep(gap, gap + 0.03, edge);
-    float bevel = 0.72 + 0.28 * smoothstep(gap, 0.5, edge);
+    float tile = vlSmooth(gap, gap + 0.03, edge);
+    float bevel = 0.72 + 0.28 * vlSmooth(gap, 0.5, edge);
     return tint * tile * bevel * (0.045 + 0.955 * envelope);
 }
 
@@ -858,10 +887,10 @@ static float3 vlNeonMaze(float2 uv, float t) {
     float2 lattice = cell + centre;
     float parity = vlMod(lattice.x + lattice.y, 2.0) < 0.5 ? 1.0 : -1.0;
     float2 rel = f - centre;
-    float travel = atan2(rel.y, rel.x) / (VL_PI * 0.5) * parity;
+    float travel = vlAngle(rel) / (VL_PI * 0.5) * parity;
     float dash = fract(travel * 2.0 - t * 0.8);
-    float pulse = smoothstep(0.0, 0.3, dash) * smoothstep(1.0, 0.6, dash);
-    float tube = smoothstep(0.085, 0.055, dist);
+    float pulse = vlSmooth(0.0, 0.3, dash) * vlSmooth(1.0, 0.6, dash);
+    float tube = vlSmooth(0.085, 0.055, dist);
     float glow = exp(-dist * 15.0);
     float3 tint = vlSpectrum((uv.x + uv.y) * 0.35 + t * 0.04);
     return tint * (tube * (0.25 + 0.95 * pulse) + glow * (0.10 + 0.30 * pulse))
@@ -874,19 +903,19 @@ static float3 vlRetroGrid(float2 uv, float t) {
     float3 col;
     if (uv.y < horizon) {
         float sky = saturate(uv.y / horizon);
-        col = mix(float3(0.02, 0.0, 0.08), float3(0.42, 0.04, 0.38), pow(sky, 2.2));
+        col = mix(float3(0.02, 0.0, 0.08), float3(0.42, 0.04, 0.38), vlPow(sky, 2.2));
         float2 cell = floor(uv * 34.0);
         float2 rnd = vlRand2(cell);
-        float star = smoothstep(0.10, 0.0, length(uv * 34.0 - cell - (0.15 + 0.7 * rnd))) * pow(vlRand(cell, 3u), 7.0);
+        float star = vlSmooth(0.10, 0.0, length(uv * 34.0 - cell - (0.15 + 0.7 * rnd))) * vlPow(vlRand(cell, 3u), 7.0);
         col += float3(0.9, 0.9, 1.0) * star * (1.0 - sky) * (0.6 + 0.4 * sin(t * 2.0 + rnd.x * 30.0));
         float sunR = 0.21;
         float2 sp = uv - float2(0.5, horizon - 0.16);
         float sr = length(sp);
         float sy = (sp.y + sunR) / (2.0 * sunR);
-        float3 sun = mix(float3(1.0, 0.92, 0.25), float3(1.0, 0.18, 0.55), smoothstep(0.1, 0.9, sy));
+        float3 sun = mix(float3(1.0, 0.92, 0.25), float3(1.0, 0.18, 0.55), vlSmooth(0.1, 0.9, sy));
         float slat = fract(sy * 9.0 - t * 0.25);
-        float cut = smoothstep(0.45, 0.50, sy) * step(slat, mix(0.10, 0.55, saturate((sy - 0.45) / 0.55)));
-        float disc = smoothstep(sunR, sunR - 0.004, sr) * (1.0 - cut);
+        float cut = vlSmooth(0.45, 0.50, sy) * step(slat, mix(0.10, 0.55, saturate((sy - 0.45) / 0.55)));
+        float disc = vlSmooth(sunR, sunR - 0.004, sr) * (1.0 - cut);
         col = mix(col, sun, disc);
         col += float3(1.0, 0.30, 0.50) * exp(-max(sr - sunR, 0.0) * 9.0) * 0.22;
     } else {
@@ -895,9 +924,9 @@ static float3 vlRetroGrid(float2 uv, float t) {
         float2 world = float2((uv.x - 0.5) * depth * 1.6, depth * 0.55 + t * 1.2);
         float2 toLine = 0.5 - abs(fract(world) - 0.5);
         float2 px = float2(depth * 0.0021, depth * depth * 0.00072);
-        float lineX = smoothstep(px.x * 2.5 + 0.012, px.x * 0.8, toLine.x);
-        float lineZ = smoothstep(px.y * 2.5 + 0.012, px.y * 0.8, toLine.y);
-        float fade = smoothstep(0.02, 0.12, below);
+        float lineX = vlSmooth(px.x * 2.5 + 0.012, px.x * 0.8, toLine.x);
+        float lineZ = vlSmooth(px.y * 2.5 + 0.012, px.y * 0.8, toLine.y);
+        float fade = vlSmooth(0.02, 0.12, below);
         float2 nearLine = exp(-toLine * float2(9.0, 9.0));
         col = float3(0.03, 0.0, 0.07);
         col += float3(1.0, 0.15, 0.75) * max(lineX, lineZ) * fade;
@@ -911,15 +940,15 @@ static float3 vlRetroGrid(float2 uv, float t) {
 static float3 vlSunburst(float2 uv, float t) {
     float2 p = 2.0 * uv - 1.0;
     float r = length(p);
-    float a = atan2(p.y, p.x);
+    float a = vlAngle(p);
     float rays = 14.0;
     float k = abs(fract(a / VL_TAU * rays + t * 0.07 + 0.04 * sin(r * 5.0 - t * 0.8)) - 0.5);
     float aa = rays / (VL_TAU * max(r, 0.03) * 384.0) * 1.5;
-    float ray = smoothstep(0.25 - aa, 0.25 + aa, k);
-    float3 bright = mix(float3(1.0, 0.85, 0.25), float3(1.0, 0.36, 0.05), smoothstep(0.0, 1.2, r));
+    float ray = vlSmooth(0.25 - aa, 0.25 + aa, k);
+    float3 bright = mix(float3(1.0, 0.85, 0.25), float3(1.0, 0.36, 0.05), vlSmooth(0.0, 1.2, r));
     float3 col = mix(float3(0.17, 0.01, 0.03), bright, ray);
     col *= 0.93 + 0.07 * sin(r * 14.0 - t * 2.5);
-    float disc = smoothstep(0.17, 0.16, r);
+    float disc = vlSmooth(0.17, 0.16, r);
     col = mix(col, float3(1.0, 0.95, 0.70), disc);
     col += float3(1.0, 0.70, 0.25) * exp(-max(r - 0.16, 0.0) * 7.0) * 0.35 * (1.0 - disc);
     return col;
@@ -928,7 +957,7 @@ static float3 vlSunburst(float2 uv, float t) {
 static float vlBarLevel(float column, float t) {
     float slow = vlNoise(float2(column * 0.31 + 2.0, t * 1.1));
     float fast = vlNoise(float2(column * 1.7 + 9.0, t * 3.4));
-    float beat = pow(0.5 + 0.5 * sin(t * 4.2 - column * 0.25), 4.0);
+    float beat = vlPow(0.5 + 0.5 * sin(t * 4.2 - column * 0.25), 4.0);
     return saturate(0.08 + 0.62 * slow * (0.55 + 0.45 * fast) + 0.30 * beat * slow);
 }
 
@@ -948,10 +977,10 @@ static float3 vlPulseBars(float2 uv, float t) {
     float seg = floor(y * segments);
     float segY = (seg + 0.5) / segments;
     float2 f = float2(x - column, fract(y * segments));
-    float shape = smoothstep(0.08, 0.14, f.x) * smoothstep(0.92, 0.86, f.x)
-        * smoothstep(0.12, 0.22, f.y) * smoothstep(0.88, 0.78, f.y);
-    float3 tint = mix(float3(0.10, 0.85, 1.0), float3(0.60, 0.30, 1.0), smoothstep(0.0, 0.55, segY));
-    tint = mix(tint, float3(1.0, 0.25, 0.65), smoothstep(0.5, 0.95, segY));
+    float shape = vlSmooth(0.08, 0.14, f.x) * vlSmooth(0.92, 0.86, f.x)
+        * vlSmooth(0.12, 0.22, f.y) * vlSmooth(0.88, 0.78, f.y);
+    float3 tint = mix(float3(0.10, 0.85, 1.0), float3(0.60, 0.30, 1.0), vlSmooth(0.0, 0.55, segY));
+    tint = mix(tint, float3(1.0, 0.25, 0.65), vlSmooth(0.5, 0.95, segY));
     float3 col = tint * shape * (0.05 + 0.95 * step(segY, level));
     col += float3(1.0) * shape * step(abs(seg - floor(peak * segments)), 0.5) * 0.9;
     return col;
@@ -986,10 +1015,10 @@ static float3 vlFireworks(float2 uv, float t) {
         float reach = 0.37 * (1.0 - exp(-k * 4.5)) * mix(0.80, 1.12, rnd.x);
         float2 d = uv - burst - float2(0.0, 0.11 * k * k);
         float r = length(d);
-        float fade = 1.0 - smoothstep(0.50, 1.0, k);
+        float fade = 1.0 - vlSmooth(0.50, 1.0, k);
         col += tint * (exp(-k * 22.0) * 1.6 + 0.10 * fade) * exp(-r * 10.0);
         if (r > reach * 1.25 + 0.03) { continue; }
-        float a = atan2(d.y, d.x);
+        float a = vlAngle(d);
         for (int shell = 0; shell < 3; shell++) {
             float sh = float(shell);
             float sparks = 14.0 + 6.0 * sh;
@@ -1008,7 +1037,7 @@ static float3 vlFireworks(float2 uv, float t) {
             float streak = body * exp(-across * across / (0.0036 * 0.0036));
             float head = exp(-dot(dd, dd) / (0.0085 * 0.0085));
             // Sparks crackle as they burn out.
-            float crackle = mix(1.0, 0.5 + 0.5 * sin(t * 37.0 + srnd.x * 60.0), smoothstep(0.35, 0.9, k));
+            float crackle = mix(1.0, 0.5 + 0.5 * sin(t * 37.0 + srnd.x * 60.0), vlSmooth(0.35, 0.9, k));
             float3 sparkTint = mix(tint, float3(1.0, 0.95, 0.85), shell == 0 ? 0.55 : 0.2);
             col += (sparkTint * streak * 1.5 + mix(sparkTint, float3(1.0), 0.5) * head * 1.1) * fade * crackle;
         }
@@ -1067,7 +1096,8 @@ fragment float4 apex_library_fragment(
     float saturation = max(u.paramB.y, 0.0);
     if (abs(saturation - 1.0) > 0.001) {
         float luma = dot(rgb, float3(0.2126, 0.7152, 0.0722));
-        rgb = saturate(mix(float3(luma), rgb, saturation));
+        // Written out: `mix` is undefined for a weight above 1, and Saturation runs to 2.
+        rgb = saturate(luma + (rgb - luma) * saturation);
     }
     float brightness = u.paramB.w > 0.0001 ? u.paramB.w : 1.0;
     if (abs(brightness - 1.0) > 0.001) {
