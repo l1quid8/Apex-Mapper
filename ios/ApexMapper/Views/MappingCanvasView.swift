@@ -19,7 +19,8 @@ struct MappingCanvasView: View {
                 ApexMetalView(
                     document: store.document,
                     selectedWarpID: store.editorMode == .mapping ? store.selectedWarpID : nil,
-                    mode: .editor
+                    mode: .editor,
+                    videoPool: store.videoPool
                 )
 
                 // Interactive vector overlays (Mapping mode only)

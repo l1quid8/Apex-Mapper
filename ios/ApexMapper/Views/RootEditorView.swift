@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import ApexCore
 import ApexMedia
 
@@ -6,9 +7,18 @@ import ApexMedia
 struct RootEditorView: View {
     @ObservedObject var store: ProjectStore
 
+    @State private var showProjectImporter = false
+    @State private var showProjectExporter = false
+    @State private var showVideoImporter = false
+    @State private var exportDocument = MappingFileDocument(document: PresetLoader.makeBuiltIn(.starterCube))
+
     var body: some View {
         VStack(spacing: 0) {
             topToolbar
+
+            if let message = store.statusMessage {
+                statusBanner(message: message)
+            }
 
             Spacer(minLength: 8)
 
@@ -21,15 +31,82 @@ struct RootEditorView: View {
         }
         .background(Color(red: 0.06, green: 0.065, blue: 0.085).ignoresSafeArea())
         .preferredColorScheme(.dark)
+        .fileImporter(
+            isPresented: $showProjectImporter,
+            allowedContentTypes: [.json],
+            allowsMultipleSelection: false
+        ) { result in
+            if case .success(let urls) = result, let url = urls.first {
+                store.importMappingDocument(from: url)
+            }
+        }
+        .fileExporter(
+            isPresented: $showProjectExporter,
+            document: exportDocument,
+            contentType: .json,
+            defaultFilename: "\(store.document.name).mapping"
+        ) { result in
+            switch result {
+            case .success:
+                store.statusMessage = "Exported \(store.document.name).mapping.json"
+            case .failure(let error):
+                store.statusMessage = "Export failed: \(error.localizedDescription)"
+            }
+        }
+        .fileImporter(
+            isPresented: $showVideoImporter,
+            allowedContentTypes: [.movie, .mpeg4Movie, .quickTimeMovie],
+            allowsMultipleSelection: false
+        ) { result in
+            if case .success(let urls) = result, let url = urls.first {
+                store.importVideoForActiveSlot(from: url)
+            }
+        }
+    }
+
+    private func statusBanner(message: String) -> some View {
+        HStack(spacing: 8) {
+            Text(message)
+                .font(.caption2.weight(.medium))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+            Spacer(minLength: 4)
+            Button {
+                store.dismissStatusMessage()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(Color.cyan.opacity(0.16), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .padding(.horizontal, 14)
+        .padding(.bottom, 4)
     }
 
     private var topToolbar: some View {
         HStack(spacing: 10) {
             Menu {
-                ForEach(PresetLoader.BuiltInPreset.allCases) { preset in
-                    Button(preset.rawValue) {
-                        store.loadBuiltInPreset(preset)
+                Section("Built-In Presets") {
+                    ForEach(PresetLoader.BuiltInPreset.allCases) { preset in
+                        Button(preset.rawValue) {
+                            store.loadBuiltInPreset(preset)
+                        }
                     }
+                }
+                Divider()
+                Button {
+                    showProjectImporter = true
+                } label: {
+                    Label("Import .mapping.json…", systemImage: "square.and.arrow.down")
+                }
+                Button {
+                    exportDocument = store.makeExportDocument()
+                    showProjectExporter = true
+                } label: {
+                    Label("Export .mapping.json…", systemImage: "square.and.arrow.up")
                 }
             } label: {
                 HStack(spacing: 6) {
@@ -48,7 +125,7 @@ struct RootEditorView: View {
                 .background(Color.white.opacity(0.08), in: Capsule())
             }
             .layoutPriority(1)
-            .accessibilityLabel("Choose starter preset")
+            .accessibilityLabel("Choose preset or import project")
 
             Spacer(minLength: 4)
 
@@ -113,7 +190,9 @@ struct RootEditorView: View {
             if store.editorMode == .mapping {
                 mappingControls
             } else {
-                playControls
+                PlayInspectorView(store: store, onImportVideo: {
+                    showVideoImporter = true
+                })
             }
         }
         .padding(.top, 10)
@@ -195,63 +274,6 @@ struct RootEditorView: View {
                 .accessibilityLabel("Delete Selected Quad")
             }
             .padding(.horizontal, 14)
-        }
-    }
-
-    private var playControls: some View {
-        VStack(spacing: 10) {
-            // Starter shader selector
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(StarterShaderID.allCases) { shader in
-                        let isActive = store.activeSlot?.input.name == shader.rawValue
-                        Button {
-                            store.setActiveShader(shader)
-                        } label: {
-                            Text(shader.displayName)
-                                .font(.caption.weight(.semibold))
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 7)
-                                .background(
-                                    isActive ? Color.cyan : Color.white.opacity(0.08),
-                                    in: Capsule()
-                                )
-                                .foregroundStyle(isActive ? Color.black : Color.white)
-                        }
-                    }
-                }
-                .padding(.horizontal, 14)
-            }
-
-            // Opacity + border glow controls for active slot
-            if let slot = store.activeSlot {
-                HStack(spacing: 12) {
-                    Text("Opacity")
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(.secondary)
-                    Slider(
-                        value: Binding(
-                            get: { slot.opacity },
-                            set: { store.setActiveSlotOpacity($0) }
-                        ),
-                        in: 0.0...1.0
-                    )
-                    .tint(.cyan)
-                    Text("\(Int((slot.opacity * 100).rounded()))%")
-                        .font(.caption.monospacedDigit())
-                        .frame(width: 38, alignment: .trailing)
-
-                    Button {
-                        store.toggleActiveSlotBorderGlow()
-                    } label: {
-                        Label("Glow", systemImage: "sparkles")
-                            .font(.caption.weight(.semibold))
-                    }
-                    .buttonStyle(.bordered)
-                    .tint(slot.borderGlowEnabled ? .cyan : .gray)
-                }
-                .padding(.horizontal, 14)
-            }
         }
     }
 }

@@ -8,15 +8,22 @@ import ApexMedia
 /// Metal `MTKViewDelegate` renderer for Apex Mapper.
 ///
 /// Pipeline per frame:
-/// 1. For each slot batch (back-to-front), render its active visual into a reusable offscreen texture.
-/// 2. If the slot defines `maskWarpIDs`, rasterize those mask quads into the stencil buffer.
-/// 3. Warp each targeted quad via its CPU-solved 3x3 inverse homography matrix (`WarpUniforms`).
+/// 1. Resolve each slot's source texture (live `AVPlayer` video texture via `SlotVideoPlaybackPool`
+///    or built-in procedural starter shader rendered into an offscreen buffer).
+/// 2. Run pre-crop FX stages (`batch.preCropFX`) via ping-pong offscreen textures.
+/// 3. If `batch.postCropFX` is non-empty, materialize `batch.cropRect` into `[0, 1]^2` and run
+///    post-crop FX stages (`batch.postCropFX`) inside the cropped frame.
+/// 4. If `batch.maskQuads` is non-empty, rasterize mask quads into the stencil buffer.
+/// 5. Warp each targeted quad via its CPU-solved 3x3 inverse homography matrix (`WarpUniforms`).
 public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     public let device: MTLDevice
     public let mode: RenderSurfaceMode
+    public let videoPool: SlotVideoPlaybackPool
 
     private let commandQueue: MTLCommandQueue
     private let proceduralPipeline: MTLRenderPipelineState
+    private let cropPipeline: MTLRenderPipelineState
+    private let fxPipeline: MTLRenderPipelineState
     private let warpPipeline: MTLRenderPipelineState
     private let maskWritePipeline: MTLRenderPipelineState
     private let stencilDisabledState: MTLDepthStencilState
@@ -24,8 +31,9 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     private let stencilKeepInsideState: MTLDepthStencilState
     private let stencilKeepOutsideState: MTLDepthStencilState
 
-    private var offscreenTexture: MTLTexture?
-    private let offscreenSize = SIMD2<Int>(512, 512)
+    private var offscreenA: MTLTexture?
+    private var offscreenB: MTLTexture?
+    private let offscreenSize = SIMD2<Int>(768, 768)
     private let startTime = CACurrentMediaTime()
 
     private let stateLock = NSLock()
@@ -45,9 +53,15 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         return try device.makeLibrary(source: source, options: options)
     }
 
-    public init?(device: MTLDevice, colorPixelFormat: MTLPixelFormat = .bgra8Unorm, mode: RenderSurfaceMode = .editor) {
+    public init?(
+        device: MTLDevice,
+        colorPixelFormat: MTLPixelFormat = .bgra8Unorm,
+        mode: RenderSurfaceMode = .editor,
+        videoPool: SlotVideoPlaybackPool? = nil
+    ) {
         self.device = device
         self.mode = mode
+        self.videoPool = videoPool ?? SlotVideoPlaybackPool(device: device)
         guard let queue = device.makeCommandQueue() else { return nil }
         self.commandQueue = queue
 
@@ -55,6 +69,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             let library = try Self.makeShaderLibrary(device: device)
             guard let vertexFn = library.makeFunction(name: "apex_fullscreen_vertex"),
                   let proceduralFn = library.makeFunction(name: "apex_procedural_fragment"),
+                  let cropFn = library.makeFunction(name: "apex_crop_fragment"),
+                  let fxFn = library.makeFunction(name: "apex_post_fx_fragment"),
                   let warpFn = library.makeFunction(name: "apex_quad_warp_fragment"),
                   let maskFn = library.makeFunction(name: "apex_quad_mask_fragment") else {
                 return nil
@@ -66,6 +82,20 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             procDesc.fragmentFunction = proceduralFn
             procDesc.colorAttachments[0].pixelFormat = .bgra8Unorm
             self.proceduralPipeline = try device.makeRenderPipelineState(descriptor: procDesc)
+
+            // Intermediate crop materialization pipeline
+            let cropDesc = MTLRenderPipelineDescriptor()
+            cropDesc.vertexFunction = vertexFn
+            cropDesc.fragmentFunction = cropFn
+            cropDesc.colorAttachments[0].pixelFormat = .bgra8Unorm
+            self.cropPipeline = try device.makeRenderPipelineState(descriptor: cropDesc)
+
+            // Post-FX ping-pong pipeline
+            let fxDesc = MTLRenderPipelineDescriptor()
+            fxDesc.vertexFunction = vertexFn
+            fxDesc.fragmentFunction = fxFn
+            fxDesc.colorAttachments[0].pixelFormat = .bgra8Unorm
+            self.fxPipeline = try device.makeRenderPipelineState(descriptor: fxDesc)
 
             // Main homography warp pipeline with alpha blending + stencil support
             let warpDesc = MTLRenderPipelineDescriptor()
@@ -125,7 +155,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         }
 
         super.init()
-        ensureOffscreenTexture()
+        ensureOffscreenTextures()
     }
 
     public func update(document: MappingDocument, selectedWarpID: String? = nil) {
@@ -133,13 +163,14 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             document: document,
             selectedWarpID: mode == .editor ? selectedWarpID : nil
         )
+        videoPool.sync(slots: document.play.slots)
         stateLock.lock()
         batches = compiled
         stateLock.unlock()
     }
 
-    private func ensureOffscreenTexture() {
-        if offscreenTexture != nil { return }
+    private func ensureOffscreenTextures() {
+        if offscreenA != nil && offscreenB != nil { return }
         let desc = MTLTextureDescriptor.texture2DDescriptor(
             pixelFormat: .bgra8Unorm,
             width: offscreenSize.x,
@@ -148,7 +179,12 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         )
         desc.usage = [.renderTarget, .shaderRead]
         desc.storageMode = .private
-        offscreenTexture = device.makeTexture(descriptor: desc)
+        if offscreenA == nil {
+            offscreenA = device.makeTexture(descriptor: desc)
+        }
+        if offscreenB == nil {
+            offscreenB = device.makeTexture(descriptor: desc)
+        }
     }
 
     public func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
@@ -156,10 +192,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     }
 
     public func draw(in view: MTKView) {
-        ensureOffscreenTexture()
         guard let drawable = view.currentDrawable,
               let passDesc = view.currentRenderPassDescriptor,
-              let offscreen = offscreenTexture,
               let commandBuffer = commandQueue.makeCommandBuffer() else {
             return
         }
@@ -168,19 +202,72 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         let currentBatches = batches
         stateLock.unlock()
 
-        let elapsed = Float(CACurrentMediaTime() - startTime)
-        let renderSize = SIMD2<Float>(Float(view.drawableSize.width), Float(view.drawableSize.height))
+        let now = CACurrentMediaTime()
+        let elapsed = Float(now - startTime)
 
-        // Clear the destination drawable first
+        encodeFrame(
+            batches: currentBatches,
+            into: commandBuffer,
+            targetTexture: drawable.texture,
+            stencilTexture: passDesc.stencilAttachment.texture,
+            elapsed: elapsed
+        ) { [videoPool] batch in
+            guard case .video = batch.source else { return nil }
+            return videoPool.texture(forSlotID: batch.slotID, hostTime: now)
+        }
+
+        commandBuffer.present(drawable)
+        commandBuffer.commit()
+    }
+
+    /// Headless render entry point used for deterministic GPU verification and offscreen export.
+    @discardableResult
+    public func renderOffscreen(
+        batches: [RenderSlotBatch],
+        targetTexture: MTLTexture,
+        stencilTexture: MTLTexture? = nil,
+        elapsed: Float = 0,
+        externalTextureForSlot: ((RenderSlotBatch) -> MTLTexture?)? = nil
+    ) -> Bool {
+        guard let commandBuffer = commandQueue.makeCommandBuffer() else {
+            return false
+        }
+        encodeFrame(
+            batches: batches,
+            into: commandBuffer,
+            targetTexture: targetTexture,
+            stencilTexture: stencilTexture,
+            elapsed: elapsed,
+            externalTextureForSlot: externalTextureForSlot
+        )
+        commandBuffer.commit()
+        commandBuffer.waitUntilCompleted()
+        return commandBuffer.status == .completed
+    }
+
+    private func encodeFrame(
+        batches currentBatches: [RenderSlotBatch],
+        into commandBuffer: MTLCommandBuffer,
+        targetTexture: MTLTexture,
+        stencilTexture: MTLTexture?,
+        elapsed: Float,
+        externalTextureForSlot: ((RenderSlotBatch) -> MTLTexture?)?
+    ) {
+        ensureOffscreenTextures()
+        guard let bufA = offscreenA, let bufB = offscreenB else { return }
+
+        let renderSize = SIMD2<Float>(Float(targetTexture.width), Float(targetTexture.height))
+
+        // Clear destination target
         let clearPass = MTLRenderPassDescriptor()
-        clearPass.colorAttachments[0].texture = drawable.texture
+        clearPass.colorAttachments[0].texture = targetTexture
         clearPass.colorAttachments[0].loadAction = .clear
         clearPass.colorAttachments[0].storeAction = .store
         clearPass.colorAttachments[0].clearColor = mode == .externalOutput
             ? MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
             : MTLClearColor(red: 0.04, green: 0.045, blue: 0.06, alpha: 1)
-        if let stencilTex = passDesc.stencilAttachment.texture {
-            clearPass.stencilAttachment.texture = stencilTex
+        if let stencilTexture {
+            clearPass.stencilAttachment.texture = stencilTexture
             clearPass.stencilAttachment.loadAction = .clear
             clearPass.stencilAttachment.storeAction = .store
             clearPass.stencilAttachment.clearStencil = 0
@@ -190,38 +277,81 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         }
 
         for batch in currentBatches {
-            // 1. Render this slot's procedural visual to the offscreen texture
-            let procPass = MTLRenderPassDescriptor()
-            procPass.colorAttachments[0].texture = offscreen
-            procPass.colorAttachments[0].loadAction = .dontCare
-            procPass.colorAttachments[0].storeAction = .store
+            // 1. Obtain slot source texture (external live video texture or procedural offscreen render)
+            var currentSource: MTLTexture
+            var nextScratch: MTLTexture
 
-            if let procEnc = commandBuffer.makeRenderCommandEncoder(descriptor: procPass) {
-                procEnc.setRenderPipelineState(proceduralPipeline)
-                let defaults = batch.shader.parameters.map(\.defaultValue)
-                var uniforms = ProceduralUniforms(
-                    time: elapsed,
-                    shaderIndex: batch.shader.shaderIndex,
-                    resolution: SIMD2<Float>(Float(offscreenSize.x), Float(offscreenSize.y)),
-                    paramA: SIMD4<Float>(
-                        defaults.indices.contains(0) ? defaults[0] : 1.0,
-                        defaults.indices.contains(1) ? defaults[1] : 5.0,
-                        defaults.indices.contains(2) ? defaults[2] : 0.65,
-                        defaults.indices.contains(3) ? defaults[3] : 1.0
-                    )
+            if let externalTex = externalTextureForSlot?(batch) {
+                currentSource = externalTex
+                nextScratch = bufA
+            } else {
+                encodeProceduralPass(
+                    shader: batch.shader,
+                    elapsed: elapsed,
+                    destination: bufA,
+                    commandBuffer: commandBuffer
                 )
-                procEnc.setFragmentBytes(&uniforms, length: MemoryLayout<ProceduralUniforms>.stride, index: 0)
-                procEnc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
-                procEnc.endEncoding()
+                currentSource = bufA
+                nextScratch = bufB
             }
 
-            // 2. Composite this slot's warped quads (and optional mask quads) onto the drawable
+            // Helper that alternates between bufA and bufB without aliasing currentSource
+            func nextTarget(avoiding src: MTLTexture) -> MTLTexture {
+                if src === bufA { return bufB }
+                return bufA
+            }
+
+            // 2. Run pre-crop FX chain on the full uncropped frame
+            for stage in batch.preCropFX {
+                let dst = nextTarget(avoiding: currentSource)
+                encodeFXPass(
+                    stage: stage,
+                    elapsed: elapsed,
+                    source: currentSource,
+                    destination: dst,
+                    commandBuffer: commandBuffer
+                )
+                currentSource = dst
+                nextScratch = nextTarget(avoiding: currentSource)
+            }
+
+            // 3. If post-crop FX are present, materialize cropRect into [0, 1]^2 first so post-crop FX
+            // operate strictly inside the cropped frame, then run post-crop FX.
+            let warpCropRect: SIMD4<Float>
+            if !batch.postCropFX.isEmpty {
+                if !batch.isUnitCrop {
+                    let dst = nextScratch
+                    encodeCropPass(
+                        cropRect: batch.cropRect,
+                        source: currentSource,
+                        destination: dst,
+                        commandBuffer: commandBuffer
+                    )
+                    currentSource = dst
+                }
+                for stage in batch.postCropFX {
+                    let dst = nextTarget(avoiding: currentSource)
+                    encodeFXPass(
+                        stage: stage,
+                        elapsed: elapsed,
+                        source: currentSource,
+                        destination: dst,
+                        commandBuffer: commandBuffer
+                    )
+                    currentSource = dst
+                }
+                warpCropRect = SIMD4<Float>(0, 0, 1, 1)
+            } else {
+                warpCropRect = batch.cropRect
+            }
+
+            // 4. Composite warped quads (and optional stencil masks) onto destination target
             let compositePass = MTLRenderPassDescriptor()
-            compositePass.colorAttachments[0].texture = drawable.texture
+            compositePass.colorAttachments[0].texture = targetTexture
             compositePass.colorAttachments[0].loadAction = .load
             compositePass.colorAttachments[0].storeAction = .store
-            if let stencilTex = passDesc.stencilAttachment.texture {
-                compositePass.stencilAttachment.texture = stencilTex
+            if let stencilTexture {
+                compositePass.stencilAttachment.texture = stencilTexture
                 compositePass.stencilAttachment.loadAction = .clear
                 compositePass.stencilAttachment.storeAction = .dontCare
                 compositePass.stencilAttachment.clearStencil = 0
@@ -231,7 +361,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
                 continue
             }
 
-            let useMask = !batch.maskQuads.isEmpty && passDesc.stencilAttachment.texture != nil
+            let useMask = !batch.maskQuads.isEmpty && stencilTexture != nil
             if useMask {
                 enc.setRenderPipelineState(maskWritePipeline)
                 enc.setDepthStencilState(stencilWriteState)
@@ -253,12 +383,12 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             } else {
                 enc.setDepthStencilState(stencilDisabledState)
             }
-            enc.setFragmentTexture(offscreen, index: 0)
+            enc.setFragmentTexture(currentSource, index: 0)
 
             for quad in batch.quads {
                 var uniforms = WarpUniforms(
                     homographyInverse: quad.homographyInverse,
-                    cropRect: batch.cropRect,
+                    cropRect: warpCropRect,
                     renderSize: renderSize,
                     opacity: batch.opacity,
                     borderGlow: batch.borderGlow,
@@ -272,8 +402,78 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
             enc.endEncoding()
         }
+    }
 
-        commandBuffer.present(drawable)
-        commandBuffer.commit()
+    private func encodeProceduralPass(
+        shader: StarterShaderID,
+        elapsed: Float,
+        destination: MTLTexture,
+        commandBuffer: MTLCommandBuffer
+    ) {
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = destination
+        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].storeAction = .store
+        guard let enc = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else { return }
+        enc.setRenderPipelineState(proceduralPipeline)
+        let defaults = shader.parameters.map(\.defaultValue)
+        var uniforms = ProceduralUniforms(
+            time: elapsed,
+            shaderIndex: shader.shaderIndex,
+            resolution: SIMD2<Float>(Float(destination.width), Float(destination.height)),
+            paramA: SIMD4<Float>(
+                defaults.indices.contains(0) ? defaults[0] : 1.0,
+                defaults.indices.contains(1) ? defaults[1] : 5.0,
+                defaults.indices.contains(2) ? defaults[2] : 0.65,
+                defaults.indices.contains(3) ? defaults[3] : 1.0
+            )
+        )
+        enc.setFragmentBytes(&uniforms, length: MemoryLayout<ProceduralUniforms>.stride, index: 0)
+        enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        enc.endEncoding()
+    }
+
+    private func encodeCropPass(
+        cropRect: SIMD4<Float>,
+        source: MTLTexture,
+        destination: MTLTexture,
+        commandBuffer: MTLCommandBuffer
+    ) {
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = destination
+        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].storeAction = .store
+        guard let enc = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else { return }
+        enc.setRenderPipelineState(cropPipeline)
+        enc.setFragmentTexture(source, index: 0)
+        var uniforms = CropUniforms(cropRect: cropRect)
+        enc.setFragmentBytes(&uniforms, length: MemoryLayout<CropUniforms>.stride, index: 0)
+        enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        enc.endEncoding()
+    }
+
+    private func encodeFXPass(
+        stage: RenderFXStage,
+        elapsed: Float,
+        source: MTLTexture,
+        destination: MTLTexture,
+        commandBuffer: MTLCommandBuffer
+    ) {
+        let pass = MTLRenderPassDescriptor()
+        pass.colorAttachments[0].texture = destination
+        pass.colorAttachments[0].loadAction = .dontCare
+        pass.colorAttachments[0].storeAction = .store
+        guard let enc = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else { return }
+        enc.setRenderPipelineState(fxPipeline)
+        enc.setFragmentTexture(source, index: 0)
+        var uniforms = FXUniforms(
+            effectKind: stage.kind.effectCode,
+            time: elapsed,
+            intensity: stage.intensity,
+            param1: stage.param1
+        )
+        enc.setFragmentBytes(&uniforms, length: MemoryLayout<FXUniforms>.stride, index: 0)
+        enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+        enc.endEncoding()
     }
 }

@@ -4,10 +4,10 @@ Clean-room SwiftUI + Metal projection mapping app with zero tracking or cloud an
 
 ## Architecture
 
-- **`Packages/ApexCore`** — `.mapping.json`-compatible `Codable` document model (with lossless carry-through of unknown keys), CPU 3×3 projective homography solver (`HomographySolver`), touch corner snapper (`CornerSnapper`), and starter presets (`PresetLoader`).
-- **`Packages/ApexRender`** — Metal `MTKView` renderer (`ApexMetalRenderer`, `ApexMetalView`) with fullscreen procedural shaders, 3×3 homography quad warp, optional border glow, and stencil quad masking.
-- **`Packages/ApexMedia`** — Starter visual catalog (`VisualCatalog`) preserving exact media identifiers and `AVPlayer` + `CVMetalTextureCache` video frame provider scaffold (`VideoFrameProvider`).
-- **`ApexMapper/`** — iOS 17+ SwiftUI app with dual `UIWindowScene` support (`MainSceneDelegate` for the editor and `ExternalDisplaySceneDelegate` for clean fullscreen projection output).
+- **`Packages/ApexCore`** — `.mapping.json`-compatible `Codable` document model (with lossless carry-through of unknown keys), CPU 3×3 projective homography solver (`HomographySolver`), touch corner snapper (`CornerSnapper`), post-FX & crop catalog (`PostFXKind`, `NormalizedRect.clampedCrop`), and starter presets (`PresetLoader`).
+- **`Packages/ApexRender`** — Metal `MTKView` renderer (`ApexMetalRenderer`, `ApexMetalView`) with fullscreen procedural shaders, live video texture input, ping-pong pre-crop / post-crop FX pipeline (12 clean-room post-FX shaders split around `cropRect` via `fxCropSplitIndex`), 3×3 homography quad warp, optional border glow, and stencil quad masking.
+- **`Packages/ApexMedia`** — Starter visual catalog (`VisualCatalog`) preserving exact media identifiers, local sandbox `MediaAssetStore`, `SampleVideoGenerator`, thread-safe `VideoFrameProvider` (`AVPlayer` + `CVMetalTextureCache`), and shared `SlotVideoPlaybackPool`.
+- **`ApexMapper/`** — iOS 17+ SwiftUI app with dual `UIWindowScene` support (`MainSceneDelegate` for the editor and `ExternalDisplaySceneDelegate` for clean fullscreen projection output), Play-mode Source/Crop/FX inspector, and `.mapping.json` import/export.
 
 ## Generate & Build
 

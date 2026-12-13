@@ -1,5 +1,6 @@
 import Foundation
 import CoreGraphics
+import Metal
 import ApexCore
 import ApexMedia
 
@@ -23,6 +24,12 @@ final class ProjectStore: ObservableObject {
     @Published var activeSnapTarget: SnapTarget?
     @Published var isExternalDisplayConnected: Bool = false
     @Published var externalDisplayResolution: CGSize?
+    @Published var statusMessage: String?
+
+    let mediaStore: MediaAssetStore = .shared
+    let videoPool: SlotVideoPlaybackPool? = MTLCreateSystemDefaultDevice().map {
+        SlotVideoPlaybackPool(device: $0, mediaStore: .shared)
+    }
 
     private var undoStack: [MappingDocument] = []
     private let maxUndoDepth = 30
