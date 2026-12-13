@@ -1,0 +1,341 @@
+import { useState } from "react";
+import { Download, Upload, Settings2, Trash2 } from "lucide-react";
+import { parse, preset, presets, style } from "./document";
+import { Pod, Ticks, type Props } from "./controls";
+import type { Studio } from "./store";
+export function download(app: Studio) {
+  const a = document.createElement("a");
+  const url = URL.createObjectURL(
+    new Blob([JSON.stringify(app.doc, null, 2)], { type: "application/json" }),
+  );
+  a.href = url;
+  a.download = app.doc.name + ".mapping.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  app.toast("Exported " + a.download);
+}
+export function Import({ app }: Props) {
+  return (
+    <label className="file">
+      <Upload />
+      Import
+      <input
+        type="file"
+        accept=".json,application/json"
+        onChange={async (e) => {
+          const f = e.target.files?.[0];
+          e.target.value = "";
+          if (f)
+            try {
+              const d = parse(await f.text());
+              app.replace(d, "Imported " + d.name);
+            } catch (error) {
+              app.toast("Import failed · " + (error as Error).message);
+            }
+        }}
+      />
+    </label>
+  );
+}
+export function rename(app: Studio) {
+  const name = prompt("Project name", app.doc.name)?.trim();
+  if (name) app.edit("Rename project", () => (app.doc.name = name));
+}
+const bools = {
+  showBorder: "Outer border",
+  miniMapThumbnails: "Mini map thumbnails",
+  disableAppAnimations: "Disable app animations",
+  showProjectNameInTopBar: "Show project name",
+  enableMaskMode: "Mask mode",
+  showShapeOutlineInCrop: "Crop outline",
+  muteImportedVideos: "Mute imported videos",
+  invertedLayerOrder: "Invert layer order",
+} as const;
+export function Settings({ app }: Props) {
+  const p = app.preferences,
+    [external, set] = useState(false),
+    key = external ? "externalMappingStyle" : "deviceMappingStyle",
+    s = p[key];
+  const aspect = app.doc.mapping.projection;
+  const orientation = (
+    <label>
+      Orientation
+      <select
+        value={p.projectorOrientation}
+        onChange={(e) => {
+          p.projectorOrientation = e.target.value;
+          app.savePrefs();
+        }}
+      >
+        {["Default", "Vertical Left", "Vertical Right", "Upside Down"].map(
+          (k) => (
+            <option key={k}>{k}</option>
+          ),
+        )}
+      </select>
+    </label>
+  );
+  if (app.panel === "Project")
+    return (
+      <Pod app={app} title="Project vault" className="settings">
+        <button
+          className="projectName"
+          title="Rename project"
+          onClick={() => rename(app)}
+        >
+          {app.doc.name} ↗
+        </button>
+        <div className="row">
+          <Import app={app} />
+          <button onClick={() => download(app)}>
+            <Download />
+            Export
+          </button>
+        </div>
+        <button onClick={() => app.open("Preferences")}>
+          <Settings2 />
+          Preferences
+        </button>
+        <h4>Starter projects</h4>
+        {presets.map((name, i) => (
+          <button
+            className="starter"
+            key={name}
+            onClick={() => {
+              if (
+                confirm(
+                  "Replace this project with " + name + "? You can undo this.",
+                )
+              )
+                app.replace(preset(i), "Loaded " + name);
+            }}
+          >
+            <svg width="58" height="42" viewBox="0 0 100 78">
+              {preset(i).mapping.warpViews.map((w, k) => (
+                <polygon
+                  key={k}
+                  points={w.points
+                    .map((p) => p.x * 130 - 15 + "," + p.y * 78)
+                    .join(" ")}
+                  fill="#22d3ee21"
+                  stroke="var(--cyan)"
+                  strokeWidth="2"
+                />
+              ))}
+            </svg>
+            {name}
+          </button>
+        ))}
+      </Pod>
+    );
+  if (app.panel === "Rig")
+    return (
+      <Pod app={app} title="Projector rig" className="settings">
+        <button
+          className={app.connected ? "live" : ""}
+          onClick={() => {
+            app.connected = !app.connected;
+            app.layout();
+            app.refresh();
+          }}
+        >
+          {app.connected ? "Disconnect" : "Connect"} simulated output
+        </button>
+        <label>
+          Canvas
+          <select
+            value={aspect.aspect}
+            onChange={(e) =>
+              app.edit("Canvas aspect", () => (aspect.aspect = e.target.value))
+            }
+          >
+            {["16:9", "4:3", "1:1", "display"].map((k) => (
+              <option key={k}>{k}</option>
+            ))}
+          </select>
+        </label>
+        {orientation}
+        <button
+          className={app.grid ? "on" : ""}
+          onClick={() => {
+            app.grid = !app.grid;
+            app.refresh();
+          }}
+        >
+          Calibration grid
+        </button>
+        <h4>Nudge all surfaces</h4>
+        <div className="row">
+          {[1, 5, 20].map((k) => (
+            <button
+              key={k}
+              className={k === app.step ? "on" : ""}
+              onClick={() => {
+                app.step = k;
+                app.refresh();
+              }}
+            >
+              {k} px
+            </button>
+          ))}
+        </div>
+        <Ticks app={app} whole />
+        <button
+          onClick={() => {
+            set(true);
+            app.open("Preferences");
+          }}
+        >
+          Mapping design
+        </button>
+      </Pod>
+    );
+  if (app.panel === "Wall")
+    return (
+      <Pod app={app} title="Reference wall">
+        <label className="file">
+          <Upload />
+          Choose image
+          <input
+            type="file"
+            accept="image/*"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              const img = new Image(),
+                url = URL.createObjectURL(f);
+              img.onload = () => {
+                app.background = img;
+                URL.revokeObjectURL(url);
+                app.open("");
+                app.toast("Reference · 45%");
+              };
+              img.onerror = () => {
+                URL.revokeObjectURL(url);
+                app.toast("Cannot read image");
+              };
+              img.src = url;
+            }}
+          />
+        </label>
+        <button
+          disabled={!app.background}
+          onClick={() => {
+            app.background = null;
+            app.open("");
+          }}
+        >
+          <Trash2 />
+          Clear background
+        </button>
+      </Pod>
+    );
+  if (app.panel !== "Preferences") return null;
+  return (
+    <Pod app={app} title="Preferences" className="settings">
+      {(Object.keys(bools) as (keyof typeof bools)[]).map((k) => (
+        <label key={k}>
+          {bools[k]}
+          <input
+            type="checkbox"
+            checked={p[k]}
+            onChange={() => {
+              p[k] = !p[k];
+              app.savePrefs();
+            }}
+          />
+        </label>
+      ))}
+      {orientation}
+      <label>
+        Frame rate
+        <select
+          value={p.targetFPS}
+          onChange={(e) => {
+            p.targetFPS = +e.target.value;
+            app.savePrefs();
+          }}
+        >
+          <option>30</option>
+          <option>60</option>
+        </select>
+      </label>
+      <label>
+        Resolution
+        <select
+          value={p.outputResolution}
+          onChange={(e) => {
+            p.outputResolution = e.target.value;
+            app.savePrefs();
+          }}
+        >
+          {["240p", "480p", "720p", "1080p", "4K"].map((k) => (
+            <option key={k}>{k}</option>
+          ))}
+        </select>
+      </label>
+      <h4>Mapping design</h4>
+      <div className="row">
+        <button className={!external ? "on" : ""} onClick={() => set(false)}>
+          Device
+        </button>
+        <button className={external ? "on" : ""} onClick={() => set(true)}>
+          Projector
+        </button>
+      </div>
+      <label>
+        Pattern
+        <select
+          value={s.pattern}
+          onChange={(e) => {
+            s.pattern = e.target.value;
+            app.savePrefs();
+          }}
+        >
+          {["Fill", "Grid", "Checkerboard"].map((k) => (
+            <option key={k}>{k}</option>
+          ))}
+        </select>
+      </label>
+      {(
+        ["primaryColorHex", "secondaryColorHex", "borderColorHex"] as const
+      ).map((k) => (
+        <label key={k}>
+          {k.replace("ColorHex", "")}{" "}
+          <input
+            type="color"
+            value={s[k]}
+            onChange={(e) => {
+              s[k] = e.target.value;
+              app.savePrefs();
+            }}
+          />
+        </label>
+      ))}
+      {(["pinSize", "opacity", "checkerboardSections"] as const).map((k, i) => (
+        <label key={k}>
+          {["Pin size", "Opacity", "Sections"][i]} <code>{s[k]}</code>
+          <input
+            type="range"
+            min={[20, 0.1, 2][i]}
+            max={[56, 1, 16][i]}
+            step={i === 1 ? 0.01 : 1}
+            value={s[k]}
+            onChange={(e) => {
+              s[k] = +e.target.value;
+              app.savePrefs();
+            }}
+          />
+        </label>
+      ))}
+      <button
+        onClick={() => {
+          p[key] = style(external);
+          app.savePrefs();
+        }}
+      >
+        Restore design defaults
+      </button>
+    </Pod>
+  );
+}

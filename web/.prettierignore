@@ -1,0 +1,6 @@
+dist
+node_modules
+src/visuals.ts
+src/library.ts
+test-results
+package-lock.json

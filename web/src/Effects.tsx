@@ -1,0 +1,246 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Scissors,
+  Trash2,
+  X,
+  Plus,
+  ArrowLeftRight,
+  CircleHelp,
+} from "lucide-react";
+import { effects, spec, moveFX, type Spec } from "./catalog";
+import type { Props } from "./controls";
+export function Effects({ app }: Props) {
+  const s = app.slot,
+    list = s.fxStack,
+    gate = s.fxCropSplitIndex;
+  const [index, focus] = useState(-1),
+    [palette, pick] = useState(""),
+    [help, explain] = useState(false),
+    [drag, setDrag] = useState(-1);
+  const origin = useRef({ x: 0, y: 0, moved: false });
+  useEffect(() => app.refresh(), [index, palette, help]);
+  const item = list[index],
+    def = item && spec(item);
+  function add(e: Spec) {
+    const pre = palette === "Pre",
+      at = pre ? gate : list.length;
+    app.edit("Add " + e.label, () => {
+      const params: Record<string, number> = { intensity: e.intensity };
+      if (e.key) params[e.key] = e.initial;
+      list.splice(at, 0, { kind: e.kind, isEnabled: true, params });
+      if (pre) s.fxCropSplitIndex++;
+    });
+    focus(at);
+    pick("");
+  }
+  function remove(i: number) {
+    app.edit("Remove FX", () => {
+      list.splice(i, 1);
+      if (i < gate) s.fxCropSplitIndex--;
+    });
+    focus(-1);
+  }
+  function move(i: number, to: number, pre: boolean) {
+    const change = Number(pre) - Number(i < gate);
+    app.edit(
+      change ? "Crop gate · " + gate + " → " + (gate + change) : "Reorder FX",
+      () => moveFX(s, i, to, pre),
+    );
+    focus(to);
+  }
+  function node(i: number) {
+    const fx = list[i];
+    return (
+      <button
+        key={i}
+        data-node={i}
+        className={
+          (index === i ? "on " : "") +
+          (drag === i ? "held " : "") +
+          (!fx.isEnabled ? "bypass" : "")
+        }
+        onPointerDown={(e) => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          origin.current = { x: e.clientX, y: e.clientY, moved: false };
+          setDrag(i);
+        }}
+        onPointerMove={(e) => {
+          if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+          const dx = e.clientX - origin.current.x,
+            dy = e.clientY - origin.current.y;
+          if (Math.hypot(dx, dy) > 7) {
+            origin.current.moved = true;
+            e.currentTarget.style.transform =
+              "translate(" +
+              dx +
+              "px," +
+              Math.max(-12, Math.min(12, dy)) +
+              "px)";
+            e.currentTarget.style.color = dy < -60 ? "var(--red)" : "";
+          }
+        }}
+        onPointerCancel={(e) => {
+          e.currentTarget.style.cssText = "";
+          setDrag(-1);
+        }}
+        onPointerUp={(e) => {
+          e.currentTarget.style.cssText = "";
+          setDrag(-1);
+          if (!origin.current.moved) return;
+          if (e.clientY < origin.current.y - 60) return remove(i);
+          const track = e.currentTarget.parentElement!,
+            mid = (v: Element) => {
+              const r = v.getBoundingClientRect();
+              return r.left + r.width / 2;
+            };
+          const pre = e.clientX < mid(track.querySelector(".gate")!);
+          const to = [...track.querySelectorAll("[data-node]")].filter(
+            (v) => v !== e.currentTarget && mid(v) < e.clientX,
+          ).length;
+          move(i, to, pre);
+        }}
+        onClick={(e) => {
+          if (!e.detail || !origin.current.moved) {
+            focus(i);
+            pick("");
+          }
+        }}
+      >
+        {spec(fx)?.label ?? fx.kind}
+      </button>
+    );
+  }
+  function slider(key: string, min: number, max: number, initial: number) {
+    const val = item.params[key] ?? initial,
+      integer = ["slices", "tiles"].includes(key);
+    const display = integer
+      ? val
+      : key === "zoom"
+        ? val.toFixed(1) + "×"
+        : Math.round(
+            val *
+              (key === "radius"
+                ? 12.5
+                : key === "speed" && def?.code === 3
+                  ? 50
+                  : 100),
+          );
+    return (
+      <label key={key}>
+        {key === "intensity" ? "Amount" : key} <code>{display}</code>
+        <input
+          type="range"
+          min={min}
+          max={max}
+          step={integer ? 1 : 0.01}
+          value={val}
+          onPointerDown={app.begin}
+          onChange={(e) =>
+            app.edit("FX " + key, () => (item.params[key] = +e.target.value))
+          }
+        />
+      </label>
+    );
+  }
+  return (
+    <section className="glass effects">
+      <header className="row">
+        <strong>Signal flow</strong>
+        <button title="About FX and crop" onClick={() => explain(!help)}>
+          <CircleHelp />
+        </button>
+        <button aria-label="Close effects" onClick={() => app.open("")}>
+          <X />
+        </button>
+      </header>
+      {help && (
+        <p>
+          Pre-crop effects shape the full source. Post-crop effects repeat or
+          distort the cropped region. Drag a node over the scissors to compare.
+          Flick up to remove.
+        </p>
+      )}
+      {palette ? (
+        <div className="palette">
+          <strong>{palette}-crop</strong>
+          {effects.map((e) => (
+            <button key={e.kind} onClick={() => add(e)}>
+              {e.label}
+            </button>
+          ))}
+        </div>
+      ) : (
+        item && (
+          <div className="params">
+            {def &&
+              ![2, 7, 8, 9].includes(def.code) &&
+              slider(def.key, def.min, def.max, def.initial)}
+            {def &&
+              [3, 7, 8, 9].includes(def.code) &&
+              slider("intensity", 0, 1, def.intensity)}
+            <div className="row scroll">
+              <button
+                onClick={() =>
+                  app.edit(
+                    "Bypass FX",
+                    () => (item.isEnabled = !item.isEnabled),
+                  )
+                }
+              >
+                {item.isEnabled ? "Bypass" : "Enable"}
+              </button>
+              <button
+                title="Earlier"
+                disabled={index === 0 || index === gate}
+                onClick={() => move(index, index - 1, index < gate)}
+              >
+                <ArrowLeft />
+              </button>
+              <button
+                title="Later"
+                disabled={index === gate - 1 || index === list.length - 1}
+                onClick={() => move(index, index + 1, index < gate)}
+              >
+                <ArrowRight />
+              </button>
+              <button
+                title="Cross crop gate"
+                onClick={() =>
+                  move(index, index < gate ? gate - 1 : gate, index >= gate)
+                }
+              >
+                <ArrowLeftRight /> {index < gate ? "Post" : "Pre"}
+              </button>
+              <button
+                title="Remove FX"
+                className="danger"
+                onClick={() => remove(index)}
+              >
+                <Trash2 />
+              </button>
+            </div>
+          </div>
+        )
+      )}
+      <div className="row scroll signal">
+        <small>Source</small>
+        {list.slice(0, gate).map((_, i) => node(i))}
+        <button title="Add pre-crop effect" onClick={() => pick("Pre")}>
+          <Plus />
+          Pre
+        </button>
+        <button className="gate" onClick={() => explain(!help)}>
+          <Scissors /> Crop
+        </button>
+        <button title="Add post-crop effect" onClick={() => pick("Post")}>
+          <Plus />
+          Post
+        </button>
+        {list.slice(gate).map((_, i) => node(i + gate))}
+        <small>Warp</small>
+      </div>
+    </section>
+  );
+}

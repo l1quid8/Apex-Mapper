@@ -1,0 +1,194 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  dist,
+  pt,
+  template,
+  transform,
+  valid,
+  warp,
+  weights,
+  snap,
+  surface,
+  unit,
+  corners,
+  vertices,
+  bounded,
+} from "../src/geometry";
+import { assigned, preset, parse, removeWarp } from "../src/document";
+import {
+  evaluate,
+  fork,
+  laneFor,
+  resolve,
+  split,
+  total,
+  setValue,
+  value,
+  presentation,
+  tick,
+  params,
+} from "../src/timeline";
+import { Studio } from "../src/store";
+import { effects, fxUniforms, groups, moveFX, names } from "../src/catalog";
+const near = (a: number, b: number) =>
+  assert.ok(Math.abs(a - b) < 1e-7, a + " differs from " + b);
+test("projective quad, Coons seams and transformations", () => {
+  const [a, b, c] = template("Cube", 16 / 9);
+  assert.deepEqual(a.points[2], b.points[1]);
+  assert.deepEqual(c.points[0], b.points[1]);
+  const v = preset(1).mapping.warpViews[0];
+  assert.notEqual(weights(v.points)[2], 1);
+  for (const [i, p] of corners(unit).entries())
+    near(dist(surface(v)(p.x, p.y), v.points[i]), 0);
+  const q = warp(corners(unit));
+  q.apexShapeGeometry.edgePoints.push({
+    side: 0,
+    position: pt(0.5, 0.2),
+    curve: 0.65,
+    id: "edge",
+    outHandleOffset: pt(0.1, 0),
+    inHandleOffset: pt(-0.1, 0),
+  });
+  near(surface(q)(0.5, 0).y, 0.2);
+  near(surface(q)(0.5, 0.5).y, 0.6);
+  const rotated = transform(q, 2, Math.PI / 2);
+  near(rotated.apexShapeGeometry.edgePoints[0].outHandleOffset!.y, 0.2);
+  assert.ok(valid(q));
+  assert.equal(valid(warp([pt(0, 0), pt(1, 0), pt(0, 1), pt(1, 1)])), false);
+  assert.deepEqual(bounded(vertices(q), pt(1, -1)), pt(0, 0));
+  assert.ok(snap(pt(0.006, 0.006), [q], 1).peer);
+  assert.ok(!snap(pt(0.006, 0.006), [q], 5).peer);
+});
+test("legacy migration and extension fields including nested scenes survive a round trip", () => {
+  for (let i = 0; i < 3; i++) {
+    const doc = preset(i),
+      p = doc.play;
+    for (const record of [
+      doc,
+      doc.mapping,
+      doc.mapping.projection,
+      doc.mapping.warpViews[0],
+      p,
+      p.slots[0],
+      p.slots[0].input,
+      p.show,
+      p.show.scenes[0],
+    ])
+      Object.assign(record, { extension: [null, 1, { test: true }] });
+    assert.deepEqual(parse(JSON.stringify(doc)), doc);
+    assert.equal(
+      parse(JSON.stringify({ ...doc, play: { ...p, show: undefined } })).play
+        .show.scenes.length,
+      1,
+    );
+  }
+  const d = preset();
+  d.play.show.activeSceneID = "invalid";
+  assert.throws(() => parse(JSON.stringify(d)));
+  assert.throws(() => parse("{"));
+});
+test("explicit none survives deletion and every scene loses the deleted mask", () => {
+  const d = preset(),
+    [w, b] = d.mapping.warpViews;
+  for (const s of [d.play.slots[0], d.play.show.scenes[0].slots[0]]) {
+    s.selectedWarpIDs = [];
+    assert.ok(assigned(s, b));
+    s.selectedWarpIDs = [w.warpID];
+    s.maskWarpIDs = [w.warpID];
+  }
+  removeWarp(d, w);
+  for (const s of [d.play.slots[0], d.play.show.scenes[0].slots[0]]) {
+    assert.ok(!assigned(s, b));
+    assert.deepEqual(s.maskWarpIDs, []);
+  }
+  removeWarp(d, b);
+  removeWarp(d, d.mapping.warpViews[0]);
+  assert.equal(d.mapping.warpViews.length, 1);
+});
+test("3/2/3 show is half open, splits at 2.4s, preserves automation and forks slot references", () => {
+  const doc = preset(),
+    scene = doc.play.show.scenes[0],
+    slot = scene.slots[0];
+  const clips = [1800, 1200, 1800].map((durationTicks, i) => ({
+    id: String(i),
+    sceneID: scene.id,
+    durationTicks,
+    sourceStartTicks: 10,
+    apexParamLanes: [laneFor(slot, "opacity"), laneFor(slot, "hue")],
+  }));
+  doc.play.show.clips = clips;
+  for (const param of params) {
+    setValue(slot, param, 0.27);
+    near(value(slot, param), 0.27);
+  }
+  const l = clips[0].apexParamLanes[0];
+  l.keyframes[0].value = 0;
+  assert.equal(resolve(clips, 1800)?.index, 1);
+  assert.equal(resolve(clips, 4800)?.index, 2);
+  assert.equal(split(clips[0], 59), undefined);
+  const right = split(clips[0], 1440)!;
+  clips.splice(1, 0, right);
+  assert.equal(total(clips), 4800);
+  assert.equal(right.sourceStartTicks, 1450);
+  near(evaluate(l, 1), 0.8);
+  near(evaluate(right.apexParamLanes[0], 0), 0.8);
+  const copy = fork(scene, right);
+  assert.equal(copy.slots[0].slotID, right.apexParamLanes[0].slotID);
+  assert.notEqual(copy.slots[0].slotID, slot.slotID);
+  doc.play.show.scenes.push(copy);
+  const app = {
+    doc,
+    isTimelinePreviewActive: true,
+    isPlaying: true,
+    isLooping: false,
+    playheadTicks: 900,
+    refresh: () => {},
+  } as Studio;
+  near(presentation(app).play.slots[0].opacity, 0.5);
+  near(slot.opacity, 0.27);
+  tick(app, 7);
+  assert.equal(app.playheadTicks, 4800);
+  assert.equal(app.isPlaying, false);
+  app.isPlaying = true;
+  app.isLooping = true;
+  tick(app, 0.1);
+  assert.equal(app.playheadTicks, 60);
+});
+test("catalog and crop gate ordering", () => {
+  assert.equal(new Set(names).size, 49);
+  assert.equal(Object.keys(groups).length, 11);
+  const s = preset().play.slots[0];
+  s.fxStack = effects.map((e) => ({
+    kind: e.kind,
+    params: {},
+    isEnabled: true,
+  }));
+  assert.equal(new Set(s.fxStack.map((item) => fxUniforms(item)[0])).size, 12);
+  s.fxCropSplitIndex = 2;
+  moveFX(s, 0, 2, false);
+  assert.equal(s.fxCropSplitIndex, 1);
+  assert.equal(s.fxStack[2].kind, "fx_tile");
+  moveFX(s, 2, 0, true);
+  assert.equal(s.fxCropSplitIndex, 2);
+});
+test("undo groups cap at 30 and branch edits clear redo", () => {
+  const app = new Studio();
+  app.schedule = () => {};
+  app.toast = () => {};
+  app.begin();
+  for (let i = 0; i < 40; i++)
+    app.edit("Drag", () => (app.slot.opacity = i / 100));
+  app.end();
+  assert.equal(app.undoStack.length, 1);
+  app.undo();
+  assert.equal(app.slot.opacity, 1);
+  app.redo();
+  near(app.slot.opacity, 0.39);
+  for (let i = 0; i < 40; i++)
+    app.edit("Rename", () => (app.doc.name = String(i)));
+  assert.equal(app.undoStack.length, 30);
+  app.undo();
+  app.edit("Rename", () => (app.doc.name = "New"));
+  assert.equal(app.canRedo, false);
+});

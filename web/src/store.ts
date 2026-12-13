@@ -1,0 +1,376 @@
+import {
+  syncBank,
+  parse,
+  preset,
+  preferences,
+  type Project,
+  type Slot,
+} from "./document";
+import {
+  clamp,
+  fitted,
+  inside,
+  local,
+  outline,
+  pt,
+  type Rect,
+} from "./geometry";
+import { presentation, tracks } from "./timeline";
+type Snapshot = { doc: Project; label: string; isTimelineEdit: boolean };
+const recovery = "aperture.mapping.v1",
+  settings = "aperture.preferences.v1";
+export class Studio {
+  doc = preset();
+  preferences = preferences();
+  mode = "Deck";
+  panel = "";
+  black = false;
+  left = false;
+  connected = true;
+  grid = false;
+  fullPixels = false;
+  displayRect: Rect | null = null;
+  resolution = [1920, 1080];
+  holiday = (() => {
+    const d = new Date(),
+      n = 100 * (d.getMonth() + 1) + d.getDate();
+    return n >= 1115 || n <= 106;
+  })();
+  monitor = "Projector";
+  wipe = 0.5;
+  audition: Slot | null = null;
+  videos = new Map<string, HTMLVideoElement>();
+  playheadTicks = 0;
+  interrupted = false;
+  isPlaying = false;
+  isLooping = false;
+  isTimelinePreviewActive = false;
+  editingReturnTicks: number | null = null;
+  undoStack: Snapshot[] = [];
+  redoStack: Snapshot[] = [];
+  grouping = false;
+  grouped = false;
+  frame!: HTMLDivElement;
+  rect: Rect = { x: 0, y: 0, w: 1, h: 1 };
+  background: HTMLImageElement | null = null;
+  zoom = 1;
+  offset = pt(0, 0);
+  snapping = true;
+  pinned = false;
+  precision = 0;
+  step = 1;
+  event = "Ready";
+  status = "";
+  missingTest = false;
+  dismissed = "";
+  refresh = () => {};
+  recoveryCleared = false;
+  timer = 0;
+  toastTimer = 0;
+  constructor() {
+    if (typeof window === "undefined") return;
+    try {
+      Object.assign(
+        this.preferences,
+        JSON.parse(localStorage.getItem(settings) || "{}"),
+      );
+    } catch {
+      this.status = "Preferences reset";
+    }
+    try {
+      const saved = localStorage.getItem(recovery);
+      if (saved) {
+        this.doc = parse(saved);
+        this.mode = this.doc.lastMode === "mapping" ? "Stage" : "Deck";
+      }
+    } catch {
+      this.status = "Recovery failed · Starter Cube restored";
+      this.mode = "Stage";
+    }
+    this.doc.lastMode = this.mode === "Stage" ? "mapping" : "play";
+  }
+  get aspect() {
+    const a = this.doc.mapping.projection.aspect;
+    return a === "1:1"
+      ? 1
+      : a === "4:3"
+        ? 4 / 3
+        : a === "display"
+          ? this.preferences.projectorOrientation.startsWith("Vertical")
+            ? this.resolution[1] / this.resolution[0]
+            : this.resolution[0] / this.resolution[1]
+          : 16 / 9;
+  }
+  get output() {
+    const [w, h] = this.connected
+      ? this.resolution
+      : [1080 * this.aspect, 1080];
+    const r =
+      this.connected &&
+      this.preferences.projectorOrientation.startsWith("Vertical")
+        ? fitted(h, w, this.aspect)
+        : fitted(w, h, this.aspect);
+    return pt(Math.round(r.w), Math.round(r.h));
+  }
+  layout() {
+    if (!this.frame) return;
+    const w = this.frame.clientWidth,
+      h = this.frame.clientHeight,
+      k = this.mode === "Stage" ? this.zoom : 1;
+    const r = fitted(w, h, this.aspect);
+    r.w *= k;
+    r.h *= k;
+    this.offset =
+      k > 1
+        ? pt(
+            clamp(this.offset.x, -r.w / 2, r.w / 2),
+            clamp(this.offset.y, -r.h / 2, r.h / 2),
+          )
+        : pt(0, 0);
+    r.x = (w - r.w) / 2 + this.offset.x;
+    r.y = (h - r.h) / 2 + this.offset.y;
+    this.rect = r;
+  }
+  get warps() {
+    return this.doc.mapping.warpViews;
+  }
+  get selected() {
+    return this.warps.find((w) => w.isSelected) ?? this.warps[0];
+  }
+  get slot() {
+    return this.doc.play.slots[this.doc.play.activeSlotIndex];
+  }
+  get missing() {
+    return this.doc.play.slots.filter(
+      (s) =>
+        s.input.kind === "video" &&
+        !s.input.name.includes("apex-demo-pulse") &&
+        !this.videos.has(s.input.name),
+    );
+  }
+  hit = (x: number, y: number) =>
+    [...this.warps]
+      .reverse()
+      .find(
+        (w) => w.isVisible && inside(local(pt(x, y), this.rect), outline(w)),
+      );
+  toast = (message: string) => {
+    this.status = this.event = message;
+    clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => {
+      this.status = "";
+      this.refresh();
+    }, 2400);
+    this.refresh();
+  };
+  open = (panel: string) => {
+    this.audition = null;
+    this.panel = panel;
+    this.black = false;
+    this.event = panel || "Stage clear";
+    this.refresh();
+  };
+  switchMode = (mode: string) => {
+    this.isPlaying = false;
+    this.interrupted = false;
+    this.isTimelinePreviewActive = mode === "Show";
+    this.mode = mode;
+    this.monitor = "Projector";
+    this.doc.lastMode = mode === "Stage" ? "mapping" : "play";
+    this.layout();
+    this.open("");
+    this.event = mode;
+    this.schedule();
+  };
+  savePrefs = () => {
+    try {
+      localStorage.setItem(settings, JSON.stringify(this.preferences));
+    } catch {
+      this.toast("Cannot save preferences");
+    }
+    this.layout();
+    this.refresh();
+  };
+  flush = () => {
+    clearTimeout(this.timer);
+    try {
+      localStorage.setItem(recovery, JSON.stringify(this.doc));
+      this.recoveryCleared = false;
+    } catch {
+      this.toast("Recovery storage unavailable · Export a copy");
+    }
+  };
+  clear = () => {
+    clearTimeout(this.timer);
+    try {
+      localStorage.removeItem(recovery);
+      this.recoveryCleared = true;
+      this.toast("Recovery cleared");
+    } catch {
+      this.toast("Recovery storage unavailable");
+    }
+  };
+  schedule = () => {
+    this.recoveryCleared = false;
+    clearTimeout(this.timer);
+    this.timer = window.setTimeout(this.flush, 250);
+  };
+  begin = () => {
+    if (!this.grouping) {
+      this.grouping = true;
+      this.grouped = false;
+    }
+  };
+  end = () => {
+    this.grouping = false;
+    this.grouped = false;
+  };
+  edit = (label: string, mutate: () => void, timeline = false) => {
+    const snapshot =
+      !this.grouping || !this.grouped ? structuredClone(this.doc) : null;
+    if (!timeline) {
+      this.isPlaying = false;
+      this.isTimelinePreviewActive = false;
+    }
+    mutate();
+    if (!timeline) syncBank(this.doc);
+    if (snapshot) {
+      if (JSON.stringify(snapshot) === JSON.stringify(this.doc)) {
+        this.refresh();
+        return;
+      }
+      this.undoStack.push({ doc: snapshot, label, isTimelineEdit: timeline });
+      if (this.undoStack.length > 30) this.undoStack.shift();
+      this.grouped = this.grouping;
+      this.redoStack = [];
+    }
+    this.event = label;
+    this.doc.updatedAt = new Date().toISOString();
+    this.layout();
+    this.schedule();
+    this.refresh();
+  };
+  get canUndo() {
+    return (
+      !!this.undoStack.length &&
+      (this.mode !== "Show" || this.undoStack.at(-1)!.isTimelineEdit)
+    );
+  }
+  get canRedo() {
+    return (
+      !!this.redoStack.length &&
+      (this.mode !== "Show" || this.redoStack.at(-1)!.isTimelineEdit)
+    );
+  }
+  private restore(back: boolean) {
+    if (!(back ? this.canUndo : this.canRedo)) {
+      this.toast("No " + (back ? "undo" : "redo") + " available");
+      return;
+    }
+    const snap = (back ? this.undoStack : this.redoStack).pop()!;
+    (back ? this.redoStack : this.undoStack).push({ ...snap, doc: this.doc });
+    this.end();
+    this.panel = "";
+    this.doc = snap.doc;
+    this.doc.lastMode = this.mode === "Stage" ? "mapping" : "play";
+    this.isPlaying = false;
+    this.audition = null;
+    this.playheadTicks = Math.min(
+      this.playheadTicks,
+      this.doc.play.show.clips.reduce((s, c) => s + c.durationTicks, 0),
+    );
+    this.layout();
+    this.schedule();
+    this.toast((back ? "Undo · " : "Redo · ") + snap.label);
+  }
+  undo = () => this.restore(true);
+  redo = () => this.restore(false);
+  replace = (doc: Project, label: string) => {
+    this.edit(
+      label,
+      () => {
+        this.doc = doc;
+      },
+      true,
+    );
+    this.editingReturnTicks = null;
+    this.playheadTicks = 0;
+    this.zoom = 1;
+    this.background = null;
+    this.missingTest = false;
+    this.switchMode(doc.lastMode === "mapping" ? "Stage" : "Deck");
+    this.toast(label);
+  };
+  corrupt = () => {
+    try {
+      parse("{broken");
+    } catch {
+      this.replace(preset(), "Recovery failed · Starter Cube restored");
+    }
+  };
+  animate = (param: string) => {
+    const slot = this.slot,
+      show = this.doc.play.show;
+    let clip = show.clips.find((c) => c.sceneID === show.activeSceneID);
+    this.edit(
+      "Animate " + param,
+      () => {
+        if (!clip) {
+          clip = {
+            id: crypto.randomUUID(),
+            sceneID: show.activeSceneID,
+            durationTicks: 1800,
+            sourceStartTicks: 0,
+            apexParamLanes: [],
+          };
+          show.clips.push(clip);
+        }
+        clip.apexParamLanes ??= [];
+        const value =
+          param === "opacity"
+            ? slot.opacity
+            : param === "speed"
+              ? (slot.apexAdjust.speed + 1) / 2
+              : Number(slot.apexAdjust[param as keyof typeof slot.apexAdjust]);
+        if (
+          !clip.apexParamLanes.some(
+            (l) => l.slotID === slot.slotID && l.param === param,
+          )
+        )
+          clip.apexParamLanes.push({
+            id: crypto.randomUUID(),
+            slotID: slot.slotID,
+            param,
+            keyframes: [0, 1].map((time) => ({
+              id: crypto.randomUUID(),
+              time,
+              value,
+            })),
+          });
+      },
+      true,
+    );
+    this.playheadTicks = show.clips
+      .slice(0, show.clips.indexOf(clip!))
+      .reduce((s, c) => s + c.durationTicks, 0);
+    this.switchMode("Show");
+    this.open("Curves");
+  };
+  current() {
+    const doc = presentation(this) as Project;
+    if (!this.audition) return doc;
+    const slots = doc.play.slots.slice();
+    slots[doc.play.activeSlotIndex] = this.audition;
+    return { ...doc, play: { ...doc.play, slots } };
+  }
+  interrupt = () => {
+    this.interrupted = true;
+    for (const a of tracks.values()) a.pause();
+    for (const v of this.videos.values()) v.pause();
+    this.isPlaying = false;
+    this.audition = null;
+    this.end();
+    if (!this.recoveryCleared) this.flush();
+    this.toast("Paused · Recovery saved");
+  };
+}
