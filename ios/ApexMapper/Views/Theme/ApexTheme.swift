@@ -36,6 +36,9 @@ enum ApexTheme {
     /// Minimum hit target for every interactive control.
     static let minTarget: CGFloat = 44
 
+    /// Fixed width of the right-hand inspector in landscape.
+    static let inspectorWidth: CGFloat = 320
+
     private static let quadRing: [SwiftUI.Color] = [
         .init(red: 0.55, green: 0.36, blue: 1.0), .init(red: 0.40, green: 0.96, blue: 0.78),
         .init(red: 1.0, green: 0.62, blue: 0.20), .init(red: 0.30, green: 0.70, blue: 1.0),
