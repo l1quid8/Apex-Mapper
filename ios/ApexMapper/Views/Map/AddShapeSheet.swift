@@ -11,6 +11,8 @@ struct AddShapeSheet: View {
     @State private var showImageImporter = false
     @State private var showPhotosPicker = false
     @State private var pickedPhotosItem: PhotosPickerItem?
+    /// True while a picked photo loads; iCloud-only photos can take a few seconds to download.
+    @State private var loadingPhoto = false
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
 
@@ -89,6 +91,17 @@ struct AddShapeSheet: View {
             .padding(.horizontal, 18)
             .padding(.bottom, 20)
         }
+        .disabled(loadingPhoto)
+        .overlay {
+            if loadingPhoto {
+                ProgressView("Loading photo…")
+                    .tint(.white)
+                    .foregroundStyle(.white)
+                    .padding(20)
+                    .background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
+            }
+        }
+        .interactiveDismissDisabled(loadingPhoto)
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
         .preferredColorScheme(.dark)
         .fileImporter(
@@ -107,7 +120,9 @@ struct AddShapeSheet: View {
         .onChange(of: pickedPhotosItem) {
             guard let item = pickedPhotosItem else { return }
             pickedPhotosItem = nil
+            loadingPhoto = true
             Task {
+                defer { loadingPhoto = false }
                 #if canImport(UIKit)
                 if let data = try? await item.loadTransferable(type: Data.self) {
                     store.setMappingBackgroundImage(data: data)

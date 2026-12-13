@@ -316,7 +316,7 @@ struct VisualBrowserView: View {
         let entries = items(in: category)
         return VStack(alignment: .leading, spacing: ApexTheme.Space.m) {
             if category == .video && localVideos.isEmpty {
-                Text("Videos you import from Files appear here.")
+                Text("Videos you import from Photos or Files appear here.")
                     .font(.footnote)
                     .foregroundStyle(ApexTheme.Palette.textSecondary)
             }
@@ -402,6 +402,7 @@ struct VisualBrowserView: View {
                         .font(.caption)
                         .foregroundStyle(ApexTheme.Palette.textSecondary)
                 }
+                .multilineTextAlignment(.leading)
             }
             .contentShape(Rectangle())
         }

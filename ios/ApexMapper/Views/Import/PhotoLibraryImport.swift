@@ -24,7 +24,12 @@ struct PickedMovie: Transferable {
         var name = source.lastPathComponent
         if source.pathExtension.isEmpty { name += ".mov" }
         let destination = folder.appendingPathComponent(name)
-        try fileManager.copyItem(at: source, to: destination)
+        do {
+            try fileManager.copyItem(at: source, to: destination)
+        } catch {
+            try? fileManager.removeItem(at: folder)
+            throw error
+        }
         return destination
     }
 
