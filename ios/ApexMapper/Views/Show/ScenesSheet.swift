@@ -13,7 +13,7 @@ struct SceneChip: View {
         Button(action: action) {
             HStack(spacing: ApexTheme.Space.s) {
                 Circle()
-                    .fill(ApexTheme.sceneColors[ShowSceneColor.wrapped(colorIndex)])
+                    .fill(ShowSceneColor.color(colorIndex))
                     .frame(width: 10, height: 10)
                 Text(name)
                     .font(.subheadline.weight(.semibold))
@@ -154,7 +154,7 @@ struct ScenesSheet: View {
     private func menu(for scene: SceneCardModel) -> some View {
         Button { beginRename(scene) } label: { Label("Rename", systemImage: "pencil") }
         Menu {
-            ForEach(ApexTheme.sceneColors.indices, id: \.self) { colour in
+            ForEach(0..<ShowSceneColor.count, id: \.self) { colour in
                 Button {
                     actions.recolorScene(scene.id, colour)
                 } label: {
@@ -200,7 +200,7 @@ struct SceneCardView: View {
     let scene: SceneCardModel
     let isActive: Bool
 
-    private var colour: Color { ApexTheme.sceneColors[ShowSceneColor.wrapped(scene.colorIndex)] }
+    private var colour: Color { ShowSceneColor.color(scene.colorIndex) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: ApexTheme.Space.s) {

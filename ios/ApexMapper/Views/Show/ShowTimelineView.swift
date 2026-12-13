@@ -1,4 +1,5 @@
 import SwiftUI
+import ApexCore
 
 
 /// Show timeline under the preview: transport, zoomable ruler with playhead, clip track and clip toolbar.
@@ -232,7 +233,7 @@ struct ShowTimelineView: View {
     @ViewBuilder
     private func clipBlock(_ clip: TimelineClipModel, index: Int) -> some View {
         let scene = scene(for: clip)
-        let colour = ApexTheme.sceneColors[ShowSceneColor.wrapped(scene?.colorIndex ?? 0)]
+        let colour = ShowSceneColor.color(scene?.colorIndex ?? 0)
         let isSelected = clip.id == selectedClipID
         let isMoving = moveSession?.clipID == clip.id
         let width = max(4, ShowTimelineMath.width(forTicks: clip.durationTicks, pointsPerSecond: pps))

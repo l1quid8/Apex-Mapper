@@ -1,4 +1,5 @@
 import SwiftUI
+import ApexCore
 
 #if DEBUG
 /// Preview-only stand-in for the store: mutates fixture state so Scenes/Timeline previews are interactive.
