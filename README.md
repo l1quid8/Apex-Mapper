@@ -9,6 +9,7 @@ with `git lfs install` in place or they come down as pointer files.
 
 ## Layout
 
+- `ios/` — clean-room iOS 17+ SwiftUI + Metal projection mapping app (`ApexMapper`) and local Swift packages (`ApexCore`, `ApexRender`, `ApexMedia`). See `ios/README.md`.
 - `lazylighting/` — everything taken out of the Lazy Lighting `.ipa`: the app
   bundle, its metal shaders as LLVM bitcode and disassembly, the gallery
   presets, the localisation strings, the reverse-engineering report and the
