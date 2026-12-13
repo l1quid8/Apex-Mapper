@@ -24,7 +24,7 @@ final class ProjectStore: ObservableObject {
     @Published var isExternalDisplayConnected: Bool = false
     @Published var externalDisplayResolution: CGSize?
 
-    private var undoStack: [MappingDocument] = []
+    private var undoStack: [(document: MappingDocument, selectedWarpID: String?)] = []
     private let maxUndoDepth = 30
 
     var canUndo: Bool { !undoStack.isEmpty }
@@ -50,7 +50,7 @@ final class ProjectStore: ObservableObject {
     }
 
     func pushUndoSnapshot() {
-        undoStack.append(document)
+        undoStack.append((document, selectedWarpID))
         if undoStack.count > maxUndoDepth {
             undoStack.removeFirst(undoStack.count - maxUndoDepth)
         }
@@ -58,10 +58,8 @@ final class ProjectStore: ObservableObject {
 
     func undo() {
         guard let previous = undoStack.popLast() else { return }
-        document = previous
-        if let selectedWarpID, document.warpView(id: selectedWarpID) == nil {
-            self.selectedWarpID = document.mapping.warpViews.first?.warpID
-        }
+        document = previous.document
+        selectedWarpID = previous.selectedWarpID
         activeSnapTarget = nil
     }
 
@@ -160,7 +158,7 @@ final class ProjectStore: ObservableObject {
 
     func duplicateSelectedQuad() {
         guard let current = selectedWarp,
-              let shifted = QuadDuplicator.nudgedCopy(
+              let shifted = QuadDuplicator.duplicatedCopy(
                   of: current.points,
                   canvasRect: document.mapping.canvasRect
               ) else {

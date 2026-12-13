@@ -1,51 +1,53 @@
 import Foundation
 
-/// Computes where a duplicated quad should land so the copy is visibly separate from the original.
-///
-/// The editor's duplicate command cannot just add a fixed offset: the naive version clamped every
-/// corner into `[0, 1]` and then wrote the result unconditionally. A quad already pinned against the
-/// right or bottom canvas edge got its moved corners clamped straight back onto the original, so the
-/// "copy" landed exactly on top of the source (invisible and unpickable). A quad in a corner got
-/// flattened onto a single point, which is degenerate and cannot be homography-solved.
+/// Places a duplicate without distorting the source quad or moving any corner off the canvas.
 public enum QuadDuplicator {
-    /// Default offsets, tried in order: right/down first, then left/up, then the smaller pair.
-    public static let defaultOffsets: [Double] = [0.05, -0.05, 0.02, -0.02]
+    public static let defaultStep: Double = 0.05
+    public static let defaultInsetScale: Double = 0.9
 
-    /// Returns corner points nudged by the first offset that both moves the quad and keeps it
-    /// non-degenerate, or `nil` when no candidate works (for example a quad filling the whole canvas).
-    ///
-    /// - Parameters:
-    ///   - points: The source quad's clockwise corners.
-    ///   - offsets: Candidate normalized offsets, tried in order.
-    ///   - canvasRect: Canvas the copy must stay inside; defaults to the unit square.
-    public static func nudgedCopy(
+    /// Translates all four corners by the same vector, up to `step` per axis. Only a quad
+    /// spanning both canvas dimensions is inset uniformly around the canvas centre instead.
+    /// Returns `nil` for invalid inputs or an unsolvable result.
+    public static func duplicatedCopy(
         of points: [NormalizedPoint],
-        offsets: [Double] = defaultOffsets,
+        step: Double = defaultStep,
+        insetScale: Double = defaultInsetScale,
         canvasRect: NormalizedRect = .unit
     ) -> [NormalizedPoint]? {
-        guard points.count == 4 else { return nil }
+        guard points.count == 4, step.isFinite, step > 0, insetScale > 0, insetScale < 1,
+              canvasRect.w > 0, canvasRect.h > 0, canvasRect.maxX.isFinite, canvasRect.maxY.isFinite,
+              let dx = offset(points.map(\.x), lower: canvasRect.minX, upper: canvasRect.maxX, step: step),
+              let dy = offset(points.map(\.y), lower: canvasRect.minY, upper: canvasRect.maxY, step: step),
+              HomographySolver.solve(quad: points) != nil else { return nil }
 
-        for offset in offsets {
-            let moved = points.map {
-                NormalizedPoint(
-                    x: clamp($0.x + offset, canvasRect.minX, canvasRect.maxX),
-                    y: clamp($0.y + offset, canvasRect.minY, canvasRect.maxY)
-                )
+        let copy: [NormalizedPoint]
+        if dx != 0 || dy != 0 {
+            copy = points.map { NormalizedPoint(x: $0.x + dx, y: $0.y + dy) }
+        } else {
+            let cx = canvasRect.midX
+            let cy = canvasRect.midY
+            copy = points.map {
+                NormalizedPoint(x: cx + ($0.x - cx) * insetScale, y: cy + ($0.y - cy) * insetScale)
             }
-
-            // Clamping can pin every corner back in place, so require real movement on top of a
-            // solvable result rather than trusting the offset.
-            let travelled = zip(moved, points).map { $0.distance(to: $1) }.max() ?? 0
-            guard travelled > 1e-6 else { continue }
-            guard HomographySolver.solve(quad: moved) != nil else { continue }
-            return moved
         }
 
-        return nil
+        guard copy != points, HomographySolver.solve(quad: copy) != nil else { return nil }
+        return copy
     }
 
-    private static func clamp(_ value: Double, _ lower: Double, _ upper: Double) -> Double {
-        guard lower <= upper else { return lower }
-        return min(max(value, lower), upper)
+    /// The longest allowed move on each axis also gives the longest combined move. A narrow
+    /// gap on one axis must not limit travel on the other. Prefer right/down on ties.
+    private static func offset(_ values: [Double], lower: Double, upper: Double, step: Double) -> Double? {
+        guard let first = values.min(), let last = values.max(), first >= lower, last <= upper else {
+            return nil
+        }
+        let backward = min(step, first - lower)
+        let forward = min(step, upper - last)
+        // Subtracting the gap from a fractional edge can round just past the boundary.
+        // Back off the shared offset by one representable step, never an individual corner.
+        if forward >= backward {
+            return last + forward > upper ? forward.nextDown : forward
+        }
+        return first - backward < lower ? -backward.nextDown : -backward
     }
 }

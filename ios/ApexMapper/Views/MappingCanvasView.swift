@@ -67,7 +67,7 @@ struct MappingCanvasView: View {
             }
 
             // Draggable corner handles for the selected quad (44pt touch target)
-            if let selected = store.selectedWarp, selected.points.count == 4 {
+            if let selected = store.selectedWarp, selected.isVisible, selected.points.count == 4 {
                 ForEach(0..<4, id: \.self) { cornerIndex in
                     cornerHandle(
                         warpID: selected.warpID,
@@ -121,7 +121,7 @@ struct MappingCanvasView: View {
                     )
                     .position(centerPt)
                     .gesture(
-                        DragGesture(minimumDistance: 4)
+                        DragGesture(minimumDistance: 4, coordinateSpace: .named(Self.canvasSpace))
                             .onChanged { value in
                                 if activeDragBaseline == nil {
                                     store.selectWarp(warp.warpID)
@@ -142,6 +142,9 @@ struct MappingCanvasView: View {
                                 store.endInteractiveDrag()
                             }
                     )
+                    // Hidden quads stay selectable from the inspector strip, but their centre pill
+                    // must not swallow drags aimed at whatever is underneath.
+                    .allowsHitTesting(warp.isVisible)
             }
         }
     }

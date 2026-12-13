@@ -5,6 +5,13 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   convert:
     runs-on: ubuntu-latest
@@ -34,4 +41,5 @@ jobs:
         run: |
           cd ios
           xcodegen generate
+          git diff --exit-code -- ApexMapper/Info.plist
           xcodebuild build -project ApexMapper.xcodeproj -scheme ApexMapper -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
