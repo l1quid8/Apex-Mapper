@@ -1,0 +1,58 @@
+#!/bin/sh
+# Archive Apex Mapper and upload it to TestFlight.
+#
+#   ASC_KEY_ID=XXXXXXXXXX ASC_ISSUER_ID=xxxxxxxx-xxxx-... ios/scripts/testflight.sh
+#
+# The key file is read from ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8
+# unless ASC_KEY_PATH says otherwise. The build number defaults to the commit
+# count, so every commit on main gets a higher number than the one before it.
+# Set APEX_ARCHIVE_ONLY=1 to stop after the archive, with no upload and no key.
+set -eu
+
+cd "$(dirname "$0")/.."
+
+BUILD_NUMBER="${BUILD_NUMBER:-$(git rev-list --count HEAD)}"
+OUT="${APEX_RELEASE_DIR:-build/release}"
+ARCHIVE="$OUT/ApexMapper.xcarchive"
+
+if [ -z "${APEX_ARCHIVE_ONLY:-}" ]; then
+  : "${ASC_KEY_ID:?Set ASC_KEY_ID to the App Store Connect API key ID}"
+  : "${ASC_ISSUER_ID:?Set ASC_ISSUER_ID to the App Store Connect issuer ID}"
+  KEY_PATH="${ASC_KEY_PATH:-$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8}"
+  [ -f "$KEY_PATH" ] || { echo "No API key at $KEY_PATH" >&2; exit 1; }
+  if [ -n "$(git status --porcelain -- .)" ]; then
+    echo "ios/ has uncommitted changes; commit them so the build matches a commit." >&2
+    exit 1
+  fi
+fi
+
+rm -rf "$ARCHIVE" "$OUT/export"
+mkdir -p "$OUT"
+xcodegen generate
+
+echo "Archiving build $BUILD_NUMBER from $(git rev-parse --short HEAD)"
+xcodebuild archive \
+  -project ApexMapper.xcodeproj \
+  -scheme ApexMapper \
+  -configuration Release \
+  -destination 'generic/platform=iOS' \
+  -archivePath "$ARCHIVE" \
+  -derivedDataPath "$OUT/DerivedData" \
+  -allowProvisioningUpdates \
+  CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+if [ -n "${APEX_ARCHIVE_ONLY:-}" ]; then
+  echo "Archive is at $ARCHIVE"
+  exit 0
+fi
+
+xcodebuild -exportArchive \
+  -archivePath "$ARCHIVE" \
+  -exportPath "$OUT/export" \
+  -exportOptionsPlist scripts/ExportOptions.plist \
+  -allowProvisioningUpdates \
+  -authenticationKeyPath "$KEY_PATH" \
+  -authenticationKeyID "$ASC_KEY_ID" \
+  -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+echo "Uploaded build $BUILD_NUMBER. It appears in TestFlight once Apple finishes processing."

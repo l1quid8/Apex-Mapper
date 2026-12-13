@@ -23,3 +23,15 @@ swift test --package-path ios/Packages/ApexCore
 swift test --package-path ios/Packages/ApexMedia
 swift test --package-path ios/Packages/ApexRender
 ```
+
+## TestFlight
+
+`ios/scripts/testflight.sh` archives a Release build and uploads it to TestFlight:
+
+```sh
+ASC_KEY_ID=<key id> ASC_ISSUER_ID=<issuer id> ios/scripts/testflight.sh
+```
+
+It needs an App Store Connect app record for `com.apexmapper.ios` and an API key in
+`~/.appstoreconnect/private_keys/`. The build number is the commit count unless
+`BUILD_NUMBER` is set. `APEX_ARCHIVE_ONLY=1` stops after the archive and needs no key.
