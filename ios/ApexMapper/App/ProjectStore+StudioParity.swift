@@ -694,7 +694,16 @@ extension ProjectStore {
     func importMappingBackgroundImage(from url: URL) {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
-        if let data = try? Data(contentsOf: url), let image = UIImage(data: data) {
+        guard let data = try? Data(contentsOf: url) else {
+            lastOperationError = "Could not load selected image."
+            return
+        }
+        setMappingBackgroundImage(data: data)
+    }
+
+    /// Shared by the Files importer and the Photos picker.
+    func setMappingBackgroundImage(data: Data) {
+        if let image = UIImage(data: data) {
             mappingBackgroundImage = image
             statusMessage = "Loaded mapping background reference"
         } else {

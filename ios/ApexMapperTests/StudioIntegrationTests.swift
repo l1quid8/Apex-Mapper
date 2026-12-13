@@ -573,4 +573,24 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(BrandFooter.versionText(info: ["CFBundleVersion": "56"]), "Build 56")
         XCTAssertEqual(BrandFooter.versionText(info: [:]), "Apex Mapper")
     }
+
+    func testPhotosImportCopiesMovieAndSetsBackgroundFromData() throws {
+        let source = FileManager.default.temporaryDirectory.appendingPathComponent("IMG_0001.MOV")
+        try Data([1, 2, 3]).write(to: source)
+        defer { try? FileManager.default.removeItem(at: source) }
+        let movie = PickedMovie(url: try PickedMovie.copyToTemporaryFolder(source))
+        XCTAssertEqual(movie.url.lastPathComponent, "IMG_0001.MOV")
+        XCTAssertEqual(try Data(contentsOf: movie.url), Data([1, 2, 3]))
+        movie.discard()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: movie.url.deletingLastPathComponent().path))
+
+        let store = freshStore()
+        let png = UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4)).pngData { $0.fill(CGRect(x: 0, y: 0, width: 4, height: 4)) }
+        store.setMappingBackgroundImage(data: png)
+        XCTAssertNotNil(store.mappingBackgroundImage)
+        store.clearMappingBackgroundImage()
+        store.setMappingBackgroundImage(data: Data([0]))
+        XCTAssertNil(store.mappingBackgroundImage)
+        XCTAssertEqual(store.lastOperationError, "Could not load selected image.")
+    }
 }

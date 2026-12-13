@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 import ApexCore
@@ -18,6 +19,8 @@ struct VisualBrowserView: View {
     @State private var demoURL: URL?
     @State private var localVideos: [URL] = []
     @State private var showVideoImporter = false
+    @State private var showPhotosPicker = false
+    @State private var pickedPhotosItem: PhotosPickerItem?
     @State private var errorMessage: String?
     @State private var loading = false
 
@@ -75,6 +78,17 @@ struct VisualBrowserView: View {
                 errorMessage = "Import failed: \(error.localizedDescription)"
             }
         }
+        .photosPicker(
+            isPresented: $showPhotosPicker,
+            selection: $pickedPhotosItem,
+            matching: .videos,
+            preferredItemEncoding: .compatible
+        )
+        .onChange(of: pickedPhotosItem) {
+            guard let item = pickedPhotosItem else { return }
+            pickedPhotosItem = nil
+            apply(.importPhotosVideo(item))
+        }
         .task { await loadMedia() }
         .sheet(isPresented: $showSolidColorPicker) {
             NavigationStack {
@@ -127,8 +141,11 @@ struct VisualBrowserView: View {
             Text("Select Visual").font(.headline)
             Spacer()
             Menu {
+                Button { showPhotosPicker = true } label: {
+                    Label("Video from Photos", systemImage: "photo.on.rectangle")
+                }
                 Button { showVideoImporter = true } label: {
-                    Label("Import Video", systemImage: "film")
+                    Label("Video from Files", systemImage: "folder")
                 }
                 Button { showSolidColorPicker = true } label: {
                     Label("Solid Color", systemImage: "paintpalette.fill")
@@ -358,7 +375,14 @@ struct VisualBrowserView: View {
     }
 
     private var importTile: some View {
-        Button { showVideoImporter = true } label: {
+        Menu {
+            Button { showPhotosPicker = true } label: {
+                Label("From Photos", systemImage: "photo.on.rectangle")
+            }
+            Button { showVideoImporter = true } label: {
+                Label("From Files", systemImage: "folder")
+            }
+        } label: {
             VStack(alignment: .leading, spacing: ApexTheme.Space.s) {
                 ZStack {
                     RoundedRectangle(cornerRadius: ApexTheme.Radius.m)
@@ -374,7 +398,7 @@ struct VisualBrowserView: View {
                     Text("Import video")
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(ApexTheme.Palette.textPrimary)
-                    Text("From Files")
+                    Text("From Photos or Files")
                         .font(.caption)
                         .foregroundStyle(ApexTheme.Palette.textSecondary)
                 }
@@ -383,7 +407,7 @@ struct VisualBrowserView: View {
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Import video from Files")
+        .accessibilityLabel("Import video from Photos or Files")
         .accessibilityAddTraits(.isButton)
     }
 
@@ -422,6 +446,7 @@ struct VisualBrowserView: View {
         case .shader(let shader): return .shader(shader)
         case .demoLoop: return demoURL.map(ThumbnailSubject.video)
         case .localVideo(let url), .importVideo(let url): return .video(url)
+        case .importPhotosVideo: return nil
         }
     }
 
@@ -436,6 +461,8 @@ struct VisualBrowserView: View {
             return input.kind == .video
                 && input.name == url.deletingPathExtension().lastPathComponent
                 && (input.ext ?? "mp4").lowercased() == url.pathExtension.lowercased()
+        case .importPhotosVideo:
+            return false
         }
     }
 
@@ -460,6 +487,13 @@ struct VisualBrowserView: View {
                     input = try await Task.detached { try media.ensureDemoLoopVideo() }.value
                 case .localVideo(let url), .importVideo(let url):
                     input = try await Task.detached { try media.importVideo(from: url) }.value
+                case .importPhotosVideo(let item):
+                    guard let movie = try await item.loadTransferable(type: PickedMovie.self) else {
+                        errorMessage = "That video could not be loaded from Photos."
+                        return
+                    }
+                    defer { movie.discard() }
+                    input = try await Task.detached { try media.importVideo(from: movie.url) }.value
                 }
                 guard store.activeSceneID == sceneID, store.activeSlot?.slotID == slotID else {
                     errorMessage = "The destination changed. Select a visual again."
@@ -576,6 +610,7 @@ struct VisualBrowserItem: Identifiable, Hashable {
         case demoLoop
         case localVideo(URL)
         case importVideo(URL)
+        case importPhotosVideo(PhotosPickerItem)
     }
 
     let id: String

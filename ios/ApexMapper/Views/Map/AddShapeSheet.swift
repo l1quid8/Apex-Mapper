@@ -1,3 +1,4 @@
+import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 import ApexCore
@@ -8,6 +9,8 @@ struct AddShapeSheet: View {
     @ObservedObject var store: ProjectStore
     @Environment(\.dismiss) private var dismiss
     @State private var showImageImporter = false
+    @State private var showPhotosPicker = false
+    @State private var pickedPhotosItem: PhotosPickerItem?
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: 3)
 
@@ -29,8 +32,13 @@ struct AddShapeSheet: View {
                 }
 
                 // Mapping Background Reference Card
-                Button {
-                    showImageImporter = true
+                Menu {
+                    Button { showPhotosPicker = true } label: {
+                        Label("From Photos", systemImage: "photo.on.rectangle")
+                    }
+                    Button { showImageImporter = true } label: {
+                        Label("From Files", systemImage: "folder")
+                    }
                 } label: {
                     HStack(spacing: 14) {
                         ZStack {
@@ -59,7 +67,8 @@ struct AddShapeSheet: View {
                             .stroke(ApexTheme.Palette.hairline, lineWidth: 1)
                     )
                 }
-                .buttonStyle(ApexPressStyle())
+                .buttonStyle(.plain)
+                .accessibilityLabel("Mapping Background, from Photos or Files")
 
                 #if canImport(UIKit)
                 if store.mappingBackgroundImage != nil {
@@ -90,6 +99,21 @@ struct AddShapeSheet: View {
             if case .success(let urls) = result, let url = urls.first {
                 #if canImport(UIKit)
                 store.importMappingBackgroundImage(from: url)
+                #endif
+                dismiss()
+            }
+        }
+        .photosPicker(isPresented: $showPhotosPicker, selection: $pickedPhotosItem, matching: .images)
+        .onChange(of: pickedPhotosItem) {
+            guard let item = pickedPhotosItem else { return }
+            pickedPhotosItem = nil
+            Task {
+                #if canImport(UIKit)
+                if let data = try? await item.loadTransferable(type: Data.self) {
+                    store.setMappingBackgroundImage(data: data)
+                } else {
+                    store.lastOperationError = "Could not load that photo."
+                }
                 #endif
                 dismiss()
             }
