@@ -186,6 +186,91 @@ final class ApexRenderTests: XCTestCase {
         XCTAssertGreaterThan(px.b, 230)
     }
 
+    func testRotateAndSlideRespectIntensityContractAndZeroIsNoOp() throws {
+        guard let device = MTLCreateSystemDefaultDevice(),
+              let renderer = ApexMetalRenderer(device: device, mode: .externalOutput) else {
+            throw XCTSkip("No Metal device available in this environment")
+        }
+
+        let size = 64
+        let sourceTex = try makeFourQuadrantTexture(device: device, size: size)
+        let targetTex = try makeRenderTarget(device: device, size: size)
+        let stencilTex = try makeStencilTarget(device: device, size: size)
+
+        let fullUnitQuad = WarpView(
+            warpID: "Q-UNIT",
+            kind: .quad,
+            points: [
+                NormalizedPoint(x: 0, y: 0),
+                NormalizedPoint(x: 1, y: 0),
+                NormalizedPoint(x: 1, y: 1),
+                NormalizedPoint(x: 0, y: 1)
+            ]
+        )
+
+        func renderFX(_ item: FXItem, elapsed: Float) -> Bool {
+            let slot = VisualSlot(
+                slotID: "S-FX",
+                name: "FX",
+                input: VisualInput(kind: .video, name: "synthetic", ext: "mp4"),
+                cropRect: .unit,
+                opacity: 1.0,
+                selectedWarpIDs: ["Q-UNIT"],
+                fxStack: [item],
+                fxCropSplitIndex: 0
+            )
+            let doc = MappingDocument(
+                name: "FX Test",
+                mapping: MappingSection(canvasRect: .unit, warpViews: [fullUnitQuad]),
+                play: PlaySection(activeSlotIndex: 0, slots: [slot])
+            )
+            let batches = RenderSceneBuilder.buildBatches(document: doc)
+            return renderer.renderOffscreen(
+                batches: batches,
+                targetTexture: targetTex,
+                stencilTexture: stencilTex,
+                elapsed: elapsed
+            ) { _ in sourceTex }
+        }
+
+        // Slide at intensity 0 must be a pure no-op even at non-zero time and on the far-right edge
+        XCTAssertTrue(renderFX(FXItem.make(.slide, isEnabled: true, intensity: 0.0, param1: 0.5), elapsed: 1.0))
+        let slideZeroTL = readBGRA(from: targetTex, x: 8, y: 8)
+        let slideZeroRightEdge = readBGRA(from: targetTex, x: size - 1, y: 8)
+        XCTAssertGreaterThan(slideZeroTL.r, 230)
+        XCTAssertLessThan(slideZeroTL.g, 20)
+        XCTAssertGreaterThan(slideZeroRightEdge.g, 230, "Slide at intensity 0 must not wrap the right edge")
+        XCTAssertLessThan(slideZeroRightEdge.r, 20)
+
+        // Slide by half-frame (time=1.0, speed=0.5) at intensity 0.5 blends Red (TL) and Green (TR) 50/50
+        XCTAssertTrue(renderFX(FXItem.make(.slide, isEnabled: true, intensity: 0.5, param1: 0.5), elapsed: 1.0))
+        let slideHalfTL = readBGRA(from: targetTex, x: 8, y: 8)
+        XCTAssertTrue((110...145).contains(slideHalfTL.r), "Expected ~128 red at 50% slide mix, got \(slideHalfTL.r)")
+        XCTAssertTrue((110...145).contains(slideHalfTL.g), "Expected ~128 green at 50% slide mix, got \(slideHalfTL.g)")
+        XCTAssertLessThan(slideHalfTL.b, 20)
+
+        // Rotate at intensity 0 must be a pure no-op even at elapsed = 1.0 (quarter turn)
+        XCTAssertTrue(renderFX(FXItem.make(.rotate, isEnabled: true, intensity: 0.0, param1: 0.25), elapsed: 1.0))
+        let rotZeroTL = readBGRA(from: targetTex, x: 8, y: 8)
+        XCTAssertGreaterThan(rotZeroTL.r, 230)
+        XCTAssertLessThan(rotZeroTL.g, 20)
+        XCTAssertLessThan(rotZeroTL.b, 20)
+
+        // Rotate by 180° (time=2.0, speed=0.25) at intensity 0.5 blends Red (TL) with White (BR) -> ~(255, 128, 128)
+        XCTAssertTrue(renderFX(FXItem.make(.rotate, isEnabled: true, intensity: 0.5, param1: 0.25), elapsed: 2.0))
+        let rotHalfTL = readBGRA(from: targetTex, x: 8, y: 8)
+        XCTAssertGreaterThan(rotHalfTL.r, 230)
+        XCTAssertTrue((110...145).contains(rotHalfTL.g), "Expected ~128 green at 50% 180° rotate mix, got \(rotHalfTL.g)")
+        XCTAssertTrue((110...145).contains(rotHalfTL.b), "Expected ~128 blue at 50% 180° rotate mix, got \(rotHalfTL.b)")
+
+        // Tile (2x2) right/bottom border pixels must stay on BR quadrant (White), never wrapping to Red
+        XCTAssertTrue(renderFX(FXItem.make(.tile, isEnabled: true, intensity: 1.0, param1: 2.0), elapsed: 0.0))
+        let tileBRCorner = readBGRA(from: targetTex, x: size - 1, y: size - 1)
+        XCTAssertGreaterThan(tileBRCorner.r, 220)
+        XCTAssertGreaterThan(tileBRCorner.g, 220)
+        XCTAssertGreaterThan(tileBRCorner.b, 220)
+    }
+
     // MARK: - GPU Test Helpers
 
     private func makeFourQuadrantTexture(device: MTLDevice, size: Int) throws -> MTLTexture {

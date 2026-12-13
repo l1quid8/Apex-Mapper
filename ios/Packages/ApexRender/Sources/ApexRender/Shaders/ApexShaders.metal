@@ -175,6 +175,9 @@ fragment float4 apex_post_fx_fragment(
     float amt = saturate(u.intensity);
     float2 uv = in.uv;
     float4 base = sourceTex.sample(linearSampler, uv);
+    if (amt <= 0.0) {
+        return base;
+    }
 
     switch (u.effectKind) {
         case 1: { // blackAndWhite
@@ -206,7 +209,8 @@ fragment float4 apex_post_fx_fragment(
         }
         case 5: { // tile
             float tiles = clamp(u.param1, 1.0, 8.0);
-            float2 tiledUV = fract(uv * tiles);
+            float2 safeUV = clamp(uv, 0.0, 1.0 - 1e-5);
+            float2 tiledUV = fract(safeUV * tiles);
             float4 fxColor = sourceTex.sample(linearSampler, tiledUV);
             return mix(base, fxColor, amt);
         }
@@ -258,17 +262,20 @@ fragment float4 apex_post_fx_fragment(
         }
         case 10: { // rotate
             float speed = u.param1;
-            float angle = u.time * speed * 6.2831853 * amt;
+            float angle = u.time * speed * 6.2831853;
             float ca = cos(angle);
             float sa = sin(angle);
             float2 centered = uv - 0.5;
             float2 rotUV = clamp(float2(centered.x * ca - centered.y * sa, centered.x * sa + centered.y * ca) + 0.5, 0.0, 1.0);
-            return sourceTex.sample(linearSampler, rotUV);
+            float4 fxColor = sourceTex.sample(linearSampler, rotUV);
+            return mix(base, fxColor, amt);
         }
         case 11: { // slide
             float speed = u.param1;
-            float2 shifted = fract(uv + float2(u.time * speed * amt, 0.0));
-            return sourceTex.sample(linearSampler, shifted);
+            constexpr sampler repeatSampler(mag_filter::linear, min_filter::linear, address::repeat);
+            float2 shifted = uv + float2(u.time * speed, 0.0);
+            float4 fxColor = sourceTex.sample(repeatSampler, shifted);
+            return mix(base, fxColor, amt);
         }
         case 12: { // gaussianBlur
             float2 texel = float2(1.0 / max(float(sourceTex.get_width()), 1.0),

@@ -15,11 +15,18 @@ public final class VideoFrameProvider: @unchecked Sendable {
     private var currentTexture: MTLTexture?
     private var _loadedURL: URL?
     private var _isPaused: Bool = false
+    private var _loadCount: Int = 0
 
     public var loadedURL: URL? {
         lock.lock()
         defer { lock.unlock() }
         return _loadedURL
+    }
+
+    internal var loadCount: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return _loadCount
     }
 
     public var isPaused: Bool {
@@ -78,6 +85,7 @@ public final class VideoFrameProvider: @unchecked Sendable {
         currentTexture = nil
         _loadedURL = url
         _isPaused = false
+        _loadCount += 1
         lock.unlock()
 
         if let oldObserver {
