@@ -24,6 +24,8 @@ final class ProjectStore: ObservableObject {
     @Published var activeSnapTarget: SnapTarget?
     @Published var isExternalDisplayConnected: Bool = false
     @Published var externalDisplayResolution: CGSize?
+    /// Runtime-only calibration grid overlay (never persisted to `.mapping.json` or rewound by undo).
+    @Published var showsTestPattern: Bool = false
     @Published var statusMessage: String?
 
     let mediaStore: MediaAssetStore = .shared
@@ -117,22 +119,24 @@ final class ProjectStore: ObservableObject {
         activeSnapTarget = snapResult.target
     }
 
+    /// Rigidly translates a quad inside `canvasRect` without distorting its shape.
+    /// Each axis clamps independently: if a quad already spans wider/taller than `canvasRect` on one axis,
+    /// that axis locks to `0` while the fitting axis continues to slide normally.
     func translateWarp(warpID: String, deltaX: Double, deltaY: Double, baselinePoints: [NormalizedPoint]) {
         guard let warpIdx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
               baselinePoints.count == 4 else {
             return
         }
 
-        let minX = baselinePoints.map(\.x).min() ?? 0
-        let maxX = baselinePoints.map(\.x).max() ?? 1
-        let minY = baselinePoints.map(\.y).min() ?? 0
-        let maxY = baselinePoints.map(\.y).max() ?? 1
-
-        let clampedDX = min(max(deltaX, -minX), 1.0 - maxX)
-        let clampedDY = min(max(deltaY, -minY), 1.0 - maxY)
+        let clamped = ProjectionGeometry.clampedTranslation(
+            points: baselinePoints,
+            deltaX: deltaX,
+            deltaY: deltaY,
+            to: document.mapping.canvasRect
+        )
 
         document.mapping.warpViews[warpIdx].points = baselinePoints.map {
-            NormalizedPoint(x: $0.x + clampedDX, y: $0.y + clampedDY)
+            NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
         }
     }
 

@@ -181,24 +181,29 @@ public struct WarpView: Identifiable, Equatable, Hashable, Sendable, Codable {
 public struct MappingSection: Equatable, Hashable, Sendable, Codable {
     public var canvasRect: NormalizedRect
     public var warpViews: [WarpView]
+    /// Projector output shape and calibration state. Defaults keep older `.mapping.json` files decoding unchanged.
+    public var projection: ProjectionSettings
     public var extraFields: [String: JSONValue]
 
     public init(
         canvasRect: NormalizedRect = .unit,
         warpViews: [WarpView] = [],
+        projection: ProjectionSettings = ProjectionSettings(),
         extraFields: [String: JSONValue] = [:]
     ) {
         self.canvasRect = canvasRect
         self.warpViews = warpViews
+        self.projection = projection
         self.extraFields = extraFields
     }
 
-    private static let knownKeys: Set<String> = ["canvasRect", "warpViews"]
+    private static let knownKeys: Set<String> = ["canvasRect", "warpViews", "projection"]
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: DynamicCodingKey.self)
         self.canvasRect = try container.decodeIfPresent(NormalizedRect.self, forKey: DynamicCodingKey("canvasRect")) ?? .unit
         self.warpViews = try container.decodeIfPresent([WarpView].self, forKey: DynamicCodingKey("warpViews")) ?? []
+        self.projection = try container.decodeIfPresent(ProjectionSettings.self, forKey: DynamicCodingKey("projection")) ?? ProjectionSettings()
         self.extraFields = try container.decodeUnknownFields(excluding: Self.knownKeys)
     }
 
@@ -206,6 +211,7 @@ public struct MappingSection: Equatable, Hashable, Sendable, Codable {
         var container = encoder.container(keyedBy: DynamicCodingKey.self)
         try container.encode(canvasRect, forKey: DynamicCodingKey("canvasRect"))
         try container.encode(warpViews, forKey: DynamicCodingKey("warpViews"))
+        try container.encode(projection, forKey: DynamicCodingKey("projection"))
         try container.encodeUnknownFields(extraFields)
     }
 }

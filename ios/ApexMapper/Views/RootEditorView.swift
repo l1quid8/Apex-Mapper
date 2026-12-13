@@ -10,11 +10,16 @@ struct RootEditorView: View {
     @State private var showProjectImporter = false
     @State private var showProjectExporter = false
     @State private var showVideoImporter = false
+    @State private var showProjectorSettings = false
     @State private var exportDocument = MappingFileDocument(document: PresetLoader.makeBuiltIn(.starterCube))
 
     var body: some View {
         VStack(spacing: 0) {
             topToolbar
+
+            if store.isExternalDisplayConnected {
+                liveOutputBanner
+            }
 
             if let message = store.statusMessage {
                 statusBanner(message: message)
@@ -62,6 +67,66 @@ struct RootEditorView: View {
                 store.importVideoForActiveSlot(from: url)
             }
         }
+        .sheet(isPresented: $showProjectorSettings) {
+            ProjectorSettingsSheet(store: store)
+        }
+    }
+
+    private var liveOutputBanner: some View {
+        let liveRed = Color(red: 1.0, green: 0.271, blue: 0.227)
+        let accentBeam = Color(red: 0.843, green: 1.0, blue: 0.243)
+        return HStack(spacing: 8) {
+            Circle()
+                .fill(liveRed)
+                .frame(width: 7, height: 7)
+
+            Button {
+                showProjectorSettings = true
+            } label: {
+                HStack(spacing: 6) {
+                    Text("ON AIR")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(liveRed)
+                    if let res = store.externalDisplayResolutionLabel {
+                        Text(res)
+                            .font(.caption2.weight(.semibold).monospacedDigit())
+                            .foregroundStyle(.white)
+                    }
+                    Text("· Edits live on projector")
+                        .font(.caption2)
+                        .foregroundStyle(Color.white.opacity(0.68))
+                        .lineLimit(1)
+                }
+            }
+            .buttonStyle(.plain)
+
+            Spacer(minLength: 4)
+
+            Button {
+                store.toggleTestPattern()
+            } label: {
+                Label("Grid", systemImage: "grid")
+                    .font(.caption2.weight(.semibold))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(
+                        store.showsTestPattern ? accentBeam : Color.white.opacity(0.10),
+                        in: Capsule()
+                    )
+                    .foregroundStyle(store.showsTestPattern ? Color.black : Color.white)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Toggle projector test pattern")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(liveRed.opacity(0.14), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .stroke(liveRed.opacity(0.32), lineWidth: 1)
+        )
+        .padding(.horizontal, 14)
+        .padding(.bottom, 4)
     }
 
     private func statusBanner(message: String) -> some View {
@@ -129,24 +194,40 @@ struct RootEditorView: View {
 
             Spacer(minLength: 4)
 
-            // External display status indicator
-            HStack(spacing: 4) {
-                Circle()
-                    .fill(store.isExternalDisplayConnected ? Color.green : Color.gray.opacity(0.6))
-                    .frame(width: 7, height: 7)
-                Image(systemName: store.isExternalDisplayConnected ? "display" : "display.trianglebadge.exclamationmark")
-                    .font(.caption2)
-                    .foregroundStyle(store.isExternalDisplayConnected ? .green : .secondary)
-                if store.isExternalDisplayConnected {
-                    Text("Live")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(.green)
+            // External display status pill -> opens Projector settings sheet
+            Button {
+                showProjectorSettings = true
+            } label: {
+                let liveRed = Color(red: 1.0, green: 0.271, blue: 0.227)
+                HStack(spacing: 5) {
+                    Circle()
+                        .fill(store.isExternalDisplayConnected ? liveRed : Color.white.opacity(0.32))
+                        .frame(width: 7, height: 7)
+                    if store.isExternalDisplayConnected {
+                        Text(store.externalDisplayResolutionLabel.map { "LIVE \($0)" } ?? "LIVE")
+                            .font(.caption2.weight(.bold).monospacedDigit())
+                            .foregroundStyle(liveRed)
+                            .lineLimit(1)
+                    } else {
+                        Text("No output")
+                            .font(.caption2.weight(.semibold))
+                            .foregroundStyle(Color.white.opacity(0.65))
+                            .lineLimit(1)
+                    }
                 }
+                .padding(.horizontal, 9)
+                .padding(.vertical, 6)
+                .background(
+                    store.isExternalDisplayConnected ? liveRed.opacity(0.16) : Color.white.opacity(0.06),
+                    in: Capsule()
+                )
             }
-            .padding(.horizontal, 8)
-            .padding(.vertical, 6)
-            .background(Color.white.opacity(0.06), in: Capsule())
-            .accessibilityLabel(store.isExternalDisplayConnected ? "External display connected" : "No external display")
+            .buttonStyle(.plain)
+            .accessibilityLabel(
+                store.isExternalDisplayConnected
+                    ? "External display connected, open projector settings"
+                    : "No external display, open projector settings"
+            )
 
             Button {
                 store.undo()

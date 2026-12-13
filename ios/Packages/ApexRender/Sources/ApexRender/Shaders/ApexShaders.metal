@@ -35,6 +35,12 @@ struct FXUniforms {
     float4 aux;
 };
 
+struct TestPatternUniforms {
+    float2 resolution;
+    float time;
+    float padding;
+};
+
 vertex FullscreenVertexOut apex_fullscreen_vertex(uint vid [[vertex_id]]) {
     constexpr float2 positions[4] = {
         float2(-1.0,  1.0),
@@ -346,4 +352,52 @@ fragment void apex_quad_mask_fragment(
     if (quadUV.x < 0.0 || quadUV.x > 1.0 || quadUV.y < 0.0 || quadUV.y > 1.0) {
         discard_fragment();
     }
+}
+
+/// Aspect-aware wall-alignment calibration pattern drawn inside the projected viewport.
+/// Features square grid cells, a crisp outer framing border, corner L-ticks, and center crosshair + ring.
+fragment float4 apex_test_pattern_fragment(
+    FullscreenVertexOut in [[stage_in]],
+    constant TestPatternUniforms& u [[buffer(0)]]
+) {
+    float2 res = max(u.resolution, float2(1.0));
+    float2 px = in.uv * res;
+    float minDim = min(res.x, res.y);
+
+    // Aspect-correct square grid cells (12 cells vertically).
+    float cellPx = max(minDim / 12.0, 8.0);
+    float2 centeredPx = px - res * 0.5;
+    float2 gridDist = abs(fract((centeredPx / cellPx) + 0.5) - 0.5) * cellPx;
+    float minorLine = 1.0 - smoothstep(0.6, 1.4, min(gridDist.x, gridDist.y));
+
+    // Major grid lines every 3 cells.
+    float majorCellPx = cellPx * 3.0;
+    float2 majorDist = abs(fract((centeredPx / majorCellPx) + 0.5) - 0.5) * majorCellPx;
+    float majorLine = 1.0 - smoothstep(0.8, 1.8, min(majorDist.x, majorDist.y));
+
+    // Center crosshair and registration circle.
+    float2 axisDist = abs(centeredPx);
+    float crosshair = 1.0 - smoothstep(1.0, 2.2, min(axisDist.x, axisDist.y));
+    float radius = minDim * 0.28;
+    float ringDist = abs(length(centeredPx) - radius);
+    float ring = 1.0 - smoothstep(1.0, 2.4, ringDist);
+
+    // Crisp outer framing border right at the exact projection edges.
+    float edgeDist = min(min(px.x, res.x - px.x), min(px.y, res.y - px.y));
+    float borderThickness = max(2.0, minDim * 0.004);
+    float border = 1.0 - smoothstep(borderThickness, borderThickness + 1.2, edgeDist);
+
+    // Corner L-brackets inset slightly from the border.
+    float cornerLen = minDim * 0.08;
+    float2 nearCorner = min(px, res - px);
+    float inCornerBand = step(nearCorner.x, cornerLen) * step(nearCorner.y, cornerLen);
+    float cornerBracket = inCornerBand * (1.0 - smoothstep(borderThickness * 1.8, borderThickness * 1.8 + 1.2, min(nearCorner.x, nearCorner.y)));
+
+    float3 col = float3(0.035, 0.04, 0.05);
+    col = mix(col, float3(0.22, 0.26, 0.32), minorLine * 0.55);
+    col = mix(col, float3(0.45, 0.52, 0.62), majorLine * 0.75);
+    col = mix(col, float3(0.95, 0.96, 0.98), max(crosshair * 0.85, ring * 0.9));
+    // High-visibility lime/beam outer edge & corner brackets so wall boundaries read clearly in a dark room.
+    col = mix(col, float3(0.843, 1.0, 0.243), max(border, cornerBracket));
+    return float4(saturate(col), 1.0);
 }

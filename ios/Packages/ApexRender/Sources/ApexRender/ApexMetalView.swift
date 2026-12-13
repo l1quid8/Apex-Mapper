@@ -10,17 +10,20 @@ public struct ApexMetalView: UIViewRepresentable {
     public let selectedWarpID: String?
     public let mode: RenderSurfaceMode
     public let videoPool: SlotVideoPlaybackPool?
+    public let showsTestPattern: Bool
 
     public init(
         document: MappingDocument,
         selectedWarpID: String? = nil,
         mode: RenderSurfaceMode = .editor,
-        videoPool: SlotVideoPlaybackPool? = nil
+        videoPool: SlotVideoPlaybackPool? = nil,
+        showsTestPattern: Bool = false
     ) {
         self.document = document
         self.selectedWarpID = selectedWarpID
         self.mode = mode
         self.videoPool = videoPool
+        self.showsTestPattern = showsTestPattern
     }
 
     public final class Coordinator {
@@ -50,14 +53,22 @@ public struct ApexMetalView: UIViewRepresentable {
            ) {
             view.device = device
             view.delegate = renderer
-            renderer.update(document: document, selectedWarpID: selectedWarpID)
+            renderer.update(
+                document: document,
+                selectedWarpID: selectedWarpID,
+                showsTestPattern: showsTestPattern
+            )
             context.coordinator.renderer = renderer
         }
         return view
     }
 
     public func updateUIView(_ uiView: MTKView, context: Context) {
-        context.coordinator.renderer?.update(document: document, selectedWarpID: selectedWarpID)
+        context.coordinator.renderer?.update(
+            document: document,
+            selectedWarpID: selectedWarpID,
+            showsTestPattern: showsTestPattern
+        )
     }
 }
 #endif

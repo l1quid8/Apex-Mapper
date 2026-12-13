@@ -38,10 +38,7 @@ public enum CornerSnapper {
         threshold: Double = 0.025,
         enabled: Bool = true
     ) -> SnapResult {
-        let clamped = NormalizedPoint(
-            x: min(max(candidate.x, 0.0), 1.0),
-            y: min(max(candidate.y, 0.0), 1.0)
-        )
+        let clamped = ProjectionGeometry.clamp(candidate, to: canvasRect)
 
         guard enabled, threshold > 0 else {
             return SnapResult(point: clamped, target: nil)
@@ -54,14 +51,15 @@ public enum CornerSnapper {
                 if warp.warpID == editingWarpID && index == editingCornerIndex {
                     continue
                 }
-                let d = clamped.distance(to: pt)
+                let clampedTarget = ProjectionGeometry.clamp(pt, to: canvasRect)
+                let d = clamped.distance(to: clampedTarget)
                 if d <= threshold {
                     if let current = bestCorner {
                         if d < current.dist {
-                            bestCorner = (warp.warpID, index, pt, d)
+                            bestCorner = (warp.warpID, index, clampedTarget, d)
                         }
                     } else {
-                        bestCorner = (warp.warpID, index, pt, d)
+                        bestCorner = (warp.warpID, index, clampedTarget, d)
                     }
                 }
             }

@@ -11,6 +11,32 @@ public enum RenderSurfaceMode: Equatable, Hashable, Sendable {
     case externalOutput
 }
 
+/// Frame-level projector configuration controlling viewport letterboxing and calibration output.
+public struct RenderProjectionConfig: Equatable, Hashable, Sendable {
+    /// Target output aspect ratio (`width / height`), or `nil` to fill the drawable.
+    public var aspectRatio: Double?
+    /// When `true`, renders the calibration grid and framing border inside the projected viewport instead of slot art.
+    public var showsTestPattern: Bool
+
+    public init(aspectRatio: Double? = nil, showsTestPattern: Bool = false) {
+        self.aspectRatio = aspectRatio
+        self.showsTestPattern = showsTestPattern
+    }
+}
+
+/// GPU uniform buffer for the projector calibration test pattern (`apex_test_pattern_fragment`, 16 bytes).
+public struct TestPatternUniforms: Equatable, Sendable {
+    public var resolution: SIMD2<Float>
+    public var time: Float
+    public var padding: Float
+
+    public init(resolution: SIMD2<Float>, time: Float = 0) {
+        self.resolution = resolution
+        self.time = time
+        self.padding = 0
+    }
+}
+
 /// GPU uniform buffer for the homography quad warp fragment shader.
 /// Byte layout matches `WarpUniforms` in `ApexShaders.metal` (96 bytes).
 public struct WarpUniforms: Equatable, Sendable {
