@@ -18,15 +18,8 @@ final class MainSceneDelegate: UIResponder, UIWindowSceneDelegate {
         self.window = window
     }
 
-    func sceneWillResignActive(_ scene: UIScene) {
-        ProjectStore.shared.handlePlaybackInterruption()
-        ProjectStore.shared.flushRecoverySave()
-    }
-
-    func sceneDidEnterBackground(_ scene: UIScene) {
-        ProjectStore.shared.handlePlaybackInterruption()
-        ProjectStore.shared.flushRecoverySave()
-    }
+    // Transient overlays such as Control Center must not stop the show.
+    // The shared store handles actual backgrounding and audio interruptions.
 }
 
 final class ExternalDisplaySceneDelegate: UIResponder, UIWindowSceneDelegate {

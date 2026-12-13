@@ -1,0 +1,426 @@
+import SwiftUI
+import UniformTypeIdentifiers
+import ApexCore
+import ApexMedia
+
+/// Full-screen visual browser opened from add / replace. Lists only content that exists on this device:
+/// the starter shaders, the generated demo loop and videos the user has imported into local media.
+/// Choosing an item applies it to the active slot and dismisses.
+struct VisualBrowserView: View {
+    @ObservedObject var store: ProjectStore
+    var adding = false
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var filter: VisualBrowserCategory = .all
+    @State private var demoURL: URL?
+    @State private var localVideos: [URL] = []
+    @State private var showVideoImporter = false
+    @State private var errorMessage: String?
+    @State private var loading = false
+
+    private static let videoExtensions: Set<String> = ["mp4", "mov", "m4v"]
+
+    var body: some View {
+        VStack(spacing: 0) {
+            header
+            if let errorMessage { errorBanner(errorMessage) }
+            ScrollViewReader { reader in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text("Visuals")
+                            .id("top")
+                            .font(.system(size: 21, weight: .semibold))
+                            .padding(.horizontal, 18)
+                        filterBar
+                        if filter == .all {
+                            ForEach(VisualBrowserCategory.shelves) { category in
+                                shelf(category)
+                                    .padding(.bottom, 5.5)
+                            }
+                        } else {
+                            grid(filter)
+                        }
+                    }
+                    .padding(.bottom, 24)
+                }
+                .onChange(of: filter) { reader.scrollTo("top", anchor: .top) }
+            }
+        }
+        .background(ApexTheme.Palette.panel.ignoresSafeArea())
+        .preferredColorScheme(.dark)
+        .disabled(loading)
+        .interactiveDismissDisabled(loading)
+        .overlay {
+            if loading { ProgressView("Loading visual").padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)) }
+        }
+        .fileImporter(
+            isPresented: $showVideoImporter,
+            allowedContentTypes: [.movie, .mpeg4Movie, .quickTimeMovie],
+            allowsMultipleSelection: false
+        ) { result in
+            switch result {
+            case .success(let urls):
+                if let url = urls.first { apply(.importVideo(url)) }
+            case .failure(let error):
+                errorMessage = "Import failed: \(error.localizedDescription)"
+            }
+        }
+        .task { await loadMedia() }
+    }
+
+    // MARK: - Header
+
+    private var header: some View {
+        HStack {
+            Button { dismiss() } label: {
+                Image(systemName: "xmark").frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Close visuals")
+            Spacer()
+            Text("Select Visual").font(.headline)
+            Spacer()
+            Button { showVideoImporter = true } label: {
+                Image(systemName: "plus").frame(width: 44, height: 44)
+            }
+            .accessibilityLabel("Import video from Files")
+        }
+        .font(.system(size: 21, weight: .medium))
+        .buttonStyle(.plain)
+        .padding(.horizontal, 10)
+        .padding(.top, 14)
+        .padding(.bottom, 8)
+        .overlay(alignment: .bottom) { Divider() }
+    }
+
+    private var filterBar: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            ForEach(VisualBrowserCategory.rows, id: \.self) { row in
+                HStack(spacing: 4) {
+                    ForEach(row) { category in
+                        let isOn = filter == category
+                        Button {
+                            filter = category
+                        } label: {
+                            Text(category.title)
+                                .font(.system(size: 13, weight: .medium))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.82)
+                                .padding(.horizontal, 10)
+                                .frame(minWidth: category == .contours ? 104 : 44, minHeight: 29)
+                                .background(isOn ? ApexTheme.Palette.action : Color.clear, in: Capsule())
+                                .frame(minHeight: 39)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Show \(category.title)")
+                        .accessibilityAddTraits(isOn ? .isSelected : [])
+                    }
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.top, 4)
+    }
+
+    private func errorBanner(_ message: String) -> some View {
+        HStack(spacing: ApexTheme.Space.s) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(ApexTheme.Palette.destructive)
+                .accessibilityHidden(true)
+            Text(message)
+                .font(.footnote)
+                .foregroundStyle(ApexTheme.Palette.textPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button { errorMessage = nil } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+                    .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
+            }
+            .accessibilityLabel("Dismiss error")
+        }
+        .padding(.leading, ApexTheme.Space.m)
+        .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s))
+        .padding(.horizontal, ApexTheme.Space.l)
+        .padding(.bottom, ApexTheme.Space.s)
+    }
+
+    private func shelf(_ category: VisualBrowserCategory) -> some View {
+        let entries = items(in: category)
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(category.title)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(ApexTheme.Palette.textPrimary)
+                Spacer()
+                Button {
+                    filter = category
+                } label: {
+                    Text("See all")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ApexTheme.Palette.action)
+                        .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
+                }
+                .accessibilityLabel("See all \(category.title)")
+            }
+            .accessibilityElement(children: .contain)
+            .padding(.horizontal, ApexTheme.Space.l)
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(alignment: .top, spacing: ApexTheme.Space.m) {
+                    ForEach(entries) { item in
+                        tile(item, shelf: category).frame(width: 108)
+                    }
+                    if category == .video {
+                        importTile.frame(width: 108)
+                    }
+                }
+                .padding(.horizontal, ApexTheme.Space.l)
+            }
+        }
+    }
+
+    private func grid(_ category: VisualBrowserCategory) -> some View {
+        let entries = items(in: category)
+        return VStack(alignment: .leading, spacing: ApexTheme.Space.m) {
+            if category == .video && localVideos.isEmpty {
+                Text("Videos you import from Files appear here.")
+                    .font(.footnote)
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+            }
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 150), spacing: ApexTheme.Space.m)],
+                alignment: .leading,
+                spacing: ApexTheme.Space.l
+            ) {
+                ForEach(entries) { item in
+                    tile(item)
+                }
+                if category == .video {
+                    importTile
+                }
+            }
+        }
+        .padding(.horizontal, ApexTheme.Space.l)
+    }
+
+    private func tile(_ item: VisualBrowserItem, shelf: VisualBrowserCategory? = nil) -> some View {
+        let isActive = isActive(item)
+        return Button { apply(item.action) } label: {
+            VStack(alignment: .leading, spacing: ApexTheme.Space.s) {
+                ThumbnailView(subject: thumbnailSubject(for: item), renderSize: CGSize(width: 176, height: shelf == .lines ? 132 : 176))
+                    .aspectRatio(shelf == .lines ? 4.0/3.0 : 0.8, contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: shelf == .lines ? 2 : 8))
+                    .overlay {
+                        if isActive && !adding {
+                            RoundedRectangle(cornerRadius: 8)
+                                .strokeBorder(ApexTheme.Palette.action, lineWidth: 2)
+                        }
+                    }
+                    .frame(minHeight: shelf == nil ? 0 : 134)
+                if shelf == nil {
+                    Text(item.title)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ApexTheme.Palette.textPrimary)
+                        .lineLimit(1)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(item.title), \(item.subtitle)")
+        .accessibilityHint(isActive ? "Currently on \(store.activeSlot?.name ?? "the active slot")" : "Applies to the active slot")
+        .accessibilityAddTraits(isActive ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private var importTile: some View {
+        Button { showVideoImporter = true } label: {
+            VStack(alignment: .leading, spacing: ApexTheme.Space.s) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: ApexTheme.Radius.m)
+                        .fill(ApexTheme.Palette.panel)
+                    RoundedRectangle(cornerRadius: ApexTheme.Radius.m)
+                        .strokeBorder(ApexTheme.Palette.action.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                    Image(systemName: "plus")
+                        .font(.system(size: 22, weight: .semibold))
+                        .foregroundStyle(ApexTheme.Palette.action)
+                }
+                .aspectRatio(16.0 / 9.0, contentMode: .fit)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Import video")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(ApexTheme.Palette.textPrimary)
+                    Text("From Files")
+                        .font(.caption)
+                        .foregroundStyle(ApexTheme.Palette.textSecondary)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Import video from Files")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    // MARK: - Catalog
+
+    private func items(in category: VisualBrowserCategory) -> [VisualBrowserItem] {
+        switch category {
+        case .all:
+            return VisualBrowserCategory.shelves.flatMap { items(in: $0) }
+        case .video:
+            var result = [VisualBrowserItem(id: "demo", title: "Demo loop", subtitle: "Generated video", action: .demoLoop)]
+            result += localVideos.map { url in
+                VisualBrowserItem(
+                    id: "video:\(url.lastPathComponent)",
+                    title: url.deletingPathExtension().lastPathComponent,
+                    subtitle: "Video · \(url.pathExtension.uppercased())",
+                    action: .localVideo(url)
+                )
+            }
+            return result
+        default:
+            return category.sources.map {
+                VisualBrowserItem(id: "shader:\($0.rawValue)", title: $0.displayName, subtitle: "Shader", action: .shader($0))
+            }
+        }
+    }
+
+    private func thumbnailSubject(for item: VisualBrowserItem) -> ThumbnailSubject? {
+        switch item.action {
+        case .shader(let shader): return .shader(shader)
+        case .demoLoop: return demoURL.map(ThumbnailSubject.video)
+        case .localVideo(let url), .importVideo(let url): return .video(url)
+        }
+    }
+
+    private func isActive(_ item: VisualBrowserItem) -> Bool {
+        guard let input = store.activeSlot?.input else { return false }
+        switch item.action {
+        case .shader(let shader):
+            return input.kind == .shader && input.name == shader.rawValue
+        case .demoLoop:
+            return input.kind == .video && input.name == MediaAssetStore.demoLoopName
+        case .localVideo(let url), .importVideo(let url):
+            return input.kind == .video
+                && input.name == url.deletingPathExtension().lastPathComponent
+                && (input.ext ?? "mp4").lowercased() == url.pathExtension.lowercased()
+        }
+    }
+
+    // MARK: - Actions
+
+    private func apply(_ action: VisualBrowserItem.Action) {
+        guard !loading else { return }
+        errorMessage = nil
+        let sceneID = store.activeSceneID
+        let slotID = store.activeSlot?.slotID
+        let media = store.mediaStore
+        loading = true
+        Task {
+            defer { loading = false }
+            do {
+                // Do not create an empty slot when the picker is cancelled or the copy fails.
+                let input: VisualInput
+                switch action {
+                case .shader(let shader):
+                    input = VisualInput(kind: .shader, name: shader.rawValue)
+                case .demoLoop:
+                    input = try await Task.detached { try media.ensureDemoLoopVideo() }.value
+                case .localVideo(let url), .importVideo(let url):
+                    input = try await Task.detached { try media.importVideo(from: url) }.value
+                }
+                guard store.activeSceneID == sceneID, store.activeSlot?.slotID == slotID else {
+                    errorMessage = "The destination changed. Select a visual again."
+                    return
+                }
+                store.beginUndoGroup()
+                defer { store.endUndoGroup() }
+                if adding || slotID == nil { store.addSlot() }
+                guard let slot = store.activeSlot,
+                      store.setSlotInput(input, sceneID: sceneID, slotID: slot.slotID) else {
+                    errorMessage = "The selected slot is no longer available."
+                    return
+                }
+                dismiss()
+            } catch {
+                errorMessage = "Import failed. \(error.localizedDescription)"
+            }
+        }
+    }
+
+    private func loadMedia() async {
+        let mediaStore = store.mediaStore
+        let videoExtensions = Self.videoExtensions
+        let result = await Task.detached(priority: .userInitiated) { () -> (URL?, [URL]) in
+            let demo = (try? mediaStore.ensureDemoLoopVideo()).flatMap {
+                mediaStore.resolveVideoURL(name: $0.name, ext: $0.ext ?? MediaAssetStore.demoLoopExt)
+            }
+            let directory = mediaStore.mediaDirectory
+            let keys: [URLResourceKey] = [.contentModificationDateKey, .isRegularFileKey]
+            let contents = (try? FileManager.default.contentsOfDirectory(
+                at: directory, includingPropertiesForKeys: keys, options: [.skipsHiddenFiles]
+            )) ?? []
+            let videos = contents
+                .filter { videoExtensions.contains($0.pathExtension.lowercased()) }
+                .filter { $0.deletingPathExtension().lastPathComponent != MediaAssetStore.demoLoopName }
+                .map { url -> (URL, Date) in
+                    let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+                    // Rebuild from the store directory so re-applying resolves to the existing copy.
+                    return (directory.appendingPathComponent(url.lastPathComponent), date ?? .distantPast)
+                }
+                .sorted { $0.1 > $1.1 }
+                .map(\.0)
+            return (demo, videos)
+        }.value
+        demoURL = result.0
+        localVideos = result.1
+    }
+}
+
+// MARK: - Model
+
+enum VisualBrowserCategory: String, CaseIterable, Identifiable {
+    case all = "All", lines = "Light Lines", pulse = "Pulse", orbs = "Orb visuals"
+    case contours = "Contours", video = "Videos", abstract = "Abstract", neon = "Neon"
+    case geometric = "Geometric", psychedelic = "Psychedelic", shaders = "Shaders"
+
+    var id: String { rawValue }
+    var title: String { rawValue }
+
+    static let rows: [[Self]] = [
+        [.all, .lines, .pulse, .orbs], [.contours, .video, .abstract, .neon], [.geometric, .psychedelic, .shaders]
+    ]
+    static let shelves: [Self] = [.lines, .pulse, .orbs, .contours, .video, .abstract, .neon, .geometric, .psychedelic]
+
+    var sources: [StarterShaderID] {
+        switch self {
+        case .all, .video: return []
+        case .lines: return [.starStrings, .thermalTide, .duskHills, .silverWeave]
+        case .pulse: return [.iceBow, .amberEcho, .ionField, .rosePetal]
+        case .orbs: return [.spectrumOrb, .indigoCore, .mercury, .opal]
+        case .contours: return [.trace, .laserGate, .ripple, .iris]
+        case .abstract: return [.aurora, .flowGradient, .chromaticSilk, .mirage]
+        case .neon: return [.laserGate, .starTunnel, .iceBow, .rosePetal]
+        case .geometric: return [.honeycomb, .spinGlass, .discoTexture, .calibrationGrid]
+        case .psychedelic: return [.mirage, .starTunnel, .chromaticSilk, .spinGlass]
+        case .shaders: return StarterShaderID.allCases
+        }
+    }
+}
+
+struct VisualBrowserItem: Identifiable, Hashable {
+    enum Action: Hashable {
+        case shader(StarterShaderID)
+        case demoLoop
+        case localVideo(URL)
+        case importVideo(URL)
+    }
+
+    let id: String
+    let title: String
+    let subtitle: String
+    let action: Action
+}

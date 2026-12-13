@@ -3,11 +3,24 @@ import ApexCore
 import ApexRender
 
 /// Interactive touch quad-corner editor overlaid on the live Metal preview canvas.
+///
+/// Two presentations:
+/// - `MappingCanvasView(store:)` sizes itself to the canvas aspect (as before) with an identity stage.
+/// - `MappingCanvasView(store:viewport:)` fills its container, fits the canvas inside it and applies the
+///   editor-local zoom/pan in `viewport`. Overlays are drawn in unscaled container space and every touch is
+///   mapped back through `StageMapping`, so corner drags stay exact under zoom while handles keep their
+///   on-screen size. The viewport never touches the document or the projector output.
 struct MappingCanvasView: View {
     @ObservedObject var store: ProjectStore
+    private let viewport: Binding<StageViewport>?
+    /// Corner index emphasised by the precision pad, if open.
+    private let highlightedCorner: Int?
 
     @State private var activeDragBaseline: [NormalizedPoint]?
     @State private var isCornerDragging: Bool = false
+    @State private var gripBaseline: GripBaseline?
+    @State private var panBaseline: CGSize?
+    @State private var magnifyBaseline: StageViewport?
 
     /// Named canvas space so drag locations are measured from the canvas origin, not from the
     /// handle view's own centre (a local-space drag jumps by half a handle on first touch).
@@ -15,67 +28,181 @@ struct MappingCanvasView: View {
 
     private let cornerLabels = ["TL", "TR", "BR", "BL"]
 
+    init(store: ProjectStore, viewport: Binding<StageViewport>? = nil, highlightedCorner: Int? = nil) {
+        self.store = store
+        self.viewport = viewport
+        self.highlightedCorner = highlightedCorner
+    }
+
+    private struct GripBaseline {
+        let warpID: String
+        let points: [NormalizedPoint]
+        let center: NormalizedPoint
+        let centerScreen: CGPoint
+        let startAngle: Double
+        let startDistance: Double
+        var didPushUndo: Bool
+    }
+
     var body: some View {
+        if viewport == nil {
+            canvas
+                .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .stroke(Color.white.opacity(0.14), lineWidth: 1)
+                )
+        } else {
+            canvas
+        }
+    }
+
+    private var currentViewport: StageViewport { viewport?.wrappedValue ?? .identity }
+
+    private func fittedRect(in size: CGSize) -> CGRect {
+        guard viewport != nil else { return CGRect(origin: .zero, size: size) }
+        let inset = min(size.width * 0.1, 54)
+        let availW = max(size.width - inset * 2, 1)
+        let availH = max(size.height - inset * 2, 1)
+        let aspect = CGFloat(max(store.effectiveCanvasAspectRatio, 0.01))
+        var w = availW
+        var h = w / aspect
+        if h > availH {
+            h = availH
+            w = h * aspect
+        }
+        return CGRect(x: (size.width - w) / 2, y: (size.height - h) / 2, width: w, height: h)
+    }
+
+    private var canvas: some View {
         GeometryReader { geo in
             let size = geo.size
-            ZStack {
-                // Live Metal homography renderer
+            let fitted = fittedRect(in: size)
+            let vp = currentViewport
+            let map = StageMapping(fitted: fitted, viewport: vp)
+            ZStack(alignment: .topLeading) {
+                // Live Metal homography renderer, scaled as a whole by the editor-local viewport.
                 ApexMetalView(
-                    document: store.document,
-                    selectedWarpID: store.editorMode == .mapping ? store.selectedWarpID : nil,
+                    document: store.presentationDocument,
+                    selectedWarpID: nil,
                     mode: .editor,
                     videoPool: store.videoPool,
-                    showsTestPattern: store.showsTestPattern
+                    showsTestPattern: store.showsTestPattern,
+                    renderClock: store.renderClock,
+                    syncVideoPool: false
                 )
+                .frame(width: fitted.width, height: fitted.height)
+                .overlay {
+                    if viewport != nil {
+                        if !store.showsTestPattern {
+                            Canvas { context, size in
+                                let pitch = max(size.width / 16, 4)
+                                var lines = Path()
+                                for x in stride(from: pitch, to: size.width, by: pitch) {
+                                    lines.move(to: CGPoint(x: x, y: 0))
+                                    lines.addLine(to: CGPoint(x: x, y: size.height))
+                                }
+                                for y in stride(from: pitch, to: size.height, by: pitch) {
+                                    lines.move(to: CGPoint(x: 0, y: y))
+                                    lines.addLine(to: CGPoint(x: size.width, y: y))
+                                }
+                                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white.opacity(0.07)))
+                                context.stroke(lines, with: .color(.white.opacity(0.09)), lineWidth: 0.6)
+                            }
+                        }
+                        Rectangle().stroke(Color.white.opacity(0.14), lineWidth: 1 / max(vp.zoom, 1))
+                    }
+                }
+                .scaleEffect(vp.zoom)
+                .position(x: fitted.midX + vp.offset.width, y: fitted.midY + vp.offset.height)
+                .allowsHitTesting(false)
 
                 // Interactive vector overlays (Mapping mode only)
-                if store.editorMode == .mapping {
-                    editorOverlay(in: size)
+                if store.editorMode == .mapping, map.isUsable {
+                    editorOverlay(map: map)
                 }
             }
+            .frame(width: size.width, height: size.height)
             .coordinateSpace(name: Self.canvasSpace)
             .contentShape(Rectangle())
             .onTapGesture { location in
-                guard store.editorMode == .mapping, size.width > 1, size.height > 1 else { return }
-                let norm = NormalizedPoint(
-                    x: Double(location.x / size.width),
-                    y: Double(location.y / size.height)
-                )
-                if let hit = hitTestWarp(at: norm) {
-                    store.selectWarp(hit)
-                }
+                guard store.editorMode == .mapping, map.isUsable else { return }
+                let norm = map.normalized(location)
+                store.selectWarp(hitTestWarp(at: norm))
             }
+            .gesture(panGesture(fitted: fitted), including: viewport != nil ? .all : .subviews)
+            .simultaneousGesture(magnifyGesture(fitted: fitted), including: viewport != nil ? .all : .subviews)
         }
-        .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .stroke(Color.white.opacity(0.14), lineWidth: 1)
-        )
     }
 
+    // MARK: - Stage zoom / pan (editor-local)
+
+    private func panGesture(fitted: CGRect) -> some Gesture {
+        DragGesture(minimumDistance: 6, coordinateSpace: .named(Self.canvasSpace))
+            .onChanged { value in
+                guard let viewport, magnifyBaseline == nil, viewport.wrappedValue.zoom > 1.001 else { return }
+                if panBaseline == nil { panBaseline = viewport.wrappedValue.offset }
+                guard let base = panBaseline else { return }
+                viewport.wrappedValue.offset = StageViewport.clampedOffset(
+                    CGSize(width: base.width + value.translation.width, height: base.height + value.translation.height),
+                    zoom: viewport.wrappedValue.zoom,
+                    fitted: fitted
+                )
+            }
+            .onEnded { _ in panBaseline = nil }
+    }
+
+    private func magnifyGesture(fitted: CGRect) -> some Gesture {
+        MagnifyGesture()
+            .onChanged { value in
+                guard let viewport else { return }
+                if magnifyBaseline == nil { magnifyBaseline = viewport.wrappedValue }
+                guard let base = magnifyBaseline else { return }
+                let range = StageViewport.zoomRange
+                let zoom = min(max(base.zoom * value.magnification, range.lowerBound), range.upperBound)
+                // Keep the stage point under the pinch start fixed while zooming.
+                let anchor = value.startLocation
+                let k = zoom / max(base.zoom, 0.001)
+                let ax = anchor.x - fitted.midX
+                let ay = anchor.y - fitted.midY
+                let offset = CGSize(
+                    width: ax - (ax - base.offset.width) * k,
+                    height: ay - (ay - base.offset.height) * k
+                )
+                viewport.wrappedValue = StageViewport(
+                    zoom: zoom,
+                    offset: StageViewport.clampedOffset(offset, zoom: zoom, fitted: fitted)
+                )
+            }
+            .onEnded { _ in magnifyBaseline = nil }
+    }
+
+    // MARK: - Overlay
+
     @ViewBuilder
-    private func editorOverlay(in size: CGSize) -> some View {
-        ZStack {
+    private func editorOverlay(map: StageMapping) -> some View {
+        ZStack(alignment: .topLeading) {
             // Subtle canvas snap center guides when dragging
             if let snapTarget = store.activeSnapTarget {
-                snapGuideOverlay(for: snapTarget, in: size)
+                snapGuideOverlay(for: snapTarget, map: map)
             }
 
             // Quad outlines and draggable bodies
             ForEach(Array(store.document.mapping.warpViews.enumerated()), id: \.element.warpID) { index, warp in
                 let isSelected = warp.warpID == store.selectedWarpID
-                quadOutline(warp: warp, index: index, isSelected: isSelected, in: size)
+                quadOutline(warp: warp, index: index, isSelected: isSelected, map: map)
             }
 
-            // Draggable corner handles for the selected quad (44pt touch target)
+            // Selection: rotation/scale grips plus draggable corner rings (44pt touch target)
             if let selected = store.selectedWarp, selected.isVisible, selected.points.count == 4 {
+                transformGrips(for: selected, map: map)
                 ForEach(0..<4, id: \.self) { cornerIndex in
                     cornerHandle(
                         warpID: selected.warpID,
                         cornerIndex: cornerIndex,
                         point: selected.points[cornerIndex],
-                        in: size
+                        map: map
                     )
                 }
             }
@@ -86,11 +213,11 @@ struct MappingCanvasView: View {
         warp: WarpView,
         index: Int,
         isSelected: Bool,
-        in size: CGSize
+        map: StageMapping
     ) -> some View {
-        let pts = warp.points.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) }
+        let pts = warp.points.map { map.screen($0) }
 
-        return ZStack {
+        return ZStack(alignment: .topLeading) {
             Path { path in
                 guard let first = pts.first else { return }
                 path.move(to: first)
@@ -100,28 +227,20 @@ struct MappingCanvasView: View {
                 path.closeSubpath()
             }
             .stroke(
-                isSelected
-                    ? Color.cyan
-                    : (warp.isVisible ? Color.white.opacity(0.45) : Color.gray.opacity(0.25)),
+                Color.white.opacity(isSelected ? 1 : 0.18),
                 style: StrokeStyle(
-                    lineWidth: isSelected ? 2.2 : 1.2,
+                    lineWidth: isSelected ? 1.6 : 0.75,
                     dash: warp.isVisible ? [] : [5, 5]
                 )
             )
+            .allowsHitTesting(false)
 
-            // Center label pill + whole-quad drag handle for selected quad
-            if let center = warp.centroid {
-                let centerPt = CGPoint(x: center.x * size.width, y: center.y * size.height)
-                Text("Q\(index + 1)")
-                    .font(.caption2.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(isSelected ? Color.black : Color.white.opacity(0.85))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(
-                        Capsule()
-                            .fill(isSelected ? Color.cyan : Color.black.opacity(0.6))
-                    )
-                    .position(centerPt)
+            // The drag target stays transparent so it never obscures the projected image.
+            if let center = warp.centroid, warp.isVisible {
+                Color.clear
+                    .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
+                    .contentShape(Rectangle())
+                    .position(map.screen(center))
                     .gesture(
                         DragGesture(minimumDistance: 4, coordinateSpace: .named(Self.canvasSpace))
                             .onChanged { value in
@@ -130,12 +249,11 @@ struct MappingCanvasView: View {
                                     store.pushUndoSnapshot()
                                     activeDragBaseline = warp.points
                                 }
-                                guard let baseline = activeDragBaseline,
-                                      size.width > 1, size.height > 1 else { return }
+                                guard let baseline = activeDragBaseline, map.isUsable else { return }
                                 store.translateWarp(
                                     warpID: warp.warpID,
-                                    deltaX: Double(value.translation.width / size.width),
-                                    deltaY: Double(value.translation.height / size.height),
+                                    deltaX: Double(value.translation.width / map.width),
+                                    deltaY: Double(value.translation.height / map.height),
                                     baselinePoints: baseline
                                 )
                             }
@@ -144,9 +262,8 @@ struct MappingCanvasView: View {
                                 store.endInteractiveDrag()
                             }
                     )
-                    // Hidden quads stay selectable from the inspector strip, but their centre pill
-                    // must not swallow drags aimed at whatever is underneath.
-                    .allowsHitTesting(warp.isVisible)
+                    .accessibilityElement()
+                    .accessibilityLabel("Move quad \(index + 1)")
             }
         }
     }
@@ -155,43 +272,30 @@ struct MappingCanvasView: View {
         warpID: String,
         cornerIndex: Int,
         point: NormalizedPoint,
-        in size: CGSize
+        map: StageMapping
     ) -> some View {
-        let pos = CGPoint(x: point.x * size.width, y: point.y * size.height)
+        let pos = map.screen(point)
+        let isHighlighted = highlightedCorner == cornerIndex
         return ZStack {
             Circle()
-                .fill(Color.cyan.opacity(0.22))
-                .frame(width: 44, height: 44)
-            Circle()
-                .fill(Color.white)
-                .frame(width: 16, height: 16)
-                .overlay(
-                    Circle()
-                        .stroke(Color.cyan, lineWidth: 2.5)
-                )
-                .shadow(color: .black.opacity(0.6), radius: 2)
-            Text(cornerLabels[cornerIndex])
-                .font(.system(size: 9, weight: .bold, design: .monospaced))
-                .foregroundStyle(.white)
-                .padding(.horizontal, 3)
-                .background(Color.black.opacity(0.75), in: RoundedRectangle(cornerRadius: 3))
-                .offset(y: -20)
+                .stroke(isHighlighted ? ApexTheme.Palette.activeTab : Color.white, lineWidth: 1.8)
+                .background(Circle().fill(.black.opacity(0.09)))
+                .frame(width: 34, height: 34)
+                .shadow(color: .black.opacity(0.7), radius: 2)
         }
+        .frame(width: 44, height: 44)
+        .contentShape(Circle())
         .position(pos)
         .accessibilityLabel("Quad corner \(cornerLabels[cornerIndex])")
         .gesture(
-            DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.canvasSpace))
+            DragGesture(minimumDistance: 2, coordinateSpace: .named(Self.canvasSpace))
                 .onChanged { value in
                     if !isCornerDragging {
                         isCornerDragging = true
                         store.pushUndoSnapshot()
                     }
-                    guard size.width > 1, size.height > 1 else { return }
-                    let raw = NormalizedPoint(
-                        x: Double(value.location.x / size.width),
-                        y: Double(value.location.y / size.height)
-                    )
-                    store.updateCorner(warpID: warpID, cornerIndex: cornerIndex, rawPoint: raw)
+                    guard map.isUsable else { return }
+                    store.updateCorner(warpID: warpID, cornerIndex: cornerIndex, rawPoint: map.normalized(value.location))
                 }
                 .onEnded { _ in
                     isCornerDragging = false
@@ -200,39 +304,184 @@ struct MappingCanvasView: View {
         )
     }
 
+    // MARK: - Rotation and scale grips
+
     @ViewBuilder
-    private func snapGuideOverlay(for target: SnapTarget, in size: CGSize) -> some View {
+    private func transformGrips(for warp: WarpView, map: StageMapping) -> some View {
+        let screen = warp.points.map { map.screen($0) }
+        let center = QuadTransformMath.centroid(warp.points)
+        let centerScreen = map.screen(center)
+        let extent = max(22, map.origin.x + map.width - 4)
+        let x = min(extent, max(screen[1].x, screen[2].x) + 30)
+        let rotatePos = CGPoint(x: x, y: max(22, screen[1].y - 38))
+        let scalePos = CGPoint(x: x, y: screen[2].y + 38)
+
+        ZStack(alignment: .topLeading) {
+            grip(systemImage: "arrow.clockwise", position: rotatePos)
+                .gesture(rotateGesture(warp: warp, center: center, centerScreen: centerScreen, map: map))
+                .accessibilityLabel("Rotate quad")
+                .accessibilityHint("Swipe up or down to rotate by 5 degrees")
+                .accessibilityAdjustableAction { direction in
+                    let step = Double.pi / 36
+                    accessibilityTransform(warp: warp, map: map) { pts, c in
+                        QuadTransformMath.clampedRotation(
+                            pts, about: c, radians: direction == .increment ? step : -step,
+                            aspect: map.aspect, in: store.document.mapping.canvasRect
+                        )
+                    }
+                }
+
+            grip(systemImage: "arrow.up.left.and.arrow.down.right", position: scalePos)
+                .gesture(scaleGesture(warp: warp, center: center, centerScreen: centerScreen, map: map))
+                .accessibilityLabel("Scale quad")
+                .accessibilityHint("Swipe up or down to scale by 5 percent")
+                .accessibilityAdjustableAction { direction in
+                    accessibilityTransform(warp: warp, map: map) { pts, c in
+                        QuadTransformMath.clampedScale(
+                            pts, about: c, factor: direction == .increment ? 1.05 : 1 / 1.05,
+                            aspect: map.aspect, in: store.document.mapping.canvasRect
+                        )
+                    }
+                }
+        }
+    }
+
+    private func grip(systemImage: String, position: CGPoint) -> some View {
+        ZStack {
+            Circle()
+                .fill(ApexTheme.Palette.action)
+                .frame(width: 33, height: 33)
+                .shadow(color: .black.opacity(0.6), radius: 2)
+            Image(systemName: systemImage)
+                .font(.system(size: 15, weight: .medium))
+                .foregroundStyle(.white)
+        }
+        .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
+        .contentShape(Circle())
+        .position(position)
+    }
+
+    private func beginGrip(warp: WarpView, center: NormalizedPoint, centerScreen: CGPoint, start: CGPoint) -> GripBaseline {
+        if let gripBaseline, gripBaseline.warpID == warp.warpID { return gripBaseline }
+        let dx = Double(start.x - centerScreen.x)
+        let dy = Double(start.y - centerScreen.y)
+        let baseline = GripBaseline(
+            warpID: warp.warpID,
+            points: warp.points,
+            center: center,
+            centerScreen: centerScreen,
+            startAngle: atan2(dy, dx),
+            startDistance: max((dx * dx + dy * dy).squareRoot(), 1),
+            didPushUndo: false
+        )
+        gripBaseline = baseline
+        return baseline
+    }
+
+    /// Applies transformed points as one undo entry per gesture (pushed lazily on the first real change).
+    private func applyGrip(_ next: [NormalizedPoint]?) {
+        guard var baseline = gripBaseline, let next,
+              store.selectedWarp?.points != next else { return }
+        if !baseline.didPushUndo {
+            store.pushUndoSnapshot()
+            baseline.didPushUndo = true
+            gripBaseline = baseline
+        }
+        QuadEdit.setPoints(next, warpID: baseline.warpID, store: store)
+    }
+
+    private func rotateGesture(warp: WarpView, center: NormalizedPoint, centerScreen: CGPoint, map: StageMapping) -> some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.canvasSpace))
+            .onChanged { value in
+                let base = beginGrip(warp: warp, center: center, centerScreen: centerScreen, start: value.startLocation)
+                let angle = atan2(
+                    Double(value.location.y - base.centerScreen.y),
+                    Double(value.location.x - base.centerScreen.x)
+                )
+                applyGrip(QuadTransformMath.clampedRotation(
+                    base.points, about: base.center, radians: angle - base.startAngle,
+                    aspect: map.aspect, in: store.document.mapping.canvasRect
+                ))
+            }
+            .onEnded { _ in
+                gripBaseline = nil
+                store.endInteractiveDrag()
+            }
+    }
+
+    private func scaleGesture(warp: WarpView, center: NormalizedPoint, centerScreen: CGPoint, map: StageMapping) -> some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.canvasSpace))
+            .onChanged { value in
+                let base = beginGrip(warp: warp, center: center, centerScreen: centerScreen, start: value.startLocation)
+                let dx = Double(value.location.x - base.centerScreen.x)
+                let dy = Double(value.location.y - base.centerScreen.y)
+                let factor = (dx * dx + dy * dy).squareRoot() / base.startDistance
+                applyGrip(QuadTransformMath.clampedScale(
+                    base.points, about: base.center, factor: factor,
+                    aspect: map.aspect, in: store.document.mapping.canvasRect
+                ))
+            }
+            .onEnded { _ in
+                gripBaseline = nil
+                store.endInteractiveDrag()
+            }
+    }
+
+    private func accessibilityTransform(
+        warp: WarpView,
+        map: StageMapping,
+        transform: ([NormalizedPoint], NormalizedPoint) -> [NormalizedPoint]?
+    ) {
+        guard let current = store.document.warpView(id: warp.warpID),
+              let next = transform(current.points, QuadTransformMath.centroid(current.points)),
+              next != current.points else { return }
+        store.pushUndoSnapshot()
+        QuadEdit.setPoints(next, warpID: warp.warpID, store: store)
+    }
+
+    // MARK: - Snap guides
+
+    @ViewBuilder
+    private func snapGuideOverlay(for target: SnapTarget, map: StageMapping) -> some View {
+        let snap = ApexTheme.Palette.snap
+        let top = map.origin.y
+        let bottom = map.origin.y + map.height
+        let left = map.origin.x
+        let right = map.origin.x + map.width
         switch target {
         case .corner(_, _, let pt):
-            let p = CGPoint(x: pt.x * size.width, y: pt.y * size.height)
             Circle()
-                .stroke(Color.yellow, lineWidth: 2)
+                .stroke(snap, lineWidth: 2)
                 .frame(width: 28, height: 28)
-                .position(p)
+                .position(map.screen(pt))
+                .allowsHitTesting(false)
         case .guideX(let gx):
             Path { path in
-                let x = gx * size.width
-                path.move(to: CGPoint(x: x, y: 0))
-                path.addLine(to: CGPoint(x: x, y: size.height))
+                let x = map.origin.x + CGFloat(gx) * map.width
+                path.move(to: CGPoint(x: x, y: top))
+                path.addLine(to: CGPoint(x: x, y: bottom))
             }
-            .stroke(Color.yellow.opacity(0.8), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+            .stroke(snap.opacity(0.8), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+            .allowsHitTesting(false)
         case .guideY(let gy):
             Path { path in
-                let y = gy * size.height
-                path.move(to: CGPoint(x: 0, y: y))
-                path.addLine(to: CGPoint(x: size.width, y: y))
+                let y = map.origin.y + CGFloat(gy) * map.height
+                path.move(to: CGPoint(x: left, y: y))
+                path.addLine(to: CGPoint(x: right, y: y))
             }
-            .stroke(Color.yellow.opacity(0.8), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+            .stroke(snap.opacity(0.8), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+            .allowsHitTesting(false)
         case .guideXY(let gx, let gy):
             Path { path in
-                let x = gx * size.width
-                let y = gy * size.height
-                path.move(to: CGPoint(x: x, y: 0))
-                path.addLine(to: CGPoint(x: x, y: size.height))
-                path.move(to: CGPoint(x: 0, y: y))
-                path.addLine(to: CGPoint(x: size.width, y: y))
+                let x = map.origin.x + CGFloat(gx) * map.width
+                let y = map.origin.y + CGFloat(gy) * map.height
+                path.move(to: CGPoint(x: x, y: top))
+                path.addLine(to: CGPoint(x: x, y: bottom))
+                path.move(to: CGPoint(x: left, y: y))
+                path.addLine(to: CGPoint(x: right, y: y))
             }
-            .stroke(Color.yellow.opacity(0.85), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+            .stroke(snap.opacity(0.85), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
+            .allowsHitTesting(false)
         }
     }
 
@@ -246,5 +495,15 @@ struct MappingCanvasView: View {
             }
         }
         return nil
+    }
+}
+
+/// Applies view-computed geometry through existing store calls only.
+@MainActor
+enum QuadEdit {
+    /// Writes `points` verbatim: `translateWarp` with a zero delta assigns the baseline, and because the
+    /// caller guarantees the points already sit inside `canvasRect` the clamp leaves them untouched.
+    static func setPoints(_ points: [NormalizedPoint], warpID: String, store: ProjectStore) {
+        store.translateWarp(warpID: warpID, deltaX: 0, deltaY: 0, baselinePoints: points)
     }
 }

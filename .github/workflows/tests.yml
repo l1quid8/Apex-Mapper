@@ -43,3 +43,14 @@ jobs:
           xcodegen generate
           git diff --exit-code -- ApexMapper/Info.plist
           xcodebuild build -project ApexMapper.xcodeproj -scheme ApexMapper -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+
+      - name: Run Studio integration tests on an available iPhone
+        run: |
+          cd ios
+          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          print(next(d["udid"] for runtime, rows in devices.items() if ".iOS-" in runtime
+                     for d in rows if d["name"].startswith("iPhone")))
+          ')
+          xcodebuild test -project ApexMapper.xcodeproj -scheme ApexMapper -destination "id=$DEVICE_ID" -derivedDataPath build -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO

@@ -3,358 +3,185 @@ import UniformTypeIdentifiers
 import ApexCore
 import ApexMedia
 
-/// Primary Apex Mapper workspace combining the live Metal mapping canvas with Mapping & Play controls.
+/// Studio shell. Owns the top bar, mode switching, banners, sheets and file import/export,
+/// and lays out a stage plus an inspector (stacked in portrait, 320 pt inspector on the right
+/// in landscape). Map and Play bodies are MapWorkspaceView / PlayWorkspaceView.
 struct RootEditorView: View {
     @ObservedObject var store: ProjectStore
 
-    @State private var showProjectImporter = false
-    @State private var showProjectExporter = false
-    @State private var showVideoImporter = false
+    @Environment(\.scenePhase) private var scenePhase
     @State private var showProjectorSettings = false
-    @State private var exportDocument = MappingFileDocument(document: PresetLoader.makeBuiltIn(.starterCube))
+    @State private var showGallery = false
+    @State private var showBrowser = false
+    @State private var timeline = false
+    @State private var addingVisual = false
+
+    private var isPlay: Bool { store.editorMode == .play }
 
     var body: some View {
         VStack(spacing: 0) {
-            topToolbar
-
-            if store.isExternalDisplayConnected {
-                liveOutputBanner
+            Group {
+                if timeline { timelineHeader } else if isPlay { playHeader } else { mapTopBar }
             }
+            .background(ApexTheme.Palette.raised.ignoresSafeArea(edges: .top))
 
-            if let message = store.statusMessage {
-                statusBanner(message: message)
+            banners
+
+            Group {
+                if timeline {
+                    ShowHost(store: store) { timeline = false }
+                } else if isPlay {
+                    PlayWorkspaceView(store: store) { adding in
+                        addingVisual = adding
+                        showBrowser = true
+                    }
+                } else {
+                    MapWorkspaceView(store: store)
+                }
             }
-
-            Spacer(minLength: 8)
-
-            MappingCanvasView(store: store)
-                .padding(.horizontal, 12)
-
-            Spacer(minLength: 8)
-
-            bottomInspector
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(Color(red: 0.06, green: 0.065, blue: 0.085).ignoresSafeArea())
+        .background(ApexTheme.Palette.base.ignoresSafeArea())
         .preferredColorScheme(.dark)
-        .fileImporter(
-            isPresented: $showProjectImporter,
-            allowedContentTypes: [.json],
-            allowsMultipleSelection: false
-        ) { result in
-            if case .success(let urls) = result, let url = urls.first {
-                store.importMappingDocument(from: url)
-            }
+        .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
+                  initial: true) { _, keepAwake in
+            UIApplication.shared.isIdleTimerDisabled = keepAwake
         }
-        .fileExporter(
-            isPresented: $showProjectExporter,
-            document: exportDocument,
-            contentType: .json,
-            defaultFilename: "\(store.document.name).mapping"
-        ) { result in
-            switch result {
-            case .success:
-                store.statusMessage = "Exported \(store.document.name).mapping.json"
-            case .failure(let error):
-                store.statusMessage = "Export failed: \(error.localizedDescription)"
-            }
-        }
-        .fileImporter(
-            isPresented: $showVideoImporter,
-            allowedContentTypes: [.movie, .mpeg4Movie, .quickTimeMovie],
-            allowsMultipleSelection: false
-        ) { result in
-            if case .success(let urls) = result, let url = urls.first {
-                store.importVideoForActiveSlot(from: url)
-            }
-        }
+        .animation(.easeInOut(duration: 0.2), value: store.editorMode)
         .sheet(isPresented: $showProjectorSettings) {
             ProjectorSettingsSheet(store: store)
         }
-    }
-
-    private var liveOutputBanner: some View {
-        let liveRed = Color(red: 1.0, green: 0.271, blue: 0.227)
-        let accentBeam = Color(red: 0.843, green: 1.0, blue: 0.243)
-        return HStack(spacing: 8) {
-            Circle()
-                .fill(liveRed)
-                .frame(width: 7, height: 7)
-
-            Button {
-                showProjectorSettings = true
-            } label: {
-                HStack(spacing: 6) {
-                    Text("ON AIR")
-                        .font(.caption2.weight(.bold))
-                        .foregroundStyle(liveRed)
-                    if let res = store.externalDisplayResolutionLabel {
-                        Text(res)
-                            .font(.caption2.weight(.semibold).monospacedDigit())
-                            .foregroundStyle(.white)
-                    }
-                    Text("· Edits live on projector")
-                        .font(.caption2)
-                        .foregroundStyle(Color.white.opacity(0.68))
-                        .lineLimit(1)
-                }
-            }
-            .buttonStyle(.plain)
-
-            Spacer(minLength: 4)
-
-            Button {
-                store.toggleTestPattern()
-            } label: {
-                Label("Grid", systemImage: "grid")
-                    .font(.caption2.weight(.semibold))
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(
-                        store.showsTestPattern ? accentBeam : Color.white.opacity(0.10),
-                        in: Capsule()
-                    )
-                    .foregroundStyle(store.showsTestPattern ? Color.black : Color.white)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Toggle projector test pattern")
+        .fullScreenCover(isPresented: $showGallery) {
+            GalleryView(store: store)
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .background(liveRed.opacity(0.14), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .stroke(liveRed.opacity(0.32), lineWidth: 1)
-        )
-        .padding(.horizontal, 14)
-        .padding(.bottom, 4)
-    }
-
-    private func statusBanner(message: String) -> some View {
-        HStack(spacing: 8) {
-            Text(message)
-                .font(.caption2.weight(.medium))
-                .foregroundStyle(.white)
-                .lineLimit(1)
-            Spacer(minLength: 4)
-            Button {
-                store.dismissStatusMessage()
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.caption2.weight(.bold))
-                    .foregroundStyle(.secondary)
-            }
+        .sheet(isPresented: $showBrowser) {
+            VisualBrowserView(store: store, adding: addingVisual)
+                .presentationDetents([.large])
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 6)
-        .background(Color.cyan.opacity(0.16), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-        .padding(.horizontal, 14)
-        .padding(.bottom, 4)
     }
 
-    private var topToolbar: some View {
-        HStack(spacing: 10) {
-            Menu {
-                Section("Built-In Presets") {
-                    ForEach(PresetLoader.BuiltInPreset.allCases) { preset in
-                        Button(preset.rawValue) {
-                            store.loadBuiltInPreset(preset)
-                        }
-                    }
-                }
-                Divider()
-                Button {
-                    showProjectImporter = true
-                } label: {
-                    Label("Import .mapping.json…", systemImage: "square.and.arrow.down")
-                }
-                Button {
-                    exportDocument = store.makeExportDocument()
-                    showProjectExporter = true
-                } label: {
-                    Label("Export .mapping.json…", systemImage: "square.and.arrow.up")
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "cube.transparent")
-                        .foregroundStyle(.cyan)
-                    Text(store.document.name)
-                        .font(.subheadline.weight(.semibold))
-                        .lineLimit(1)
-                        .fixedSize(horizontal: true, vertical: false)
-                    Image(systemName: "chevron.down")
-                        .font(.caption2)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(Color.white.opacity(0.08), in: Capsule())
-            }
-            .layoutPriority(1)
-            .accessibilityLabel("Choose preset or import project")
+    // MARK: - Headers
 
-            Spacer(minLength: 4)
-
-            // External display status pill -> opens Projector settings sheet
+    private var mapTopBar: some View {
+        HStack(spacing: ApexTheme.Space.s) {
+            projectButton
+            Spacer(minLength: ApexTheme.Space.xs)
+            OutputPill(store: store) { showProjectorSettings = true }
             Button {
-                showProjectorSettings = true
+                store.editorMode = .play
             } label: {
-                let liveRed = Color(red: 1.0, green: 0.271, blue: 0.227)
-                HStack(spacing: 5) {
-                    Circle()
-                        .fill(store.isExternalDisplayConnected ? liveRed : Color.white.opacity(0.32))
-                        .frame(width: 7, height: 7)
-                    if store.isExternalDisplayConnected {
-                        Text(store.externalDisplayResolutionLabel.map { "LIVE \($0)" } ?? "LIVE")
-                            .font(.caption2.weight(.bold).monospacedDigit())
-                            .foregroundStyle(liveRed)
-                            .lineLimit(1)
-                    } else {
-                        Text("No output")
-                            .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Color.white.opacity(0.65))
-                            .lineLimit(1)
-                    }
+                HStack(spacing: 9) {
+                    Text("Play")
+                    Image(systemName: "chevron.right")
                 }
-                .padding(.horizontal, 9)
-                .padding(.vertical, 6)
-                .background(
-                    store.isExternalDisplayConnected ? liveRed.opacity(0.16) : Color.white.opacity(0.06),
-                    in: Capsule()
-                )
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(.black)
+                .frame(width: 74, height: 36)
+                .background(.white, in: RoundedRectangle(cornerRadius: 10))
+                .frame(height: 44)
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(
-                store.isExternalDisplayConnected
-                    ? "External display connected, open projector settings"
-                    : "No external display, open projector settings"
-            )
-
-            Button {
-                store.undo()
-            } label: {
-                Image(systemName: "arrow.uturn.backward")
-                    .font(.subheadline.weight(.semibold))
-                    .frame(width: 32, height: 32)
-                    .background(Color.white.opacity(0.08), in: Circle())
-            }
-            .disabled(!store.canUndo)
-            .opacity(store.canUndo ? 1.0 : 0.35)
-            .accessibilityLabel("Undo")
-
-            Button {
-                store.addQuad()
-            } label: {
-                Label("Quad", systemImage: "plus")
-                    .font(.caption.weight(.semibold))
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 7)
-                    .background(Color.cyan, in: Capsule())
-                    .foregroundStyle(.black)
-            }
-            .accessibilityLabel("Add Quad")
+            .accessibilityLabel("Enter Play mode")
         }
         .padding(.horizontal, 14)
-        .padding(.top, 10)
-        .padding(.bottom, 8)
+        .padding(.vertical, 2)
     }
 
-    private var bottomInspector: some View {
-        VStack(spacing: 10) {
-            Picker("Mode", selection: $store.editorMode) {
-                ForEach(EditorMode.allCases) { mode in
-                    Text(mode.rawValue).tag(mode)
-                }
+    private var playHeader: some View {
+        HStack(spacing: 2) {
+            Button {
+                store.lastOperationError = nil
+                if store.editingReturnTicks != nil { store.returnToTimeline() }
+                else { store.enterTimelinePreview() }
+                timeline = true
+            } label: {
+                Image(systemName: store.editingReturnTicks == nil ? "film" : "arrow.uturn.left.circle.fill")
+                    .frame(width: 44, height: 44)
             }
-            .pickerStyle(.segmented)
-            .padding(.horizontal, 14)
-
-            if store.editorMode == .mapping {
-                mappingControls
-            } else {
-                PlayInspectorView(store: store, onImportVideo: {
-                    showVideoImporter = true
-                })
+            .accessibilityLabel(store.editingReturnTicks == nil ? "Timeline" : "Back to Timeline")
+            projectButton
+                .frame(maxWidth: 110)
+            ShowSceneChipButton(store: store)
+                .frame(maxWidth: 100)
+                .layoutPriority(2)
+            Spacer(minLength: 0)
+            OutputPill(store: store) { showProjectorSettings = true }
+            Button { store.editorMode = .mapping } label: {
+                Image(systemName: "cube.fill")
+                    .frame(width: 38, height: 38)
+                    .background(ApexTheme.Palette.action, in: Circle())
+                    .frame(width: 44, height: 44)
             }
+            .accessibilityLabel("Return to Map")
         }
-        .padding(.top, 10)
-        .padding(.bottom, 14)
-        .background(Color(red: 0.09, green: 0.10, blue: 0.13))
-        .overlay(alignment: .top) {
-            Divider().overlay(Color.white.opacity(0.12))
-        }
+        .buttonStyle(.plain)
+        .padding(.leading, 6)
+        .padding(.trailing, 12)
+        .padding(.vertical, 2)
     }
 
-    private var mappingControls: some View {
-        VStack(spacing: 10) {
-            // Quad selector strip
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(Array(store.document.mapping.warpViews.enumerated()), id: \.element.warpID) { idx, warp in
-                        let isSelected = warp.warpID == store.selectedWarpID
-                        Button {
-                            store.selectWarp(warp.warpID)
-                        } label: {
-                            HStack(spacing: 5) {
-                                Circle()
-                                    .fill(warp.isVisible ? (isSelected ? Color.black : Color.cyan) : Color.gray)
-                                    .frame(width: 6, height: 6)
-                                Text("Quad \(idx + 1)")
-                                    .font(.caption.weight(.semibold))
-                            }
-                            .padding(.horizontal, 10)
-                            .padding(.vertical, 6)
-                            .background(
-                                isSelected ? Color.cyan : Color.white.opacity(0.08),
-                                in: Capsule()
-                            )
-                            .foregroundStyle(isSelected ? Color.black : Color.white)
-                        }
-                    }
-                }
-                .padding(.horizontal, 14)
+    private var timelineHeader: some View {
+        HStack(spacing: 6) {
+            Button {
+                store.exitTimelinePreview()
+                timeline = false
+            } label: {
+                Label("Play", systemImage: "chevron.left").frame(height: 44)
             }
-
-            // Action row: Snap toggle, Visibility, Duplicate, Delete
-            HStack(spacing: 10) {
-                Toggle(isOn: $store.isSnappingEnabled) {
-                    Label("Snap", systemImage: "viewfinder")
-                        .font(.caption.weight(.semibold))
-                }
-                .toggleStyle(.button)
-                .tint(.cyan)
-
-                Button {
-                    store.toggleVisibilityForSelectedQuad()
-                } label: {
-                    let visible = store.selectedWarp?.isVisible ?? true
-                    Label(visible ? "Hide" : "Show", systemImage: visible ? "eye.slash" : "eye")
-                        .font(.caption.weight(.semibold))
-                }
-                .buttonStyle(.bordered)
-                .tint(.white)
-
-                Button {
-                    store.duplicateSelectedQuad()
-                } label: {
-                    Label("Duplicate", systemImage: "plus.square.on.square")
-                        .font(.caption.weight(.semibold))
-                }
-                .buttonStyle(.bordered)
-                .tint(.white)
-
-                Spacer()
-
-                Button(role: .destructive) {
-                    store.deleteSelectedQuad()
-                } label: {
-                    Image(systemName: "trash")
-                        .font(.caption.weight(.semibold))
-                }
-                .buttonStyle(.bordered)
-                .disabled(store.document.mapping.warpViews.count <= 1)
-                .accessibilityLabel("Delete Selected Quad")
-            }
-            .padding(.horizontal, 14)
+            .accessibilityLabel("Return to visuals")
+            Spacer()
+            Text("Timeline").font(.headline)
+            Spacer()
+            OutputPill(store: store) { showProjectorSettings = true }
         }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
+    }
+
+    /// Project name button. Opens the gallery (presets, import and export .mapping.json).
+    private var projectButton: some View {
+        Button {
+            showGallery = true
+        } label: {
+            HStack(spacing: 6) {
+                if !isPlay {
+                    Image(systemName: "square.grid.2x2")
+                        .font(.system(size: 18, weight: .regular))
+                        .foregroundStyle(.white)
+                        .padding(.trailing, 6)
+                }
+                Text(store.document.name)
+                    .font(.system(size: 15, weight: .semibold))
+                    .minimumScaleFactor(0.78)
+                    .foregroundStyle(ApexTheme.Palette.textPrimary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Image(systemName: "chevron.down")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+            }
+            .padding(.horizontal, 3)
+            .frame(minHeight: ApexTheme.minTarget)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(ApexPressStyle())
+        .layoutPriority(1)
+        .accessibilityLabel("Open project gallery")
+        .accessibilityHint("Presets, import and export")
+    }
+
+    // MARK: - Banners
+
+    @ViewBuilder
+    private var banners: some View {
+        VStack(spacing: ApexTheme.Space.xs) {
+            if store.isExternalDisplayConnected {
+                OnAirBanner(store: store) { showProjectorSettings = true }
+            }
+            if let message = store.statusMessage {
+                StatusBanner(message: message) { store.dismissStatusMessage() }
+            }
+        }
+        .padding(.horizontal, ApexTheme.Space.l)
+        .padding(.bottom, (store.isExternalDisplayConnected || store.statusMessage != nil) ? ApexTheme.Space.s : 0)
     }
 }
