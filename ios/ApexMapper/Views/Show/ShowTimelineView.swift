@@ -199,29 +199,7 @@ struct ShowTimelineView: View {
         let minor = major <= 1 ? major / 2 : (major == 2 ? 1 : major / 5)
         return LazyHStack(spacing: 0) {
             ForEach(0..<pages, id: \.self) { page in
-                let origin = CGFloat(page) * pageWidth
-                Canvas { context, size in
-                    let first = max(0, Int(floor((origin - leadingInset - 80) / (minor * pps))))
-                    let last = max(first, Int(ceil((origin + pageWidth) / (minor * pps))))
-                    for step in first...last {
-                        let seconds = Double(step) * minor
-                        let x = leadingInset + seconds * pps - origin
-                        let isMajor = abs((seconds / major).rounded() - seconds / major) < 0.0001
-                        let height: CGFloat = isMajor ? 10 : 5
-                        var line = Path()
-                        line.move(to: CGPoint(x: x, y: size.height - height))
-                        line.addLine(to: CGPoint(x: x, y: size.height))
-                        context.stroke(line, with: .color(.white.opacity(isMajor ? 0.65 : 0.32)), lineWidth: 1)
-                        if isMajor {
-                            let label = Text(ShowTimelineMath.rulerLabel(seconds: seconds))
-                                .font(.system(size: 10, weight: .medium, design: .monospaced))
-                                .foregroundColor(ApexTheme.Palette.textSecondary)
-                            context.draw(label, at: CGPoint(x: x + 3, y: 2), anchor: .topLeading)
-                        }
-                    }
-                }
-                .frame(width: min(pageWidth, width - origin))
-                .id(page)
+                rulerPage(page: page, totalWidth: width, pageWidth: pageWidth, major: major, minor: minor)
             }
         }
         .frame(width: width, height: rulerHeight + ApexTheme.Space.m)
@@ -247,6 +225,45 @@ struct ShowTimelineView: View {
             @unknown default: break
             }
         }
+    }
+
+    private func rulerPage(
+        page: Int,
+        totalWidth: CGFloat,
+        pageWidth: CGFloat,
+        major: Double,
+        minor: Double
+    ) -> some View {
+        let origin = CGFloat(page) * pageWidth
+        let pageSpan = max(1, min(pageWidth, totalWidth - origin))
+        let tickSpacing = max(minor * Double(pps), 1e-4)
+        let first = max(0, Int(floor((Double(origin - leadingInset) - 80.0) / tickSpacing)))
+        let last = max(first, Int(ceil(Double(origin + pageWidth) / tickSpacing)))
+        let currentPps = Double(pps)
+        let inset = Double(leadingInset)
+        let originDouble = Double(origin)
+
+        return Canvas { context, size in
+            for step in first...last {
+                let seconds = Double(step) * minor
+                let x = CGFloat(inset + seconds * currentPps - originDouble)
+                let ratio = seconds / major
+                let isMajor = abs(ratio.rounded() - ratio) < 0.0001
+                let tickHeight: CGFloat = isMajor ? 10 : 5
+                var line = Path()
+                line.move(to: CGPoint(x: x, y: size.height - tickHeight))
+                line.addLine(to: CGPoint(x: x, y: size.height))
+                context.stroke(line, with: .color(.white.opacity(isMajor ? 0.65 : 0.32)), lineWidth: 1)
+                if isMajor {
+                    let label = Text(ShowTimelineMath.rulerLabel(seconds: seconds))
+                        .font(.system(size: 10, weight: .medium, design: .monospaced))
+                        .foregroundColor(ApexTheme.Palette.textSecondary)
+                    context.draw(label, at: CGPoint(x: x + 3, y: 2), anchor: .topLeading)
+                }
+            }
+        }
+        .frame(width: pageSpan)
+        .id(page)
     }
 
     private var playhead: some View {

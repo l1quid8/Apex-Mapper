@@ -127,9 +127,32 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(store.scenes.first { $0.id == second }?.slots.first?.input.name, "iris")
         XCTAssertTrue(store.isTimelinePreviewActive)
         XCTAssertFalse(store.isPlaying)
+        XCTAssertTrue(store.canUndoTimeline)
         XCTAssertEqual(store.playheadTicks, 90)
         XCTAssertEqual(store.activeTimelinePosition?.scene.id, first)
         XCTAssertEqual(store.renderedDocument.play.slots.first?.input.name, "aurora")
+        store.undo()
+        XCTAssertEqual(store.scenes.count, 2)
+    }
+
+    func testForegroundResumeRestoresLiveVideoWithoutStartingPausedTimeline() async throws {
+        let store = freshStore()
+        store.loadDemoVideoForActiveSlot()
+        XCTAssertEqual(store.activeSlot?.input.kind, .video)
+        store.handlePlaybackInterruption()
+        store.handleForegroundResume()
+        if let pool = store.videoPool {
+            XCTAssertTrue(pool.isPlaying)
+        }
+        _ = store.appendClip(sceneID: store.activeSceneID)
+        store.enterTimelinePreview()
+        store.pause()
+        store.handlePlaybackInterruption()
+        store.handleForegroundResume()
+        XCTAssertFalse(store.isPlaying)
+        if let pool = store.videoPool {
+            XCTAssertFalse(pool.isPlaying)
+        }
     }
 
     func testTimelineHistoryStopsAtProjectChange() async throws {

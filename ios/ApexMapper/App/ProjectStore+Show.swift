@@ -107,7 +107,7 @@ extension ProjectStore {
             captured = fallbackScene
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -156,7 +156,7 @@ extension ProjectStore {
             return true
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -179,7 +179,7 @@ extension ProjectStore {
             return nil
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -198,7 +198,7 @@ extension ProjectStore {
             return
         }
 
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
@@ -235,7 +235,7 @@ extension ProjectStore {
         if isPlaying {
             pause()
         }
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: isTimelinePreviewActive)
         document = working
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)

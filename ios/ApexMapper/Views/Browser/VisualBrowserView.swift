@@ -95,7 +95,7 @@ struct VisualBrowserView: View {
     private var filterBar: some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(VisualBrowserCategory.rows, id: \.self) { row in
-                HStack(spacing: 4) {
+                HStack(spacing: 6) {
                     ForEach(row) { category in
                         let isOn = filter == category
                         Button {
@@ -105,10 +105,10 @@ struct VisualBrowserView: View {
                                 .font(.system(size: 13, weight: .medium))
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.82)
-                                .padding(.horizontal, 10)
-                                .frame(minWidth: category == .contours ? 104 : 44, minHeight: 29)
+                                .padding(.horizontal, isOn ? 12 : 8)
+                                .frame(minWidth: 44, minHeight: 29)
                                 .background(isOn ? ApexTheme.Palette.action : Color.clear, in: Capsule())
-                                .frame(minHeight: 39)
+                                .frame(minHeight: 38)
                                 .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -120,6 +120,7 @@ struct VisualBrowserView: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 4)
+        .padding(.bottom, 4)
     }
 
     private func errorBanner(_ message: String) -> some View {
@@ -211,10 +212,18 @@ struct VisualBrowserView: View {
                 ThumbnailView(subject: thumbnailSubject(for: item), renderSize: CGSize(width: 176, height: shelf == .lines ? 132 : 176))
                     .aspectRatio(shelf == .lines ? 4.0/3.0 : 0.8, contentMode: .fit)
                     .clipShape(RoundedRectangle(cornerRadius: shelf == .lines ? 2 : 8))
-                    .overlay {
+                    .overlay(alignment: .topTrailing) {
                         if isActive && !adding {
-                            RoundedRectangle(cornerRadius: 8)
-                                .strokeBorder(ApexTheme.Palette.action, lineWidth: 2)
+                            if shelf == nil {
+                                RoundedRectangle(cornerRadius: 8)
+                                    .strokeBorder(ApexTheme.Palette.action, lineWidth: 2)
+                            } else {
+                                Circle()
+                                    .fill(ApexTheme.Palette.action)
+                                    .overlay(Circle().stroke(Color.black.opacity(0.6), lineWidth: 1))
+                                    .frame(width: 8, height: 8)
+                                    .padding(6)
+                            }
                         }
                     }
                     .frame(minHeight: shelf == nil ? 0 : 134)

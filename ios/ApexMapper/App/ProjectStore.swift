@@ -735,6 +735,27 @@ final class ProjectStore: ObservableObject {
             }
         }
         lifecycleObservers.append(backgroundObserver)
+
+        let foregroundObserver = center.addObserver(
+            forName: UIApplication.willEnterForegroundNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor [weak self] in
+                self?.handleForegroundResume()
+            }
+        }
+        lifecycleObservers.append(foregroundObserver)
         #endif
+    }
+
+    /// Resumes live-mode video slots when returning to the foreground without restarting a paused timeline.
+    func handleForegroundResume() {
+        if !isTimelinePreviewActive {
+            let videoSlots = presentationDocument.play.slots.filter { $0.input.kind == .video }
+            if !videoSlots.isEmpty {
+                videoPool?.sync(slots: videoSlots, autoplay: true)
+            }
+        }
     }
 }

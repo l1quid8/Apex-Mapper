@@ -158,30 +158,34 @@ static float3 studioPattern(float2 uv, float t, uint id) {
     float r = length(p);
     float a = atan2(p.y, p.x + 1e-6);
     if (id == 3) {
-        float3 light = float3(0.018);
-        for (int i = 0; i < 5; i++) {
+        float3 light = float3(0.118, 0.114, 0.141);
+        for (int i = 0; i < 4; i++) {
             float n = float(i);
-            float y = p.y - 0.29 * (n - 2.0) - 0.11 * sin(5.2*p.x + t + 0.7*n);
-            float x = fract(uv.x*5.0 + n*0.33 - t*0.2) - 0.5;
-            float3 hue = mix(float3(0.36,0.65,1), float3(1,0.64,0.18), n*0.25);
-            light += hue * (0.55*beam(y) + 2.0*exp(-length(float2(x,y))*34.0));
+            float y = p.y - 0.34 * (n - 1.5) - 0.12 * sin(4.2*p.x + t + 0.8*n);
+            float x = fract(uv.x*4.0 + n*0.37 - t*0.18) - 0.5;
+            float3 hue = mix(float3(0.55,0.72,1.0), float3(1.0,0.88,0.45), n/3.0);
+            light += hue * (0.35*beam(y) + 1.5*exp(-length(float2(x,y))*38.0));
         }
         return light;
     }
     if (id == 4) {
-        float h = p.y + 0.12*sin(4.0*p.x+t) + 0.04*sin(18.0*p.x+7.0*p.y-t*2.0);
-        float3 hue = mix(float3(0.08,0.32,0.68), float3(1,0.1,0.45), smoothstep(-1.0,0.15,h));
-        hue = mix(hue, float3(1,0.77,0.13), smoothstep(0.12,0.9,h));
-        return hue * (0.66 + 0.34*sin(132.0*h+5.0*cos(8.0*p.x+t)));
+        float h = p.y + 0.10*sin(3.8*p.x+t) + 0.04*sin(16.0*p.x+6.0*p.y-t*2.0);
+        float3 hue = mix(float3(0.12,0.28,0.58), float3(0.96,0.18,0.48), smoothstep(-0.92,0.12,h));
+        hue = mix(hue, float3(0.98,0.74,0.14), smoothstep(0.15,0.90,h));
+        return hue * (0.70 + 0.30*sin(110.0*h+4.5*cos(8.0*p.x+t)));
     }
     if (id == 5) {
-        float3 col = float3(0.1,0.1,0.19);
-        for (int i = 0; i < 6; i++) {
-            float n = float(i);
-            float y = -0.65 + n*0.28 + 0.13*sin(p.x*(3.0+n*0.4)+t*0.34+n);
-            float3 hue = mix(float3(0.95,0.43,0.66), float3(0.07,0.04,0.15), n/5.0);
-            if (p.y > y) col = hue;
-        }
+        float3 col = float3(0.14, 0.13, 0.21);
+        float w1 = -0.45 + 0.11 * sin(p.x * 2.6 + t * 0.35);
+        float w2 = -0.18 + 0.14 * sin(p.x * 3.1 - t * 0.4 + 0.8);
+        float w3 =  0.08 + 0.14 * sin(p.x * 3.1 - t * 0.4 + 0.8);
+        float w4 =  0.42 + 0.10 * sin(p.x * 2.4 + t * 0.3 + 2.1);
+        float w5 =  0.66 + 0.09 * sin(p.x * 2.8 - t * 0.25 + 1.3);
+        if (p.y > w1) col = float3(0.19, 0.17, 0.27);
+        if (p.y > w2) col = float3(0.76, 0.37, 0.60);
+        if (p.y > w3) col = float3(0.18, 0.15, 0.20);
+        if (p.y > w4) col = float3(0.24, 0.18, 0.15);
+        if (p.y > w5) col = float3(0.32, 0.24, 0.14);
         return col;
     }
     if (id == 6) {
@@ -191,27 +195,56 @@ static float3 studioPattern(float2 uv, float t, uint id) {
     }
     if (id >= 7 && id <= 14) {
         if (id == 7) {
-            float dist = r - 0.84 - 0.035*sin(7*a+t*2);
-            float trail = fract(a/6.2831853+t*0.18);
-            return float3(0.18,0.97,1.0) * beam(dist) * smoothstep(0.1,1.0,trail);
+            float arcY = -0.22 - 0.38 * cos(p.x * 1.65) + 0.07 * sin(p.x * 6.0 + t * 1.6);
+            float dist = p.y - arcY;
+            float env = smoothstep(0.92, 0.68, abs(p.x));
+            return float3(0.24, 0.94, 0.98) * beam(dist) * env * 1.15;
         }
-        float z = sqrt(max(0.0, 0.9-r*r));
-        float clip = 1.0-smoothstep(0.94,0.95,r);
-        float w = p.x*cos(t*0.4)+p.y*sin(t*0.4);
-        float k = z+0.32*sin(w*5.0+t+sin(p.y*4.0)) + 0.14*cos(7.0*p.y-t);
-        float3 topLight = float3(pow(max(0.0,dot(float3(p,z),float3(-0.4,-0.65,0.7))),20.0));
-        if (id == 11) return clip * (spectral(k*0.7+t*0.1) + topLight);
+        float2 op = p / 0.88;
+        float orad = length(op);
+        float z = sqrt(max(0.0, 1.0 - orad * orad));
+        float clip = 1.0 - smoothstep(0.95, 0.99, orad);
+        float w = op.x*cos(t*0.4)+op.y*sin(t*0.4);
+        float k = z+0.32*sin(w*5.0+t+sin(op.y*4.0)) + 0.14*cos(7.0*op.y-t);
+        float3 topLight = float3(pow(max(0.0,dot(float3(op,z),float3(-0.4,-0.65,0.7))),20.0));
+        if (id == 11) {
+            float angle = 0.34 + 0.14 * sin(t * 0.7);
+            float cA = cos(angle), sA = sin(angle);
+            float2 q = float2(op.x * cA + op.y * sA, -op.x * sA + op.y * cA);
+            float wobble = 0.06 * sin(t * 1.2 + q.y * 2.4);
+            float d1 = length((q - float2(-0.34 + wobble, -0.02)) * float2(2.3, 1.25));
+            float d2 = length((q - float2( 0.26 - wobble,  0.08)) * float2(2.1, 1.15));
+            float coreMask = smoothstep(0.24, 0.96, min(d1, d2));
+            float rim = smoothstep(0.58, 0.96, orad);
+            float gMix = clamp(max(coreMask, rim), 0.0, 1.0);
+            float3 blueCore = float3(0.14, 0.10, 0.92);
+            float3 cyanMid = float3(0.02, 0.80, 0.86);
+            float3 limeOuter = float3(0.22, 0.88, 0.24);
+            float3 col = mix(blueCore, cyanMid, smoothstep(0.16, 0.56, gMix));
+            col = mix(col, limeOuter, smoothstep(0.56, 0.90, gMix));
+            return clip * col * (0.72 + 0.28 * z);
+        }
         if (id == 13) {
-            float m = pow(abs(sin(6*k + t)),8.0);
-            return clip * (mix(float3(0.07,0.09,0.13),float3(1,0.94,0.76),m) + topLight + 0.22*r*r);
+            float diag = op.x * 0.78 + op.y * 0.62;
+            float bands = pow(0.5 + 0.5 * cos(8.6 * diag + 1.4 * z - t * 0.6), 2.4);
+            float grain = 0.92 + 0.08 * sin(46.0 * op.x) * cos(46.0 * op.y);
+            float centerGlow = exp(-dot(op, op) * 1.15);
+            float3 darkMetal = float3(0.14, 0.15, 0.17);
+            float3 warmSilver = float3(0.68, 0.64, 0.56);
+            float3 steel = mix(darkMetal, warmSilver, bands * (0.45 + 0.55 * centerGlow)) * grain;
+            return clip * (steel * (0.36 + 0.64 * z) + topLight * 0.22);
         }
-        if (id == 14) return clip * (0.22 + 0.78*spectral(1.7*k+t*0.2) + topLight);
-        float n = id == 9 ? 19.0 : 9.0;
-        if (id == 10) k = r+0.16*cos(6.0*a+t)*r;
+        if (id == 14) {
+            float sheen = 0.5 + 0.5 * sin(6.5 * (op.x * 0.76 + op.y * 0.52) + 1.4 * z + t * 0.5);
+            float3 pearl = mix(float3(0.32, 0.42, 0.76), float3(0.62, 0.95, 0.82), sheen);
+            return clip * (pearl * (0.58 + 0.42 * z) + topLight * 0.35);
+        }
+        float n = id == 9 ? 16.0 : 10.0;
+        if (id == 10) k = orad+0.16*cos(6.0*a+t)*orad;
         float d = abs(fract(k*n - 0.36*t) - 0.5);
-        float3 hue = id == 8 ? float3(1,0.54,0.09) : id == 9 ? float3(0.33,0.68,1)
-                   : id == 10 ? float3(1,0.12,0.53) : spectral(k*0.25+0.15);
-        return clip * hue * (exp(-d*8.0)*1.4 + beam(r-0.94));
+        float3 hue = id == 8 ? float3(0.88,0.48,0.10) : id == 9 ? float3(0.30,0.60,0.90)
+                   : id == 10 ? float3(0.92,0.14,0.48) : spectral(k*0.25+0.15) * 0.82;
+        return clip * hue * (exp(-d*14.5)*1.05 + 0.55*beam(orad-0.96));
     }
     float box = max(abs(p.x),abs(p.y));
     if (id == 15) return spectral(uv.x*0.3+t*0.1) * (beam(box-0.96) + beam(box-fract(t*0.3)));

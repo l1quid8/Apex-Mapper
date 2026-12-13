@@ -75,6 +75,11 @@ struct ShapeThumbnailStrip: View {
                 }
             }
 
+            Rectangle()
+                .fill(ApexTheme.Palette.hairline)
+                .frame(width: 1, height: 46)
+                .padding(.trailing, 2)
+
             ApexIconButton(
                 systemImage: "plus",
                 accessibilityLabel: "Add quad",
@@ -98,10 +103,13 @@ struct ShapeThumbnailStrip: View {
                 .fill(.white.opacity(warp.isVisible ? (isSelected ? 1 : 0.6) : 0.15))
                 .frame(width: 36, height: 36)
                 .frame(width: 48, height: 48)
-                .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 6))
+                .background(
+                    isSelected ? ApexTheme.Palette.action.opacity(0.28) : Color.white.opacity(0.06),
+                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                )
                 .overlay {
                     if !warp.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
-                    RoundedRectangle(cornerRadius: 6)
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
                         .stroke(isSelected ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
                 }
             .contentShape(Rectangle())

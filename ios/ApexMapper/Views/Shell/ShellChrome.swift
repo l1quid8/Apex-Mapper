@@ -11,14 +11,18 @@ struct OutputPill: View {
     var body: some View {
         let live = store.isExternalDisplayConnected
         Button(action: action) {
-            Circle()
-                .fill(live ? ApexTheme.Palette.live : Color.white)
-                .frame(width: 13, height: 13)
-                .padding(6)
-                .background(.white.opacity(0.12), in: Circle())
-                .frame(width: 36, height: 36)
-                .background(.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 10))
-                .frame(width: 44, height: 44)
+            ZStack {
+                Circle()
+                    .fill(.white.opacity(0.08))
+                    .frame(width: 34, height: 34)
+                Circle()
+                    .stroke(.white.opacity(live ? 0.35 : 0.16), lineWidth: 1)
+                    .frame(width: 24, height: 24)
+                Circle()
+                    .fill(live ? ApexTheme.Palette.live : Color.white)
+                    .frame(width: 12, height: 12)
+            }
+            .frame(width: 44, height: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(ApexPressStyle())

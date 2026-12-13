@@ -173,15 +173,23 @@ struct RootEditorView: View {
 
     @ViewBuilder
     private var banners: some View {
+        let hasMissingMedia = !store.missingMediaInputs.isEmpty
+        let hasAny = store.isExternalDisplayConnected || store.statusMessage != nil || hasMissingMedia
         VStack(spacing: ApexTheme.Space.xs) {
             if store.isExternalDisplayConnected {
                 OnAirBanner(store: store) { showProjectorSettings = true }
+            }
+            if hasMissingMedia {
+                let names = store.missingMediaInputs.map(\.name).joined(separator: ", ")
+                StatusBanner(message: "Missing video file: \(names). Replace visual to restore playback.") {
+                    showBrowser = true
+                }
             }
             if let message = store.statusMessage {
                 StatusBanner(message: message) { store.dismissStatusMessage() }
             }
         }
         .padding(.horizontal, ApexTheme.Space.l)
-        .padding(.bottom, (store.isExternalDisplayConnected || store.statusMessage != nil) ? ApexTheme.Space.s : 0)
+        .padding(.bottom, hasAny ? ApexTheme.Space.s : 0)
     }
 }

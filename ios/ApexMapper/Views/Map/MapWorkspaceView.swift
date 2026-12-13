@@ -145,7 +145,10 @@ struct MapWorkspaceView: View {
                 toolButton("Delete", systemImage: "trash", isEnabled: warps.count > 1, isDestructive: true) {
                     store.deleteSelectedQuad()
                 }
-                Divider().frame(height: 28)
+                Rectangle()
+                    .fill(Color.white.opacity(0.16))
+                    .frame(width: 1, height: 28)
+                    .padding(.horizontal, 2)
                 toolButton(
                     selected.isVisible ? "Hide" : "Show",
                     systemImage: selected.isVisible ? "eye.slash" : "eye"
@@ -190,10 +193,11 @@ struct MapWorkspaceView: View {
                     .lineLimit(1)
             }
             .foregroundStyle(foreground)
-            .frame(minWidth: 58, minHeight: 68)
+            .frame(minWidth: 56, minHeight: 62)
+            .padding(.horizontal, isActive ? 4 : 0)
             .background(
                 isActive ? ApexTheme.Palette.action : Color.clear,
-                in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s)
+                in: RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous)
             )
             .contentShape(Rectangle())
         }

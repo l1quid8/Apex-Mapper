@@ -147,9 +147,13 @@ struct PlayWorkspaceView: View {
                                 .fill(.white.opacity(isOn ? 1 : 0.45))
                                 .frame(width: 28, height: 28)
                                 .frame(width: 40, height: 40)
-                                .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 6))
+                                .background(
+                                    isOn ? ApexTheme.Palette.action.opacity(0.32) : ApexTheme.Palette.raised,
+                                    in: RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                )
                                 .overlay {
-                                    RoundedRectangle(cornerRadius: 6).stroke(isOn ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
+                                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                        .stroke(isOn ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
                                 }
                                 .frame(width: 44, height: 44)
                                 .opacity(warp.isVisible ? 1 : 0.5)
@@ -253,12 +257,18 @@ struct PlayShapesPanel: View {
         let count = store.document.play.slots.count
         VStack(spacing: verticalSizeClass == .compact ? 4 : 8) {
             HStack(spacing: 8) {
-                command("square.2.layers.3d.bottom.filled", "Send backward", enabled: index > 0) {
-                    store.moveSlot(from: index, to: index - 1)
+                HStack(spacing: 0) {
+                    segmentedCommand("square.2.layers.3d.bottom.filled", "Send backward", enabled: index > 0) {
+                        store.moveSlot(from: index, to: index - 1)
+                    }
+                    Rectangle()
+                        .fill(Color.white.opacity(0.14))
+                        .frame(width: 1, height: 22)
+                    segmentedCommand("square.2.layers.3d.top.filled", "Bring forward", enabled: index + 1 < count) {
+                        store.moveSlot(from: index, to: index + 1)
+                    }
                 }
-                command("square.2.layers.3d.top.filled", "Bring forward", enabled: index + 1 < count) {
-                    store.moveSlot(from: index, to: index + 1)
-                }
+                .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
                 Spacer(minLength: 0)
                 command(!slot.isVisible ? "eye" : "eye.slash", !slot.isVisible ? "Show visual" : "Hide visual") {
                     store.toggleActiveSlotVisibility()
@@ -273,6 +283,21 @@ struct PlayShapesPanel: View {
             }
             row("Reset Visual", "arrow.counterclockwise", action: store.resetActiveSlotAdjustments)
         }
+    }
+
+    private func segmentedCommand(_ icon: String, _ name: String, enabled: Bool = true,
+                                  action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: icon)
+                .font(.system(size: 18))
+                .foregroundStyle(Color.white)
+                .opacity(enabled ? 1 : 0.28)
+                .frame(width: controlSide, height: controlSide)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(ApexPressStyle())
+        .accessibilityLabel(name)
+        .disabled(!enabled)
     }
 
     private func command(_ icon: String, _ name: String, enabled: Bool = true, destructive: Bool = false,
