@@ -26,7 +26,9 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     private let cropPipeline: MTLRenderPipelineState
     private let fxPipeline: MTLRenderPipelineState
     private let warpPipeline: MTLRenderPipelineState
+    private let meshWarpPipeline: MTLRenderPipelineState
     private let maskWritePipeline: MTLRenderPipelineState
+    private let meshMaskWritePipeline: MTLRenderPipelineState
     private let testPatternPipeline: MTLRenderPipelineState
     private let stencilDisabledState: MTLDepthStencilState
     private let stencilWriteState: MTLDepthStencilState
@@ -73,11 +75,14 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         do {
             let library = try Self.makeShaderLibrary(device: device)
             guard let vertexFn = library.makeFunction(name: "apex_fullscreen_vertex"),
+                  let meshVertexFn = library.makeFunction(name: "apex_mesh_warp_vertex"),
                   let proceduralFn = library.makeFunction(name: "apex_procedural_fragment"),
                   let cropFn = library.makeFunction(name: "apex_crop_fragment"),
                   let fxFn = library.makeFunction(name: "apex_post_fx_fragment"),
                   let warpFn = library.makeFunction(name: "apex_quad_warp_fragment"),
+                  let meshWarpFn = library.makeFunction(name: "apex_mesh_warp_fragment"),
                   let maskFn = library.makeFunction(name: "apex_quad_mask_fragment"),
+                  let meshMaskFn = library.makeFunction(name: "apex_mesh_mask_fragment"),
                   let testPatternFn = library.makeFunction(name: "apex_test_pattern_fragment") else {
                 return nil
             }
@@ -118,6 +123,12 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             warpDesc.stencilAttachmentPixelFormat = .stencil8
             self.warpPipeline = try device.makeRenderPipelineState(descriptor: warpDesc)
 
+            // Curved Coons-patch / multi-point mesh warp pipeline
+            let meshWarpDesc = warpDesc.copy() as! MTLRenderPipelineDescriptor
+            meshWarpDesc.vertexFunction = meshVertexFn
+            meshWarpDesc.fragmentFunction = meshWarpFn
+            self.meshWarpPipeline = try device.makeRenderPipelineState(descriptor: meshWarpDesc)
+
             // Mask stencil-only pipeline
             let maskDesc = MTLRenderPipelineDescriptor()
             maskDesc.vertexFunction = vertexFn
@@ -126,6 +137,11 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             maskDesc.colorAttachments[0].writeMask = []
             maskDesc.stencilAttachmentPixelFormat = .stencil8
             self.maskWritePipeline = try device.makeRenderPipelineState(descriptor: maskDesc)
+
+            let meshMaskDesc = maskDesc.copy() as! MTLRenderPipelineDescriptor
+            meshMaskDesc.vertexFunction = meshVertexFn
+            meshMaskDesc.fragmentFunction = meshMaskFn
+            self.meshMaskWritePipeline = try device.makeRenderPipelineState(descriptor: meshMaskDesc)
 
             // Wall calibration test-pattern pipeline (no stencil needed)
             let testPatternDesc = MTLRenderPipelineDescriptor()
@@ -448,21 +464,26 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
             let useMask = !batch.maskQuads.isEmpty && stencilTexture != nil
             if useMask {
-                enc.setRenderPipelineState(maskWritePipeline)
                 enc.setDepthStencilState(stencilWriteState)
                 enc.setStencilReferenceValue(1)
                 for maskQuad in batch.maskQuads {
                     var uniforms = WarpUniforms(
                         homographyInverse: maskQuad.homographyInverse,
                         renderSize: renderSize,
-                        shapeParams: SIMD4<Float>(maskQuad.cornerRadius, maskQuad.shapeMode, 0, 0)
+                        shapeParams: SIMD4<Float>(maskQuad.cornerRadius, maskQuad.shapeMode, 0, 0),
+                        cornerMask: maskQuad.cornerMask
                     )
-                    enc.setFragmentBytes(&uniforms, length: MemoryLayout<WarpUniforms>.stride, index: 0)
-                    enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+                    if !maskQuad.meshVertices.isEmpty {
+                        enc.setRenderPipelineState(meshMaskWritePipeline)
+                        drawMeshVertices(maskQuad.meshVertices, uniforms: &uniforms, encoder: enc)
+                    } else {
+                        enc.setRenderPipelineState(maskWritePipeline)
+                        enc.setFragmentBytes(&uniforms, length: MemoryLayout<WarpUniforms>.stride, index: 0)
+                        enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+                    }
                 }
             }
 
-            enc.setRenderPipelineState(warpPipeline)
             if useMask {
                 enc.setDepthStencilState(batch.maskInverse ? stencilKeepOutsideState : stencilKeepInsideState)
                 enc.setStencilReferenceValue(1)
@@ -481,10 +502,17 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
                     tintColor: quad.isSelected
                         ? SIMD4<Float>(0.35, 0.85, 1.0, 0.08)
                         : SIMD4<Float>(0, 0, 0, 0),
-                    shapeParams: SIMD4<Float>(quad.cornerRadius, quad.shapeMode, 0, 0)
+                    shapeParams: SIMD4<Float>(quad.cornerRadius, quad.shapeMode, 0, 0),
+                    cornerMask: quad.cornerMask
                 )
-                enc.setFragmentBytes(&uniforms, length: MemoryLayout<WarpUniforms>.stride, index: 0)
-                enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+                if !quad.meshVertices.isEmpty {
+                    enc.setRenderPipelineState(meshWarpPipeline)
+                    drawMeshVertices(quad.meshVertices, uniforms: &uniforms, encoder: enc)
+                } else {
+                    enc.setRenderPipelineState(warpPipeline)
+                    enc.setFragmentBytes(&uniforms, length: MemoryLayout<WarpUniforms>.stride, index: 0)
+                    enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
+                }
             }
 
             enc.endEncoding()
@@ -586,5 +614,28 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         enc.setFragmentBytes(&uniforms, length: MemoryLayout<FXUniforms>.stride, index: 0)
         enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
         enc.endEncoding()
+    }
+
+    private func drawMeshVertices(
+        _ vertices: [WarpMeshVertex],
+        uniforms: inout WarpUniforms,
+        encoder: MTLRenderCommandEncoder
+    ) {
+        let byteLength = vertices.count * MemoryLayout<WarpMeshVertex>.stride
+        guard byteLength > 0 else { return }
+        encoder.setFragmentBytes(&uniforms, length: MemoryLayout<WarpUniforms>.stride, index: 0)
+        if byteLength <= 4096 {
+            vertices.withUnsafeBytes { raw in
+                guard let base = raw.baseAddress else { return }
+                encoder.setVertexBytes(base, length: byteLength, index: 0)
+                encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: vertices.count)
+            }
+        } else if let buffer = vertices.withUnsafeBytes({ raw -> MTLBuffer? in
+            guard let base = raw.baseAddress else { return nil }
+            return device.makeBuffer(bytes: base, length: byteLength, options: .storageModeShared)
+        }) {
+            encoder.setVertexBuffer(buffer, offset: 0, index: 0)
+            encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: vertices.count)
+        }
     }
 }

@@ -583,7 +583,9 @@ final class ProjectStore: ObservableObject {
     func updateCorner(
         warpID: String,
         cornerIndex: Int,
-        rawPoint: NormalizedPoint
+        rawPoint: NormalizedPoint,
+        threshold: Double = 0.025,
+        clampToCanvas: Bool = true
     ) {
         guard let warpIdx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
               document.mapping.warpViews[warpIdx].points.indices.contains(cornerIndex) else {
@@ -596,42 +598,64 @@ final class ProjectStore: ObservableObject {
             editingCornerIndex: cornerIndex,
             warpViews: document.mapping.warpViews,
             canvasRect: document.mapping.canvasRect,
-            threshold: 0.025,
-            enabled: isSnappingEnabled
+            threshold: threshold,
+            enabled: isSnappingEnabled,
+            clampToCanvas: clampToCanvas,
+            workspaceBounds: QuadTransformMath.workspaceBounds
         )
 
-        var candidatePoints = document.mapping.warpViews[warpIdx].points
-        candidatePoints[cornerIndex] = snapResult.point
+        var candidateWarp = document.mapping.warpViews[warpIdx]
+        candidateWarp.points[cornerIndex] = snapResult.point
 
-        // Reject moves that invert/collapse the quad into a degenerate polygon
-        guard HomographySolver.solve(quad: candidatePoints) != nil else {
+        // Reject moves that collapse/invert a flat quad, while allowing curved Coons-patch shapes full freedom
+        let valid: Bool
+        if candidateWarp.shapeGeometry.hasCustomContour {
+            valid = QuadTransformMath.isValidWarp(candidateWarp, in: clampToCanvas ? document.mapping.canvasRect : QuadTransformMath.workspaceBounds)
+        } else {
+            valid = HomographySolver.solve(quad: candidateWarp.points) != nil
+        }
+        guard valid else {
             return
         }
 
         selectedCornerIndex = cornerIndex
-        document.mapping.warpViews[warpIdx].points = candidatePoints
+        document.mapping.warpViews[warpIdx] = candidateWarp
         activeSnapTarget = snapResult.target
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
     }
 
-    /// Rigidly translates a quad inside `canvasRect` without distorting its shape.
-    /// Each axis clamps independently: if a quad already spans wider/taller than `canvasRect` on one axis,
-    /// that axis locks to `0` while the fitting axis continues to slide normally.
-    func translateWarp(warpID: String, deltaX: Double, deltaY: Double, baselinePoints: [NormalizedPoint]) {
+    /// Rigidly translates a warp inside `bounds` (defaults to `canvasRect`) without distorting its shape,
+    /// carrying along any added edge points and Bezier handles when `baselineWarp` is provided.
+    func translateWarp(
+        warpID: String,
+        deltaX: Double,
+        deltaY: Double,
+        baselinePoints: [NormalizedPoint],
+        bounds: NormalizedRect? = nil,
+        baselineWarp: WarpView? = nil
+    ) {
         guard let warpIdx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
               baselinePoints.count == 4 else {
             return
         }
 
+        let targetBounds = bounds ?? document.mapping.canvasRect
+        let allPoints = baselineWarp.map { WarpMeshBuilder.allControlPoints(of: $0) } ?? baselinePoints
         let clamped = ProjectionGeometry.clampedTranslation(
-            points: baselinePoints,
+            points: allPoints,
             deltaX: deltaX,
             deltaY: deltaY,
-            to: document.mapping.canvasRect
+            to: targetBounds
         )
 
-        document.mapping.warpViews[warpIdx].points = baselinePoints.map {
-            NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
+        if let baseWarp = baselineWarp {
+            document.mapping.warpViews[warpIdx] = WarpMeshBuilder.transformedWarp(baseWarp) {
+                NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
+            }
+        } else {
+            document.mapping.warpViews[warpIdx].points = baselinePoints.map {
+                NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
+            }
         }
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
     }

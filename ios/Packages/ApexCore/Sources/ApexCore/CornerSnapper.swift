@@ -36,9 +36,12 @@ public enum CornerSnapper {
         warpViews: [WarpView],
         canvasRect: NormalizedRect = .unit,
         threshold: Double = 0.025,
-        enabled: Bool = true
+        enabled: Bool = true,
+        clampToCanvas: Bool = true,
+        workspaceBounds: NormalizedRect = NormalizedRect(x: -1.5, y: -1.5, w: 4.0, h: 4.0)
     ) -> SnapResult {
-        let clamped = ProjectionGeometry.clamp(candidate, to: canvasRect)
+        let activeBounds = clampToCanvas ? canvasRect : workspaceBounds
+        let clamped = ProjectionGeometry.clamp(candidate, to: activeBounds)
 
         guard enabled, threshold > 0 else {
             return SnapResult(point: clamped, target: nil)
@@ -51,7 +54,7 @@ public enum CornerSnapper {
                 if warp.warpID == editingWarpID && index == editingCornerIndex {
                     continue
                 }
-                let clampedTarget = ProjectionGeometry.clamp(pt, to: canvasRect)
+                let clampedTarget = ProjectionGeometry.clamp(pt, to: activeBounds)
                 let d = clamped.distance(to: clampedTarget)
                 if d <= threshold {
                     if let current = bestCorner {
@@ -60,6 +63,22 @@ public enum CornerSnapper {
                         }
                     } else {
                         bestCorner = (warp.warpID, index, clampedTarget, d)
+                    }
+                }
+            }
+            // Also allow snapping to added/bend edge control points on other shapes when free-dragging.
+            if !clampToCanvas && warp.warpID != editingWarpID {
+                for (eIdx, ep) in warp.shapeGeometry.edgePoints.enumerated() {
+                    let clampedTarget = ProjectionGeometry.clamp(ep.position, to: activeBounds)
+                    let d = clamped.distance(to: clampedTarget)
+                    if d <= threshold {
+                        if let current = bestCorner {
+                            if d < current.dist {
+                                bestCorner = (warp.warpID, 100 + eIdx, clampedTarget, d)
+                            }
+                        } else {
+                            bestCorner = (warp.warpID, 100 + eIdx, clampedTarget, d)
+                        }
                     }
                 }
             }

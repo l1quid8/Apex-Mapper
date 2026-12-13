@@ -182,9 +182,9 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(store.selectedWarp?.kind, .sphere)
         store.toggleSelectedWarpSphere()
         XCTAssertEqual(store.selectedWarp?.isSphere, true)
-        let beforeFlip = try XCTUnwrap(store.selectedWarp?.points)
         store.flipSelectedWarpHorizontal()
-        XCTAssertEqual(store.selectedWarp?.points[0], beforeFlip[1])
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.uvFlipH, true)
+        XCTAssertEqual(store.selectedWarp?.needsMeshWarp, true)
 
         // 4. Timeline parameter automation curve live evaluation during playback & scrubbing
         let slotID = try XCTUnwrap(store.activeSlot?.slotID)
@@ -288,5 +288,63 @@ final class StudioIntegrationTests: XCTestCase {
             XCTAssertEqual(ShowTimelineMath.ticks(forX: x, pointsPerSecond: zoom, leadingInset: 16, totalTicks: 4800), 2400)
             XCTAssertEqual(ShowTimelineMath.trimmedDuration(original: 1200, translation: -zoom, pointsPerSecond: zoom), 600)
         }
+    }
+
+    func testGranularAddPointBendRoundedFlipAndOffCanvasTransforms() async throws {
+        let store = freshStore()
+        let warp = try XCTUnwrap(store.selectedWarp)
+
+        // 1. Add Point & Bend curve & tangent handle drag & delete with Undo
+        let addedID = try XCTUnwrap(store.addEdgeControlPoint(
+            warpID: warp.warpID,
+            side: 0,
+            insertIndex: 0,
+            position: NormalizedPoint(x: 0.5, y: 0.12),
+            initialCurve: 0.65
+        ))
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.count, 1)
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.first?.curve ?? 0, 0.65, accuracy: 1e-5)
+
+        store.setEdgeControlPointCurve(warpID: warp.warpID, pointID: addedID, curve: 0.9, recordUndo: true)
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.first?.curve ?? 0, 0.9, accuracy: 1e-5)
+
+        store.updateEdgeControlPointHandle(
+            warpID: warp.warpID,
+            pointID: addedID,
+            isOutHandle: true,
+            handlePosition: NormalizedPoint(x: 0.72, y: 0.12),
+            mirrorOpposite: true
+        )
+        XCTAssertNotNil(store.selectedWarp?.shapeGeometry.edgePoints.first?.outHandleOffset)
+        XCTAssertNotNil(store.selectedWarp?.shapeGeometry.edgePoints.first?.inHandleOffset)
+
+        // 2. Off-canvas corner dragging is no longer artificially pinned at canvasRect [0,1]
+        store.updateCorner(
+            warpID: warp.warpID,
+            cornerIndex: 0,
+            rawPoint: NormalizedPoint(x: -0.20, y: -0.15),
+            threshold: 0.01,
+            clampToCanvas: false
+        )
+        XCTAssertEqual(store.selectedWarp?.points[0].x ?? 0, -0.20, accuracy: 1e-5)
+        XCTAssertEqual(store.selectedWarp?.points[0].y ?? 0, -0.15, accuracy: 1e-5)
+
+        // 3. Per-corner Rounded mask + Flip H / V / Rotate 90 / Reset
+        store.toggleSelectedWarpRoundedCorner(index: 1)
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.roundedCorners, [true, false, true, true])
+        store.rotateSelectedWarpUV90()
+        store.flipSelectedWarpHorizontal()
+        store.flipSelectedWarpVertical()
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.uvRotationQuarterTurns, 1)
+        XCTAssertTrue(store.selectedWarp?.shapeGeometry.uvFlipH == true)
+        XCTAssertTrue(store.selectedWarp?.shapeGeometry.uvFlipV == true)
+        store.resetSelectedWarpFlipAndRotation()
+        XCTAssertFalse(store.selectedWarp?.shapeGeometry.hasUVTransform == true)
+
+        // 4. Delete edge control point cleanly
+        store.deleteEdgeControlPoint(warpID: warp.warpID, pointID: addedID)
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.count, 0)
+        store.undo()
+        XCTAssertEqual(store.selectedWarp?.shapeGeometry.edgePoints.count, 1)
     }
 }

@@ -356,10 +356,210 @@ extension ProjectStore {
               let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
               document.mapping.warpViews[idx].points.count == 4 else { return }
         pushUndoSnapshot()
-        let p = document.mapping.warpViews[idx].points
-        // Swap [TL, TR, BR, BL] -> [TR, TL, BL, BR] (flips visual UV horizontally while keeping quad position)
-        document.mapping.warpViews[idx].points = [p[1], p[0], p[3], p[2]]
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        geom.uvFlipH.toggle()
+        document.mapping.warpViews[idx].shapeGeometry = geom
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    func flipSelectedWarpVertical() {
+        guard let warpID = selectedWarpID,
+              let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
+              document.mapping.warpViews[idx].points.count == 4 else { return }
+        pushUndoSnapshot()
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        geom.uvFlipV.toggle()
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    func rotateSelectedWarpUV90() {
+        guard let warpID = selectedWarpID,
+              let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
+              document.mapping.warpViews[idx].points.count == 4 else { return }
+        pushUndoSnapshot()
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        geom.uvRotationQuarterTurns = (geom.uvRotationQuarterTurns + 1) % 4
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    func resetSelectedWarpFlipAndRotation() {
+        guard let warpID = selectedWarpID,
+              let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }) else { return }
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        guard geom.hasUVTransform else { return }
+        pushUndoSnapshot()
+        geom.uvRotationQuarterTurns = 0
+        geom.uvFlipH = false
+        geom.uvFlipV = false
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    func toggleSelectedWarpRoundedCorner(index: Int) {
+        guard (0..<4).contains(index),
+              let warpID = selectedWarpID,
+              let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }) else { return }
+        pushUndoSnapshot()
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        if geom.roundedCorners.count != 4 {
+            geom.roundedCorners = [true, true, true, true]
+        }
+        geom.roundedCorners[index].toggle()
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        if document.mapping.warpViews[idx].cornerRadius < 0.01 && geom.roundedCorners.contains(true) {
+            document.mapping.warpViews[idx].cornerRadius = 0.14
+        }
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    func toggleSelectedCircleEdgesMode() {
+        guard let warpID = selectedWarpID,
+              let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }),
+              document.mapping.warpViews[idx].kind == .sphere else { return }
+        pushUndoSnapshot()
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        geom.circleEdgesMode.toggle()
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    // MARK: - Add Point & Bend Edge Control Points
+
+    /// Inserts a new edge control point on `side` (`0=Top, 1=Right, 2=Bottom, 3=Left`) at `insertIndex` within that side's chain.
+    @discardableResult
+    func addEdgeControlPoint(
+        warpID: String,
+        side: Int,
+        insertIndex: Int,
+        position: NormalizedPoint,
+        initialCurve: Double = 0.0
+    ) -> String? {
+        guard let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }) else { return nil }
+        pushUndoSnapshot()
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        let newPoint = WarpEdgeControlPoint(
+            side: side,
+            position: position,
+            curve: initialCurve
+        )
+        // Insert into geom.edgePoints preserving order within `side`
+        let sideIndices = geom.edgePoints.indices.filter { geom.edgePoints[$0].side == side }
+        let clampedPos = min(max(insertIndex, 0), sideIndices.count)
+        if clampedPos < sideIndices.count {
+            geom.edgePoints.insert(newPoint, at: sideIndices[clampedPos])
+        } else if let lastIdx = sideIndices.last {
+            geom.edgePoints.insert(newPoint, at: lastIdx + 1)
+        } else {
+            geom.edgePoints.append(newPoint)
+        }
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+        return newPoint.id
+    }
+
+    func updateEdgeControlPoint(
+        warpID: String,
+        pointID: String,
+        rawPosition: NormalizedPoint,
+        threshold: Double = 0.018
+    ) {
+        guard let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }) else { return }
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        guard let ptIdx = geom.edgePoints.firstIndex(where: { $0.id == pointID }) else { return }
+
+        let snapResult = CornerSnapper.snap(
+            candidate: rawPosition,
+            editingWarpID: warpID,
+            editingCornerIndex: -1,
+            warpViews: document.mapping.warpViews,
+            canvasRect: document.mapping.canvasRect,
+            threshold: threshold,
+            enabled: isSnappingEnabled,
+            clampToCanvas: false,
+            workspaceBounds: QuadTransformMath.workspaceBounds
+        )
+
+        geom.edgePoints[ptIdx].position = snapResult.point
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        activeSnapTarget = snapResult.target
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
+    }
+
+    func setEdgeControlPointCurve(
+        warpID: String,
+        pointID: String,
+        curve: Double,
+        recordUndo: Bool = false
+    ) {
+        guard let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }) else { return }
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        guard let ptIdx = geom.edgePoints.firstIndex(where: { $0.id == pointID }) else { return }
+        let clamped = SlotAdjustParams.clamp(curve, 0.0...1.0)
+        if abs(geom.edgePoints[ptIdx].curve - clamped) < 1e-5 &&
+            geom.edgePoints[ptIdx].inHandleOffset == nil &&
+            geom.edgePoints[ptIdx].outHandleOffset == nil {
+            return
+        }
+        if recordUndo { pushUndoSnapshot() }
+        geom.edgePoints[ptIdx].curve = clamped
+        // Reset manual tangent overrides when adjusting the symmetric Curve slider
+        geom.edgePoints[ptIdx].inHandleOffset = nil
+        geom.edgePoints[ptIdx].outHandleOffset = nil
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo)
+    }
+
+    func updateEdgeControlPointHandle(
+        warpID: String,
+        pointID: String,
+        isOutHandle: Bool,
+        handlePosition: NormalizedPoint,
+        mirrorOpposite: Bool = true
+    ) {
+        guard let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }) else { return }
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        guard let ptIdx = geom.edgePoints.firstIndex(where: { $0.id == pointID }) else { return }
+        let anchor = geom.edgePoints[ptIdx].position
+        let clampedHandle = ProjectionGeometry.clamp(handlePosition, to: QuadTransformMath.workspaceBounds)
+        let offset = NormalizedPoint(x: clampedHandle.x - anchor.x, y: clampedHandle.y - anchor.y)
+        if isOutHandle {
+            geom.edgePoints[ptIdx].outHandleOffset = offset
+            if mirrorOpposite {
+                geom.edgePoints[ptIdx].inHandleOffset = NormalizedPoint(x: -offset.x, y: -offset.y)
+            }
+        } else {
+            geom.edgePoints[ptIdx].inHandleOffset = offset
+            if mirrorOpposite {
+                geom.edgePoints[ptIdx].outHandleOffset = NormalizedPoint(x: -offset.x, y: -offset.y)
+            }
+        }
+        // Keep curve tension synced approximately to handle length relative to chord
+        if let neighbors = WarpMeshBuilder.neighbors(for: pointID, in: document.mapping.warpViews[idx]) {
+            let chord = max(neighbors.prev.distance(to: neighbors.next), 0.02)
+            let handleLen = (offset.x * offset.x + offset.y * offset.y).squareRoot()
+            geom.edgePoints[ptIdx].curve = SlotAdjustParams.clamp(handleLen / (0.36 * chord), 0.02...1.0)
+        }
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
+    }
+
+    func deleteEdgeControlPoint(warpID: String, pointID: String) {
+        guard let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }) else { return }
+        var geom = document.mapping.warpViews[idx].shapeGeometry
+        guard geom.edgePoints.contains(where: { $0.id == pointID }) else { return }
+        pushUndoSnapshot()
+        geom.edgePoints.removeAll { $0.id == pointID }
+        document.mapping.warpViews[idx].shapeGeometry = geom
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    /// Replaces a warp's full geometry (corners + edge control points + handles) during interactive transforms.
+    func replaceWarpGeometry(_ updatedWarp: WarpView) {
+        guard let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == updatedWarp.warpID }) else { return }
+        document.mapping.warpViews[idx] = updatedWarp
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
     }
 
     // MARK: - Timeline Parameter Automation Lanes & Clip Customization

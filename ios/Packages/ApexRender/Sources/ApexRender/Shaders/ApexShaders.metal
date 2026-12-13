@@ -14,6 +14,12 @@ struct WarpUniforms {
     float borderGlow;
     float4 tintColor;
     float4 shapeParams; // x=cornerRadius, y=shapeMode(0=quad,1=circle,2=sphere)
+    float4 cornerMask;  // x=TL, y=TR, z=BR, w=BL (1=rounded, 0=sharp)
+};
+
+struct MeshWarpVertexIn {
+    float2 position;
+    float2 uv;
 };
 
 struct ProceduralUniforms {
@@ -461,21 +467,27 @@ fragment float4 apex_post_fx_fragment(
     }
 }
 
-fragment float4 apex_quad_warp_fragment(
-    FullscreenVertexOut in [[stage_in]],
-    texture2d<float, access::sample> sourceTex [[texture(0)]],
-    constant WarpUniforms& u [[buffer(0)]]
+static float roundedRectCornerSDF(float2 quadUV, float radius, float4 cornerMask) {
+    float r;
+    if (quadUV.x < 0.5) {
+        r = (quadUV.y < 0.5) ? (radius * cornerMask.x) : (radius * cornerMask.w);
+    } else {
+        r = (quadUV.y < 0.5) ? (radius * cornerMask.y) : (radius * cornerMask.z);
+    }
+    if (r <= 0.002) {
+        return -1.0;
+    }
+    float2 q = abs(quadUV - 0.5) - (0.5 - r);
+    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+
+static float4 shadeWarpedQuadUV(
+    float2 quadUV,
+    texture2d<float, access::sample> sourceTex,
+    constant WarpUniforms& u,
+    thread bool& shouldDiscard
 ) {
-    float3 projected = u.homographyInverse * float3(in.uv, 1.0);
-    if (projected.z <= 1e-5) {
-        discard_fragment();
-    }
-
-    float2 quadUV = projected.xy / projected.z;
-    if (quadUV.x < 0.0 || quadUV.x > 1.0 || quadUV.y < 0.0 || quadUV.y > 1.0) {
-        discard_fragment();
-    }
-
+    shouldDiscard = false;
     float shapeAlpha = 1.0;
     float2 sampleUV = quadUV;
     if (u.shapeParams.y >= 0.5) {
@@ -483,7 +495,8 @@ fragment float4 apex_quad_warp_fragment(
         float2 c = (quadUV - 0.5) * 2.0;
         float dist = length(c);
         if (dist > 1.0) {
-            discard_fragment();
+            shouldDiscard = true;
+            return float4(0.0);
         }
         shapeAlpha = 1.0 - smoothstep(0.98, 1.0, dist);
         if (u.shapeParams.y >= 1.5) {
@@ -493,12 +506,14 @@ fragment float4 apex_quad_warp_fragment(
         }
     } else if (u.shapeParams.x > 0.002) {
         float r = clamp(u.shapeParams.x, 0.0, 0.5);
-        float2 q = abs(quadUV - 0.5) - (0.5 - r);
-        float sdf = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+        float sdf = roundedRectCornerSDF(quadUV, r, u.cornerMask);
         if (sdf > 0.005) {
-            discard_fragment();
+            shouldDiscard = true;
+            return float4(0.0);
         }
-        shapeAlpha = 1.0 - smoothstep(-0.004, 0.005, sdf);
+        if (sdf > -0.5) {
+            shapeAlpha = 1.0 - smoothstep(-0.004, 0.005, sdf);
+        }
     }
 
     constexpr sampler linearSampler(mag_filter::linear, min_filter::linear, address::clamp_to_edge);
@@ -521,6 +536,29 @@ fragment float4 apex_quad_warp_fragment(
     return float4(color.rgb, alpha);
 }
 
+fragment float4 apex_quad_warp_fragment(
+    FullscreenVertexOut in [[stage_in]],
+    texture2d<float, access::sample> sourceTex [[texture(0)]],
+    constant WarpUniforms& u [[buffer(0)]]
+) {
+    float3 projected = u.homographyInverse * float3(in.uv, 1.0);
+    if (projected.z <= 1e-5) {
+        discard_fragment();
+    }
+
+    float2 quadUV = projected.xy / projected.z;
+    if (quadUV.x < 0.0 || quadUV.x > 1.0 || quadUV.y < 0.0 || quadUV.y > 1.0) {
+        discard_fragment();
+    }
+
+    bool shouldDiscard = false;
+    float4 out = shadeWarpedQuadUV(quadUV, sourceTex, u, shouldDiscard);
+    if (shouldDiscard) {
+        discard_fragment();
+    }
+    return out;
+}
+
 fragment void apex_quad_mask_fragment(
     FullscreenVertexOut in [[stage_in]],
     constant WarpUniforms& u [[buffer(0)]]
@@ -537,8 +575,44 @@ fragment void apex_quad_mask_fragment(
         if (length((quadUV - 0.5) * 2.0) > 1.0) { discard_fragment(); }
     } else if (u.shapeParams.x > 0.002) {
         float r = clamp(u.shapeParams.x, 0.0, 0.5);
-        float2 q = abs(quadUV - 0.5) - (0.5 - r);
-        if (length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r > 0.0) { discard_fragment(); }
+        if (roundedRectCornerSDF(quadUV, r, u.cornerMask) > 0.0) { discard_fragment(); }
+    }
+}
+
+vertex FullscreenVertexOut apex_mesh_warp_vertex(
+    uint vid [[vertex_id]],
+    const device MeshWarpVertexIn* vertices [[buffer(0)]]
+) {
+    MeshWarpVertexIn v = vertices[vid];
+    FullscreenVertexOut out;
+    out.position = float4(v.position.x * 2.0 - 1.0, 1.0 - v.position.y * 2.0, 0.0, 1.0);
+    out.uv = v.uv;
+    return out;
+}
+
+fragment float4 apex_mesh_warp_fragment(
+    FullscreenVertexOut in [[stage_in]],
+    texture2d<float, access::sample> sourceTex [[texture(0)]],
+    constant WarpUniforms& u [[buffer(0)]]
+) {
+    bool shouldDiscard = false;
+    float4 out = shadeWarpedQuadUV(in.uv, sourceTex, u, shouldDiscard);
+    if (shouldDiscard) {
+        discard_fragment();
+    }
+    return out;
+}
+
+fragment void apex_mesh_mask_fragment(
+    FullscreenVertexOut in [[stage_in]],
+    constant WarpUniforms& u [[buffer(0)]]
+) {
+    float2 quadUV = in.uv;
+    if (u.shapeParams.y >= 0.5) {
+        if (length((quadUV - 0.5) * 2.0) > 1.0) { discard_fragment(); }
+    } else if (u.shapeParams.x > 0.002) {
+        float r = clamp(u.shapeParams.x, 0.0, 0.5);
+        if (roundedRectCornerSDF(quadUV, r, u.cornerMask) > 0.0) { discard_fragment(); }
     }
 }
 

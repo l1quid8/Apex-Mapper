@@ -65,7 +65,10 @@ struct PlayFitPanel: View {
                 // Optional shape outline overlay inside crop
                 if store.preferences.showShapeOutlineInCrop,
                    let outlineWarp = store.selectedWarp ?? store.document.mapping.warpViews.first {
-                    ShapeGlyph(points: outlineWarp.points)
+                    ShapeGlyph(
+                        points: WarpMeshBuilder.outlinePolyline(for: outlineWarp, stepsPerSegment: 10),
+                        isCircle: outlineWarp.kind == .sphere
+                    )
                         .stroke(Color.white.opacity(0.45), style: StrokeStyle(lineWidth: 1.2, dash: [4, 3]))
                         .frame(width: r.width, height: r.height)
                         .offset(x: r.minX, y: r.minY)

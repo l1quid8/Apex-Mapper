@@ -86,7 +86,11 @@ struct PlayWorkspaceView: View {
 
             VStack(spacing: 0) {
                 panelTabs
-                PlaySlotRail(store: store) { onOpenBrowser(true) }
+                PlaySlotRail(
+                    store: store,
+                    onReplace: { onOpenBrowser(false) },
+                    add: { onOpenBrowser(true) }
+                )
             }
             .background(ApexTheme.Palette.chrome.ignoresSafeArea(edges: .bottom))
         }
@@ -256,7 +260,10 @@ struct PlayWorkspaceView: View {
                         Button {
                             store.toggleWarpAssignmentInActiveSlot(warp.warpID)
                         } label: {
-                            ShapeGlyph(points: warp.points, isCircle: warp.kind == .sphere)
+                            ShapeGlyph(
+                                points: WarpMeshBuilder.outlinePolyline(for: warp, stepsPerSegment: 8),
+                                isCircle: warp.kind == .sphere
+                            )
                                 .fill(.white.opacity(isOn ? 1 : 0.45))
                                 .frame(width: 28, height: 28)
                                 .frame(width: 40, height: 40)
@@ -272,6 +279,34 @@ struct PlayWorkspaceView: View {
                                 .opacity(warp.isVisible ? 1 : 0.5)
                         }
                         .buttonStyle(.plain)
+                        .contextMenu {
+                            Button {
+                                store.setAssignedShapes([warp.warpID])
+                            } label: {
+                                Label("Solo on Shape \(index + 1)", systemImage: "scope")
+                            }
+                            Button {
+                                store.toggleWarpAssignmentInActiveSlot(warp.warpID)
+                            } label: {
+                                Label(isOn ? "Unassign Shape" : "Assign Shape", systemImage: isOn ? "minus.circle" : "plus.circle")
+                            }
+                            Button {
+                                store.toggleWarpVisibility(id: warp.warpID)
+                            } label: {
+                                Label(warp.isVisible ? "Hide Shape" : "Show Shape", systemImage: warp.isVisible ? "eye.slash" : "eye")
+                            }
+                            Divider()
+                            Button {
+                                store.setAssignedShapes(Set(warps.map(\.warpID)))
+                            } label: {
+                                Label("Assign All Shapes", systemImage: "square.grid.2x2")
+                            }
+                            Button {
+                                store.setAssignedShapes([])
+                            } label: {
+                                Label("Clear Assigned Shapes", systemImage: "xmark.circle")
+                            }
+                        }
                         .accessibilityLabel("Shape \(index + 1)")
                         .accessibilityValue(isOn ? "Assigned to active slot" : "Not assigned")
                         .accessibilityAddTraits(isOn ? .isSelected : [])
@@ -470,10 +505,12 @@ struct ShapeGlyph: Shape {
 
 // MARK: - Slot rail
 
-/// Bottom rail of slot tiles with selection, add and context-menu delete.
+/// Bottom rail of slot tiles with selection, add, and Lazy Lighting's 7-action detailed submenu
+/// (available on BOTH hold-down `.contextMenu` on any slot thumbnail AND tapping the active slot thumbnail).
 struct PlaySlotRail: View {
     @ObservedObject var store: ProjectStore
 
+    var onReplace: (() -> Void)? = nil
     let add: () -> Void
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
@@ -484,8 +521,14 @@ struct PlaySlotRail: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 10) {
                         ForEach(Array(slots.enumerated()), id: \.element.slotID) { idx, slot in
-                            tile(slot: slot, index: idx, isActive: idx == store.activeSlotIndex, canDelete: slots.count > 1)
-                                .id(slot.slotID)
+                            tile(
+                                slot: slot,
+                                index: idx,
+                                totalCount: slots.count,
+                                isActive: idx == store.activeSlotIndex,
+                                canDelete: slots.count > 1
+                            )
+                            .id(slot.slotID)
                         }
                     }
                     .padding(.horizontal, 2)
@@ -510,34 +553,109 @@ struct PlaySlotRail: View {
         .padding(.bottom, verticalSizeClass == .compact ? 0 : 4)
     }
 
-    private func tile(slot: VisualSlot, index: Int, isActive: Bool, canDelete: Bool) -> some View {
+    @ViewBuilder
+    private func slotSubmenuItems(
+        slot: VisualSlot,
+        index: Int,
+        totalCount: Int,
+        canDelete: Bool
+    ) -> some View {
+        if let onReplace {
+            Button {
+                store.selectSlot(at: index)
+                onReplace()
+            } label: {
+                Label("Replace Visual", systemImage: "arrow.left.arrow.right")
+            }
+        }
+        Button {
+            store.duplicateSlot(id: slot.slotID)
+        } label: {
+            Label("Duplicate", systemImage: "plus.square.on.square")
+        }
         Button {
             store.selectSlot(at: index)
+            store.toggleActiveSlotVisibility()
         } label: {
-            ThumbnailView(subject: .render(.slot(slot)), renderSize: CGSize(width: 96, height: 54))
-                .frame(width: 56, height: 40)
-                .clipShape(RoundedRectangle(cornerRadius: 7))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 7).stroke(isActive ? Color.white : Color.clear, lineWidth: 2)
-                    if !slot.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
-                }
-                .frame(height: 44)
-                .contentShape(Rectangle())
+            Label(slot.isVisible ? "Hide" : "Show", systemImage: slot.isVisible ? "eye.slash" : "eye")
         }
-        .buttonStyle(.plain)
-        .contextMenu {
-            Button(role: .destructive) {
-                store.selectSlot(at: index)
-                store.deleteActiveSlot()
-            } label: {
-                Label("Delete Slot", systemImage: "trash")
+        Button {
+            store.selectSlot(at: index)
+            store.resetActiveSlotAdjustments()
+        } label: {
+            Label("Reset Visual", systemImage: "arrow.counterclockwise")
+        }
+        Divider()
+        Button {
+            store.moveSlot(from: index, to: index - 1)
+        } label: {
+            Label("Move Backward", systemImage: "square.2.layers.3d.bottom.filled")
+        }
+        .disabled(index <= 0)
+        Button {
+            store.moveSlot(from: index, to: index + 1)
+        } label: {
+            Label("Move Forward", systemImage: "square.2.layers.3d.top.filled")
+        }
+        .disabled(index + 1 >= totalCount)
+        Divider()
+        Button(role: .destructive) {
+            store.selectSlot(at: index)
+            store.deleteActiveSlot()
+        } label: {
+            Label("Delete", systemImage: "trash")
+        }
+        .disabled(!canDelete)
+    }
+
+    private func tileGraphic(slot: VisualSlot, isActive: Bool) -> some View {
+        ThumbnailView(subject: .render(.slot(slot)), renderSize: CGSize(width: 96, height: 54))
+            .frame(width: 56, height: 40)
+            .clipShape(RoundedRectangle(cornerRadius: 7))
+            .overlay {
+                RoundedRectangle(cornerRadius: 7).stroke(isActive ? Color.white : Color.clear, lineWidth: 2)
+                if !slot.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
             }
-            .disabled(!canDelete)
+            .frame(height: 44)
+            .contentShape(Rectangle())
+    }
+
+    @ViewBuilder
+    private func tile(
+        slot: VisualSlot,
+        index: Int,
+        totalCount: Int,
+        isActive: Bool,
+        canDelete: Bool
+    ) -> some View {
+        Group {
+            if isActive {
+                // Tapping the active slot opens the exact 7-item Lazy Lighting submenu immediately
+                Menu {
+                    slotSubmenuItems(slot: slot, index: index, totalCount: totalCount, canDelete: canDelete)
+                } label: {
+                    tileGraphic(slot: slot, isActive: true)
+                }
+                .menuOrder(.fixed)
+            } else {
+                Button {
+                    store.selectSlot(at: index)
+                } label: {
+                    tileGraphic(slot: slot, isActive: false)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .contextMenu {
+            slotSubmenuItems(slot: slot, index: index, totalCount: totalCount, canDelete: canDelete)
         }
         .accessibilityLabel(slot.name.isEmpty ? "Slot \(index + 1)" : slot.name)
         .accessibilityValue(PlayStyle.sourceTitle(for: slot.input))
         .accessibilityAddTraits(isActive ? .isSelected : [])
-        .accessibilityAction(named: "Delete Slot") {
+        .accessibilityAction(named: "Duplicate") {
+            store.duplicateSlot(id: slot.slotID)
+        }
+        .accessibilityAction(named: "Delete") {
             guard canDelete else { return }
             store.selectSlot(at: index)
             store.deleteActiveSlot()

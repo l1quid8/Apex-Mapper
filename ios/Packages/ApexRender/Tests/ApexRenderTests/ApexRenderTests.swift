@@ -6,7 +6,8 @@ import ApexMedia
 
 final class ApexRenderTests: XCTestCase {
     func testUniformMemoryLayoutsMatchMetalSpec() {
-        XCTAssertEqual(MemoryLayout<WarpUniforms>.stride, 112)
+        XCTAssertEqual(MemoryLayout<WarpUniforms>.stride, 128)
+        XCTAssertEqual(MemoryLayout<WarpMeshVertex>.stride, 16)
         XCTAssertEqual(MemoryLayout<ProceduralUniforms>.stride, 48)
         XCTAssertEqual(MemoryLayout<CropUniforms>.stride, 16)
         XCTAssertEqual(MemoryLayout<FXUniforms>.stride, 32)
@@ -805,6 +806,63 @@ final class ApexRenderTests: XCTestCase {
         desc.usage = [.renderTarget]
         desc.storageMode = .private
         return try XCTUnwrap(device.makeTexture(descriptor: desc))
+    }
+
+    func testCurvedCoonsPatchMeshRendersArchAboveFlatTopEdge() throws {
+        guard let device = MTLCreateSystemDefaultDevice() else {
+            throw XCTSkip("Metal device unavailable")
+        }
+        guard let renderer = ApexMetalRenderer(device: device, mode: .externalOutput) else {
+            XCTFail("Failed to initialize renderer")
+            return
+        }
+
+        // Square from y=0.4..0.8 with a top Bend arch reaching y=0.1 at x=0.5
+        var warp = WarpView(
+            warpID: "curved",
+            kind: .quad,
+            points: [
+                NormalizedPoint(x: 0.25, y: 0.40),
+                NormalizedPoint(x: 0.75, y: 0.40),
+                NormalizedPoint(x: 0.75, y: 0.80),
+                NormalizedPoint(x: 0.25, y: 0.80)
+            ]
+        )
+        warp.shapeGeometry = WarpShapeGeometry(edgePoints: [
+            WarpEdgeControlPoint(
+                id: "top-bend",
+                side: 0,
+                position: NormalizedPoint(x: 0.50, y: 0.10),
+                curve: 0.80
+            )
+        ])
+
+        let doc = MappingDocument(
+            name: "BentMeshTest",
+            mapping: MappingSection(warpViews: [warp]),
+            play: PlaySection(
+                activeSlotIndex: 0,
+                slots: [VisualSlot(input: VisualSlot.solidColorInput(hex: "#00FF66"), selectedWarpIDs: ["curved"])]
+            )
+        )
+
+        let batches = RenderSceneBuilder.buildBatches(document: doc)
+        XCTAssertEqual(batches.count, 1)
+        XCTAssertEqual(batches[0].quads.count, 1)
+        XCTAssertFalse(batches[0].quads[0].meshVertices.isEmpty)
+
+        let target = try makeRenderTarget(device: device, size: 128)
+        let ok = renderer.renderOffscreen(batches: batches, targetTexture: target, elapsed: 0.0)
+        XCTAssertTrue(ok)
+
+        // Pixel inside the upward curved arch (x=0.5, y=0.22 -> pixel 64, 28) should be bright green!
+        let archPx = readBGRA(from: target, x: 64, y: 28)
+        XCTAssertGreaterThan(archPx.g, 200, "Curved arch should render visual above original flat top edge")
+        XCTAssertLessThan(archPx.r, 30)
+
+        // Pixel far outside the arch (x=0.5, y=0.03 -> pixel 64, 4) should stay pure black!
+        let outsidePx = readBGRA(from: target, x: 64, y: 4)
+        XCTAssertEqual(outsidePx.g, 0)
     }
 
     private func readBGRA(from texture: MTLTexture, x: Int, y: Int) -> (b: UInt8, g: UInt8, r: UInt8, a: UInt8) {
