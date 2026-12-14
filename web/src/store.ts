@@ -16,22 +16,84 @@ import {
   type Rect,
   type Point,
 } from "./geometry";
+import { focusView } from "./focusView";
 import { presentation, tracks } from "./timeline";
 type Snapshot = { doc: Project; label: string; isTimelineEdit: boolean };
-const focus =
+const mapPad =
   typeof location !== "undefined" &&
-  (new URLSearchParams(location.search).has("focus") ||
-    /\/focus\/(?:index\.html)?$/.test(location.pathname));
-const namespace = focus ? "apex.focus" : "aperture";
+  (new URLSearchParams(location.search).has("map-pad") ||
+    /\/map-pad\/(?:index\.html)?$/.test(location.pathname));
+const focus =
+  mapPad ||
+  (typeof location !== "undefined" &&
+    (new URLSearchParams(location.search).has("focus") ||
+      /\/focus\/(?:index\.html)?$/.test(location.pathname)));
+const namespace = mapPad ? "apex.map-pad" : focus ? "apex.focus" : "aperture";
 const recovery = namespace + ".mapping.v1",
   settings = namespace + ".preferences.v1";
 export class Studio {
   readonly focus = focus;
+  readonly mapPad = mapPad;
+  mapBox: Rect | null = null;
+  mapClose = true;
+  get showsMapPad() {
+    return (
+      this.mapPad &&
+      this.mode === "Stage" &&
+      ["", "Surface", "Forge", "Bend", "Round", "UV", "Add point"].includes(
+        this.panel,
+      )
+    );
+  }
+  get padHistory() {
+    return this.showsMapPad && this.historyNotice && this.status;
+  }
+  private historyNotice = false;
+  mapAspect = 0;
+  fitPad(close = true) {
+    this.mapClose = close;
+    const box = this.mapBox;
+    if (!box) return;
+    this.mapAspect = this.aspect;
+    const full = fitted(box.w, box.h, this.aspect);
+    // Leave space for a full pin, including on compact phones.
+    const pad = Math.min(24, box.h / 5, box.w / 5);
+    const inner = {
+      x: box.x + pad,
+      y: box.y + pad,
+      w: box.w - 2 * pad,
+      h: box.h - 2 * pad,
+    };
+    const view = focusView(
+      close ? inner : box,
+      this.aspect,
+      this.warps,
+      close,
+      1,
+      "pins",
+    );
+    this.zoom = view.w / full.w;
+    this.offset = pt(
+      view.x + (view.w - box.w) / 2 - box.x,
+      view.y + (view.h - box.h) / 2 - box.y,
+    );
+    this.layout();
+    this.refresh();
+  }
   closeUp = true;
   focusPair = 0;
   previewClip: Rect | null = null;
-  doc = preset();
-  preferences = preferences();
+  starter(index = 0) {
+    const doc = preset(index);
+    if (this.mapPad && index !== 2) {
+      doc.lastMode = "play";
+      const labels = index === 0 ? ["Top", "Left", "Right"] : ["Left", "Right"];
+      doc.mapping.warpViews.forEach((w, i) => (w.apexFaceName = labels[i]));
+    }
+    return doc;
+  }
+  doc = this.starter();
+  preferences = { ...preferences(), enableMaskMode: mapPad };
   mode = "Deck";
   panel = "";
   black = false;
@@ -96,6 +158,14 @@ export class Studio {
       if (saved) {
         this.doc = parse(saved);
         this.mode = this.doc.lastMode === "mapping" ? "Stage" : "Deck";
+        if (
+          this.mapPad &&
+          this.mode === "Deck" &&
+          localStorage.getItem(namespace + ".workspace") === "Show"
+        ) {
+          this.mode = "Show";
+          this.isTimelinePreviewActive = true;
+        }
       }
     } catch {
       this.status = "Recovery failed · Starter Cube restored";
@@ -135,6 +205,28 @@ export class Studio {
   }
   layout() {
     if (!this.frame) return;
+    if (this.mapPad && this.mode === "Stage" && this.black) {
+      this.rect = fitted(
+        this.frame.clientWidth,
+        this.frame.clientHeight,
+        this.aspect,
+      );
+      return;
+    }
+    if (this.mapPad && this.mode === "Stage" && this.mapBox) {
+      const box = this.mapBox;
+      const full = fitted(box.w, box.h, this.aspect);
+      const w = full.w * this.zoom,
+        h = full.h * this.zoom;
+
+      this.rect = {
+        w,
+        h,
+        x: box.x + (box.w - w) / 2 + this.offset.x,
+        y: box.y + (box.h - h) / 2 + this.offset.y,
+      };
+      return;
+    }
     const w = this.frame.clientWidth,
       h = this.frame.clientHeight;
     if (
@@ -185,7 +277,8 @@ export class Studio {
       .find(
         (w) => w.isVisible && inside(local(pt(x, y), this.rect), outline(w)),
       );
-  toast = (message: string) => {
+  toast = (message: string, history = false) => {
+    this.historyNotice = history;
     this.status = this.event = message;
     clearTimeout(this.toastTimer);
     this.toastTimer = window.setTimeout(() => {
@@ -206,6 +299,11 @@ export class Studio {
     this.interrupted = false;
     this.isTimelinePreviewActive = mode === "Show";
     if (mode !== "Deck") this.editingReturnTicks = null;
+    if (this.mapPad) {
+      this.mapBox = null;
+      this.mapClose = true;
+      this.zoom = 1;
+    }
     this.mode = mode;
     this.monitor = "Projector";
     this.doc.lastMode = mode === "Stage" ? "mapping" : "play";
@@ -227,6 +325,8 @@ export class Studio {
     clearTimeout(this.timer);
     try {
       localStorage.setItem(recovery, JSON.stringify(this.doc));
+      if (this.mapPad)
+        localStorage.setItem(namespace + ".workspace", this.mode);
       this.recoveryCleared = false;
     } catch {
       this.toast("Recovery storage unavailable · Export a copy");
@@ -236,6 +336,7 @@ export class Studio {
     clearTimeout(this.timer);
     try {
       localStorage.removeItem(recovery);
+      if (this.mapPad) localStorage.removeItem(namespace + ".workspace");
       this.recoveryCleared = true;
       this.toast("Recovery cleared");
     } catch {
@@ -313,7 +414,7 @@ export class Studio {
     );
     this.layout();
     this.schedule();
-    this.toast((back ? "Undo · " : "Redo · ") + snap.label);
+    this.toast((back ? "Undo · " : "Redo · ") + snap.label, true);
   }
   undo = () => this.restore(true);
   redo = () => this.restore(false);
@@ -333,7 +434,7 @@ export class Studio {
     try {
       parse("{broken");
     } catch {
-      this.replace(preset(), "Recovery failed · Starter Cube restored");
+      this.replace(this.starter(), "Recovery failed · Starter Cube restored");
     }
   };
   animate = (param: string) => {

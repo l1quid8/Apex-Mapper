@@ -6,6 +6,7 @@ import {
   ArrowDown,
   ArrowRight,
   Undo2,
+  Redo2,
 } from "lucide-react";
 import {
   bounded,
@@ -18,6 +19,19 @@ import {
 } from "./geometry";
 import type { Studio } from "./store";
 export type Props = { app: Studio };
+export function History({ app }: Props) {
+  return (
+    <>
+      <button aria-label="Undo" disabled={!app.canUndo} onClick={app.undo}>
+        <Undo2 />
+      </button>
+      <button aria-label="Redo" disabled={!app.canRedo} onClick={app.redo}>
+        <Redo2 />
+      </button>
+    </>
+  );
+}
+
 export function position(
   e: { clientX: number; clientY: number },
   frame: HTMLElement,

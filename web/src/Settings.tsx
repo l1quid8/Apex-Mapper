@@ -112,8 +112,10 @@ export function Settings({
                 confirm(
                   "Replace this project with " + name + "? You can undo this.",
                 )
-              )
-                app.replace(preset(i), "Loaded " + name);
+              ) {
+                const project = app.starter(i);
+                app.replace(project, "Loaded " + name);
+              }
             }}
           >
             <svg width="58" height="42" viewBox="0 0 100 78">

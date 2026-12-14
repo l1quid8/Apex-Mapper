@@ -1,7 +1,8 @@
-import { useEffect, useRef, type PointerEvent } from "react";
+import { useRef, type PointerEvent } from "react";
 import { ArrowUp, ArrowRight, Palette, Waves, Sun } from "lucide-react";
 import type { Props } from "./controls";
 import { value, setValue } from "./timeline";
+import { usePadKeys } from "./usePadKeys";
 import "./focus-pad.css";
 const pairs = [
   ["Color", "hue", "saturation", Palette],
@@ -11,21 +12,7 @@ const pairs = [
 export function FocusPad({ app }: Props) {
   const pair = app.focusPair;
   const active = useRef<number | null>(null);
-  const keyTimer = useRef<number | undefined>(undefined);
-  const finishKeys = () => {
-    if (keyTimer.current === undefined) return;
-    clearTimeout(keyTimer.current);
-    keyTimer.current = undefined;
-    app.end();
-  };
-  useEffect(() => {
-    // Close a keyboard burst before another control starts its pointer group.
-    window.addEventListener("pointerdown", finishKeys, true);
-    return () => {
-      window.removeEventListener("pointerdown", finishKeys, true);
-      finishKeys();
-    };
-  }, [app]);
+  const { beginKeys, finishKeys } = usePadKeys(app);
   const [mode, horizontal, vertical] = pairs[pair],
     slot = app.slot;
   const x = value(slot, horizontal),
@@ -116,9 +103,7 @@ export function FocusPad({ app }: Props) {
             dy = Number(e.key === "ArrowUp") - Number(e.key === "ArrowDown");
           if (dx || dy) {
             e.preventDefault();
-            app.begin();
-            clearTimeout(keyTimer.current);
-            keyTimer.current = window.setTimeout(finishKeys, 500);
+            beginKeys();
             update(x + step * dx, y + step * dy);
           }
         }}

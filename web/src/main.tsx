@@ -38,7 +38,8 @@ import { fitted, dist, pt, sub, type Point } from "./geometry";
 import { FocusUI } from "./Focus";
 import { focusView } from "./focusView";
 const app = new Studio();
-if (app.focus) document.title = "Focus · Apex Mapper";
+if (app.mapPad) document.title = "Map Pad · Apex Mapper";
+else if (app.focus) document.title = "Focus · Apex Mapper";
 const renderer = new Renderer();
 const devices = [
   ["Phone", 393, 852, Smartphone],
@@ -265,6 +266,34 @@ function Frame() {
     const previous = app.displayRect;
     app.displayRect = null;
     app.previewClip = null;
+    if (app.mapPad && app.mode === "Stage" && !app.black) {
+      const area = app.frame.querySelector(".mapImage");
+      if (area) {
+        const bounds = area.getBoundingClientRect();
+        const a = position(
+          { clientX: bounds.left, clientY: bounds.top },
+          app.frame,
+        );
+        const b = position(
+          { clientX: bounds.right, clientY: bounds.bottom },
+          app.frame,
+        );
+        const box = {
+          ...a,
+          w: Math.max(1, b.x - a.x),
+          h: Math.max(1, b.y - a.y),
+        };
+        if (
+          JSON.stringify(box) !== JSON.stringify(app.mapBox) ||
+          app.mapAspect !== app.aspect
+        ) {
+          app.mapBox = box;
+          app.fitPad(app.mapClose);
+        }
+      }
+      app.previewClip = app.mapBox;
+      return;
+    }
     const preview =
       app.focus && app.frame.querySelector<HTMLElement>(".focusImage");
     if (preview) {
@@ -370,7 +399,7 @@ function Frame() {
             const playing =
               !app.interrupted &&
               !!active &&
-              app.mode !== "Stage" &&
+              (app.mode !== "Stage" || app.mapPad) &&
               (!app.isTimelinePreviewActive || app.isPlaying);
             if (document.hidden || !playing || active?.apexAdjust.speed === 0) {
               if (!v.paused) v.pause();
@@ -740,7 +769,7 @@ function Frame() {
                     )}
                   </>
                 )}
-                {app.status && (
+                {app.status && !app.padHistory && (
                   <button
                     className="glass toast"
                     role="status"
