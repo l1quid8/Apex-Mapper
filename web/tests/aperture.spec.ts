@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
   page.on("pageerror", (e) => {
     throw e;
   });
-  await page.goto("/");
+  await page.goto("/?mockup");
   await page.getByTitle("Fluid").click();
   await page.getByTitle("Workbench", { exact: true }).click();
   await expect(page.locator(".slot")).toBeVisible();
@@ -584,4 +584,33 @@ test("timeline accepts touch after releasing the audio row outside the sequencer
   await expect(p.getByLabel("Scrub show")).toHaveValue("900", {
     timeout: 1500,
   });
+});
+
+test("hides all mockup controls by default and restores them with ?mockup or Shift+M", async ({
+  page: p,
+}) => {
+  for (const url of ["/", "/?focus"]) {
+    await p.goto(url);
+    await expect(p.locator(".workspace > nav")).toHaveCount(0);
+    await expect(p.locator(".workspace > footer")).toHaveCount(0);
+    await expect(p.locator("aside")).toHaveCount(0);
+    await expect(p.locator(".frame")).toHaveClass(/\bdevice\b/);
+    await p.getByLabel("Project vault").click();
+    await expect(
+      p.getByRole("button", { name: "Workbench", exact: true }),
+    ).toHaveCount(0);
+    await p.keyboard.press("Escape");
+  }
+  await p.setViewportSize({ width: 393, height: 852 });
+  await expect(p.locator(".frame")).not.toHaveClass(/\bdevice\b/);
+  await expect(p.locator(".frame")).toHaveCSS("width", "393px");
+  await p.setViewportSize({ width: 1280, height: 720 });
+  await p.keyboard.press("Shift+M");
+  await expect(p.locator(".workspace > nav")).toBeVisible();
+  await expect(p.locator(".workspace > footer")).toBeVisible();
+  await p.getByTitle("Workbench", { exact: true }).click();
+  await expect(p.locator("aside")).toBeVisible();
+  await p.keyboard.press("Shift+M");
+  await expect(p.locator(".workspace > nav")).toHaveCount(0);
+  await expect(p.locator("aside")).toHaveCount(0);
 });

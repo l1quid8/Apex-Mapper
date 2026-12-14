@@ -37,7 +37,8 @@ test("phone and landscape use the available screen and keep every primary contro
   ]) {
     await page.setViewportSize({ width, height });
     await expect(page.locator(".frame")).toHaveCSS("width", width + "px");
-    await expect(page.locator(".workspace > nav")).toBeHidden();
+    await expect(page.locator(".workspace > nav")).toHaveCount(0);
+    await expect(page.locator(".workspace > footer")).toHaveCount(0);
     await expect(page.locator(".orb,.capsule,.deckTools,.slots")).toHaveCount(
       0,
     );

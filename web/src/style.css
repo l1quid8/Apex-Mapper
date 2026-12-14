@@ -236,6 +236,9 @@ nav button {
     radial-gradient(#ffffff15 0.8px, transparent 1px) center/18px 18px,
     #0b0e13;
 }
+main.clean .workspace > .area {
+  background: #000;
+}
 .frame {
   position: relative;
   isolation: isolate;
