@@ -360,22 +360,9 @@ export function Deck({ app }: Props) {
                   {isOn(w) && (
                     <path
                       d={
-                        "M" +
-                        a.x +
-                        "," +
-                        a.y +
-                        " C" +
-                        (a.x - 80) +
-                        " " +
-                        a.y +
-                        " " +
-                        (q.x + 80) +
-                        " " +
-                        q.y +
-                        " " +
-                        q.x +
-                        " " +
-                        q.y
+                        mobile
+                          ? `M${a.x},${a.y} C${a.x} ${a.y - 60} ${q.x} ${q.y + 60} ${q.x} ${q.y}`
+                          : `M${a.x},${a.y} C${a.x - 80} ${a.y} ${q.x + 80} ${q.y} ${q.x} ${q.y}`
                       }
                       fill="none"
                       stroke="var(--cyan)"
@@ -508,13 +495,14 @@ export function Deck({ app }: Props) {
                     key={item.slotID}
                     className={i === index ? "on" : ""}
                     aria-pressed={i === index}
-                    aria-label={"Select slot " + (index + 1) + ", " + item.name}
+                    aria-label={`Select slot ${index + 1}, ${item.name}${item.isVisible ? "" : ", hidden"}`}
                     onClick={() => {
                       select(index);
                       app.open("");
                     }}
                   >
                     <canvas data-slot={item.slotID} />
+                    {!item.isVisible && <EyeOff size={22} />}
                     <small>{String(index + 1).padStart(2, "0")}</small>
                   </button>
                 ))}

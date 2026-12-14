@@ -158,6 +158,18 @@ export function Show({ app }: Props) {
   }, [app.panel]);
   useEffect(() => app.refresh(), [detent]);
   useEffect(() => {
+    // Audio and empty track space can release outside the scroller.
+    const release = (event: globalThis.PointerEvent) => {
+      touch.current.delete(event.pointerId);
+    };
+    window.addEventListener("pointerup", release, true);
+    window.addEventListener("pointercancel", release, true);
+    return () => {
+      window.removeEventListener("pointerup", release, true);
+      window.removeEventListener("pointercancel", release, true);
+    };
+  }, []);
+  useEffect(() => {
     const el = scroller.current;
     if (!el || !app.isPlaying) return;
     const x = (t / 600) * zoom;
@@ -406,6 +418,8 @@ export function Show({ app }: Props) {
                       }
                       m.set(e.pointerId, [e.clientX, e.clientY]);
                       if (m.size === 2) {
+                        // Keep the second contact even if zoom recycles its ruler tick.
+                        e.currentTarget.setPointerCapture(e.pointerId);
                         pinched.current = true;
                         ignoreClick.current = true;
                         e.stopPropagation();
@@ -425,7 +439,7 @@ export function Show({ app }: Props) {
                       const m = touch.current;
                       if (!pinched.current) return;
                       e.stopPropagation();
-                      if (m.size !== 2) return;
+                      if (m.size !== 2 || !m.has(e.pointerId)) return;
                       m.set(e.pointerId, [e.clientX, e.clientY]);
                       const [a, b] = [...m.values()],
                         q = pinch.current;
@@ -443,12 +457,6 @@ export function Show({ app }: Props) {
                     onClickCapture={(e) => {
                       if (e.detail && ignoreClick.current) e.stopPropagation();
                     }}
-                    onPointerCancelCapture={(e) =>
-                      touch.current.delete(e.pointerId)
-                    }
-                    onPointerUpCapture={(e) =>
-                      touch.current.delete(e.pointerId)
-                    }
                   >
                     <div style={{ width, position: "relative" }}>
                       <div

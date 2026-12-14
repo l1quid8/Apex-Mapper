@@ -401,7 +401,9 @@ function Frame() {
     const save = () => {
         if (!app.recoveryCleared) app.flush();
       },
-      end = () => {
+      end = (event: globalThis.PointerEvent) => {
+        // A control may disappear before its touch ends outside the frame.
+        if (contacts.current.delete(event.pointerId)) two.current = false;
         if (!contacts.current.size) app.end();
       },
       space = () => app.frame.classList.remove("space");

@@ -402,6 +402,12 @@ test("portrait capsule switches slots, patches upward, mirrors the orb and leave
   await slot.click();
   await button(p, "Duplicate").click();
   await expect(p.locator(".slotFan button")).toHaveCount(2);
+  await button(p.locator(".slotPanel"), "Hide").click();
+  const hiddenSlot = p.locator(".slotFan button").last();
+  await expect(hiddenSlot).toHaveAccessibleName(/, hidden$/);
+  await expect(hiddenSlot.locator("svg")).toBeVisible();
+  await button(p.locator(".slotPanel"), "Show").click();
+  await expect(hiddenSlot.locator("svg")).toHaveCount(0);
   await p.locator(".slotFan button").first().click();
   await expect(p.locator(".slotFan")).toHaveCount(0);
   expect((await doc(p)).play.activeSlotIndex).toBe(0);
@@ -433,6 +439,8 @@ test("two-finger timeline zoom never reorders or trims after either contact lift
   const original = (await doc(p)).play.show.clips;
   const session = await p.context().newCDPSession(p);
   for (const selector of [".clip button:first-child", ".trim"]) {
+    const clip = p.locator(".clip").first();
+    const before = (await clip.boundingBox())!.width;
     const a = (await p.locator(selector).first().boundingBox())!;
     const one = { x: a.x + a.width / 2, y: a.y + 22, id: 0 },
       two = { ...one, x: one.x + 145, id: 1 };
@@ -447,6 +455,18 @@ test("two-finger timeline zoom never reorders or trims after either contact lift
         { ...one, x: one.x + 95 },
         { ...two, x: two.x + 125 },
       ],
+    });
+    await expect
+      .poll(async () => (await clip.boundingBox())!.width)
+      .toBeGreaterThan(before);
+    // CDP touchEnd lists the contact to release. Keep the original drag alive.
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [{ ...two, x: two.x + 125 }],
+    });
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [{ ...one, x: one.x + 200 }],
     });
     await session.send("Input.dispatchTouchEvent", {
       type: "touchEnd",
@@ -517,4 +537,45 @@ test("small portrait phones keep the tool arc clear of 16:9 output and the orb",
       expect(b.x + b.width < orb.x || b.y + b.height < orb.y).toBeTruthy();
     }
   }
+});
+
+test("portrait scene return and HUD have separate touch targets", async ({
+  page: p,
+}) => {
+  await p.getByTitle("Phone", { exact: true }).click();
+  await mode(p, "Show");
+  await p.locator(".addScene").click();
+  await p.getByLabel("Scrub show").fill("900");
+  await button(p, "Open scene").click();
+  const back = button(p, "Return to timeline");
+  const hud = p.getByTitle("Hide HUD");
+  const a = (await back.boundingBox())!,
+    b = (await hud.boundingBox())!;
+  expect(b.y).toBeCloseTo(a.y, 1);
+  expect(b.x).toBeGreaterThanOrEqual(a.x + a.width);
+  await hud.click();
+  await p.locator(".restore").click();
+  await back.click({ position: { x: 16, y: 22 } });
+  await expect(p.getByLabel("Scrub show")).toHaveValue("900");
+});
+
+test("timeline accepts touch after releasing the audio row outside the sequencer", async ({
+  page: p,
+}) => {
+  await mode(p, "Show");
+  await p.locator(".addScene").click();
+  await drag(p, p.locator(".audioRow"), 0, -220);
+  const ruler = (await p.locator(".ruler").boundingBox())!;
+  const session = await p.context().newCDPSession(p);
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x: ruler.x + ruler.width / 2, y: ruler.y + 22 }],
+  });
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+  await expect(p.getByLabel("Scrub show")).toHaveValue("900", {
+    timeout: 1500,
+  });
 });

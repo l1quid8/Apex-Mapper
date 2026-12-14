@@ -434,11 +434,14 @@
 .portrait .deckTools button:nth-child(3) {
   transform: translateY(-9px);
 }
+.portrait .backShow,
+.portrait .deckCorner {
+  top: 80px;
+}
 .portrait .deckCorner {
   bottom: auto;
-  top: 80px;
-  left: 12px;
-  right: auto;
+  left: auto;
+  right: 12px;
 }
 .portrait .deckCorner > div {
   display: none;
@@ -560,10 +563,20 @@
   padding: 4px 0 10px;
 }
 .slotFan button {
+  position: relative;
   flex: none;
   flex-direction: column;
   padding: 6px;
   border-radius: 16px;
+}
+.slotFan svg {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #000c;
+  color: white;
 }
 .slotFan .on {
   box-shadow: inset 0 0 0 1px var(--volt);
