@@ -27,6 +27,8 @@ struct FocusRootView: View {
     @State private var showRenameAlert = false
     @State private var renameDraft = ""
     @State private var hasSyncedInitialTab = false
+    @State private var showScenes = false
+    @State private var sceneThumbnails = SceneThumbnailCache()
 
     var body: some View {
         ZStack {
@@ -59,11 +61,15 @@ struct FocusRootView: View {
                                     addingVisual = adding
                                     showBrowser = true
                                 },
+                                onOpenScenes: openScenes,
                                 onHideHUD: { isHUDHidden = true }
                             )
                         case .show:
-                            ShowHost(store: store) {
-                                selectTab(.play)
+                            VStack(spacing: 0) {
+                                showScenesStrip
+                                ShowHost(store: store) {
+                                    selectTab(.play)
+                                }
                             }
                         }
                     }
@@ -150,6 +156,22 @@ struct FocusRootView: View {
             VisualBrowserView(store: store, adding: addingVisual)
                 .presentationDetents([.large])
         }
+        .sheet(isPresented: $showScenes, onDismiss: {
+            if activeTab == .show && !store.isTimelinePreviewActive {
+                store.enterTimelinePreview()
+            }
+        }) {
+            ScenesSheetHost(store: store, thumbnails: sceneThumbnails) {
+                showScenes = false
+                if activeTab == .show {
+                    if !store.isTimelinePreviewActive {
+                        store.enterTimelinePreview()
+                    }
+                } else {
+                    selectTab(.show)
+                }
+            }
+        }
         .alert("Rename Project", isPresented: $showRenameAlert) {
             TextField("Project name", text: $renameDraft)
             Button("Cancel", role: .cancel) {}
@@ -188,6 +210,63 @@ struct FocusRootView: View {
             }
             activeTab = .show
         }
+    }
+
+    private func openScenes() {
+        if store.isPlaying {
+            store.pause()
+        }
+        showScenes = true
+    }
+
+    private var showScenesStrip: some View {
+        let activeName = store.activeScene?.name ?? "Scene 1"
+        let sceneCount = store.scenes.count
+        return HStack(spacing: 8) {
+            Button(action: openScenes) {
+                HStack(spacing: 6) {
+                    Image(systemName: "film.stack")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(FocusTheme.Palette.volt)
+                    Text(sceneCount > 1 ? "\(activeName) · \(sceneCount) scenes" : activeName)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(FocusTheme.Palette.textMuted)
+                }
+                .padding(.horizontal, 12)
+                .frame(height: 32)
+                .background(FocusTheme.Palette.navPill, in: Capsule())
+                .overlay(Capsule().stroke(FocusTheme.Palette.hairline, lineWidth: 1))
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Scenes, \(activeName)")
+            .accessibilityHint("Capture, recall, rename, duplicate, or delete scenes")
+
+            Spacer(minLength: 4)
+
+            Button {
+                _ = store.captureScene()
+            } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 11, weight: .bold))
+                    Text("New Scene")
+                        .font(.system(size: 12, weight: .semibold))
+                }
+                .foregroundStyle(FocusTheme.Palette.voltInk)
+                .padding(.horizontal, 12)
+                .frame(height: 32)
+                .background(FocusTheme.Palette.volt, in: Capsule())
+            }
+            .buttonStyle(ApexPressStyle())
+            .accessibilityLabel("Capture current visuals as a new scene")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 6)
+        .background(FocusTheme.Palette.obsidian)
     }
 
     // MARK: - Hidden HUD Fullscreen Stage
@@ -500,15 +579,13 @@ private struct FocusProjectSheet: View {
                         quickToggle("Show Frame Border", isOn: $store.preferences.showBorder)
                         Divider().overlay(FocusTheme.Palette.hairline)
                         quickToggle("Snap Corners", isOn: $store.isSnappingEnabled)
-                        Divider().overlay(FocusTheme.Palette.hairline)
-                        quickToggle("Enable Mask Mode", isOn: $store.preferences.enableMaskMode)
                     }
                     .background(FocusTheme.Palette.navPill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
                     // Direct temporary Classic v1.0 fallback toggle
                     Button {
                         dismiss()
-                        store.preferences.interfaceStyle = .classic
+                        store.setInterfaceStyle(.classic)
                     } label: {
                         HStack(spacing: 10) {
                             Image(systemName: "arrow.uturn.backward.circle")

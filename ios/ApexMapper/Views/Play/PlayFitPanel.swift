@@ -218,7 +218,7 @@ struct PlayFitPanel: View {
                     .font(.system(size: 13, weight: .semibold))
                     .lineLimit(1)
             }
-            .foregroundStyle(active ? .white : ApexTheme.Palette.textSecondary)
+            .foregroundStyle(active ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(active ? ApexTheme.Palette.action : Color.clear, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .contentShape(Rectangle())
@@ -244,7 +244,7 @@ struct PlayFitPanel: View {
                 } label: {
                     Text(slot.maskInverse ? "Mode: Cutout" : "Mode: Mask")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.onAction)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                         .background(ApexTheme.Palette.action, in: Capsule())

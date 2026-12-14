@@ -1,20 +1,43 @@
 import SwiftUI
+import ApexCore
 
 /// Studio design tokens. Every Studio view reads colours, spacing and radii from here.
 /// Names are a contract shared by all Views lanes; add tokens, never rename them.
 enum ApexTheme {
+    /// Which shell is on screen. `ProjectStore` keeps this in step with the saved preference, so the
+    /// shared sheets, canvas and timeline wear the Focus palette in Focus and stay violet in Classic v1.0.
+    static var interfaceStyle: InterfaceStyle = .classic
+
+    private static var isFocus: Bool { interfaceStyle == .focus }
+
+    private static func rgb(_ r: Double, _ g: Double, _ b: Double) -> SwiftUI.Color {
+        SwiftUI.Color(red: r / 255, green: g / 255, blue: b / 255)
+    }
+
     enum Palette {
         static let stage = SwiftUI.Color.black
-        static let base = SwiftUI.Color(red: 19/255, green: 18/255, blue: 26/255)      // app background
-        static let panel = SwiftUI.Color(red: 30/255, green: 29/255, blue: 36/255)       // charcoal panels
-        static let raised = SwiftUI.Color(red: 44/255, green: 45/255, blue: 55/255)      // lighter square controls
-        static let chrome = SwiftUI.Color(red: 44/255, green: 43/255, blue: 51/255)
+        /// App background.
+        static var base: SwiftUI.Color { isFocus ? rgb(13, 15, 19) : rgb(19, 18, 26) }
+        /// Panels and cards.
+        static var panel: SwiftUI.Color { isFocus ? rgb(20, 23, 28) : rgb(30, 29, 36) }
+        /// Lighter square controls.
+        static var raised: SwiftUI.Color { isFocus ? rgb(34, 40, 49) : rgb(44, 45, 55) }
+        static var chrome: SwiftUI.Color { isFocus ? rgb(26, 32, 40) : rgb(44, 43, 51) }
         static let hairline = SwiftUI.Color.white.opacity(0.10)
-        static let action = SwiftUI.Color(red: 90/255, green: 77/255, blue: 224/255)        // violet actions
-        static let activeTab = SwiftUI.Color(red: 0.42, green: 1, blue: 0.65)    // mint active tab
-        static let destructive = SwiftUI.Color(red: 1.0, green: 0.27, blue: 0.23)   // red destructive
-        static let live = SwiftUI.Color(red: 1.0, green: 0.27, blue: 0.23)          // on-air output
-        static let snap = SwiftUI.Color(red: 1.0, green: 0.31, blue: 0.85)
+        /// Primary actions and selection: Laser Volt in Focus, violet in Classic.
+        static var action: SwiftUI.Color { isFocus ? rgb(216, 255, 62) : rgb(90, 77, 224) }
+        /// Text and icons drawn on a solid `action` fill.
+        static var onAction: SwiftUI.Color { isFocus ? rgb(17, 22, 9) : .white }
+        /// Carets and selection in fields with a white background, where volt would vanish.
+        static var onLightField: SwiftUI.Color { isFocus ? rgb(17, 22, 9) : action }
+        /// Backing for a mark on a scene-coloured fill, so the mark keeps its contrast on dark swatches.
+        static var markBacking: SwiftUI.Color { isFocus ? action : .clear }
+        /// Secondary accent: Optic Cyan in Focus, mint in Classic. Always carries dark text.
+        static var activeTab: SwiftUI.Color { isFocus ? rgb(34, 211, 238) : SwiftUI.Color(red: 0.42, green: 1, blue: 0.65) }
+        static var destructive: SwiftUI.Color { isFocus ? rgb(255, 51, 85) : SwiftUI.Color(red: 1.0, green: 0.27, blue: 0.23) }
+        /// On-air output.
+        static var live: SwiftUI.Color { destructive }
+        static var snap: SwiftUI.Color { isFocus ? rgb(34, 211, 238) : SwiftUI.Color(red: 1.0, green: 0.31, blue: 0.85) }
         static let textPrimary = SwiftUI.Color.white.opacity(0.92)
         static let textSecondary = SwiftUI.Color.white.opacity(0.56)
         static let textTertiary = SwiftUI.Color.white.opacity(0.32)
@@ -40,12 +63,22 @@ enum ApexTheme {
     /// Fixed width of the right-hand inspector in landscape.
     static let inspectorWidth: CGFloat = 320
 
-    private static let quadRing: [SwiftUI.Color] = [
+    private static let classicQuadRing: [SwiftUI.Color] = [
         .init(red: 0.55, green: 0.36, blue: 1.0), .init(red: 0.40, green: 0.96, blue: 0.78),
         .init(red: 1.0, green: 0.62, blue: 0.20), .init(red: 0.30, green: 0.70, blue: 1.0),
         .init(red: 1.0, green: 0.36, blue: 0.56), .init(red: 0.95, green: 0.90, blue: 0.30),
         .init(red: 0.45, green: 0.90, blue: 0.35), .init(red: 0.85, green: 0.55, blue: 1.0),
     ]
+
+    /// The same ring with its two purples swapped for Optic Cyan and a cool slate.
+    private static let focusQuadRing: [SwiftUI.Color] = {
+        var ring = classicQuadRing
+        ring[0] = rgb(34, 211, 238)
+        ring[7] = rgb(148, 163, 184)
+        return ring
+    }()
+
+    private static var quadRing: [SwiftUI.Color] { isFocus ? focusQuadRing : classicQuadRing }
 
     /// Fixed hue per quad index, shared by canvas outline, layer chip and assignment strip.
     static func quadColor(index: Int) -> SwiftUI.Color {
@@ -53,7 +86,19 @@ enum ApexTheme {
     }
 
     /// Scene colour swatches offered in the scene editor (index stored by the show model).
-    static let sceneColors: [SwiftUI.Color] = quadRing
+    static var sceneColors: [SwiftUI.Color] { quadRing }
+
+    /// Factory mapping-surface colours are violet. In Focus an untouched factory colour is drawn as
+    /// its cyan counterpart; the saved preference is left alone, so Classic still shows violet and
+    /// any colour the person picked themselves is drawn exactly as picked.
+    static func mappingHex(_ hex: String) -> String {
+        guard isFocus else { return hex }
+        switch hex.uppercased() {
+        case "#4D469E": return "#0B5F73"
+        case "#6259B8": return "#0E7C96"
+        default: return hex
+        }
+    }
 
     static func sectionLabelFont() -> Font { .system(size: 11, weight: .semibold) }
     static func numberFont(_ size: CGFloat = 13) -> Font { .system(size: size, weight: .medium).monospacedDigit() }

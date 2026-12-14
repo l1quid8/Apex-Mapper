@@ -87,7 +87,7 @@ struct ShapeThumbnailStrip: View {
             ApexIconButton(
                 systemImage: "plus",
                 accessibilityLabel: "Add shape",
-                tint: .white,
+                tint: ApexTheme.Palette.onAction,
                 fill: ApexTheme.Palette.action,
                 size: 46
             ) {

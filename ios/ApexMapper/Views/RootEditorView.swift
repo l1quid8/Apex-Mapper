@@ -38,6 +38,11 @@ struct RootEditorView: View {
                   initial: true) { _, keepAwake in
             UIApplication.shared.isIdleTimerDisabled = keepAwake
         }
+        .onChange(of: store.preferences.interfaceStyle) { _, newStyle in
+            if newStyle == .classic {
+                timeline = false
+            }
+        }
     }
 
     private var classicBody: some View {
@@ -87,12 +92,6 @@ struct RootEditorView: View {
             }
         }
         .background(ApexTheme.Palette.base.ignoresSafeArea())
-        .preferredColorScheme(.dark)
-        .environment(\.thumbnailRevision, store.mediaRevision)
-        .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
-                  initial: true) { _, keepAwake in
-            UIApplication.shared.isIdleTimerDisabled = keepAwake
-        }
         .animation(store.preferences.disableAppAnimations ? nil : .easeInOut(duration: 0.18), value: store.editorMode)
         .animation(store.preferences.disableAppAnimations ? nil : .easeInOut(duration: 0.15), value: showSettingsPopover)
         .sheet(isPresented: $showProjectorSettings) {
@@ -287,7 +286,7 @@ struct RootEditorView: View {
                 showBrowser = true
             }
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(.white)
+            .foregroundStyle(ApexTheme.Palette.onAction)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(ApexTheme.Palette.action, in: Capsule())

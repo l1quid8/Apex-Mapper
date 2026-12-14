@@ -70,7 +70,10 @@ final class ProjectStore: ObservableObject {
     @Published var missingMediaBannerDismissed: Bool = false
     @Published private(set) var editingReturnTicks: Int64?
     @Published var preferences: StudioPreferences = ProjectStore.loadSavedPreferences() {
-        didSet { ProjectStore.savePreferences(preferences) }
+        didSet {
+            ApexTheme.interfaceStyle = preferences.interfaceStyle
+            ProjectStore.savePreferences(preferences)
+        }
     }
     @Published var customAdjustPresets: [SlotAdjustPreset] = []
     #if canImport(UIKit)
@@ -163,6 +166,7 @@ final class ProjectStore: ObservableObject {
         self.presentationDocument = initialDocument
         self.selectedWarpID = initialDocument.mapping.warpViews.first?.warpID
         self.statusMessage = initialStatusMessage
+        ApexTheme.interfaceStyle = self.preferences.interfaceStyle
         if restoreRecovery && self.preferences.interfaceStyle == .focus {
             let isCalibration = initialDocument.name == PresetLoader.BuiltInPreset.calibrationQuad.rawValue
             self.editorMode = isCalibration ? .mapping : .play
@@ -332,9 +336,19 @@ final class ProjectStore: ObservableObject {
         for idx in restored.mapping.warpViews.indices {
             restored.mapping.warpViews[idx].isSelected = (restored.mapping.warpViews[idx].warpID == resolvedWarpID)
         }
+        let previousCorner = selectedCornerIndex
+        let keptSameWarp = (resolvedWarpID != nil && resolvedWarpID == selectedWarpID)
         document = restored
         selectedWarpID = resolvedWarpID
-        selectedCornerIndex = nil
+        if keptSameWarp,
+           let corner = previousCorner,
+           let warpID = resolvedWarpID,
+           let warp = restored.warpView(id: warpID),
+           warp.points.indices.contains(corner) {
+            selectedCornerIndex = corner
+        } else {
+            selectedCornerIndex = nil
+        }
         activeSnapTarget = nil
 
         clampTransportToTimeline()
@@ -368,9 +382,19 @@ final class ProjectStore: ObservableObject {
         for idx in restored.mapping.warpViews.indices {
             restored.mapping.warpViews[idx].isSelected = (restored.mapping.warpViews[idx].warpID == resolvedWarpID)
         }
+        let previousCorner = selectedCornerIndex
+        let keptSameWarp = (resolvedWarpID != nil && resolvedWarpID == selectedWarpID)
         document = restored
         selectedWarpID = resolvedWarpID
-        selectedCornerIndex = nil
+        if keptSameWarp,
+           let corner = previousCorner,
+           let warpID = resolvedWarpID,
+           let warp = restored.warpView(id: warpID),
+           warp.points.indices.contains(corner) {
+            selectedCornerIndex = corner
+        } else {
+            selectedCornerIndex = nil
+        }
         activeSnapTarget = nil
 
         clampTransportToTimeline()
@@ -576,6 +600,14 @@ final class ProjectStore: ObservableObject {
         resetTransportToStart(exitTimelinePreview: true)
         lastOperationError = nil
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    func setInterfaceStyle(_ style: InterfaceStyle) {
+        guard preferences.interfaceStyle != style else { return }
+        if style == .classic, isTimelinePreviewActive {
+            exitTimelinePreview()
+        }
+        preferences.interfaceStyle = style
     }
 
     func selectWarp(_ warpID: String?) {

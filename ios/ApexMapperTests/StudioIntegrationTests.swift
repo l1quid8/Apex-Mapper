@@ -836,4 +836,90 @@ final class StudioIntegrationTests: XCTestCase {
         store.undo()
         XCTAssertEqual(store.activeSlot?.maskWarpIDs, [])
     }
+
+    func testFocusReviewFollowUpsClassicSwitchAndAccessibilityStepping() async throws {
+        let store = freshStore()
+
+        // 1. Switching to Classic from Show while timeline preview is active must exit preview cleanly.
+        let scene = store.captureScene(name: "Scene 2")
+        XCTAssertNotNil(store.appendClip(sceneID: scene.id))
+        store.enterTimelinePreview()
+        XCTAssertTrue(store.isTimelinePreviewActive)
+
+        store.setInterfaceStyle(.classic)
+        XCTAssertEqual(store.preferences.interfaceStyle, .classic)
+        XCTAssertFalse(store.isTimelinePreviewActive, "Switching to Classic must exit timeline preview")
+        XCTAssertFalse(store.isPlaying)
+        XCTAssertEqual(store.scenes.count, 2)
+
+        store.setInterfaceStyle(.focus)
+        XCTAssertEqual(store.preferences.interfaceStyle, .focus)
+
+        // 2. FocusXYPair VoiceOver stepping clamps properly and reset only touches the active pair.
+        var params = SlotAdjustParams.default
+        FocusXYPair.color.apply(x: 0.98, y: 0.02, to: &params)
+        FocusXYPair.light.apply(x: 0.72, y: 0.35, to: &params)
+
+        let steppedColor = FocusXYPair.color.stepped(dx: 0.05, dy: -0.05, from: params)
+        XCTAssertEqual(steppedColor.hue, 1.0, accuracy: 1e-6)
+        XCTAssertEqual(steppedColor.saturation, 0.0, accuracy: 1e-6)
+        XCTAssertEqual(steppedColor.brightness, 0.72, accuracy: 1e-6)
+
+        var resetColor = steppedColor
+        FocusXYPair.color.reset(in: &resetColor)
+        XCTAssertEqual(resetColor.hue, SlotAdjustParams.default.hue, accuracy: 1e-6)
+        XCTAssertEqual(resetColor.saturation, SlotAdjustParams.default.saturation, accuracy: 1e-6)
+        XCTAssertEqual(resetColor.brightness, 0.72, accuracy: 1e-6)
+
+        // 3. Clearing warp selection leaves selectedWarp nil and selecting a corner tracks accurately.
+        let warpID = try XCTUnwrap(store.document.mapping.warpViews.first?.warpID)
+        store.selectWarp(nil)
+        XCTAssertNil(store.selectedWarp)
+        XCTAssertNil(store.selectedCornerIndex)
+
+        store.selectWarp(warpID)
+        store.selectCorner(2)
+        XCTAssertEqual(store.selectedWarp?.warpID, warpID)
+        XCTAssertEqual(store.selectedCornerIndex, 2)
+
+        // 4. Undo / Redo on the same surface preserves the active corner target.
+        let originalCorner = try XCTUnwrap(store.selectedWarp?.points[2])
+        store.beginUndoGroup()
+        store.updateCorner(
+            warpID: warpID,
+            cornerIndex: 2,
+            rawPoint: NormalizedPoint(x: originalCorner.x + 0.04, y: originalCorner.y + 0.03),
+            threshold: 0
+        )
+        store.endUndoGroup()
+        store.undo()
+        XCTAssertEqual(store.selectedWarp?.warpID, warpID)
+        XCTAssertEqual(store.selectedCornerIndex, 2)
+        store.redo()
+        XCTAssertEqual(store.selectedWarp?.warpID, warpID)
+        XCTAssertEqual(store.selectedCornerIndex, 2)
+    }
+
+    func testSharedPaletteFollowsInterfaceStyle() async throws {
+        let store = freshStore()
+        defer { store.setInterfaceStyle(.focus) }
+
+        store.setInterfaceStyle(.classic)
+        XCTAssertEqual(ApexTheme.interfaceStyle, .classic)
+        let classicAction = ApexTheme.Palette.action
+        XCTAssertEqual(ApexTheme.Palette.onAction, .white)
+        XCTAssertEqual(ApexTheme.mappingHex("#4D469E"), "#4D469E", "Classic keeps the factory violet")
+        XCTAssertEqual(ShowSceneColor.name(0), "Violet")
+
+        store.setInterfaceStyle(.focus)
+        XCTAssertEqual(ApexTheme.interfaceStyle, .focus)
+        XCTAssertNotEqual(ApexTheme.Palette.action, classicAction)
+        XCTAssertNotEqual(ApexTheme.Palette.onAction, .white, "Volt fills need dark text")
+        XCTAssertEqual(ApexTheme.mappingHex("#4d469e"), "#0B5F73")
+        XCTAssertEqual(ApexTheme.mappingHex("#6259B8"), "#0E7C96")
+        XCTAssertEqual(ApexTheme.mappingHex("#FF8800"), "#FF8800", "A colour the person picked is left alone")
+        XCTAssertEqual(ShowSceneColor.name(0), "Cyan")
+        XCTAssertEqual(ShowSceneColor.name(5), "Slate")
+        XCTAssertEqual(ShowSceneColor.hex(forIndex: 0), "#8B5CF6", "The saved swatch hex never changes")
+    }
 }

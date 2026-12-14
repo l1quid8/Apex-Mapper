@@ -87,7 +87,7 @@ struct PlayEffectsPanel: View {
         Button(action: action) {
             Text(title)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(isSelected ? .white : ApexTheme.Palette.textSecondary)
+                .foregroundStyle(isSelected ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
                 .frame(maxWidth: .infinity, minHeight: 36)
                 .background(isSelected ? ApexTheme.Palette.action : Color.clear, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                 .contentShape(Rectangle())

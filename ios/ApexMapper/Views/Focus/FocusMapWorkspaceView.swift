@@ -39,7 +39,14 @@ struct FocusMapWorkspaceView: View {
     private static let stageInset: CGFloat = 10
 
     private var selectedWarp: WarpView? {
-        store.selectedWarp ?? store.document.mapping.warpViews.first
+        store.selectedWarp
+    }
+
+    private func resolvedTargetCorner(from cornerIndex: Int?) -> Int {
+        if let cornerIndex, (0..<4).contains(cornerIndex) {
+            return cornerIndex
+        }
+        return 4
     }
 
     private var canvasActiveTool: MapShapeTool {
@@ -107,13 +114,33 @@ struct FocusMapWorkspaceView: View {
                 await MainActor.run { pickedPhotoItem = nil }
             }
         }
-        .onChange(of: store.selectedWarpID) { _, _ in
+        .onAppear {
+            if store.selectedWarpID == nil, let firstID = store.document.mapping.warpViews.first?.warpID {
+                store.selectWarp(firstID)
+            }
+            targetCorner = resolvedTargetCorner(from: store.selectedCornerIndex)
+        }
+        .onChange(of: store.selectedWarpID) { _, newID in
             showingTargetPicker = false
+            if newID == nil {
+                inlinePanel = .none
+                isAddingPointOnCanvas = false
+                selectedEdgePointID = nil
+            }
             syncEdgeSelectionForCurrentSide()
             if let w = selectedWarp, w.kind == .sphere {
                 if mode == .warp { mode = .position }
                 if inlinePanel == .rounded || inlinePanel == .bendCurve { inlinePanel = .none }
                 isAddingPointOnCanvas = false
+            }
+        }
+        .onChange(of: store.selectedCornerIndex) { _, cornerIndex in
+            let next = resolvedTargetCorner(from: cornerIndex)
+            if targetCorner != next {
+                targetCorner = next
+            }
+            if cornerIndex != nil {
+                showingTargetPicker = false
             }
         }
         .onChange(of: store.document.name) { _, _ in
@@ -285,9 +312,22 @@ struct FocusMapWorkspaceView: View {
                 }
             } else {
                 Spacer()
-                Text("Tap + to add a projection surface")
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(FocusTheme.Palette.textSecondary)
+                if store.document.mapping.warpViews.isEmpty {
+                    Text("Tap + to add a projection surface")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(FocusTheme.Palette.textSecondary)
+                } else {
+                    VStack(spacing: 6) {
+                        Text("No surface selected")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Text("Tap a surface chip above or a shape on the canvas to edit.")
+                            .font(.system(size: 13))
+                            .foregroundStyle(FocusTheme.Palette.textSecondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding(.horizontal, 16)
+                }
                 Spacer()
             }
         }
@@ -328,6 +368,7 @@ struct FocusMapWorkspaceView: View {
                             )
                             Button {
                                 store.selectWarp(warp.warpID)
+                                store.selectCorner(nil)
                                 showingTargetPicker = false
                                 if inlinePanel == .toolsMenu { inlinePanel = .none }
                             } label: {
@@ -569,158 +610,239 @@ struct FocusMapWorkspaceView: View {
 
     private func relativeTrackpad(for warp: WarpView) -> some View {
         let accent = mode == .warp ? FocusTheme.Palette.cyan : FocusTheme.Palette.volt
-        let hintText: String = {
-            if !warp.isVisible { return "Hidden · Show in Layers" }
-            if mode == .warp { return "Drag to bend \(MapPadGeometryMath.sideLabels[targetSide % 4].lowercased()) edge" }
-            if mode == .mask { return "Drag to move surface" }
-            return targetCorner == 4 ? "Drag to move surface" : "Drag to align corner"
-        }()
+        let pt = MapPadGeometryMath.readoutPoint(
+            warp: warp,
+            mode: mode,
+            cornerIndex: targetCorner,
+            sideIndex: targetSide,
+            selectedEdgePointID: selectedEdgePointID
+        )
+        let hintText = trackpadHintText(for: warp)
 
         return GeometryReader { geo in
             let center = CGPoint(x: geo.size.width * 0.5, y: geo.size.height * 0.5)
             let puck = padCursor ?? center
             let active = padBaseline != nil
 
-            ZStack {
-                LinearGradient(
-                    colors: [
-                        mode == .warp
-                            ? Color(red: 14/255, green: 26/255, blue: 34/255)
-                            : Color(red: 20/255, green: 24/255, blue: 31/255),
-                        Color(red: 13/255, green: 16/255, blue: 21/255)
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-
-                // Subtle 16pt dot grid
-                Canvas { ctx, size in
-                    let step: CGFloat = 16
-                    var x: CGFloat = step
-                    while x < size.width {
-                        var y: CGFloat = step
-                        while y < size.height {
-                            ctx.fill(
-                                Path(ellipseIn: CGRect(x: x - 0.75, y: y - 0.75, width: 1.5, height: 1.5)),
-                                with: .color(Color.white.opacity(0.20))
-                            )
-                            y += step
-                        }
-                        x += step
-                    }
-                }
-                .allowsHitTesting(false)
-
-                // Hairline crosshairs
-                Path { p in
-                    p.move(to: CGPoint(x: puck.x, y: 0))
-                    p.addLine(to: CGPoint(x: puck.x, y: geo.size.height))
-                    p.move(to: CGPoint(x: 0, y: puck.y))
-                    p.addLine(to: CGPoint(x: geo.size.width, y: puck.y))
-                }
-                .stroke(accent.opacity(active ? 0.32 : 0.14), lineWidth: 1)
-                .allowsHitTesting(false)
-
-                // Crosshair puck
-                ZStack {
-                    Circle()
-                        .fill(accent.opacity(active ? 0.28 : 0.12))
-                        .frame(width: active ? 38 : 28, height: active ? 38 : 28)
-                    Circle()
-                        .stroke(accent, lineWidth: 2)
-                        .frame(width: 22, height: 22)
-                    Circle()
-                        .fill(accent)
-                        .frame(width: 6, height: 6)
-                }
-                .position(puck)
-                .allowsHitTesting(false)
-
-                if !active {
-                    Text(hintText)
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(FocusTheme.Palette.textMuted)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(FocusTheme.Palette.obsidian.opacity(0.72), in: Capsule())
-                        .offset(y: min(geo.size.height * 0.28, 34))
-                        .allowsHitTesting(false)
-                }
-            }
-            .clipShape(RoundedRectangle(cornerRadius: FocusTheme.Radius.pad, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: FocusTheme.Radius.pad, style: .continuous)
-                    .stroke(Color.white.opacity(active ? 0.28 : 0.13), lineWidth: 1)
+            trackpadVisuals(
+                size: geo.size,
+                puck: puck,
+                active: active,
+                accent: accent,
+                hintText: hintText
             )
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 1)
                     .onChanged { value in
-                        guard warp.isVisible else { return }
-                        if padBaseline == nil {
-                            let existingEdge = MapPadGeometryMath.activeEdgePoint(
-                                in: warp,
-                                side: targetSide,
-                                preferredID: selectedEdgePointID
-                            )
-                            let edgeID = existingEdge?.id ?? UUID().uuidString
-                            padBaseline = (warp, edgeID)
-                            store.beginUndoGroup()
-                        }
-                        guard let base = padBaseline else { return }
-
-                        let clampedCursor = CGPoint(
-                            x: min(max(value.location.x, 14), max(geo.size.width - 14, 14)),
-                            y: min(max(value.location.y, 14), max(geo.size.height - 14, 14))
-                        )
-                        padCursor = clampedCursor
-
-                        // Scale pad translation to normalized canvas coordinates using the active stage size.
-                        let fitted = FocusCameraMath.fittedFullFrame(
-                            in: stageSize.width > 1 ? stageSize : CGSize(width: 360, height: 202),
-                            aspect: store.effectiveCanvasAspectRatio,
-                            inset: Self.stageInset
-                        )
-                        let map = StageMapping(fitted: fitted, viewport: viewport)
-                        let denomW = max(Double(map.width), 120.0)
-                        let denomH = max(Double(map.height), 120.0)
-                        let dx = Double(value.translation.width) / denomW
-                        let dy = Double(value.translation.height) / denomH
-
-                        if let result = MapPadGeometryMath.applyingPadDelta(
-                            to: base.warp,
-                            mode: mode,
-                            cornerIndex: targetCorner,
-                            sideIndex: targetSide,
-                            edgePointID: base.edgeID,
-                            deltaX: dx,
-                            deltaY: dy,
-                            allWarps: store.document.mapping.warpViews,
-                            canvasRect: store.document.mapping.canvasRect,
-                            snapEnabled: store.isSnappingEnabled,
-                            precision: precisionMode,
-                            zoom: viewport.zoom
-                        ) {
-                            store.activeSnapTarget = result.snapTarget
-                            if let edgeID = result.activeEdgeID {
-                                selectedEdgePointID = edgeID
-                            }
-                            store.replaceWarpGeometry(result.warp)
-                        }
+                        handleTrackpadDragChanged(value, warp: warp, padSize: geo.size)
                     }
                     .onEnded { _ in
-                        if padBaseline != nil {
-                            padBaseline = nil
-                            padCursor = nil
-                            store.activeSnapTarget = nil
-                            store.endUndoGroup()
-                        }
+                        handleTrackpadDragEnded()
                     }
             )
         }
         .frame(minHeight: 112)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(activeTargetTitle(for: warp)) trackpad")
+        .accessibilityValue("X \(Int((pt.x * 100).rounded())) percent, Y \(Int((pt.y * 100).rounded())) percent")
+        .accessibilityAdjustableAction { direction in
+            let step = direction == .increment ? 0.02 : -0.02
+            nudgeFromAccessibility(dx: step, dy: 0, warp: warp)
+        }
+        .accessibilityAction(named: "Nudge Right") {
+            nudgeFromAccessibility(dx: 0.02, dy: 0, warp: warp)
+        }
+        .accessibilityAction(named: "Nudge Left") {
+            nudgeFromAccessibility(dx: -0.02, dy: 0, warp: warp)
+        }
+        .accessibilityAction(named: "Nudge Down") {
+            nudgeFromAccessibility(dx: 0, dy: 0.02, warp: warp)
+        }
+        .accessibilityAction(named: "Nudge Up") {
+            nudgeFromAccessibility(dx: 0, dy: -0.02, warp: warp)
+        }
+    }
+
+    private func trackpadHintText(for warp: WarpView) -> String {
+        if !warp.isVisible { return "Hidden · Show in Layers" }
+        if mode == .warp { return "Drag to bend \(MapPadGeometryMath.sideLabels[targetSide % 4].lowercased()) edge" }
+        if mode == .mask { return "Drag to move surface" }
+        return targetCorner == 4 ? "Drag to move surface" : "Drag to align corner"
+    }
+
+    private func trackpadVisuals(
+        size: CGSize,
+        puck: CGPoint,
+        active: Bool,
+        accent: Color,
+        hintText: String
+    ) -> some View {
+        let topColor = mode == .warp
+            ? Color(red: 14 / 255, green: 26 / 255, blue: 34 / 255)
+            : Color(red: 20 / 255, green: 24 / 255, blue: 31 / 255)
+        let bottomColor = Color(red: 13 / 255, green: 16 / 255, blue: 21 / 255)
+        let shape = RoundedRectangle(cornerRadius: FocusTheme.Radius.pad, style: .continuous)
+
+        return ZStack {
+            LinearGradient(colors: [topColor, bottomColor], startPoint: .topLeading, endPoint: .bottomTrailing)
+
+            trackpadDotGrid
+
+            Path { p in
+                p.move(to: CGPoint(x: puck.x, y: 0))
+                p.addLine(to: CGPoint(x: puck.x, y: size.height))
+                p.move(to: CGPoint(x: 0, y: puck.y))
+                p.addLine(to: CGPoint(x: size.width, y: puck.y))
+            }
+            .stroke(accent.opacity(active ? 0.32 : 0.14), lineWidth: 1)
+            .allowsHitTesting(false)
+
+            trackpadPuck(accent: accent, active: active)
+                .position(puck)
+                .allowsHitTesting(false)
+
+            if !active {
+                Text(hintText)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(FocusTheme.Palette.textMuted)
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 4)
+                    .background(FocusTheme.Palette.obsidian.opacity(0.72), in: Capsule())
+                    .offset(y: min(size.height * 0.28, 34))
+                    .allowsHitTesting(false)
+            }
+        }
+        .clipShape(shape)
+        .overlay(shape.stroke(Color.white.opacity(active ? 0.28 : 0.13), lineWidth: 1))
+    }
+
+    private var trackpadDotGrid: some View {
+        Canvas { ctx, size in
+            let step: CGFloat = 16
+            var x: CGFloat = step
+            while x < size.width {
+                var y: CGFloat = step
+                while y < size.height {
+                    ctx.fill(
+                        Path(ellipseIn: CGRect(x: x - 0.75, y: y - 0.75, width: 1.5, height: 1.5)),
+                        with: .color(Color.white.opacity(0.20))
+                    )
+                    y += step
+                }
+                x += step
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func trackpadPuck(accent: Color, active: Bool) -> some View {
+        ZStack {
+            Circle()
+                .fill(accent.opacity(active ? 0.28 : 0.12))
+                .frame(width: active ? 38 : 28, height: active ? 38 : 28)
+            Circle()
+                .stroke(accent, lineWidth: 2)
+                .frame(width: 22, height: 22)
+            Circle()
+                .fill(accent)
+                .frame(width: 6, height: 6)
+        }
+    }
+
+    private func handleTrackpadDragChanged(_ value: DragGesture.Value, warp: WarpView, padSize: CGSize) {
+        guard warp.isVisible, store.selectedWarpID == warp.warpID else { return }
+        if padBaseline == nil {
+            let existingEdge = MapPadGeometryMath.activeEdgePoint(
+                in: warp,
+                side: targetSide,
+                preferredID: selectedEdgePointID
+            )
+            let edgeID = existingEdge?.id ?? UUID().uuidString
+            padBaseline = (warp, edgeID)
+            store.beginUndoGroup()
+        }
+        guard let base = padBaseline else { return }
+
+        padCursor = CGPoint(
+            x: min(max(value.location.x, 14), max(padSize.width - 14, 14)),
+            y: min(max(value.location.y, 14), max(padSize.height - 14, 14))
+        )
+
+        // Scale pad translation to normalized canvas coordinates using the active stage size.
+        let fitted = FocusCameraMath.fittedFullFrame(
+            in: stageSize.width > 1 ? stageSize : CGSize(width: 360, height: 202),
+            aspect: store.effectiveCanvasAspectRatio,
+            inset: Self.stageInset
+        )
+        let map = StageMapping(fitted: fitted, viewport: viewport)
+        let denomW = max(Double(map.width), 120.0)
+        let denomH = max(Double(map.height), 120.0)
+        let dx = Double(value.translation.width) / denomW
+        let dy = Double(value.translation.height) / denomH
+
+        if let result = MapPadGeometryMath.applyingPadDelta(
+            to: base.warp,
+            mode: mode,
+            cornerIndex: targetCorner,
+            sideIndex: targetSide,
+            edgePointID: base.edgeID,
+            deltaX: dx,
+            deltaY: dy,
+            allWarps: store.document.mapping.warpViews,
+            canvasRect: store.document.mapping.canvasRect,
+            snapEnabled: store.isSnappingEnabled,
+            precision: precisionMode,
+            zoom: viewport.zoom
+        ) {
+            store.activeSnapTarget = result.snapTarget
+            if let edgeID = result.activeEdgeID {
+                selectedEdgePointID = edgeID
+            }
+            store.replaceWarpGeometry(result.warp)
+        }
+    }
+
+    private func handleTrackpadDragEnded() {
+        if padBaseline != nil {
+            padBaseline = nil
+            padCursor = nil
+            store.activeSnapTarget = nil
+            store.endUndoGroup()
+        }
+    }
+
+    private func nudgeFromAccessibility(dx: Double, dy: Double, warp: WarpView) {
+        guard warp.isVisible, store.selectedWarpID == warp.warpID else { return }
+        let existingEdge = MapPadGeometryMath.activeEdgePoint(
+            in: warp,
+            side: targetSide,
+            preferredID: selectedEdgePointID
+        )
+        let edgeID = existingEdge?.id ?? UUID().uuidString
+        guard let result = MapPadGeometryMath.applyingPadDelta(
+            to: warp,
+            mode: mode,
+            cornerIndex: targetCorner,
+            sideIndex: targetSide,
+            edgePointID: edgeID,
+            deltaX: dx,
+            deltaY: dy,
+            allWarps: store.document.mapping.warpViews,
+            canvasRect: store.document.mapping.canvasRect,
+            snapEnabled: store.isSnappingEnabled,
+            precision: precisionMode,
+            zoom: viewport.zoom
+        ) else {
+            return
+        }
+        store.beginUndoGroup()
+        store.activeSnapTarget = nil
+        if let activeEdgeID = result.activeEdgeID {
+            selectedEdgePointID = activeEdgeID
+        }
+        store.replaceWarpGeometry(result.warp)
+        store.endUndoGroup()
     }
 
     // MARK: - Bottom Switches (`Snap`, `Curve`, `Precision`)

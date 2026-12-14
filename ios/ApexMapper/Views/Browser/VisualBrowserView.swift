@@ -118,7 +118,7 @@ struct VisualBrowserView: View {
                     } label: {
                         Text("Apply Solid Color")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.onAction)
                             .frame(maxWidth: .infinity, minHeight: 48)
                             .background(ApexTheme.Palette.action, in: RoundedRectangle(cornerRadius: 12))
                     }
@@ -192,7 +192,7 @@ struct VisualBrowserView: View {
             )
                 .font(.system(size: 15))
                 .foregroundStyle(.black)
-                .tint(ApexTheme.Palette.action)
+                .tint(ApexTheme.Palette.onLightField)
                 .autocorrectionDisabled()
             if !searchText.isEmpty {
                 Button { searchText = "" } label: {
@@ -249,6 +249,7 @@ struct VisualBrowserView: View {
                                 .minimumScaleFactor(0.82)
                                 .padding(.horizontal, isOn ? 12 : 8)
                                 .frame(minWidth: 44, minHeight: 29)
+                                .foregroundStyle(isOn ? ApexTheme.Palette.onAction : Color.primary)
                                 .background(isOn ? ApexTheme.Palette.action : Color.clear, in: Capsule())
                                 .frame(minHeight: 38)
                                 .contentShape(Rectangle())

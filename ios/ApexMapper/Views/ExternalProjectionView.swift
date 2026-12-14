@@ -59,8 +59,8 @@ struct ExternalProjectionView: View {
             aspectRatio: store.projectionSettings.aspect.ratio
         )
         let style = store.preferences.externalMappingStyle
-        let primaryColor = Color(studioHex: style.primaryColorHex)
-        let secondaryColor = Color(studioHex: style.secondaryColorHex)
+        let primaryColor = Color(studioHex: ApexTheme.mappingHex(style.primaryColorHex))
+        let secondaryColor = Color(studioHex: ApexTheme.mappingHex(style.secondaryColorHex))
         let borderColor = Color(studioHex: style.borderColorHex)
         let warps = store.document.mapping.warpViews
         let selectedID = store.selectedWarpID

@@ -65,6 +65,20 @@ enum FocusXYPair: String, CaseIterable, Identifiable {
         }
     }
 
+    /// Steps the active XY pair by normalized `(dx, dy)` deltas with clamping (used by VoiceOver actions).
+    func stepped(dx: Double, dy: Double, from params: SlotAdjustParams) -> SlotAdjustParams {
+        let current = normalizedPoint(from: params)
+        var updated = params
+        apply(x: Double(current.x) + dx, y: Double(current.y) + dy, to: &updated)
+        return updated
+    }
+
+    /// Resets only the two parameters belonging to this XY pair back to their defaults.
+    func reset(in params: inout SlotAdjustParams) {
+        let pt = normalizedPoint(from: .default)
+        apply(x: Double(pt.x), y: Double(pt.y), to: &params)
+    }
+
     func formattedX(from params: SlotAdjustParams) -> String {
         switch self {
         case .color:
@@ -257,6 +271,29 @@ struct FocusXYPadView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(selectedPair.rawValue) XY pad")
         .accessibilityValue("\(selectedPair.horizontalTitle) \(selectedPair.formattedX(from: params)), \(selectedPair.verticalTitle) \(selectedPair.formattedY(from: params))")
+        .accessibilityAdjustableAction { direction in
+            let step = direction == .increment ? 0.05 : -0.05
+            adjustFromAccessibility(dx: step, dy: 0)
+        }
+        .accessibilityAction(named: "Increase \(selectedPair.verticalTitle)") {
+            adjustFromAccessibility(dx: 0, dy: 0.05)
+        }
+        .accessibilityAction(named: "Decrease \(selectedPair.verticalTitle)") {
+            adjustFromAccessibility(dx: 0, dy: -0.05)
+        }
+        .accessibilityAction(named: "Reset \(selectedPair.rawValue)") {
+            guard store.activeSlot != nil else { return }
+            store.updateActiveSlotAdjust(recordUndo: true) { p in
+                selectedPair.reset(in: &p)
+            }
+        }
+    }
+
+    private func adjustFromAccessibility(dx: Double, dy: Double) {
+        guard store.activeSlot != nil else { return }
+        store.updateActiveSlotAdjust(recordUndo: true) { p in
+            p = selectedPair.stepped(dx: dx, dy: dy, from: p)
+        }
     }
 
     @ViewBuilder

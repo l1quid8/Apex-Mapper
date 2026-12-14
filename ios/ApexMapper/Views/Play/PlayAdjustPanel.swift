@@ -119,7 +119,7 @@ struct PlayAdjustPanel: View {
                 } label: {
                     Image(systemName: "plus")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.onAction)
                         .frame(width: 34, height: 34)
                         .background(ApexTheme.Palette.action, in: Circle())
                 }
@@ -286,7 +286,7 @@ private struct ParameterDetailSheet: View {
                     } label: {
                         Label("Animate \(param.displayName) in Timeline", systemImage: "waveform.path.ecg")
                             .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.onAction)
                             .frame(maxWidth: .infinity, minHeight: 48)
                             .background(ApexTheme.Palette.action, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
