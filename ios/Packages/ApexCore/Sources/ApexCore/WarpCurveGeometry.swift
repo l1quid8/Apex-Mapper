@@ -142,10 +142,15 @@ public extension WarpView {
 public struct WarpMeshVertex: Equatable, Sendable {
     public var position: SIMD2<Float>
     public var uv: SIMD2<Float>
+    /// x = distance to the shape's outline in bounding-box units (drives border glow),
+    /// y = 1 for planar cutout vertices, 0 for Coons/quad vertices whose glow and corner
+    /// rounding come straight from `uv`. Layout matches `MeshWarpVertexIn` in ApexShaders.metal.
+    public var shape: SIMD2<Float>
 
-    public init(position: SIMD2<Float>, uv: SIMD2<Float>) {
+    public init(position: SIMD2<Float>, uv: SIMD2<Float>, shape: SIMD2<Float> = .zero) {
         self.position = position
         self.uv = uv
+        self.shape = shape
     }
 }
 
@@ -403,8 +408,17 @@ public enum WarpMeshBuilder {
         return coonsTriangleMesh(for: warp, subdivisions: subdivisions)
     }
 
-    /// Ear-clipped planar cutout for sharp multi-point polygons, or `nil` when the shape should use the Coons patch.
-    public static func planarCutoutMesh(for warp: WarpView) -> [WarpMeshVertex]? {
+    /// True when `warp` renders as a planar cutout, i.e. the renderer maps the whole crop rect
+    /// onto the outline's bounding box rather than pinning crop corners to the quad corners.
+    public static func usesPlanarCutout(_ warp: WarpView) -> Bool {
+        planarCutoutOutline(for: warp) != nil
+    }
+
+    /// Simple, non-degenerate outline plus its ear-clip triangulation, or `nil` when the shape
+    /// should use the Coons patch.
+    private static func planarCutoutOutline(
+        for warp: WarpView
+    ) -> (polygon: [SIMD2<Double>], triangles: [(Int, Int, Int)])? {
         guard warp.points.count == 4, warp.kind != .sphere else { return nil }
         let g = warp.shapeGeometry
         guard g.hasCustomContour, !g.edgePoints.contains(where: \.isCurved) else { return nil }
@@ -418,23 +432,75 @@ public enum WarpMeshBuilder {
         }
         polygon = simplifiedPolygon(polygon)
         guard polygon.count >= 3, !polygonSelfIntersects(polygon) else { return nil }
-        guard let triangles = earClipTriangulate(polygon) else { return nil }
-
         let minP = polygon.reduce(polygon[0]) { simd_min($0, $1) }
         let maxP = polygon.reduce(polygon[0]) { simd_max($0, $1) }
         let size = maxP - minP
         guard size.x > 1e-9, size.y > 1e-9 else { return nil }
+        guard let triangles = earClipTriangulate(polygon) else { return nil }
+        return (polygon, triangles)
+    }
 
-        return triangles.flatMap { tri in
-            [tri.0, tri.1, tri.2].map { index in
-                let p = polygon[index]
-                let planar = (p - minP) / size
-                return WarpMeshVertex(
-                    position: SIMD2<Float>(Float(p.x), Float(p.y)),
-                    uv: transformUV(SIMD2<Float>(Float(planar.x), Float(planar.y)), geometry: g)
-                )
+    /// Ear-clipped planar cutout for sharp multi-point polygons, or `nil` when the shape should use the Coons patch.
+    ///
+    /// Each ear is subdivided so every vertex can carry its distance to the outline in `shape.x`;
+    /// ear-clip vertices all sit on the outline, so without interior vertices the border glow
+    /// would have nothing to interpolate. Sampling is unaffected because the planar UV is linear
+    /// in position.
+    public static func planarCutoutMesh(for warp: WarpView) -> [WarpMeshVertex]? {
+        guard let (polygon, triangles) = planarCutoutOutline(for: warp) else { return nil }
+        let g = warp.shapeGeometry
+        let minP = polygon.reduce(polygon[0]) { simd_min($0, $1) }
+        let maxP = polygon.reduce(polygon[0]) { simd_max($0, $1) }
+        let size = maxP - minP
+        // Work in bounding-box units so the glow width matches the Coons path's UV-space width.
+        let local = polygon.map { ($0 - minP) / size }
+
+        func outlineDistance(_ q: SIMD2<Double>) -> Double {
+            var best = Double.greatestFiniteMagnitude
+            for i in local.indices {
+                let a = local[i], b = local[(i + 1) % local.count]
+                let ab = b - a
+                let t = min(max(simd_dot(q - a, ab) / max(simd_length_squared(ab), 1e-18), 0), 1)
+                best = min(best, simd_distance(q, a + ab * t))
+            }
+            return best
+        }
+        func vertex(_ q: SIMD2<Double>) -> WarpMeshVertex {
+            let p = minP + q * size
+            return WarpMeshVertex(
+                position: SIMD2<Float>(Float(p.x), Float(p.y)),
+                uv: transformUV(SIMD2<Float>(Float(q.x), Float(q.y)), geometry: g),
+                shape: SIMD2<Float>(Float(outlineDistance(q)), 1)
+            )
+        }
+
+        // Glow falls off over ~0.1 box units, so keep sub-triangles well under that.
+        let maxCellSize = 0.04
+        var verts: [WarpMeshVertex] = []
+        for (ia, ib, ic) in triangles {
+            let a = local[ia], b = local[ib], c = local[ic]
+            let longest = max(simd_distance(a, b), simd_distance(b, c), simd_distance(c, a))
+            let n = min(max(Int((longest / maxCellSize).rounded(.up)), 1), 24)
+            // Barycentric grid: point(i, j) = a + (b - a) * i/n + (c - a) * j/n for i + j <= n.
+            var grid: [[WarpMeshVertex]] = []
+            for i in 0...n {
+                var row: [WarpMeshVertex] = []
+                for j in 0...(n - i) {
+                    let q = a + (b - a) * (Double(i) / Double(n)) + (c - a) * (Double(j) / Double(n))
+                    row.append(vertex(q))
+                }
+                grid.append(row)
+            }
+            for i in 0..<n {
+                for j in 0..<(n - i) {
+                    verts += [grid[i][j], grid[i + 1][j], grid[i][j + 1]]
+                    if j + 1 < n - i {
+                        verts += [grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
+                    }
+                }
             }
         }
+        return verts
     }
 
     private static func cross(_ o: SIMD2<Double>, _ a: SIMD2<Double>, _ b: SIMD2<Double>) -> Double {

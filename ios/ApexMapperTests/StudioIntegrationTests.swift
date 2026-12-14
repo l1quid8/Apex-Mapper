@@ -79,6 +79,35 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(fitted.width, crop.width, accuracy: 1e-3)
     }
 
+    func testFitOverlayOnlyStretchesShapesTheRendererTreatsAsCutouts() {
+        let hexagon: WarpView = {
+            var warp = WarpView(kind: .quad, points: [
+                .init(x: 0.3, y: 0.2), .init(x: 0.7, y: 0.2),
+                .init(x: 0.7, y: 0.8), .init(x: 0.3, y: 0.8)
+            ])
+            warp.shapeGeometry = WarpShapeGeometry(edgePoints: [
+                WarpEdgeControlPoint(side: 1, position: .init(x: 0.9, y: 0.5)),
+                WarpEdgeControlPoint(side: 3, position: .init(x: 0.1, y: 0.5))
+            ])
+            return warp
+        }()
+        XCTAssertTrue(WarpMeshBuilder.usesPlanarCutout(hexagon))
+
+        // A plain skewed quad pins the crop corners to its own corners, so the Fit overlay must
+        // not draw it as an inscribed outline.
+        let skewedQuad = WarpView(kind: .quad, points: [
+            .init(x: 0.5, y: 0.1), .init(x: 0.9, y: 0.5),
+            .init(x: 0.5, y: 0.9), .init(x: 0.1, y: 0.5)
+        ])
+        XCTAssertFalse(WarpMeshBuilder.usesPlanarCutout(skewedQuad))
+
+        var bent = skewedQuad
+        bent.shapeGeometry = WarpShapeGeometry(edgePoints: [
+            WarpEdgeControlPoint(side: 0, position: .init(x: 0.75, y: 0.25), curve: 0.6)
+        ])
+        XCTAssertFalse(WarpMeshBuilder.usesPlanarCutout(bent))
+    }
+
     func testEditedEllipseInPlayAndOffCanvasMiniMap() async throws {
         let warp = WarpView(kind: .sphere, points: [
             .init(x: -0.25, y: 0.25), .init(x: 0.25, y: 0.25),

@@ -62,11 +62,17 @@ struct PlayFitPanel: View {
                 .fill(Color.black.opacity(0.55), style: FillStyle(eoFill: true))
                 .allowsHitTesting(false)
 
-                // Optional shape outline overlay inside crop. Stretched edge to edge because the
-                // renderer maps the whole crop rect onto the shape's bounding box.
+                // Optional shape outline overlay inside crop. Planar cutouts (sharp Add Point
+                // polygons) are stretched edge to edge because the renderer maps the whole crop
+                // onto their bounding box; quads and Bend shapes pin crop corners to quad corners
+                // instead, so they keep the proportional outline.
                 if store.preferences.showShapeOutlineInCrop,
                    let outlineWarp = store.selectedWarp ?? store.document.mapping.warpViews.first {
-                    ShapeGlyph(warp: outlineWarp, canvasAspect: store.effectiveCanvasAspectRatio, stretchesToFill: true)
+                    ShapeGlyph(
+                        warp: outlineWarp,
+                        canvasAspect: store.effectiveCanvasAspectRatio,
+                        stretchesToFill: WarpMeshBuilder.usesPlanarCutout(outlineWarp)
+                    )
                         .stroke(Color.white.opacity(0.45), style: StrokeStyle(lineWidth: 1.2, dash: [4, 3]))
                         .frame(width: r.width, height: r.height)
                         .offset(x: r.minX, y: r.minY)

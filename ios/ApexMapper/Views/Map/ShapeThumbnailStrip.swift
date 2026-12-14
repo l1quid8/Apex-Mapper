@@ -165,7 +165,7 @@ struct ShapeThumbnailStrip: View {
 /// spans the full canvas width, while a Y unit spans only the canvas height.
 ///
 /// `stretchesToFill` instead maps the outline's bounding box onto the whole rect, matching how the
-/// renderer lays the crop rect over a shape (used by the Play Fit crop overlay).
+/// renderer lays the crop rect over a planar cutout (used by the Play Fit crop overlay).
 struct ShapeGlyph: Shape {
     let outline: Path
     let canvasAspect: Double
