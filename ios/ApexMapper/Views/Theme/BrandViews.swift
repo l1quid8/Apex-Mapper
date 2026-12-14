@@ -1,5 +1,19 @@
 import SwiftUI
 
+/// The Apex Mapper prism diamond mark for dark surfaces (e.g. compact header button).
+struct BrandMark: View {
+    var size: CGFloat = 36
+
+    var body: some View {
+        Image("ApexMapperMark")
+            .resizable()
+            .interpolation(.high)
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .accessibilityLabel("Apex Mapper")
+    }
+}
+
 /// The Apex Mapper horizontal lockup (diamond mark plus wordmark) for dark surfaces.
 struct BrandLockup: View {
     var height: CGFloat = 40
