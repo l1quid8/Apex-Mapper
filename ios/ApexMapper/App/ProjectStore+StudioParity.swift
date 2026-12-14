@@ -608,9 +608,42 @@ extension ProjectStore {
               let scene = show.scene(id: show.clips[clipIdx].sceneID),
               let slot = scene.slots.first(where: { $0.slotID == slotID }) else { return }
         var lanes = show.clips[clipIdx].paramLanes
-        if lanes.contains(where: { $0.slotID == slotID && $0.param == param }) { return }
+        if lanes.contains(where: { $0.slotID == slotID && $0.effect == nil && $0.param == param }) { return }
         let baseValue = param.normalizedValue(from: slot)
         lanes.append(.flat(slotID: slotID, param: param, value: baseValue))
+        show.clips[clipIdx].paramLanes = lanes
+        working.play.show = show
+        pushUndoSnapshot()
+        document = working
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    /// Adds a curve driving one dial of an effect on a slot. Inserts the effect into the clip's scene
+    /// (and the live bank when that scene is active) if the slot doesn't have it yet.
+    func addClipEffectLane(clipID: String, slotID: String, target: EffectCurveTarget) {
+        var working = Self.synchronizedSnapshot(document)
+        guard var show = working.play.show,
+              let clipIdx = show.clips.firstIndex(where: { $0.id == clipID }),
+              let sceneIdx = show.scenes.firstIndex(where: { $0.id == show.clips[clipIdx].sceneID }),
+              let slotIdx = show.scenes[sceneIdx].slots.firstIndex(where: { $0.slotID == slotID }) else { return }
+        var lanes = show.clips[clipIdx].paramLanes
+        if lanes.contains(where: { $0.slotID == slotID && $0.effect == target }) { return }
+        var slot = show.scenes[sceneIdx].slots[slotIdx]
+        if target.stackIndex(in: slot) == nil {
+            slot.fxStack.append(.make(target.kind))
+            show.scenes[sceneIdx].slots[slotIdx] = slot
+            if show.scenes[sceneIdx].id == show.activeSceneID,
+               let liveIdx = working.play.slots.firstIndex(where: { $0.slotID == slotID }) {
+                working.play.slots[liveIdx].fxStack.append(.make(target.kind))
+            }
+        }
+        let value = target.normalizedValue(from: slot)
+        lanes.append(ClipParamLane(
+            slotID: slotID,
+            param: .opacity,
+            effect: target,
+            keyframes: [ParamKeyframe(time: 0.0, value: value), ParamKeyframe(time: 1.0, value: value)]
+        ))
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
         pushUndoSnapshot()

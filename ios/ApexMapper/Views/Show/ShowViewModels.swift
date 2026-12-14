@@ -70,6 +70,7 @@ struct ShowActions {
     var openClipScene: (String) -> Void = { _ in }
 
     var addParamLane: (String, String, TimelineParamKind) -> Void = { _, _, _ in }
+    var addEffectLane: (String, String, EffectCurveTarget) -> Void = { _, _, _ in }
     var updateParamLane: (String, ClipParamLane, Bool) -> Void = { _, _, _ in }
     var flattenParamLane: (String, String) -> Void = { _, _ in }
     var removeParamLane: (String, String) -> Void = { _, _ in }
