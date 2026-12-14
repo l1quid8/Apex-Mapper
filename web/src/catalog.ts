@@ -78,6 +78,25 @@ export function fxUniforms(item: FX): [number, number, number, number] {
   const p2 = Number.isFinite(rawY) ? rawY : 0;
   return [e.code, p1, intensity, p2];
 }
+export type Dial = { key: string; label: string; min: number; max: number };
+// Dials a timeline effect curve can drive, intensity first. Matches the iOS
+// `PostFXKind.curveDials` table; ranges follow the effect sliders above.
+const secondDials: Record<string, Dial[]> = {
+  fx_tile: [{ key: "tiles", label: "Tiles", min: 2, max: 10 }],
+  fx_kaleido: [{ key: "slices", label: "Slices", min: 2, max: 64 }],
+  fx_zoom: [{ key: "zoom", label: "Amount", min: 0.5, max: 4 }],
+  fx_rotate: [{ key: "speed", label: "Speed", min: -1, max: 1 }],
+  fx_color_cycle: [{ key: "speed", label: "Speed", min: 0, max: 2 }],
+  fx_gaussian_blur: [{ key: "radius", label: "Radius", min: 0, max: 8 }],
+  fx_slide: [
+    { key: "speed", label: "Speed X", min: -1, max: 1 },
+    { key: "speedY", label: "Speed Y", min: -1, max: 1 },
+  ],
+};
+export const dials = (e: Spec): Dial[] => [
+  { key: "intensity", label: "Intensity", min: 0, max: 1 },
+  ...(secondDials[e.kind] ?? []),
+];
 export function moveFX(s: Slot, from: number, to: number, pre: boolean) {
   const arr = s.fxStack,
     wasPre = from < s.fxCropSplitIndex;

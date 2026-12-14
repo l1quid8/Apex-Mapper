@@ -12,12 +12,18 @@ import {
   Layers3,
   GripHorizontal,
 } from "lucide-react";
-import { type Scene, type Lane } from "./document";
+import { type Scene, type Slot } from "./document";
+import { dials, effects, spec, type Dial, type Spec } from "./catalog";
 import { clamp } from "./geometry";
 import { Pod, type Props } from "./controls";
 import {
   params,
   laneFor,
+  fxLaneFor,
+  lanesOf,
+  laneName,
+  isFX,
+  type AnyLane,
   evaluate,
   resolve,
   total,
@@ -62,8 +68,9 @@ export function Show({ app }: Props) {
     slot =
       scene.slots.find((s) => s.slotID === slotID) ??
       scene.slots[scene.activeSlotIndex];
-  const lanes =
-      clip?.apexParamLanes.filter((l) => l.slotID === slot.slotID) ?? [],
+  const lanes = (clip ? lanesOf(clip) : []).filter(
+      (l) => l.slotID === slot.slotID,
+    ),
     lane = lanes.find((l) => l.id === laneID) ?? lanes[0];
   const scroller = useRef<HTMLDivElement>(null),
     grip = useRef(0),
@@ -129,6 +136,36 @@ export function Show({ app }: Props) {
     }
     laneSelect(l.id);
   }
+  // Adds the effect to the clip's scene (and the live bank when that scene is
+  // cued) if the visual lacks it, then a curve for one of its dials.
+  function addFXLane(e: Spec, d: Dial, c = clip, s = slot) {
+    let l = c.apexFXLanes?.find(
+      (l) => l.slotID === s.slotID && l.effect === e.kind && l.key === d.key,
+    );
+    if (!l) {
+      const bank = scenes.find((x) => x.id === c.sceneID)!;
+      edit("Animate " + e.label, () => {
+        const add = (v?: Slot) => {
+          if (v && !v.fxStack.some((x) => spec(x)?.kind === e.kind))
+            v.fxStack.push({
+              kind: e.kind,
+              isEnabled: true,
+              params: {
+                intensity: e.intensity,
+                ...(e.key && { [e.key]: e.initial }),
+              },
+            });
+        };
+        const target = bank.slots.find((v) => v.slotID === s.slotID);
+        add(target);
+        if (bank.id === show.activeSceneID)
+          add(p.slots.find((v) => v.slotID === s.slotID));
+        l = fxLaneFor(target ?? s, e, d);
+        (c.apexFXLanes ??= []).push(l);
+      });
+    }
+    if (l) laneSelect(l.id);
+  }
   function expand(c = clip) {
     if (!c) {
       app.open("Scenes");
@@ -139,16 +176,14 @@ export function Show({ app }: Props) {
     const bank = scenes.find((s) => s.id === c.sceneID)!,
       v = bank.slots[bank.activeSlotIndex];
     slotSelect(v.slotID);
-    if (!c.apexParamLanes.some((l) => l.slotID === v.slotID))
+    if (!lanesOf(c).some((l) => l.slotID === v.slotID))
       addLane("opacity", c, v);
   }
   useEffect(() => {
     if (app.panel === "Curves") {
       if (hit) {
         expand(hit.clip);
-        const last = hit.clip.apexParamLanes.find(
-          (l) => l.id === app.targetLane,
-        );
+        const last = lanesOf(hit.clip).find((l) => l.id === app.targetLane);
         app.targetLane = "";
         if (last) {
           slotSelect(last.slotID);
@@ -213,7 +248,7 @@ export function Show({ app }: Props) {
     edit("Capture scene", () => scenes.push(s));
     app.toast("Captured " + s.name);
   }
-  function keyEdit(e: PointerEvent<SVGSVGElement>, down: boolean, l: Lane) {
+  function keyEdit(e: PointerEvent<SVGSVGElement>, down: boolean, l: AnyLane) {
     const r = e.currentTarget.getBoundingClientRect(),
       x = clamp((e.clientX - r.left) / r.width),
       y = clamp(1 - (e.clientY - r.top) / r.height),
@@ -689,7 +724,7 @@ export function Show({ app }: Props) {
                         edit("Duplicate clip", () => {
                           const copy = structuredClone(clip);
                           copy.id = uid();
-                          for (const l of copy.apexParamLanes) {
+                          for (const l of lanesOf(copy)) {
                             l.id = uid();
                             l.keyframes.forEach((k) => (k.id = uid()));
                           }
@@ -747,11 +782,7 @@ export function Show({ app }: Props) {
                             (s) => s.slotID === e.target.value,
                           )!;
                           slotSelect(v.slotID);
-                          if (
-                            !clip.apexParamLanes.some(
-                              (l) => l.slotID === v.slotID,
-                            )
-                          )
+                          if (!lanesOf(clip).some((l) => l.slotID === v.slotID))
                             addLane("opacity", clip, v);
                         }}
                       >
@@ -775,6 +806,31 @@ export function Show({ app }: Props) {
                           <option key={k}>{k}</option>
                         ))}
                       </select>
+                      <select
+                        aria-label="Add effect curve"
+                        value=""
+                        onChange={(ev) => {
+                          const [kind, key] = ev.target.value.split("|"),
+                            e = effects.find((x) => x.kind === kind)!;
+                          addFXLane(
+                            e,
+                            dials(e).find((d) => d.key === key)!,
+                          );
+                        }}
+                      >
+                        <option value="" disabled>
+                          + Effect
+                        </option>
+                        {effects.map((e) => (
+                          <optgroup key={e.kind} label={e.label}>
+                            {dials(e).map((d) => (
+                              <option key={d.key} value={e.kind + "|" + d.key}>
+                                {e.label} {d.label}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
+                      </select>
                       <button onClick={() => set(1)}>Done</button>
                     </div>
                     <div className="row">
@@ -784,7 +840,7 @@ export function Show({ app }: Props) {
                           className={l === lane ? "on" : ""}
                           onClick={() => laneSelect(l.id)}
                         >
-                          {l.param}
+                          {laneName(l)}
                         </button>
                       ))}
                     </div>
@@ -846,12 +902,12 @@ export function Show({ app }: Props) {
                           </button>
                           <button
                             onClick={() =>
-                              edit("Delete curve", () =>
-                                clip.apexParamLanes.splice(
-                                  clip.apexParamLanes.indexOf(lane),
-                                  1,
-                                ),
-                              )
+                              edit("Delete curve", () => {
+                                const list: AnyLane[] = isFX(lane)
+                                  ? clip.apexFXLanes!
+                                  : clip.apexParamLanes;
+                                list.splice(list.indexOf(lane), 1);
+                              })
                             }
                           >
                             Delete curve

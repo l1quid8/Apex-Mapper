@@ -561,10 +561,14 @@ export function Deck({ app }: Props) {
                     slots.splice(i, 1);
                     p.activeSlotIndex = Math.min(i, slots.length - 1);
                     for (const c of p.show.clips)
-                      if (c.sceneID === p.show.activeSceneID)
+                      if (c.sceneID === p.show.activeSceneID) {
                         c.apexParamLanes = c.apexParamLanes.filter(
                           (l) => l.slotID !== s.slotID,
                         );
+                        c.apexFXLanes = c.apexFXLanes?.filter(
+                          (l) => l.slotID !== s.slotID,
+                        );
+                      }
                     app.open("");
                   })
                 }
