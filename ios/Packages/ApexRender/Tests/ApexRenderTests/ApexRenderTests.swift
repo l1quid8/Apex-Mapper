@@ -285,6 +285,33 @@ final class ApexRenderTests: XCTestCase {
         XCTAssertTrue((110...145).contains(slideHalfTL.g), "Expected ~128 green at 50% slide mix, got \(slideHalfTL.g)")
         XCTAssertLessThan(slideHalfTL.b, 20)
 
+        // Slide with explicit speedY=0 must render identically to legacy Slide with no speedY key
+        var explicitZeroY = FXItem.make(.slide, isEnabled: true, intensity: 0.5, param1: 0.5)
+        explicitZeroY.params[PostFXKind.slideVerticalSpeedKey] = 0.0
+        XCTAssertTrue(renderFX(explicitZeroY, elapsed: 1.0))
+        let slideExplicitZeroTL = readBGRA(from: targetTex, x: 8, y: 8)
+        XCTAssertEqual(slideExplicitZeroTL.r, slideHalfTL.r)
+        XCTAssertEqual(slideExplicitZeroTL.g, slideHalfTL.g)
+        XCTAssertEqual(slideExplicitZeroTL.b, slideHalfTL.b)
+
+        // Vertical slide by half-frame (time=1.0, speed=0, speedY=0.5) at intensity 0.5 blends Red (TL) and Blue (BL) 50/50
+        var verticalSlide = FXItem.make(.slide, isEnabled: true, intensity: 0.5, param1: 0.0)
+        verticalSlide.params[PostFXKind.slideVerticalSpeedKey] = 0.5
+        XCTAssertTrue(renderFX(verticalSlide, elapsed: 1.0))
+        let slideVertTL = readBGRA(from: targetTex, x: 8, y: 8)
+        XCTAssertTrue((110...145).contains(slideVertTL.r), "Expected ~128 red at 50% vertical slide mix, got \(slideVertTL.r)")
+        XCTAssertLessThan(slideVertTL.g, 20)
+        XCTAssertTrue((110...145).contains(slideVertTL.b), "Expected ~128 blue at 50% vertical slide mix, got \(slideVertTL.b)")
+
+        // Diagonal slide by half-frame (time=1.0, speed=0.5, speedY=0.5) at intensity 0.5 blends Red (TL) and White (BR) -> ~(255, 128, 128)
+        var diagonalSlide = FXItem.make(.slide, isEnabled: true, intensity: 0.5, param1: 0.5)
+        diagonalSlide.params[PostFXKind.slideVerticalSpeedKey] = 0.5
+        XCTAssertTrue(renderFX(diagonalSlide, elapsed: 1.0))
+        let slideDiagTL = readBGRA(from: targetTex, x: 8, y: 8)
+        XCTAssertGreaterThan(slideDiagTL.r, 230)
+        XCTAssertTrue((110...145).contains(slideDiagTL.g), "Expected ~128 green at 50% diagonal slide mix, got \(slideDiagTL.g)")
+        XCTAssertTrue((110...145).contains(slideDiagTL.b), "Expected ~128 blue at 50% diagonal slide mix, got \(slideDiagTL.b)")
+
         // Rotate at intensity 0 must be a pure no-op even at elapsed = 1.0 (quarter turn)
         XCTAssertTrue(renderFX(FXItem.make(.rotate, isEnabled: true, intensity: 0.0, param1: 0.25), elapsed: 1.0))
         let rotZeroTL = readBGRA(from: targetTex, x: 8, y: 8)

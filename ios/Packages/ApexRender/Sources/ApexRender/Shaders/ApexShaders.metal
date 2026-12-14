@@ -448,7 +448,7 @@ fragment float4 apex_post_fx_fragment(
         case 11: { // slide
             float speed = u.param1;
             constexpr sampler repeatSampler(mag_filter::linear, min_filter::linear, address::repeat);
-            float2 shifted = uv + float2(u.time * speed, 0.0);
+            float2 shifted = uv + float2(u.time * speed, u.time * u.aux.x);
             float4 fxColor = sourceTex.sample(repeatSampler, shifted);
             return mix(base, fxColor, amt);
         }

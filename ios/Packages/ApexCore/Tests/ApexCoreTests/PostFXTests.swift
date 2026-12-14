@@ -70,3 +70,23 @@ final class PostFXTests: XCTestCase {
         }
     }
 }
+
+final class SlideVerticalSpeedContractTests: XCTestCase {
+    func testSlideVerticalSpeedDefaultsToZeroAndRoundTrips() throws {
+        var item = FXItem.make(.slide, param1: 0.4)
+        XCTAssertEqual(item.resolvedSlideSpeedY, 0.0)
+        XCTAssertNil(item.params[PostFXKind.slideVerticalSpeedKey])
+
+        item.params[PostFXKind.slideVerticalSpeedKey] = -0.6
+        let decoded = try JSONDecoder().decode(FXItem.self, from: JSONEncoder().encode(item))
+        XCTAssertEqual(decoded.resolvedSlideSpeedY, -0.6, accuracy: 1e-9)
+        XCTAssertEqual(decoded.resolvedParam1, 0.4, accuracy: 1e-9)
+
+        item.params[PostFXKind.slideVerticalSpeedKey] = .nan
+        XCTAssertEqual(item.resolvedSlideSpeedY, 0.0)
+
+        var rotate = FXItem.make(.rotate)
+        rotate.params[PostFXKind.slideVerticalSpeedKey] = 0.5
+        XCTAssertEqual(rotate.resolvedSlideSpeedY, 0.0)
+    }
+}

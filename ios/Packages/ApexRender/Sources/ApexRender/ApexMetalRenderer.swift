@@ -638,7 +638,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             effectKind: stage.kind.effectCode,
             time: elapsed,
             intensity: stage.intensity,
-            param1: stage.param1
+            param1: stage.param1,
+            aux: SIMD4<Float>(stage.param2, 0, 0, 0)
         )
         enc.setFragmentBytes(&uniforms, length: MemoryLayout<FXUniforms>.stride, index: 0)
         enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)

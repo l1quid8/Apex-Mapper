@@ -117,6 +117,10 @@ public enum PostFXKind: String, CaseIterable, Identifiable, Equatable, Hashable,
         }
     }
 
+    /// Params key for Slide's vertical scroll speed. Absent in projects saved before the Slide pad,
+    /// which reads as 0 (horizontal-only scroll, exactly as before).
+    public static let slideVerticalSpeedKey = "speedY"
+
     /// Resolves normalized `FXItem.normalizedKind` values (and common aliases) into a `PostFXKind`.
     public init?(normalizedKind: String) {
         let key = normalizedKind
@@ -196,6 +200,15 @@ public extension FXItem {
         }
         let raw = params[fxKind.primaryParamKey] ?? params["param1"] ?? fxKind.defaultParam1
         return raw.isFinite ? raw : fxKind.defaultParam1
+    }
+
+    /// Slide's vertical scroll speed (`params["speedY"]`), 0 when absent, non-finite or not a Slide.
+    /// Same sampling convention as the horizontal `speed`: the shader samples `uv + time * speed`,
+    /// so a positive value moves the picture toward the top of the frame.
+    var resolvedSlideSpeedY: Double {
+        guard postFXKind == .slide,
+              let raw = params[PostFXKind.slideVerticalSpeedKey], raw.isFinite else { return 0.0 }
+        return raw
     }
 }
 

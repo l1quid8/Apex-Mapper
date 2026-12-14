@@ -63,7 +63,7 @@ vec3 visual(int id,vec2 p,float t){
 `;
 const effects = translate(
   section(base, "static float3 rotateHue", "static float3 spectral") +
-    "vec4 effect(sampler2D sourceTex,vec2 uv,int code,float param1,float intensity,float time){\n" +
+    "vec4 effect(sampler2D sourceTex,vec2 uv,int code,float param1,float param2,float intensity,float time){\n" +
     section(
       base,
       "float amt = saturate(u.intensity);",
@@ -71,6 +71,11 @@ const effects = translate(
     )
       .replaceAll("float2 uv = in.uv;", "")
       .replaceAll("u.effectKind", "code")
+      .replaceAll("u.aux.x", "param2")
+      .replaceAll(
+        "float2(u.time * speed, 0.0)",
+        "float2(u.time * speed, u.time * param2)",
+      )
       .replaceAll("u.", "")
       .replace(/constexpr sampler repeatSampler.*;/, "")
       .replaceAll("sourceTex.sample(linearSampler,", "texture(sourceTex,")

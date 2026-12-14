@@ -1,0 +1,100 @@
+.slidePad {
+  display: grid;
+  gap: 8px;
+}
+.slidePadHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #c5cbd6;
+}
+.slidePadHead output {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--volt);
+}
+.slidePadHead output.stopped {
+  color: var(--muted);
+}
+.slidePadPlane {
+  position: relative;
+  width: 100%;
+  height: 156px;
+  border-radius: 14px;
+  background: rgba(16, 20, 26, 0.92);
+  box-shadow: inset 0 0 0 1px var(--line);
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+  user-select: none;
+  outline: none;
+}
+.slidePadPlane:focus-visible {
+  box-shadow: inset 0 0 0 1.5px var(--volt);
+}
+.slidePadPlane:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #ffffff38 0.75px, transparent 1px)
+    center/16px 16px;
+  pointer-events: none;
+}
+.slidePadInset {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+}
+.slidePadVector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.slidePadVector .axis {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.slidePadVector .vec {
+  stroke: var(--volt);
+  stroke-opacity: 0.55;
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.slidePadCenter {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  transform: translate(-50%, -50%);
+}
+.slidePadPuck {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: var(--volt);
+  border: 2px solid #111609;
+  box-shadow: 0 0 0 5px rgba(216, 255, 62, 0.22);
+}
+.slidePadPlane.stopped .slidePadPuck {
+  background: #222831;
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+.slidePadHint {
+  position: absolute;
+  right: 8px;
+  bottom: 5px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.34);
+  pointer-events: none;
+}
