@@ -125,6 +125,14 @@ public enum SlidePadMath {
         return "Stopped"
     }
 
+    /// True when two stored velocities are the same for editing purposes.
+    public static func isSameVelocity(
+        _ a: (speedX: Double, speedY: Double),
+        _ b: (speedX: Double, speedY: Double)
+    ) -> Bool {
+        abs(a.speedX - b.speedX) <= 1e-6 && abs(a.speedY - b.speedY) <= 1e-6
+    }
+
     private static func clamp(_ value: Double, _ lower: Double, _ upper: Double) -> Double {
         min(max(value, lower), upper)
     }
