@@ -590,31 +590,58 @@ struct ShowTimelineView: View {
             }
 
             if expandedVisualClipIDs.contains(clip.id), let slotID = firstSlotID {
-                HStack(spacing: 8) {
-                    addCurveButton("Add Parameter Curve", systemImage: "plus") {
-                        addParamTarget = AddParamTarget(clipID: clip.id, slotID: slotID)
+                let addParam = { addParamTarget = AddParamTarget(clipID: clip.id, slotID: slotID) }
+                let addEffect = { addEffectTarget = AddParamTarget(clipID: clip.id, slotID: slotID) }
+                // Stay inside this clip's column so the buttons never spill over
+                // the next scene: full labels, then short labels, then icons only.
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) {
+                        addCurveButton("Add Parameter Curve", systemImage: "plus", action: addParam)
+                        addCurveButton("Add Effect Curve", systemImage: "sparkles", action: addEffect)
                     }
-                    addCurveButton("Add Effect Curve", systemImage: "sparkles") {
-                        addEffectTarget = AddParamTarget(clipID: clip.id, slotID: slotID)
+                    HStack(spacing: 6) {
+                        addCurveButton("Param", systemImage: "plus", accessibilityTitle: "Add Parameter Curve", action: addParam)
+                        addCurveButton("Effect", systemImage: "sparkles", accessibilityTitle: "Add Effect Curve", action: addEffect)
+                    }
+                    HStack(spacing: 6) {
+                        addCurveButton("Add Parameter Curve", systemImage: "plus", iconOnly: true, action: addParam)
+                        addCurveButton("Add Effect Curve", systemImage: "sparkles", iconOnly: true, action: addEffect)
                     }
                 }
+                .frame(width: width, alignment: .leading)
                 .offset(x: x)
             }
         }
         .frame(width: totalWidth, alignment: .leading)
     }
 
-    private func addCurveButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+    private func addCurveButton(
+        _ title: String,
+        systemImage: String,
+        accessibilityTitle: String? = nil,
+        iconOnly: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
-            Label(title, systemImage: systemImage)
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(ApexTheme.Palette.activeTab)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
-                .background(ApexTheme.Palette.panel, in: Capsule())
-                .overlay(Capsule().stroke(ApexTheme.Palette.activeTab.opacity(0.4), lineWidth: 1))
+            Group {
+                if iconOnly {
+                    Image(systemName: systemImage)
+                        .frame(width: 14)
+                } else {
+                    Label(title, systemImage: systemImage)
+                }
+            }
+            .font(.system(size: 11, weight: .semibold))
+            .lineLimit(1)
+            .fixedSize()
+            .foregroundStyle(ApexTheme.Palette.activeTab)
+            .padding(.horizontal, iconOnly ? 8 : 10)
+            .padding(.vertical, 6)
+            .background(ApexTheme.Palette.panel, in: Capsule())
+            .overlay(Capsule().stroke(ApexTheme.Palette.activeTab.opacity(0.4), lineWidth: 1))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(accessibilityTitle ?? title)
     }
 
     // MARK: - Audio Track Row
