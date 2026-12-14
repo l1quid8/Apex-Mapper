@@ -72,6 +72,8 @@ struct ShowTimelineView: View {
         // Floating purple `+` button matching Lazy Lighting (`Add to Timeline`). It floats over
         // the scrolling tracks, so it fades out while it would cover a clip's add-curve buttons
         // or the curve being edited, and comes back once they are scrolled clear or closed.
+        // It stays reachable for VoiceOver, which moves between controls rather than screen
+        // positions, so a faded `+` never leaves VoiceOver without Add to Timeline.
         .overlayPreferenceValue(FloatingButtonObstacleKey.self) { obstacles in
             GeometryReader { proxy in
                 let frame = addButtonFrame(in: proxy.size)
@@ -79,7 +81,6 @@ struct ShowTimelineView: View {
                 addToTimelineButton
                     .opacity(blocked ? 0 : 1)
                     .allowsHitTesting(!blocked)
-                    .accessibilityHidden(blocked)
                     .animation(.easeOut(duration: 0.15), value: blocked)
                     .position(x: frame.midX, y: frame.midY)
             }
