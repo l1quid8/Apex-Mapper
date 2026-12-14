@@ -403,7 +403,10 @@
   top: auto;
   left: 50%;
   transform: translateX(-50%);
-  bottom: max(126px, calc(105px + env(safe-area-inset-bottom)));
+  bottom: max(
+    clamp(104px, 50cqh - 28.125cqw - 83px, 126px),
+    calc(94px + env(safe-area-inset-bottom))
+  );
   flex-direction: row;
   gap: clamp(2px, 2cqw, 14px);
   border: none;
@@ -506,12 +509,20 @@
   }
 }
 @container (height < 590px) {
-  .portrait .deckTools,
-  .portrait .stageRail {
-    bottom: 98px;
+  .portrait .deckTools button,
+  .portrait .stageRail button {
+    min-height: 44px;
+    gap: 1px;
+  }
+  .portrait .orbAnchor {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .portrait .orb {
+    width: 56px;
+    height: 56px;
   }
   .portrait .capsule {
-    bottom: 19px;
+    bottom: max(19px, env(safe-area-inset-bottom));
   }
 }
 .slotLabel small {
@@ -564,12 +575,13 @@
   border-radius: 11px;
 }
 @container (width < 360px) {
+  .slotLabel .prefix,
   .slotLabel strong {
     display: none;
   }
   .slotLabel small {
-    white-space: normal;
-    font-size: 9px;
+    white-space: nowrap;
+    font-size: 10px;
   }
   .capsule .slot {
     gap: 4px;

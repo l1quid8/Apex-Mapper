@@ -491,3 +491,30 @@ test("opacity ring clamps at the top and crop gestures do not trigger global und
   await expect(p.locator(".cropMenu")).toBeVisible();
   expect((await doc(p)).play.slots[0].cropRect.w).toBeCloseTo(0.5);
 });
+
+test("small portrait phones keep the tool arc clear of 16:9 output and the orb", async ({
+  page: p,
+}) => {
+  await p.getByTitle("Hide workbench").click();
+  for (const [width, height] of [
+    [320, 568],
+    [375, 667],
+    [393, 852],
+    [430, 932],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await expect(p.locator(".capsule")).toBeVisible();
+    const frame = (await p.locator(".frame").boundingBox())!,
+      orb = (await p.locator(".orb").boundingBox())!;
+    const bottom = frame.y + frame.height / 2 + (frame.width * 9) / 32;
+    for (const el of await p
+      .locator(".deckTools button, .capsule button")
+      .all()) {
+      const b = (await el.boundingBox())!;
+      expect(b.width).toBeGreaterThanOrEqual(44);
+      expect(b.height).toBeGreaterThanOrEqual(44);
+      expect(b.y).toBeGreaterThan(bottom);
+      expect(b.x + b.width < orb.x || b.y + b.height < orb.y).toBeTruthy();
+    }
+  }
+});

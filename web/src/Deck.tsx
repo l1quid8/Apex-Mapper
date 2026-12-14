@@ -236,7 +236,8 @@ export function Deck({ app }: Props) {
         {mobile ? (
           <span className="slotLabel">
             <small>
-              Slot {String(index + 1).padStart(2, "0")} /{" "}
+              <span className="prefix">Slot </span>
+              {String(index + 1).padStart(2, "0")} /{" "}
               {String(slots.length).padStart(2, "0")}
             </small>
             <strong>{v.name}</strong>
