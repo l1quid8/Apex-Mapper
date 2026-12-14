@@ -177,10 +177,13 @@ test("timeline, split, unique scene, exact return and recovery", async ({
   await mode(p, "Show");
   await p.locator(".addScene").click();
   await button(p.locator(".clipActions"), "Curves").click();
+  // Opening a clip's curves adds nothing on its own.
+  await expect(p.locator(".automation svg")).toHaveCount(0);
+  expect((await doc(p)).play.show.clips[0].apexParamLanes).toHaveLength(0);
   await p.getByLabel("Add parameter curve").selectOption("hue");
   await p.locator(".automation svg").click({ position: { x: 48, y: 64 } });
   expect(
-    (await doc(p)).play.show.clips[0].apexParamLanes[1].keyframes,
+    (await doc(p)).play.show.clips[0].apexParamLanes[0].keyframes,
   ).toHaveLength(3);
   // Effect curves leave the scene's effects alone and take tap-to-add points too.
   const fxBefore = (await doc(p)).play.show.scenes[0].slots[0].fxStack.map(
