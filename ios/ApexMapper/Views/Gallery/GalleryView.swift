@@ -8,6 +8,7 @@ struct GalleryView: View {
     @ObservedObject var store: ProjectStore
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var pendingPreset: PresetLoader.BuiltInPreset?
     @State private var showImporter = false
     @State private var showExporter = false
@@ -67,6 +68,9 @@ struct GalleryView: View {
             Text("Gallery")
                 .font(.headline)
                 .foregroundStyle(ApexTheme.Palette.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .layoutPriority(1)
                 .accessibilityAddTraits(.isHeader)
 
             Spacer(minLength: ApexTheme.Space.s)
@@ -119,17 +123,23 @@ struct GalleryView: View {
     }
 
     private func headerActionLabel(_ title: String, systemImage: String, filled: Bool) -> some View {
+        // At accessibility text sizes the worded buttons would crowd the title out of the row, so they
+        // drop to icons; the long-press large content viewer still shows the word.
         Label(title, systemImage: systemImage)
+            .labelStyle(HeaderActionLabelStyle(iconOnly: dynamicTypeSize.isAccessibilitySize))
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
             .fixedSize()
             .foregroundStyle(filled ? Color.white : ApexTheme.Palette.textPrimary)
             .padding(.horizontal, ApexTheme.Space.m)
-            .frame(minHeight: ApexTheme.minTarget)
+            .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
             .background(
                 filled ? ApexTheme.Palette.action : ApexTheme.Palette.raised,
                 in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s)
             )
+            .accessibilityShowsLargeContentViewer {
+                Label(title, systemImage: systemImage)
+            }
     }
 
     private func errorBanner(_ message: String) -> some View {
@@ -243,5 +253,18 @@ struct GalleryView: View {
         let quads = document.mapping.warpViews.count
         let slots = document.play.slots.count
         return "\(quads) \(quads == 1 ? "shape" : "shapes") · \(slots) \(slots == 1 ? "slot" : "slots")"
+    }
+}
+
+/// Title-and-icon label that can collapse to its icon alone.
+private struct HeaderActionLabelStyle: LabelStyle {
+    let iconOnly: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        if iconOnly {
+            configuration.icon
+        } else {
+            Label(configuration)
+        }
     }
 }

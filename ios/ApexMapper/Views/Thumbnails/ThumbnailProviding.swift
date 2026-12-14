@@ -33,7 +33,17 @@ private struct ThumbnailProviderKey: EnvironmentKey {
     static let defaultValue: any ThumbnailProviding = StudioThumbnails()
 }
 
+private struct ThumbnailRevisionKey: EnvironmentKey {
+    static let defaultValue = 0
+}
+
 extension EnvironmentValues {
+    /// Changes when files behind thumbnails change (for example a media delete), so loaded stills refresh.
+    var thumbnailRevision: Int {
+        get { self[ThumbnailRevisionKey.self] }
+        set { self[ThumbnailRevisionKey.self] = newValue }
+    }
+
     /// Thumbnail source used by `ThumbnailView`. Defaults to the shared Metal renderer for stills.
     var thumbnailProvider: any ThumbnailProviding {
         get { self[ThumbnailProviderKey.self] }

@@ -100,6 +100,10 @@ final class ProjectStore: ObservableObject {
     private var synchronizedImages: [String: VisualInput]?
     private var lastVideoInputs: Set<VisualInput> = []
 
+    /// Bumped whenever media files are deleted or replaced on disk. Thumbnails key their loads on it,
+    /// so a tile showing a deleted file asks again instead of keeping its old image.
+    @Published private(set) var mediaRevision = 0
+
     private var undoStack: [UndoSnapshot] = []
     private var redoStack: [UndoSnapshot] = []
     private let maxUndoDepth = 30
@@ -826,6 +830,7 @@ final class ProjectStore: ObservableObject {
     /// Re-checks every video and image file after media was deleted or replaced on disk, so the
     /// missing-media banner and the renderers pick up the change.
     func mediaFilesDidChange() {
+        mediaRevision &+= 1
         lastVideoInputs = []
         synchronizedVideos = nil
         synchronizedImages = nil
