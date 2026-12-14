@@ -247,13 +247,19 @@ test("two-finger double tap uses the gap between releases and presses", async ({
   page: p,
 }) => {
   await mode(p, "Stage");
+  const f = (await p.locator(".frame").boundingBox())!;
+  // Let the stage re-measure after the workbench reserved its gutter.
+  await p.evaluate(
+    () =>
+      new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  );
   const session = await p.context().newCDPSession(p);
   for (let i = 0; i < 2; i++) {
     await session.send("Input.dispatchTouchEvent", {
       type: "touchStart",
       touchPoints: [
-        { x: 360, y: 255, id: 0 },
-        { x: 420, y: 255, id: 1 },
+        { x: f.x + f.width * 0.35, y: f.y + f.height * 0.21, id: 0 },
+        { x: f.x + f.width * 0.41, y: f.y + f.height * 0.21, id: 1 },
       ],
     });
     await session.send("Input.dispatchTouchEvent", {
@@ -578,4 +584,29 @@ test("timeline accepts touch after releasing the audio row outside the sequencer
   await expect(p.getByLabel("Scrub show")).toHaveValue("900", {
     timeout: 1500,
   });
+});
+test("workbench floats over the workspace without resizing the device and can be moved", async ({
+  page: p,
+}) => {
+  await p.getByTitle("Hide workbench").click();
+  await p.getByTitle("Phone", { exact: true }).click();
+  const frame = p.locator(".frame");
+  const before = (await frame.boundingBox())!;
+  await p.getByTitle("Workbench", { exact: true }).click();
+  const bench = p.locator("aside.bench");
+  await expect(bench).toBeVisible();
+  expect(await frame.boundingBox()).toEqual(before);
+  expect(await bench.evaluate((e) => getComputedStyle(e).position)).toBe(
+    "fixed",
+  );
+  const start = (await bench.boundingBox())!;
+  await drag(p, bench.locator("h2"), 220, 40);
+  const moved = (await bench.boundingBox())!;
+  expect(Math.round(moved.x - start.x)).toBe(220);
+  expect(Math.round(moved.y - start.y)).toBe(40);
+  await p.getByTitle("Collapse workbench").click();
+  await expect(p.locator("#projector")).toBeHidden();
+  expect((await bench.boundingBox())!.height).toBeLessThan(70);
+  await p.getByTitle("Expand workbench").click();
+  await expect(p.locator("#projector")).toBeVisible();
 });

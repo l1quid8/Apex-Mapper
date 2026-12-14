@@ -610,17 +610,46 @@ nav button {
   white-space: pre-wrap;
   overflow: auto;
 }
-aside {
-  width: 330px;
-  border-left: 1px solid var(--line);
-  overflow: auto;
-  background: #0c0f14;
-  flex: none;
-  padding: 0 22px 26px;
+/* The workbench is a desktop test harness, not app chrome: it floats over the
+   empty workspace instead of docking to an edge and reflowing the device. */
+aside.bench {
+  position: fixed;
+  z-index: 80;
+  top: 78px;
+  left: 16px;
+  width: 340px;
+  max-height: calc(100dvh - 94px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  box-shadow: 0 24px 60px #000a;
+  overflow: hidden;
 }
-aside > header {
-  height: 70px;
-  justify-content: space-between;
+aside.bench > header {
+  flex: none;
+  height: 56px;
+  gap: 4px;
+  padding: 0 6px 0 14px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+aside.bench > header:active {
+  cursor: grabbing;
+}
+aside.bench > header h2 {
+  flex: 1;
+}
+aside.bench .grip {
+  width: 18px;
+  color: var(--muted);
+}
+.benchBody {
+  overflow: auto;
+  padding: 0 20px 22px;
+}
+aside.bench.folded .benchBody {
+  display: none;
 }
 aside h2 {
   font-size: 20px;
@@ -721,12 +750,11 @@ aside footer {
   }
 }
 @media (max-width: 850px) {
-  aside {
-    position: fixed;
-    inset: 0 0 0 auto;
-    z-index: 40;
-    width: min(100%, 350px);
-    box-shadow: -20px 0 40px #0008;
+  aside.bench {
+    width: min(calc(100% - 16px), 350px);
+    top: 66px;
+    left: 8px;
+    max-height: calc(100dvh - 74px);
   }
   .workspace nav {
     height: 58px;

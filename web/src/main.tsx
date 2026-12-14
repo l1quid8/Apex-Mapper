@@ -12,7 +12,7 @@ import {
   Smartphone,
   Tablet,
   Maximize2,
-  PanelRightOpen,
+  Wrench,
   Undo2,
   Redo2,
   Grid3x3,
@@ -44,6 +44,7 @@ const devices = [
   ["Fluid", 0, 0, Maximize2],
 ] as const;
 const modes = ["Stage", "Deck", "Show"];
+const BENCH_GUTTER = 372;
 function Prism() {
   return (
     <svg
@@ -176,9 +177,15 @@ function Frame() {
   const [, refresh] = useReducer((n: number) => n + 1, 0);
   app.refresh = refresh;
   const [, width, height] = devices[device],
-    factor = width
-      ? Math.min(1, (size[0] - 20) / width, (size[1] - 20) / height)
-      : 1;
+    fit = (w: number) =>
+      width ? Math.min(1, (w - 20) / width, (size[1] - 20) / height) : 1,
+    // The floating workbench sits in the gutter beside the device. Only when
+    // there is no gutter wide enough (Fluid, iPad) does the device give way.
+    reserve =
+      bench &&
+      size[0] > 850 &&
+      (!width || (size[0] - width * fit(size[0])) / 2 < BENCH_GUTTER),
+    factor = fit(size[0] - (reserve ? BENCH_GUTTER : 0));
   const contacts = useRef(new Map<number, { start: Point; end: Point }>()),
     lastTap = useRef(-Infinity),
     chordStart = useRef(0),
@@ -458,11 +465,15 @@ function Frame() {
             className={bench ? "on" : ""}
             onClick={() => work(!bench)}
           >
-            <PanelRightOpen />
+            <Wrench />
             <span>Workbench</span>
           </button>
         </nav>
-        <div ref={area} className="area">
+        <div
+          ref={area}
+          className="area"
+          style={reserve ? { paddingLeft: BENCH_GUTTER } : undefined}
+        >
           <div
             ref={frame}
             className={

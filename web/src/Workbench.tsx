@@ -1,7 +1,9 @@
-import { useState, type RefObject } from "react";
+import { useRef, useState, type RefObject } from "react";
 import {
   Activity,
   ChevronDown,
+  ChevronUp,
+  GripHorizontal,
   CodeXml,
   Download,
   Eye,
@@ -27,7 +29,21 @@ export function Workbench({
   close,
 }: Props & { screen: RefObject<HTMLCanvasElement | null>; close: () => void }) {
   const [editor, write] = useState<string | null>(null),
-    [error, setError] = useState("");
+    [error, setError] = useState(""),
+    [spot, place] = useState<[number, number] | null>(null),
+    [folded, fold] = useState(false),
+    box = useRef<HTMLElement>(null),
+    grab = useRef<{ x: number; y: number; left: number; top: number } | null>(
+      null,
+    );
+  // Keep at least the header on screen so the window can always be dragged back.
+  const settle = (left: number, top: number) => {
+    const w = box.current?.offsetWidth ?? 340;
+    place([
+      Math.min(Math.max(left, 8 - w + 120), innerWidth - 120),
+      Math.min(Math.max(top, 8), innerHeight - 56),
+    ]);
+  };
   const update = (
     key: "connected" | "grid" | "holiday" | "black" | "missingTest",
   ) => {
@@ -37,13 +53,40 @@ export function Workbench({
     app.refresh();
   };
   return (
-    <aside>
-      <header className="row">
+    <aside
+      ref={box}
+      className={"glass bench" + (folded ? " folded" : "")}
+      style={spot ? { left: spot[0], top: spot[1], right: "auto" } : undefined}
+    >
+      <header
+        className="row"
+        title="Drag to move"
+        onPointerDown={(e) => {
+          if ((e.target as Element).closest("button") || !box.current) return;
+          const r = box.current.getBoundingClientRect();
+          grab.current = { x: e.clientX, y: e.clientY, left: r.left, top: r.top };
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }}
+        onPointerMove={(e) => {
+          const g = grab.current;
+          if (g) settle(g.left + e.clientX - g.x, g.top + e.clientY - g.y);
+        }}
+        onPointerUp={() => (grab.current = null)}
+        onPointerCancel={() => (grab.current = null)}
+      >
+        <GripHorizontal className="grip" />
         <h2>Workbench</h2>
+        <button
+          title={folded ? "Expand workbench" : "Collapse workbench"}
+          onClick={() => fold(!folded)}
+        >
+          {folded ? <ChevronDown /> : <ChevronUp />}
+        </button>
         <button title="Hide workbench" onClick={close}>
           <X />
         </button>
       </header>
+      <div className="benchBody">
       <section>
         <header className="row">
           <strong>
@@ -256,6 +299,7 @@ export function Workbench({
         <button onClick={app.corrupt}>Simulate corrupt recovery</button>
       </details>
       <footer>Simulated HDMI / AirPlay · Local session</footer>
+      </div>
     </aside>
   );
 }
