@@ -126,3 +126,49 @@ final class SlidePadMathTests: XCTestCase {
         XCTAssertEqual(nudgedUp.speedY, 1.0, accuracy: 1e-9)
     }
 }
+
+final class SlidePadTapTrackerTests: XCTestCase {
+    func testSmallWobbleIsATapNotADrag() {
+        XCTAssertFalse(SlidePadTapTracker.isDrag(translationX: 3, translationY: -4))
+        XCTAssertFalse(SlidePadTapTracker.isDrag(translationX: 5, translationY: 5))
+        XCTAssertTrue(SlidePadTapTracker.isDrag(translationX: 8, translationY: 0))
+        XCTAssertFalse(SlidePadTapTracker.isDrag(translationX: .nan, translationY: 40))
+    }
+
+    func testTwoQuickNearbyTapsAreADoubleTap() {
+        var tracker = SlidePadTapTracker()
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 10.0, wasDrag: false))
+        XCTAssertTrue(tracker.registerRelease(x: 106, y: 84, time: 10.25, wasDrag: false))
+        // A third tap starts a fresh pair rather than chaining.
+        XCTAssertFalse(tracker.registerRelease(x: 106, y: 84, time: 10.4, wasDrag: false))
+    }
+
+    func testSlowOrDistantTapsAreNotADoubleTap() {
+        var slow = SlidePadTapTracker()
+        XCTAssertFalse(slow.registerRelease(x: 100, y: 80, time: 1.0, wasDrag: false))
+        XCTAssertFalse(slow.registerRelease(x: 100, y: 80, time: 1.4, wasDrag: false))
+
+        var far = SlidePadTapTracker()
+        XCTAssertFalse(far.registerRelease(x: 20, y: 20, time: 1.0, wasDrag: false))
+        XCTAssertFalse(far.registerRelease(x: 120, y: 20, time: 1.1, wasDrag: false))
+    }
+
+    func testDragBetweenTapsBreaksTheDoubleTap() {
+        var tracker = SlidePadTapTracker()
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.0, wasDrag: false))
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.1, wasDrag: true))
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.2, wasDrag: false))
+    }
+
+    func testResetForgetsPendingTap() {
+        var tracker = SlidePadTapTracker()
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.0, wasDrag: false))
+        tracker.reset()
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.1, wasDrag: false))
+    }
+
+    func testSameVelocityTolerance() {
+        XCTAssertTrue(SlidePadMath.isSameVelocity((0.25, 0), (0.2500001, 0)))
+        XCTAssertFalse(SlidePadMath.isSameVelocity((0.25, 0), (0.25, 0.01)))
+    }
+}
