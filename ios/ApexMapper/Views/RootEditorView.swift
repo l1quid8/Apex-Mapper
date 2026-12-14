@@ -72,6 +72,7 @@ struct RootEditorView: View {
         }
         .background(ApexTheme.Palette.base.ignoresSafeArea())
         .preferredColorScheme(.dark)
+        .environment(\.thumbnailRevision, store.mediaRevision)
         .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
                   initial: true) { _, keepAwake in
             UIApplication.shared.isIdleTimerDisabled = keepAwake

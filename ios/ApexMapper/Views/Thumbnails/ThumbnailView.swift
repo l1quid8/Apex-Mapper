@@ -11,6 +11,7 @@ struct ThumbnailView: View {
 
     @Environment(\.thumbnailProvider) private var provider
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.thumbnailRevision) private var revision
     @State private var image: UIImage?
     @State private var failed = false
 
@@ -19,6 +20,7 @@ struct ThumbnailView: View {
         let width: CGFloat
         let height: CGFloat
         let scale: CGFloat
+        let revision: Int
     }
 
     var body: some View {
@@ -40,7 +42,7 @@ struct ThumbnailView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .clipped()
         .accessibilityHidden(true)
-        .task(id: LoadKey(subject: subject, width: renderSize.width, height: renderSize.height, scale: displayScale)) {
+        .task(id: LoadKey(subject: subject, width: renderSize.width, height: renderSize.height, scale: displayScale, revision: revision)) {
             guard let subject else {
                 image = nil
                 failed = false
