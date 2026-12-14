@@ -165,24 +165,34 @@ function Orb({ app }: Props) {
     </>
   );
 }
+const mockupParam =
+  typeof location !== "undefined" &&
+  (() => {
+    const q = new URLSearchParams(location.search);
+    return q.has("mockup") || q.has("workbench");
+  })();
+const isCoarsePointer = () =>
+  typeof matchMedia === "function" && matchMedia("(pointer: coarse)").matches;
 function Frame() {
   const frame = useRef<HTMLDivElement>(null),
     stage = useRef<HTMLCanvasElement>(null),
     screen = useRef<HTMLCanvasElement>(null),
     area = useRef<HTMLDivElement>(null);
-  const [device, choose] = useState(
-      innerWidth > 850 &&
-        innerHeight > 650 &&
-        !(app.focus && matchMedia("(pointer: coarse)").matches)
-        ? 0
-        : 3,
+  const [controls, showControls] = useState(mockupParam),
+    [device, choose] = useState(
+      innerWidth > 850 && innerHeight > 650 && !isCoarsePointer() ? 0 : 3,
     ),
     [bench, work] = useState(false),
     [size, resize] = useState([innerWidth, innerHeight]),
     [failure, fail] = useState("");
   const [, refresh] = useReducer((n: number) => n + 1, 0);
   app.refresh = refresh;
-  const [, width, height] = devices[device],
+  const activeDevice = controls
+      ? device
+      : size[0] <= 850 || size[1] <= 650 || isCoarsePointer()
+        ? 3
+        : 0,
+    [, width, height] = devices[activeDevice],
     factor = width
       ? Math.min(1, (size[0] - 20) / width, (size[1] - 20) / height)
       : 1;
@@ -438,6 +448,18 @@ function Frame() {
         app.black = !app.black;
         app.refresh();
       }
+      if (
+        e.key === "M" &&
+        e.shiftKey &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey
+      ) {
+        showControls((on) => {
+          if (on) work(false);
+          return !on;
+        });
+      }
       if (e.code === "Space" && app.mode === "Stage") {
         app.frame.classList.add("space");
         e.preventDefault();
@@ -487,45 +509,48 @@ function Frame() {
     <main
       className={
         (app.focus ? "focus " : "") +
+        (!controls ? "clean " : "") +
         (app.preferences.disableAppAnimations ? "still" : "")
       }
     >
       <div className="workspace">
-        <nav>
-          <strong>
-            <Prism />
-            Apex Mapper
-          </strong>
-          <div className="row">
-            {devices.map(([label, , , Icon], i) => (
-              <button
-                key={label}
-                title={label}
-                className={i === device ? "on" : ""}
-                onClick={() => choose(i)}
-              >
-                <Icon
-                  style={i === 1 ? { transform: "rotate(90deg)" } : undefined}
-                />
-                <span>{label}</span>
-              </button>
-            ))}
-          </div>
-          <button
-            title="Workbench"
-            className={bench ? "on" : ""}
-            onClick={() => work(!bench)}
-          >
-            <PanelRightOpen />
-            <span>Workbench</span>
-          </button>
-        </nav>
+        {controls && (
+          <nav>
+            <strong>
+              <Prism />
+              Apex Mapper
+            </strong>
+            <div className="row">
+              {devices.map(([label, , , Icon], i) => (
+                <button
+                  key={label}
+                  title={label}
+                  className={i === device ? "on" : ""}
+                  onClick={() => choose(i)}
+                >
+                  <Icon
+                    style={i === 1 ? { transform: "rotate(90deg)" } : undefined}
+                  />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+            <button
+              title="Workbench"
+              className={bench ? "on" : ""}
+              onClick={() => work(!bench)}
+            >
+              <PanelRightOpen />
+              <span>Workbench</span>
+            </button>
+          </nav>
+        )}
         <div ref={area} className="area">
           <div
             ref={frame}
             className={
               "frame " +
-              (device !== 3 ? "device" : "") +
+              (activeDevice !== 3 ? "device" : "") +
               (app.portrait ? " portrait" : "")
             }
             style={
@@ -674,10 +699,14 @@ function Frame() {
                     )}
                     <Settings
                       app={app}
-                      openBench={() => {
-                        app.open("");
-                        work(true);
-                      }}
+                      openBench={
+                        controls
+                          ? () => {
+                              app.open("");
+                              work(true);
+                            }
+                          : undefined
+                      }
                     />
                     {missing && missing !== app.dismissed && (
                       <div className="glass missing row">
@@ -728,15 +757,17 @@ function Frame() {
             {failure && <pre role="alert">{failure}</pre>}
           </div>
         </div>
-        <footer className="row">
-          <span>{app.focus ? "Focus" : "Aperture"}</span>
-          <code>
-            {width || size[0]} × {height || size[1]}
-          </code>
-          <code id="fps">— FPS</code>
-        </footer>
+        {controls && (
+          <footer className="row">
+            <span>{app.focus ? "Focus" : "Aperture"}</span>
+            <code>
+              {width || size[0]} × {height || size[1]}
+            </code>
+            <code id="fps">— FPS</code>
+          </footer>
+        )}
       </div>
-      {bench && (
+      {controls && bench && (
         <Workbench app={app} screen={screen} close={() => work(false)} />
       )}
     </main>

@@ -54,7 +54,7 @@ const bools = {
 export function Settings({
   app,
   openBench,
-}: Props & { openBench: () => void }) {
+}: Props & { openBench?: () => void }) {
   const p = app.preferences,
     [external, set] = useState(false),
     key = external ? "externalMappingStyle" : "deviceMappingStyle",
@@ -99,7 +99,9 @@ export function Settings({
           <Settings2 />
           Preferences
         </button>
-        {app.focus && <button onClick={openBench}>Workbench</button>}
+        {app.focus && openBench && (
+          <button onClick={openBench}>Workbench</button>
+        )}
         <h4>Starter projects</h4>
         {presets.map((name, i) => (
           <button
