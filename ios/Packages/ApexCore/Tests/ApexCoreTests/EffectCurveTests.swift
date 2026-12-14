@@ -110,4 +110,28 @@ final class EffectCurveTests: XCTestCase {
         }
         XCTAssertEqual(PostFXKind.slide.curveDials.map(\.key), ["intensity", "speed", "speedY"])
     }
+
+    func testMakeClipUniqueKeepsCurvesOnTheCopiedVisuals() throws {
+        var show = ShowSection(
+            activeSceneID: "scene",
+            scenes: [ShowScene(id: "scene", name: "Scene", slots: [slot(with: [])])],
+            clips: [ShowClip(id: "c1", sceneID: "scene", durationTicks: ShowTime.ticks(for: 2))]
+        )
+        show.clips[0].paramLanes = [
+            .flat(slotID: "s1", param: .hue, value: 0.5),
+            ClipParamLane(
+                slotID: "s1", param: .opacity,
+                effect: EffectCurveTarget(kind: .invert, key: EffectDial.intensityKey),
+                keyframes: [ParamKeyframe(time: 0, value: 1), ParamKeyframe(time: 1, value: 1)]
+            )
+        ]
+        let (clip, scene) = try ShowTimelineEngine.makeClipUnique(clipID: "c1", in: &show)
+        let newSlotID = scene.slots[0].slotID
+        XCTAssertNotEqual(newSlotID, "s1")
+        XCTAssertEqual(clip.paramLanes.map(\.slotID), [newSlotID, newSlotID])
+        XCTAssertEqual(
+            clip.applyingAutomation(to: scene, localTicks: 0).slots[0].fxStack.map(\.postFXKind),
+            [.invert]
+        )
+    }
 }

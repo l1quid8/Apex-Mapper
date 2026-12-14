@@ -993,6 +993,17 @@ public enum ShowTimelineEngine {
         )
         show.scenes.insert(uniqueScene, at: sceneIndex + 1)
         show.clips[clipIndex].sceneID = uniqueScene.id
+        // The copy's slots get new IDs; point this clip's curves at them so they keep driving
+        // the same visuals (matches web `fork`).
+        let slotMap = Dictionary(
+            zip(show.scenes[sceneIndex].slots.map(\.slotID), uniqueScene.slots.map(\.slotID)),
+            uniquingKeysWith: { first, _ in first }
+        )
+        show.clips[clipIndex].paramLanes = show.clips[clipIndex].paramLanes.map { lane in
+            var lane = lane
+            lane.slotID = slotMap[lane.slotID] ?? lane.slotID
+            return lane
+        }
         return (show.clips[clipIndex], uniqueScene)
     }
 
