@@ -583,7 +583,12 @@ struct PlaySlotRail: View {
             .clipShape(RoundedRectangle(cornerRadius: 7))
             .overlay {
                 RoundedRectangle(cornerRadius: 7).stroke(isActive ? Color.white : Color.clear, lineWidth: 2)
-                if !slot.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
+                if store.isMissingMedia(slot.input) {
+                    // The file behind this slot was deleted; it renders black, so say why.
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
+                } else if !slot.isVisible {
+                    Image(systemName: "eye.slash").foregroundStyle(.white)
+                }
             }
             .frame(height: 44)
             .contentShape(Rectangle())

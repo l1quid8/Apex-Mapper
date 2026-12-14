@@ -669,9 +669,14 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertTrue(store.setSlotInput(input, sceneID: store.activeSceneID, slotID: slot.slotID))
         XCTAssertTrue(store.missingMediaInputs.isEmpty)
 
+        XCTAssertFalse(store.isMissingMedia(input))
+
+        let revision = store.mediaRevision
         try store.mediaStore.deleteMedia(at: url)
         store.mediaFilesDidChange()
+        XCTAssertEqual(store.mediaRevision, revision + 1, "thumbnails key their loads on this, so a delete must bump it")
         XCTAssertEqual(store.missingMediaInputs, [input], "a deleted image in use shows the missing-media banner")
+        XCTAssertTrue(store.isMissingMedia(input), "the Play strip tile shows its missing-media badge")
         XCTAssertTrue(store.selectFirstMissingMediaSlot())
         XCTAssertEqual(store.activeSlot?.slotID, slot.slotID)
     }
