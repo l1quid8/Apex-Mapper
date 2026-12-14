@@ -12,6 +12,7 @@ import {
   Scan,
   X,
 } from "lucide-react";
+import { usePadKeys } from "./usePadKeys";
 import { History, position, type Props } from "./controls";
 import {
   add,
@@ -19,12 +20,14 @@ import {
   center,
   mix,
   outline,
+  project,
   pt,
   snap,
   sub,
   transform,
   valid,
   vertices,
+  type Edge,
   type Point,
   type Warp,
 } from "./geometry";
@@ -40,11 +43,18 @@ export const initialTarget: MapTarget = {
   corner: 4,
   side: 0,
 };
+export function activeEdge(edges: Edge[], target: MapTarget) {
+  return (
+    edges.find((e) => e.id === target.edge && e.side === target.side) ??
+    edges.find((e) => e.side === target.side)
+  );
+}
 type Action = [string, () => void, ReactNode?];
 type PadProps = Props & {
   target: MapTarget;
   choose: (target: MapTarget) => void;
   select: (surface: Warp) => void;
+  detail: ReactNode;
   actions: Action[];
   shapes: Action[];
 };
@@ -68,6 +78,7 @@ export function MapPad({
   target,
   choose,
   select,
+  detail,
   actions,
   shapes,
 }: PadProps) {
@@ -93,9 +104,17 @@ export function MapPad({
     edgeId: string;
   } | null>(null);
   const edges = w.apexShapeGeometry.edgePoints;
-  const edge =
-    edges.find((e) => e.id === target.edge && e.side === side) ??
-    edges.find((e) => e.side === side);
+  const { beginKeys, finishKeys } = usePadKeys(app);
+  const edge = activeEdge(edges, target);
+  const box = app.mapBox;
+  const clipped =
+    box &&
+    w.isVisible &&
+    vertices(w).some((p) => {
+      const { x, y } = project(p, app.rect);
+      return x < box.x || y < box.y || x > box.x + box.w || y > box.y + box.h;
+    });
+  const showFull = app.mapClose && !clipped;
   const bend = mode === "Warp" && w.kind !== "sphere";
   const edgeGrip = w.kind === "sphere" && w.apexShapeGeometry.circleEdgesMode;
   const point = bend
@@ -139,7 +158,7 @@ export function MapPad({
     };
     if (bend) {
       const list = v.apexShapeGeometry.edgePoints;
-      let node = list.find((e) => e.id === edgeId);
+      let node = list.find((e) => e.id === edgeId && e.side === side);
       if (!node) {
         node = {
           id: edgeId,
@@ -183,12 +202,9 @@ export function MapPad({
         <div className="mapImage" />
         <div className="focusActions">
           <History app={app} />
-          <button
-            className="focusFit"
-            onClick={() => app.fitPad(!app.mapClose)}
-          >
-            {app.mapClose ? <Scan /> : <Maximize />}
-            {app.mapClose ? "Full frame" : "Fit surfaces"}
+          <button className="focusFit" onClick={() => app.fitPad(!showFull)}>
+            {showFull ? <Scan /> : <Maximize />}
+            {showFull ? "Full frame" : "Fit surfaces"}
           </button>
           <button
             aria-label="Hide HUD"
@@ -255,28 +271,36 @@ export function MapPad({
             <Plus />
           </button>
         </div>
-        {menu ? (
+        {menu || detail ? (
           <section className="mapMenu">
             <div>
               <strong>
-                {app.panel === "Forge" ? "Add surface" : "Surface tools"}
+                {detail
+                  ? app.panel
+                  : app.panel === "Forge"
+                    ? "Add surface"
+                    : "Surface tools"}
               </strong>
               <button aria-label="Close tools" onClick={() => app.open("")}>
                 <X />
               </button>
             </div>
-            <div className="mapItems">
-              {menu.map(([name, run, icon]) => (
-                <button
-                  key={name}
-                  className={name === "Delete" ? "danger" : ""}
-                  onClick={run}
-                >
-                  {icon}
-                  {name}
-                </button>
-              ))}
-            </div>
+            {detail ? (
+              <div className="mapDetail">{detail}</div>
+            ) : (
+              <div className="mapItems">
+                {menu?.map(([name, run, icon]) => (
+                  <button
+                    key={name}
+                    className={name === "Delete" ? "danger" : ""}
+                    onClick={run}
+                  >
+                    {icon}
+                    {name}
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
         ) : (
           <>
@@ -435,7 +459,7 @@ export function MapPad({
                     )
                       return;
                     e.preventDefault();
-                    app.begin();
+                    beginKeys();
                     move(
                       w,
                       pt(
@@ -446,12 +470,7 @@ export function MapPad({
                       true,
                     );
                   }}
-                  onKeyUp={() => {
-                    if (!drag.current) app.end();
-                  }}
-                  onBlur={() => {
-                    if (!drag.current) app.end();
-                  }}
+                  onBlur={finishKeys}
                 >
                   <div
                     className="crossAxis"
@@ -462,20 +481,26 @@ export function MapPad({
                   >
                     <span />
                   </div>
-                  {!cursor && (
-                    <span className="padHint">
-                      {!w.isVisible
-                        ? "Hidden · Show in Layers"
-                        : bend
-                          ? "Drag to bend"
-                          : mode === "Mask"
-                            ? masked
-                              ? "Move masked surface"
-                              : "Move surface"
-                            : corner === 4
-                              ? "Drag to move"
-                              : "Drag to adjust"}
+                  {app.padHistory ? (
+                    <span className="padHint mapStatus" role="status">
+                      {app.padHistory}
                     </span>
+                  ) : (
+                    !cursor && (
+                      <span className="padHint">
+                        {!w.isVisible
+                          ? "Hidden · Show in Layers"
+                          : bend
+                            ? "Drag to bend"
+                            : mode === "Mask"
+                              ? masked
+                                ? "Move masked surface"
+                                : "Move surface"
+                              : corner === 4
+                                ? "Drag to move"
+                                : "Drag to adjust"}
+                      </span>
+                    )
                   )}
                 </div>
               )}
@@ -491,6 +516,9 @@ export function MapPad({
                 <Magnet />
                 Snap
               </button>
+              {bend && edge && (
+                <button onClick={() => app.open("Bend")}>Curve</button>
+              )}
               <button aria-pressed={fine} onClick={() => precision(!fine)}>
                 <Crosshair />
                 Precision {fine ? "10:1" : ""}

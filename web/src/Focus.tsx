@@ -69,15 +69,7 @@ export function FocusUI({ app }: Props) {
     app.refresh();
   };
   if (app.panel === "FocusMore") return <FocusMore app={app} />;
-  if (
-    app.panel &&
-    !(
-      app.mapPad &&
-      app.mode === "Stage" &&
-      ["Surface", "Forge"].includes(app.panel)
-    )
-  )
-    return null;
+  if (app.panel && !app.showsMapPad) return null;
   return (
     <>
       <div className="focusNav">

@@ -34,3 +34,20 @@ test("Empty, hidden and off-screen surfaces fall back to the full projector fram
   surfaces[0].points.forEach((p) => (p.x += 1));
   assert.deepEqual(focusView(box, aspect, surfaces, true), full);
 });
+
+test("Map can fit pins wider than the output without changing the Play camera", () => {
+  const surfaces = preset(2).mapping.warpViews;
+  const surface = surfaces[0];
+  surface.cornerRadius = 0.18;
+  surface.points[0].x = -0.7;
+  surface.points[1].x = 1.5;
+  const fit = focusView(box, aspect, surfaces, true, 1, "pins");
+  const full = focusView(box, aspect, surfaces, false);
+  assert.ok(fit.w < full.w);
+  assert.deepEqual(focusView(box, aspect, surfaces, true), full);
+  for (const p of surface.points) {
+    const q = project(p, fit);
+    assert.ok(q.x >= box.x - 1e-6 && q.x <= box.x + box.w + 1e-6);
+    assert.ok(q.y >= box.y - 1e-6 && q.y <= box.y + box.h + 1e-6);
+  }
+});

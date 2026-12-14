@@ -769,7 +769,7 @@ function Frame() {
                     )}
                   </>
                 )}
-                {app.status && (
+                {app.status && !app.padHistory && (
                   <button
                     className="glass toast"
                     role="status"

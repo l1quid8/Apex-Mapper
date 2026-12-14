@@ -77,7 +77,7 @@
 .mapTargets button[aria-pressed="true"] {
   color: var(--volt);
 }
-.mapSwitches button:after {
+.mapSwitches button[aria-pressed]:after {
   content: "";
   border-radius: 50%;
   width: 6px;
@@ -212,4 +212,53 @@
   .focus .mapLayout {
     grid-template-rows: minmax(0, 1fr) clamp(259px, 41cqh, 452px);
   }
+}
+.mapDetail {
+  overflow: auto;
+  min-height: 0;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.mapDetail label,
+.mapDetail .row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 13px;
+}
+.mapDetail label input {
+  min-width: 0;
+  flex: 1;
+}
+.mapDetail button {
+  background: #202631;
+  padding-inline: 4px;
+  flex: 1;
+  font-size: 12px;
+}
+.mapDetail button.on {
+  color: var(--volt);
+}
+.mapDetail button.danger {
+  color: var(--red);
+}
+.mapSwitches button:not([aria-pressed]) {
+  background: #202631;
+  padding-inline: 9px;
+}
+@container (width < 370px) or (height < 480px) {
+  .mapSwitches button {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+.mapPlane .mapStatus {
+  display: block;
+  color: var(--volt);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

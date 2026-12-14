@@ -48,7 +48,7 @@ import {
   type Point,
   type Warp,
 } from "./geometry";
-import { MapPad, initialTarget } from "./MapPad";
+import { MapPad, initialTarget, activeEdge } from "./MapPad";
 import { removeWarp } from "./document";
 import { Halo, Pod, position, Ticks, nudge, type Props } from "./controls";
 type Drag = {
@@ -107,7 +107,9 @@ export function Stage({ app }: Props) {
     r = app.rect,
     g = w.apexShapeGeometry,
     edges = g.edgePoints,
-    edge = edges.find((e) => e.id === edgeID) ?? edges.at(-1);
+    edge = app.mapPad
+      ? activeEdge(edges, targetPad)
+      : (edges.find((e) => e.id === edgeID) ?? edges.at(-1));
   const px = (p: Point) => project(p, r),
     uv = (p: Point) => local(p, r);
   const pins = w.points.map((p, i) =>
@@ -261,6 +263,13 @@ export function Stage({ app }: Props) {
               ["point", n.p],
             ] as const)
               if (a && dist(p, px(a)) < 22) {
+                // Short tangents share a touch target with their bend point.
+                if (
+                  app.mapPad &&
+                  key !== "point" &&
+                  dist(p, px(n.p)) <= dist(p, px(a))
+                )
+                  continue;
                 d.kind = key;
                 d.index = edges.indexOf(n.edge);
                 setEdge(n.edge.id);
@@ -388,7 +397,7 @@ export function Stage({ app }: Props) {
         if (Math.abs(1 - k) > 0.02 || Math.abs(rotation) > 0.035)
           apply(transform(v, app.aspect, rotation, k), "Pinch & twist");
       } else {
-        app.zoom = clamp(pair0.z * k, 1, 5);
+        app.zoom = clamp(pair0.z * k, app.mapPad ? Math.min(pair0.z, 1) : 1, 5);
         if (app.mapPad) app.mapClose = false;
         app.offset = add(pair0.offset, sub(mix(a, b), mix(pair0.a, pair0.b)));
         app.layout();
@@ -502,7 +511,7 @@ export function Stage({ app }: Props) {
     if (!pair.current && e.type === "pointerup") {
       if (!d.moved && !d.press) {
         at(p);
-        if (!app.mapPad && (d.kind === "body" || d.kind === "point"))
+        if ((!app.mapPad && d.kind === "body") || d.kind === "point")
           app.open(d.kind === "body" ? "Surface" : "Bend");
         if (d.kind === "edge") last.current = { t: e.timeStamp, p };
         if (d.kind === "empty") app.open("");
@@ -542,7 +551,14 @@ export function Stage({ app }: Props) {
         ]
       : [
           ["Round", () => app.open("Round"), <Radius />],
-          ["Bend", () => app.open("Bend"), <PenTool />],
+          [
+            "Bend",
+            () => {
+              if (app.mapPad) choose({ ...targetPad, mode: "Warp" });
+              app.open("Bend");
+            },
+            <PenTool />,
+          ],
           ["Add point", () => app.open("Add point"), <Plus />],
         ]) as [string, () => void, React.ReactNode][]),
     ["Flip / UV", () => app.open("UV"), <FlipHorizontal />],
@@ -587,6 +603,120 @@ export function Stage({ app }: Props) {
     app.edit("Reorder surfaces", () =>
       app.warps.splice(to, 0, app.warps.splice(from, 1)[0]),
     );
+  const detail = ["Bend", "Round", "UV", "Add point"].includes(panel) ? (
+    <>
+      {panel === "Round" ? (
+        <>
+          <button
+            onClick={() =>
+              app.edit(
+                "Toggle round",
+                () => (w.cornerRadius = w.cornerRadius ? 0 : 0.18),
+              )
+            }
+          >
+            Radius {Math.round(w.cornerRadius * 200)}%
+          </button>
+          <input
+            aria-label="Corner radius"
+            type="range"
+            min={0}
+            max={0.5}
+            step={0.005}
+            value={w.cornerRadius}
+            onPointerDown={app.begin}
+            onChange={(e) =>
+              app.edit("Radius", () => (w.cornerRadius = +e.target.value))
+            }
+          />
+          <div className="row">
+            {g.roundedCorners.map((on, i) => (
+              <button
+                key={i}
+                className={on ? "on" : ""}
+                onClick={() =>
+                  app.edit("Corner", () => {
+                    g.roundedCorners[i] = !on;
+                    if (!on && w.cornerRadius < 0.01) w.cornerRadius = 0.14;
+                  })
+                }
+              >
+                {["TL", "TR", "BR", "BL"][i]}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : panel === "UV" ? (
+        <div className="row">
+          <button
+            onClick={() =>
+              app.edit(
+                "Rotate UV",
+                () =>
+                  (g.uvRotationQuarterTurns =
+                    (g.uvRotationQuarterTurns + 1) % 4),
+              )
+            }
+          >
+            {90 * g.uvRotationQuarterTurns}° <RotateCw />
+          </button>
+          {(["uvFlipH", "uvFlipV"] as const).map((k) => (
+            <button
+              key={k}
+              className={g[k] ? "on" : ""}
+              onClick={() => app.edit(k, () => (g[k] = !g[k]))}
+            >
+              Flip {k.at(-1)}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <>
+          <div className="row">
+            {["Top", "Right", "Base", "Left"].map((s, i) => (
+              <button
+                key={i}
+                className={
+                  (app.mapPad ? targetPad.side : side) === i ? "on" : ""
+                }
+                onClick={() => {
+                  insert(i, sides[i], panel === "Bend" ? 0.65 : 0);
+                  app.open("");
+                }}
+              >
+                + {s}
+              </button>
+            ))}
+          </div>
+          {edge && (
+            <>
+              <label>
+                Curve {Math.round(edge.curve * 100)}%
+                <input
+                  type="range"
+                  min={0}
+                  max={1}
+                  step={0.01}
+                  value={edge.curve}
+                  onPointerDown={app.begin}
+                  onChange={(e) =>
+                    app.edit("Curve", () => {
+                      edge.curve = +e.target.value;
+                      delete edge.inHandleOffset;
+                      delete edge.outHandleOffset;
+                    })
+                  }
+                />
+              </label>
+              <button className="danger" onClick={() => remove(edge)}>
+                Delete point
+              </button>
+            </>
+          )}
+        </>
+      )}
+    </>
+  ) : null;
   return (
     <>
       <svg
@@ -606,7 +736,11 @@ export function Stage({ app }: Props) {
         }}
         onWheel={(e) => {
           if (app.mapPad) app.mapClose = false;
-          app.zoom = clamp(app.zoom * Math.exp(-e.deltaY * 0.002), 1, 5);
+          app.zoom = clamp(
+            app.zoom * Math.exp(-e.deltaY * 0.002),
+            app.mapPad ? Math.min(app.zoom, 1) : 1,
+            5,
+          );
           app.layout();
           app.refresh();
         }}
@@ -650,10 +784,7 @@ export function Stage({ app }: Props) {
               targetPad.mode === "Warp" &&
               w.kind !== "sphere" &&
               (() => {
-                const active =
-                  edges.find((e) => e.id === targetPad.edge) ??
-                  edges.find((e) => e.side === targetPad.side);
-                const p = px(active?.position ?? sides[targetPad.side]);
+                const p = px(edge?.position ?? sides[targetPad.side]);
                 return (
                   <circle
                     cx={p.x}
@@ -856,8 +987,9 @@ export function Stage({ app }: Props) {
           </button>
         </>
       )}
-      {app.mapPad && (!panel || panel === "Forge" || panel === "Surface") && (
+      {app.showsMapPad && (
         <MapPad
+          detail={detail}
           app={app}
           target={targetPad}
           choose={choose}
@@ -898,7 +1030,7 @@ export function Stage({ app }: Props) {
           items={buttons}
         />
       )}
-      {["Bend", "Round", "UV", "Add point"].includes(panel) && (
+      {!app.mapPad && detail && (
         <Pod
           app={app}
           at={add(
@@ -907,114 +1039,7 @@ export function Stage({ app }: Props) {
           )}
           title={panel}
         >
-          {panel === "Round" ? (
-            <>
-              <button
-                onClick={() =>
-                  app.edit(
-                    "Toggle round",
-                    () => (w.cornerRadius = w.cornerRadius ? 0 : 0.18),
-                  )
-                }
-              >
-                Radius {Math.round(w.cornerRadius * 200)}%
-              </button>
-              <input
-                aria-label="Corner radius"
-                type="range"
-                min={0}
-                max={0.5}
-                step={0.005}
-                value={w.cornerRadius}
-                onPointerDown={app.begin}
-                onChange={(e) =>
-                  app.edit("Radius", () => (w.cornerRadius = +e.target.value))
-                }
-              />
-              <div className="row">
-                {g.roundedCorners.map((on, i) => (
-                  <button
-                    key={i}
-                    className={on ? "on" : ""}
-                    onClick={() =>
-                      app.edit("Corner", () => {
-                        g.roundedCorners[i] = !on;
-                        if (!on && w.cornerRadius < 0.01) w.cornerRadius = 0.14;
-                      })
-                    }
-                  >
-                    {["TL", "TR", "BR", "BL"][i]}
-                  </button>
-                ))}
-              </div>
-            </>
-          ) : panel === "UV" ? (
-            <div className="row">
-              <button
-                onClick={() =>
-                  app.edit(
-                    "Rotate UV",
-                    () =>
-                      (g.uvRotationQuarterTurns =
-                        (g.uvRotationQuarterTurns + 1) % 4),
-                  )
-                }
-              >
-                {90 * g.uvRotationQuarterTurns}° <RotateCw />
-              </button>
-              {(["uvFlipH", "uvFlipV"] as const).map((k) => (
-                <button
-                  key={k}
-                  className={g[k] ? "on" : ""}
-                  onClick={() => app.edit(k, () => (g[k] = !g[k]))}
-                >
-                  Flip {k.at(-1)}
-                </button>
-              ))}
-            </div>
-          ) : (
-            <>
-              <div className="row">
-                {["Top", "Right", "Base", "Left"].map((s, i) => (
-                  <button
-                    key={i}
-                    className={side === i ? "on" : ""}
-                    onClick={() => {
-                      insert(i, sides[i], panel === "Bend" ? 0.65 : 0);
-                      app.open("");
-                    }}
-                  >
-                    + {s}
-                  </button>
-                ))}
-              </div>
-              {edge && (
-                <>
-                  <label>
-                    Curve {Math.round(edge.curve * 100)}%
-                    <input
-                      type="range"
-                      min={0}
-                      max={1}
-                      step={0.01}
-                      value={edge.curve}
-                      onPointerDown={app.begin}
-                      onChange={(e) =>
-                        app.edit("Curve", () => {
-                          edge.curve = +e.target.value;
-                          delete edge.inHandleOffset;
-                          delete edge.outHandleOffset;
-                        })
-                      }
-                    />
-                  </label>
-                  <button className="danger" onClick={() => remove(edge)}>
-                    Delete point
-                  </button>
-                </>
-              )}
-            </>
-          )}
+          {detail}
         </Pod>
       )}
       {panel === "Precision" && (

@@ -36,6 +36,19 @@ export class Studio {
   readonly mapPad = mapPad;
   mapBox: Rect | null = null;
   mapClose = true;
+  get showsMapPad() {
+    return (
+      this.mapPad &&
+      this.mode === "Stage" &&
+      ["", "Surface", "Forge", "Bend", "Round", "UV", "Add point"].includes(
+        this.panel,
+      )
+    );
+  }
+  get padHistory() {
+    return this.showsMapPad && this.historyNotice && this.status;
+  }
+  private historyNotice = false;
   mapAspect = 0;
   fitPad(close = true) {
     this.mapClose = close;
@@ -57,9 +70,8 @@ export class Studio {
       this.warps,
       close,
       1,
+      "pins",
     );
-    if (view.w < full.w)
-      Object.assign(view, focusView(box, this.aspect, this.warps, false));
     this.zoom = view.w / full.w;
     this.offset = pt(
       view.x + (view.w - box.w) / 2 - box.x,
@@ -206,7 +218,7 @@ export class Studio {
       const full = fitted(box.w, box.h, this.aspect);
       const w = full.w * this.zoom,
         h = full.h * this.zoom;
-      if (this.zoom <= 1) this.offset = pt(0, 0);
+
       this.rect = {
         w,
         h,
@@ -265,7 +277,8 @@ export class Studio {
       .find(
         (w) => w.isVisible && inside(local(pt(x, y), this.rect), outline(w)),
       );
-  toast = (message: string) => {
+  toast = (message: string, history = false) => {
+    this.historyNotice = history;
     this.status = this.event = message;
     clearTimeout(this.toastTimer);
     this.toastTimer = window.setTimeout(() => {
@@ -401,7 +414,7 @@ export class Studio {
     );
     this.layout();
     this.schedule();
-    this.toast((back ? "Undo · " : "Redo · ") + snap.label);
+    this.toast((back ? "Undo · " : "Redo · ") + snap.label, true);
   }
   undo = () => this.restore(true);
   redo = () => this.restore(false);

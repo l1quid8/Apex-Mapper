@@ -18,8 +18,8 @@ Focus opens on Play. Drag on the color field to change hue horizontally and satu
 
 Open `/?map-pad` or serve the same file at `/map-pad/index.html`. This version keeps its own local project and preferences. A fresh session, Starter Cube and Dual Panels open on Play. Calibration Quad opens on Map. Reloading restores the workspace.
 
-- In **Map**, choose a face or tap a corner. Drag anywhere on the pad to move the target, or drag directly on the preview. The target name opens a picker. Precision reduces pad movement to one tenth and bypasses snapping. Arrow keys move one output pixel.
-- **Warp** bends the selected edge. Tap a different straight edge or use the edge picker. Use **•••** for additional points, rounding, layers, rotation grips, duplication, deletion and the reference wall.
+- In **Map**, choose a face or tap a corner. Drag anywhere on the pad to move the target, or drag directly on the preview. The target name opens a picker. Precision reduces pad movement to one tenth and bypasses snapping. Arrow keys move one output pixel per press. A burst of presses takes one undo. If a pin leaves the preview, tap **Fit surfaces** to bring it back, even beyond the projector boundary.
+- **Warp** bends the selected edge. Tap a different straight edge or use the edge picker. Tap a bend point or choose **Curve** to adjust its curvature or delete it without leaving the preview. Use **•••** for additional points, rounding, layers, rotation grips, duplication, deletion and the reference wall.
 - **Mask** uses the active Play slot. Inside keeps pixels in the selected shapes and Cutout removes them. The slot shares one mask direction across all its shapes. Off removes the current face from the mask. Moving a mask moves the underlying surface too.
 - The preview fits visible surfaces on entry and stays still during edits. Full frame shows the whole output. Fit surfaces refocuses after panning. A reference wall switches Map to calibration graphics. The projector remains simulated.
 

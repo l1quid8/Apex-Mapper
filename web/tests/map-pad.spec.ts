@@ -203,3 +203,75 @@ test("tools stay below the canvas and starters open their intended workspace", a
     await expect(button(page, tab)).toHaveAttribute("aria-pressed", "true");
   }
 });
+
+test("a pin dragged beyond the projector is recoverable in one tap", async ({
+  page,
+}) => {
+  const p = await pin(page, 2);
+  await swipe(page, p.x, p.y, 0, 400);
+  const box = (await page.locator(".mapImage").boundingBox())!;
+  expect((await pin(page, 2)).y).toBeGreaterThan(box.y + box.height);
+  await button(page, "Fit surfaces").tap({ timeout: 2000 });
+  await expect(button(page, "Full frame")).toBeVisible();
+  expect((await pin(page, 2)).y).toBeLessThan(box.y + box.height - 15);
+  await button(page, "Undo").tap();
+  await expect(button(page, "Undo")).toBeDisabled();
+});
+
+test("keyboard bursts share one undo and leave touch edits separate", async ({
+  page,
+}) => {
+  const plane = page.locator(".mapPlane");
+  const before = await pin(page);
+  for (let i = 0; i < 5; i++) await plane.press("ArrowRight");
+  const after = await pin(page);
+  expect(after.x).toBeGreaterThan(before.x);
+  await pad(page, 30, 0);
+  await button(page, "Undo").tap();
+  expect((await pin(page)).x).toBeCloseTo(after.x, 1);
+  await button(page, "Undo").tap();
+  expect((await pin(page)).x).toBeCloseTo(before.x, 1);
+  await expect(button(page, "Undo")).toBeDisabled();
+});
+
+test("bend point controls stay below the preview and history feedback clears the pins", async ({
+  page,
+}) => {
+  await button(page, "More surface tools").tap();
+  await button(page, "Bend").tap();
+  await expect(page.locator(".mapControls")).toBeVisible({ timeout: 2000 });
+  await expect(button(page, "Map")).toBeVisible();
+  await button(page, "+ Right").tap();
+  await expect(button(page, "Right edge")).toBeVisible();
+  await pad(page, -15, 8);
+  await button(page, "Undo").tap();
+  await button(page, "Redo").tap();
+  const status = page
+    .getByText("Redo · Bend edge", { exact: true })
+    .filter({ visible: true });
+  const box = (await page.locator(".mapImage").boundingBox())!;
+  expect((await status.boundingBox())!.y).toBeGreaterThanOrEqual(
+    box.y + box.height,
+  );
+  const dot = page.locator(".drawing > circle[stroke='var(--cyan)']");
+  const pos = (await dot.boundingBox())!;
+  await page.touchscreen.tap(pos.x + pos.width / 2, pos.y + pos.height / 2);
+  await expect(page.getByRole("slider", { name: /Curve/ })).toBeVisible();
+  await expect(page.locator(".toast")).toHaveCount(0);
+  await button(page, "Close tools").tap();
+  await button(page, "Curve").tap();
+  const curve = page.getByRole("slider", { name: /Curve/ });
+  await curve.fill("0.1");
+  await button(page, "Close tools").tap();
+  await page.touchscreen.tap(pos.x + pos.width / 2, pos.y + pos.height / 2);
+  await expect(curve).toHaveValue("0.1");
+  await button(page, "Delete point").tap();
+  await expect(page.locator(".mapPlane")).toBeVisible();
+  await expect
+    .poll(
+      async () =>
+        (await read(page))?.mapping.warpViews[0].apexShapeGeometry.edgePoints
+          .length,
+    )
+    .toBe(0);
+});
