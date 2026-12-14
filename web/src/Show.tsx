@@ -13,7 +13,7 @@ import {
   GripHorizontal,
 } from "lucide-react";
 import { type Scene, type Slot } from "./document";
-import { dials, effects, spec, type Dial, type Spec } from "./catalog";
+import { dials, effects, type Dial, type Spec } from "./catalog";
 import { clamp } from "./geometry";
 import { Pod, type Props } from "./controls";
 import {
@@ -136,8 +136,8 @@ export function Show({ app }: Props) {
     }
     laneSelect(l.id);
   }
-  // Adds the effect to the clip's scene (and the live bank when that scene is
-  // cued) if the visual lacks it, then a curve for one of its dials.
+  // Adds a curve for one effect dial. The scene is left unchanged: when the
+  // slot lacks the effect, playback supplies it from the curve (see setFX).
   function addFXLane(e: Spec, d: Dial, c = clip, s = slot) {
     let l = c.apexFXLanes?.find(
       (l) => l.slotID === s.slotID && l.effect === e.kind && l.key === d.key,
@@ -145,21 +145,7 @@ export function Show({ app }: Props) {
     if (!l) {
       const bank = scenes.find((x) => x.id === c.sceneID)!;
       edit("Animate " + e.label, () => {
-        const add = (v?: Slot) => {
-          if (v && !v.fxStack.some((x) => spec(x)?.kind === e.kind))
-            v.fxStack.push({
-              kind: e.kind,
-              isEnabled: true,
-              params: {
-                intensity: e.intensity,
-                ...(e.key && { [e.key]: e.initial }),
-              },
-            });
-        };
         const target = bank.slots.find((v) => v.slotID === s.slotID);
-        add(target);
-        if (bank.id === show.activeSceneID)
-          add(p.slots.find((v) => v.slotID === s.slotID));
         l = fxLaneFor(target ?? s, e, d);
         (c.apexFXLanes ??= []).push(l);
       });

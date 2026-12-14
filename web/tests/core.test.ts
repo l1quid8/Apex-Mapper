@@ -314,6 +314,19 @@ test("effect curves drive intensity and dials, survive split and load, and skip 
   assert.equal(slot.fxStack[0].params.slices, 6);
   assert.equal(laneName(dial), "Kaleidoscope Slices");
   assert.equal(laneName(up), "Kaleidoscope");
+  // A curve supplies an effect the scene lacks, on the rendered copy only, so
+  // deleting the curve leaves nothing behind.
+  slot.fxStack = [];
+  const supplied = fxAt(600);
+  assert.equal(supplied.kind, "fx_kaleido");
+  near(supplied.params.intensity, 1);
+  assert.equal(slot.fxStack.length, 0);
+  clip.apexFXLanes = [];
+  assert.equal(presentation(app).play.slots[0].fxStack.length, 0);
+  clip.apexFXLanes = [up, dial];
+  slot.fxStack = [
+    { kind: "fx_kaleido", isEnabled: true, params: { intensity: 1, slices: 6 } },
+  ];
 
   const right = split(clip, 1200)!;
   assert.equal(right.apexFXLanes!.length, 2);

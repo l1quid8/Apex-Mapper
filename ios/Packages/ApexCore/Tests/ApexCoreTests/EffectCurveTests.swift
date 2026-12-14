@@ -75,10 +75,33 @@ final class EffectCurveTests: XCTestCase {
         XCTAssertEqual(s.fxStack[0].resolvedParam1, 33, accuracy: 1e-6)
         XCTAssertTrue(s.fxStack[0].isEnabled)
 
-        // A missing effect is left alone rather than created during playback.
+        // A missing effect is supplied by the curve on the rendered copy.
         var empty = slot(with: [])
         target.apply(normalizedValue: 1, to: &empty)
-        XCTAssertTrue(empty.fxStack.isEmpty)
+        XCTAssertEqual(empty.fxStack.map(\.postFXKind), [.kaleido])
+        XCTAssertEqual(empty.fxStack[0].resolvedParam1, 64, accuracy: 1e-6)
+        XCTAssertTrue(empty.fxStack[0].isEnabled)
+    }
+
+    /// The curve owns an effect the scene lacks: playback renders it, the scene never gains it,
+    /// so deleting the curve leaves nothing behind.
+    func testCurveSuppliesMissingEffectWithoutChangingScene() {
+        let scene = ShowScene(id: "scene", name: "Scene", slots: [slot(with: [])])
+        var clip = ShowClip(id: "c1", sceneID: "scene", durationTicks: ShowTime.ticks(for: 2))
+        clip.paramLanes = [ClipParamLane(
+            slotID: "s1", param: .opacity,
+            effect: EffectCurveTarget(kind: .colorCycle, key: EffectDial.intensityKey),
+            keyframes: [ParamKeyframe(time: 0, value: 1), ParamKeyframe(time: 0.5, value: 0), ParamKeyframe(time: 1, value: 1)]
+        )]
+        let start = clip.applyingAutomation(to: scene, localTicks: 0)
+        XCTAssertEqual(start.slots[0].fxStack.map(\.postFXKind), [.colorCycle])
+        XCTAssertTrue(start.slots[0].fxStack[0].isEnabled)
+        let middle = clip.applyingAutomation(to: scene, localTicks: ShowTime.ticks(for: 1))
+        XCTAssertFalse(middle.slots[0].fxStack[0].isEnabled)
+        XCTAssertTrue(scene.slots[0].fxStack.isEmpty)
+
+        clip.paramLanes = []
+        XCTAssertTrue(clip.applyingAutomation(to: scene, localTicks: 0).slots[0].fxStack.isEmpty)
     }
 
     func testEveryEffectOffersIntensityFirst() {

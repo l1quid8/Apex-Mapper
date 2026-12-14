@@ -90,9 +90,17 @@ public struct EffectCurveTarget: Equatable, Hashable, Sendable, Codable {
     }
 
     /// Writes a normalized curve value onto the effect. An intensity near 0 disables the effect so it costs no GPU.
-    /// A missing effect is left alone: playback never adds effects, only "Add Effect Curve" does.
+    /// When the slot lacks the effect, the curve supplies a default one on this rendered copy only, so the
+    /// scene itself never changes and deleting the curve removes the effect.
     public func apply(normalizedValue v: Double, to slot: inout VisualSlot) {
-        guard let dial, let idx = stackIndex(in: slot) else { return }
+        guard let dial else { return }
+        let idx: Int
+        if let existing = stackIndex(in: slot) {
+            idx = existing
+        } else {
+            slot.fxStack.append(.make(kind))
+            idx = slot.fxStack.count - 1
+        }
         if dial.key == EffectDial.intensityKey {
             let value = SlotAdjustParams.clamp(v, 0.0...1.0)
             slot.fxStack[idx].params[dial.key] = value

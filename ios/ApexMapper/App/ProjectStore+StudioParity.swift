@@ -613,30 +613,21 @@ extension ProjectStore {
         lanes.append(.flat(slotID: slotID, param: param, value: baseValue))
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
 
-    /// Adds a curve driving one dial of an effect on a slot. Inserts the effect into the clip's scene
-    /// (and the live bank when that scene is active) if the slot doesn't have it yet.
+    /// Adds a curve driving one dial of an effect on a slot. The scene is left unchanged: when the slot
+    /// lacks the effect, playback supplies it from the curve (see `EffectCurveTarget.apply`).
     func addClipEffectLane(clipID: String, slotID: String, target: EffectCurveTarget) {
         var working = Self.synchronizedSnapshot(document)
         guard var show = working.play.show,
               let clipIdx = show.clips.firstIndex(where: { $0.id == clipID }),
-              let sceneIdx = show.scenes.firstIndex(where: { $0.id == show.clips[clipIdx].sceneID }),
-              let slotIdx = show.scenes[sceneIdx].slots.firstIndex(where: { $0.slotID == slotID }) else { return }
+              let scene = show.scene(id: show.clips[clipIdx].sceneID),
+              let slot = scene.slots.first(where: { $0.slotID == slotID }) else { return }
         var lanes = show.clips[clipIdx].paramLanes
         if lanes.contains(where: { $0.slotID == slotID && $0.effect == target }) { return }
-        var slot = show.scenes[sceneIdx].slots[slotIdx]
-        if target.stackIndex(in: slot) == nil {
-            slot.fxStack.append(.make(target.kind))
-            show.scenes[sceneIdx].slots[slotIdx] = slot
-            if show.scenes[sceneIdx].id == show.activeSceneID,
-               let liveIdx = working.play.slots.firstIndex(where: { $0.slotID == slotID }) {
-                working.play.slots[liveIdx].fxStack.append(.make(target.kind))
-            }
-        }
         let value = target.normalizedValue(from: slot)
         lanes.append(ClipParamLane(
             slotID: slotID,
@@ -646,7 +637,7 @@ extension ProjectStore {
         ))
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
@@ -663,7 +654,7 @@ extension ProjectStore {
         }
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        if recordUndo { pushUndoSnapshot() }
+        if recordUndo { pushUndoSnapshot(timeline: true) }
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo)
     }
@@ -681,7 +672,7 @@ extension ProjectStore {
         ]
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
@@ -694,7 +685,7 @@ extension ProjectStore {
         lanes.removeAll { $0.id == laneID }
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
@@ -724,7 +715,7 @@ extension ProjectStore {
                 durationSeconds: duration,
                 volume: 1.0
             )
-            pushUndoSnapshot()
+            pushUndoSnapshot(timeline: true)
             document = working
             timelineAudioPlayer = player
             loadedAudioFileName = safeName
@@ -745,7 +736,7 @@ extension ProjectStore {
         #endif
         var working = Self.synchronizedSnapshot(document)
         guard working.play.show?.audioTrack != nil else { return }
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         working.play.show?.audioTrack = nil
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)

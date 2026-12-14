@@ -86,11 +86,17 @@ export function fxValue(slot: Slot, e: Spec, d: Dial) {
     (d.key === e.key ? (item?.params.param1 ?? e.initial) : 0);
   return d.max > d.min ? clamp((raw - d.min) / (d.max - d.min)) : 0;
 }
-/** Writes a curve value onto the first matching effect; intensity near 0 turns it off. Never adds effects. */
+/** Writes a curve value onto the first matching effect; intensity near 0 turns it off.
+ * When the slot lacks the effect, the curve supplies a default one on this
+ * rendered copy only, so the scene never changes. Matches iOS `EffectCurveTarget.apply`. */
 export function setFX(slot: Slot, l: FXLane, v: number) {
-  const [e, d] = dialOf(l) ?? [],
-    i = slot.fxStack.findIndex((x) => spec(x)?.kind === l.effect);
-  if (!e || !d || i < 0) return;
+  const [e, d] = dialOf(l) ?? [];
+  if (!e || !d) return;
+  let i = slot.fxStack.findIndex((x) => spec(x)?.kind === l.effect);
+  if (i < 0) {
+    slot.fxStack = [...slot.fxStack, defaultFX(e)];
+    i = slot.fxStack.length - 1;
+  }
   const item = { ...slot.fxStack[i], params: { ...slot.fxStack[i].params } };
   if (d.key === "intensity") {
     item.params.intensity = clamp(v);
@@ -100,6 +106,11 @@ export function setFX(slot: Slot, l: FXLane, v: number) {
   slot.fxStack = slot.fxStack.slice();
   slot.fxStack[i] = item;
 }
+export const defaultFX = (e: Spec): Slot["fxStack"][number] => ({
+  kind: e.kind,
+  isEnabled: true,
+  params: { intensity: e.intensity, ...(e.key && { [e.key]: e.initial }) },
+});
 export function fxLaneFor(slot: Slot, e: Spec, d: Dial): FXLane {
   const v = fxValue(slot, e, d);
   return {

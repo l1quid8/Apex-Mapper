@@ -1149,6 +1149,7 @@ private struct AddEffectLaneSheet: View {
                             Button { onPick(EffectCurveTarget(kind: kind, key: dial.key)) } label: {
                                 Text(dial.label).foregroundStyle(.white)
                             }
+                            .accessibilityLabel("\(kind.displayName) \(dial.label)")
                             .listRowBackground(ApexTheme.Palette.panel)
                         }
                     } header: {
