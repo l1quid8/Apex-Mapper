@@ -220,6 +220,9 @@
   align-content: start;
   gap: 6px;
 }
+.mapDetail > input[type="range"] {
+  margin-inline: 0;
+}
 .mapDetail label,
 .mapDetail .row {
   display: flex;
@@ -255,9 +258,11 @@
     font-size: 12px;
   }
 }
-.mapPlane .mapStatus {
+.mapControls .mapStatus {
   display: block;
   color: var(--volt);
+  font-size: 12px;
+  white-space: nowrap;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;

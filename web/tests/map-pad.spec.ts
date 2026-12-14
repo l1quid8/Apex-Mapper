@@ -275,3 +275,39 @@ test("bend point controls stay below the preview and history feedback clears the
     )
     .toBe(0);
 });
+
+test("Round fits the panel and undo returns to the pad with feedback", async ({
+  page,
+}) => {
+  await button(page, "More surface tools").tap();
+  await button(page, "Round").tap();
+  const panel = page.locator(".mapDetail");
+  for (const [width, height] of [
+    [393, 852],
+    [320, 568],
+    [852, 393],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect(panel).toBeVisible();
+    expect
+      .soft(await panel.evaluate((el) => el.scrollWidth - el.clientWidth))
+      .toBe(0);
+  }
+  await button(page, "TL").tap();
+  await button(page, "Undo").tap();
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator(".mapStatus")).toHaveText("Undo · Corner");
+});
+
+test("Undo feedback stays visible with the target picker open", async ({
+  page,
+}) => {
+  await pad(page, 20, 0);
+  await page.locator(".mapRead button").tap();
+  await expect(page.locator(".mapTargets")).toBeVisible();
+  await button(page, "Undo").tap();
+  await expect(page.locator(".mapTargets")).toBeVisible();
+  await expect(page.locator(".mapStatus")).toHaveText(/^Undo · /);
+  await button(page, "More surface tools").tap();
+  await expect(page.locator(".mapMenu .mapStatus")).toBeVisible();
+});

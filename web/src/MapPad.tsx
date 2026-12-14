@@ -196,6 +196,14 @@ export function MapPad({
   const menu =
     app.panel === "Surface" ? actions : app.panel === "Forge" ? shapes : null;
   const title = bend ? sides[side] + " edge" : names[corner];
+  const history = app.padHistory && (
+    <span
+      className={menu || detail || picker ? "mapStatus" : "padHint mapStatus"}
+      role="status"
+    >
+      {app.padHistory}
+    </span>
+  );
   return (
     <div className="focusLayout mapLayout">
       <div className="focusScreen">
@@ -281,6 +289,7 @@ export function MapPad({
                     ? "Add surface"
                     : "Surface tools"}
               </strong>
+              {history}
               <button aria-label="Close tools" onClick={() => app.open("")}>
                 <X />
               </button>
@@ -375,10 +384,14 @@ export function MapPad({
                     {title}
                     <ChevronDown />
                   </button>
-                  <output>
-                    X {Math.round(point.x * app.output.x)}　Y{" "}
-                    {Math.round(point.y * app.output.y)} px
-                  </output>
+                  {picker && history ? (
+                    history
+                  ) : (
+                    <output>
+                      X {Math.round(point.x * app.output.x)}　Y{" "}
+                      {Math.round(point.y * app.output.y)} px
+                    </output>
+                  )}
                 </div>
               )}
               {picker ? (
@@ -481,12 +494,8 @@ export function MapPad({
                   >
                     <span />
                   </div>
-                  {app.padHistory ? (
-                    <span className="padHint mapStatus" role="status">
-                      {app.padHistory}
-                    </span>
-                  ) : (
-                    !cursor && (
+                  {history ||
+                    (!cursor && (
                       <span className="padHint">
                         {!w.isVisible
                           ? "Hidden · Show in Layers"
@@ -500,8 +509,7 @@ export function MapPad({
                                 ? "Drag to move"
                                 : "Drag to adjust"}
                       </span>
-                    )
-                  )}
+                    ))}
                 </div>
               )}
             </div>
