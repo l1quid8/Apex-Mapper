@@ -336,3 +336,21 @@ test("imported photo survives as metadata, reports missing media after reload an
   await expect(p.locator(".missing")).toHaveCount(0);
   expect((await doc(p)).play.slots[0].input.kind).toBe("shader");
 });
+test("slot spine stays vertical and one scrub creates one undo entry", async ({
+  page: p,
+}) => {
+  await p.locator(".slot.active").click();
+  await button(p, "Duplicate").click();
+  await button(p, "Duplicate").click();
+  await button(p, "Close").click();
+  const list = p.locator(".slotScroll .slot");
+  const a = (await list.first().boundingBox())!,
+    b = (await list.last().boundingBox())!;
+  expect(a.x).toBeCloseTo(b.x, 1);
+  expect(b.y - a.y).toBeGreaterThan(100);
+  expect((await doc(p)).play.activeSlotIndex).toBe(2);
+  await drag(p, list.last(), 0, -123);
+  expect((await doc(p)).play.activeSlotIndex).toBe(0);
+  await p.keyboard.press("Control+z");
+  expect((await doc(p)).play.activeSlotIndex).toBe(2);
+});

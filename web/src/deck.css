@@ -41,6 +41,10 @@
   z-index: 4;
 }
 .slotScroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overscroll-behavior: contain;
   min-height: 0;
   overflow: auto;
   padding: 4px;

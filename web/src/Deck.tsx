@@ -69,6 +69,10 @@ export function Deck({ app }: Props) {
       clearTimeout(press.current.timer);
     };
   }, [panel]);
+  useEffect(() => {
+    const active = app.frame.querySelector<HTMLElement>(".slotScroll .active");
+    active?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [i, panel, expanded, app]);
   const select = (index: number) => {
     if (index !== i) app.edit("Select slot", () => (p.activeSlotIndex = index));
   };
@@ -155,6 +159,7 @@ export function Deck({ app }: Props) {
         title={v.name}
         onPointerDown={(e) => {
           wake();
+          app.begin();
           press.current.wasActive = i === index;
           e.currentTarget.setPointerCapture(e.pointerId);
           const a = press.current;
@@ -174,7 +179,13 @@ export function Deck({ app }: Props) {
           if (dist(q, press.current.origin) > 8) {
             press.current.moved = true;
             clearTimeout(press.current.timer);
-            hover({ ...q, slot: v.slotID });
+            const delta = sub(q, press.current.origin);
+            if (Math.abs(delta.x) < 28 && Math.abs(delta.y) > 24) {
+              select(
+                clamp(index + Math.round(delta.y / 60), 0, slots.length - 1),
+              );
+              hover(null);
+            } else hover({ ...q, slot: v.slotID });
           }
         }}
         onPointerCancel={() => {
