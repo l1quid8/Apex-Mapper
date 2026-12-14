@@ -899,4 +899,27 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(store.selectedWarp?.warpID, warpID)
         XCTAssertEqual(store.selectedCornerIndex, 2)
     }
+
+    func testSharedPaletteFollowsInterfaceStyle() async throws {
+        let store = freshStore()
+        defer { store.setInterfaceStyle(.focus) }
+
+        store.setInterfaceStyle(.classic)
+        XCTAssertEqual(ApexTheme.interfaceStyle, .classic)
+        let classicAction = ApexTheme.Palette.action
+        XCTAssertEqual(ApexTheme.Palette.onAction, .white)
+        XCTAssertEqual(ApexTheme.mappingHex("#4D469E"), "#4D469E", "Classic keeps the factory violet")
+        XCTAssertEqual(ShowSceneColor.name(0), "Violet")
+
+        store.setInterfaceStyle(.focus)
+        XCTAssertEqual(ApexTheme.interfaceStyle, .focus)
+        XCTAssertNotEqual(ApexTheme.Palette.action, classicAction)
+        XCTAssertNotEqual(ApexTheme.Palette.onAction, .white, "Volt fills need dark text")
+        XCTAssertEqual(ApexTheme.mappingHex("#4d469e"), "#0B5F73")
+        XCTAssertEqual(ApexTheme.mappingHex("#6259B8"), "#0E7C96")
+        XCTAssertEqual(ApexTheme.mappingHex("#FF8800"), "#FF8800", "A colour the person picked is left alone")
+        XCTAssertEqual(ShowSceneColor.name(0), "Cyan")
+        XCTAssertEqual(ShowSceneColor.name(5), "Slate")
+        XCTAssertEqual(ShowSceneColor.hex(forIndex: 0), "#8B5CF6", "The saved swatch hex never changes")
+    }
 }

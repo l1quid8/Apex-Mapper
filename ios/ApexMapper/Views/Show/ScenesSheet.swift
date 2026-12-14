@@ -155,17 +155,17 @@ struct ScenesSheet: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(scene.name)
                             .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(isActive ? ApexTheme.Palette.onAction : .white)
                             .lineLimit(1)
                         Text(visualNoun)
                             .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(.white.opacity(isActive ? 0.85 : 0.6))
+                            .foregroundStyle(isActive ? ApexTheme.Palette.onAction.opacity(0.85) : .white.opacity(0.6))
                     }
                     Spacer(minLength: 4)
                     if isActive {
                         Image(systemName: "checkmark")
                             .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.onAction)
                     } else {
                         Circle()
                             .fill(colour)
@@ -268,7 +268,7 @@ struct ScenesSheet: View {
                         .frame(width: 38, height: 38)
                     Image(systemName: systemImage)
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.onAction)
                 }
                 Text(title)
                     .font(.system(size: 16, weight: .semibold))

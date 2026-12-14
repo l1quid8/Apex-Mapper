@@ -286,7 +286,7 @@ struct RootEditorView: View {
                 showBrowser = true
             }
             .font(.system(size: 12, weight: .semibold))
-            .foregroundStyle(.white)
+            .foregroundStyle(ApexTheme.Palette.onAction)
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .background(ApexTheme.Palette.action, in: Capsule())

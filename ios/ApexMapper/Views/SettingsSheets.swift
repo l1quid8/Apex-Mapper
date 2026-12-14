@@ -89,7 +89,7 @@ struct ProjectSettingsPopover: View {
                 Text(title)
                     .font(.system(size: 15, weight: .semibold))
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(prominent ? ApexTheme.Palette.onAction : .white)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(
                 prominent ? ApexTheme.Palette.action : Color.white.opacity(0.10),
@@ -178,8 +178,8 @@ struct MappingDesignSheet: View {
 
     private var previewCard: some View {
         let style = styleBinding.wrappedValue
-        let primary = Color(studioHex: style.primaryColorHex)
-        let secondary = Color(studioHex: style.secondaryColorHex)
+        let primary = Color(studioHex: ApexTheme.mappingHex(style.primaryColorHex))
+        let secondary = Color(studioHex: ApexTheme.mappingHex(style.secondaryColorHex))
         let border = Color(studioHex: style.borderColorHex)
         return ZStack {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -230,7 +230,7 @@ struct MappingDesignSheet: View {
         Button(action: action) {
             Label(title, systemImage: systemImage)
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(selected ? .white : ApexTheme.Palette.textSecondary)
+                .foregroundStyle(selected ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
                 .frame(maxWidth: .infinity, minHeight: 40)
                 .background(selected ? ApexTheme.Palette.action : Color.clear, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
         }
@@ -266,7 +266,7 @@ struct MappingDesignSheet: View {
                     } label: {
                         Text(pat.rawValue)
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(isOn ? .white : ApexTheme.Palette.textSecondary)
+                            .foregroundStyle(isOn ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
                             .frame(maxWidth: .infinity, minHeight: 42)
                             .background(isOn ? ApexTheme.Palette.action : Color.clear, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                     }
@@ -285,7 +285,7 @@ struct MappingDesignSheet: View {
                 .foregroundStyle(ApexTheme.Palette.textPrimary)
             Spacer()
             ColorPicker("", selection: Binding(
-                get: { Color(studioHex: hex.wrappedValue) },
+                get: { Color(studioHex: ApexTheme.mappingHex(hex.wrappedValue)) },
                 set: { hex.wrappedValue = $0.studioHexString }
             ), supportsOpacity: false)
             .labelsHidden()
@@ -411,7 +411,7 @@ struct GeneralSettingsSheet: View {
                                 } label: {
                                     Text(style == .focus ? "New (Focus)" : "Classic (v1.0)")
                                         .font(.system(size: 14, weight: .semibold))
-                                        .foregroundStyle(isOn ? .white : ApexTheme.Palette.textSecondary)
+                                        .foregroundStyle(isOn ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
                                         .frame(maxWidth: .infinity, minHeight: 42)
                                         .background(
                                             isOn ? ApexTheme.Palette.action : Color.clear,
@@ -454,7 +454,7 @@ struct GeneralSettingsSheet: View {
                                 } label: {
                                     Image(systemName: orient.symbolName)
                                         .font(.system(size: 18, weight: .medium))
-                                        .foregroundStyle(isOn ? .white : ApexTheme.Palette.textSecondary)
+                                        .foregroundStyle(isOn ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
                                         .frame(maxWidth: .infinity, minHeight: 44)
                                         .background(
                                             isOn ? ApexTheme.Palette.action : Color.clear,
@@ -520,7 +520,7 @@ struct GeneralSettingsSheet: View {
                                     } label: {
                                         Text("\(fps)")
                                             .font(.system(size: 14, weight: .semibold))
-                                            .foregroundStyle(isOn ? .white : ApexTheme.Palette.textSecondary)
+                                            .foregroundStyle(isOn ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
                                             .frame(maxWidth: .infinity, minHeight: 38)
                                             .background(isOn ? ApexTheme.Palette.action : Color.clear, in: Capsule())
                                     }
@@ -540,7 +540,7 @@ struct GeneralSettingsSheet: View {
                                     } label: {
                                         Text(preset.rawValue)
                                             .font(.system(size: 13, weight: .semibold))
-                                            .foregroundStyle(isOn ? .white : ApexTheme.Palette.textSecondary)
+                                            .foregroundStyle(isOn ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
                                             .frame(maxWidth: .infinity, minHeight: 38)
                                             .background(isOn ? ApexTheme.Palette.action : Color.clear, in: Capsule())
                                     }

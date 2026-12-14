@@ -140,8 +140,24 @@ enum ShowTimelineMath {
 /// Scene colours are Carbon's persisted swatches (`ShowScenePalette.swatchHexes`), so the colour a
 /// user picks is exactly what is saved in `.mapping.json` and what every surface draws.
 enum ShowSceneColor {
-    static let names = ["Violet", "Mint", "Sky", "Amber", "Rose", "Lilac", "Teal", "Coral"]
-    static let colors: [Color] = ShowScenePalette.swatchHexes.map(color(hex:))
+    private static let classicNames = ["Violet", "Mint", "Sky", "Amber", "Rose", "Lilac", "Teal", "Coral"]
+    private static let classicColors: [Color] = ShowScenePalette.swatchHexes.map(color(hex:))
+
+    /// Focus draws the two purple swatches as cyan and slate. Only the drawing changes: the hex saved
+    /// in `.mapping.json` stays the Carbon swatch, so Classic and other readers see the same file.
+    private static let focusOverrides: [String: (name: String, hex: String)] = [
+        "#8B5CF6": ("Cyan", "#0891B2"),
+        "#A78BFA": ("Slate", "#64748B"),
+    ]
+    private static let focusNames: [String] = zip(ShowScenePalette.swatchHexes, classicNames).map { hex, name in
+        focusOverrides[hex.uppercased()]?.name ?? name
+    }
+    private static let focusColors: [Color] = ShowScenePalette.swatchHexes.map { hex in
+        color(hex: focusOverrides[hex.uppercased()]?.hex ?? hex)
+    }
+
+    static var names: [String] { ApexTheme.interfaceStyle == .focus ? focusNames : classicNames }
+    static var colors: [Color] { ApexTheme.interfaceStyle == .focus ? focusColors : classicColors }
 
     static var count: Int { max(1, ShowScenePalette.swatchHexes.count) }
 
@@ -150,7 +166,7 @@ enum ShowSceneColor {
     }
 
     static func color(_ index: Int) -> Color {
-        colors.isEmpty ? .purple : colors[wrapped(index)]
+        colors.isEmpty ? ApexTheme.Palette.action : colors[wrapped(index)]
     }
 
     static func name(_ index: Int) -> String {
@@ -170,7 +186,7 @@ enum ShowSceneColor {
 
     private static func color(hex: String) -> Color {
         let digits = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
-        guard digits.count == 6, let value = UInt32(digits, radix: 16) else { return .purple }
+        guard digits.count == 6, let value = UInt32(digits, radix: 16) else { return .gray }
         return Color(red: Double((value >> 16) & 0xFF) / 255,
                      green: Double((value >> 8) & 0xFF) / 255,
                      blue: Double(value & 0xFF) / 255)

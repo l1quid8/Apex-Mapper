@@ -422,8 +422,8 @@ struct MappingCanvasView: View {
         map: StageMapping
     ) -> some View {
         let style = store.preferences.deviceMappingStyle
-        let primaryColor = Color(studioHex: style.primaryColorHex)
-        let secondaryColor = Color(studioHex: style.secondaryColorHex)
+        let primaryColor = Color(studioHex: ApexTheme.mappingHex(style.primaryColorHex))
+        let secondaryColor = Color(studioHex: ApexTheme.mappingHex(style.secondaryColorHex))
         let borderColor = Color(studioHex: style.borderColorHex)
         let contourPts = WarpMeshBuilder.outlinePolyline(for: warp, stepsPerSegment: 16).map { map.screen($0) }
         let cornerPts = warp.points.map { map.screen($0) }
@@ -668,7 +668,7 @@ struct MappingCanvasView: View {
                 } label: {
                     Image(systemName: "plus")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.onAction)
                         .frame(width: 28, height: 28)
                         .background(
                             ApexTheme.Palette.action.opacity(0.65),
@@ -901,7 +901,7 @@ struct MappingCanvasView: View {
                 .shadow(color: .black.opacity(0.6), radius: 2)
             Image(systemName: systemImage)
                 .font(.system(size: 15, weight: .medium))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.onAction)
         }
         .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
         .contentShape(Circle())

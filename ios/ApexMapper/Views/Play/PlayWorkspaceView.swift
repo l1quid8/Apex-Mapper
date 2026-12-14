@@ -184,7 +184,7 @@ struct PlayWorkspaceView: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(active ? ApexTheme.Palette.onAction : .white)
                 .frame(width: 32, height: 32)
                 .background(active ? ApexTheme.Palette.action : Color.clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
@@ -509,7 +509,7 @@ struct PlaySlotRail: View {
             Button(action: add) {
                 Image(systemName: "plus")
                     .font(.system(size: 18))
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(ApexTheme.Palette.onAction)
                     .frame(width: 68, height: 40)
                     .background(ApexTheme.Palette.action, in: RoundedRectangle(cornerRadius: 7))
                     .frame(height: 44)

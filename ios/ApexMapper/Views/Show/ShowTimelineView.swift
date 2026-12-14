@@ -73,7 +73,7 @@ struct ShowTimelineView: View {
             } label: {
                 Image(systemName: "plus")
                     .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.onAction)
                     .frame(width: 52, height: 52)
                     .background(ApexTheme.Palette.action, in: Circle())
                     .shadow(color: .black.opacity(0.55), radius: 8, y: 4)
@@ -606,23 +606,23 @@ struct ShowTimelineView: View {
         return HStack(spacing: 8) {
             Image(systemName: "music.note")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.onAction)
             Text(track.displayName)
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.onAction)
                 .lineLimit(1)
             Spacer(minLength: 4)
             Button(action: actions.removeAudio) {
                 Image(systemName: "xmark.circle.fill")
                     .font(.system(size: 14))
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(ApexTheme.Palette.onAction.opacity(0.75))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Remove audio track")
         }
         .padding(.horizontal, 10)
         .frame(width: min(barWidth, max(width - leadingInset, 140)), height: 36)
-        .background(ApexTheme.Palette.action.opacity(0.55), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .background(ApexTheme.Palette.action.opacity(ApexTheme.interfaceStyle == .focus ? 0.85 : 0.55), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
                 .stroke(ApexTheme.Palette.action, lineWidth: 1)
@@ -935,7 +935,7 @@ private struct AddToTimelineSheet: View {
                                 .frame(width: 62, height: 40)
                             Image(systemName: "music.note")
                                 .font(.system(size: 18, weight: .semibold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(ApexTheme.Palette.onAction)
                         }
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Music")
@@ -1045,7 +1045,7 @@ private struct ClipDurationPickerSheet: View {
             } label: {
                 Text("Done")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.onAction)
                     .frame(maxWidth: .infinity, minHeight: 46)
                     .background(ApexTheme.Palette.action, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             }

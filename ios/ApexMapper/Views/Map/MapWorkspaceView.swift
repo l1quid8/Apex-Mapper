@@ -415,7 +415,7 @@ struct MapWorkspaceView: View {
         action: @escaping () -> Void
     ) -> some View {
         let foreground: Color = isActive
-            ? .white
+            ? ApexTheme.Palette.onAction
             : (isDestructive ? ApexTheme.Palette.destructive : ApexTheme.Palette.textPrimary)
         return Button(action: action) {
             VStack(spacing: 8) {

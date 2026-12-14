@@ -130,7 +130,7 @@ struct GalleryView: View {
             .font(.subheadline.weight(.semibold))
             .lineLimit(1)
             .fixedSize()
-            .foregroundStyle(filled ? Color.white : ApexTheme.Palette.textPrimary)
+            .foregroundStyle(filled ? ApexTheme.Palette.onAction : ApexTheme.Palette.textPrimary)
             .padding(.horizontal, ApexTheme.Space.m)
             .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
             .background(

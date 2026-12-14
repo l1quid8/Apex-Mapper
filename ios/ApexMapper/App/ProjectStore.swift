@@ -70,7 +70,10 @@ final class ProjectStore: ObservableObject {
     @Published var missingMediaBannerDismissed: Bool = false
     @Published private(set) var editingReturnTicks: Int64?
     @Published var preferences: StudioPreferences = ProjectStore.loadSavedPreferences() {
-        didSet { ProjectStore.savePreferences(preferences) }
+        didSet {
+            ApexTheme.interfaceStyle = preferences.interfaceStyle
+            ProjectStore.savePreferences(preferences)
+        }
     }
     @Published var customAdjustPresets: [SlotAdjustPreset] = []
     #if canImport(UIKit)
@@ -163,6 +166,7 @@ final class ProjectStore: ObservableObject {
         self.presentationDocument = initialDocument
         self.selectedWarpID = initialDocument.mapping.warpViews.first?.warpID
         self.statusMessage = initialStatusMessage
+        ApexTheme.interfaceStyle = self.preferences.interfaceStyle
         if restoreRecovery && self.preferences.interfaceStyle == .focus {
             let isCalibration = initialDocument.name == PresetLoader.BuiltInPreset.calibrationQuad.rawValue
             self.editorMode = isCalibration ? .mapping : .play

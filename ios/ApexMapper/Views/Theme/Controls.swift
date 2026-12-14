@@ -64,7 +64,8 @@ struct ApexButton: View {
 
     private var foreground: Color {
         switch style {
-        case .primary, .destructive: return .white
+        case .primary: return ApexTheme.Palette.onAction
+        case .destructive: return .white
         case .quiet: return ApexTheme.Palette.textPrimary
         case .inverse: return .black
         }
