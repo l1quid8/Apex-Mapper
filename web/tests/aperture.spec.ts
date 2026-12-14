@@ -247,13 +247,19 @@ test("two-finger double tap uses the gap between releases and presses", async ({
   page: p,
 }) => {
   await mode(p, "Stage");
+  const f = (await p.locator(".frame").boundingBox())!;
+  // Let the stage re-measure after the workbench reserved its gutter.
+  await p.evaluate(
+    () =>
+      new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+  );
   const session = await p.context().newCDPSession(p);
   for (let i = 0; i < 2; i++) {
     await session.send("Input.dispatchTouchEvent", {
       type: "touchStart",
       touchPoints: [
-        { x: 360, y: 255, id: 0 },
-        { x: 420, y: 255, id: 1 },
+        { x: f.x + f.width * 0.35, y: f.y + f.height * 0.21, id: 0 },
+        { x: f.x + f.width * 0.41, y: f.y + f.height * 0.21, id: 1 },
       ],
     });
     await session.send("Input.dispatchTouchEvent", {

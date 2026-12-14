@@ -206,3 +206,129 @@ test("effects, replacement, layers, patch and HUD are reachable without learning
   await page.getByLabel("Close patch").tap();
   await expect(page.locator(".focusField")).toBeVisible();
 });
+
+test("empty effects rack allows raw source and split comparison", async ({
+  page,
+}) => {
+  await page.getByLabel("FX", { exact: true }).tap();
+  const lens = page.locator(".effects .lens");
+  await expect(lens).toBeVisible({ timeout: 1200 });
+  await lens.getByText("Raw", { exact: true }).tap();
+  await expect(lens.locator(".on")).toHaveText("Raw");
+  await lens.getByText("Split", { exact: true }).tap();
+  await page.getByLabel("Close effects").tap();
+  await expect(page.getByLabel("Split wipe")).toBeVisible();
+  await page.locator(".focusFit").tap();
+  await expect(page.getByLabel("Split wipe")).toHaveCount(0);
+  await expect(page.getByLabel("Undo", { exact: true })).toBeDisabled();
+});
+
+test("editing a scene reserves space above the phone preview for return", async ({
+  page,
+}) => {
+  await page.locator(".focusNav").getByText("Show").tap();
+  await page.locator(".addScene").tap();
+  await page.getByText("Open scene", { exact: true }).tap();
+  for (const [width, height] of [
+    [393, 852],
+    [320, 568],
+    [852, 393],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await expect(page.locator(".frame")).toHaveCSS("width", width + "px");
+    const back = (await page.locator(".backShow").boundingBox())!;
+    const image = (await page.locator(".focusImage").boundingBox())!;
+    expect(back.y + back.height).toBeLessThanOrEqual(image.y);
+    expect(image.height).toBeGreaterThan(110);
+  }
+  await page.locator(".backShow").tap();
+  await expect(page.locator(".clip")).toHaveCount(1);
+});
+
+test("pad arrow bursts undo together and stay separate from a new drag", async ({
+  page,
+}) => {
+  const pad = page.locator(".xyPlane"),
+    undo = page.getByLabel("Undo", { exact: true });
+  await pad.focus();
+  for (let i = 0; i < 12; i++)
+    await page.keyboard.press(i % 2 ? "ArrowRight" : "ArrowUp");
+  await expect(page.locator(".axisReadout output").last()).toHaveText("56%");
+  await pad.tap({ position: { x: 32, y: 40 } });
+  await undo.tap();
+  await expect(page.locator(".axisReadout output").last()).toHaveText("56%");
+  await undo.tap();
+  await expect(undo).toBeDisabled({ timeout: 1200 });
+});
+
+test("Map fits the surfaces once and keeps the camera fixed through a corner edit", async ({
+  page,
+}) => {
+  await page.locator(".focusNav").getByText("Map").tap();
+  const fit = page.getByRole("button", { name: "Fit surfaces", exact: true });
+  await expect(fit).toBeVisible({ timeout: 1200 });
+  const face = page.locator(".drawing polygon").first();
+  const before = (await face.boundingBox())!;
+  await fit.tap();
+  const after = (await face.boundingBox())!;
+  expect(after.width).toBeGreaterThan(before.width * 1.5);
+  const undo = page.getByLabel("Undo", { exact: true });
+  await expect(undo).toBeDisabled();
+  const pin = (await page.locator(".drawing g circle").first().boundingBox())!;
+  const rect = page.locator(".drawing > rect").first();
+  const frame = await rect.boundingBox();
+  await page.mouse.move(pin.x + pin.width / 2, pin.y + pin.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(
+    pin.x + pin.width / 2 + 20,
+    pin.y + pin.height / 2 + 18,
+    { steps: 5 },
+  );
+  await page.mouse.up();
+  await expect(undo).toBeEnabled();
+  expect(await rect.boundingBox()).toEqual(frame);
+  await undo.tap();
+  await page.getByRole("button", { name: "Full frame", exact: true }).tap();
+  expect((await face.boundingBox())!.width).toBeCloseTo(before.width);
+  await fit.tap();
+  await page.setViewportSize({ width: 852, height: 393 });
+  await expect(fit).toBeVisible();
+  await fit.tap();
+  const landscape = (await face.boundingBox())!;
+  expect(landscape.y).toBeGreaterThan(56);
+  expect(landscape.y + landscape.height).toBeLessThan(393);
+  await expect(undo).toBeDisabled();
+});
+
+test("two-finger swipes on the live preview undo and redo a pad edit", async ({
+  page,
+}) => {
+  const pad = page.locator(".xyPlane");
+  const output = page.locator(".axisReadout output").last();
+  await pad.tap({ position: { x: 60, y: 24 } });
+  const edited = await output.textContent();
+  expect(edited).not.toBe("50%");
+  const session = await page.context().newCDPSession(page);
+  const box = (await page.locator(".focusImage").boundingBox())!;
+  async function swipe(direction: number) {
+    for (const delta of [0, 20, 60, 110, 160]) {
+      const x = box.x + box.width / 2 + direction * (delta - 80);
+      await session.send("Input.dispatchTouchEvent", {
+        type: delta === 0 ? "touchStart" : "touchMove",
+        touchPoints: [1, 2].map((id) => ({
+          id,
+          x,
+          y: box.y + (box.height * id) / 3,
+        })),
+      });
+    }
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+  }
+  await swipe(-1);
+  await expect(output).toHaveText("50%");
+  await swipe(1);
+  await expect(output).toHaveText(edited!);
+});

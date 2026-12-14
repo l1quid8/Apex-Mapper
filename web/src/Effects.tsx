@@ -245,44 +245,43 @@ export function Effects({ app }: Props) {
           </div>
         )
       )}
+      <div className="row scroll lens">
+        {["Projector", "Raw", "Split"].map((v) => (
+          <button
+            key={v}
+            aria-pressed={app.monitor === v}
+            className={app.monitor === v ? "on" : ""}
+            onClick={() => {
+              app.monitor = v;
+              app.refresh();
+            }}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
       {app.focus && !list.length && !help ? (
         <button className="moreRouting" onClick={() => explain(true)}>
           Choose when to crop
         </button>
       ) : (
-        <>
-          <div className="row scroll lens">
-            {["Projector", "Raw", "Split"].map((v) => (
-              <button
-                key={v}
-                className={app.monitor === v ? "on" : ""}
-                onClick={() => {
-                  app.monitor = v;
-                  app.refresh();
-                }}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
-          <div className="row scroll signal">
-            <small>Source</small>
-            {list.slice(0, gate).map((_, i) => node(i))}
-            <button title="Add pre-crop effect" onClick={() => pick("Pre")}>
-              <Plus />
-              Pre
-            </button>
-            <button className="gate" onClick={() => explain(!help)}>
-              <Scissors /> Crop
-            </button>
-            <button title="Add post-crop effect" onClick={() => pick("Post")}>
-              <Plus />
-              Post
-            </button>
-            {list.slice(gate).map((_, i) => node(i + gate))}
-            <small>Warp</small>
-          </div>
-        </>
+        <div className="row scroll signal">
+          <small>Source</small>
+          {list.slice(0, gate).map((_, i) => node(i))}
+          <button title="Add pre-crop effect" onClick={() => pick("Pre")}>
+            <Plus />
+            Pre
+          </button>
+          <button className="gate" onClick={() => explain(!help)}>
+            <Scissors /> Crop
+          </button>
+          <button title="Add post-crop effect" onClick={() => pick("Post")}>
+            <Plus />
+            Post
+          </button>
+          {list.slice(gate).map((_, i) => node(i + gate))}
+          <small>Warp</small>
+        </div>
       )}
     </section>
   );

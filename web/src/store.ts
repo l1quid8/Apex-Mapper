@@ -14,6 +14,7 @@ import {
   outline,
   pt,
   type Rect,
+  type Point,
 } from "./geometry";
 import { presentation, tracks } from "./timeline";
 type Snapshot = { doc: Project; label: string; isTimelineEdit: boolean };
@@ -63,6 +64,9 @@ export class Studio {
   frame!: HTMLDivElement;
   rect: Rect = { x: 0, y: 0, w: 1, h: 1 };
   background: HTMLImageElement | null = null;
+  // A fitted Map offset is measured in frame pixels and cannot be reused
+  // after rotation or after another workspace clears the offset.
+  fittedMapSize: Point | null = null;
   zoom = 1;
   offset = pt(0, 0);
   snapping = true;
@@ -132,8 +136,18 @@ export class Studio {
   layout() {
     if (!this.frame) return;
     const w = this.frame.clientWidth,
-      h = this.frame.clientHeight,
-      k = this.mode === "Stage" ? this.zoom : 1;
+      h = this.frame.clientHeight;
+    if (
+      this.fittedMapSize &&
+      (this.mode !== "Stage" ||
+        this.fittedMapSize.x !== w ||
+        this.fittedMapSize.y !== h ||
+        this.zoom === 1)
+    ) {
+      this.zoom = 1;
+      this.fittedMapSize = null;
+    }
+    const k = this.mode === "Stage" ? this.zoom : 1;
     const r = fitted(w, h, this.aspect);
     r.w *= k;
     r.h *= k;

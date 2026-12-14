@@ -26,6 +26,10 @@
   min-height: 0;
   min-width: 0;
 }
+/* The browser otherwise takes a two-finger history swipe as a page pan. */
+.focus .frame:has(.focusImage) {
+  touch-action: none;
+}
 .focusImage {
   pointer-events: none;
 }
@@ -112,6 +116,12 @@
   left: auto;
   right: 12px;
   top: 74px;
+}
+.focus .frame:has(.backShow) .focusScreen {
+  padding-top: 50px;
+}
+.focus .mapFit {
+  font-size: 13px;
 }
 .focus .backShow {
   z-index: 2;
@@ -288,6 +298,7 @@
   padding-block: 8px;
 }
 .focus .frame .focusTools.Stage {
+  max-width: none;
   background: #0c1017bf;
   border: 1px solid var(--line);
 }

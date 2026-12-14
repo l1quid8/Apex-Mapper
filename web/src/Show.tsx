@@ -280,19 +280,21 @@ export function Show({ app }: Props) {
   const first = Math.floor(scroll / zoom / step);
   return (
     <>
-      {app.mode === "Deck" && app.editingReturnTicks !== null && (
-        <button
-          className="glass backShow"
-          onClick={() => {
-            const saved = app.editingReturnTicks!;
-            app.editingReturnTicks = null;
-            app.switchMode("Show");
-            seek(saved);
-          }}
-        >
-          Return to timeline
-        </button>
-      )}
+      {app.mode === "Deck" &&
+        app.editingReturnTicks !== null &&
+        (!app.focus || !app.panel) && (
+          <button
+            className="glass backShow"
+            onClick={() => {
+              const saved = app.editingReturnTicks!;
+              app.editingReturnTicks = null;
+              app.switchMode("Show");
+              seek(saved);
+            }}
+          >
+            Return to timeline
+          </button>
+        )}
       {app.focus && app.mode === "Show" && !end && (
         <section className="sequence glass focusStart">
           <h2>Start your show</h2>
