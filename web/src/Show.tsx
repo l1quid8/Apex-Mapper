@@ -161,9 +161,8 @@ export function Show({ app }: Props) {
     set(2);
     const bank = scenes.find((s) => s.id === c.sceneID)!,
       v = bank.slots[bank.activeSlotIndex];
+    // Opening a clip only shows its curves; nothing is added until one is picked.
     slotSelect(v.slotID);
-    if (!lanesOf(c).some((l) => l.slotID === v.slotID))
-      addLane("opacity", c, v);
   }
   useEffect(() => {
     if (app.panel === "Curves") {
@@ -768,8 +767,6 @@ export function Show({ app }: Props) {
                             (s) => s.slotID === e.target.value,
                           )!;
                           slotSelect(v.slotID);
-                          if (!lanesOf(clip).some((l) => l.slotID === v.slotID))
-                            addLane("opacity", clip, v);
                         }}
                       >
                         {scene.slots.map((v) => (

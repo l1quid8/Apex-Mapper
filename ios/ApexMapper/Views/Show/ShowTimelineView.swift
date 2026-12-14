@@ -514,11 +514,8 @@ struct ShowTimelineView: View {
             if isExpanded {
                 expandedVisualClipIDs.remove(clip.id)
             } else {
+                // Opening a clip only reveals its curves; nothing is added until a curve is picked.
                 expandedVisualClipIDs.insert(clip.id)
-                // Seed a default Opacity curve if none exist yet so user can immediately drag fades!
-                if clip.paramLanes.isEmpty, let firstSlot = sceneModel?.slots.first {
-                    actions.addParamLane(clip.id, firstSlot.slotID, .opacity)
-                }
             }
         } label: {
             ZStack(alignment: .leading) {
