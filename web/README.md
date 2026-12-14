@@ -8,6 +8,12 @@ Use Node 22.13+ and a browser with WebGL 2. From this directory run `npm ci` and
 
 Run `npm run build` for a self-contained `dist/index.html` with embedded fonts, JS, CSS and shaders. It opens offline in Chrome. Project JSON and preferences use browser-local storage when available. Use **Project vault → Export** to keep an explicit copy. Imported media is session-local. Reattach the files by name after reloading. The reference image stays on the editor only.
 
+## Focus phone study
+
+Append `?focus` to the local page address or serve the standalone file as `focus/index.html` and open `/focus/`. The default page still opens Aperture. Each design uses separate recovery and preference keys. Export and import a project to compare it in both.
+
+Focus opens on Play. Drag on the color field to change hue horizontally and saturation vertically. Motion pairs speed with density. Light pairs brightness with glow. Arrow keys adjust the focused pad, and Shift makes a larger step. Use Full frame to check the entire output or Fit surfaces to enlarge the mapped area locally. Neither changes the projection. Tap the source name to browse, the layer count to add or manage visuals, or More for the mixer, cropping and assignment tools. In Map, tap Add to create a surface. In Show, start with the current scene. The prism opens project settings and the Workbench on phones.
+
 ## Try these workflows
 
 The opening view is Deck with Starter Cube. Larger browser windows start in Phone view. Open Workbench at the top right to see the simulator and inspector. Tap the bright Aperture control to switch workspace. Drag it across the frame to change hands. The workbench shows the current flick directions. Use H to hide or restore controls. Cmd/Ctrl+Z undoes an edit. Add Shift to redo.

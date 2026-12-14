@@ -139,14 +139,15 @@ export function Workbench({
           <ChevronDown />
         </summary>
         <p>
-          Tap the orb to change workspace. Flick from its center or try a
-          shortcut here.
+          {app.focus
+            ? "Choose Map, Play or Show above the preview, or try a shortcut here."
+            : "Tap the orb to change workspace. Flick from its center or try a shortcut here."}
         </p>
         <div className="coach">
           {bindings[app.mode].map((name, i) =>
             app.mode === "Show" && i === 2 ? null : (
               <button key={i} onClick={() => app.open(name)}>
-                <b>{["↑", "←", "↖", "→"][i]}</b>
+                {!app.focus && <b>{["↑", "←", "↖", "→"][i]}</b>}
                 {name}
               </button>
             ),
@@ -156,9 +157,11 @@ export function Workbench({
           {app.mode === "Stage"
             ? "Double-tap an edge to add a point. Hold to bend. Pinch inside to transform or outside to zoom."
             : app.mode === "Deck"
-              ? app.portrait
-                ? "Tap the capsule to see slots and actions. Swipe to switch slots. Drag up to patch a surface or drop on the frame for background fill."
-                : "Drag a slot onto a surface to patch it. Hold a Vault tile to audition."
+              ? app.focus
+                ? "Drag horizontally and vertically on the pad to adjust two settings. Tap the visual to replace it. Find routing under More."
+                : app.portrait
+                  ? "Tap the capsule to see slots and actions. Swipe to switch slots. Drag up to patch a surface or drop on the frame for background fill."
+                  : "Drag a slot onto a surface to patch it. Hold a Vault tile to audition."
               : "Pull the grip to resize. Double-tap a clip to edit its curves."}
         </p>
         <p>

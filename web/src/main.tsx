@@ -35,7 +35,10 @@ import { Workbench, bindings } from "./Workbench";
 import { Settings, rename } from "./Settings";
 import { position, type Props } from "./controls";
 import { fitted, dist, pt, sub, type Point } from "./geometry";
+import { FocusUI } from "./Focus";
+import { focusView } from "./focusView";
 const app = new Studio();
+if (app.focus) document.title = "Focus · Apex Mapper";
 const renderer = new Renderer();
 const devices = [
   ["Phone", 393, 852, Smartphone],
@@ -168,7 +171,11 @@ function Frame() {
     screen = useRef<HTMLCanvasElement>(null),
     area = useRef<HTMLDivElement>(null);
   const [device, choose] = useState(
-      innerWidth > 850 && innerHeight > 650 ? 0 : 3,
+      innerWidth > 850 &&
+        innerHeight > 650 &&
+        !(app.focus && matchMedia("(pointer: coarse)").matches)
+        ? 0
+        : 3,
     ),
     [bench, work] = useState(false),
     [size, resize] = useState([innerWidth, innerHeight]),
@@ -247,6 +254,34 @@ function Frame() {
     app.layout();
     const previous = app.displayRect;
     app.displayRect = null;
+    app.previewClip = null;
+    const preview =
+      app.focus && app.frame.querySelector<HTMLElement>(".focusImage");
+    if (preview) {
+      const box = preview.getBoundingClientRect();
+      const a = position({ clientX: box.left, clientY: box.top }, app.frame);
+      const b = position(
+        { clientX: box.right, clientY: box.bottom },
+        app.frame,
+      );
+      app.previewClip = {
+        ...a,
+        w: Math.max(1, b.x - a.x),
+        h: Math.max(1, b.y - a.y),
+      };
+      app.displayRect = focusView(
+        app.previewClip,
+        app.aspect,
+        app.warps,
+        app.closeUp && app.monitor === "Projector",
+      );
+      if (
+        app.monitor === "Split" &&
+        JSON.stringify(previous) !== JSON.stringify(app.displayRect)
+      )
+        refresh();
+      return;
+    }
     // Keep the mapped image visible when an editing surface covers its center.
     const panel = app.frame.querySelector<HTMLElement>(
       ".sequence,.tuner,.effects,.precision,.portrait .slotPanel",
@@ -271,16 +306,34 @@ function Frame() {
     ];
     const free = regions
       .map(([x, y, width, height]) => {
-        const r = fitted(Math.max(1, width), Math.max(1, height), app.aspect);
-        r.x += x;
-        r.y += y;
-        return r;
+        // Reserve the navigation and scene controls above the Show preview.
+        const inset =
+          app.focus && app.mode === "Show" && !y
+            ? panel.classList.contains("focusStart")
+              ? 60
+              : 112
+            : 0;
+        const box = {
+          x,
+          y: y + inset,
+          w: Math.max(1, width),
+          h: Math.max(1, height - inset),
+        };
+        const rect = fitted(box.w, box.h, app.aspect);
+        rect.x += box.x;
+        rect.y += box.y;
+        return { box, rect };
       })
-      .sort((u, v) => v.w - u.w)[0];
-    app.displayRect = free;
+      .sort((u, v) => v.rect.w - u.rect.w)[0];
+    if (app.focus && app.closeUp && app.monitor === "Projector") {
+      app.previewClip = free.box;
+      app.displayRect = focusView(free.box, app.aspect, app.warps, true);
+      return;
+    }
+    app.displayRect = free.rect;
     if (
       app.monitor === "Split" &&
-      JSON.stringify(previous) !== JSON.stringify(free)
+      JSON.stringify(previous) !== JSON.stringify(free.rect)
     )
       refresh();
   });
@@ -431,7 +484,12 @@ function Frame() {
   }, [missing]);
   const vault = ["Vault", "Add slot"].includes(app.panel);
   return (
-    <main className={app.preferences.disableAppAnimations ? "still" : ""}>
+    <main
+      className={
+        (app.focus ? "focus " : "") +
+        (app.preferences.disableAppAnimations ? "still" : "")
+      }
+    >
       <div className="workspace">
         <nav>
           <strong>
@@ -485,7 +543,7 @@ function Frame() {
               if (
                 app.panel ||
                 (e.target as Element).closest(
-                  "button,input,.sequence,.pod,.layers",
+                  "button,input,.sequence,.pod,.layers,.focusControls",
                 ) ||
                 (app.mode === "Stage" &&
                   a.x >= r.x &&
@@ -530,83 +588,97 @@ function Frame() {
                   )}
                 {!vault && (
                   <>
-                    <div className="topLeft glass">
-                      <button
-                        aria-label="Project vault"
-                        onClick={() => app.open("Project")}
-                      >
-                        <Prism />
-                      </button>
-                      {app.preferences.showProjectNameInTopBar && (
-                        <button onClick={() => rename(app)}>
-                          {app.doc.name}
-                        </button>
-                      )}
-                    </div>
-                    <div
-                      className="topRight glass"
-                      title={
-                        app.connected
-                          ? "Edits live on simulated projector"
-                          : "Output offline"
-                      }
-                    >
-                      <button
-                        title="Projector output"
-                        onClick={() => app.open("Rig")}
-                      >
-                        <i className={app.connected ? "lit" : ""} />
-                        {app.connected ? app.resolution.join("×") : "Offline"}
-                      </button>
-                      {app.connected && (
-                        <button
-                          title="Grid"
-                          className={app.grid ? "on" : ""}
-                          onClick={() => {
-                            app.grid = !app.grid;
-                            refresh();
-                          }}
-                        >
-                          <Grid3x3 />
-                        </button>
-                      )}
-                    </div>
-                    {app.mode !== "Show" && !app.panel && (
-                      <div
-                        className={
-                          "corner " +
-                          (app.left ? "opposite " : "") +
-                          (app.mode === "Deck" ? "deckCorner" : "")
-                        }
-                      >
-                        <button
-                          className="glass"
-                          title="Hide HUD"
-                          onClick={() => {
-                            app.black = true;
-                            refresh();
-                          }}
-                        >
-                          <Eye />
-                        </button>
-                        <div>
-                          <small>
-                            {app.mode === "Stage"
-                              ? "Mapping"
-                              : app.slot.input.kind}
-                          </small>
-                          <strong>
-                            {app.mode === "Stage"
-                              ? app.selected.kind
-                              : app.slot.name}
-                          </strong>
+                    {app.focus ? (
+                      <FocusUI app={app} />
+                    ) : (
+                      <>
+                        <div className="topLeft glass">
+                          <button
+                            aria-label="Project vault"
+                            onClick={() => app.open("Project")}
+                          >
+                            <Prism />
+                          </button>
+                          {app.preferences.showProjectNameInTopBar && (
+                            <button onClick={() => rename(app)}>
+                              {app.doc.name}
+                            </button>
+                          )}
                         </div>
-                      </div>
+                        <div
+                          className="topRight glass"
+                          title={
+                            app.connected
+                              ? "Edits live on simulated projector"
+                              : "Output offline"
+                          }
+                        >
+                          <button
+                            title="Projector output"
+                            onClick={() => app.open("Rig")}
+                          >
+                            <i className={app.connected ? "lit" : ""} />
+                            {app.connected
+                              ? app.resolution.join("×")
+                              : "Offline"}
+                          </button>
+                          {app.connected && (
+                            <button
+                              title="Grid"
+                              className={app.grid ? "on" : ""}
+                              onClick={() => {
+                                app.grid = !app.grid;
+                                refresh();
+                              }}
+                            >
+                              <Grid3x3 />
+                            </button>
+                          )}
+                        </div>
+                        {app.mode !== "Show" && !app.panel && (
+                          <div
+                            className={
+                              "corner " +
+                              (app.left ? "opposite " : "") +
+                              (app.mode === "Deck" ? "deckCorner" : "")
+                            }
+                          >
+                            <button
+                              className="glass"
+                              title="Hide HUD"
+                              onClick={() => {
+                                app.black = true;
+                                refresh();
+                              }}
+                            >
+                              <Eye />
+                            </button>
+                            <div>
+                              <small>
+                                {app.mode === "Stage"
+                                  ? "Mapping"
+                                  : app.slot.input.kind}
+                              </small>
+                              <strong>
+                                {app.mode === "Stage"
+                                  ? app.selected.kind
+                                  : app.slot.name}
+                              </strong>
+                            </div>
+                          </div>
+                        )}
+                        {!(app.portrait && app.panel === "Slot") && (
+                          <Orb app={app} />
+                        )}
+                      </>
                     )}
-                    {!(app.portrait && app.panel === "Slot") && (
-                      <Orb app={app} />
-                    )}
-                    <Settings app={app} />
+                    <Settings
+                      app={app}
+                      openBench={() => {
+                        app.open("");
+                        work(true);
+                      }}
+                    />
                     {missing && missing !== app.dismissed && (
                       <div className="glass missing row">
                         <span>Missing · {missing}</span>
@@ -657,7 +729,7 @@ function Frame() {
           </div>
         </div>
         <footer className="row">
-          <span>Aperture</span>
+          <span>{app.focus ? "Focus" : "Aperture"}</span>
           <code>
             {width || size[0]} × {height || size[1]}
           </code>

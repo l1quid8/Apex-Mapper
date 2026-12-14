@@ -17,9 +17,18 @@ import {
 } from "./geometry";
 import { presentation, tracks } from "./timeline";
 type Snapshot = { doc: Project; label: string; isTimelineEdit: boolean };
-const recovery = "aperture.mapping.v1",
-  settings = "aperture.preferences.v1";
+const focus =
+  typeof location !== "undefined" &&
+  (new URLSearchParams(location.search).has("focus") ||
+    /\/focus\/(?:index\.html)?$/.test(location.pathname));
+const namespace = focus ? "apex.focus" : "aperture";
+const recovery = namespace + ".mapping.v1",
+  settings = namespace + ".preferences.v1";
 export class Studio {
+  readonly focus = focus;
+  closeUp = true;
+  focusPair = 0;
+  previewClip: Rect | null = null;
   doc = preset();
   preferences = preferences();
   mode = "Deck";

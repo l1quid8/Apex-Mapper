@@ -15,39 +15,39 @@ import "./focus-more.css";
 const tools = [
   {
     panel: "Tune",
-    label: "Tune",
+    label: "Mixer",
     icon: SlidersVertical,
-    note: "Precision mixer, XY pads and presets for the active slot.",
+    note: "Adjust one value or apply a preset",
   },
   {
     panel: "Crop",
     label: "Crop",
     icon: CropIcon,
-    note: "Frame the source full bleed and set how it fits the surface.",
+    note: "Frame the source visual",
   },
   {
     panel: "Patch",
-    label: "Patch",
+    label: "Assign surfaces",
     icon: Network,
-    note: "Route this slot onto surfaces, or switch to stencil masks.",
+    note: "Choose where the visual appears",
   },
   {
     panel: "Slot",
-    label: "Slot",
+    label: "Layers",
     icon: Layers,
-    note: "Slot actions: replace the visual, duplicate, reorder, delete.",
+    note: "Add, hide or reorder visuals",
   },
   {
     panel: "Vault",
-    label: "Vault",
+    label: "Visuals",
     icon: Grid2x2,
-    note: "Browse the 49 visuals, colours, video and photo imports.",
+    note: "Browse or import a replacement",
   },
   {
     panel: "FX",
-    label: "FX",
+    label: "Effects",
     icon: Workflow,
-    note: "Signal chain of effects either side of the crop gate.",
+    note: "Add an effect or change its order",
   },
 ] as const;
 
@@ -89,14 +89,18 @@ export function FocusMore({ app }: Props) {
     return () => {
       document.removeEventListener("keydown", key, true);
       const prior = back.current;
-      if (prior && prior.isConnected) prior.focus();
+      if (prior?.isConnected && prior !== document.body) prior.focus();
+      else if (!app.panel)
+        app.frame
+          .querySelector<HTMLButtonElement>(".playingSource [aria-label=More]")
+          ?.focus({ preventScroll: true });
     };
   }, [app]);
 
   return (
     <div
       className="focusMore"
-      onPointerDown={(e) => {
+      onClick={(e) => {
         if (e.target === e.currentTarget) app.open("");
       }}
     >
@@ -111,7 +115,7 @@ export function FocusMore({ app }: Props) {
         <header className="focusMoreHead">
           <div>
             <h2 id="focusMoreTitle">More tools</h2>
-            <p id="focusMoreNote">Advanced controls for the active slot.</p>
+            <p id="focusMoreNote">{app.slot.name}</p>
           </div>
           <button
             className="focusMoreClose"

@@ -689,6 +689,7 @@ export function Stage({ app }: Props) {
           <div className="glass stageRail">
             <button
               title="Layers"
+              data-label={app.focus ? "Layers" : undefined}
               style={{ touchAction: "none" }}
               onPointerDown={(e) => {
                 e.currentTarget.setPointerCapture(e.pointerId);
@@ -704,14 +705,23 @@ export function Stage({ app }: Props) {
             >
               <Layers />
             </button>
-            <button title="Shape Forge" onClick={() => app.open("Forge")}>
+            <button
+              title="Shape Forge"
+              data-label={app.focus ? "Add" : undefined}
+              onClick={() => app.open("Forge")}
+            >
               <Plus />
             </button>
-            <button title="Surface tools" onClick={() => app.open("Surface")}>
+            <button
+              title="Surface tools"
+              data-label={app.focus ? "Edit" : undefined}
+              onClick={() => app.open("Surface")}
+            >
               <PenTool />
             </button>
             <button
               title="Snap"
+              data-label={app.focus ? "Snap" : undefined}
               className={app.snapping ? "on" : ""}
               onClick={() => {
                 app.snapping = !app.snapping;
@@ -722,6 +732,7 @@ export function Stage({ app }: Props) {
             </button>
             <button
               title="Rotate and scale handles"
+              data-label={app.focus ? "Rotate" : undefined}
               className={handles ? "on" : ""}
               onClick={() => setHandles(!handles)}
             >

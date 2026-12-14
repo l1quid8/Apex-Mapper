@@ -23,7 +23,7 @@ const axes: Param[][] = [
 ];
 export function Tune({ app }: Props) {
   const [axis, choose] = useState(0),
-    [mixer, toggle] = useState(false),
+    [mixer, toggle] = useState(app.focus),
     [detail, inspect] = useState<Param | null>(null),
     [pos, place] = useState<Point | null>(null);
   const drag = useRef(pt(0, 0)),

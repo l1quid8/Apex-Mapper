@@ -47,6 +47,8 @@ export function Show({ app }: Props) {
     t = app.playheadTicks,
     end = total(clips),
     hit = resolve(clips, t);
+  const activeScene =
+    scenes.find((s) => s.id === show.activeSceneID) ?? scenes[0];
   const [id, select] = useState(""),
     [slotID, slotSelect] = useState(""),
     [laneID, laneSelect] = useState(""),
@@ -291,7 +293,25 @@ export function Show({ app }: Props) {
           Return to timeline
         </button>
       )}
-      {app.mode === "Show" && (
+      {app.focus && app.mode === "Show" && !end && (
+        <section className="sequence glass focusStart">
+          <h2>Start your show</h2>
+          <p>Arrange scenes in the order you want them to play.</p>
+          <button className="addScene" onClick={() => append(activeScene)}>
+            Add {activeScene.name} to timeline
+          </button>
+          <div className="row">
+            <button onClick={() => app.open("Scenes")}>Choose scene</button>
+            <button disabled={!app.canUndo} onClick={app.undo}>
+              Undo
+            </button>
+            <button disabled={!app.canRedo} onClick={app.redo}>
+              Redo
+            </button>
+          </div>
+        </section>
+      )}
+      {app.mode === "Show" && (!app.focus || end > 0) && (
         <>
           <button className="glass sceneCue" onClick={() => app.open("Scenes")}>
             <Layers3 />

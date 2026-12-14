@@ -15,8 +15,8 @@ export function Effects({ app }: Props) {
   const s = app.slot,
     list = s.fxStack,
     gate = s.fxCropSplitIndex;
-  const [index, focus] = useState(-1),
-    [palette, pick] = useState(""),
+  const [index, focus] = useState(app.focus ? list.length - 1 : -1),
+    [palette, pick] = useState(app.focus && !list.length ? "Post" : ""),
     [help, explain] = useState(false),
     [drag, setDrag] = useState(-1);
   const origin = useRef({ x: 0, y: 0, moved: false });
@@ -40,7 +40,8 @@ export function Effects({ app }: Props) {
       list.splice(i, 1);
       if (i < gate) s.fxCropSplitIndex--;
     });
-    focus(-1);
+    focus(app.focus ? Math.min(i, list.length - 1) : -1);
+    if (app.focus && !list.length) pick("Post");
   }
   function move(i: number, to: number, pre: boolean) {
     const change = Number(pre) - Number(i < gate);
@@ -151,7 +152,7 @@ export function Effects({ app }: Props) {
   return (
     <section className="glass effects">
       <header className="row">
-        <strong>Signal flow</strong>
+        <strong>{app.focus ? "Effects" : "Signal flow"}</strong>
         <button title="About FX and crop" onClick={() => explain(!help)}>
           <CircleHelp />
         </button>
@@ -182,7 +183,9 @@ export function Effects({ app }: Props) {
       )}
       {palette ? (
         <div className="palette">
-          <strong>{palette}-crop</strong>
+          {(!app.focus || list.length > 0 || palette === "Pre") && (
+            <strong>{palette}-crop</strong>
+          )}
           {effects.map((e) => (
             <button key={e.kind} onClick={() => add(e)}>
               {e.label}
@@ -242,37 +245,45 @@ export function Effects({ app }: Props) {
           </div>
         )
       )}
-      <div className="row scroll lens">
-        {["Projector", "Raw", "Split"].map((v) => (
-          <button
-            key={v}
-            className={app.monitor === v ? "on" : ""}
-            onClick={() => {
-              app.monitor = v;
-              app.refresh();
-            }}
-          >
-            {v}
-          </button>
-        ))}
-      </div>
-      <div className="row scroll signal">
-        <small>Source</small>
-        {list.slice(0, gate).map((_, i) => node(i))}
-        <button title="Add pre-crop effect" onClick={() => pick("Pre")}>
-          <Plus />
-          Pre
+      {app.focus && !list.length && !help ? (
+        <button className="moreRouting" onClick={() => explain(true)}>
+          Choose when to crop
         </button>
-        <button className="gate" onClick={() => explain(!help)}>
-          <Scissors /> Crop
-        </button>
-        <button title="Add post-crop effect" onClick={() => pick("Post")}>
-          <Plus />
-          Post
-        </button>
-        {list.slice(gate).map((_, i) => node(i + gate))}
-        <small>Warp</small>
-      </div>
+      ) : (
+        <>
+          <div className="row scroll lens">
+            {["Projector", "Raw", "Split"].map((v) => (
+              <button
+                key={v}
+                className={app.monitor === v ? "on" : ""}
+                onClick={() => {
+                  app.monitor = v;
+                  app.refresh();
+                }}
+              >
+                {v}
+              </button>
+            ))}
+          </div>
+          <div className="row scroll signal">
+            <small>Source</small>
+            {list.slice(0, gate).map((_, i) => node(i))}
+            <button title="Add pre-crop effect" onClick={() => pick("Pre")}>
+              <Plus />
+              Pre
+            </button>
+            <button className="gate" onClick={() => explain(!help)}>
+              <Scissors /> Crop
+            </button>
+            <button title="Add post-crop effect" onClick={() => pick("Post")}>
+              <Plus />
+              Post
+            </button>
+            {list.slice(gate).map((_, i) => node(i + gate))}
+            <small>Warp</small>
+          </div>
+        </>
+      )}
     </section>
   );
 }

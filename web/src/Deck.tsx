@@ -273,7 +273,7 @@ export function Deck({ app }: Props) {
       : assigned(routingSlot, w);
   return (
     <>
-      {!panel && (
+      {!app.focus && !panel && (
         <div className="glass deckTools">
           {(
             [
@@ -291,7 +291,7 @@ export function Deck({ app }: Props) {
           ))}
         </div>
       )}
-      {(!panel || patch) && (
+      {((!panel && !app.focus) || patch) && (
         <div
           className={
             mobile
@@ -480,7 +480,7 @@ export function Deck({ app }: Props) {
       )}
       {panel === "Slot" && (
         <>
-          {mobile && (
+          {(mobile || app.focus) && (
             <button
               className="closeFan"
               aria-label="Dismiss slots"
@@ -488,8 +488,14 @@ export function Deck({ app }: Props) {
             />
           )}
           <Pod app={app} title={s.name} className="slotPanel">
-            {mobile && (
+            {(mobile || app.focus) && (
               <div className="slotFan">
+                {app.focus && (
+                  <button onClick={() => app.open("Add slot")}>
+                    <Plus />
+                    Add slot
+                  </button>
+                )}
                 {slots.map((item, index) => (
                   <button
                     key={item.slotID}

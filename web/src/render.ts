@@ -249,6 +249,13 @@ export class Renderer {
         ),
         w = Math.max(1, Math.round(h * app.aspect));
       const image = gpu.render(doc, w, h, time, app.media);
+      ctx.save();
+      if (app.previewClip) {
+        const box = app.previewClip;
+        ctx.beginPath();
+        ctx.rect(box.x, box.y, box.w, box.h);
+        ctx.clip();
+      }
       ctx.drawImage(image, r.x, r.y, r.w, r.h);
       if (mirror) output!.drawImage(image, ext!.x, ext!.y, ext!.w, ext!.h);
       if (
@@ -272,6 +279,7 @@ export class Renderer {
         );
         ctx.restore();
       }
+      ctx.restore();
     }
     output?.restore();
     if (this.visible.size && performance.now() - this.lastThumb > 100) {
