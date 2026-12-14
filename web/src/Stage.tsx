@@ -48,6 +48,7 @@ import {
   type Point,
   type Warp,
 } from "./geometry";
+import { MapPad, initialTarget } from "./MapPad";
 import { removeWarp } from "./document";
 import { Halo, Pod, position, Ticks, nudge, type Props } from "./controls";
 type Drag = {
@@ -78,10 +79,11 @@ function miniBox(w: Warp) {
   return [x, y, Math.max(...xs) - x, Math.max(...ys) - y].join(" ");
 }
 export function Stage({ app }: Props) {
+  const [targetPad, choose] = useState(initialTarget);
   const [anchor, at] = useState(pt(0, 0)),
     [side, setSide] = useState(0),
     [edgeID, setEdge] = useState(""),
-    [handles, setHandles] = useState(true),
+    [handles, setHandles] = useState(!app.mapPad),
     [dragging, show] = useState(""),
     [guide, setGuide] = useState<ReturnType<typeof snap> | null>(null);
   const drag = useRef<Drag | null>(null),
@@ -118,20 +120,30 @@ export function Stage({ app }: Props) {
   const sides = w.points.map((p, i) => mix(p, w.points[(i + 1) % 4]));
   const xs = w.points.map((p) => px(p).x),
     ys = w.points.map((p) => px(p).y);
-  const tools = [
-    Math.min(app.frame.clientWidth - 26, Math.max(...xs) + 38),
-    Math.min(app.frame.clientWidth - 26, Math.max(...xs) + 38),
-  ].map((x, i) =>
+  const viewport = app.mapPad ? app.mapBox : null;
+  const right = viewport ? viewport.x + viewport.w : app.frame.clientWidth;
+  const bottom = viewport ? viewport.y + viewport.h : app.frame.clientHeight;
+  const tools = [0, 1].map((i) =>
     pt(
-      x,
+      clamp(Math.max(...xs) + 38, (viewport?.x ?? 0) + 26, right - 26),
       clamp(
         i ? Math.max(...ys) + 14 : Math.min(...ys) - 14,
-        26,
-        app.frame.clientHeight - 26,
+        (viewport?.y ?? 0) + 26,
+        bottom - 26,
       ),
     ),
   );
+  const clip = viewport
+    ? `inset(${viewport.y}px ${app.frame.clientWidth - right}px ${app.frame.clientHeight - bottom}px ${viewport.x}px)`
+    : undefined;
   const select = (v: Warp) => {
+    if (app.mapPad) {
+      choose({
+        ...initialTarget,
+        mode: targetPad.mode === "Mask" ? "Mask" : "Position",
+      });
+      app.schedule();
+    }
     app.warps.forEach((t) => (t.isSelected = t === v));
     app.refresh();
   };
@@ -142,6 +154,7 @@ export function Stage({ app }: Props) {
       if (app.slot.selectedWarpIDs.length || app.slot.apexExplicitSelection)
         app.slot.selectedWarpIDs.push(...list.map((v) => v.warpID));
       app.open("");
+      if (app.mapPad) app.fitPad();
     });
   const duplicate = () => {
     let v = transform(
@@ -154,6 +167,7 @@ export function Stage({ app }: Props) {
     if (dist(center(w), center(v)) < 0.001)
       v = transform(w, app.aspect, 0, 0.9);
     v.warpID = crypto.randomUUID();
+    if (app.mapPad) delete v.apexFaceName;
     v.apexShapeGeometry.edgePoints.forEach((e) => (e.id = crypto.randomUUID()));
     addShapes([v]);
   };
@@ -175,6 +189,8 @@ export function Stage({ app }: Props) {
     app.edit(curve ? "Bend" : "Add point", () =>
       edges.splice(before < 0 ? edges.length : before, 0, e),
     );
+    if (app.mapPad)
+      choose({ ...initialTarget, mode: "Warp", side: i, edge: e.id });
     setEdge(e.id);
     setSide(i);
     return edges.indexOf(e);
@@ -187,7 +203,8 @@ export function Stage({ app }: Props) {
     if (valid(v)) app.edit(kind, () => Object.assign(app.selected, v));
   }
   function start(e: PointerEvent<SVGSVGElement>) {
-    if (e.button === 2) return;
+    if (e.button === 2 || (app.mapPad && !e.isPrimary && !fingers.current.size))
+      return;
     const p = position(e, app.frame),
       map = fingers.current;
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -247,6 +264,13 @@ export function Stage({ app }: Props) {
                 d.kind = key;
                 d.index = edges.indexOf(n.edge);
                 setEdge(n.edge.id);
+                if (app.mapPad)
+                  choose({
+                    ...initialTarget,
+                    mode: "Warp",
+                    side: s,
+                    edge: n.edge.id,
+                  });
                 return;
               }
           }
@@ -264,6 +288,7 @@ export function Stage({ app }: Props) {
       );
       if (d.index >= 0) {
         d.kind = "corner";
+        if (app.mapPad) choose({ ...initialTarget, corner: d.index });
         return;
       }
     }
@@ -300,6 +325,15 @@ export function Stage({ app }: Props) {
           return;
         }
         d.index = i;
+        if (app.mapPad)
+          choose(
+            i >= 0
+              ? { ...initialTarget, mode: "Warp", side: i }
+              : {
+                  ...initialTarget,
+                  mode: targetPad.mode === "Mask" ? "Mask" : "Position",
+                },
+          );
         d.kind = i >= 0 ? "edge" : "body";
         if (i >= 0) {
           setSide(i);
@@ -355,6 +389,7 @@ export function Stage({ app }: Props) {
           apply(transform(v, app.aspect, rotation, k), "Pinch & twist");
       } else {
         app.zoom = clamp(pair0.z * k, 1, 5);
+        if (app.mapPad) app.mapClose = false;
         app.offset = add(pair0.offset, sub(mix(a, b), mix(pair0.a, pair0.b)));
         app.layout();
         app.refresh();
@@ -380,6 +415,7 @@ export function Stage({ app }: Props) {
         app.open("Layers");
         return;
       }
+      if (app.mapPad) app.mapClose = false;
       app.offset = add(d.offset, delta);
       app.layout();
       app.refresh();
@@ -466,11 +502,12 @@ export function Stage({ app }: Props) {
     if (!pair.current && e.type === "pointerup") {
       if (!d.moved && !d.press) {
         at(p);
-        if (d.kind === "body" || d.kind === "point")
+        if (!app.mapPad && (d.kind === "body" || d.kind === "point"))
           app.open(d.kind === "body" ? "Surface" : "Bend");
         if (d.kind === "edge") last.current = { t: e.timeStamp, p };
         if (d.kind === "empty") app.open("");
       } else if (
+        !app.mapPad &&
         d.kind === "point" &&
         dist(p, pt(app.frame.clientWidth / 2, app.frame.clientHeight - 60)) <
           40 &&
@@ -519,10 +556,31 @@ export function Stage({ app }: Props) {
           return;
         }
         app.edit("Delete surface", () => removeWarp(app.doc, w));
+        if (app.mapPad) {
+          choose(initialTarget);
+          app.fitPad();
+        }
         app.open("");
       },
       <Trash2 />,
     ],
+  ];
+  const shapes: typeof buttons = [
+    ...["Square", "Circle", "Text", "Outline", "Cube", "Box"].map(
+      (name, i): [string, () => void, React.ReactNode] => [
+        name,
+        () => addShapes(template(name, app.aspect)),
+        [
+          <Square />,
+          <Circle />,
+          <Type />,
+          <VectorSquare />,
+          <Box />,
+          <Boxes />,
+        ][i],
+      ],
+    ),
+    ["Wall", () => app.open("Wall"), <Photo />],
   ];
   const target = app.precision === 4 ? center(w) : w.points[app.precision];
   const reOrder = (from: number, to: number) =>
@@ -533,6 +591,7 @@ export function Stage({ app }: Props) {
     <>
       <svg
         className="drawing"
+        style={{ clipPath: clip }}
         onPointerDown={start}
         onPointerMove={move}
         onPointerUp={finish}
@@ -546,6 +605,7 @@ export function Stage({ app }: Props) {
           app.open(v ? "Surface" : "Forge");
         }}
         onWheel={(e) => {
+          if (app.mapPad) app.mapClose = false;
           app.zoom = clamp(app.zoom * Math.exp(-e.deltaY * 0.002), 1, 5);
           app.layout();
           app.refresh();
@@ -560,6 +620,21 @@ export function Stage({ app }: Props) {
           strokeDasharray="4 7"
           fill="none"
         />
+        {app.mapPad &&
+          app.warps
+            .filter((v) => v !== w && v.isVisible)
+            .map((v) => (
+              <polygon
+                key={v.warpID}
+                points={outline(v)
+                  .map(px)
+                  .map((p) => p.x + "," + p.y)
+                  .join(" ")}
+                fill="none"
+                stroke="#ffffff90"
+                strokeWidth="1.5"
+              />
+            ))}
         {w.isVisible && (
           <>
             <polygon
@@ -571,10 +646,39 @@ export function Stage({ app }: Props) {
               stroke="var(--volt)"
               strokeWidth="2"
             />
+            {app.mapPad &&
+              targetPad.mode === "Warp" &&
+              w.kind !== "sphere" &&
+              (() => {
+                const active =
+                  edges.find((e) => e.id === targetPad.edge) ??
+                  edges.find((e) => e.side === targetPad.side);
+                const p = px(active?.position ?? sides[targetPad.side]);
+                return (
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r="13"
+                    fill="#00161eaa"
+                    stroke="var(--cyan)"
+                    strokeWidth="3"
+                  />
+                );
+              })()}
             {pins.map((p, i) => {
               const size = app.preferences.deviceMappingStyle.pinSize / 2;
               return (
                 <g key={i} transform={"translate(" + p.x + " " + p.y + ")"}>
+                  {app.mapPad &&
+                    targetPad.mode !== "Warp" &&
+                    targetPad.corner === i && (
+                      <circle
+                        r={size + 4}
+                        fill="none"
+                        stroke="var(--cyan)"
+                        strokeWidth="3"
+                      />
+                    )}
                   <circle r={size * 0.78} fill="#06080cce" />
                   <path
                     d={[-1, 1]
@@ -679,12 +783,12 @@ export function Stage({ app }: Props) {
         )}
       </svg>
       {dragging && <output className="coordinates glass">{dragging}</output>}
-      {dragging.startsWith("point") && (
+      {!app.mapPad && dragging.startsWith("point") && (
         <div className="trash">
           <Trash2 />
         </div>
       )}
-      {!panel && (
+      {!panel && !app.mapPad && (
         <>
           <div className="glass stageRail">
             <button
@@ -752,7 +856,29 @@ export function Stage({ app }: Props) {
           </button>
         </>
       )}
-      {panel === "Forge" && (
+      {app.mapPad && (!panel || panel === "Forge" || panel === "Surface") && (
+        <MapPad
+          app={app}
+          target={targetPad}
+          choose={choose}
+          select={select}
+          shapes={shapes.filter(([name]) => name !== "Wall")}
+          actions={[
+            ["Layers", () => app.open("Layers"), <Layers />],
+            ["Wall", () => app.open("Wall"), <Photo />],
+            [
+              handles ? "Hide grips" : "Rotate / scale",
+              () => {
+                setHandles(!handles);
+                app.open("");
+              },
+              <RotateCw />,
+            ],
+            ...buttons.filter(([name]) => name !== "Precision"),
+          ]}
+        />
+      )}
+      {!app.mapPad && panel === "Forge" && (
         <Halo
           app={app}
           at={
@@ -761,26 +887,10 @@ export function Stage({ app }: Props) {
               : pt(app.frame.clientWidth / 2, app.frame.clientHeight / 2)
           }
           title="Forge"
-          items={[
-            ...["Square", "Circle", "Text", "Outline", "Cube", "Box"].map(
-              (name, i): [string, () => void, React.ReactNode] => [
-                name,
-                () => addShapes(template(name, app.aspect)),
-                [
-                  <Square />,
-                  <Circle />,
-                  <Type />,
-                  <VectorSquare />,
-                  <Box />,
-                  <Boxes />,
-                ][i],
-              ],
-            ),
-            ["Wall", () => app.open("Wall"), <Photo />],
-          ]}
+          items={shapes}
         />
       )}
-      {panel === "Surface" && (
+      {!app.mapPad && panel === "Surface" && (
         <Halo
           app={app}
           at={anchor.x ? anchor : px(center(w))}

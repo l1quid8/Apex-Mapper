@@ -1,0 +1,215 @@
+.focus .mapControls {
+  grid-template-rows: 56px minmax(0, 1fr) 44px;
+}
+.mapStrip,
+.mapFaces,
+.mapRead,
+.maskRow,
+.mapSwitches,
+.mapMenu > div:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: 4px;
+}
+.mapFaces {
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.mapStrip button,
+.mapSwitches button,
+.maskRow button,
+.mapRead button {
+  padding: 0 8px;
+  color: #bcc6d5;
+}
+.mapFaces button {
+  flex: 1 0 auto;
+  background: #1a2028;
+  border-radius: 14px;
+}
+.mapFaces button[aria-pressed="true"] {
+  background: var(--volt);
+  color: #111609;
+  font-weight: 650;
+}
+.mapFaces svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+}
+.mapField {
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: 44px 44px minmax(0, 1fr);
+}
+.focus .mapField .axisChoices {
+  grid-template-columns: repeat(3, 1fr) 44px;
+}
+.mapRead output {
+  font: 11px var(--mono);
+  color: #c1cad5;
+}
+.mapRead button {
+  padding-left: 2px;
+  color: white;
+}
+.mapRead svg {
+  width: 15px;
+  color: var(--cyan);
+}
+.mapRead svg:last-child {
+  color: #abb2c1;
+}
+.maskRow span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: #c3ccd9;
+}
+.mapSwitches button[aria-pressed="true"],
+.maskRow button[aria-pressed="true"],
+.mapTargets button[aria-pressed="true"] {
+  color: var(--volt);
+}
+.mapSwitches button:after {
+  content: "";
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  background: #586070;
+}
+.mapSwitches button[aria-pressed="true"]:after {
+  background: var(--volt);
+}
+.mapSwitches button {
+  padding-inline: 3px;
+}
+.focus .mapPlane {
+  background: radial-gradient(
+    ellipse at center,
+    #214451 0%,
+    #162b38 55%,
+    #101d2b
+  );
+  outline-offset: -3px;
+}
+.focus .mapPlane.Warp {
+  background: radial-gradient(ellipse at center, #363858, #1e2035);
+}
+.focus .mapPlane.Mask {
+  background:
+    repeating-linear-gradient(135deg, #ffffff05 0 6px, transparent 6px 12px),
+    #20292b;
+}
+.focus .mapPlane .crossAxis:before,
+.focus .mapPlane .crossAxis:after {
+  background: #97ebff66;
+  box-shadow: none;
+}
+.focus .mapPlane .crossAxis span {
+  border-color: var(--cyan);
+}
+.mapPlane > * {
+  pointer-events: none;
+}
+.padHint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  white-space: nowrap;
+  color: #d2e4ef;
+  background: #101822cb;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+.mapTargets,
+.mapItems {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  overflow: auto;
+  min-height: 0;
+  align-content: start;
+}
+.mapMenu {
+  grid-row: 2/4;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 44px minmax(0, 1fr);
+  padding-bottom: 8px;
+}
+.mapItems button,
+.mapTargets button {
+  background: #202631;
+  padding: 0 3px;
+  font-size: 12px;
+}
+.mapItems button {
+  flex-direction: column;
+  gap: 4px;
+  min-height: 60px;
+}
+.mapItems button svg {
+  color: var(--cyan);
+}
+.mapItems button.danger svg {
+  color: var(--red);
+}
+.frame:has(.mapLayout) .toast {
+  pointer-events: none;
+}
+@container (width < 370px) or (height < 480px) {
+  .mapFaces button {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 5px;
+  }
+  .focus .mapField .axisChoices button {
+    font-size: 13px;
+  }
+  .mapRead output {
+    font-size: 10px;
+  }
+  .mapRead button {
+    gap: 4px;
+    font-size: 12px;
+  }
+}
+@container (height < 610px) {
+  .focus .mapControls {
+    grid-template-rows: 44px minmax(0, 1fr) 44px;
+  }
+  .padHint {
+    bottom: 1px;
+    font-size: 11px;
+  }
+  .mapItems button {
+    min-height: 48px;
+    gap: 1px;
+  }
+}
+@container (height < 350px) {
+  .mapTargets {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .mapTargets button {
+    white-space: normal;
+    font-size: 11px;
+  }
+  .padHint {
+    display: none;
+  }
+}
+@container (aspect-ratio <= 1/1) {
+  .focus .mapLayout {
+    grid-template-rows: minmax(0, 1fr) clamp(259px, 41cqh, 452px);
+  }
+}

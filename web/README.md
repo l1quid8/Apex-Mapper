@@ -14,6 +14,15 @@ Append `?focus` to the local page address or serve the standalone file as `focus
 
 Focus opens on Play. Drag on the color field to change hue horizontally and saturation vertically. Motion pairs speed with density. Light pairs brightness with glow. Arrow keys adjust the focused pad, and Shift makes a larger step. A burst of arrow presses counts as one edit. Swipe with two fingers on the Play preview to undo (left) or redo (right). Use Full frame to check the entire output or Fit surfaces to enlarge the mapped area locally. Neither changes the projection. Tap the source name to browse, the layer count to add or manage visuals, or More for the mixer, cropping and assignment tools. Tap FX to compare Projector, Raw and Split views even before adding an effect. In Map, tap Add to create a surface. Fit surfaces holds the camera still while you move corners. Rotating the phone or leaving Map restores the full frame. In Show, start with the current scene. The prism opens project settings. Append `?mockup` (or press Shift+M on desktop) to show the device switcher and Workbench.
 
+## Map Pad phone study
+
+Open `/?map-pad` or serve the same file at `/map-pad/index.html`. This version keeps its own local project and preferences. A fresh session, Starter Cube and Dual Panels open on Play. Calibration Quad opens on Map. Reloading restores the workspace.
+
+- In **Map**, choose a face or tap a corner. Drag anywhere on the pad to move the target, or drag directly on the preview. The target name opens a picker. Precision reduces pad movement to one tenth and bypasses snapping. Arrow keys move one output pixel.
+- **Warp** bends the selected edge. Tap a different straight edge or use the edge picker. Use **•••** for additional points, rounding, layers, rotation grips, duplication, deletion and the reference wall.
+- **Mask** uses the active Play slot. Inside keeps pixels in the selected shapes and Cutout removes them. The slot shares one mask direction across all its shapes. Off removes the current face from the mask. Moving a mask moves the underlying surface too.
+- The preview fits visible surfaces on entry and stays still during edits. Full frame shows the whole output. Fit surfaces refocuses after panning. A reference wall switches Map to calibration graphics. The projector remains simulated.
+
 ## Try these workflows
 
 The opening view is Deck with Starter Cube. Mockup controls (device switcher, footer, and Workbench) stay hidden by default so the app fills phones edge to edge and shows a clean phone frame on desktop. Append `?mockup` (or press Shift+M on desktop) to reveal the simulator and inspector. Tap the bright Aperture control to switch workspace. Drag it across the frame to change hands. The workbench shows the current flick directions. Use H to hide or restore controls. Cmd/Ctrl+Z undoes an edit. Add Shift to redo.

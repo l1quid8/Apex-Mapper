@@ -10,6 +10,7 @@ export type Edge = {
 };
 export type Warp = {
   warpID: string;
+  apexFaceName?: string;
   kind: string;
   points: Point[];
   cornerRadius: number;

@@ -1,4 +1,4 @@
-import { Expand, Maximize, Redo2, Scan, Undo2 } from "lucide-react";
+import { Expand, Maximize, Scan } from "lucide-react";
 import { focusView } from "./focusView";
 import { fitted, pt } from "./geometry";
 import { FocusPad } from "./FocusPad";
@@ -6,21 +6,9 @@ import { FocusSource } from "./FocusSource";
 import { FocusHeader } from "./FocusHeader";
 import { FocusMore } from "./FocusMore";
 import { rename } from "./Settings";
-import type { Props } from "./controls";
+import { History, type Props } from "./controls";
 import "./focus.css";
-
-function History({ app }: Props) {
-  return (
-    <>
-      <button aria-label="Undo" disabled={!app.canUndo} onClick={app.undo}>
-        <Undo2 />
-      </button>
-      <button aria-label="Redo" disabled={!app.canRedo} onClick={app.redo}>
-        <Redo2 />
-      </button>
-    </>
-  );
-}
+import "./map-pad.css";
 
 // Take a snapshot of the fitted camera. Re-fitting during a corner drag
 // would move both the editing target and the pointer coordinate system.
@@ -81,13 +69,21 @@ export function FocusUI({ app }: Props) {
     app.refresh();
   };
   if (app.panel === "FocusMore") return <FocusMore app={app} />;
-  if (app.panel) return null;
+  if (
+    app.panel &&
+    !(
+      app.mapPad &&
+      app.mode === "Stage" &&
+      ["Surface", "Forge"].includes(app.panel)
+    )
+  )
+    return null;
   return (
     <>
       <div className="focusNav">
         <FocusHeader app={app} />
       </div>
-      {play ? (
+      {app.mapPad && app.mode === "Stage" ? null : play ? (
         <div className="focusLayout">
           <div className="focusScreen">
             <div className="focusImage" />

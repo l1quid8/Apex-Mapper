@@ -187,7 +187,14 @@ export class Renderer {
       if (app.connected && app.grid) pattern(output, ext);
     }
     const mirror = output && ext && app.connected && !app.grid;
-    if (mapping) {
+    if (mapping && (!app.mapPad || app.background)) {
+      ctx.save();
+      if (app.mapPad && app.previewClip) {
+        const box = app.previewClip;
+        ctx.beginPath();
+        ctx.rect(box.x, box.y, box.w, box.h);
+        ctx.clip();
+      }
       if (app.background) {
         const img = app.background,
           k = Math.max(r.w / img.width, r.h / img.height);
@@ -222,6 +229,7 @@ export class Renderer {
         output!.lineWidth = 3;
         output!.strokeRect(ext!.x + 1.5, ext!.y + 1.5, ext!.w - 3, ext!.h - 3);
       }
+      ctx.restore();
     } else {
       const gpu = (this.gpu ??= new GPU());
       const target =

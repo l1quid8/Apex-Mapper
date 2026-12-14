@@ -7,6 +7,7 @@ export function focusView(
   aspect: number,
   surfaces: Warp[],
   closeUp: boolean,
+  coverage = 0.9,
 ): Rect {
   const full = fitted(box.w, box.h, aspect);
   full.x += box.x;
@@ -27,7 +28,7 @@ export function focusView(
   }
   if (left >= right || top >= bottom) return full;
   const scale = clamp(
-    0.9 *
+    coverage *
       Math.min(
         box.w / ((right - left) * full.w),
         box.h / ((bottom - top) * full.h),
