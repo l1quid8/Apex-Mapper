@@ -182,8 +182,29 @@ test("timeline, split, unique scene, exact return and recovery", async ({
   expect(
     (await doc(p)).play.show.clips[0].apexParamLanes[1].keyframes,
   ).toHaveLength(3);
+  // Effect curves leave the scene's effects alone and take tap-to-add points too.
+  const fxBefore = (await doc(p)).play.show.scenes[0].slots[0].fxStack.map(
+    (f) => f.kind,
+  );
+  await p
+    .getByLabel("Add effect curve")
+    .selectOption({ label: "Kaleidoscope Slices" });
+  await p.locator(".automation svg").click({ position: { x: 48, y: 8 } });
+  const added = (await doc(p)).play.show;
+  expect(added.scenes[0].slots[0].fxStack.map((f) => f.kind)).toEqual(
+    fxBefore,
+  );
+  expect(added.clips[0].apexFXLanes![0]).toMatchObject({
+    effect: "fx_kaleido",
+    key: "slices",
+  });
+  expect(added.clips[0].apexFXLanes![0].keyframes).toHaveLength(3);
+  await expect(
+    button(p.locator(".automation"), "Kaleidoscope Slices"),
+  ).toBeVisible();
   await p.getByLabel("Scrub show").fill("1440");
   await button(p, "Split").click();
+  expect((await doc(p)).play.show.clips[1].apexFXLanes).toHaveLength(1);
   const clips = (await doc(p)).play.show.clips;
   expect(clips.map((c) => c.durationTicks)).toEqual([1440, 360]);
   expect(clips[1].sourceStartTicks).toBe(1440);

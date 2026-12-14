@@ -104,6 +104,9 @@ enum ShowBinding {
             addParamLane: { clipID, slotID, param in
                 store.addClipParamLane(clipID: clipID, slotID: slotID, param: param)
             },
+            addEffectLane: { clipID, slotID, target in
+                store.addClipEffectLane(clipID: clipID, slotID: slotID, target: target)
+            },
             updateParamLane: { clipID, lane, recordUndo in
                 store.updateClipParamLane(clipID: clipID, lane: lane, recordUndo: recordUndo)
             },

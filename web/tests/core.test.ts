@@ -28,9 +28,19 @@ import {
   presentation,
   tick,
   params,
+  fxLaneFor,
+  fxValue,
+  laneName,
 } from "../src/timeline";
 import { Studio } from "../src/store";
-import { effects, fxUniforms, groups, moveFX, names } from "../src/catalog";
+import {
+  dials,
+  effects,
+  fxUniforms,
+  groups,
+  moveFX,
+  names,
+} from "../src/catalog";
 const near = (a: number, b: number) =>
   assert.ok(Math.abs(a - b) < 1e-7, a + " differs from " + b);
 test("projective quad, Coons seams and transformations", () => {
@@ -249,4 +259,108 @@ test("project loads stay outside timeline undo and explicit mode changes clear r
   app.switchMode("Show");
   assert.equal(app.editingReturnTicks, null);
   assert.equal(app.canUndo, false);
+});
+test("effect curves drive intensity and dials, survive split and load, and skip unknown effects", () => {
+  const doc = preset(),
+    scene = doc.play.show.scenes[0],
+    slot = scene.slots[0],
+    kaleido = effects.find((e) => e.kind === "fx_kaleido")!;
+  slot.fxStack = [
+    {
+      kind: "fx_kaleido",
+      isEnabled: true,
+      params: { intensity: 1, slices: 6 },
+    },
+  ];
+  const [intensity, slices] = dials(kaleido);
+  near(fxValue(slot, kaleido, slices), 4 / 62);
+  const up = fxLaneFor(slot, kaleido, intensity);
+  // Up, down, up: the same tap-to-add points as parameter curves.
+  up.keyframes = [0, 0.25, 0.5, 0.75, 1].map((time, i) => ({
+    id: String(i),
+    time,
+    value: i % 2 ? 1 : 0,
+  }));
+  const dial = fxLaneFor(slot, kaleido, slices);
+  dial.keyframes = [
+    { id: "a", time: 0, value: 0 },
+    { id: "b", time: 1, value: 1 },
+  ];
+  const clip = {
+    id: "c",
+    sceneID: scene.id,
+    durationTicks: 2400,
+    sourceStartTicks: 0,
+    apexParamLanes: [],
+    apexFXLanes: [up, dial],
+  };
+  doc.play.show.clips = [clip];
+  const app = {
+    doc,
+    isTimelinePreviewActive: true,
+    playheadTicks: 0,
+  } as unknown as Studio;
+  const fxAt = (ticks: number) => {
+    app.playheadTicks = ticks;
+    return presentation(app).play.slots[0].fxStack[0];
+  };
+  assert.equal(fxAt(0).isEnabled, false);
+  near(fxAt(600).params.intensity, 1);
+  near(fxAt(900).params.intensity, 0.5);
+  near(fxAt(1200).params.slices, 33);
+  assert.equal(fxAt(1200).isEnabled, false);
+  near(fxUniforms(fxAt(1800))[1], 2 + 62 * 0.75);
+  // Playback never mutates the scene itself.
+  assert.equal(slot.fxStack[0].params.slices, 6);
+  assert.equal(laneName(dial), "Kaleidoscope Slices");
+  assert.equal(laneName(up), "Kaleidoscope");
+  // A curve supplies an effect the scene lacks, on the rendered copy only, so
+  // deleting the curve leaves nothing behind.
+  slot.fxStack = [];
+  const supplied = fxAt(600);
+  assert.equal(supplied.kind, "fx_kaleido");
+  near(supplied.params.intensity, 1);
+  assert.equal(slot.fxStack.length, 0);
+  clip.apexFXLanes = [];
+  assert.equal(presentation(app).play.slots[0].fxStack.length, 0);
+  clip.apexFXLanes = [up, dial];
+  slot.fxStack = [
+    { kind: "fx_kaleido", isEnabled: true, params: { intensity: 1, slices: 6 } },
+  ];
+
+  const right = split(clip, 1200)!;
+  assert.equal(right.apexFXLanes!.length, 2);
+  near(evaluate(right.apexFXLanes![1], 0), 0.5);
+  assert.notEqual(right.apexFXLanes![0].id, up.id);
+  assert.equal(
+    fork(scene, right).slots[0].slotID,
+    right.apexFXLanes![0].slotID,
+  );
+
+  doc.play.show.clips = [clip];
+  const saved = JSON.parse(JSON.stringify(doc));
+  saved.play.show.clips[0].apexFXLanes.push(
+    {
+      id: "x",
+      slotID: slot.slotID,
+      effect: "fx_future",
+      key: "intensity",
+      keyframes: [{ id: "k", time: 0, value: 1 }],
+    },
+    {
+      id: "y",
+      slotID: slot.slotID,
+      effect: "fx_kaleido",
+      key: "warp",
+      keyframes: [{ id: "k", time: 0, value: 1 }],
+    },
+  );
+  const loaded = parse(JSON.stringify(saved));
+  assert.deepEqual(
+    loaded.play.show.clips[0].apexFXLanes!.map((l) => l.key),
+    ["intensity", "slices"],
+  );
+  assert.ok(
+    loaded.play.show.clips[0].apexParamLanes.every((l) => !("effect" in l)),
+  );
 });

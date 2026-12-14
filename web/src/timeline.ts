@@ -1,4 +1,5 @@
-import type { Clip, Lane, Project, Scene, Slot } from "./document";
+import { dials, effects, spec, type Dial, type Spec } from "./catalog";
+import type { Clip, FXLane, Lane, Project, Scene, Slot } from "./document";
 import { clamp } from "./geometry";
 import type { Studio } from "./store";
 export const params = [
@@ -52,7 +53,75 @@ export function laneFor(slot: Slot, param: Param): Lane {
     })),
   };
 }
-export function evaluate(l: Lane, t: number) {
+export type AnyLane = Lane | FXLane;
+export const isFX = (l: AnyLane): l is FXLane => "effect" in l;
+/** Parameter curves then effect curves; both arrays share the editing code. */
+export const lanesOf = (c: Clip): AnyLane[] => [
+  ...c.apexParamLanes,
+  ...(c.apexFXLanes ?? []),
+];
+export function dialOf(l: FXLane): [Spec, Dial] | undefined {
+  const e = effects.find((x) => x.kind === l.effect),
+    d = e && dials(e).find((x) => x.key === l.key);
+  return e && d ? [e, d] : undefined;
+}
+export function laneName(l: AnyLane) {
+  if (!isFX(l)) return l.param;
+  const [e, d] = dialOf(l) ?? [];
+  return !e || !d || d.key === "intensity"
+    ? (e?.label ?? l.effect)
+    : e.label + " " + d.label;
+}
+/** Effect value as a normalized curve value; a missing or disabled effect reads as 0 intensity. */
+export function fxValue(slot: Slot, e: Spec, d: Dial) {
+  const item = slot.fxStack.find((x) => spec(x)?.kind === e.kind);
+  if (d.key === "intensity")
+    return item
+      ? item.isEnabled
+        ? clamp(item.params.intensity ?? item.params.amount ?? e.intensity)
+        : 0
+      : e.intensity;
+  const raw =
+    item?.params[d.key] ??
+    (d.key === e.key ? (item?.params.param1 ?? e.initial) : 0);
+  return d.max > d.min ? clamp((raw - d.min) / (d.max - d.min)) : 0;
+}
+/** Writes a curve value onto the first matching effect; intensity near 0 turns it off.
+ * When the slot lacks the effect, the curve supplies a default one on this
+ * rendered copy only, so the scene never changes. Matches iOS `EffectCurveTarget.apply`. */
+export function setFX(slot: Slot, l: FXLane, v: number) {
+  const [e, d] = dialOf(l) ?? [];
+  if (!e || !d) return;
+  let i = slot.fxStack.findIndex((x) => spec(x)?.kind === l.effect);
+  if (i < 0) {
+    slot.fxStack = [...slot.fxStack, defaultFX(e)];
+    i = slot.fxStack.length - 1;
+  }
+  const item = { ...slot.fxStack[i], params: { ...slot.fxStack[i].params } };
+  if (d.key === "intensity") {
+    item.params.intensity = clamp(v);
+    delete item.params.amount;
+    item.isEnabled = clamp(v) > 0.005;
+  } else item.params[d.key] = d.min + clamp(v) * (d.max - d.min);
+  slot.fxStack = slot.fxStack.slice();
+  slot.fxStack[i] = item;
+}
+export const defaultFX = (e: Spec): Slot["fxStack"][number] => ({
+  kind: e.kind,
+  isEnabled: true,
+  params: { intensity: e.intensity, ...(e.key && { [e.key]: e.initial }) },
+});
+export function fxLaneFor(slot: Slot, e: Spec, d: Dial): FXLane {
+  const v = fxValue(slot, e, d);
+  return {
+    id: uid(),
+    slotID: slot.slotID,
+    effect: e.kind,
+    key: d.key,
+    keyframes: [0, 1].map((time) => ({ id: uid(), time, value: v })),
+  };
+}
+export function evaluate(l: AnyLane, t: number) {
   const ks = l.keyframes;
   const i = ks.findIndex((k) => k.time >= t);
   if (i <= 0) return ks[i === 0 ? 0 : ks.length - 1].value;
@@ -70,9 +139,10 @@ export function split(clip: Clip, at: number) {
   right.durationTicks -= at;
   right.sourceStartTicks += at;
   clip.durationTicks = at;
-  clip.apexParamLanes.forEach((l, i) => {
+  const rightLanes = lanesOf(right);
+  lanesOf(clip).forEach((l, i) => {
     const boundary = evaluate(l, ratio),
-      r = right.apexParamLanes[i];
+      r = rightLanes[i];
     r.id = uid();
     r.keyframes = [
       { id: uid(), time: 0, value: boundary },
@@ -100,8 +170,7 @@ export function fork(scene: Scene, clip?: Clip) {
   for (const s of copy.slots) {
     const id = uid();
     if (clip)
-      for (const l of clip.apexParamLanes)
-        if (l.slotID === s.slotID) l.slotID = id;
+      for (const l of lanesOf(clip)) if (l.slotID === s.slotID) l.slotID = id;
     s.slotID = id;
   }
   if (clip) clip.sceneID = copy.id;
@@ -118,14 +187,12 @@ export function presentation(app: Studio): Project {
     ...s,
     apexAdjust: { ...s.apexAdjust },
   }));
-  for (const l of hit.clip.apexParamLanes) {
+  const at = hit.local / hit.clip.durationTicks;
+  for (const l of lanesOf(hit.clip)) {
     const s = slots.find((v) => v.slotID === l.slotID);
-    if (s)
-      setValue(
-        s,
-        l.param as Param,
-        evaluate(l, hit.local / hit.clip.durationTicks),
-      );
+    if (!s) continue;
+    if (isFX(l)) setFX(s, l, evaluate(l, at));
+    else setValue(s, l.param as Param, evaluate(l, at));
   }
   return {
     ...d,

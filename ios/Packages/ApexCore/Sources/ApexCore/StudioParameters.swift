@@ -286,20 +286,29 @@ public struct ParamKeyframe: Identifiable, Equatable, Hashable, Sendable, Codabl
 public struct ClipParamLane: Identifiable, Equatable, Hashable, Sendable, Codable {
     public var id: String
     public var slotID: String
+    /// Slot parameter this lane drives. Ignored when `effect` is set.
     public var param: TimelineParamKind
+    /// When set, this lane drives a post-effect dial instead of `param`.
+    /// Effect lanes persist separately in `apexFXLanes`.
+    public var effect: EffectCurveTarget?
     public var keyframes: [ParamKeyframe]
 
     public init(
         id: String = UUID().uuidString,
         slotID: String,
         param: TimelineParamKind,
+        effect: EffectCurveTarget? = nil,
         keyframes: [ParamKeyframe]
     ) {
         self.id = id
         self.slotID = slotID
         self.param = param
+        self.effect = effect
         self.keyframes = keyframes.sorted { $0.time < $1.time }
     }
+
+    public var displayName: String { effect?.displayName ?? param.displayName }
+    public var symbolName: String { effect?.kind.symbolName ?? param.symbolName }
 
     /// Creates a flat 2-keyframe lane at `initialValue` from `0.0` to `1.0`.
     public static func flat(slotID: String, param: TimelineParamKind, value: Double) -> ClipParamLane {
@@ -337,24 +346,35 @@ public struct ClipParamLane: Identifiable, Equatable, Hashable, Sendable, Codabl
 
 public extension ShowClip {
     private static let paramLanesKey = "apexParamLanes"
+    private static let fxLanesKey = "apexFXLanes"
 
-    /// Parameter automation lanes attached to this clip, persisted in `extraFields["apexParamLanes"]`.
+    /// All automation lanes attached to this clip: slot parameter lanes from `extraFields["apexParamLanes"]`
+    /// followed by effect lanes from `extraFields["apexFXLanes"]`. Setting splits them back by `effect`,
+    /// so builds without effect curves never see an effect lane.
     var paramLanes: [ClipParamLane] {
         get {
-            guard let raw = extraFields[Self.paramLanesKey],
-                  let data = try? JSONEncoder().encode(raw),
-                  let decoded = try? JSONDecoder().decode([ClipParamLane].self, from: data) else {
-                return []
-            }
-            return decoded
+            let plain: [ClipParamLane] = decodeExtra(Self.paramLanesKey) ?? []
+            let fx: [LossyElement<EffectLaneRecord>] = decodeExtra(Self.fxLanesKey) ?? []
+            return plain.filter { $0.effect == nil } + fx.compactMap { $0.value?.lane }
         }
         set {
-            if newValue.isEmpty {
-                extraFields.removeValue(forKey: Self.paramLanesKey)
-            } else if let data = try? JSONEncoder().encode(newValue),
-                      let json = try? JSONDecoder().decode(JSONValue.self, from: data) {
-                extraFields[Self.paramLanesKey] = json
-            }
+            encodeExtra(newValue.filter { $0.effect == nil }, key: Self.paramLanesKey)
+            encodeExtra(newValue.compactMap(EffectLaneRecord.init(lane:)), key: Self.fxLanesKey)
+        }
+    }
+
+    private func decodeExtra<T: Decodable>(_ key: String) -> T? {
+        guard let raw = extraFields[key],
+              let data = try? JSONEncoder().encode(raw) else { return nil }
+        return try? JSONDecoder().decode(T.self, from: data)
+    }
+
+    private mutating func encodeExtra<T: Encodable>(_ value: [T], key: String) {
+        if value.isEmpty {
+            extraFields.removeValue(forKey: key)
+        } else if let data = try? JSONEncoder().encode(value),
+                  let json = try? JSONDecoder().decode(JSONValue.self, from: data) {
+            extraFields[key] = json
         }
     }
 
@@ -367,7 +387,11 @@ public extension ShowClip {
         for lane in lanes {
             guard let idx = out.slots.firstIndex(where: { $0.slotID == lane.slotID }) else { continue }
             let val = lane.evaluate(at: t)
-            lane.param.apply(normalizedValue: val, to: &out.slots[idx])
+            if let effect = lane.effect {
+                effect.apply(normalizedValue: val, to: &out.slots[idx])
+            } else {
+                lane.param.apply(normalizedValue: val, to: &out.slots[idx])
+            }
         }
         return out
     }

@@ -28,6 +28,7 @@ struct ShowTimelineView: View {
     @State private var durationEditClip: TimelineClipModel?
     @State private var colorEditSceneID: String?
     @State private var addParamTarget: AddParamTarget?
+    @State private var addEffectTarget: AddParamTarget?
 
     @State private var trimSession: TrimSession?
     @GestureState private var trimActive = false
@@ -130,6 +131,14 @@ struct ShowTimelineView: View {
                 addParamTarget = nil
             }
             .presentationDetents([.medium])
+        }
+        .sheet(item: $addEffectTarget) { target in
+            AddEffectLaneSheet { effect in
+                actions.addEffectLane(target.clipID, target.slotID, effect)
+                expandedVisualClipIDs.insert(target.clipID)
+                addEffectTarget = nil
+            }
+            .presentationDetents([.medium, .large])
         }
         .fileImporter(
             isPresented: $showAudioImporter,
@@ -581,22 +590,31 @@ struct ShowTimelineView: View {
             }
 
             if expandedVisualClipIDs.contains(clip.id), let slotID = firstSlotID {
-                Button {
-                    addParamTarget = AddParamTarget(clipID: clip.id, slotID: slotID)
-                } label: {
-                    Label("Add Parameter Curve", systemImage: "plus")
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(ApexTheme.Palette.activeTab)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(ApexTheme.Palette.panel, in: Capsule())
-                        .overlay(Capsule().stroke(ApexTheme.Palette.activeTab.opacity(0.4), lineWidth: 1))
+                HStack(spacing: 8) {
+                    addCurveButton("Add Parameter Curve", systemImage: "plus") {
+                        addParamTarget = AddParamTarget(clipID: clip.id, slotID: slotID)
+                    }
+                    addCurveButton("Add Effect Curve", systemImage: "sparkles") {
+                        addEffectTarget = AddParamTarget(clipID: clip.id, slotID: slotID)
+                    }
                 }
-                .buttonStyle(.plain)
                 .offset(x: x)
             }
         }
         .frame(width: totalWidth, alignment: .leading)
+    }
+
+    private func addCurveButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Label(title, systemImage: systemImage)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(ApexTheme.Palette.activeTab)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(ApexTheme.Palette.panel, in: Capsule())
+                .overlay(Capsule().stroke(ApexTheme.Palette.activeTab.opacity(0.4), lineWidth: 1))
+        }
+        .buttonStyle(.plain)
     }
 
     // MARK: - Audio Track Row
@@ -806,11 +824,11 @@ private struct TimelineParamCurveView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
-                Text(lane.param.displayName)
+                Text(lane.displayName)
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(.white)
                 Spacer(minLength: 4)
-                Image(systemName: lane.param.symbolName)
+                Image(systemName: lane.symbolName)
                     .font(.system(size: 11))
                     .foregroundStyle(.white.opacity(0.75))
             }
@@ -1113,6 +1131,35 @@ private struct AddParamLaneSheet: View {
             .scrollContentBackground(.hidden)
             .background(ApexTheme.Palette.base)
             .navigationTitle("Animate Parameter")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .preferredColorScheme(.dark)
+    }
+}
+
+private struct AddEffectLaneSheet: View {
+    let onPick: (EffectCurveTarget) -> Void
+
+    var body: some View {
+        NavigationStack {
+            List {
+                ForEach(PostFXKind.allCases) { kind in
+                    Section {
+                        ForEach(kind.curveDials) { dial in
+                            Button { onPick(EffectCurveTarget(kind: kind, key: dial.key)) } label: {
+                                Text(dial.label).foregroundStyle(.white)
+                            }
+                            .accessibilityLabel("\(kind.displayName) \(dial.label)")
+                            .listRowBackground(ApexTheme.Palette.panel)
+                        }
+                    } header: {
+                        Label(kind.displayName, systemImage: kind.symbolName)
+                    }
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(ApexTheme.Palette.base)
+            .navigationTitle("Animate Effect")
             .navigationBarTitleDisplayMode(.inline)
         }
         .preferredColorScheme(.dark)

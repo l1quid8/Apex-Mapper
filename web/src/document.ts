@@ -1,3 +1,4 @@
+import { dials, effects } from "./catalog";
 import {
   clamp,
   geometry,
@@ -66,12 +67,22 @@ export type Lane = {
   param: string;
   keyframes: { id: string; time: number; value: number }[];
 };
+// Effect curves live beside parameter curves so older builds, which reject
+// unknown `param` values, never see them. Shared with iOS `EffectLaneRecord`.
+export type FXLane = {
+  id: string;
+  slotID: string;
+  effect: string;
+  key: string;
+  keyframes: Lane["keyframes"];
+};
 export type Clip = {
   id: string;
   sceneID: string;
   durationTicks: number;
   sourceStartTicks: number;
   apexParamLanes: Lane[];
+  apexFXLanes?: FXLane[];
 };
 export type Project = {
   name: string;
@@ -440,7 +451,33 @@ export function parse(text: string, previous?: Project): Project {
         Number.isSafeInteger(c.durationTicks + c.sourceStartTicks),
       "Timeline too long",
     );
-    unique(c.apexParamLanes, "id");
+    // Effect lanes from newer builds may name effects or dials this build lacks;
+    // drop those (and malformed ones) instead of rejecting the whole show.
+    c.apexFXLanes = (Array.isArray(c.apexFXLanes) ? c.apexFXLanes : []).filter(
+      (l) => {
+        const e = effects.find((x) => x.kind === l?.effect);
+        if (
+          !e ||
+          !dials(e).some((d) => d.key === l.key) ||
+          typeof l.id !== "string" ||
+          typeof l.slotID !== "string" ||
+          !Array.isArray(l.keyframes) ||
+          !l.keyframes.length ||
+          new Set(l.keyframes.map((f) => f?.id)).size !== l.keyframes.length ||
+          !l.keyframes.every(
+            (f) =>
+              typeof f?.id === "string" &&
+              clamp(f.time) === f.time &&
+              clamp(f.value) === f.value,
+          )
+        )
+          return false;
+        l.keyframes.sort((a, b) => a.time - b.time);
+        return true;
+      },
+    );
+    if (!c.apexFXLanes.length) delete c.apexFXLanes;
+    unique([...c.apexParamLanes, ...(c.apexFXLanes ?? [])], "id");
     for (const lane of c.apexParamLanes) {
       check(
         [

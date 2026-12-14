@@ -608,12 +608,36 @@ extension ProjectStore {
               let scene = show.scene(id: show.clips[clipIdx].sceneID),
               let slot = scene.slots.first(where: { $0.slotID == slotID }) else { return }
         var lanes = show.clips[clipIdx].paramLanes
-        if lanes.contains(where: { $0.slotID == slotID && $0.param == param }) { return }
+        if lanes.contains(where: { $0.slotID == slotID && $0.effect == nil && $0.param == param }) { return }
         let baseValue = param.normalizedValue(from: slot)
         lanes.append(.flat(slotID: slotID, param: param, value: baseValue))
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
+        document = working
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+    }
+
+    /// Adds a curve driving one dial of an effect on a slot. The scene is left unchanged: when the slot
+    /// lacks the effect, playback supplies it from the curve (see `EffectCurveTarget.apply`).
+    func addClipEffectLane(clipID: String, slotID: String, target: EffectCurveTarget) {
+        var working = Self.synchronizedSnapshot(document)
+        guard var show = working.play.show,
+              let clipIdx = show.clips.firstIndex(where: { $0.id == clipID }),
+              let scene = show.scene(id: show.clips[clipIdx].sceneID),
+              let slot = scene.slots.first(where: { $0.slotID == slotID }) else { return }
+        var lanes = show.clips[clipIdx].paramLanes
+        if lanes.contains(where: { $0.slotID == slotID && $0.effect == target }) { return }
+        let value = target.normalizedValue(from: slot)
+        lanes.append(ClipParamLane(
+            slotID: slotID,
+            param: .opacity,
+            effect: target,
+            keyframes: [ParamKeyframe(time: 0.0, value: value), ParamKeyframe(time: 1.0, value: value)]
+        ))
+        show.clips[clipIdx].paramLanes = lanes
+        working.play.show = show
+        pushUndoSnapshot(timeline: true)
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
@@ -630,7 +654,7 @@ extension ProjectStore {
         }
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        if recordUndo { pushUndoSnapshot() }
+        if recordUndo { pushUndoSnapshot(timeline: true) }
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo)
     }
@@ -648,7 +672,7 @@ extension ProjectStore {
         ]
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
@@ -661,7 +685,7 @@ extension ProjectStore {
         lanes.removeAll { $0.id == laneID }
         show.clips[clipIdx].paramLanes = lanes
         working.play.show = show
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
@@ -691,7 +715,7 @@ extension ProjectStore {
                 durationSeconds: duration,
                 volume: 1.0
             )
-            pushUndoSnapshot()
+            pushUndoSnapshot(timeline: true)
             document = working
             timelineAudioPlayer = player
             loadedAudioFileName = safeName
@@ -712,7 +736,7 @@ extension ProjectStore {
         #endif
         var working = Self.synchronizedSnapshot(document)
         guard working.play.show?.audioTrack != nil else { return }
-        pushUndoSnapshot()
+        pushUndoSnapshot(timeline: true)
         working.play.show?.audioTrack = nil
         document = working
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
