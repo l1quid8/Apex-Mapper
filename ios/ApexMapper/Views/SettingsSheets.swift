@@ -396,6 +396,37 @@ struct GeneralSettingsSheet: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("INTERFACE")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(ApexTheme.Palette.textSecondary)
+                        Text("Switch between the new Focus interface and Classic v1.0 anytime without losing your project.")
+                            .font(.caption)
+                            .foregroundStyle(ApexTheme.Palette.textTertiary)
+                        HStack(spacing: 4) {
+                            ForEach(InterfaceStyle.allCases) { style in
+                                let isOn = store.preferences.interfaceStyle == style
+                                Button {
+                                    store.preferences.interfaceStyle = style
+                                } label: {
+                                    Text(style == .focus ? "New (Focus)" : "Classic (v1.0)")
+                                        .font(.system(size: 14, weight: .semibold))
+                                        .foregroundStyle(isOn ? .white : ApexTheme.Palette.textSecondary)
+                                        .frame(maxWidth: .infinity, minHeight: 42)
+                                        .background(
+                                            isOn ? ApexTheme.Palette.action : Color.clear,
+                                            in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                        )
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(style == .focus ? "New Focus interface" : "Classic v1.0 interface")
+                                .accessibilityAddTraits(isOn ? .isSelected : [])
+                            }
+                        }
+                        .padding(4)
+                        .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+
                     VStack(spacing: 0) {
                         settingToggle(
                             "Disable App Animations",

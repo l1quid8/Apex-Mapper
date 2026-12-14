@@ -16,8 +16,12 @@ struct MappingCanvasView: View {
     private let viewport: Binding<StageViewport>?
     /// Corner index emphasised by the precision pad, if open.
     private let highlightedCorner: Int?
+    /// Optional edge index (`0=Top, 1=Right, 2=Bottom, 3=Left`) emphasised by Focus Map Pad in Warp mode.
+    private let highlightedEdgeSide: Int?
     private let activeTool: MapShapeTool
     private let selectedEdgePointID: Binding<String?>?
+    /// Optional explicit inset around the fitted stage frame (defaults to Classic `min(width * 0.1, 54)`).
+    private let stageInset: CGFloat?
 
     @State private var cornerDragBaseline: (warpID: String, index: Int, startPoint: NormalizedPoint)?
     @State private var circleEdgeDragBaseline: (warpID: String, side: Int, baselineWarp: WarpView)?
@@ -36,14 +40,18 @@ struct MappingCanvasView: View {
         store: ProjectStore,
         viewport: Binding<StageViewport>? = nil,
         highlightedCorner: Int? = nil,
+        highlightedEdgeSide: Int? = nil,
         activeTool: MapShapeTool = .none,
-        selectedEdgePointID: Binding<String?>? = nil
+        selectedEdgePointID: Binding<String?>? = nil,
+        stageInset: CGFloat? = nil
     ) {
         self.store = store
         self.viewport = viewport
         self.highlightedCorner = highlightedCorner
+        self.highlightedEdgeSide = highlightedEdgeSide
         self.activeTool = activeTool
         self.selectedEdgePointID = selectedEdgePointID
+        self.stageInset = stageInset
     }
 
     private enum CanvasDragMode {
@@ -88,7 +96,7 @@ struct MappingCanvasView: View {
 
     private func fittedRect(in size: CGSize) -> CGRect {
         guard viewport != nil else { return CGRect(origin: .zero, size: size) }
-        let inset = min(size.width * 0.1, 54)
+        let inset = stageInset ?? min(size.width * 0.1, 54)
         let availW = max(size.width - inset * 2, 1)
         let availH = max(size.height - inset * 2, 1)
         let aspect = CGFloat(max(store.effectiveCanvasAspectRatio, 0.01))
@@ -371,6 +379,10 @@ struct MappingCanvasView: View {
 
             // Active shape interactive handles
             if let selected = store.selectedWarp, selected.isVisible, selected.points.count == 4 {
+                if let side = highlightedEdgeSide, (0..<4).contains(side), selected.kind != .sphere {
+                    highlightedEdgeOverlay(for: selected, side: side, map: map)
+                }
+
                 transformGrips(for: selected, map: map)
 
                 // Circle `Edges` mode vs standard 4-corner pins
@@ -1002,6 +1014,29 @@ struct MappingCanvasView: View {
             .stroke(snap.opacity(0.85), style: StrokeStyle(lineWidth: 1, dash: [4, 4]))
             .allowsHitTesting(false)
         }
+    }
+
+    private func highlightedEdgeOverlay(for warp: WarpView, side: Int, map: StageMapping) -> some View {
+        let geom = warp.shapeGeometry
+        let samples = 24
+        return Path { path in
+            for i in 0...samples {
+                let t = Double(i) / Double(samples)
+                let (u, v): (Double, Double) = switch side {
+                case 0: (t, 0.0)
+                case 1: (1.0, t)
+                case 2: (1.0 - t, 1.0)
+                default: (0.0, 1.0 - t)
+                }
+                let pt = map.screen(
+                    WarpMeshBuilder.evaluateCoonsPatch(u: u, v: v, corners: warp.points, geometry: geom)
+                )
+                if i == 0 { path.move(to: pt) } else { path.addLine(to: pt) }
+            }
+        }
+        .stroke(FocusTheme.Palette.cyan, style: StrokeStyle(lineWidth: 3.0, lineCap: .round, lineJoin: .round))
+        .shadow(color: FocusTheme.Palette.cyan.opacity(0.6), radius: 4)
+        .allowsHitTesting(false)
     }
 
     private func hitTestWarp(at point: NormalizedPoint) -> String? {

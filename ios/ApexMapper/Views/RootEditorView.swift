@@ -25,6 +25,22 @@ struct RootEditorView: View {
     private var isPlay: Bool { store.editorMode == .play }
 
     var body: some View {
+        Group {
+            if store.preferences.interfaceStyle == .focus {
+                FocusRootView(store: store)
+            } else {
+                classicBody
+            }
+        }
+        .preferredColorScheme(.dark)
+        .environment(\.thumbnailRevision, store.mediaRevision)
+        .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
+                  initial: true) { _, keepAwake in
+            UIApplication.shared.isIdleTimerDisabled = keepAwake
+        }
+    }
+
+    private var classicBody: some View {
         ZStack(alignment: .topLeading) {
             VStack(spacing: 0) {
                 Group {

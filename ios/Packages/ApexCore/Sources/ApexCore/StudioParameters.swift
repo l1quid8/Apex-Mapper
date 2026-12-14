@@ -504,8 +504,17 @@ public struct MappingSurfaceStyle: Equatable, Hashable, Sendable, Codable {
     }
 }
 
+/// Selectable UI shell while transitioning from Classic v1.0 to the new Focus interface.
+public enum InterfaceStyle: String, CaseIterable, Identifiable, Equatable, Hashable, Sendable, Codable {
+    case focus = "New"
+    case classic = "Classic"
+
+    public var id: String { rawValue }
+}
+
 /// Studio-wide UI and output preferences matching Lazy Lighting's Project + General Settings.
 public struct StudioPreferences: Equatable, Hashable, Sendable, Codable {
+    public var interfaceStyle: InterfaceStyle = .focus
     public var showBorder: Bool = false
     public var miniMapThumbnails: Bool = true
     public var disableAppAnimations: Bool = false
@@ -521,4 +530,40 @@ public struct StudioPreferences: Equatable, Hashable, Sendable, Codable {
     public var externalMappingStyle: MappingSurfaceStyle = .externalDefault
 
     public init() {}
+
+    private enum CodingKeys: String, CodingKey {
+        case interfaceStyle
+        case showBorder
+        case miniMapThumbnails
+        case disableAppAnimations
+        case showProjectNameInTopBar
+        case projectorOrientation
+        case enableMaskMode
+        case showShapeOutlineInCrop
+        case muteImportedVideos
+        case invertedLayerOrder
+        case targetFPS
+        case outputResolution
+        case deviceMappingStyle
+        case externalMappingStyle
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let defaults = StudioPreferences()
+        self.interfaceStyle = try c.decodeIfPresent(InterfaceStyle.self, forKey: .interfaceStyle) ?? defaults.interfaceStyle
+        self.showBorder = try c.decodeIfPresent(Bool.self, forKey: .showBorder) ?? defaults.showBorder
+        self.miniMapThumbnails = try c.decodeIfPresent(Bool.self, forKey: .miniMapThumbnails) ?? defaults.miniMapThumbnails
+        self.disableAppAnimations = try c.decodeIfPresent(Bool.self, forKey: .disableAppAnimations) ?? defaults.disableAppAnimations
+        self.showProjectNameInTopBar = try c.decodeIfPresent(Bool.self, forKey: .showProjectNameInTopBar) ?? defaults.showProjectNameInTopBar
+        self.projectorOrientation = try c.decodeIfPresent(ProjectorOrientation.self, forKey: .projectorOrientation) ?? defaults.projectorOrientation
+        self.enableMaskMode = try c.decodeIfPresent(Bool.self, forKey: .enableMaskMode) ?? defaults.enableMaskMode
+        self.showShapeOutlineInCrop = try c.decodeIfPresent(Bool.self, forKey: .showShapeOutlineInCrop) ?? defaults.showShapeOutlineInCrop
+        self.muteImportedVideos = try c.decodeIfPresent(Bool.self, forKey: .muteImportedVideos) ?? defaults.muteImportedVideos
+        self.invertedLayerOrder = try c.decodeIfPresent(Bool.self, forKey: .invertedLayerOrder) ?? defaults.invertedLayerOrder
+        self.targetFPS = try c.decodeIfPresent(Int.self, forKey: .targetFPS) ?? defaults.targetFPS
+        self.outputResolution = try c.decodeIfPresent(OutputResolutionPreset.self, forKey: .outputResolution) ?? defaults.outputResolution
+        self.deviceMappingStyle = try c.decodeIfPresent(MappingSurfaceStyle.self, forKey: .deviceMappingStyle) ?? defaults.deviceMappingStyle
+        self.externalMappingStyle = try c.decodeIfPresent(MappingSurfaceStyle.self, forKey: .externalMappingStyle) ?? defaults.externalMappingStyle
+    }
 }

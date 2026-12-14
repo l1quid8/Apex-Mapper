@@ -82,6 +82,37 @@ extension ProjectStore {
         setActiveSlotMaskInverse(!slot.maskInverse)
     }
 
+    enum SurfaceMaskMode: String, CaseIterable, Identifiable {
+        case off = "Off"
+        case inside = "Inside"
+        case cutout = "Cutout"
+
+        var id: String { rawValue }
+    }
+
+    /// Sets how a specific surface masks the active slot (`Off`, `Inside`, or `Cutout`) in a single undo step.
+    func setActiveSlotSurfaceMaskMode(warpID: String, mode: SurfaceMaskMode) {
+        guard !document.play.slots.isEmpty else { return }
+        let idx = activeSlotIndex
+        let currentlyMasked = document.play.slots[idx].maskWarpIDs.contains(warpID)
+        let currentlyInverse = document.play.slots[idx].maskInverse
+        let targetMasked = mode != .off
+        let targetInverse = mode == .cutout
+        if currentlyMasked == targetMasked && (!targetMasked || currentlyInverse == targetInverse) {
+            return
+        }
+        pushUndoSnapshot()
+        if targetMasked {
+            if !document.play.slots[idx].maskWarpIDs.contains(warpID) {
+                document.play.slots[idx].maskWarpIDs.append(warpID)
+            }
+            document.play.slots[idx].maskInverse = targetInverse
+        } else {
+            document.play.slots[idx].maskWarpIDs.removeAll { $0 == warpID }
+        }
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: true)
+    }
+
     func applyAdjustPreset(_ preset: SlotAdjustPreset) {
         guard !document.play.slots.isEmpty else { return }
         pushUndoSnapshot()
