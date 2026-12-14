@@ -20,6 +20,13 @@ struct WarpUniforms {
 struct MeshWarpVertexIn {
     float2 position;
     float2 uv;
+    float2 shape; // x = outline distance (cutout only), y = 1 for planar cutout vertices
+};
+
+struct MeshWarpVertexOut {
+    float4 position [[position]];
+    float2 uv;
+    float2 shape;
 };
 
 struct ProceduralUniforms {
@@ -481,12 +488,17 @@ static float roundedRectCornerSDF(float2 quadUV, float radius, float4 cornerMask
     return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
 }
 
+/// `outlineDistance` < 0 means "derive edge distance and corner rounding from quadUV" (quads and
+/// Coons patches). Planar cutouts pass the interpolated distance to their polygon outline instead,
+/// because their UVs span the bounding box, whose edges and corners are not the shape's.
 static float4 shadeWarpedQuadUV(
     float2 quadUV,
     texture2d<float, access::sample> sourceTex,
     constant WarpUniforms& u,
-    thread bool& shouldDiscard
+    thread bool& shouldDiscard,
+    float outlineDistance = -1.0
 ) {
+    bool isCutout = outlineDistance >= 0.0;
     shouldDiscard = false;
     float shapeAlpha = 1.0;
     float2 sampleUV = quadUV;
@@ -504,7 +516,7 @@ static float4 shadeWarpedQuadUV(
             float2 sphered = c / (0.55 + 0.45 * z);
             sampleUV = clamp(sphered * 0.5 + 0.5, 0.0, 1.0);
         }
-    } else if (u.shapeParams.x > 0.002) {
+    } else if (u.shapeParams.x > 0.002 && !isCutout) {
         float r = clamp(u.shapeParams.x, 0.0, 0.5);
         float sdf = roundedRectCornerSDF(quadUV, r, u.cornerMask);
         if (sdf > 0.005) {
@@ -522,7 +534,9 @@ static float4 shadeWarpedQuadUV(
 
     // Optional soft interior border glow matching borderGlowEnabled / Glow slider
     if (u.borderGlow > 0.01) {
-        float edge = min(min(quadUV.x, 1.0 - quadUV.x), min(quadUV.y, 1.0 - quadUV.y));
+        float edge = isCutout
+            ? outlineDistance
+            : min(min(quadUV.x, 1.0 - quadUV.x), min(quadUV.y, 1.0 - quadUV.y));
         float glow = exp(-edge * 34.0) * u.borderGlow;
         color.rgb += float3(0.55, 0.85, 1.0) * glow * 0.65;
     }
@@ -579,24 +593,26 @@ fragment void apex_quad_mask_fragment(
     }
 }
 
-vertex FullscreenVertexOut apex_mesh_warp_vertex(
+vertex MeshWarpVertexOut apex_mesh_warp_vertex(
     uint vid [[vertex_id]],
     const device MeshWarpVertexIn* vertices [[buffer(0)]]
 ) {
     MeshWarpVertexIn v = vertices[vid];
-    FullscreenVertexOut out;
+    MeshWarpVertexOut out;
     out.position = float4(v.position.x * 2.0 - 1.0, 1.0 - v.position.y * 2.0, 0.0, 1.0);
     out.uv = v.uv;
+    out.shape = v.shape;
     return out;
 }
 
 fragment float4 apex_mesh_warp_fragment(
-    FullscreenVertexOut in [[stage_in]],
+    MeshWarpVertexOut in [[stage_in]],
     texture2d<float, access::sample> sourceTex [[texture(0)]],
     constant WarpUniforms& u [[buffer(0)]]
 ) {
     bool shouldDiscard = false;
-    float4 out = shadeWarpedQuadUV(in.uv, sourceTex, u, shouldDiscard);
+    float outlineDistance = in.shape.y > 0.5 ? max(in.shape.x, 0.0) : -1.0;
+    float4 out = shadeWarpedQuadUV(in.uv, sourceTex, u, shouldDiscard, outlineDistance);
     if (shouldDiscard) {
         discard_fragment();
     }
@@ -604,13 +620,13 @@ fragment float4 apex_mesh_warp_fragment(
 }
 
 fragment void apex_mesh_mask_fragment(
-    FullscreenVertexOut in [[stage_in]],
+    MeshWarpVertexOut in [[stage_in]],
     constant WarpUniforms& u [[buffer(0)]]
 ) {
     float2 quadUV = in.uv;
     if (u.shapeParams.y >= 0.5) {
         if (length((quadUV - 0.5) * 2.0) > 1.0) { discard_fragment(); }
-    } else if (u.shapeParams.x > 0.002) {
+    } else if (u.shapeParams.x > 0.002 && in.shape.y <= 0.5) {
         float r = clamp(u.shapeParams.x, 0.0, 0.5);
         if (roundedRectCornerSDF(quadUV, r, u.cornerMask) > 0.0) { discard_fragment(); }
     }

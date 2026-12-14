@@ -163,12 +163,17 @@ struct ShapeThumbnailStrip: View {
 
 /// Fit one outline or a shared mini-map in projector space. A normalized X unit
 /// spans the full canvas width, while a Y unit spans only the canvas height.
+///
+/// `stretchesToFill` instead maps the outline's bounding box onto the whole rect, matching how the
+/// renderer lays the crop rect over a planar cutout (used by the Play Fit crop overlay).
 struct ShapeGlyph: Shape {
     let outline: Path
     let canvasAspect: Double
+    var stretchesToFill = false
 
-    init(warp: WarpView, canvasAspect: Double) {
+    init(warp: WarpView, canvasAspect: Double, stretchesToFill: Bool = false) {
         self.canvasAspect = canvasAspect
+        self.stretchesToFill = stretchesToFill
         if warp.kind == .sphere, let box = warp.boundingBox {
             outline = Path(ellipseIn: CGRect(x: box.x, y: box.y, width: box.w, height: box.h))
         } else {
@@ -187,6 +192,11 @@ struct ShapeGlyph: Shape {
 
     func path(in rect: CGRect, bounds: CGRect) -> Path {
         guard !bounds.isEmpty, !rect.isEmpty, canvasAspect > 0, canvasAspect.isFinite else { return Path() }
+        if stretchesToFill {
+            return outline.applying(CGAffineTransform(translationX: rect.minX, y: rect.minY)
+                .scaledBy(x: rect.width / bounds.width, y: rect.height / bounds.height)
+                .translatedBy(x: -bounds.minX, y: -bounds.minY))
+        }
         let scale = min(rect.width / (bounds.width * canvasAspect), rect.height / bounds.height)
         return outline.applying(CGAffineTransform(translationX: rect.midX, y: rect.midY)
             .scaledBy(x: scale * canvasAspect, y: scale)

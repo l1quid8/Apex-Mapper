@@ -53,6 +53,61 @@ final class StudioIntegrationTests: XCTestCase {
         }
     }
 
+    func testFitOverlayStretchesHexagonAcrossTheWholeCropRect() async throws {
+        var hexagon = WarpView(kind: .quad, points: [
+            .init(x: 0.3, y: 0.2), .init(x: 0.7, y: 0.2),
+            .init(x: 0.7, y: 0.8), .init(x: 0.3, y: 0.8)
+        ])
+        hexagon.shapeGeometry = WarpShapeGeometry(edgePoints: [
+            WarpEdgeControlPoint(side: 1, position: .init(x: 0.9, y: 0.5)),
+            WarpEdgeControlPoint(side: 3, position: .init(x: 0.1, y: 0.5))
+        ])
+        let crop = CGRect(x: 12, y: 30, width: 320, height: 180)
+        let stretched = ShapeGlyph(warp: hexagon, canvasAspect: 16.0 / 9.0, stretchesToFill: true)
+            .path(in: crop).boundingRect
+        XCTAssertEqual(stretched.minX, crop.minX, accuracy: 1e-5)
+        XCTAssertEqual(stretched.maxX, crop.maxX, accuracy: 1e-5)
+        XCTAssertEqual(stretched.minY, crop.minY, accuracy: 1e-5)
+        XCTAssertEqual(stretched.maxY, crop.maxY, accuracy: 1e-5)
+
+        // Thumbnail mode still fits the outline inside the crop instead of stretching it to
+        // every edge. At 16:9 this hexagon is width-limited, so it keeps its true proportions
+        // and leaves vertical room rather than filling the whole rect.
+        let fitted = ShapeGlyph(warp: hexagon, canvasAspect: 16.0 / 9.0).path(in: crop).boundingRect
+        XCTAssertLessThanOrEqual(fitted.width, crop.width + 1e-5)
+        XCTAssertLessThan(fitted.height, crop.height - 1)
+        XCTAssertEqual(fitted.width, crop.width, accuracy: 1e-3)
+    }
+
+    func testFitOverlayOnlyStretchesShapesTheRendererTreatsAsCutouts() {
+        let hexagon: WarpView = {
+            var warp = WarpView(kind: .quad, points: [
+                .init(x: 0.3, y: 0.2), .init(x: 0.7, y: 0.2),
+                .init(x: 0.7, y: 0.8), .init(x: 0.3, y: 0.8)
+            ])
+            warp.shapeGeometry = WarpShapeGeometry(edgePoints: [
+                WarpEdgeControlPoint(side: 1, position: .init(x: 0.9, y: 0.5)),
+                WarpEdgeControlPoint(side: 3, position: .init(x: 0.1, y: 0.5))
+            ])
+            return warp
+        }()
+        XCTAssertTrue(WarpMeshBuilder.usesPlanarCutout(hexagon))
+
+        // A plain skewed quad pins the crop corners to its own corners, so the Fit overlay must
+        // not draw it as an inscribed outline.
+        let skewedQuad = WarpView(kind: .quad, points: [
+            .init(x: 0.5, y: 0.1), .init(x: 0.9, y: 0.5),
+            .init(x: 0.5, y: 0.9), .init(x: 0.1, y: 0.5)
+        ])
+        XCTAssertFalse(WarpMeshBuilder.usesPlanarCutout(skewedQuad))
+
+        var bent = skewedQuad
+        bent.shapeGeometry = WarpShapeGeometry(edgePoints: [
+            WarpEdgeControlPoint(side: 0, position: .init(x: 0.75, y: 0.25), curve: 0.6)
+        ])
+        XCTAssertFalse(WarpMeshBuilder.usesPlanarCutout(bent))
+    }
+
     func testEditedEllipseInPlayAndOffCanvasMiniMap() async throws {
         let warp = WarpView(kind: .sphere, points: [
             .init(x: -0.25, y: 0.25), .init(x: 0.25, y: 0.25),

@@ -142,10 +142,15 @@ public extension WarpView {
 public struct WarpMeshVertex: Equatable, Sendable {
     public var position: SIMD2<Float>
     public var uv: SIMD2<Float>
+    /// x = distance to the shape's outline in bounding-box units (drives border glow),
+    /// y = 1 for planar cutout vertices, 0 for Coons/quad vertices whose glow and corner
+    /// rounding come straight from `uv`. Layout matches `MeshWarpVertexIn` in ApexShaders.metal.
+    public var shape: SIMD2<Float>
 
-    public init(position: SIMD2<Float>, uv: SIMD2<Float>) {
+    public init(position: SIMD2<Float>, uv: SIMD2<Float>, shape: SIMD2<Float> = .zero) {
         self.position = position
         self.uv = uv
+        self.shape = shape
     }
 }
 
@@ -385,8 +390,219 @@ public enum WarpMeshBuilder {
         return SIMD2<Float>(x, y)
     }
 
-    /// Builds a subdivided Coons-patch triangle mesh (`subdivisions^2 * 6` vertices) for Metal rendering.
+    /// Builds the GPU triangle mesh for a mesh-warped shape.
+    ///
+    /// Sharp `Add Point` polygons render as a planar cutout: the outline is ear-clipped and each
+    /// vertex samples the source at its position inside the shape's bounding box, so the crop
+    /// fills the box and the polygon cuts it out without pinching. Curved `Bend` shapes, plain
+    /// quads with only a UV flip/rotate, and self-intersecting outlines keep the subdivided
+    /// Coons patch (`subdivisions^2 * 6` vertices).
     public static func buildTriangleMesh(
+        for warp: WarpView,
+        subdivisions: Int = 20
+    ) -> [WarpMeshVertex] {
+        guard warp.points.count == 4 else { return [] }
+        if let planar = planarCutoutMesh(for: warp) {
+            return planar
+        }
+        return coonsTriangleMesh(for: warp, subdivisions: subdivisions)
+    }
+
+    /// True when `warp` renders as a planar cutout, i.e. the renderer maps the whole crop rect
+    /// onto the outline's bounding box rather than pinning crop corners to the quad corners.
+    public static func usesPlanarCutout(_ warp: WarpView) -> Bool {
+        planarCutoutOutline(for: warp) != nil
+    }
+
+    /// Simple, non-degenerate outline plus its ear-clip triangulation, or `nil` when the shape
+    /// should use the Coons patch.
+    private static func planarCutoutOutline(
+        for warp: WarpView
+    ) -> (polygon: [SIMD2<Double>], triangles: [(Int, Int, Int)])? {
+        guard warp.points.count == 4, warp.kind != .sphere else { return nil }
+        let g = warp.shapeGeometry
+        guard g.hasCustomContour, !g.edgePoints.contains(where: \.isCurved) else { return nil }
+
+        var polygon: [SIMD2<Double>] = []
+        for side in 0..<4 {
+            let nodes = sideNodes(side: side, corners: warp.points, geometry: g)
+            for node in nodes.dropLast() {
+                polygon.append(SIMD2(node.position.x, node.position.y))
+            }
+        }
+        polygon = simplifiedPolygon(polygon)
+        guard polygon.count >= 3, !polygonSelfIntersects(polygon) else { return nil }
+        let minP = polygon.reduce(polygon[0]) { simd_min($0, $1) }
+        let maxP = polygon.reduce(polygon[0]) { simd_max($0, $1) }
+        let size = maxP - minP
+        guard size.x > 1e-9, size.y > 1e-9 else { return nil }
+        guard let triangles = earClipTriangulate(polygon) else { return nil }
+        return (polygon, triangles)
+    }
+
+    /// Ear-clipped planar cutout for sharp multi-point polygons, or `nil` when the shape should use the Coons patch.
+    ///
+    /// Each ear is subdivided so every vertex can carry its distance to the outline in `shape.x`;
+    /// ear-clip vertices all sit on the outline, so without interior vertices the border glow
+    /// would have nothing to interpolate. Sampling is unaffected because the planar UV is linear
+    /// in position.
+    public static func planarCutoutMesh(for warp: WarpView) -> [WarpMeshVertex]? {
+        guard let (polygon, triangles) = planarCutoutOutline(for: warp) else { return nil }
+        let g = warp.shapeGeometry
+        let minP = polygon.reduce(polygon[0]) { simd_min($0, $1) }
+        let maxP = polygon.reduce(polygon[0]) { simd_max($0, $1) }
+        let size = maxP - minP
+        // Work in bounding-box units so the glow width matches the Coons path's UV-space width.
+        let local = polygon.map { ($0 - minP) / size }
+
+        func outlineDistance(_ q: SIMD2<Double>) -> Double {
+            var best = Double.greatestFiniteMagnitude
+            for i in local.indices {
+                let a = local[i], b = local[(i + 1) % local.count]
+                let ab = b - a
+                let t = min(max(simd_dot(q - a, ab) / max(simd_length_squared(ab), 1e-18), 0), 1)
+                best = min(best, simd_distance(q, a + ab * t))
+            }
+            return best
+        }
+        func vertex(_ q: SIMD2<Double>) -> WarpMeshVertex {
+            let p = minP + q * size
+            return WarpMeshVertex(
+                position: SIMD2<Float>(Float(p.x), Float(p.y)),
+                uv: transformUV(SIMD2<Float>(Float(q.x), Float(q.y)), geometry: g),
+                shape: SIMD2<Float>(Float(outlineDistance(q)), 1)
+            )
+        }
+
+        // Glow falls off over ~0.1 box units, so keep sub-triangles well under that.
+        let maxCellSize = 0.04
+        var verts: [WarpMeshVertex] = []
+        for (ia, ib, ic) in triangles {
+            let a = local[ia], b = local[ib], c = local[ic]
+            let longest = max(simd_distance(a, b), simd_distance(b, c), simd_distance(c, a))
+            let n = min(max(Int((longest / maxCellSize).rounded(.up)), 1), 24)
+            // Barycentric grid: point(i, j) = a + (b - a) * i/n + (c - a) * j/n for i + j <= n.
+            var grid: [[WarpMeshVertex]] = []
+            for i in 0...n {
+                var row: [WarpMeshVertex] = []
+                for j in 0...(n - i) {
+                    let q = a + (b - a) * (Double(i) / Double(n)) + (c - a) * (Double(j) / Double(n))
+                    row.append(vertex(q))
+                }
+                grid.append(row)
+            }
+            for i in 0..<n {
+                for j in 0..<(n - i) {
+                    verts += [grid[i][j], grid[i + 1][j], grid[i][j + 1]]
+                    if j + 1 < n - i {
+                        verts += [grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
+                    }
+                }
+            }
+        }
+        return verts
+    }
+
+    private static func cross(_ o: SIMD2<Double>, _ a: SIMD2<Double>, _ b: SIMD2<Double>) -> Double {
+        (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x)
+    }
+
+    /// Drops repeated and collinear vertices, which never change the filled shape but stall ear clipping.
+    static func simplifiedPolygon(_ input: [SIMD2<Double>]) -> [SIMD2<Double>] {
+        var poly: [SIMD2<Double>] = []
+        for p in input where poly.last.map({ simd_distance($0, p) > 1e-9 }) ?? true {
+            poly.append(p)
+        }
+        if poly.count > 1, simd_distance(poly[0], poly[poly.count - 1]) <= 1e-9 {
+            poly.removeLast()
+        }
+        var changed = true
+        while changed, poly.count >= 3 {
+            changed = false
+            for i in poly.indices {
+                let prev = poly[(i + poly.count - 1) % poly.count]
+                let next = poly[(i + 1) % poly.count]
+                let span = max(simd_distance(prev, next), 1e-12)
+                if abs(cross(prev, poly[i], next)) / span <= 1e-9 {
+                    poly.remove(at: i)
+                    changed = true
+                    break
+                }
+            }
+        }
+        return poly
+    }
+
+    /// True when two non-adjacent edges of the closed polygon touch or cross.
+    static func polygonSelfIntersects(_ poly: [SIMD2<Double>]) -> Bool {
+        let n = poly.count
+        guard n >= 4 else { return false }
+        func onSegment(_ p: SIMD2<Double>, _ a: SIMD2<Double>, _ b: SIMD2<Double>) -> Bool {
+            p.x >= min(a.x, b.x) - 1e-12 && p.x <= max(a.x, b.x) + 1e-12
+                && p.y >= min(a.y, b.y) - 1e-12 && p.y <= max(a.y, b.y) + 1e-12
+        }
+        func intersects(_ a: SIMD2<Double>, _ b: SIMD2<Double>, _ c: SIMD2<Double>, _ d: SIMD2<Double>) -> Bool {
+            let d1 = cross(c, d, a), d2 = cross(c, d, b)
+            let d3 = cross(a, b, c), d4 = cross(a, b, d)
+            if ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0)) {
+                return true
+            }
+            return (d1 == 0 && onSegment(a, c, d)) || (d2 == 0 && onSegment(b, c, d))
+                || (d3 == 0 && onSegment(c, a, b)) || (d4 == 0 && onSegment(d, a, b))
+        }
+        for i in 0..<n {
+            for j in (i + 1)..<n {
+                if j == i + 1 || (i == 0 && j == n - 1) { continue }
+                if intersects(poly[i], poly[(i + 1) % n], poly[j], poly[(j + 1) % n]) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
+    /// Ear-clipping triangulation of a simple polygon in either winding. Returns `nil` if no ear can be found.
+    static func earClipTriangulate(_ poly: [SIMD2<Double>]) -> [(Int, Int, Int)]? {
+        guard poly.count >= 3 else { return nil }
+        var area = 0.0
+        for i in poly.indices {
+            let a = poly[i], b = poly[(i + 1) % poly.count]
+            area += a.x * b.y - b.x * a.y
+        }
+        guard abs(area) > 1e-12 else { return nil }
+        let orientation: Double = area > 0 ? 1 : -1
+
+        var remaining = Array(poly.indices)
+        var triangles: [(Int, Int, Int)] = []
+        while remaining.count > 3 {
+            var clipped = false
+            for k in remaining.indices {
+                let ia = remaining[(k + remaining.count - 1) % remaining.count]
+                let ib = remaining[k]
+                let ic = remaining[(k + 1) % remaining.count]
+                let a = poly[ia], b = poly[ib], c = poly[ic]
+                guard cross(a, b, c) * orientation > 1e-14 else { continue }
+                let blocked = remaining.contains { idx in
+                    guard idx != ia, idx != ib, idx != ic else { return false }
+                    let p = poly[idx]
+                    return cross(a, b, p) * orientation >= 0
+                        && cross(b, c, p) * orientation >= 0
+                        && cross(c, a, p) * orientation >= 0
+                }
+                guard !blocked else { continue }
+                triangles.append((ia, ib, ic))
+                remaining.remove(at: k)
+                clipped = true
+                break
+            }
+            if !clipped { return nil }
+        }
+        triangles.append((remaining[0], remaining[1], remaining[2]))
+        return triangles
+    }
+
+    /// Subdivided Coons-patch triangle mesh used for curved shapes and as the polygon fallback.
+    public static func coonsTriangleMesh(
         for warp: WarpView,
         subdivisions: Int = 20
     ) -> [WarpMeshVertex] {
