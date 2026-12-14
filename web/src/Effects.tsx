@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { effects, spec, moveFX, type Spec } from "./catalog";
 import type { Props } from "./controls";
+import { SlidePad } from "./SlidePad";
 export function Effects({ app }: Props) {
   const s = app.slot,
     list = s.fxStack,
@@ -195,9 +196,13 @@ export function Effects({ app }: Props) {
       ) : (
         item && (
           <div className="params">
-            {def &&
+            {def && def.code === 11 ? (
+              <SlidePad app={app} item={item} />
+            ) : (
+              def &&
               ![2, 7, 8, 9].includes(def.code) &&
-              slider(def.key, def.min, def.max, def.initial)}
+              slider(def.key, def.min, def.max, def.initial)
+            )}
             {def &&
               [3, 7, 8, 9].includes(def.code) &&
               slider("intensity", 0, 1, def.intensity)}

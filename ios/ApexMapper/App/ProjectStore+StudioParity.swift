@@ -192,6 +192,34 @@ extension ProjectStore {
         commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: recordUndo)
     }
 
+    func setFXSlideVelocity(at fxIndex: Int, speedX: Double, speedY: Double, recordUndo: Bool = false) {
+        guard !document.play.slots.isEmpty, speedX.isFinite, speedY.isFinite else { return }
+        let idx = activeSlotIndex
+        guard document.play.slots[idx].fxStack.indices.contains(fxIndex) else { return }
+        guard document.play.slots[idx].fxStack[fxIndex].postFXKind == .slide else { return }
+
+        let clampedX = min(max(speedX, -1.0), 1.0)
+        let clampedY = min(max(speedY, -1.0), 1.0)
+        let normX = clampedX == 0 ? 0.0 : clampedX
+        let normY = clampedY == 0 ? 0.0 : clampedY
+
+        let params = document.play.slots[idx].fxStack[fxIndex].params
+        let existingX = params["speed"]
+        let existingY = params[PostFXKind.slideVerticalSpeedKey]
+        let xUnchanged = existingX.map { abs($0 - normX) <= 1e-6 } ?? false
+        let yUnchanged = abs((existingY ?? 0.0) - normY) <= 1e-6
+        if xUnchanged && yUnchanged {
+            return
+        }
+
+        if recordUndo { pushUndoSnapshot() }
+        document.play.slots[idx].fxStack[fxIndex].params["speed"] = normX
+        if normY != 0.0 || existingY != nil {
+            document.play.slots[idx].fxStack[fxIndex].params[PostFXKind.slideVerticalSpeedKey] = normY
+        }
+        commitDocumentMutation(syncShowFromActiveBank: true, scheduleImmediateRecovery: recordUndo)
+    }
+
     func setFXSecondaryParam(at fxIndex: Int, key: String, value: Double, recordUndo: Bool = false) {
         guard !document.play.slots.isEmpty, value.isFinite else { return }
         let idx = activeSlotIndex

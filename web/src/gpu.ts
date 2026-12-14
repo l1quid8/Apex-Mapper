@@ -49,10 +49,10 @@ const fx =
   fxGLSL +
   `
 uniform vec4 crop;
-uniform vec2 params;
+uniform vec3 params;
 void main(){
  if(selector==0)frag=texture(src,crop.xy+uv*crop.zw);
- else frag=effect(src,uv,selector,params.x,params.y,clockTime);
+ else frag=effect(src,uv,selector,params.x,params.y,params.z,clockTime);
 }`;
 const projection =
   header +
@@ -347,19 +347,19 @@ export class GPU {
           const gate = i === slot.fxCropSplitIndex,
             item = slot.fxStack[i];
           const stages: number[][] = [];
-          if (gate) stages.push([0, 0, 0]);
+          if (gate) stages.push([0, 0, 0, 0]);
           if (item && item.isEnabled !== false) {
             const values = fxUniforms(item);
             if (values?.[0]) stages.push(values);
           }
-          for (const [code, p1, intensity] of stages) {
+          for (const [code, p1, intensity, p2 = 0] of stages) {
             if (!code && crop.w === 1 && crop.h === 1) continue;
             gl.bindTexture(gl.TEXTURE_2D, targets[index].tex);
             index = 1 - index;
             gl.bindFramebuffer(gl.FRAMEBUFFER, targets[index].fb);
             const pass = this.fx();
             pass("selector", code);
-            pass("params", p1, intensity);
+            pass("params", p1, p2, intensity);
             pass("clockTime", time);
             pass("crop", crop.x, crop.y, crop.w, crop.h);
             this.draw(full);

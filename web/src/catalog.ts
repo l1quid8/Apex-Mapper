@@ -69,15 +69,14 @@ export function spec(item: FX) {
     .replace(/^fx/, "");
   return effects.find((e) => aliases[e.code - 1].split(" ").includes(key));
 }
-export function fxUniforms(item: FX): [number, number, number] {
+export function fxUniforms(item: FX): [number, number, number, number] {
   const e = spec(item);
-  return e
-    ? [
-        e.code,
-        item.params[e.key] ?? item.params.param1 ?? e.initial,
-        item.params.intensity ?? item.params.amount ?? e.intensity,
-      ]
-    : [0, 0, 0];
+  if (!e) return [0, 0, 0, 0];
+  const p1 = item.params[e.key] ?? item.params.param1 ?? e.initial;
+  const intensity = item.params.intensity ?? item.params.amount ?? e.intensity;
+  const rawY = e.code === 11 ? item.params.speedY : 0;
+  const p2 = Number.isFinite(rawY) ? rawY : 0;
+  return [e.code, p1, intensity, p2];
 }
 export function moveFX(s: Slot, from: number, to: number, pre: boolean) {
   const arr = s.fxStack,

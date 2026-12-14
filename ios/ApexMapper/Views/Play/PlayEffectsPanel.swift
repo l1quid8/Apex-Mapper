@@ -198,16 +198,11 @@ struct PlayEffectsPanel: View {
                 undoKey: "tile-\(stackIndex)"
             )
         case .slide:
-            nestedSliderRow(
-                label: "Speed",
-                value: Binding(
-                    get: { min(max(item.resolvedParam1, -1.0), 1.0) },
-                    set: { store.setFXParam1(at: stackIndex, value: $0) }
-                ),
-                range: -1.0...1.0,
-                step: nil,
-                display: "\(Int((item.resolvedParam1 * 100).rounded()))",
-                undoKey: "slide-\(stackIndex)"
+            SlideDirectionPadView(
+                speedX: min(max(item.resolvedParam1, -1.0), 1.0),
+                speedY: min(max(item.resolvedSlideSpeedY, -1.0), 1.0),
+                onEditingChanged: { handleUndoEditing($0, key: "slide-\(stackIndex)") },
+                onChange: { store.setFXSlideVelocity(at: stackIndex, speedX: $0, speedY: $1) }
             )
         case .kaleido:
             nestedSliderRow(
@@ -400,7 +395,7 @@ struct PlayEffectsPanel: View {
         guard let kind else { return "sparkles" }
         switch kind {
         case .tile: return "square.grid.3x3.fill"
-        case .slide: return "arrow.left.and.right"
+        case .slide: return "arrow.up.and.down.and.arrow.left.and.right"
         case .kaleido: return "hexagon.fill"
         case .rotate: return "rotate.right"
         case .zoom: return "plus.magnifyingglass"

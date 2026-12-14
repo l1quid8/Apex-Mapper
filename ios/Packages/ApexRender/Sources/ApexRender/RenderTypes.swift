@@ -135,11 +135,13 @@ public struct RenderFXStage: Equatable, Sendable {
     public let kind: PostFXKind
     public let intensity: Float
     public let param1: Float
+    public let param2: Float
 
-    public init(kind: PostFXKind, intensity: Float, param1: Float) {
+    public init(kind: PostFXKind, intensity: Float, param1: Float, param2: Float = 0) {
         self.kind = kind
         self.intensity = intensity
         self.param1 = param1
+        self.param2 = param2
     }
 }
 
@@ -482,7 +484,8 @@ public enum RenderSceneBuilder {
             return RenderFXStage(
                 kind: kind,
                 intensity: Float(item.resolvedIntensity),
-                param1: Float(item.resolvedParam1)
+                param1: Float(item.resolvedParam1),
+                param2: Float(item.resolvedSlideSpeedY)
             )
         }
     }

@@ -922,4 +922,60 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(ShowSceneColor.name(5), "Slate")
         XCTAssertEqual(ShowSceneColor.hex(forIndex: 0), "#8B5CF6", "The saved swatch hex never changes")
     }
+
+    func testSlideDirectionPadVelocityUndoClampingAndRoundTrip() async throws {
+        let store = freshStore()
+        store.addFXToActiveSlot(.rotate)
+        store.addFXToActiveSlot(.slide)
+
+        let slideIndex = 1
+        let initial = try XCTUnwrap(store.activeSlot?.fxStack[slideIndex])
+        XCTAssertNil(initial.params[PostFXKind.slideVerticalSpeedKey])
+        XCTAssertEqual(initial.resolvedSlideSpeedY, 0.0)
+
+        // Updating horizontal speed with speedY = 0 keeps legacy speedY key absent
+        store.setFXSlideVelocity(at: slideIndex, speedX: 0.4, speedY: 0.0)
+        let afterHorizontal = try XCTUnwrap(store.activeSlot?.fxStack[slideIndex])
+        XCTAssertEqual(afterHorizontal.params["speed"] ?? 0, 0.4, accuracy: 1e-6)
+        XCTAssertNil(afterHorizontal.params[PostFXKind.slideVerticalSpeedKey])
+
+        // Grouped undo edit for diagonal velocity
+        store.pushUndoSnapshot()
+        store.setFXSlideVelocity(at: slideIndex, speedX: -0.6, speedY: 0.45)
+        let afterDiag = try XCTUnwrap(store.activeSlot?.fxStack[slideIndex])
+        XCTAssertEqual(afterDiag.resolvedParam1, -0.6, accuracy: 1e-6)
+        XCTAssertEqual(afterDiag.resolvedSlideSpeedY, 0.45, accuracy: 1e-6)
+
+        store.undo()
+        let undone = try XCTUnwrap(store.activeSlot?.fxStack[slideIndex])
+        XCTAssertEqual(undone.params["speed"] ?? 0, 0.4, accuracy: 1e-6)
+        XCTAssertNil(undone.params[PostFXKind.slideVerticalSpeedKey])
+
+        store.redo()
+        let redone = try XCTUnwrap(store.activeSlot?.fxStack[slideIndex])
+        XCTAssertEqual(redone.resolvedParam1, -0.6, accuracy: 1e-6)
+        XCTAssertEqual(redone.resolvedSlideSpeedY, 0.45, accuracy: 1e-6)
+
+        // Clamping out-of-range values and ignoring non-finite / non-Slide indices
+        store.setFXSlideVelocity(at: slideIndex, speedX: 3.2, speedY: -2.5)
+        let clamped = try XCTUnwrap(store.activeSlot?.fxStack[slideIndex])
+        XCTAssertEqual(clamped.resolvedParam1, 1.0, accuracy: 1e-6)
+        XCTAssertEqual(clamped.resolvedSlideSpeedY, -1.0, accuracy: 1e-6)
+
+        store.setFXSlideVelocity(at: slideIndex, speedX: .nan, speedY: 0.2)
+        let afterNaN = try XCTUnwrap(store.activeSlot?.fxStack[slideIndex])
+        XCTAssertEqual(afterNaN.resolvedParam1, 1.0, accuracy: 1e-6)
+        XCTAssertEqual(afterNaN.resolvedSlideSpeedY, -1.0, accuracy: 1e-6)
+
+        let rotateBefore = try XCTUnwrap(store.activeSlot?.fxStack[0])
+        store.setFXSlideVelocity(at: 0, speedX: 0.5, speedY: 0.5)
+        XCTAssertEqual(store.activeSlot?.fxStack[0], rotateBefore)
+
+        // Encode / decode round trip preserves speedY intact
+        let encoded = try JSONEncoder().encode(store.document)
+        let decoded = try JSONDecoder().decode(MappingDocument.self, from: encoded)
+        let decodedSlide = try XCTUnwrap(decoded.play.slots[store.activeSlotIndex].fxStack[slideIndex])
+        XCTAssertEqual(decodedSlide.resolvedParam1, 1.0, accuracy: 1e-6)
+        XCTAssertEqual(decodedSlide.resolvedSlideSpeedY, -1.0, accuracy: 1e-6)
+    }
 }
