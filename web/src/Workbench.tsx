@@ -14,7 +14,7 @@ import {
   Power,
 } from "lucide-react";
 import { Import, download } from "./Settings";
-import { parse, syncBank } from "./document";
+import { parse } from "./document";
 import type { Props } from "./controls";
 export const bindings: Record<string, string[]> = {
   Stage: ["Forge", "Layers", "Precision", "Wall"],
@@ -156,7 +156,9 @@ export function Workbench({
           {app.mode === "Stage"
             ? "Double-tap an edge to add a point. Hold to bend. Pinch inside to transform or outside to zoom."
             : app.mode === "Deck"
-              ? "Drag a slot onto a surface to patch it. Hold a Vault tile to audition."
+              ? app.portrait
+                ? "Tap the capsule to see slots and actions. Swipe to switch slots. Drag up to patch a surface or drop on the frame for background fill."
+                : "Drag a slot onto a surface to patch it. Hold a Vault tile to audition."
               : "Pull the grip to resize. Double-tap a clip to edit its curves."}
         </p>
         <p>
@@ -188,13 +190,7 @@ export function Workbench({
             disabled={editor === null}
             onClick={() => {
               try {
-                const next = parse(editor!);
-                if (
-                  JSON.stringify(next.play.slots) !==
-                    JSON.stringify(app.doc.play.slots) ||
-                  next.play.activeSlotIndex !== app.doc.play.activeSlotIndex
-                )
-                  syncBank(next);
+                const next = parse(editor!, app.doc);
                 app.replace(next, "Applied JSON");
                 write(null);
                 setError("");

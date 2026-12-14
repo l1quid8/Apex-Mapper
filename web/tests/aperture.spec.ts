@@ -22,6 +22,8 @@ test.beforeEach(async ({ page }) => {
     throw e;
   });
   await page.goto("/");
+  await page.getByTitle("Fluid").click();
+  await page.getByTitle("Workbench", { exact: true }).click();
   await expect(page.locator(".slot")).toBeVisible();
 });
 test.afterEach(async ({ page }) => {
@@ -193,6 +195,8 @@ test("timeline, split, unique scene, exact return and recovery", async ({
   await p.getByTitle("Play", { exact: true }).click();
   await expect(p.getByLabel("Scrub show")).toHaveValue("1800");
   await p.reload();
+  await p.getByTitle("Fluid").click();
+  await p.getByTitle("Workbench", { exact: true }).click();
   expect((await doc(p)).play.show.clips).toHaveLength(2);
 });
 test("stencil, explicit none, live JSON validation, external grid and device frames", async ({
@@ -307,18 +311,44 @@ test("drag-to-patch, XY changes, raw wipe, FX crossing and recovery reset", asyn
   expect((await doc(p)).play.slots[0].fxStack.length).toBe(1);
   await button(p, "Clear recovery").click();
   await p.reload();
+  await p.getByTitle("Fluid").click();
+  await p.getByTitle("Workbench", { exact: true }).click();
   expect((await doc(p)).play.slots[0].fxStack.length).toBe(0);
 });
 
 test("imported photo survives as metadata, reports missing media after reload and opens replacement", async ({
   page: p,
 }) => {
-  const png = await p.locator(".stage").screenshot();
+  const png = Buffer.from(
+    await p.evaluate(() => {
+      const c = document.createElement("canvas");
+      const ctx = c.getContext("2d")!;
+      ctx.fillStyle = "#ff2020";
+      ctx.fillRect(0, 0, c.width, c.height);
+      return c.toDataURL().split(",")[1];
+    }),
+    "base64",
+  );
   await button(p.locator(".deckTools"), "Vault").click();
   await p
     .locator(".vault input[type=file]")
     .setInputFiles({ name: "wall.png", mimeType: "image/png", buffer: png });
   await expect(p.locator(".vault")).toHaveCount(0);
+  for (const target of [".stage", "#projector"])
+    await expect
+      .poll(() =>
+        p.locator(target).evaluate((el: HTMLCanvasElement) => {
+          const c = el.getContext("2d")!;
+          const [r, g] = c.getImageData(
+            el.width / 2,
+            el.height * 0.41,
+            1,
+            1,
+          ).data;
+          return r - g;
+        }),
+      )
+      .toBeGreaterThan(100);
   const s = (await doc(p)).play.slots[0];
   expect(s.input).toMatchObject({
     kind: "image",
@@ -329,6 +359,8 @@ test("imported photo survives as metadata, reports missing media after reload an
     .poll(() => p.evaluate(() => localStorage.getItem("aperture.mapping.v1")))
     .toContain("wall.png");
   await p.reload();
+  await p.getByTitle("Fluid").click();
+  await p.getByTitle("Workbench", { exact: true }).click();
   await expect(p.locator(".missing")).toContainText("wall.png");
   await button(p, "Replace").click();
   await p.getByPlaceholder("Search visuals").fill("warp stars");
@@ -353,4 +385,109 @@ test("slot spine stays vertical and one scrub creates one undo entry", async ({
   expect((await doc(p)).play.activeSlotIndex).toBe(0);
   await p.keyboard.press("Control+z");
   expect((await doc(p)).play.activeSlotIndex).toBe(2);
+});
+
+test("portrait capsule switches slots, patches upward, mirrors the orb and leaves the projection clear", async ({
+  page: p,
+}) => {
+  await p.getByTitle("Phone", { exact: true }).click();
+  const capsule = p.locator(".capsule"),
+    slot = capsule.locator(".slot");
+  await expect(slot).toBeVisible();
+  await expect(p.locator(".slots")).toHaveCount(0);
+  const r = (await p.locator(".frame").boundingBox())!;
+  const bottom = r.y + r.height / 2 + (r.width * 9) / 32;
+  for (const el of [capsule, p.locator(".deckTools")])
+    expect((await el.boundingBox())!.y).toBeGreaterThan(bottom);
+  await slot.click();
+  await button(p, "Duplicate").click();
+  await expect(p.locator(".slotFan button")).toHaveCount(2);
+  await p.locator(".slotFan button").first().click();
+  await expect(p.locator(".slotFan")).toHaveCount(0);
+  expect((await doc(p)).play.activeSlotIndex).toBe(0);
+  await drag(p, slot, -54, 0);
+  expect((await doc(p)).play.activeSlotIndex).toBe(1);
+  await drag(p, slot, 54, 0);
+  expect((await doc(p)).play.activeSlotIndex).toBe(0);
+  const a = (await slot.boundingBox())!;
+  const dx = r.x + r.width / 2 - a.x - a.width / 2,
+    dy = r.y + r.height / 2 - a.y - a.height / 2;
+  await drag(p, slot, dx, dy - r.width * 0.06);
+  const first = (await doc(p)).play.slots[0];
+  expect(first.selectedWarpIDs).toHaveLength(2);
+  expect(first.fillViewEnabled).toBe(false);
+  await drag(p, slot, dx, dy + (r.width * 9) / 32);
+  expect((await doc(p)).play.slots[0].fillViewEnabled).toBe(true);
+  await drag(p, p.locator(".orb"), -230, 0);
+  expect((await capsule.boundingBox())!.x).toBeGreaterThan(r.x + 90);
+  await p.getByTitle("Landscape", { exact: true }).click();
+  await expect(p.locator(".slots")).toBeVisible();
+  await expect(capsule).toHaveCount(0);
+});
+test("two-finger timeline zoom never reorders or trims after either contact lifts", async ({
+  page: p,
+}) => {
+  await mode(p, "Show");
+  await p.locator(".addScene").click();
+  await button(p, "Duplicate").click();
+  const original = (await doc(p)).play.show.clips;
+  const session = await p.context().newCDPSession(p);
+  for (const selector of [".clip button:first-child", ".trim"]) {
+    const a = (await p.locator(selector).first().boundingBox())!;
+    const one = { x: a.x + a.width / 2, y: a.y + 22, id: 0 },
+      two = { ...one, x: one.x + 145, id: 1 };
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchStart",
+      touchPoints: [one, two],
+    });
+    await p.waitForTimeout(390);
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchMove",
+      touchPoints: [
+        { ...one, x: one.x + 95 },
+        { ...two, x: two.x + 125 },
+      ],
+    });
+    await session.send("Input.dispatchTouchEvent", {
+      type: "touchEnd",
+      touchPoints: [],
+    });
+    expect((await doc(p)).play.show.clips).toEqual(original);
+  }
+});
+
+test("opacity ring clamps at the top and crop gestures do not trigger global undo", async ({
+  page: p,
+}) => {
+  await button(p.locator(".deckTools"), "Tune").click();
+  const pad = (await p.locator(".pad").boundingBox())!;
+  const x = pad.x + pad.width / 2,
+    y = pad.y + pad.height * 0.04;
+  await p.mouse.move(x - 9, y);
+  await p.mouse.down();
+  await p.mouse.move(x + 9, y, { steps: 4 });
+  await p.mouse.up();
+  expect((await doc(p)).play.slots[0].opacity).toBe(1);
+  await button(p.locator(".tuner"), "Close tuner").click();
+  await button(p.locator(".deckTools"), "Crop").click();
+  await button(p, "Center").click();
+  const session = await p.context().newCDPSession(p);
+  const points = (x: number) => [
+    { x, y: 490, id: 0 },
+    { x: x + 200, y: 490, id: 1 },
+  ];
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: points(380),
+  });
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchMove",
+    touchPoints: points(300),
+  });
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchEnd",
+    touchPoints: [],
+  });
+  await expect(p.locator(".cropMenu")).toBeVisible();
+  expect((await doc(p)).play.slots[0].cropRect.w).toBeCloseTo(0.5);
 });

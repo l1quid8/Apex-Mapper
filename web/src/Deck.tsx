@@ -34,7 +34,8 @@ import { Effects } from "./Effects";
 import { Crop } from "./Crop";
 import "./deck.css";
 export function Deck({ app }: Props) {
-  const p = app.doc.play,
+  const mobile = app.portrait,
+    p = app.doc.play,
     slots = p.slots,
     i = p.activeSlotIndex,
     s = app.slot,
@@ -58,6 +59,7 @@ export function Deck({ app }: Props) {
     }),
     timeout = useRef(0);
   function wake() {
+    if (mobile) return;
     expand(true);
     clearTimeout(timeout.current);
     timeout.current = window.setTimeout(() => expand(false), 5500);
@@ -68,9 +70,11 @@ export function Deck({ app }: Props) {
       clearTimeout(timeout.current);
       clearTimeout(press.current.timer);
     };
-  }, [panel]);
+  }, [panel, mobile]);
   useEffect(() => {
-    const active = app.frame.querySelector<HTMLElement>(".slotScroll .active");
+    const active = app.frame.querySelector<HTMLElement>(
+      ".slotScroll .active, .slotFan .on",
+    );
     active?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }, [i, panel, expanded, app]);
   const select = (index: number) => {
@@ -125,8 +129,23 @@ export function Deck({ app }: Props) {
       else select(index);
       return;
     }
+    // Horizontal motion switches slots. Upward motion stays a patch,
+    // even if the finger crosses another slot or the projected border.
+    if (Math.abs(d.x) > 35 && Math.abs(d.y) < 30 && a.wasActive) {
+      if (mobile) {
+        if (slots.length > 1)
+          select((index + (d.x < 0 ? 1 : -1) + slots.length) % slots.length);
+        else app.toast("Use + to add another slot");
+        return;
+      }
+      if (performance.now() - a.t < 350 && Math.abs(d.x) < 115) {
+        change(d.x < 0 ? 1 : -1);
+        return;
+      }
+    }
+    if (mobile && d.y > -30) return;
     const w = app.hit(b.x, b.y);
-    if (Math.abs(d.x) < 28 && Math.abs(d.y) > 24) {
+    if (!mobile && Math.abs(d.x) < 28 && Math.abs(d.y) > 24) {
       select(clamp(index + Math.round(d.y / 60), 0, slots.length - 1));
       return;
     }
@@ -135,6 +154,10 @@ export function Deck({ app }: Props) {
       return;
     }
     if (
+      b.x >= r.x - 24 &&
+      b.x <= r.x + r.w + 24 &&
+      b.y >= r.y - 24 &&
+      b.y <= r.y + r.h + 24 &&
       Math.min(
         Math.abs(b.x - r.x),
         Math.abs(b.x - r.x - r.w),
@@ -148,8 +171,6 @@ export function Deck({ app }: Props) {
       );
       return;
     }
-    if (performance.now() - a.t < 350 && Math.abs(d.x) > 35 && index === i)
-      change(d.x < 0 ? 1 : -1);
   }
   function slotButton(v: Slot, index: number) {
     return (
@@ -157,7 +178,13 @@ export function Deck({ app }: Props) {
         className={index === i ? "slot active" : "slot"}
         key={v.slotID}
         title={v.name}
+        aria-label={
+          mobile
+            ? "Slot " + (index + 1) + " of " + slots.length + ", " + v.name
+            : v.name
+        }
         onPointerDown={(e) => {
+          if (!e.isPrimary) return;
           wake();
           app.begin();
           press.current.wasActive = i === index;
@@ -180,7 +207,12 @@ export function Deck({ app }: Props) {
             press.current.moved = true;
             clearTimeout(press.current.timer);
             const delta = sub(q, press.current.origin);
-            if (Math.abs(delta.x) < 28 && Math.abs(delta.y) > 24) {
+            if (mobile && delta.y > -30) hover(null);
+            else if (
+              !mobile &&
+              Math.abs(delta.x) < 28 &&
+              Math.abs(delta.y) > 24
+            ) {
               select(
                 clamp(index + Math.round(delta.y / 60), 0, slots.length - 1),
               );
@@ -192,14 +224,26 @@ export function Deck({ app }: Props) {
           clearTimeout(press.current.timer);
           hover(null);
         }}
-        onPointerUp={(e) => end(e, v, index)}
+        onPointerUp={(e) => {
+          if (e.isPrimary) end(e, v, index);
+        }}
         onClick={(e) => {
           if (!e.detail) i === index ? app.open("Slot") : select(index);
         }}
       >
         <canvas data-slot={v.slotID} />
         {!v.isVisible && <EyeOff />}
-        <small>{String(index + 1).padStart(2, "0")}</small>
+        {mobile ? (
+          <span className="slotLabel">
+            <small>
+              Slot {String(index + 1).padStart(2, "0")} /{" "}
+              {String(slots.length).padStart(2, "0")}
+            </small>
+            <strong>{v.name}</strong>
+          </span>
+        ) : (
+          <small>{String(index + 1).padStart(2, "0")}</small>
+        )}
       </button>
     );
   }
@@ -248,7 +292,11 @@ export function Deck({ app }: Props) {
       )}
       {(!panel || patch) && (
         <div
-          className={"slots " + (expanded || over || patch ? "expanded" : "")}
+          className={
+            mobile
+              ? "capsule glass" + (app.left ? " opposite" : "")
+              : "slots " + (expanded || over || patch ? "expanded" : "")
+          }
           onPointerEnter={wake}
           onPointerDown={wake}
         >
@@ -259,7 +307,11 @@ export function Deck({ app }: Props) {
           >
             <Plus />
           </button>
-          <div className="slotScroll">{slots.map(slotButton)}</div>
+          {mobile ? (
+            slotButton(s, i)
+          ) : (
+            <div className="slotScroll">{slots.map(slotButton)}</div>
+          )}
           <button
             className={"glass " + (patch ? "on" : "")}
             title="Patch"
@@ -285,7 +337,15 @@ export function Deck({ app }: Props) {
               const q = project(center(w), r),
                 a =
                   over ??
-                  pt(app.frame.clientWidth - 40, app.frame.clientHeight / 2);
+                  (mobile
+                    ? pt(
+                        app.frame.clientWidth / 2 + (app.left ? 48 : -48),
+                        app.frame.clientHeight - 65,
+                      )
+                    : pt(
+                        app.frame.clientWidth - 40,
+                        app.frame.clientHeight / 2,
+                      ));
               return (
                 <g key={w.warpID}>
                   <polygon
@@ -431,66 +491,94 @@ export function Deck({ app }: Props) {
         </div>
       )}
       {panel === "Slot" && (
-        <Pod app={app} title={s.name}>
-          <div className="row">
-            <button title="Previous shader" onClick={() => change(-1)}>
-              <ChevronLeft />
-            </button>
-            <button onClick={replace}>Replace visual</button>
-            <button title="Next shader" onClick={() => change(1)}>
-              <ChevronRight />
-            </button>
-          </div>
-          <div className="slotOptions">
+        <>
+          {mobile && (
             <button
-              onClick={() =>
-                app.edit("Duplicate slot", () => {
-                  const copy = structuredClone(s);
-                  copy.slotID = crypto.randomUUID();
-                  slots.splice(i + 1, 0, copy);
-                  p.activeSlotIndex++;
-                })
-              }
-            >
-              Duplicate
-            </button>
-            <button
-              onClick={() =>
-                app.edit("Visibility", () => (s.isVisible = !s.isVisible))
-              }
-            >
-              {s.isVisible ? "Hide" : "Show"}
-            </button>
-            <button disabled={!i} onClick={() => reorder(i - 1)}>
-              Backward
-            </button>
-            <button
-              disabled={i === slots.length - 1}
-              onClick={() => reorder(i + 1)}
-            >
-              Forward
-            </button>
-            <button onClick={reset}>Reset visual</button>
-            <button
-              className="danger"
-              disabled={slots.length === 1}
-              onClick={() =>
-                app.edit("Delete slot", () => {
-                  slots.splice(i, 1);
-                  p.activeSlotIndex = Math.min(i, slots.length - 1);
-                  for (const c of p.show.clips)
-                    if (c.sceneID === p.show.activeSceneID)
-                      c.apexParamLanes = c.apexParamLanes.filter(
-                        (l) => l.slotID !== s.slotID,
-                      );
-                  app.open("");
-                })
-              }
-            >
-              Delete
-            </button>
-          </div>
-        </Pod>
+              className="closeFan"
+              aria-label="Dismiss slots"
+              onClick={() => app.open("")}
+            />
+          )}
+          <Pod app={app} title={s.name} className="slotPanel">
+            {mobile && (
+              <div className="slotFan">
+                {slots.map((item, index) => (
+                  <button
+                    key={item.slotID}
+                    className={i === index ? "on" : ""}
+                    aria-pressed={i === index}
+                    aria-label={"Select slot " + (index + 1) + ", " + item.name}
+                    onClick={() => {
+                      select(index);
+                      app.open("");
+                    }}
+                  >
+                    <canvas data-slot={item.slotID} />
+                    <small>{String(index + 1).padStart(2, "0")}</small>
+                  </button>
+                ))}
+              </div>
+            )}
+            <div className="row">
+              <button title="Previous shader" onClick={() => change(-1)}>
+                <ChevronLeft />
+              </button>
+              <button onClick={replace}>Replace visual</button>
+              <button title="Next shader" onClick={() => change(1)}>
+                <ChevronRight />
+              </button>
+            </div>
+            <div className="slotOptions">
+              <button
+                onClick={() =>
+                  app.edit("Duplicate slot", () => {
+                    const copy = structuredClone(s);
+                    copy.slotID = crypto.randomUUID();
+                    slots.splice(i + 1, 0, copy);
+                    p.activeSlotIndex++;
+                  })
+                }
+              >
+                Duplicate
+              </button>
+              <button
+                onClick={() =>
+                  app.edit("Visibility", () => (s.isVisible = !s.isVisible))
+                }
+              >
+                {s.isVisible ? "Hide" : "Show"}
+              </button>
+              <button disabled={!i} onClick={() => reorder(i - 1)}>
+                Backward
+              </button>
+              <button
+                disabled={i === slots.length - 1}
+                onClick={() => reorder(i + 1)}
+              >
+                Forward
+              </button>
+              <button onClick={reset}>Reset visual</button>
+              <button
+                className="danger"
+                disabled={slots.length === 1}
+                onClick={() =>
+                  app.edit("Delete slot", () => {
+                    slots.splice(i, 1);
+                    p.activeSlotIndex = Math.min(i, slots.length - 1);
+                    for (const c of p.show.clips)
+                      if (c.sceneID === p.show.activeSceneID)
+                        c.apexParamLanes = c.apexParamLanes.filter(
+                          (l) => l.slotID !== s.slotID,
+                        );
+                    app.open("");
+                  })
+                }
+              >
+                Delete
+              </button>
+            </div>
+          </Pod>
+        </>
       )}
       {panel === "Tune" && <Tune app={app} />}
       {panel === "Crop" && <Crop app={app} />}

@@ -45,6 +45,7 @@ export class Studio {
   isPlaying = false;
   isLooping = false;
   isTimelinePreviewActive = false;
+  targetLane = "";
   editingReturnTicks: number | null = null;
   undoStack: Snapshot[] = [];
   redoStack: Snapshot[] = [];
@@ -88,6 +89,13 @@ export class Studio {
       this.mode = "Stage";
     }
     this.doc.lastMode = this.mode === "Stage" ? "mapping" : "play";
+  }
+  get portrait() {
+    return (
+      this.frame &&
+      this.frame.clientWidth < 650 &&
+      this.frame.clientHeight > this.frame.clientWidth
+    );
   }
   get aspect() {
     const a = this.doc.mapping.projection.aspect;
@@ -174,6 +182,7 @@ export class Studio {
     this.isPlaying = false;
     this.interrupted = false;
     this.isTimelinePreviewActive = mode === "Show";
+    if (mode !== "Deck") this.editingReturnTicks = null;
     this.mode = mode;
     this.monitor = "Projector";
     this.doc.lastMode = mode === "Stage" ? "mapping" : "play";
@@ -286,13 +295,9 @@ export class Studio {
   undo = () => this.restore(true);
   redo = () => this.restore(false);
   replace = (doc: Project, label: string) => {
-    this.edit(
-      label,
-      () => {
-        this.doc = doc;
-      },
-      true,
-    );
+    this.edit(label, () => {
+      this.doc = doc;
+    });
     this.editingReturnTicks = null;
     this.playheadTicks = 0;
     this.zoom = 1;
@@ -354,6 +359,9 @@ export class Studio {
       .slice(0, show.clips.indexOf(clip!))
       .reduce((s, c) => s + c.durationTicks, 0);
     this.switchMode("Show");
+    this.targetLane = clip!.apexParamLanes.find(
+      (l) => l.slotID === slot.slotID && l.param === param,
+    )!.id;
     this.open("Curves");
   };
   current() {

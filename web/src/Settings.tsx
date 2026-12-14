@@ -201,6 +201,7 @@ export function Settings({ app }: Props) {
             accept="image/*"
             onChange={(e) => {
               const f = e.target.files?.[0];
+              e.target.value = "";
               if (!f) return;
               const img = new Image(),
                 url = URL.createObjectURL(f);

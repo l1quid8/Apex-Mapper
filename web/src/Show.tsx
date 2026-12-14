@@ -67,6 +67,10 @@ export function Show({ app }: Props) {
     grip = useRef(0),
     drag = useRef({ x: 0, t: 0, time: 0 }),
     touch = useRef(new Map<number, [number, number]>()),
+    pinched = useRef(false),
+    ignoreClick = useRef(false),
+    scrolling = useRef(false),
+    initialScroll = useRef(0),
     pinch = useRef({ zoom, x: 0, y: 0 }),
     pointer = useRef("");
   const edit = (label: string, fn: () => void) =>
@@ -140,7 +144,10 @@ export function Show({ app }: Props) {
     if (app.panel === "Curves") {
       if (hit) {
         expand(hit.clip);
-        const last = hit.clip.apexParamLanes.at(-1);
+        const last = hit.clip.apexParamLanes.find(
+          (l) => l.id === app.targetLane,
+        );
+        app.targetLane = "";
         if (last) {
           slotSelect(last.slotID);
           laneSelect(last.id);
@@ -217,12 +224,11 @@ export function Show({ app }: Props) {
     const i = keys.findIndex((k) => k.id === pointer.current);
     if (i < 0) return;
     edit("Keyframe", () => {
-      if (i > 0 && i < keys.length - 1)
-        keys[i].time = clamp(
-          x,
-          Math.max(0.02, keys[i - 1].time + 0.001),
-          Math.min(0.98, keys[i + 1].time - 0.001),
-        );
+      if (i > 0 && i < keys.length - 1) {
+        const lo = Math.max(0.02, keys[i - 1].time + 0.001),
+          hi = Math.min(0.98, keys[i + 1].time - 0.001);
+        if (lo <= hi) keys[i].time = clamp(x, lo, hi);
+      }
       keys[i].value = y;
     });
     seek(start + keys[i].time * clip.durationTicks);
@@ -392,8 +398,17 @@ export function Show({ app }: Props) {
                     }}
                     onPointerDownCapture={(e) => {
                       const m = touch.current;
+                      if (!m.size) {
+                        pinched.current = false;
+                        ignoreClick.current = false;
+                        scrolling.current = false;
+                        initialScroll.current = e.currentTarget.scrollLeft;
+                      }
                       m.set(e.pointerId, [e.clientX, e.clientY]);
                       if (m.size === 2) {
+                        pinched.current = true;
+                        ignoreClick.current = true;
+                        e.stopPropagation();
                         const [a, b] = [...m.values()];
                         const id = (e.target as Element).closest<HTMLElement>(
                           "[data-clip]",
@@ -408,8 +423,9 @@ export function Show({ app }: Props) {
                     }}
                     onPointerMoveCapture={(e) => {
                       const m = touch.current;
-                      if (m.size !== 2) return;
+                      if (!pinched.current) return;
                       e.stopPropagation();
+                      if (m.size !== 2) return;
                       m.set(e.pointerId, [e.clientX, e.clientY]);
                       const [a, b] = [...m.values()],
                         q = pinch.current;
@@ -423,6 +439,9 @@ export function Show({ app }: Props) {
                             480,
                           ),
                         );
+                    }}
+                    onClickCapture={(e) => {
+                      if (e.detail && ignoreClick.current) e.stopPropagation();
                     }}
                     onPointerCancelCapture={(e) =>
                       touch.current.delete(e.pointerId)
@@ -486,7 +505,30 @@ export function Show({ app }: Props) {
                                     time: performance.now(),
                                   };
                                 }}
+                                onPointerMove={(e) => {
+                                  if (
+                                    !e.currentTarget.hasPointerCapture(
+                                      e.pointerId,
+                                    )
+                                  )
+                                    return;
+                                  const dx = e.clientX - drag.current.x;
+                                  if (
+                                    Math.abs(dx) > 7 &&
+                                    performance.now() - drag.current.time < 350
+                                  )
+                                    scrolling.current = true;
+                                  if (scrolling.current && scroller.current) {
+                                    ignoreClick.current = true;
+                                    scroller.current.scrollLeft =
+                                      initialScroll.current -
+                                      (dx * app.frame.clientWidth) /
+                                        app.frame.getBoundingClientRect().width;
+                                  }
+                                }}
                                 onPointerUp={(e) => {
+                                  if (pinched.current || scrolling.current)
+                                    return;
                                   if (
                                     performance.now() - drag.current.time >
                                     350
@@ -495,7 +537,10 @@ export function Show({ app }: Props) {
                                       .elementFromPoint(e.clientX, e.clientY)
                                       ?.closest<HTMLElement>("[data-clip]")
                                       ?.dataset.clip;
-                                    if (to != null) reorder(clips, i, +to);
+                                    if (to != null && +to !== i) {
+                                      ignoreClick.current = true;
+                                      reorder(clips, i, +to);
+                                    }
                                   }
                                 }}
                                 onClick={() => {
@@ -937,6 +982,7 @@ export function Show({ app }: Props) {
               accept=".mp3,.wav,.aiff,.m4a,audio/*"
               onChange={(e) => {
                 const f = e.target.files?.[0];
+                e.target.value = "";
                 if (f) importAudio(f);
               }}
             />

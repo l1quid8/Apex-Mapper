@@ -74,6 +74,7 @@
   box-shadow: inset 0 0 0 1px var(--volt);
 }
 .clip button:first-child {
+  touch-action: none;
   width: 100%;
   overflow: hidden;
   justify-content: start;

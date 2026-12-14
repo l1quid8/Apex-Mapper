@@ -192,3 +192,61 @@ test("undo groups cap at 30 and branch edits clear redo", () => {
   app.edit("Rename", () => (app.doc.name = "New"));
   assert.equal(app.canRedo, false);
 });
+
+test("invalid FX, fit, color and geometry fail before rendering", () => {
+  for (const corrupt of [
+    (s: any) => (s.fxStack = [{ kind: "fx_zoom", params: { zoom: "bad" } }]),
+    (s: any) => (s.fxStack = [{ type: "invert", enabled: "false" }]),
+    (s: any) => (s.apexAdjust.fitMode = "Stretch"),
+    (s: any) => (s.input.name = "solid:#ZZZZZZ"),
+  ]) {
+    const d = preset();
+    corrupt(d.play.slots[0]);
+    assert.throws(() => parse(JSON.stringify(d)), /Invalid/);
+  }
+  const d = preset();
+  Object.assign(d.mapping.warpViews[0].points, { 0: null });
+  assert.throws(() => parse(JSON.stringify(d)), /Invalid shape/);
+});
+
+test("file loads follow the active scene, inspector edits can flow either way", () => {
+  const d = preset();
+  const raw = structuredClone(d);
+  const active = raw.play.show.scenes[0].slots[0];
+  active.input.name = "fireworks";
+  Object.assign(active, {
+    fxStack: [{ type: "kaleidoscope", enabled: false }],
+    custom: "scene",
+  });
+  Object.assign(raw.play.slots[0], { custom: "live" });
+  for (const base of [undefined, d]) {
+    const result = parse(JSON.stringify(raw), base);
+    assert.equal(result.play.slots[0].input.name, "fireworks");
+    assert.deepEqual(result.play.slots[0].fxStack, [
+      { kind: "kaleidoscope", isEnabled: false, params: {} },
+    ]);
+    assert.equal(Reflect.get(result.play.slots[0], "custom"), "live");
+    assert.equal(
+      Reflect.get(result.play.show.scenes[0].slots[0], "custom"),
+      "scene",
+    );
+    const edited = structuredClone(result);
+    edited.play.slots[0].input.name = "warpStars";
+    assert.equal(
+      parse(JSON.stringify(edited), result).play.show.scenes[0].slots[0].input
+        .name,
+      "warpStars",
+    );
+  }
+});
+test("project loads stay outside timeline undo and explicit mode changes clear return ticks", () => {
+  const app = new Studio();
+  app.schedule = () => {};
+  app.toast = () => {};
+  app.replace(preset(1), "Load project");
+  assert.equal(app.undoStack.at(-1)?.isTimelineEdit, false);
+  app.editingReturnTicks = 900;
+  app.switchMode("Show");
+  assert.equal(app.editingReturnTicks, null);
+  assert.equal(app.canUndo, false);
+});

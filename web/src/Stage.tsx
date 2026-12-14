@@ -193,14 +193,19 @@ export function Stage({ app }: Props) {
     e.currentTarget.setPointerCapture(e.pointerId);
     map.set(e.pointerId, p);
     if (map.size === 2) {
-      if (drag.current) clearTimeout(drag.current.timeout);
+      if (drag.current) {
+        clearTimeout(drag.current.timeout);
+        drag.current.old = structuredClone(app.selected);
+      }
       const [a, b] = [...map.values()];
       pair.current = {
         a,
         b,
         z: app.zoom,
         offset: app.offset,
-        on: inside(uv(a), outline(w)) && inside(uv(b), outline(w)),
+        on:
+          inside(uv(a), outline(app.selected)) &&
+          inside(uv(b), outline(app.selected)),
       };
       return;
     }
@@ -308,7 +313,7 @@ export function Stage({ app }: Props) {
               0,
             );
             d.kind = "dismiss";
-            last.current.t = 0;
+            last.current.t = -Infinity;
             return;
           }
         }
@@ -956,10 +961,13 @@ export function Stage({ app }: Props) {
                     const dest = document
                       .elementFromPoint(e.clientX, e.clientY)
                       ?.closest<HTMLElement>("[data-layer]")?.dataset.layer;
-                    if (dest != null && +dest !== layer.current)
+                    if (dest != null && +dest !== layer.current) {
                       reOrder(layer.current, +dest);
+                      layer.current = -1;
+                    }
                   }}
-                  onClick={() => {
+                  onClick={(e) => {
+                    if (e.detail && layer.current === -1) return;
                     select(v);
                     if (!app.pinned) app.open("");
                   }}

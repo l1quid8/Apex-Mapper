@@ -167,8 +167,10 @@ function Frame() {
     stage = useRef<HTMLCanvasElement>(null),
     screen = useRef<HTMLCanvasElement>(null),
     area = useRef<HTMLDivElement>(null);
-  const [device, choose] = useState(3),
-    [bench, work] = useState(innerWidth > 850),
+  const [device, choose] = useState(
+      innerWidth > 850 && innerHeight > 650 ? 0 : 3,
+    ),
+    [bench, work] = useState(false),
     [size, resize] = useState([innerWidth, innerHeight]),
     [failure, fail] = useState("");
   const [, refresh] = useReducer((n: number) => n + 1, 0);
@@ -180,6 +182,7 @@ function Frame() {
   const contacts = useRef(new Map<number, { start: Point; end: Point }>()),
     lastTap = useRef(-Infinity),
     chordStart = useRef(0),
+    reserved = useRef(false),
     two = useRef(false);
   function up(e: PointerEvent) {
     const m = contacts.current,
@@ -191,11 +194,12 @@ function Frame() {
         u = sub(first.end, first.start),
         v = sub(second.end, second.start);
       if (
+        !reserved.current &&
         Math.abs(u.x) > 64 &&
         Math.abs(u.x - v.x) < 30 &&
         Math.abs(u.y) < 32 &&
         Math.abs(v.y) < 32 &&
-        app.zoom === 1
+        (app.mode !== "Stage" || app.zoom === 1)
       ) {
         u.x < 0 ? app.undo() : app.redo();
       } else if (dist(u, pt(0, 0)) < 14 && dist(v, pt(0, 0)) < 14) {
@@ -245,7 +249,7 @@ function Frame() {
     app.displayRect = null;
     // Keep the mapped image visible when an editing surface covers its center.
     const panel = app.frame.querySelector<HTMLElement>(
-      ".sequence,.tuner,.effects,.precision",
+      ".sequence,.tuner,.effects,.precision,.portrait .slotPanel",
     );
     if (
       !panel ||
@@ -453,12 +457,17 @@ function Frame() {
             onClick={() => work(!bench)}
           >
             <PanelRightOpen />
+            <span>Workbench</span>
           </button>
         </nav>
         <div ref={area} className="area">
           <div
             ref={frame}
-            className={"frame " + (device !== 3 ? "device" : "")}
+            className={
+              "frame " +
+              (device !== 3 ? "device" : "") +
+              (app.portrait ? " portrait" : "")
+            }
             style={
               width ? { width, height, transform: "scale(" + factor + ")" } : {}
             }
@@ -468,6 +477,21 @@ function Frame() {
                 if (v.dataset.blocked) delete v.dataset.blocked;
               if (e.pointerType !== "touch") return;
               const a = position(e, app.frame);
+              if (!contacts.current.size) reserved.current = false;
+              // Keep global history gestures off controls and the mapped editing area.
+              const r = app.rect;
+              if (
+                app.panel ||
+                (e.target as Element).closest(
+                  "button,input,.sequence,.pod,.layers",
+                ) ||
+                (app.mode === "Stage" &&
+                  a.x >= r.x &&
+                  a.x <= r.x + r.w &&
+                  a.y >= r.y &&
+                  a.y <= r.y + r.h)
+              )
+                reserved.current = true;
               contacts.current.set(e.pointerId, { start: a, end: a });
               if (contacts.current.size === 2) {
                 two.current = true;
@@ -546,7 +570,13 @@ function Frame() {
                       )}
                     </div>
                     {app.mode !== "Show" && !app.panel && (
-                      <div className={"corner " + (app.left ? "opposite" : "")}>
+                      <div
+                        className={
+                          "corner " +
+                          (app.left ? "opposite " : "") +
+                          (app.mode === "Deck" ? "deckCorner" : "")
+                        }
+                      >
                         <button
                           className="glass"
                           title="Hide HUD"
@@ -571,7 +601,9 @@ function Frame() {
                         </div>
                       </div>
                     )}
-                    <Orb app={app} />
+                    {!(app.portrait && app.panel === "Slot") && (
+                      <Orb app={app} />
+                    )}
                     <Settings app={app} />
                     {missing && missing !== app.dismissed && (
                       <div className="glass missing row">

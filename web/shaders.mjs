@@ -1,9 +1,19 @@
 // Build directly from the iOS source functions. Keep the entry points, uniforms,
 // sampler bindings and the Metal -> ES 3.0 translation local to this prototype.
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+const local = (path) => new URL(path, import.meta.url);
+// Avoid restarting live Vite sessions when tests regenerate identical modules.
+function generate(path, text) {
+  if (!existsSync(path) || readFileSync(path, "utf8") !== text)
+    writeFileSync(path, text);
+}
 const read = (name) =>
   readFileSync(
-    "../ios/Packages/ApexRender/Sources/ApexRender/Shaders/" + name + ".metal",
+    local(
+      "../ios/Packages/ApexRender/Sources/ApexRender/Shaders/" +
+        name +
+        ".metal",
+    ),
     "utf8",
   );
 const base = read("ApexShaders"),
@@ -71,8 +81,8 @@ const effects = translate(
       .replace("sourceTex.get_width()", "textureSize(sourceTex,0).x")
       .replace("sourceTex.get_height()", "textureSize(sourceTex,0).y"),
 );
-writeFileSync(
-  "src/visuals.ts",
+generate(
+  local("src/visuals.ts"),
   "export const sourceGLSL=" +
     JSON.stringify(sources) +
     "\nexport const fxGLSL=" +
@@ -80,7 +90,7 @@ writeFileSync(
     "\n",
 );
 const swift = readFileSync(
-  "../ios/Packages/ApexMedia/Sources/ApexMedia/VisualCatalog.swift",
+  local("../ios/Packages/ApexMedia/Sources/ApexMedia/VisualCatalog.swift"),
   "utf8",
 );
 const shaders = [
@@ -101,9 +111,24 @@ const terms = new Map(
       words.replaceAll('"', ""),
   ]),
 );
-if (shaders.length !== 49) throw Error("Update visual catalog");
-writeFileSync(
-  "src/library.ts",
+const indices = new Map(
+  [
+    ...section(
+      swift,
+      "public var shaderIndex:",
+      "public var isLibraryVisual:",
+    ).matchAll(/case \.(\w+): return (\d+)/g),
+  ].map(([, name, index]) => [name, Number(index)]),
+);
+shaders.sort((a, b) => indices.get(a[1]) - indices.get(b[1]));
+if (
+  shaders.length !== 49 ||
+  indices.size !== 49 ||
+  shaders.some(([, name], i) => indices.get(name) !== i)
+)
+  throw Error("Update visual catalog");
+generate(
+  local("src/library.ts"),
   "export const library=" +
     JSON.stringify(
       shaders.map(([, name, title]) => ({

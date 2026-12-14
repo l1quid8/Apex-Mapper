@@ -28,6 +28,7 @@ export function Tune({ app }: Props) {
     [pos, place] = useState<Point | null>(null);
   const drag = useRef(pt(0, 0)),
     opacity = useRef(false),
+    angle = useRef(0),
     s = app.slot,
     [x, y] = axes[axis];
   useEffect(() => app.refresh(), [pos, mixer, detail]);
@@ -67,13 +68,17 @@ export function Tune({ app }: Props) {
       app.begin();
       e.currentTarget.setPointerCapture(e.pointerId);
       opacity.current = Math.hypot(dx, dy) > 0.415;
+      angle.current = Math.atan2(dx, -dy);
     }
-    if (opacity.current)
-      app.edit(
-        "Opacity",
-        () => (s.opacity = (Math.atan2(dx, -dy) / Math.PI / 2 + 1) % 1),
-      );
-    else
+    if (opacity.current) {
+      if (start || Math.hypot(dx, dy) < 0.15) return;
+      const next = Math.atan2(dx, -dy),
+        delta = next - angle.current;
+      angle.current = next;
+      const turns =
+        Math.atan2(Math.sin(delta), Math.cos(delta)) / (2 * Math.PI);
+      app.edit("Opacity", () => (s.opacity = clamp(s.opacity + turns)));
+    } else
       app.edit(x + " × " + y, () => {
         setValue(s, x, 0.5 + dx / 0.58);
         setValue(s, y, 0.5 - dy / 0.58);

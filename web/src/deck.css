@@ -396,3 +396,193 @@
 .lens {
   justify-content: center;
 }
+
+/* Portrait keeps the projection clear for touch routing. */
+.portrait .deckTools,
+.portrait .stageRail {
+  top: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(126px, calc(105px + env(safe-area-inset-bottom)));
+  flex-direction: row;
+  gap: clamp(2px, 2cqw, 14px);
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.portrait .deckTools button,
+.portrait .stageRail button {
+  width: clamp(45px, 15cqw, 62px);
+  min-height: 54px;
+  padding: 0;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background-color: rgba(12, 16, 23, 0.82);
+  backdrop-filter: blur(18px);
+}
+.portrait .deckTools button:hover,
+.portrait .stageRail button:hover {
+  color: var(--volt);
+  border-color: #d8ff3e66;
+}
+.portrait .deckTools button:nth-child(2),
+.portrait .deckTools button:nth-child(3) {
+  transform: translateY(-9px);
+}
+.portrait .deckCorner {
+  bottom: auto;
+  top: 80px;
+  left: 12px;
+  right: auto;
+}
+.portrait .deckCorner > div {
+  display: none;
+}
+.capsule {
+  position: absolute;
+  z-index: 4;
+  bottom: max(32px, calc(12px + env(safe-area-inset-bottom)));
+  left: 14px;
+  width: min(308px, calc(100% - 124px));
+  display: flex;
+  align-items: center;
+  border-radius: 40px;
+  padding: 5px;
+  gap: 2px;
+}
+.capsule.opposite {
+  right: 14px;
+  left: auto;
+}
+.capsule button {
+  border-radius: 32px;
+  padding: 0;
+}
+.capsule button:first-child {
+  order: 2;
+}
+.capsule .slot {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  touch-action: none;
+  justify-content: start;
+  gap: 10px;
+}
+.capsule .slot canvas {
+  width: 50px;
+  height: 50px;
+  outline: 1px solid var(--volt);
+  outline-offset: 2px;
+  margin: 3px;
+  flex: none;
+}
+.capsule .slot svg {
+  left: 18px;
+  bottom: 18px;
+}
+.capsule .slotLabel {
+  text-align: left;
+  min-width: 0;
+}
+.capsule .slot:active {
+  background: #22d3ee19;
+}
+.capsule .slot:active canvas {
+  outline-color: var(--cyan);
+}
+@container (width >= 360px) and (width < 390px) {
+  .capsule .slot {
+    gap: 5px;
+  }
+  .capsule .slot canvas {
+    width: 44px;
+    height: 44px;
+  }
+  .slotLabel strong {
+    font-size: 12px;
+  }
+}
+@container (height < 590px) {
+  .portrait .deckTools,
+  .portrait .stageRail {
+    bottom: 98px;
+  }
+  .portrait .capsule {
+    bottom: 19px;
+  }
+}
+.slotLabel small {
+  position: static;
+  background: none;
+  color: var(--cyan);
+  padding: 0;
+  letter-spacing: 0.06em;
+}
+.slotLabel strong {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.closeFan {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  border-radius: 0;
+}
+.closeFan:not(:disabled):hover {
+  background: none;
+}
+.portrait .slotPanel {
+  top: auto;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-height: calc(100% - 52px);
+}
+.slotFan {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  padding: 4px 0 10px;
+}
+.slotFan button {
+  flex: none;
+  flex-direction: column;
+  padding: 6px;
+  border-radius: 16px;
+}
+.slotFan .on {
+  box-shadow: inset 0 0 0 1px var(--volt);
+}
+.slotFan canvas {
+  width: 52px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 11px;
+}
+@container (width < 360px) {
+  .slotLabel strong {
+    display: none;
+  }
+  .slotLabel small {
+    white-space: normal;
+    font-size: 9px;
+  }
+  .capsule .slot {
+    gap: 4px;
+  }
+  .capsule .slot canvas {
+    width: 44px;
+    height: 44px;
+  }
+  .capsule {
+    width: calc(100% - 116px);
+    left: 8px;
+  }
+  .capsule.opposite {
+    right: 8px;
+  }
+}

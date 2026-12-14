@@ -251,20 +251,35 @@ function bank(b: Project["play"] | Scene) {
     s.fxStack = s.fxStack.map((item: any) => {
       if (typeof item === "string")
         return { kind: item, isEnabled: true, params: {} };
-      const kind = item.kind ?? item.type ?? item.name ?? item.id;
+      check(
+        item && typeof item === "object" && !Array.isArray(item),
+        "Invalid effect",
+      );
+      const { type, enabled, ...fields } = item;
+      const kind = item.kind ?? type ?? item.name ?? item.id;
+      const isEnabled = item.isEnabled ?? enabled ?? true;
+      check(typeof isEnabled === "boolean", "Invalid effect state");
       check(typeof kind === "string", "Invalid effect");
       check(
-        !item.params ||
-          (typeof item.params === "object" && !Array.isArray(item.params)),
+        item.params == null ||
+          (typeof item.params === "object" &&
+            !Array.isArray(item.params) &&
+            Object.values(item.params).every(Number.isFinite)),
         "Invalid effect parameters",
       );
       return {
-        ...item,
+        ...fields,
         kind,
-        isEnabled: item.isEnabled ?? item.enabled ?? true,
+        isEnabled,
         params: item.params ?? {},
       };
     });
+    check(
+      ["Crop", "Aspect", "Uniform"].includes(s.apexAdjust.fitMode),
+      "Invalid fit mode",
+    );
+    if (s.input.kind === "shader" && s.input.name.startsWith("solid:"))
+      check(/^solid:#[0-9a-f]{6}$/i.test(s.input.name), "Invalid solid color");
     for (const [k, v] of Object.entries(s.apexAdjust)) {
       if (k in defaults && k !== "fitMode") {
         check(Number.isFinite(v), "Invalid " + k);
@@ -284,7 +299,9 @@ function bank(b: Project["play"] | Scene) {
     return s;
   });
 }
-export function parse(text: string): Project {
+const finitePoint = (p: { x: number; y: number }) =>
+  Number.isFinite(p?.x) && Number.isFinite(p?.y);
+export function parse(text: string, previous?: Project): Project {
   const doc = JSON.parse(text) as Project,
     m = doc.mapping,
     p = doc.play;
@@ -330,9 +347,12 @@ export function parse(text: string): Project {
     );
     check(
       typeof w.kind === "string" &&
+        Array.isArray(w.points) &&
         w.points.length === 4 &&
+        w.points.every(finitePoint) &&
         Array.isArray(g.roundedCorners) &&
         g.roundedCorners.length === 4 &&
+        g.roundedCorners.every((v) => typeof v === "boolean") &&
         Number.isFinite(w.cornerRadius),
       "Invalid shape",
     );
@@ -342,6 +362,7 @@ export function parse(text: string): Project {
         (e) =>
           [0, 1, 2, 3].includes(e.side) &&
           Number.isFinite(e.curve) &&
+          finitePoint(e.position) &&
           [e.inHandleOffset, e.outHandleOffset].every(
             (a) => !a || (Number.isFinite(a.x) && Number.isFinite(a.y)),
           ),
@@ -444,6 +465,21 @@ export function parse(text: string): Project {
       );
     }
   }
+  // Native file loads take the active scene as authoritative. The inspector
+  // also allows edits directly on the live bank when the scene is unchanged.
+  const active = show.scenes.find((s) => s.id === show.activeSceneID)!;
+  const old = previous?.play.show.scenes.find(
+    (s) => s.id === show.activeSceneID,
+  );
+  if (
+    previous &&
+    previous.play.show.activeSceneID === show.activeSceneID &&
+    old &&
+    old.activeSlotIndex === active.activeSlotIndex &&
+    JSON.stringify(old.slots) === JSON.stringify(active.slots)
+  )
+    syncBank(doc);
+  else copyBank(active, p);
   return doc;
 }
 // Copy edited native fields. Extensions on the two bank records are independent.
@@ -451,6 +487,12 @@ const nativeSlotKeys = new Set(Object.keys(createSlot("", "")));
 export function syncBank(doc: Project) {
   const p = doc.play,
     active = p.show.scenes.find((s) => s.id === p.show.activeSceneID)!;
+  copyBank(p, active);
+}
+function copyBank(
+  p: Pick<Scene, "slots" | "activeSlotIndex">,
+  active: Pick<Scene, "slots" | "activeSlotIndex">,
+) {
   active.slots = p.slots.map((s) => {
     const old = active.slots.find((v) => v.slotID === s.slotID);
     const next = structuredClone(s);

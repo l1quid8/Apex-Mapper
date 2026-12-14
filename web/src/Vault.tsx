@@ -44,7 +44,11 @@ export function Vault({ app }: Props) {
     app.toast(slot.name);
   }
   function video(file: File) {
-    if (file.type.startsWith("image/")) {
+    const ext = file.name.match(/\.([^.]+)$/)?.[1];
+    if (
+      file.type.startsWith("image/") ||
+      (!file.type && /^(png|jpe?g|gif|webp|avif|heic|bmp)$/i.test(ext ?? ""))
+    ) {
       const img = new Image(),
         url = URL.createObjectURL(file);
       img.onload = () => {
@@ -56,7 +60,7 @@ export function Vault({ app }: Props) {
           make(file.name, {
             kind: "image",
             name: file.name,
-            ext: file.name.split(".").pop(),
+            ext,
           }),
         );
       };
@@ -88,7 +92,7 @@ export function Vault({ app }: Props) {
         make(file.name, {
           kind: "video",
           name: file.name,
-          ext: file.name.split(".").pop(),
+          ext,
         }),
       );
     };
@@ -252,6 +256,7 @@ export function Vault({ app }: Props) {
             accept=".mp4,.mov,.m4v,video/*,image/*"
             onChange={(e) => {
               const f = e.target.files?.[0];
+              e.target.value = "";
               if (f) video(f);
             }}
           />
