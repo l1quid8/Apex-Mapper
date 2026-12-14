@@ -2,7 +2,9 @@ import Foundation
 
 /// Tells taps from drags on the Slide direction pad and recognises a double-tap.
 ///
-/// A touch that never travels `tapSlop` points is a tap and edits nothing. Two taps within
+/// A touch that never travels `tapSlop` points is a tap and edits nothing. Once a touch passes
+/// the slop it stays a drag until the next touch begins, even if it ends back near where it
+/// started. Two taps within
 /// `doubleTapInterval` seconds and `doubleTapRadius` points of each other make a double-tap.
 /// Keeping this out of the view means a real finger's small wobble during a tap can never be
 /// mistaken for a drag that sets a direction.
@@ -14,6 +16,8 @@ public struct SlidePadTapTracker: Equatable {
     private var lastTapTime: TimeInterval?
     private var lastTapX: Double = 0
     private var lastTapY: Double = 0
+    /// Latched once the current touch passes the tap slop; cleared only when a new touch begins.
+    public private(set) var currentTouchIsDrag = false
 
     public init() {}
 
@@ -23,14 +27,32 @@ public struct SlidePadTapTracker: Equatable {
         return hypot(translationX, translationY) >= tapSlop
     }
 
+    /// Call when a new touch goes down, before its first `touchMoved`.
+    public mutating func touchBegan() {
+        currentTouchIsDrag = false
+    }
+
+    /// Call on every move. Returns true once the current touch counts as a drag; stays true for
+    /// the rest of the touch.
+    @discardableResult
+    public mutating func touchMoved(translationX: Double, translationY: Double) -> Bool {
+        if !currentTouchIsDrag, Self.isDrag(translationX: translationX, translationY: translationY) {
+            currentTouchIsDrag = true
+        }
+        return currentTouchIsDrag
+    }
+
     /// Call when a touch lifts. Returns true when this release completes a double-tap.
-    /// A drag (`wasDrag == true`) forgets any earlier tap.
+    /// The touch counts as a drag if it ever passed the slop or its final translation does;
+    /// a drag forgets any earlier tap.
     public mutating func registerRelease(
         x: Double,
         y: Double,
-        time: TimeInterval,
-        wasDrag: Bool
+        translationX: Double,
+        translationY: Double,
+        time: TimeInterval
     ) -> Bool {
+        let wasDrag = touchMoved(translationX: translationX, translationY: translationY)
         guard !wasDrag, x.isFinite, y.isFinite, time.isFinite else {
             lastTapTime = nil
             return false
@@ -46,10 +68,5 @@ public struct SlidePadTapTracker: Equatable {
         lastTapX = x
         lastTapY = y
         return false
-    }
-
-    /// Forget any pending tap, for example when the gesture is cancelled.
-    public mutating func reset() {
-        lastTapTime = nil
     }
 }
