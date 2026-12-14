@@ -163,6 +163,10 @@ final class ProjectStore: ObservableObject {
         self.presentationDocument = initialDocument
         self.selectedWarpID = initialDocument.mapping.warpViews.first?.warpID
         self.statusMessage = initialStatusMessage
+        if restoreRecovery && self.preferences.interfaceStyle == .focus {
+            let isCalibration = initialDocument.name == PresetLoader.BuiltInPreset.calibrationQuad.rawValue
+            self.editorMode = isCalibration ? .mapping : .play
+        }
 
         refreshPresentationAndMedia(forceVideoSeek: false)
         registerLifecycleObservers()

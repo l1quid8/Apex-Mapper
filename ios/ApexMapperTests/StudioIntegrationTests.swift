@@ -680,4 +680,160 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertTrue(store.selectFirstMissingMediaSlot())
         XCTAssertEqual(store.activeSlot?.slotID, slot.slotID)
     }
+
+    func testInterfaceStylePreferenceMigrationAndClassicFallback() throws {
+        // Legacy saved StudioPreferences JSON without `interfaceStyle` must decode cleanly to `.focus`.
+        let legacyJSON = #"{"showBorder":true,"targetFPS":30,"enableMaskMode":true}"#
+        let decoded = try JSONDecoder().decode(StudioPreferences.self, from: Data(legacyJSON.utf8))
+        XCTAssertEqual(decoded.interfaceStyle, .focus)
+        XCTAssertTrue(decoded.showBorder)
+        XCTAssertEqual(decoded.targetFPS, 30)
+        XCTAssertTrue(decoded.enableMaskMode)
+
+        var classicPrefs = decoded
+        classicPrefs.interfaceStyle = .classic
+        let roundTripped = try JSONDecoder().decode(StudioPreferences.self, from: JSONEncoder().encode(classicPrefs))
+        XCTAssertEqual(roundTripped.interfaceStyle, .classic)
+    }
+
+    func testFocusXYPadCameraAutoFitAndMapPadGeometryMath() async throws {
+        let store = freshStore()
+        let warp = try XCTUnwrap(store.selectedWarp)
+
+        // 1. FocusXYPair round-trips Color, Motion (signed speed), and Light cleanly
+        var params = SlotAdjustParams.default
+        FocusXYPair.color.apply(x: 0.75, y: 0.9, to: &params)
+        XCTAssertEqual(FocusXYPair.color.normalizedPoint(from: params).x, 0.75, accuracy: 1e-6)
+        XCTAssertEqual(FocusXYPair.color.normalizedPoint(from: params).y, 0.9, accuracy: 1e-6)
+        XCTAssertEqual(FocusXYPair.color.formattedX(from: params), "270°")
+
+        FocusXYPair.motion.apply(x: 0.25, y: 0.8, to: &params)
+        XCTAssertEqual(params.speed, -0.5, accuracy: 1e-6)
+        XCTAssertEqual(params.density, 0.8, accuracy: 1e-6)
+        XCTAssertEqual(FocusXYPair.motion.formattedX(from: params), "-50%")
+
+        FocusXYPair.light.apply(x: 0.65, y: 0.4, to: &params)
+        XCTAssertEqual(params.brightness, 0.65, accuracy: 1e-6)
+        XCTAssertEqual(params.glow, 0.4, accuracy: 1e-6)
+
+        // 2. FocusCameraMath zooms into starter cube and detects off-preview clipped pins
+        let previewSize = CGSize(width: 393, height: 340)
+        let fittedVP = FocusCameraMath.viewportFittingSurfaces(
+            in: previewSize,
+            aspect: store.effectiveCanvasAspectRatio,
+            warps: store.document.mapping.warpViews,
+            inset: 10,
+            coverage: 0.84,
+            includePins: true
+        )
+        XCTAssertGreaterThan(fittedVP.zoom, 1.1)
+        XCTAssertFalse(
+            FocusCameraMath.hasClippedPins(
+                warp: warp,
+                in: previewSize,
+                aspect: store.effectiveCanvasAspectRatio,
+                viewport: fittedVP,
+                inset: 10
+            )
+        )
+        var offscreenWarp = warp
+        offscreenWarp.points[0] = NormalizedPoint(x: 0.5, y: 2.2)
+        XCTAssertTrue(
+            FocusCameraMath.hasClippedPins(
+                warp: offscreenWarp,
+                in: previewSize,
+                aspect: store.effectiveCanvasAspectRatio,
+                viewport: fittedVP,
+                inset: 10
+            )
+        )
+
+        // 3. MapPadGeometryMath: surface move, 10:1 precision corner nudge, and Warp edge bend creation/reuse
+        let movedSurface = try XCTUnwrap(
+            MapPadGeometryMath.applyingPadDelta(
+                to: warp,
+                mode: .position,
+                cornerIndex: 4,
+                sideIndex: 0,
+                edgePointID: "unused",
+                deltaX: 0.05,
+                deltaY: -0.04,
+                allWarps: store.document.mapping.warpViews,
+                canvasRect: store.document.mapping.canvasRect,
+                snapEnabled: false,
+                precision: false,
+                zoom: 1.0
+            )
+        )
+        XCTAssertEqual(movedSurface.warp.points[0].x, warp.points[0].x + 0.05, accuracy: 1e-6)
+        XCTAssertEqual(movedSurface.warp.points[0].y, warp.points[0].y - 0.04, accuracy: 1e-6)
+
+        let fineCorner = try XCTUnwrap(
+            MapPadGeometryMath.applyingPadDelta(
+                to: warp,
+                mode: .position,
+                cornerIndex: 0,
+                sideIndex: 0,
+                edgePointID: "unused",
+                deltaX: 0.1,
+                deltaY: 0.0,
+                allWarps: store.document.mapping.warpViews,
+                canvasRect: store.document.mapping.canvasRect,
+                snapEnabled: true,
+                precision: true,
+                zoom: 1.0
+            )
+        )
+        // 10:1 precision scales delta by 0.1 and bypasses magnetic snapping
+        XCTAssertEqual(fineCorner.warp.points[0].x, warp.points[0].x + 0.01, accuracy: 1e-6)
+
+        let bendID = "bend-top-1"
+        let bentOnce = try XCTUnwrap(
+            MapPadGeometryMath.applyingPadDelta(
+                to: warp,
+                mode: .warp,
+                cornerIndex: 4,
+                sideIndex: 0,
+                edgePointID: bendID,
+                deltaX: 0.0,
+                deltaY: -0.06,
+                allWarps: store.document.mapping.warpViews,
+                canvasRect: store.document.mapping.canvasRect,
+                snapEnabled: false,
+                precision: false,
+                zoom: 1.0
+            )
+        )
+        XCTAssertEqual(bentOnce.activeEdgeID, bendID)
+        XCTAssertEqual(bentOnce.warp.shapeGeometry.edgePoints.count, 1)
+        let bentTwice = try XCTUnwrap(
+            MapPadGeometryMath.applyingPadDelta(
+                to: bentOnce.warp,
+                mode: .warp,
+                cornerIndex: 4,
+                sideIndex: 0,
+                edgePointID: bendID,
+                deltaX: 0.02,
+                deltaY: -0.02,
+                allWarps: store.document.mapping.warpViews,
+                canvasRect: store.document.mapping.canvasRect,
+                snapEnabled: false,
+                precision: false,
+                zoom: 1.0
+            )
+        )
+        XCTAssertEqual(bentTwice.warp.shapeGeometry.edgePoints.count, 1, "Second drag must reuse existing edge bend point")
+
+        // 4. Single-undo surface Mask mode (`Off | Inside | Cutout`)
+        store.setActiveSlotSurfaceMaskMode(warpID: warp.warpID, mode: .cutout)
+        XCTAssertEqual(store.activeSlot?.maskWarpIDs, [warp.warpID])
+        XCTAssertEqual(store.activeSlot?.maskInverse, true)
+        store.setActiveSlotSurfaceMaskMode(warpID: warp.warpID, mode: .inside)
+        XCTAssertEqual(store.activeSlot?.maskWarpIDs, [warp.warpID])
+        XCTAssertEqual(store.activeSlot?.maskInverse, false)
+        store.undo()
+        XCTAssertEqual(store.activeSlot?.maskInverse, true)
+        store.undo()
+        XCTAssertEqual(store.activeSlot?.maskWarpIDs, [])
+    }
 }
