@@ -609,4 +609,18 @@ test("workbench floats over the workspace without resizing the device and can be
   expect((await bench.boundingBox())!.height).toBeLessThan(70);
   await p.getByTitle("Expand workbench").click();
   await expect(p.locator("#projector")).toBeVisible();
+  // Dropped low, the window stops at the screen bottom instead of spilling off it.
+  await drag(p, bench.locator("h2"), 0, 400);
+  const low = (await bench.boundingBox())!;
+  const screen = p.viewportSize()!;
+  expect(low.y + low.height).toBeLessThanOrEqual(screen.height);
+  // Shrinking the browser pulls a stranded window back on screen.
+  await drag(p, bench.locator("h2"), 2000, 2000);
+  await p.setViewportSize({ width: 900, height: 600 });
+  await expect
+    .poll(async () => {
+      const b = (await bench.boundingBox())!;
+      return b.x + 120 <= 900 && b.y + 56 <= 600;
+    })
+    .toBe(true);
 });

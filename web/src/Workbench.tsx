@@ -1,4 +1,4 @@
-import { useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   Activity,
   ChevronDown,
@@ -37,13 +37,20 @@ export function Workbench({
       null,
     );
   // Keep at least the header on screen so the window can always be dragged back.
-  const settle = (left: number, top: number) => {
+  const clamp = (left: number, top: number): [number, number] => {
     const w = box.current?.offsetWidth ?? 340;
-    place([
+    return [
       Math.min(Math.max(left, 8 - w + 120), innerWidth - 120),
       Math.min(Math.max(top, 8), innerHeight - 56),
-    ]);
+    ];
   };
+  const settle = (left: number, top: number) => place(clamp(left, top));
+  // A browser resize can strand a dragged window off-screen; pull it back.
+  useEffect(() => {
+    const onResize = () => place((p) => p && clamp(p[0], p[1]));
+    addEventListener("resize", onResize);
+    return () => removeEventListener("resize", onResize);
+  }, []);
   const update = (
     key: "connected" | "grid" | "holiday" | "black" | "missingTest",
   ) => {
@@ -56,7 +63,18 @@ export function Workbench({
     <aside
       ref={box}
       className={"glass bench" + (folded ? " folded" : "")}
-      style={spot ? { left: spot[0], top: spot[1], right: "auto" } : undefined}
+      style={
+        spot
+          ? {
+              left: spot[0],
+              top: spot[1],
+              right: "auto",
+              // Grow only to the screen bottom from wherever it was dropped,
+              // so the lower sections stay reachable by scrolling.
+              maxHeight: `max(56px, calc(100dvh - ${spot[1] + 16}px))`,
+            }
+          : undefined
+      }
     >
       <header
         className="row"

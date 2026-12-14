@@ -670,7 +670,7 @@ function Frame() {
         <footer className="row">
           <span>Aperture</span>
           <code>
-            {width || size[0]} × {height || size[1]}
+            {width || size[0] - (reserve ? BENCH_GUTTER : 0)} × {height || size[1]}
           </code>
           <code id="fps">— FPS</code>
         </footer>
