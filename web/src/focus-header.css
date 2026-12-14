@@ -1,0 +1,54 @@
+.focus .modeChoice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  padding: 0 clamp(5px, 2.5cqw, 20px);
+}
+.focus .modeChoice button {
+  padding: 0;
+  position: relative;
+}
+.focus .modeChoice > div {
+  display: flex;
+  background: #14171c;
+  border-radius: 30px;
+  padding: 0 3px;
+}
+.focus .modeChoice > div button {
+  min-width: clamp(58px, 17cqw, 78px);
+  color: #adb5bf;
+  font-weight: 600;
+}
+.focus .modeChoice > div button[aria-pressed="true"] {
+  color: #141718;
+  z-index: 0;
+}
+.focus .modeChoice > div button[aria-pressed="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 4px 0;
+  border-radius: 25px;
+  background: var(--volt);
+  z-index: -1;
+}
+.focus .modeChoice > button:first-child svg {
+  width: 28px;
+  height: 28px;
+}
+.focus .modeChoice > button:last-child svg {
+  width: 23px;
+  height: 23px;
+}
+.focus .modeChoice i {
+  width: 7px;
+  height: 7px;
+  background: #778392;
+  position: absolute;
+  top: 6px;
+  right: 4px;
+  border-radius: 50%;
+}
+.focus .modeChoice i.connected {
+  background: var(--cyan);
+}

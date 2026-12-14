@@ -1,0 +1,212 @@
+.focusMore {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: clamp(10px, 3cqw, 22px);
+  padding-bottom: max(clamp(10px, 3cqw, 22px), env(safe-area-inset-bottom));
+  background: rgba(4, 6, 9, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  overflow: hidden;
+  touch-action: manipulation;
+}
+.focusMoreSheet {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(430px, 100%);
+  max-height: 100%;
+  padding: 16px 14px 14px;
+  border-radius: 24px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  background: #101318;
+  box-shadow:
+    inset 0 1px 0 #ffffff0d,
+    0 24px 60px #000a;
+  overflow: hidden;
+  color: #f5f7f8;
+  animation: focusMoreIn 0.18s ease-out;
+}
+@keyframes focusMoreIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.still .focusMoreSheet,
+.focusMoreSheet:where(.still *) {
+  animation: none;
+}
+.focusMoreHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 2px;
+  flex: none;
+}
+.focusMoreHead > div {
+  margin-right: auto;
+  min-width: 0;
+}
+.focusMoreHead h2 {
+  margin: 0;
+  font:
+    600 17px "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.2px;
+}
+.focusMoreHead p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #98a6b7;
+}
+.focusMoreClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff0a;
+  color: #b7bec9;
+  cursor: pointer;
+}
+.focusMoreClose svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.7;
+}
+.focusMoreClose:hover {
+  background: #ffffff17;
+  color: #f5f7f8;
+}
+.focusMoreClose:focus-visible,
+.focusMoreRow:focus-visible {
+  outline: 2px solid var(--cyan, #22d3ee);
+  outline-offset: 2px;
+}
+.focusMoreList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.focusMoreRow {
+  white-space: normal;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 16px;
+  background: #ffffff06;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.focusMoreRow:hover {
+  background: #ffffff11;
+}
+.focusMoreRow:active {
+  background: #ffffff1c;
+}
+.focusMoreRow > svg:first-child {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.7;
+  color: var(--cyan, #22d3ee);
+}
+.focusMoreText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin-right: auto;
+}
+.focusMoreText strong {
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.1px;
+}
+.focusMoreText small {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #98a6b7;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.focusMoreGo {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.7;
+  color: #6c7887;
+}
+@container (min-height: 620px) {
+  .focusMore {
+    align-items: center;
+  }
+}
+@container (height < 480px) {
+  .focusMore {
+    padding: 8px;
+  }
+  .focusMoreSheet {
+    padding: 10px 10px 8px;
+    gap: 6px;
+    border-radius: 18px;
+    max-height: 100%;
+  }
+  .focusMoreHead p {
+    display: none;
+  }
+  .focusMoreRow {
+    min-height: 44px;
+    padding: 4px 8px;
+    gap: 9px;
+  }
+  .focusMoreText {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .focusMoreText small {
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@container (width < 360px) {
+  .focusMoreSheet {
+    padding: 12px 10px 10px;
+  }
+  .focusMoreText small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focusMoreSheet {
+    animation: none;
+  }
+}

@@ -1,0 +1,324 @@
+.focus .workspace > .area {
+  background: #0d0f13;
+}
+.focus .frame {
+  --edge: clamp(12px, 4cqw, 22px);
+  --nav: 56px;
+}
+.focusNav {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--nav);
+  max-width: 760px;
+  margin-inline: auto;
+  z-index: 4;
+}
+.focusLayout {
+  position: absolute;
+  inset: var(--nav) 0 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) clamp(259px, 48cqh, 478px);
+  gap: 6px;
+}
+.focusScreen {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 44px;
+  min-height: 0;
+  min-width: 0;
+}
+/* The browser otherwise takes a two-finger history swipe as a page pan. */
+.focus .frame:has(.focusImage) {
+  touch-action: none;
+}
+.focusImage {
+  pointer-events: none;
+}
+.focusLayout {
+  pointer-events: none;
+}
+.focusControls,
+.focusActions {
+  pointer-events: auto;
+}
+.focusControls {
+  display: grid;
+  grid-template-rows: 60px minmax(145px, 1fr) 44px;
+  gap: 4px;
+  padding: 0 var(--edge) 2px;
+  width: 100%;
+  max-width: 564px;
+  margin-inline: auto;
+  min-height: 0;
+  background: #101318;
+  border-radius: 26px 26px 0 0;
+}
+.focusField,
+.focusStrip {
+  min-width: 0;
+  min-height: 0;
+}
+.focusActions,
+.focusTools {
+  display: flex;
+  align-items: center;
+  color: #b7bec9;
+}
+.focusActions {
+  padding: 0 var(--edge);
+  width: 100%;
+  max-width: 564px;
+  margin: auto;
+}
+.focusActions button,
+.focusTools button {
+  padding: 0 9px;
+}
+.focusActions .focusFit {
+  margin: 0 auto;
+  padding-inline: 12px;
+  font-weight: 550;
+  font-size: 13px;
+  color: #e2e8ee;
+}
+.focusActions .focusFit svg {
+  color: var(--cyan);
+}
+.focusOpacity {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+  color: #d1d6df;
+}
+.focusOpacity output {
+  width: 4ch;
+  text-align: right;
+  flex: none;
+}
+.focusOpacity input {
+  margin: 0;
+  accent-color: #e8edf1;
+}
+.focusName,
+.focusTools {
+  position: absolute;
+  left: 12px;
+  top: 60px;
+  border-radius: 22px;
+  max-width: 55%;
+}
+.focusName {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.focusTools.Show {
+  left: auto;
+  right: 12px;
+  top: 74px;
+}
+.focus .frame:has(.backShow) .focusScreen {
+  padding-top: 50px;
+}
+.focus .mapFit {
+  font-size: 13px;
+}
+.focus .backShow {
+  z-index: 2;
+  top: 58px;
+}
+.focus .effects {
+  bottom: 12px;
+}
+.focus .capsule {
+  width: min(330px, calc(100% - 24px));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.focus .frame .stageRail button {
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+}
+.focus .frame .stageRail button::after {
+  content: attr(data-label);
+}
+.focus .frame .stageRail button.on {
+  color: var(--volt);
+}
+@container (width >= 620px) and (aspect-ratio > 1/1) {
+  .focusLayout {
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 40cqw, 530px);
+    grid-template-rows: 100%;
+    padding: 0 10px 8px;
+  }
+  .focusControls {
+    border-radius: 24px;
+    max-height: 480px;
+    align-self: center;
+    height: 100%;
+  }
+  .focusScreen {
+    padding-bottom: 8px;
+  }
+}
+@container (height < 480px) {
+  .focusControls {
+    padding-inline: 12px;
+  }
+  .focusLayout {
+    gap: 0;
+    padding-bottom: 0;
+  }
+  .focus .frame .stageRail button {
+    min-height: 46px;
+  }
+}
+@container (width < 620px) and (height < 480px) {
+  .focusLayout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: 100%;
+  }
+  .focusActions {
+    padding: 0;
+  }
+  .focusActions .focusFit {
+    font-size: 0;
+    padding: 0;
+    gap: 0;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 850px), (pointer: coarse) {
+  .focus .workspace > nav,
+  .focus .workspace > footer {
+    display: none;
+  }
+  .focus .workspace {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: black;
+  }
+}
+.focus .sequence {
+  bottom: 12px;
+}
+.focus .sequence.focusStart {
+  width: min(400px, calc(100% - 28px));
+  padding: 18px;
+  background: #101318;
+  max-height: calc(100% - 80px);
+}
+.focusStart h2 {
+  font-size: 21px;
+  letter-spacing: -0.04em;
+}
+.focusStart p {
+  color: #b7bec9;
+  margin: 5px 0 16px;
+}
+.focus .focusStart .addScene {
+  display: block;
+  background: var(--volt);
+  color: #151716;
+  border-radius: 14px;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 650;
+}
+.focusStart .row {
+  margin-top: 8px;
+}
+.focusStart .row button:first-child {
+  margin-right: auto;
+}
+.focus .effects .palette {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  width: min(400px, calc(100cqw - 56px));
+}
+.focus .palette strong {
+  grid-column: 1/-1;
+}
+.focus .palette button {
+  padding: 0 3px;
+  background: #ffffff0c;
+  border-radius: 12px;
+  font-size: 12px;
+}
+.focus .palette button:hover {
+  background: #ffffff1f;
+}
+.focus .moreRouting {
+  color: #b4bfcb;
+  width: 100%;
+  margin-top: 8px;
+}
+@container (width < 355px) {
+  .focus .effects .palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (height < 500px) {
+  .focus .sequence.focusStart {
+    width: min(340px, 48%);
+    right: 12px;
+    left: auto;
+    transform: none;
+  }
+  .focus .focusTools.Show {
+    left: 12px;
+    right: auto;
+    top: 56px;
+  }
+  .focus .sceneCue {
+    top: 56px;
+    left: 60px;
+  }
+  .focus .sequence:not(.focusStart) {
+    width: calc(100% - 32px);
+    max-height: calc(100% - 120px);
+  }
+}
+.focus .modeChoice button {
+  transition: background 0.16s;
+}
+.focus .sequence.detent1 {
+  height: min(360px, 54%);
+}
+.focus .frame .stageRail button {
+  max-width: 76px;
+}
+.focus .frame .stageRail button::after {
+  font-weight: 500;
+}
+.focus .frame:not(.portrait) .stageRail {
+  padding-block: 8px;
+}
+.focus .frame .focusTools.Stage {
+  max-width: none;
+  background: #0c1017bf;
+  border: 1px solid var(--line);
+}
+.focus .frame .focusTools.Stage button {
+  color: #e6edf8;
+}
+.focus .frame .focusTools.Stage button:disabled {
+  opacity: 0.52;
+}
+.focus .frame .zoom {
+  top: 60px;
+}
+.focus .modeChoice > div button[aria-pressed="true"] {
+  transition: none;
+}
+@container (height < 480px) {
+  .focus .frame:not(.portrait) .stageRail {
+    top: 112px;
+    transform: none;
+    max-height: calc(100% - 120px);
+    border-radius: 20px;
+  }
+}

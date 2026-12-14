@@ -1,0 +1,63 @@
+.focus .playingSource {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+}
+.focus .playingSource button {
+  padding: 0 5px;
+  font-size: 12px;
+  gap: 5px;
+  position: relative;
+}
+.focus .playingSource .pickVisual {
+  flex: 1;
+  min-width: 0;
+  justify-content: start;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  gap: 8px;
+  touch-action: none;
+  padding-left: 0;
+}
+.focus .pickVisual span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.focus .pickVisual canvas {
+  width: 39px;
+  height: 39px;
+  object-fit: cover;
+  flex: none;
+  border-radius: 12px;
+}
+.focus .pickVisual svg:nth-child(2) {
+  position: absolute;
+  left: 9px;
+  background: black;
+  border-radius: 50%;
+}
+.focus .playingSource i {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: var(--volt);
+  color: black;
+  font-size: 10px;
+  font-style: normal;
+  border-radius: 10px;
+  padding: 0 4px;
+}
+@container (width<355px) {
+  .focus .playingSource .pickVisual {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .focus .playingSource button {
+    padding: 0;
+    gap: 3px;
+  }
+}

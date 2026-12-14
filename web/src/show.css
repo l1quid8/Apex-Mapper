@@ -1,0 +1,177 @@
+.sequence {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(880px, calc(100% - 230px));
+  padding: 6px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: 24px;
+  z-index: 3;
+}
+.sequence.detent0 {
+  width: min(400px, calc(100% - 24px));
+}
+.detent1 {
+  height: max(34%, min(310px, 65%));
+}
+.detent2 {
+  height: 62%;
+}
+.sequence > .row:first-child {
+  justify-content: space-between;
+}
+.sequence code {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.sequence input[type="range"] {
+  margin: 0;
+  width: 100%;
+  min-width: 52px;
+}
+.sequence .row {
+  overflow: auto;
+}
+.transport input {
+  flex: 1;
+}
+.sceneCue,
+.backShow {
+  position: absolute;
+  left: 16px;
+  top: 75px;
+  border-radius: 25px;
+  max-width: 50%;
+  overflow: hidden;
+}
+.timeScroll {
+  overflow: auto;
+  touch-action: pan-x;
+}
+.ruler {
+  height: 44px;
+  position: relative;
+  background: linear-gradient(to right, #ffffff60 1px, transparent 1px) left
+    bottom repeat-x;
+  cursor: crosshair;
+  touch-action: none;
+}
+.ruler code {
+  position: absolute;
+  top: 10px;
+  color: #b3c0ce;
+}
+.clip {
+  position: relative;
+  height: 48px;
+  border-top: 3px solid;
+  overflow: hidden;
+  flex: none;
+}
+.clip.chosen {
+  box-shadow: inset 0 0 0 1px var(--volt);
+}
+.clip button:first-child {
+  touch-action: none;
+  width: 100%;
+  overflow: hidden;
+  justify-content: start;
+  padding-right: 25px;
+}
+.clip button.trim {
+  position: absolute;
+  right: 0;
+  top: 0;
+  min-width: 22px;
+  padding: 0;
+  background: #ffffff18;
+  touch-action: none;
+  cursor: ew-resize;
+}
+.audioRow {
+  width: 100%;
+  justify-content: start;
+  color: var(--cyan);
+}
+.head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--volt);
+  pointer-events: none;
+}
+.automation {
+  padding: 8px 10px;
+}
+.automation svg {
+  touch-action: none;
+  overflow: visible;
+  background: repeating-linear-gradient(#fff2 0 1px, transparent 1px 25%);
+  margin: 10px 0;
+}
+.automation select {
+  max-width: 42%;
+}
+.pod.scenes {
+  width: min(780px, 95%);
+  max-height: 86%;
+  top: 50%;
+}
+.sceneCards {
+  display: flex;
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  gap: 12px;
+}
+.sceneCards article {
+  width: 260px;
+  flex: none;
+  padding: 12px;
+  background: #ffffff08;
+  scroll-snap-align: start;
+}
+.sceneCards canvas {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.sceneCards h3 {
+  margin: 6px 0;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 220px;
+}
+.swatches i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+.swatches button[aria-pressed="true"] {
+  outline: 1px solid var(--volt);
+  outline-offset: -4px;
+}
+@container (width < 760px) {
+  .sequence {
+    bottom: 108px;
+    width: calc(100% - 18px);
+  }
+  .sequence code {
+    font-size: 10px;
+  }
+  .sequence button {
+    padding: 0 7px;
+  }
+}
+@container (height < 510px) {
+  .sequence {
+    width: calc(100% - 220px);
+    bottom: 6px;
+  }
+  .sceneCue {
+    max-width: 90px;
+  }
+}
