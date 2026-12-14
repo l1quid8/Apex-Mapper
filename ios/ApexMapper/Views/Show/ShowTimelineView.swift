@@ -11,7 +11,7 @@ import ApexCore
 ///   evaluated live during playback & scrubbing, with `Flatten | Delete | Done` context toolbar!
 /// - Audio Track row (when imported)
 /// - Scene Context Toolbar: `Edit` (Duration h/m/s wheel picker), `Split`, `Duplicate`, `Color`, `Delete`, `Open Scene`
-/// - Floating purple `+` button opening `Add to Timeline` sheet (`Music` + all `Scenes`)
+/// - Floating purple `+` button opening `Add to Timeline` sheet (`Music` + all `Scenes`); fades out while it would cover curve controls
 struct ShowTimelineView: View {
     let state: ShowViewState
     let actions: ShowActions
@@ -46,6 +46,8 @@ struct ShowTimelineView: View {
     private let sceneTrackHeight: CGFloat = 62
     private let visualRowHeight: CGFloat = 42
     private static let trackSpace = "showTimelineTrack"
+    private static let rootSpace = "showTimelineRoot"
+    private let addButtonSize: CGFloat = 52
 
     private var pps: CGFloat {
         let seconds = max(ShowTime.seconds(totalTicks), 1)
@@ -60,29 +62,27 @@ struct ShowTimelineView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .bottomTrailing) {
-            VStack(spacing: 0) {
-                transportBar
-                timelineScroller
-                bottomContextBar
+        VStack(spacing: 0) {
+            transportBar
+            timelineScroller
+            bottomContextBar
+        }
+        .background(ApexTheme.Palette.base)
+        .coordinateSpace(name: Self.rootSpace)
+        // Floating purple `+` button matching Lazy Lighting (`Add to Timeline`). It floats over
+        // the scrolling tracks, so it fades out while it would cover a clip's add-curve buttons
+        // or the curve being edited, and comes back once they are scrolled clear or closed.
+        .overlayPreferenceValue(FloatingButtonObstacleKey.self) { obstacles in
+            GeometryReader { proxy in
+                let frame = addButtonFrame(in: proxy.size)
+                let blocked = obstacles.contains { $0.intersects(frame.insetBy(dx: -6, dy: -6)) }
+                addToTimelineButton
+                    .opacity(blocked ? 0 : 1)
+                    .allowsHitTesting(!blocked)
+                    .accessibilityHidden(blocked)
+                    .animation(.easeOut(duration: 0.15), value: blocked)
+                    .position(x: frame.midX, y: frame.midY)
             }
-            .background(ApexTheme.Palette.base)
-
-            // Floating purple `+` button matching Lazy Lighting (`Add to Timeline`)
-            Button {
-                showAddSheet = true
-            } label: {
-                Image(systemName: "plus")
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(ApexTheme.Palette.onAction)
-                    .frame(width: 52, height: 52)
-                    .background(ApexTheme.Palette.action, in: Circle())
-                    .shadow(color: .black.opacity(0.55), radius: 8, y: 4)
-            }
-            .buttonStyle(ApexPressStyle())
-            .padding(.trailing, 18)
-            .padding(.bottom, (selectedClip != nil || editingLane != nil) ? 86 : 22)
-            .accessibilityLabel("Add to Timeline")
         }
         .alert("Timeline", isPresented: errorBinding) {
             Button("OK", role: .cancel) {}
@@ -162,6 +162,34 @@ struct ShowTimelineView: View {
 
     private var errorBinding: Binding<Bool> {
         Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })
+    }
+
+    // MARK: - Floating Add Button
+
+    /// Where the floating `+` sits: bottom-right, lifted above the context bar when one is showing.
+    private func addButtonFrame(in size: CGSize) -> CGRect {
+        let bottom: CGFloat = (selectedClip != nil || editingLane != nil) ? 86 : 22
+        return CGRect(
+            x: size.width - 18 - addButtonSize,
+            y: size.height - bottom - addButtonSize,
+            width: addButtonSize,
+            height: addButtonSize
+        )
+    }
+
+    private var addToTimelineButton: some View {
+        Button {
+            showAddSheet = true
+        } label: {
+            Image(systemName: "plus")
+                .font(.system(size: 22, weight: .semibold))
+                .foregroundStyle(ApexTheme.Palette.onAction)
+                .frame(width: addButtonSize, height: addButtonSize)
+                .background(ApexTheme.Palette.action, in: Circle())
+                .shadow(color: .black.opacity(0.55), radius: 8, y: 4)
+        }
+        .buttonStyle(ApexPressStyle())
+        .accessibilityLabel("Add to Timeline")
     }
 
     // MARK: - Transport Bar (Exact Lazy Lighting layout)
@@ -583,6 +611,7 @@ struct ShowTimelineView: View {
                     }
                 )
                 .frame(width: width)
+                .floatingButtonObstacle(in: Self.rootSpace, when: isEditing)
                 .offset(x: x)
             }
 
@@ -605,6 +634,7 @@ struct ShowTimelineView: View {
                         addCurveButton("Add Effect Curve", systemImage: "sparkles", iconOnly: true, action: addEffect)
                     }
                 }
+                .floatingButtonObstacle(in: Self.rootSpace)
                 .frame(width: width, alignment: .leading)
                 .offset(x: x)
             }
@@ -1196,5 +1226,26 @@ private struct DimWhenDisabledStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .opacity(isEnabled ? (configuration.isPressed ? 0.6 : 1) : 0.35)
+    }
+}
+
+/// Frames (in the timeline's root space) that the floating `+` must not cover.
+private struct FloatingButtonObstacleKey: PreferenceKey {
+    static let defaultValue: [CGRect] = []
+    static func reduce(value: inout [CGRect], nextValue: () -> [CGRect]) {
+        value.append(contentsOf: nextValue())
+    }
+}
+
+private extension View {
+    /// Reports this view's on-screen frame so the floating `+` steps aside rather than covering it.
+    /// Apply before any `.offset` so the reported frame includes it.
+    func floatingButtonObstacle(in space: String, when active: Bool = true) -> some View {
+        background(GeometryReader { geo in
+            Color.clear.preference(
+                key: FloatingButtonObstacleKey.self,
+                value: active ? [geo.frame(in: .named(space))] : []
+            )
+        })
     }
 }
