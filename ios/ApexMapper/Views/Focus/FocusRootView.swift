@@ -418,8 +418,7 @@ struct FocusHeaderView: View {
     var body: some View {
         HStack(spacing: 8) {
             Button(action: onOpenProject) {
-                FocusApexGlyph()
-                    .frame(width: 28, height: 26)
+                BrandMark(size: 36)
                     .frame(width: 44, height: 44)
                     .contentShape(Rectangle())
             }
@@ -480,43 +479,6 @@ struct FocusHeaderView: View {
         .padding(.vertical, 4)
         .frame(height: 52)
         .background(FocusTheme.Palette.obsidian.ignoresSafeArea(edges: .top))
-    }
-}
-
-/// Crisp Volt + Cyan Apex geometric mark matching the Focus header.
-private struct FocusApexGlyph: View {
-    var body: some View {
-        Canvas { ctx, size in
-            let sx = size.width / 32
-            let sy = size.height / 30
-            func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x * sx, y: y * sy) }
-
-            var outer = Path()
-            outer.move(to: p(2, 26))
-            outer.addLine(to: p(16, 3))
-            outer.addLine(to: p(30, 26))
-            outer.addLine(to: p(23, 26))
-            outer.addLine(to: p(16, 14))
-            outer.addLine(to: p(9, 26))
-            outer.closeSubpath()
-
-            ctx.stroke(
-                outer,
-                with: .color(FocusTheme.Palette.volt),
-                style: StrokeStyle(lineWidth: 2.3, lineCap: .round, lineJoin: .round)
-            )
-
-            var inner = Path()
-            inner.move(to: p(12, 27))
-            inner.addLine(to: p(16, 20))
-            inner.addLine(to: p(20, 27))
-
-            ctx.stroke(
-                inner,
-                with: .color(FocusTheme.Palette.cyan),
-                style: StrokeStyle(lineWidth: 2.3, lineCap: .round, lineJoin: .round)
-            )
-        }
     }
 }
 
@@ -604,6 +566,8 @@ private struct FocusProjectSheet: View {
                         .background(FocusTheme.Palette.chip, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
                     .buttonStyle(ApexPressStyle())
+
+                    BrandFooter()
                 }
                 .padding(16)
             }
