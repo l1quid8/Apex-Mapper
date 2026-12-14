@@ -28,6 +28,10 @@ enum ApexTheme {
         static var action: SwiftUI.Color { isFocus ? rgb(216, 255, 62) : rgb(90, 77, 224) }
         /// Text and icons drawn on a solid `action` fill.
         static var onAction: SwiftUI.Color { isFocus ? rgb(17, 22, 9) : .white }
+        /// Carets and selection in fields with a white background, where volt would vanish.
+        static var onLightField: SwiftUI.Color { isFocus ? rgb(17, 22, 9) : action }
+        /// Backing for a mark on a scene-coloured fill, so the mark keeps its contrast on dark swatches.
+        static var markBacking: SwiftUI.Color { isFocus ? action : .clear }
         /// Secondary accent: Optic Cyan in Focus, mint in Classic. Always carries dark text.
         static var activeTab: SwiftUI.Color { isFocus ? rgb(34, 211, 238) : SwiftUI.Color(red: 0.42, green: 1, blue: 0.65) }
         static var destructive: SwiftUI.Color { isFocus ? rgb(255, 51, 85) : SwiftUI.Color(red: 1.0, green: 0.27, blue: 0.23) }

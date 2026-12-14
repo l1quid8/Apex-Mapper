@@ -166,6 +166,8 @@ struct ScenesSheet: View {
                         Image(systemName: "checkmark")
                             .font(.system(size: 14, weight: .bold))
                             .foregroundStyle(ApexTheme.Palette.onAction)
+                            .frame(width: 24, height: 24)
+                            .background(ApexTheme.Palette.markBacking, in: Circle())
                     } else {
                         Circle()
                             .fill(colour)

@@ -192,7 +192,7 @@ struct VisualBrowserView: View {
             )
                 .font(.system(size: 15))
                 .foregroundStyle(.black)
-                .tint(ApexTheme.Palette.action)
+                .tint(ApexTheme.Palette.onLightField)
                 .autocorrectionDisabled()
             if !searchText.isEmpty {
                 Button { searchText = "" } label: {

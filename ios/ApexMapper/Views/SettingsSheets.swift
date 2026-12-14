@@ -130,7 +130,7 @@ struct MappingDesignSheet: View {
                         get: { styleBinding.wrappedValue.secondaryColorHex },
                         set: { styleBinding.wrappedValue.secondaryColorHex = $0 }
                     ))
-                    colorRow(editingExternal ? "Border Color" : "Border and Pin Color", hex: Binding(
+                    colorRow(editingExternal ? "Border Color" : "Border and Pin Color", remapsDefaults: false, hex: Binding(
                         get: { styleBinding.wrappedValue.borderColorHex },
                         set: { styleBinding.wrappedValue.borderColorHex = $0 }
                     ))
@@ -278,14 +278,16 @@ struct MappingDesignSheet: View {
         }
     }
 
-    private func colorRow(_ title: String, hex: Binding<String>) -> some View {
+    /// `remapsDefaults` mirrors how the canvas draws the colour: primary and secondary go through
+    /// `ApexTheme.mappingHex`, the border is drawn exactly as stored.
+    private func colorRow(_ title: String, remapsDefaults: Bool = true, hex: Binding<String>) -> some View {
         HStack {
             Text(title)
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(ApexTheme.Palette.textPrimary)
             Spacer()
             ColorPicker("", selection: Binding(
-                get: { Color(studioHex: ApexTheme.mappingHex(hex.wrappedValue)) },
+                get: { Color(studioHex: remapsDefaults ? ApexTheme.mappingHex(hex.wrappedValue) : hex.wrappedValue) },
                 set: { hex.wrappedValue = $0.studioHexString }
             ), supportsOpacity: false)
             .labelsHidden()
