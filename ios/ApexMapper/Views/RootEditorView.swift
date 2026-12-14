@@ -41,9 +41,6 @@ struct RootEditorView: View {
         .onChange(of: store.preferences.interfaceStyle) { _, newStyle in
             if newStyle == .classic {
                 timeline = false
-                if store.isTimelinePreviewActive {
-                    store.exitTimelinePreview()
-                }
             }
         }
     }

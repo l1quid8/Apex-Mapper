@@ -332,9 +332,19 @@ final class ProjectStore: ObservableObject {
         for idx in restored.mapping.warpViews.indices {
             restored.mapping.warpViews[idx].isSelected = (restored.mapping.warpViews[idx].warpID == resolvedWarpID)
         }
+        let previousCorner = selectedCornerIndex
+        let keptSameWarp = (resolvedWarpID != nil && resolvedWarpID == selectedWarpID)
         document = restored
         selectedWarpID = resolvedWarpID
-        selectedCornerIndex = nil
+        if keptSameWarp,
+           let corner = previousCorner,
+           let warpID = resolvedWarpID,
+           let warp = restored.warpView(id: warpID),
+           warp.points.indices.contains(corner) {
+            selectedCornerIndex = corner
+        } else {
+            selectedCornerIndex = nil
+        }
         activeSnapTarget = nil
 
         clampTransportToTimeline()
@@ -368,9 +378,19 @@ final class ProjectStore: ObservableObject {
         for idx in restored.mapping.warpViews.indices {
             restored.mapping.warpViews[idx].isSelected = (restored.mapping.warpViews[idx].warpID == resolvedWarpID)
         }
+        let previousCorner = selectedCornerIndex
+        let keptSameWarp = (resolvedWarpID != nil && resolvedWarpID == selectedWarpID)
         document = restored
         selectedWarpID = resolvedWarpID
-        selectedCornerIndex = nil
+        if keptSameWarp,
+           let corner = previousCorner,
+           let warpID = resolvedWarpID,
+           let warp = restored.warpView(id: warpID),
+           warp.points.indices.contains(corner) {
+            selectedCornerIndex = corner
+        } else {
+            selectedCornerIndex = nil
+        }
         activeSnapTarget = nil
 
         clampTransportToTimeline()

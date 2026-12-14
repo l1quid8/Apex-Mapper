@@ -156,9 +156,20 @@ struct FocusRootView: View {
             VisualBrowserView(store: store, adding: addingVisual)
                 .presentationDetents([.large])
         }
-        .sheet(isPresented: $showScenes) {
+        .sheet(isPresented: $showScenes, onDismiss: {
+            if activeTab == .show && !store.isTimelinePreviewActive {
+                store.enterTimelinePreview()
+            }
+        }) {
             ScenesSheetHost(store: store, thumbnails: sceneThumbnails) {
-                selectTab(.show)
+                showScenes = false
+                if activeTab == .show {
+                    if !store.isTimelinePreviewActive {
+                        store.enterTimelinePreview()
+                    }
+                } else {
+                    selectTab(.show)
+                }
             }
         }
         .alert("Rename Project", isPresented: $showRenameAlert) {

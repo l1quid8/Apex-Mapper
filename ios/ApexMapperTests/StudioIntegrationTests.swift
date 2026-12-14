@@ -881,5 +881,22 @@ final class StudioIntegrationTests: XCTestCase {
         store.selectCorner(2)
         XCTAssertEqual(store.selectedWarp?.warpID, warpID)
         XCTAssertEqual(store.selectedCornerIndex, 2)
+
+        // 4. Undo / Redo on the same surface preserves the active corner target.
+        let originalCorner = try XCTUnwrap(store.selectedWarp?.points[2])
+        store.beginUndoGroup()
+        store.updateCorner(
+            warpID: warpID,
+            cornerIndex: 2,
+            rawPoint: NormalizedPoint(x: originalCorner.x + 0.04, y: originalCorner.y + 0.03),
+            threshold: 0
+        )
+        store.endUndoGroup()
+        store.undo()
+        XCTAssertEqual(store.selectedWarp?.warpID, warpID)
+        XCTAssertEqual(store.selectedCornerIndex, 2)
+        store.redo()
+        XCTAssertEqual(store.selectedWarp?.warpID, warpID)
+        XCTAssertEqual(store.selectedCornerIndex, 2)
     }
 }
