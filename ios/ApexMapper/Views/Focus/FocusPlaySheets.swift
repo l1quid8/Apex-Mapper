@@ -28,6 +28,7 @@ struct FocusMoreSheetView: View {
     @ObservedObject var store: ProjectStore
     let onSelectTool: (FocusPlaySheet) -> Void
     let onOpenBrowser: () -> Void
+    let onOpenScenes: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     private struct ToolRow: Identifiable {
@@ -58,6 +59,14 @@ struct FocusMoreSheetView: View {
             },
             ToolRow(id: "effects", title: "Effects", subtitle: "Add pre-crop or post-crop real-time FX", systemImage: "waveform.path.ecg") {
                 onSelectTool(.effects)
+            },
+            ToolRow(
+                id: "scenes",
+                title: "Scenes",
+                subtitle: "Active: \(store.activeScene?.name ?? "Scene 1") · Capture, recall, rename, or delete",
+                systemImage: "film.stack"
+            ) {
+                onOpenScenes()
             }
         ]
 

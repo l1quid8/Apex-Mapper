@@ -407,7 +407,7 @@ struct GeneralSettingsSheet: View {
                             ForEach(InterfaceStyle.allCases) { style in
                                 let isOn = store.preferences.interfaceStyle == style
                                 Button {
-                                    store.preferences.interfaceStyle = style
+                                    store.setInterfaceStyle(style)
                                 } label: {
                                     Text(style == .focus ? "New (Focus)" : "Classic (v1.0)")
                                         .font(.system(size: 14, weight: .semibold))
