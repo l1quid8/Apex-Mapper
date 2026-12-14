@@ -578,6 +578,14 @@ final class ProjectStore: ObservableObject {
         commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
     }
 
+    func setInterfaceStyle(_ style: InterfaceStyle) {
+        guard preferences.interfaceStyle != style else { return }
+        if style == .classic, isTimelinePreviewActive {
+            exitTimelinePreview()
+        }
+        preferences.interfaceStyle = style
+    }
+
     func selectWarp(_ warpID: String?) {
         if selectedWarpID != warpID {
             selectedCornerIndex = nil

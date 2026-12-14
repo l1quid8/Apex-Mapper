@@ -179,6 +179,7 @@ struct MappingCanvasView: View {
                 let norm = map.normalized(location)
                 setSelectedEdgePoint(nil)
                 store.selectWarp(hitTestWarp(at: norm))
+                store.selectCorner(nil)
             }
             .gesture(canvasDragGesture(fitted: fitted, map: map), including: .all)
             .simultaneousGesture(magnifyGesture(fitted: fitted), including: viewport != nil ? .all : .subviews)
@@ -550,7 +551,7 @@ struct MappingCanvasView: View {
 
         return ZStack {
             Circle()
-                .stroke(isHighlighted ? ApexTheme.Palette.activeTab : borderColor, lineWidth: 2.0)
+                .stroke(isHighlighted ? ApexTheme.Palette.activeTab : borderColor, lineWidth: isHighlighted ? 3.0 : 2.0)
                 .background(Circle().fill(.black.opacity(0.08)))
                 .frame(width: pinDiameter, height: pinDiameter)
                 .shadow(color: .black.opacity(0.7), radius: 2)
@@ -564,8 +565,14 @@ struct MappingCanvasView: View {
         .contentShape(Circle())
         .position(pos)
         .accessibilityLabel("Quad corner \(cornerLabels[cornerIndex])")
+        .accessibilityAddTraits(isHighlighted ? .isSelected : [])
+        .onTapGesture {
+            setSelectedEdgePoint(nil)
+            store.selectWarp(warpID)
+            store.selectCorner(cornerIndex)
+        }
         .highPriorityGesture(
-            DragGesture(minimumDistance: 1, coordinateSpace: .named(Self.canvasSpace))
+            DragGesture(minimumDistance: 2, coordinateSpace: .named(Self.canvasSpace))
                 .onChanged { value in
                     if cornerDragBaseline == nil || cornerDragBaseline?.warpID != warpID || cornerDragBaseline?.index != cornerIndex {
                         setSelectedEdgePoint(nil)
@@ -599,12 +606,13 @@ struct MappingCanvasView: View {
         let p0 = warp.points[side % 4]
         let p1 = warp.points[(side + 1) % 4]
         let mid = NormalizedPoint(x: (p0.x + p1.x) * 0.5, y: (p0.y + p1.y) * 0.5)
+        let isHighlighted = highlightedCorner == side
         let style = store.preferences.deviceMappingStyle
         let pinDiameter = CGFloat(style.pinSize)
         let borderColor = Color(studioHex: style.borderColorHex)
 
         return Circle()
-            .stroke(borderColor, lineWidth: 2.0)
+            .stroke(isHighlighted ? ApexTheme.Palette.activeTab : borderColor, lineWidth: isHighlighted ? 3.0 : 2.0)
             .background(Circle().fill(.black.opacity(0.08)))
             .frame(width: pinDiameter, height: pinDiameter)
             .shadow(color: .black.opacity(0.7), radius: 2)
@@ -612,10 +620,17 @@ struct MappingCanvasView: View {
             .contentShape(Circle())
             .position(map.screen(mid))
             .accessibilityLabel("Circle \(circleEdgeLabels[side]) edge")
+            .accessibilityAddTraits(isHighlighted ? .isSelected : [])
+            .onTapGesture {
+                setSelectedEdgePoint(nil)
+                store.selectWarp(warp.warpID)
+                store.selectCorner(side)
+            }
             .highPriorityGesture(
-                DragGesture(minimumDistance: 1, coordinateSpace: .named(Self.canvasSpace))
+                DragGesture(minimumDistance: 2, coordinateSpace: .named(Self.canvasSpace))
                     .onChanged { value in
                         if circleEdgeDragBaseline == nil || circleEdgeDragBaseline?.warpID != warp.warpID || circleEdgeDragBaseline?.side != side {
+                            store.selectCorner(side)
                             store.pushUndoSnapshot()
                             circleEdgeDragBaseline = (warp.warpID, side, warp)
                         }

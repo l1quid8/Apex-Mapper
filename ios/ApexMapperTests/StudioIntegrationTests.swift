@@ -836,4 +836,50 @@ final class StudioIntegrationTests: XCTestCase {
         store.undo()
         XCTAssertEqual(store.activeSlot?.maskWarpIDs, [])
     }
+
+    func testFocusReviewFollowUpsClassicSwitchAndAccessibilityStepping() async throws {
+        let store = freshStore()
+
+        // 1. Switching to Classic from Show while timeline preview is active must exit preview cleanly.
+        let scene = store.captureScene(name: "Scene 2")
+        XCTAssertNotNil(store.appendClip(sceneID: scene.id))
+        store.enterTimelinePreview()
+        XCTAssertTrue(store.isTimelinePreviewActive)
+
+        store.setInterfaceStyle(.classic)
+        XCTAssertEqual(store.preferences.interfaceStyle, .classic)
+        XCTAssertFalse(store.isTimelinePreviewActive, "Switching to Classic must exit timeline preview")
+        XCTAssertFalse(store.isPlaying)
+        XCTAssertEqual(store.scenes.count, 2)
+
+        store.setInterfaceStyle(.focus)
+        XCTAssertEqual(store.preferences.interfaceStyle, .focus)
+
+        // 2. FocusXYPair VoiceOver stepping clamps properly and reset only touches the active pair.
+        var params = SlotAdjustParams.default
+        FocusXYPair.color.apply(x: 0.98, y: 0.02, to: &params)
+        FocusXYPair.light.apply(x: 0.72, y: 0.35, to: &params)
+
+        let steppedColor = FocusXYPair.color.stepped(dx: 0.05, dy: -0.05, from: params)
+        XCTAssertEqual(steppedColor.hue, 1.0, accuracy: 1e-6)
+        XCTAssertEqual(steppedColor.saturation, 0.0, accuracy: 1e-6)
+        XCTAssertEqual(steppedColor.brightness, 0.72, accuracy: 1e-6)
+
+        var resetColor = steppedColor
+        FocusXYPair.color.reset(in: &resetColor)
+        XCTAssertEqual(resetColor.hue, SlotAdjustParams.default.hue, accuracy: 1e-6)
+        XCTAssertEqual(resetColor.saturation, SlotAdjustParams.default.saturation, accuracy: 1e-6)
+        XCTAssertEqual(resetColor.brightness, 0.72, accuracy: 1e-6)
+
+        // 3. Clearing warp selection leaves selectedWarp nil and selecting a corner tracks accurately.
+        let warpID = try XCTUnwrap(store.document.mapping.warpViews.first?.warpID)
+        store.selectWarp(nil)
+        XCTAssertNil(store.selectedWarp)
+        XCTAssertNil(store.selectedCornerIndex)
+
+        store.selectWarp(warpID)
+        store.selectCorner(2)
+        XCTAssertEqual(store.selectedWarp?.warpID, warpID)
+        XCTAssertEqual(store.selectedCornerIndex, 2)
+    }
 }

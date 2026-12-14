@@ -7,6 +7,7 @@ import ApexRender
 struct FocusPlayWorkspaceView: View {
     @ObservedObject var store: ProjectStore
     let onOpenBrowser: (Bool) -> Void
+    let onOpenScenes: () -> Void
     let onHideHUD: () -> Void
 
     @State private var selectedPair: FocusXYPair = .color
@@ -53,6 +54,12 @@ struct FocusPlayWorkspaceView: View {
                         activeSheet = nil
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
                             onOpenBrowser(false)
+                        }
+                    },
+                    onOpenScenes: {
+                        activeSheet = nil
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) {
+                            onOpenScenes()
                         }
                     }
                 )
@@ -178,27 +185,51 @@ struct FocusPlayWorkspaceView: View {
 
             Spacer(minLength: 4)
 
-            Button {
-                if monitor != .projector {
-                    monitor = .projector
-                } else {
-                    closeUp.toggle()
+            HStack(spacing: 6) {
+                Button(action: onOpenScenes) {
+                    HStack(spacing: 5) {
+                        Image(systemName: "film.stack")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(FocusTheme.Palette.volt)
+                        Text(store.activeScene?.name ?? "Scene 1")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(.white)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                    }
+                    .padding(.horizontal, 10)
+                    .frame(height: 32)
+                    .background(FocusTheme.Palette.navPill, in: Capsule())
+                    .overlay(Capsule().stroke(FocusTheme.Palette.hairline, lineWidth: 1))
                 }
-            } label: {
-                HStack(spacing: 5) {
-                    Image(systemName: closeUp && monitor == .projector ? "viewfinder" : "arrow.up.left.and.arrow.down.right")
-                        .font(.system(size: 12, weight: .semibold))
-                    Text(monitor != .projector ? monitor.rawValue : (closeUp ? "Full frame" : "Fit surfaces"))
-                        .font(.system(size: 12, weight: .semibold))
+                .buttonStyle(.plain)
+                .accessibilityLabel("Scenes, \(store.activeScene?.name ?? "Scene 1")")
+                .accessibilityHint("Open scenes to capture, recall, rename, or delete")
+
+                Button {
+                    if monitor != .projector {
+                        monitor = .projector
+                    } else {
+                        closeUp.toggle()
+                    }
+                } label: {
+                    HStack(spacing: 5) {
+                        Image(systemName: closeUp && monitor == .projector ? "viewfinder" : "arrow.up.left.and.arrow.down.right")
+                            .font(.system(size: 12, weight: .semibold))
+                        Text(monitor != .projector ? monitor.rawValue : (closeUp ? "Full frame" : "Fit surfaces"))
+                            .font(.system(size: 12, weight: .semibold))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
+                    }
+                    .foregroundStyle(FocusTheme.Palette.textSecondary)
+                    .padding(.horizontal, 10)
+                    .frame(height: 32)
+                    .background(FocusTheme.Palette.navPill, in: Capsule())
+                    .overlay(Capsule().stroke(FocusTheme.Palette.hairline, lineWidth: 1))
                 }
-                .foregroundStyle(FocusTheme.Palette.textSecondary)
-                .padding(.horizontal, 12)
-                .frame(height: 32)
-                .background(FocusTheme.Palette.navPill, in: Capsule())
-                .overlay(Capsule().stroke(FocusTheme.Palette.hairline, lineWidth: 1))
+                .buttonStyle(.plain)
+                .accessibilityLabel(closeUp ? "Show full frame" : "Fit mapped surfaces")
             }
-            .buttonStyle(.plain)
-            .accessibilityLabel(closeUp ? "Show full frame" : "Fit mapped surfaces")
 
             Spacer(minLength: 4)
 

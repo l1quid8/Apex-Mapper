@@ -39,7 +39,14 @@ struct FocusMapWorkspaceView: View {
     private static let stageInset: CGFloat = 10
 
     private var selectedWarp: WarpView? {
-        store.selectedWarp ?? store.document.mapping.warpViews.first
+        store.selectedWarp
+    }
+
+    private func resolvedTargetCorner(from cornerIndex: Int?) -> Int {
+        if let cornerIndex, (0..<4).contains(cornerIndex) {
+            return cornerIndex
+        }
+        return 4
     }
 
     private var canvasActiveTool: MapShapeTool {
@@ -107,13 +114,33 @@ struct FocusMapWorkspaceView: View {
                 await MainActor.run { pickedPhotoItem = nil }
             }
         }
-        .onChange(of: store.selectedWarpID) { _, _ in
+        .onAppear {
+            if store.selectedWarpID == nil, let firstID = store.document.mapping.warpViews.first?.warpID {
+                store.selectWarp(firstID)
+            }
+            targetCorner = resolvedTargetCorner(from: store.selectedCornerIndex)
+        }
+        .onChange(of: store.selectedWarpID) { _, newID in
             showingTargetPicker = false
+            if newID == nil {
+                inlinePanel = .none
+                isAddingPointOnCanvas = false
+                selectedEdgePointID = nil
+            }
             syncEdgeSelectionForCurrentSide()
             if let w = selectedWarp, w.kind == .sphere {
                 if mode == .warp { mode = .position }
                 if inlinePanel == .rounded || inlinePanel == .bendCurve { inlinePanel = .none }
                 isAddingPointOnCanvas = false
+            }
+        }
+        .onChange(of: store.selectedCornerIndex) { _, cornerIndex in
+            let next = resolvedTargetCorner(from: cornerIndex)
+            if targetCorner != next {
+                targetCorner = next
+            }
+            if cornerIndex != nil {
+                showingTargetPicker = false
             }
         }
         .onChange(of: store.document.name) { _, _ in
@@ -285,9 +312,22 @@ struct FocusMapWorkspaceView: View {
                 }
             } else {
                 Spacer()
-                Text("Tap + to add a projection surface")
-                    .font(.system(size: 14, weight: .medium))
-                    .foregroundStyle(FocusTheme.Palette.textSecondary)
+                if store.document.mapping.warpViews.isEmpty {
+                    Text("Tap + to add a projection surface")
+                        .font(.system(size: 14, weight: .medium))
+                        .foregroundStyle(FocusTheme.Palette.textSecondary)
+                } else {
+                    VStack(spacing: 6) {
+                        Text("No surface selected")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(.white)
+                        Text("Tap a surface chip above or a shape on the canvas to edit.")
+                            .font(.system(size: 13))
+                            .foregroundStyle(FocusTheme.Palette.textSecondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .padding(.horizontal, 16)
+                }
                 Spacer()
             }
         }
@@ -328,6 +368,7 @@ struct FocusMapWorkspaceView: View {
                             )
                             Button {
                                 store.selectWarp(warp.warpID)
+                                store.selectCorner(nil)
                                 showingTargetPicker = false
                                 if inlinePanel == .toolsMenu { inlinePanel = .none }
                             } label: {
@@ -569,6 +610,13 @@ struct FocusMapWorkspaceView: View {
 
     private func relativeTrackpad(for warp: WarpView) -> some View {
         let accent = mode == .warp ? FocusTheme.Palette.cyan : FocusTheme.Palette.volt
+        let pt = MapPadGeometryMath.readoutPoint(
+            warp: warp,
+            mode: mode,
+            cornerIndex: targetCorner,
+            sideIndex: targetSide,
+            selectedEdgePointID: selectedEdgePointID
+        )
         let hintText: String = {
             if !warp.isVisible { return "Hidden · Show in Layers" }
             if mode == .warp { return "Drag to bend \(MapPadGeometryMath.sideLabels[targetSide % 4].lowercased()) edge" }
@@ -656,7 +704,7 @@ struct FocusMapWorkspaceView: View {
             .gesture(
                 DragGesture(minimumDistance: 1)
                     .onChanged { value in
-                        guard warp.isVisible else { return }
+                        guard warp.isVisible, store.selectedWarpID == warp.warpID else { return }
                         if padBaseline == nil {
                             let existingEdge = MapPadGeometryMath.activeEdgePoint(
                                 in: warp,
@@ -721,6 +769,56 @@ struct FocusMapWorkspaceView: View {
         .frame(minHeight: 112)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(activeTargetTitle(for: warp)) trackpad")
+        .accessibilityValue("X \(Int((pt.x * 100).rounded())) percent, Y \(Int((pt.y * 100).rounded())) percent")
+        .accessibilityAdjustableAction { direction in
+            let step = direction == .increment ? 0.02 : -0.02
+            nudgeFromAccessibility(dx: step, dy: 0, warp: warp)
+        }
+        .accessibilityAction(named: "Nudge Right") {
+            nudgeFromAccessibility(dx: 0.02, dy: 0, warp: warp)
+        }
+        .accessibilityAction(named: "Nudge Left") {
+            nudgeFromAccessibility(dx: -0.02, dy: 0, warp: warp)
+        }
+        .accessibilityAction(named: "Nudge Down") {
+            nudgeFromAccessibility(dx: 0, dy: 0.02, warp: warp)
+        }
+        .accessibilityAction(named: "Nudge Up") {
+            nudgeFromAccessibility(dx: 0, dy: -0.02, warp: warp)
+        }
+    }
+
+    private func nudgeFromAccessibility(dx: Double, dy: Double, warp: WarpView) {
+        guard warp.isVisible, store.selectedWarpID == warp.warpID else { return }
+        let existingEdge = MapPadGeometryMath.activeEdgePoint(
+            in: warp,
+            side: targetSide,
+            preferredID: selectedEdgePointID
+        )
+        let edgeID = existingEdge?.id ?? UUID().uuidString
+        guard let result = MapPadGeometryMath.applyingPadDelta(
+            to: warp,
+            mode: mode,
+            cornerIndex: targetCorner,
+            sideIndex: targetSide,
+            edgePointID: edgeID,
+            deltaX: dx,
+            deltaY: dy,
+            allWarps: store.document.mapping.warpViews,
+            canvasRect: store.document.mapping.canvasRect,
+            snapEnabled: store.isSnappingEnabled,
+            precision: precisionMode,
+            zoom: viewport.zoom
+        ) else {
+            return
+        }
+        store.beginUndoGroup()
+        store.activeSnapTarget = nil
+        if let activeEdgeID = result.activeEdgeID {
+            selectedEdgePointID = activeEdgeID
+        }
+        store.replaceWarpGeometry(result.warp)
+        store.endUndoGroup()
     }
 
     // MARK: - Bottom Switches (`Snap`, `Curve`, `Precision`)
