@@ -39,6 +39,7 @@ import { Paywall } from "./PaywallSheet";
 import { focusView } from "./focusView";
 import { nudge } from "./controls";
 import { Desktop } from "./Desktop";
+import { Lab } from "./desk/lab";
 import { useStudioLoop } from "./loop";
 const desktopParam =
   typeof location !== "undefined" &&
@@ -799,6 +800,16 @@ function DesktopRoot() {
     </>
   );
 }
+// Development bench for one desktop module at a time: /?desktop&lab=<name>.
+const labParam = import.meta.env.DEV
+  ? new URLSearchParams(location.search).get("lab")
+  : null;
 createRoot(document.getElementById("root")!).render(
-  desktopParam && !mockupParam ? <DesktopRoot /> : <Frame />,
+  desktopParam && labParam ? (
+    <Lab app={app} name={labParam} />
+  ) : desktopParam && !mockupParam ? (
+    <DesktopRoot />
+  ) : (
+    <Frame />
+  ),
 );
