@@ -1,0 +1,65 @@
+.dkLaneRow {
+  position: relative;
+  /* Drawn inside the row so the plot keeps the full metrics height. */
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.dkLaneRow[data-selected="true"] {
+  background: rgba(34, 211, 238, 0.06);
+}
+.dkLaneClip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  touch-action: none;
+  user-select: none;
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+.dkLaneSvg {
+  display: block;
+  overflow: visible;
+}
+.dkLaneBase {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.dkLaneCurve {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.dkLaneKey {
+  fill: var(--volt);
+  stroke: #080a0e;
+  stroke-width: 1.5;
+  cursor: grab;
+}
+.dkLaneKey:hover,
+.dkLaneKeyOn {
+  fill: #fff;
+}
+.dkLaneKeyOn {
+  cursor: grabbing;
+}
+.dtRoot .dkLaneKey:focus-visible {
+  outline: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+}
+.dkLaneTip {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 8px));
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #11151c;
+  color: #f1f5fa;
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
