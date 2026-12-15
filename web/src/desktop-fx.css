@@ -1,0 +1,40 @@
+/* Desktop-only FX layout: the signal chain wraps inside the Inspector instead
+   of scrolling sideways. Scoped to .dtInspectorBody so phone layouts are
+   untouched. */
+.dtInspectorBody .effects {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+.dtInspectorBody .effects > *,
+.dtInspectorBody .effects .params,
+.dtInspectorBody .effects .params > label {
+  min-width: 0;
+  max-width: 100%;
+}
+.dtInspectorBody .effects input[type="range"] {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.dtInspectorBody .effects .row.scroll {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.dtInspectorBody .effects .row.signal > small {
+  flex-basis: 100%;
+}
+.dtInspectorBody .effects .row.signal > button {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.dtInspectorBody .effects .palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.dtInspectorBody .effects .palette > strong {
+  flex-basis: 100%;
+}
