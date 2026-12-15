@@ -43,12 +43,30 @@ export function Vault({ app }: Props) {
     app.open("");
     app.toast(slot.name);
   }
-  function video(file: File) {
+  async function video(file: File) {
     const ext = file.name.match(/\.([^.]+)$/)?.[1];
-    if (
+    const image =
       file.type.startsWith("image/") ||
-      (!file.type && /^(png|jpe?g|gif|webp|avif|heic|bmp)$/i.test(ext ?? ""))
-    ) {
+      (!file.type && /^(png|jpe?g|gif|webp|avif|heic|bmp)$/i.test(ext ?? ""));
+    // Desktop keeps the file on disk first, so a reopened project still finds it.
+    if (app.hasVault) {
+      const saved = await app.remember(
+        file.name,
+        file,
+        image ? "image" : "video",
+      );
+      if (saved) {
+        apply(
+          make(file.name, {
+            kind: image ? "image" : "video",
+            name: file.name,
+            ext,
+          }),
+        );
+        return;
+      }
+    }
+    if (image) {
       const img = new Image(),
         url = URL.createObjectURL(file);
       img.onload = () => {
@@ -109,15 +127,35 @@ export function Vault({ app }: Props) {
       app.refresh();
     }
   }
+  // Desktop only: saved files first, then any file the project still wants but
+  // cannot find, so a missing slot always has a Relink control in reach. The
+  // browser build keeps its session-only list untouched.
+  const wanted = app.hasVault
+    ? app.doc.play.slots
+        .filter((s) => ["video", "image"].includes(s.input.kind))
+        .map((s) => s.input.name)
+    : [];
+  const names = [
+    "apex-demo-pulse.mp4",
+    ...new Set([...app.media.keys(), ...app.mediaEntries.keys(), ...wanted]),
+  ];
+  const kind = (name: string) =>
+    app.media.get(name) instanceof HTMLImageElement ||
+    app.mediaEntries.get(name)?.kind === "image" ||
+    app.doc.play.slots.some(
+      (s) => s.input.name === name && s.input.kind === "image",
+    )
+      ? "image"
+      : "video";
   const media = () =>
-    ["apex-demo-pulse.mp4", ...app.media.keys()]
+    names
       .filter((name) =>
         words.every((w) =>
           (
             name +
             (name === "apex-demo-pulse.mp4"
               ? " demo video loop"
-              : app.media.get(name) instanceof HTMLImageElement
+              : kind(name) === "image"
                 ? " photo image"
                 : " videos")
           )
@@ -125,30 +163,70 @@ export function Vault({ app }: Props) {
             .includes(w),
         ),
       )
-      .map((name) => (
-        <button
-          key={name}
-          onClick={() =>
-            apply(
-              make(name, {
-                kind:
-                  app.media.get(name) instanceof HTMLImageElement
-                    ? "image"
-                    : "video",
-                name,
-                ext: name.split(".").pop(),
-              }),
-            )
-          }
-        >
-          {app.media.get(name) instanceof HTMLImageElement ? (
-            <img width="48" height="36" alt="" src={app.media.get(name)!.src} />
-          ) : (
-            <Video />
-          )}
-          {name === "apex-demo-pulse.mp4" ? "Demo Video Loop" : name}
-        </button>
-      ));
+      .map((name) => {
+        const element = app.media.get(name);
+        // The browser build is session-only, so an unloaded file is expected
+        // there and gets no warning; desktop promises it back after restart.
+        const problem = app.hasVault
+          ? (app.mediaErrors.get(name) ??
+            (element || name === "apex-demo-pulse.mp4"
+              ? undefined
+              : app.mediaRestoring
+                ? "Reading from disk…"
+                : "File not on this Mac"))
+          : undefined;
+        return (
+          <div
+            key={name}
+            className={problem ? "mediaTile missing" : "mediaTile"}
+          >
+            <button
+              onClick={() =>
+                apply(
+                  make(name, {
+                    kind: kind(name),
+                    name,
+                    ext: name.split(".").pop(),
+                  }),
+                )
+              }
+            >
+              {element instanceof HTMLImageElement ? (
+                <img width="48" height="36" alt="" src={element.src} />
+              ) : (
+                <Video />
+              )}
+              {name === "apex-demo-pulse.mp4" ? "Demo Video Loop" : name}
+            </button>
+            {problem && (
+              <p role="status">
+                {problem}
+                <label className="file">
+                  Relink
+                  <input
+                    type="file"
+                    accept=".mp4,.mov,.m4v,video/*,image/*"
+                    onChange={async (e) => {
+                      const f = e.target.files?.[0];
+                      e.target.value = "";
+                      if (f) await app.relink(name, f);
+                    }}
+                  />
+                </label>
+              </p>
+            )}
+            {app.hasVault && app.mediaEntries.has(name) && (
+              <button
+                className="forget"
+                onClick={() => void app.forget(name)}
+                aria-label={"Remove " + name + " from this Mac"}
+              >
+                <X />
+              </button>
+            )}
+          </div>
+        );
+      });
   const list = (category: string) => {
     const ids = groups[category] ?? groups.Shaders;
     return ids
@@ -280,7 +358,10 @@ export function Vault({ app }: Props) {
           Use {color}
         </button>
       </div>
-      <p>Hold to audition on both screens. Release to restore, tap to keep.</p>
+      <p>
+        Hold to audition on both screens. Release to restore, tap to keep.
+        {app.mediaBusy && <span role="status"> Saving to this Mac…</span>}
+      </p>
       {grid ? (
         <div className="tileGrid">
           {results.length ? results : <p>No matches. Try a shorter search.</p>}
