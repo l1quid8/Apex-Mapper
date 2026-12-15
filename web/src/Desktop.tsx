@@ -1,12 +1,10 @@
 import {
   useEffect,
   useLayoutEffect,
-  useMemo,
   useReducer,
   useRef,
   useState,
   type CSSProperties,
-  type PointerEvent,
 } from "react";
 import {
   BoxSelect,
@@ -32,7 +30,6 @@ import {
   Plus,
   Redo2,
   RotateCcw,
-  Scissors,
   Search,
   SkipBack,
   SlidersHorizontal,
@@ -56,7 +53,7 @@ import {
   type Slot,
 } from "./document";
 import { clamp, fitted, warp } from "./geometry";
-import { params, lanesOf, isFX, laneName, split, total } from "./timeline";
+import { total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
 import { kindOf } from "./media";
@@ -79,12 +76,6 @@ import { Effects } from "./Effects";
 import "./desktop.css";
 
 type Icon = LucideIcon;
-const clock = (t: number) =>
-  String(Math.floor(t / 36000)).padStart(2, "0") +
-  ":" +
-  String(Math.floor((t / 600) % 60)).padStart(2, "0") +
-  "." +
-  String(Math.floor((t % 600) / 6)).padStart(2, "0");
 const demo = "apex-demo-pulse.mp4";
 const categories = Object.keys(groups);
 /* ── Project menu and history ─────────────────────────────────────────── */
@@ -1081,255 +1072,6 @@ function Inspector({ app, close }: { app: Studio; close: () => void }) {
   );
 }
 
-/* ── Timeline ─────────────────────────────────────────────────────────── */
-
-function Timeline({ app }: { app: Studio }) {
-  const show = app.doc.play.show,
-    clips = show.clips,
-    scenes = show.scenes,
-    end = total(clips),
-    t = app.playheadTicks,
-    [height, setHeight] = useState(200);
-  const scene = (id: string) => scenes.find((s) => s.id === id);
-  function seek(ticks: number) {
-    app.isTimelinePreviewActive = true;
-    app.playheadTicks = clamp(Math.round(ticks), 0, end);
-    app.refresh();
-  }
-  const scrubbing = useRef(false);
-  const scrub = (e: PointerEvent<HTMLDivElement>) => {
-    if (!scrubbing.current || !end) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    seek(((e.clientX - r.left) / Math.max(1, r.width)) * end);
-  };
-  const ticks = useMemo(() => {
-    const list: number[] = [];
-    for (let i = 0; i <= 8; i++) list.push(Math.round((end * i) / 8));
-    return list;
-  }, [end]);
-  const startOf = (id: string) =>
-    total(
-      clips.slice(
-        0,
-        clips.findIndex((c) => c.id === id),
-      ),
-    );
-  return (
-    <section className="dtTimeline" aria-label="Timeline" style={{ height }}>
-      <header className="dtTimelineHead">
-        <strong>Timeline</strong>
-        <code>{clock(t)}</code>
-        <div className="dtRow">
-          <button
-            className={app.isPlaying ? "on" : ""}
-            disabled={!end}
-            aria-pressed={app.isPlaying}
-            onClick={() => {
-              app.isTimelinePreviewActive = true;
-              app.isPlaying = !app.isPlaying;
-              app.refresh();
-            }}
-          >
-            {app.isPlaying ? <Pause /> : <Play />}
-            {app.isPlaying ? "Pause" : "Play"}
-          </button>
-          <button
-            disabled={!clips.length}
-            onClick={() => {
-              let start = 0;
-              const clip = clips.find((c) => {
-                const inside = t > start && t < start + c.durationTicks;
-                start += c.durationTicks;
-                return inside;
-              });
-              if (!clip) return;
-              const at = t - startOf(clip.id);
-              app.edit(
-                "Split clip",
-                () => {
-                  const right = split(clip, at);
-                  if (right) clips.splice(clips.indexOf(clip) + 1, 0, right);
-                },
-                true,
-              );
-            }}
-          >
-            <Scissors />
-            Split
-          </button>
-          <button
-            className="dtDanger"
-            disabled={!clips.length}
-            onClick={() => {
-              let start = 0;
-              const index = clips.findIndex((c) => {
-                const inside = t >= start && t <= start + c.durationTicks;
-                start += c.durationTicks;
-                return inside;
-              });
-              if (index < 0) return;
-              app.edit(
-                "Delete clip",
-                () => {
-                  clips.splice(index, 1);
-                  app.playheadTicks = Math.min(t, total(clips));
-                  if (!clips.length) app.isPlaying = false;
-                },
-                true,
-              );
-            }}
-          >
-            <Trash2 />
-            Delete
-          </button>
-          <button
-            onClick={() => {
-              const active = scene(show.activeSceneID) ?? scenes[0];
-              if (!active) return;
-              app.edit(
-                "Append " + active.name,
-                () => {
-                  clips.push({
-                    id: crypto.randomUUID(),
-                    sceneID: active.id,
-                    durationTicks: 1800,
-                    sourceStartTicks: 0,
-                    apexParamLanes: [],
-                  });
-                },
-                true,
-              );
-            }}
-          >
-            <Plus />
-            Add {scene(show.activeSceneID)?.name ?? "scene"}
-          </button>
-          <button
-            className="dtIcon"
-            aria-label={height > 80 ? "Collapse timeline" : "Expand timeline"}
-            onClick={() => setHeight(height > 80 ? 56 : 240)}
-          >
-            <ChevronDown />
-          </button>
-        </div>
-      </header>
-      {height > 80 && (
-        <>
-          <div
-            className="dtRuler"
-            onPointerDown={(e) => {
-              scrubbing.current = true;
-              e.currentTarget.setPointerCapture(e.pointerId);
-              scrub(e);
-            }}
-            onPointerMove={scrub}
-            onPointerUp={() => (scrubbing.current = false)}
-            onPointerCancel={() => (scrubbing.current = false)}
-          >
-            {end > 0 &&
-              ticks.map((k, i) => (
-                <span key={i} style={{ left: (k / end) * 100 + "%" }}>
-                  {clock(k)}
-                </span>
-              ))}
-            {!!end && (
-              <i
-                className="dtPlayhead"
-                style={{ left: (t / end) * 100 + "%" }}
-              />
-            )}
-          </div>
-          <div className="dtTracks">
-            <div className="dtLane">
-              <span className="dtLaneLabel">Scenes</span>
-              <div className="dtLaneBody">
-                {clips.map((c) => {
-                  const s = scene(c.sceneID);
-                  return (
-                    <button
-                      key={c.id}
-                      className="dtClip"
-                      style={{
-                        left: (startOf(c.id) / Math.max(1, end)) * 100 + "%",
-                        width:
-                          Math.max(
-                            2,
-                            (c.durationTicks / Math.max(1, end)) * 100,
-                          ) + "%",
-                        borderColor: s?.color ?? "#64748b",
-                        background: (s?.color ?? "#64748b") + "2e",
-                      }}
-                      onClick={() => seek(startOf(c.id) + c.durationTicks / 2)}
-                    >
-                      {s?.name ?? "Scene"}
-                    </button>
-                  );
-                })}
-                {!clips.length && (
-                  <p className="dtEmpty">
-                    No clips yet. Add a scene to start the show.
-                  </p>
-                )}
-              </div>
-            </div>
-            {params.map((param) => {
-              const lane = clips
-                .flatMap((c) => lanesOf(c).map((l) => ({ l, c })))
-                .filter((x) => !isFX(x.l) && x.l.param === param);
-              return (
-                <div className="dtLane" key={param}>
-                  <span className="dtLaneLabel">{param}</span>
-                  <div className="dtLaneBody">
-                    {lane.map(({ l, c }) => {
-                      const left = (startOf(c.id) / Math.max(1, end)) * 100,
-                        width = (c.durationTicks / Math.max(1, end)) * 100;
-                      return l.keyframes.map((k) => (
-                        <i
-                          key={k.id}
-                          className="dtKey"
-                          style={{ left: left + k.time * width + "%" }}
-                          title={param + " " + k.value.toFixed(2)}
-                        />
-                      ));
-                    })}
-                    {!lane.length && <span className="dtEmpty">No curve</span>}
-                  </div>
-                </div>
-              );
-            })}
-            <div className="dtLane">
-              <span className="dtLaneLabel">Effects</span>
-              <div className="dtLaneBody">
-                {clips.flatMap((c) => {
-                  const left = (startOf(c.id) / Math.max(1, end)) * 100,
-                    width = (c.durationTicks / Math.max(1, end)) * 100;
-                  return lanesOf(c)
-                    .filter(isFX)
-                    .flatMap((l) =>
-                      l.keyframes.map((k) => (
-                        <i
-                          key={k.id}
-                          className="dtKey fx"
-                          style={{ left: left + k.time * width + "%" }}
-                          title={laneName(l)}
-                        />
-                      )),
-                    );
-                })}
-                {!clips.some((c) => lanesOf(c).some(isFX)) && (
-                  <span className="dtEmpty">No effect curves</span>
-                )}
-              </div>
-            </div>
-          </div>
-        </>
-      )}
-    </section>
-  );
-}
-
-/* ── Canvas ───────────────────────────────────────────────────────────── */
-
 function Canvas({
   app,
   frame,
@@ -1387,11 +1129,6 @@ function Canvas({
             onClick={() => app.open(app.panel === "Patch" ? "" : "Patch")}
           >
             Patch
-          </button>
-        )}
-        {app.mode === "Show" && (
-          <button onClick={() => app.open(app.panel ? "" : "Sequence")}>
-            {app.panel ? "Close sequence" : "Edit sequence"}
           </button>
         )}
         <span className="dtChip">
@@ -1466,14 +1203,22 @@ function Canvas({
           />
           {/* Restored Stage reads app.frame during render. The first fit
               completes after the frame ref has been attached. */}
-          {box.w > 0 && !app.black && app.mode === "Stage" && <Stage app={app} />}
+          {box.w > 0 && !app.black && app.mode === "Stage" && (
+            <Stage app={app} />
+          )}
           {!app.black &&
             app.mode === "Deck" &&
             app.panel &&
-            !["Tune", "Crop", "FX"].includes(app.panel) && <Deck app={app} />}
-          {!app.black &&
-            ((app.mode === "Show" && !!app.panel) ||
-              app.editingReturnTicks !== null) && <Show app={app} />}
+            ![
+              "Tune",
+              "Crop",
+              "FX",
+              "Audio",
+              "Scenes",
+              "Duration",
+              "Scene color",
+              "Curves",
+            ].includes(app.panel) && <Deck app={app} />}
           {app.black && (
             <button
               className="dtRestore"
@@ -1622,7 +1367,6 @@ export function Desktop({
         </aside>
         <div className="dtMain">
           <Canvas app={app} frame={frame} stage={stage} />
-          <Timeline app={app} />
         </div>
         <Inspector
           app={app}
@@ -1632,6 +1376,7 @@ export function Desktop({
           }}
         />
       </div>
+      <Show app={app} docked />
       {/* Clean projector output target for the desktop host. */}
       {!window.mapperDisplays && (
         <canvas ref={screen} className="dtClean" aria-hidden="true" />
