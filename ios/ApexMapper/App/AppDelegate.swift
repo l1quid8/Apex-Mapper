@@ -1,3 +1,4 @@
+import Combine
 import UIKit
 
 @main
@@ -6,7 +7,14 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
-        true
+        // Unit tests set the entitlement themselves and must never reach StoreKit.
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+            EntitlementStore.shared.$entitlement
+                .receive(on: RunLoop.main)
+                .assign(to: &ProjectStore.shared.$entitlement)
+            EntitlementStore.shared.start()
+        }
+        return true
     }
 
     func application(

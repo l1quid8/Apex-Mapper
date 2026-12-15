@@ -1,4 +1,5 @@
 import Foundation
+import StoreKit
 import ApexCore
 
 /// Result of asking the App Store to sell the unlock.
@@ -49,32 +50,146 @@ final class EntitlementStore: ObservableObject {
         self.resolveTimeout = resolveTimeout
     }
 
+    private var started = false
+    private var refreshGeneration = 0
+
     /// Loads the price and current entitlement, then listens for transactions for the life of the app.
     /// Falls back to `.free` if StoreKit hasn't answered within `resolveTimeout`.
     func start() {
-        // Task 5 implements.
+        guard !started else { return }
+        started = true
+
+        let updates = source.transactionUpdates()
+        Task { [weak self] in
+            for await _ in updates {
+                await self?.refresh()
+            }
+        }
+        Task { [weak self] in await self?.refresh() }
+        Task { [weak self] in await self?.loadPrice() }
+        Task { [weak self, resolveTimeout] in
+            try? await Task.sleep(nanoseconds: UInt64(max(0, resolveTimeout) * 1_000_000_000))
+            guard let self, self.entitlement == .pending else { return }
+            self.entitlement = .free
+        }
     }
 
     /// Re-reads owned products and sets `entitlement` to `.unlocked` or `.free`.
     func refresh() async {
-        // Task 5 implements.
+        refreshGeneration += 1
+        let generation = refreshGeneration
+        let owned = await source.ownedProductIDs()
+        // A newer refresh has started; let it decide.
+        guard generation == refreshGeneration else { return }
+        entitlement = owned.contains(Self.unlockProductID) ? .unlocked : .free
+        if entitlement == .unlocked, purchaseState == .awaitingApproval {
+            purchaseState = .idle
+        }
     }
 
     func purchase() async {
-        // Task 5 implements.
+        guard purchaseState != .purchasing else { return }
+        purchaseState = .purchasing
+        do {
+            switch try await source.purchase(productID: Self.unlockProductID) {
+            case .purchased:
+                await refresh()
+                purchaseState = .idle
+            case .pending:
+                purchaseState = .awaitingApproval
+            case .cancelled:
+                purchaseState = .idle
+            }
+        } catch {
+            purchaseState = .failed(error.localizedDescription)
+        }
     }
 
     func restore() async {
-        // Task 5 implements.
+        do {
+            try await source.restore()
+            if case .failed = purchaseState { purchaseState = .idle }
+        } catch {
+            purchaseState = .failed(error.localizedDescription)
+        }
+        await refresh()
+    }
+
+    private func loadPrice() async {
+        if let price = await source.displayPrice(productID: Self.unlockProductID) {
+            displayPrice = price
+        }
+    }
+}
+
+enum EntitlementSourceError: LocalizedError {
+    case productUnavailable
+    case unverified
+
+    var errorDescription: String? {
+        switch self {
+        case .productUnavailable: "The unlock isn't available right now. Try again later."
+        case .unverified: "The App Store couldn't verify this purchase."
+        }
     }
 }
 
 /// StoreKit 2 implementation of `EntitlementSource`.
 @MainActor
 final class StoreKitEntitlementSource: EntitlementSource {
-    func ownedProductIDs() async -> Set<String> { [] }
-    func transactionUpdates() -> AsyncStream<Void> { AsyncStream { $0.finish() } }
-    func displayPrice(productID: String) async -> String? { nil }
-    func purchase(productID: String) async throws -> PurchaseOutcome { .cancelled }
-    func restore() async throws {}
+    func ownedProductIDs() async -> Set<String> {
+        var owned: Set<String> = []
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let transaction) = result, transaction.revocationDate == nil {
+                owned.insert(transaction.productID)
+            }
+        }
+        return owned
+    }
+
+    func transactionUpdates() -> AsyncStream<Void> {
+        AsyncStream { continuation in
+            let task = Task {
+                for await result in Transaction.updates {
+                    if case .verified(let transaction) = result {
+                        await transaction.finish()
+                    }
+                    continuation.yield()
+                }
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    func displayPrice(productID: String) async -> String? {
+        try? await Product.products(for: [productID]).first?.displayPrice
+    }
+
+    func purchase(productID: String) async throws -> PurchaseOutcome {
+        guard let product = try await Product.products(for: [productID]).first else {
+            throw EntitlementSourceError.productUnavailable
+        }
+        switch try await product.purchase() {
+        case .success(.verified(let transaction)):
+            await transaction.finish()
+            return .purchased
+        case .success(.unverified):
+            throw EntitlementSourceError.unverified
+        case .pending:
+            return .pending
+        case .userCancelled:
+            return .cancelled
+        @unknown default:
+            return .cancelled
+        }
+    }
+
+    func restore() async throws {
+        do {
+            try await AppStore.sync()
+        } catch StoreKitError.userCancelled {
+            return
+        }
+    }
 }
