@@ -21,7 +21,16 @@ async function smoke() {
       .context()
       .on("weberror", (event) => errors.push(String(event.error())));
     await page.locator("canvas.dtStage").waitFor();
-    for (const name of ["Stage", "Show", "Deck"])
+    await page.getByRole("tab", { name: "Stage", exact: true }).click();
+    await page.waitForFunction(
+      () =>
+        JSON.parse(localStorage.getItem("aperture.mapping.v1") || "null")
+          ?.lastMode === "mapping",
+    );
+    await page.reload();
+    await page.locator('main.dtRoot[data-mode="stage"] .drawing').first().waitFor();
+    console.log("Restored Stage after reload.");
+    for (const name of ["Show", "Deck"])
       await page.getByRole("tab", { name, exact: true }).click();
     for (const selector of [
       ".dtLeft",
