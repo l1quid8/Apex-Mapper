@@ -1,4 +1,5 @@
-import { GPU } from "./gpu";
+import { GPU, WATERMARK, driftCenter } from "./gpu";
+import { driveMeter } from "./meterDriver";
 import { createSlot, type Project, type Slot, type style } from "./document";
 import {
   project,
@@ -123,6 +124,8 @@ function prepare(
 }
 export class Renderer {
   gpu: GPU | undefined;
+  // The mark drifts on wall time, so pausing the show doesn't park it.
+  started = performance.now();
   lastThumb = 0;
   visible = new Set<HTMLCanvasElement>();
   observer = new IntersectionObserver((entries) => {
@@ -187,6 +190,7 @@ export class Renderer {
       if (app.connected && app.grid) pattern(output, ext);
     }
     const mirror = output && ext && app.connected && !app.grid;
+    let projecting = false;
     if (mapping && (!app.mapPad || app.background)) {
       ctx.save();
       if (app.mapPad && app.previewClip) {
@@ -265,7 +269,17 @@ export class Renderer {
         ctx.clip();
       }
       ctx.drawImage(image, r.x, r.y, r.w, r.h);
-      if (mirror) output!.drawImage(image, ext!.x, ext!.y, ext!.w, ext!.h);
+      if (mirror) {
+        // Only the projector gets the watermark, so the editor preview pays nothing for it.
+        const shown = app.watermarkActive
+          ? gpu.render(doc, w, h, time, app.media, undefined, false, {
+              ...WATERMARK,
+              center: driftCenter((performance.now() - this.started) / 1000),
+            })
+          : image;
+        output!.drawImage(shown, ext!.x, ext!.y, ext!.w, ext!.h);
+        projecting = true;
+      }
       if (
         app.mode === "Deck" &&
         !app.black &&
@@ -290,6 +304,11 @@ export class Renderer {
       ctx.restore();
     }
     output?.restore();
+    driveMeter(
+      app,
+      performance.now(),
+      projecting && document.visibilityState === "visible",
+    );
     if (this.visible.size && performance.now() - this.lastThumb > 100) {
       this.lastThumb = performance.now();
       const gpu = (this.gpu ??= new GPU()),
