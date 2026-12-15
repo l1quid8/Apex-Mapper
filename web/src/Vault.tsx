@@ -358,7 +358,10 @@ export function Vault({ app }: Props) {
           Use {color}
         </button>
       </div>
-      <p>Hold to audition on both screens. Release to restore, tap to keep.</p>
+      <p>
+        Hold to audition on both screens. Release to restore, tap to keep.
+        {app.mediaBusy && <span role="status"> Saving to this Mac…</span>}
+      </p>
       {grid ? (
         <div className="tileGrid">
           {results.length ? results : <p>No matches. Try a shorter search.</p>}
