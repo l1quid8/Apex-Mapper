@@ -128,6 +128,7 @@ async function smoke() {
       ctx.fillRect(0, 0, source.width, source.height);
       return source.toDataURL().split(",")[1];
     });
+    await page.getByRole("tab", { name: "Media", exact: true }).click();
     await page
       .locator(".dtImport input[type=file][accept*='video']")
       .setInputFiles({
