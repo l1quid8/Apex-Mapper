@@ -396,15 +396,8 @@ export class Studio {
   };
   private urls = new Map<string, string>();
   /** Decodes a stored blob into the element the renderer draws. */
-  private async elementFor(name: string, blob: Blob, kind: MediaKind) {
-    const url = URL.createObjectURL(blob),
-      previous = this.media.get(name),
-      swap = () => {
-        const old = this.urls.get(name);
-        if (old) URL.revokeObjectURL(old);
-        this.urls.set(name, url);
-        if (previous instanceof HTMLVideoElement) previous.pause();
-      };
+  private async elementFor(blob: Blob, kind: MediaKind) {
+    const url = URL.createObjectURL(blob);
     if (kind === "image") {
       const img = new Image(),
         loaded = await new Promise<boolean>((resolve) => {
@@ -424,8 +417,6 @@ export class Studio {
         URL.revokeObjectURL(url);
         throw new Error("Cannot decode this image");
       }
-      swap();
-      this.media.set(name, img);
       return img;
     }
     const v = document.createElement("video"),
@@ -449,19 +440,18 @@ export class Studio {
       URL.revokeObjectURL(url);
       throw new Error("Video cannot be decoded by this player");
     }
-    swap();
-    this.media.set(name, v);
-    // The renderer only draws video that is running, so start it here. A
-    // blocked autoplay retries muted; the stage offers a tap after that.
-    const started = await v.play().then(
-      () => true,
-      () => false,
-    );
-    if (!started) {
-      v.muted = true;
-      await v.play().catch(() => {});
-    }
     return v;
+  }
+  // Commit only after storage succeeds. A failed replacement leaves the
+  // previous source playing. The shared studio loop starts active videos.
+  private install(name: string, element: HTMLImageElement | HTMLVideoElement) {
+    const old = this.media.get(name),
+      url = this.urls.get(name);
+    if (old instanceof HTMLVideoElement) old.pause();
+    if (url) URL.revokeObjectURL(url);
+    this.urls.set(name, element.src);
+    this.media.set(name, element);
+    this.mediaErrors.delete(name);
   }
   /** Keeps an imported file on disk so a reopened project still finds it. */
   remember = async (name: string, blob: Blob, kind: MediaKind) => {
@@ -472,7 +462,7 @@ export class Studio {
         file,
         "Too large to keep (" + formatBytes(MAX_FILE_BYTES) + " limit)",
       );
-      this.refresh();
+      this.toast("Not saved · " + this.mediaErrors.get(file));
       return false;
     }
     this.mediaBusyCount++;
@@ -480,8 +470,9 @@ export class Studio {
     try {
       // Decode first: a file this player cannot read must never reach disk,
       // or it would fail again on every restart.
+      let decoded;
       try {
-        await this.elementFor(file, blob, kind);
+        decoded = await this.elementFor(blob, kind);
       } catch (error) {
         this.mediaErrors.set(file, describeError(error));
         this.toast("Not saved · " + describeError(error));
@@ -489,11 +480,13 @@ export class Studio {
       }
       try {
         const entry = await this.vault.save(file, blob, kind);
+        this.install(entry.name, decoded);
         this.mediaEntries.set(entry.name, record(entry));
         this.mediaErrors.delete(entry.name);
         this.toast("Saved · " + entry.name);
         return true;
       } catch (error) {
+        URL.revokeObjectURL(decoded.src);
         this.mediaErrors.set(file, describeError(error));
         this.toast("Not saved · " + describeError(error));
         return false;
@@ -516,13 +509,17 @@ export class Studio {
     }
     // Every row is known before the first decode, so a slot is never briefly
     // reported missing just because its turn has not come yet.
-    for (const row of rows) this.mediaEntries.set(row.name, record(row));
+    for (const row of rows)
+      if (!this.mediaEntries.has(row.name))
+        this.mediaEntries.set(row.name, record(row));
     this.refresh();
     for (const row of rows) {
       if (this.media.has(row.name)) continue;
       try {
-        await this.elementFor(row.name, row.blob, row.kind);
-        this.mediaErrors.delete(row.name);
+        const element = await this.elementFor(row.blob, row.kind);
+        if (this.media.has(row.name) || !this.mediaEntries.has(row.name))
+          URL.revokeObjectURL(element.src);
+        else this.install(row.name, element);
       } catch (error) {
         this.mediaErrors.set(row.name, describeError(error));
       }

@@ -717,9 +717,6 @@ main.dtRoot {
 .dtInspectorBody .cropMenu .row {
   flex-wrap: wrap;
 }
-.dtInspectorBody .drawing {
-  display: none;
-}
 
 /* ── timeline ────────────────────────────────────────────────────────── */
 .dtTimeline {
@@ -889,4 +886,45 @@ main.dtRoot {
   color: #ffd7de;
   font-size: 12px;
   white-space: pre-wrap;
+}
+.dtLeft .dtPanel:first-child {
+  height: 58%;
+  min-height: 416px;
+}
+.dtChips,
+.dtSearch,
+.dtImport {
+  flex-shrink: 0;
+}
+.dtTileGrid {
+  grid-auto-rows: max-content;
+}
+.dtRoot .dtTile {
+  padding: 0;
+  height: auto;
+  min-width: 0;
+}
+.dtTileArt {
+  width: 100%;
+  flex: none;
+}
+.dtTileName {
+  min-height: 18px;
+}
+.dtLeft .library {
+  overflow-wrap: anywhere;
+}
+.dtLeft .libraryRow {
+  flex-wrap: wrap;
+}
+.dtOutputMount select {
+  width: 215px;
+}
+.dtOutputMount button {
+  background: var(--volt);
+  color: #08120f;
+  font-weight: 600;
+}
+.dtOutputMount button.live {
+  background: #ff8181;
 }

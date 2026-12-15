@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { useRef, type PointerEvent } from "react";
 import { X } from "lucide-react";
 import {
@@ -77,52 +78,57 @@ export function Crop({ app }: Props) {
         (s.cropRect = { x: clamp(x, 0, 1 - w), y: clamp(y, 0, 1 - h), w, h }),
     );
   }
+  const drawing = (
+    <svg
+      className="drawing"
+      onPointerDown={down}
+      onPointerMove={move}
+      onLostPointerCapture={(e) => contacts.current.delete(e.pointerId)}
+    >
+      <path
+        d={
+          "M0 0H10000V10000H0Z M" +
+          points.map((p) => p.x + " " + p.y).join("L") +
+          "Z"
+        }
+        fillRule="evenodd"
+        fill="#000"
+        opacity=".55"
+      />
+      {app.preferences.showShapeOutlineInCrop && (
+        <polygon
+          points={outline(app.selected)
+            .map((v) => project(v, r))
+            .map((p) => p.x + "," + p.y)
+            .join(" ")}
+          fill="none"
+          stroke="white"
+          strokeDasharray="6 4"
+        />
+      )}
+      <polygon
+        points={points.map((p) => p.x + "," + p.y).join(" ")}
+        stroke="var(--volt)"
+        fill="none"
+        strokeWidth="2"
+      />
+      {points.map((q, i) => (
+        <rect
+          key={i}
+          x={q.x - 8}
+          y={q.y - 8}
+          width={16}
+          height={16}
+          fill="var(--volt)"
+        />
+      ))}
+    </svg>
+  );
   return (
     <>
-      <svg
-        className="drawing"
-        onPointerDown={down}
-        onPointerMove={move}
-        onLostPointerCapture={(e) => contacts.current.delete(e.pointerId)}
-      >
-        <path
-          d={
-            "M0 0H10000V10000H0Z M" +
-            points.map((p) => p.x + " " + p.y).join("L") +
-            "Z"
-          }
-          fillRule="evenodd"
-          fill="#000"
-          opacity=".55"
-        />
-        {app.preferences.showShapeOutlineInCrop && (
-          <polygon
-            points={outline(app.selected)
-              .map((v) => project(v, r))
-              .map((p) => p.x + "," + p.y)
-              .join(" ")}
-            fill="none"
-            stroke="white"
-            strokeDasharray="6 4"
-          />
-        )}
-        <polygon
-          points={points.map((p) => p.x + "," + p.y).join(" ")}
-          stroke="var(--volt)"
-          fill="none"
-          strokeWidth="2"
-        />
-        {points.map((q, i) => (
-          <rect
-            key={i}
-            x={q.x - 8}
-            y={q.y - 8}
-            width={16}
-            height={16}
-            fill="var(--volt)"
-          />
-        ))}
-      </svg>
+      {app.frame.closest(".dtRoot")
+        ? createPortal(drawing, app.frame)
+        : drawing}
       <div className="glass cropMenu">
         <div className="row">
           {["Crop", "Aspect", "Uniform"].map((k) => (

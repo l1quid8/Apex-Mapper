@@ -206,6 +206,9 @@ test("a closed library reopens instead of failing forever", async ({
     .locator('.vault input[type="file"]')
     .first()
     .setInputFiles({ name: "second.png", mimeType: "image/png", buffer: PNG });
+  await expect(page.getByRole("heading", { name: "Visual vault" })).toHaveCount(
+    0,
+  );
   await openVault(page);
   await expect(tile(page, "second.png")).toHaveCount(1);
   expect(await keys(page)).toEqual(["second.png"]);

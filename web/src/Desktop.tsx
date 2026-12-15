@@ -59,7 +59,8 @@ import { clamp, fitted, warp } from "./geometry";
 import { params, lanesOf, isFX, laneName, split, total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
-import { Import, download, rename } from "./Settings";
+import { kindOf } from "./media";
+import { MediaLibrary, Import, download, rename } from "./Settings";
 import { Stage } from "./Stage";
 import { Deck } from "./Deck";
 import { Show } from "./Show";
@@ -69,10 +70,6 @@ import { Effects } from "./Effects";
 import "./desktop.css";
 
 type Icon = LucideIcon;
-const noWheel = (e: { target: EventTarget | null; preventDefault(): void }) => {
-  if (e.target instanceof Element && e.target.closest("input,textarea")) return;
-  e.preventDefault();
-};
 const clock = (t: number) =>
   String(Math.floor(t / 36000)).padStart(2, "0") +
   ":" +
@@ -120,7 +117,7 @@ function ProjectMenu({ app }: { app: Studio }) {
         onClick={() => setOpen(!open)}
       >
         <Logo />
-        <span>{app.doc.name}</span>
+        <span>Project · {app.doc.name}</span>
         <ChevronDown />
       </button>
       {open && (
@@ -145,6 +142,22 @@ function ProjectMenu({ app }: { app: Studio }) {
           >
             <Download />
             Export project JSON
+          </button>
+          <button
+            role="menuitem"
+            onClick={() => {
+              setOpen(false);
+              if (
+                confirm(
+                  "Remove the autosaved recovery copy? The current project stays open.",
+                )
+              ) {
+                app.clear();
+                app.toast("Recovery copy removed");
+              }
+            }}
+          >
+            Forget recovery copy
           </button>
           <hr />
           {presets.map((name, i) => (
@@ -278,7 +291,6 @@ function Output({
 }) {
   const native = !!window.mapperDisplays;
   const [step, setStep] = useState(1),
-    [cleared, setCleared] = useState(false),
     [open, setOpen] = useState(false),
     [fps, setFps] = useState("–");
   useEffect(() => {
@@ -423,37 +435,27 @@ function Output({
           </div>
         </div>
       )}
-      <div className="dtOutFoot">
-        <div className="dtSeg" role="group" aria-label="Nudge step">
-          {[1, 5, 20].map((k) => (
-            <button
-              key={k}
-              className={k === step ? "on" : ""}
-              aria-pressed={k === step}
-              onClick={() => {
-                setStep(k);
-                app.step = k;
-                app.refresh();
-              }}
-            >
-              {k} px
-            </button>
-          ))}
+      {app.mode === "Stage" && (
+        <div className="dtOutFoot">
+          Nudge
+          <div className="dtSeg" role="group" aria-label="Nudge step">
+            {[1, 5, 20].map((k) => (
+              <button
+                key={k}
+                className={k === step ? "on" : ""}
+                aria-pressed={k === step}
+                onClick={() => {
+                  setStep(k);
+                  app.step = k;
+                  app.refresh();
+                }}
+              >
+                {k} px
+              </button>
+            ))}
+          </div>
         </div>
-        <button
-          className="dtDanger"
-          onClick={() => {
-            app.clear();
-            setCleared(true);
-          }}
-        >
-          <Trash2 />
-          Forget recovery
-        </button>
-        {cleared && (
-          <span role="status">Recovery cleared for this browser.</span>
-        )}
-      </div>
+      )}
     </section>
   );
 }
@@ -493,53 +495,13 @@ function Media({ app }: { app: Studio }) {
     delete slot.apexAdjust.solidColorHex;
     return slot;
   }
-  function file(f: File) {
-    const ext = f.name.match(/\.([^.]+)$/)?.[1];
-    const image =
-      f.type.startsWith("image/") ||
-      (!f.type && /^(png|jpe?g|gif|webp|avif|heic|bmp)$/i.test(ext ?? ""));
-    const url = URL.createObjectURL(f);
-    if (image) {
-      const img = new Image();
-      img.onload = () => {
-        const old = app.media.get(f.name);
-        if (old instanceof HTMLVideoElement) old.pause();
-        if (old) URL.revokeObjectURL(old.src);
-        app.media.set(f.name, img);
-        pick(f.name, "image", ext);
-        app.refresh();
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(url);
-        app.toast("Cannot decode this image");
-      };
-      img.src = url;
-      return;
-    }
-    const v = document.createElement("video");
-    v.playsInline = true;
-    v.loop = true;
-    v.muted = app.preferences.muteImportedVideos;
-    v.onloadeddata = () => {
-      v.onloadeddata = null;
-      const old = app.media.get(f.name);
-      if (old) {
-        if (old instanceof HTMLVideoElement) old.pause();
-        URL.revokeObjectURL(old.src);
-      }
-      app.media.set(f.name, v);
-      v.play().catch(() => {
-        v.muted = true;
-        v.play().catch(() => app.toast("Video playback blocked"));
-      });
-      pick(f.name, "video", ext);
-      app.refresh();
-    };
-    v.onerror = () => {
-      URL.revokeObjectURL(url);
-      app.toast("Video cannot be decoded by this browser");
-    };
-    v.src = url;
+  async function file(f: File) {
+    const name = f.name.trim(),
+      kind = kindOf(f, name),
+      target = app.slot;
+    if (!(await app.remember(name, f, kind))) return;
+    if (app.slot === target) pick(name, kind, name.match(/\.([^.]+)$/)?.[1]);
+    else app.toast("Saved " + name + " to the library");
   }
   function release() {
     clearTimeout(timer.current);
@@ -608,21 +570,22 @@ function Media({ app }: { app: Studio }) {
   const indexes =
     filter === "Videos"
       ? []
-      : filter === "All"
-        ? groups.Shaders
-        : (groups[filter] ?? groups.Shaders).filter((i) => {
-            const s = library[i];
-            const text = [
-              s.title,
-              s.name,
-              s.terms,
-              "shader",
-              ...categories.filter((k) => groups[k].includes(i)),
-            ]
-              .join(" ")
-              .toLowerCase();
-            return words.every((w) => text.includes(w));
-          });
+      : (filter === "All"
+          ? groups.Shaders
+          : (groups[filter] ?? groups.Shaders)
+        ).filter((i) => {
+          const s = library[i];
+          const text = [
+            s.title,
+            s.name,
+            s.terms,
+            "shader",
+            ...categories.filter((k) => groups[k].includes(i)),
+          ]
+            .join(" ")
+            .toLowerCase();
+          return words.every((w) => text.includes(w));
+        });
   const shaders = indexes.map((i) => (
     <button
       key={i}
@@ -652,7 +615,13 @@ function Media({ app }: { app: Studio }) {
     >
       <header className="dtPanelHead">
         <h2>Media</h2>
-        <span className="dtCount">{app.doc.play.slots.length} slots</span>
+        <span className="dtCount">
+          {app.mediaRestoring
+            ? "Restoring…"
+            : app.mediaBusy
+              ? "Saving…"
+              : app.media.size + " imported"}
+        </span>
       </header>
       <label className="dtSearch">
         <Search />
@@ -663,7 +632,7 @@ function Media({ app }: { app: Studio }) {
           onChange={(e) => setSearch(e.target.value)}
         />
       </label>
-      <div className="dtChips" onWheel={noWheel}>
+      <div className="dtChips">
         {["All", ...categories].map((k) => (
           <button
             key={k}
@@ -696,14 +665,14 @@ function Media({ app }: { app: Studio }) {
           onChange={(e) => setColor(e.target.value)}
         />
         <button
-          onClick={() => pick("Solid " + color, "shader", undefined)}
+          onClick={() => pick("solid:" + color, "shader", undefined)}
           title="Replace the current slot with this solid colour"
         >
           <Check />
           Apply
         </button>
       </div>
-      <div className="dtTileGrid" onWheel={noWheel}>
+      <div className="dtTileGrid">
         {results.length ? (
           results
         ) : (
@@ -744,7 +713,7 @@ function Scenes({ app }: { app: Studio }) {
         <h2>Scenes</h2>
         <span className="dtCount">{scenes.length}</span>
       </header>
-      <div className="dtList" onWheel={noWheel}>
+      <div className="dtList">
         {scenes.map((s) => (
           <button
             key={s.id}
@@ -791,13 +760,16 @@ function Project({ app }: { app: Studio }) {
       <label className="dtField wide">
         Name
         <input
-          value={app.doc.name}
-          onChange={(e) => {
-            const name = e.target.value;
-            app.edit(
-              "Rename project",
-              () => (app.doc.name = name || "Untitled"),
-            );
+          key={app.doc.name}
+          defaultValue={app.doc.name}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") e.currentTarget.blur();
+          }}
+          onBlur={(e) => {
+            const name = e.currentTarget.value.trim() || "Untitled";
+            e.currentTarget.value = name;
+            if (name !== app.doc.name)
+              app.edit("Rename project", () => (app.doc.name = name));
           }}
         />
       </label>
@@ -860,8 +832,8 @@ function Surfaces({ app }: { app: Studio }) {
     app.edit("Added surface", () => {
       warps.push(w);
       warps.forEach((v) => (v.isSelected = v === w));
-      slot.selectedWarpIDs = [w.warpID];
-      slot.apexExplicitSelection = true;
+      if (slot.selectedWarpIDs.length || slot.apexExplicitSelection)
+        slot.selectedWarpIDs.push(w.warpID);
     });
   }
   function duplicate() {
@@ -889,7 +861,7 @@ function Surfaces({ app }: { app: Studio }) {
         <h2>Surfaces</h2>
         <span className="dtCount">{warps.length}</span>
       </header>
-      <div className="dtList" onWheel={noWheel}>
+      <div className="dtList">
         {warps.map((w) => (
           <div
             key={w.warpID}
@@ -959,10 +931,16 @@ function Mixer({ app }: { app: Studio }) {
       <label className="dtField wide">
         Slot name
         <input
-          value={slot.name}
-          onChange={(e) => {
-            const name = e.target.value;
-            app.edit("Rename slot", () => (slot.name = name || "Slot"));
+          key={slot.name}
+          defaultValue={slot.name}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") e.currentTarget.blur();
+          }}
+          onBlur={(e) => {
+            const name = e.currentTarget.value.trim() || "Slot";
+            e.currentTarget.value = name;
+            if (name !== slot.name)
+              app.edit("Rename slot", () => (slot.name = name));
           }}
         />
       </label>
@@ -975,6 +953,7 @@ function Mixer({ app }: { app: Studio }) {
           min="0"
           max="1"
           step="0.01"
+          onPointerDown={() => app.begin()}
           value={slot.opacity}
           onChange={(e) =>
             app.edit(
@@ -1056,13 +1035,11 @@ function Mixer({ app }: { app: Studio }) {
 }
 
 type Tab = "Mixer" | "Tune" | "Crop" | "FX";
-function Inspector({ app }: { app: Studio }) {
-  const [tab, setTab] = useState<Tab>("Mixer");
-  // The inspector hosts Tune, Crop and FX itself, so keep the shared panel
-  // state clear and let the frame render its normal Stage, Deck or Show UI.
-  useEffect(() => {
-    if (app.panel) app.open("");
-  }, [tab]);
+function Inspector({ app, close }: { app: Studio; close: () => void }) {
+  const tab =
+    app.panel === "Tune" || app.panel === "Crop" || app.panel === "FX"
+      ? app.panel
+      : "Mixer";
   const tools: [Tab, Icon][] = [
     ["Mixer", SlidersHorizontal],
     ["Tune", Gauge],
@@ -1073,11 +1050,7 @@ function Inspector({ app }: { app: Studio }) {
     <aside className="dtInspector" aria-label="Inspector">
       <header className="dtPanelHead">
         <h2>Inspector</h2>
-        <button
-          className="dtIcon"
-          aria-label="Close inspector"
-          onClick={() => app.open("")}
-        >
+        <button className="dtIcon" aria-label="Close inspector" onClick={close}>
           <X />
         </button>
       </header>
@@ -1088,14 +1061,18 @@ function Inspector({ app }: { app: Studio }) {
             role="tab"
             aria-selected={tab === name}
             className={tab === name ? "on" : ""}
-            onClick={() => setTab(name)}
+            onClick={() => {
+              if (name !== "Mixer" && app.mode !== "Deck")
+                app.switchMode("Deck");
+              app.open(name === "Mixer" ? "" : name);
+            }}
           >
             <Icon />
             {name}
           </button>
         ))}
       </div>
-      <div className="dtInspectorBody" onWheel={noWheel}>
+      <div className="dtInspectorBody">
         {tab === "Mixer" && <Mixer app={app} />}
         {tab === "Tune" && <Tune app={app} />}
         {tab === "Crop" && <Crop app={app} />}
@@ -1192,8 +1169,15 @@ function Timeline({ app }: { app: Studio }) {
                 return inside;
               });
               if (index < 0) return;
-              app.edit("Delete clip", () => clips.splice(index, 1), true);
-              app.playheadTicks = Math.min(t, total(clips));
+              app.edit(
+                "Delete clip",
+                () => {
+                  clips.splice(index, 1);
+                  app.playheadTicks = Math.min(t, total(clips));
+                  if (!clips.length) app.isPlaying = false;
+                },
+                true,
+              );
             }}
           >
             <Trash2 />
@@ -1256,7 +1240,7 @@ function Timeline({ app }: { app: Studio }) {
               />
             )}
           </div>
-          <div className="dtTracks" onWheel={noWheel}>
+          <div className="dtTracks">
             <div className="dtLane">
               <span className="dtLaneLabel">Scenes</span>
               <div className="dtLaneBody">
@@ -1385,9 +1369,32 @@ function Canvas({
     app.refresh();
     setZoom(app.zoom);
   };
+  useEffect(() => {
+    const node = wrap.current!;
+    function wheel(e: WheelEvent) {
+      if (app.mode !== "Stage") return;
+      e.preventDefault();
+      setView(app.zoom * Math.exp(-e.deltaY * 0.002));
+    }
+    node.addEventListener("wheel", wheel, { passive: false });
+    return () => node.removeEventListener("wheel", wheel);
+  }, []);
   return (
     <div className="dtCenter">
       <div className="dtCanvasBar">
+        {app.mode === "Deck" && (
+          <button
+            aria-pressed={app.panel === "Patch"}
+            onClick={() => app.open(app.panel === "Patch" ? "" : "Patch")}
+          >
+            Patch
+          </button>
+        )}
+        {app.mode === "Show" && (
+          <button onClick={() => app.open(app.panel ? "" : "Sequence")}>
+            {app.panel ? "Close sequence" : "Edit sequence"}
+          </button>
+        )}
         <span className="dtChip">
           <i className={app.mode === "Stage" ? "" : "live"} />
           {app.mode === "Stage"
@@ -1439,15 +1446,7 @@ function Canvas({
           {app.black ? "HUD hidden" : "Hide HUD"}
         </button>
       </div>
-      <div
-        className="dtStageWrap"
-        ref={wrap}
-        onWheel={(e) => {
-          if (app.mode !== "Stage") return;
-          e.preventDefault();
-          setView(app.zoom * Math.exp(-e.deltaY * 0.002));
-        }}
-      >
+      <div className="dtStageWrap" ref={wrap}>
         <div
           ref={frame}
           className="dtFrame"
@@ -1467,11 +1466,13 @@ function Canvas({
             aria-label="Projection preview"
           />
           {!app.black && app.mode === "Stage" && <Stage app={app} />}
-          {!app.black && app.mode === "Deck" && <Deck app={app} />}
           {!app.black &&
-            (app.mode === "Show" || app.editingReturnTicks !== null) && (
-              <Show app={app} />
-            )}
+            app.mode === "Deck" &&
+            app.panel &&
+            !["Tune", "Crop", "FX"].includes(app.panel) && <Deck app={app} />}
+          {!app.black &&
+            ((app.mode === "Show" && !!app.panel) ||
+              app.editingReturnTicks !== null) && <Show app={app} />}
           {app.black && (
             <button
               className="dtRestore"
@@ -1525,7 +1526,7 @@ export function Desktop({
     onTiles();
   });
   useEffect(() => {
-    if (innerWidth < 1180) {
+    if (innerWidth < 900) {
       setLeft(false);
       setRight(false);
     }
@@ -1559,7 +1560,10 @@ export function Desktop({
           className="dtIcon"
           aria-label="Toggle inspector"
           aria-pressed={right}
-          onClick={() => setRight(!right)}
+          onClick={() => {
+            if (right) app.open("");
+            setRight(!right);
+          }}
         >
           <SlidersHorizontal />
         </button>
@@ -1568,15 +1572,45 @@ export function Desktop({
       <div className="dtBody">
         <aside className="dtLeft" aria-label="Library">
           <Media app={app} />
+          {[...new Set(app.missing.map((slot) => slot.input.name))].map(
+            (name) => (
+              <label className="dtPanel" key={name}>
+                Missing · {name}
+                <span className="dtFile">
+                  Relink
+                  <input
+                    type="file"
+                    accept="image/*,video/*"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) void app.relink(name, file);
+                      e.target.value = "";
+                    }}
+                  />
+                </span>
+              </label>
+            ),
+          )}
           <Surfaces app={app} />
           <Scenes app={app} />
           <Project app={app} />
+          {app.hasVault && (
+            <section className="dtPanel">
+              <MediaLibrary app={app} />
+            </section>
+          )}
         </aside>
         <div className="dtMain">
           <Canvas app={app} frame={frame} stage={stage} />
           <Timeline app={app} />
         </div>
-        <Inspector app={app} />
+        <Inspector
+          app={app}
+          close={() => {
+            setRight(false);
+            app.open("");
+          }}
+        />
       </div>
       {/* Clean projector output target for the desktop host. */}
       {!window.mapperDisplays && (

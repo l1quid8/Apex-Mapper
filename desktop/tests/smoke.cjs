@@ -127,6 +127,7 @@ async function smoke() {
       page.reload(),
     ]);
     const afterReload = await openPreview();
+    await afterReload.waitForFunction(hasPhoto, null, { timeout: 15000 });
     await page
       .getByRole("button", { name: "Stop output", exact: true })
       .click();

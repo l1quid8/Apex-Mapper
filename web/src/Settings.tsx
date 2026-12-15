@@ -54,7 +54,7 @@ const bools = {
   muteImportedVideos: "Mute imported videos",
   invertedLayerOrder: "Invert layer order",
 } as const;
-function MediaLibrary({ app }: Props) {
+export function MediaLibrary({ app }: Props) {
   const rows = [...app.mediaEntries.values()].sort(
     (a, b) =>
       b.savedAt.localeCompare(a.savedAt) || a.name.localeCompare(b.name),
