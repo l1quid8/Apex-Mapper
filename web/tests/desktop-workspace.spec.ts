@@ -360,6 +360,42 @@ test("cancelling a trim preserves redo and ignores competing edit shortcuts", as
   await expect(timeline(page).locator(".dkClip")).toHaveCount(2);
 });
 
+test("pointercancel during a trim restores duration and preserves redo", async ({
+  page,
+}) => {
+  const add = timeline(page).getByRole("button", { name: /Add Scene 1/ });
+  await add.click();
+  await add.click();
+  await expect(timeline(page).locator(".dkClip")).toHaveCount(2);
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(timeline(page).locator(".dkClip")).toHaveCount(1);
+  const redo = page.getByRole("button", { name: "Redo", exact: true });
+  await expect(redo).toBeEnabled();
+  const clip = timeline(page).locator(".dkClip").first();
+  const before = await clip.locator(".dkClipTime").textContent();
+  const handle = await box(clip.locator("[data-trim=end]"));
+  const x = handle.x + handle.width / 2,
+    y = handle.y + handle.height / 2;
+  const session = await page.context().newCDPSession(page);
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchStart",
+    touchPoints: [{ x, y, id: 1 }],
+  });
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchMove",
+    touchPoints: [{ x: x + 90, y, id: 1 }],
+  });
+  await expect(clip.locator(".dkClipTime")).not.toHaveText(before!);
+  await session.send("Input.dispatchTouchEvent", {
+    type: "touchCancel",
+    touchPoints: [],
+  });
+  await expect(clip.locator(".dkClipTime")).toHaveText(before!);
+  await expect(redo).toBeEnabled();
+  await redo.click();
+  await expect(timeline(page).locator(".dkClip")).toHaveCount(2);
+});
+
 test("shortcuts play, scrub, zoom and fold the docks", async ({ page }) => {
   await timeline(page)
     .getByRole("button", { name: /Add Scene 1/ })

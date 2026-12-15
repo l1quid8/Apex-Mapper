@@ -766,12 +766,14 @@ function DesktopRoot() {
       }
     }
     window.addEventListener("pointerup", end, true);
-    window.addEventListener("pointercancel", end, true);
+    // Bubble phase lets target cancel handlers (like ClipTrack trim) run
+    // app.abandon() before the window fallback commits the gesture.
+    window.addEventListener("pointercancel", end);
     window.addEventListener("blur", end);
     window.addEventListener("keydown", key);
     return () => {
       window.removeEventListener("pointerup", end, true);
-      window.removeEventListener("pointercancel", end, true);
+      window.removeEventListener("pointercancel", end);
       window.removeEventListener("blur", end);
       window.removeEventListener("keydown", key);
     };
