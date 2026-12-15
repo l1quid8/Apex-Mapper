@@ -890,3 +890,27 @@ main.dtRoot {
   font-size: 12px;
   white-space: pre-wrap;
 }
+
+/* Free tier. The shared sheet and banner position against the phone frame;
+   here they sit over the whole window. */
+.dtRoot .paywallScrim {
+  position: fixed;
+  place-items: center;
+}
+.dtRoot .paywallBanner {
+  position: fixed;
+  top: 60px;
+}
+.dtFreeTier {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.dtFreeTier h4 {
+  margin: 0;
+  font-size: 12px;
+}
+.dtFreeTier .unlockStatus {
+  font-size: 12px;
+  color: var(--muted);
+}

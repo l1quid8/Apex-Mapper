@@ -165,3 +165,32 @@ test.describe("phone studies", () => {
     await expect(p.locator(".mapFaces button")).toHaveCount(4);
   });
 });
+
+test.describe("desktop", () => {
+  test("Surfaces Add and Duplicate stop at the cap and the sheet shows", async ({
+    page: p,
+  }) => {
+    watch(p);
+    await p.goto("/?desktop");
+    const surfaces = p.getByRole("region", { name: "Surfaces" });
+    const rows = surfaces.locator(".dtSurface");
+    await expect(p.locator(".dtFreeTier")).toContainText("Free projection left");
+    while ((await rows.count()) < 4) {
+      await button(surfaces, "Add").click();
+      await expect(sheet(p)).toHaveCount(0);
+    }
+    await button(surfaces, "Add").click();
+    await expect(sheet(p)).toBeVisible();
+    await p.keyboard.press("Escape");
+    await expect(sheet(p)).toHaveCount(0);
+    await button(surfaces, "Duplicate").click();
+    await expect(sheet(p)).toBeVisible();
+    await button(sheet(p), "Not Now").click();
+    await expect(rows).toHaveCount(4);
+    // Pretend unlock from the project panel lifts the cap.
+    await p.getByLabel("Pretend unlocked").check();
+    await button(surfaces, "Add").click();
+    await expect(sheet(p)).toHaveCount(0);
+    await expect(rows).toHaveCount(5);
+  });
+});
