@@ -29,6 +29,7 @@
       "output.cjs"
     ],
     "mac": {
+      "icon": "mac.icns",
       "target": "zip",
       "identity": null,
       "category": "public.app-category.video"

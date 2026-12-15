@@ -21,6 +21,25 @@ async function smoke() {
       .context()
       .on("weberror", (event) => errors.push(String(event.error())));
     await page.locator("canvas.dtStage").waitFor();
+    const brand = page.locator(".dtBrand img");
+    const viewport = await page.evaluate(() => ({
+      width: innerWidth,
+      height: innerHeight,
+    }));
+    for (const width of [1440, 1024]) {
+      await page.setViewportSize({ ...viewport, width });
+      await page.waitForFunction((compact) => {
+        const logo = document.querySelector(".dtBrand img");
+        return logo.naturalWidth > 0 &&
+          (compact ? logo.naturalWidth === logo.naturalHeight
+                   : logo.naturalWidth > logo.naturalHeight);
+      }, width === 1024);
+      assert.ok(await brand.isVisible());
+      assert.ok(await page.locator(".dtTop").evaluate(
+        (bar) => bar.scrollWidth <= bar.clientWidth,
+      ));
+    }
+    await page.setViewportSize(viewport);
     await page.getByRole("tab", { name: "Stage", exact: true }).click();
     await page.waitForFunction(
       () =>
