@@ -22,6 +22,9 @@ export type MediaEntry = {
   blob: Blob;
 };
 
+/** A stored row without its bytes; what the UI keeps in memory. */
+export type MediaRecord = Omit<MediaEntry, "blob">;
+
 /** Everything the store needs from a storage engine; swapped for a Map in tests. */
 export interface MediaBackend {
   put(entry: MediaEntry): Promise<void>;
@@ -112,7 +115,16 @@ export function indexedDbBackend(): MediaBackend {
       };
       request.onsuccess = () => {
         const handle = request.result;
-        handle.onversionchange = () => handle.close();
+        // A closed handle can never be used again, so drop the cached promise
+        // and let the next call open a fresh one instead of failing forever.
+        const drop = () => {
+          if (open) open = null;
+        };
+        handle.onversionchange = () => {
+          handle.close();
+          drop();
+        };
+        handle.onclose = drop;
         resolve(handle);
       };
       request.onerror = () => reject(request.error);
@@ -133,6 +145,7 @@ export function indexedDbBackend(): MediaBackend {
         try {
           transaction = handle.transaction(STORE, mode);
         } catch (error) {
+          open = null;
           reject(error);
           return;
         }

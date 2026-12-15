@@ -105,6 +105,19 @@ test("the store saves, lists newest first, loads and removes", async () => {
   assert.deepEqual(await store.list(), []);
 });
 
+test("a saved name is trimmed before it becomes a key", async () => {
+  const backend = memoryBackend();
+  const store = createMediaStore(backend);
+  const entry = await store.save("  spaced.mp4  ", blob("a"));
+  assert.equal(entry.name, "spaced.mp4");
+  assert.deepEqual(
+    (await backend.all()).map((r) => r.name),
+    ["spaced.mp4"],
+  );
+  await store.remove(entry.name);
+  assert.deepEqual(await backend.all(), []);
+});
+
 test("saving over a name replaces the row instead of duplicating it", async () => {
   const store = createMediaStore(memoryBackend());
   await store.save("clip.mp4", blob("short"));
