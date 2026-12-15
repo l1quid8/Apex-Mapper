@@ -77,6 +77,7 @@ import "./desktop.css";
 import "./desktop-mixer-animate.css";
 import { AnimateButton } from "./AnimateButton";
 import "./desktop-fx.css";
+import "./desktop-watermark.css";
 
 type Icon = LucideIcon;
 const demo = "apex-demo-pulse.mp4";

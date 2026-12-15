@@ -1,0 +1,11 @@
+/* The free-tier watermark notice sits in the desktop column flow, between the
+   workspace and the status bar, so it can never cover the output controls. */
+main.dtRoot > .paywallBanner {
+  position: static;
+  transform: none;
+  flex: none;
+  align-self: center;
+  margin: 4px 12px;
+  max-width: calc(100% - 24px);
+  min-height: 30px;
+}
