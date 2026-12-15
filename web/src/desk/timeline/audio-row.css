@@ -1,0 +1,102 @@
+/* Audio row of the one-axis timeline (Task 19). */
+.dkAudioRow {
+  position: relative;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--line);
+}
+.dkAudioBar {
+  position: absolute;
+  inset: 4px auto 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--cyan) 16%, #0a0d13);
+  color: #f1f5fa;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.dkAudioBar.missing {
+  border-style: dashed;
+  color: var(--muted);
+}
+.dkAudioBar svg {
+  flex: none;
+  color: var(--cyan);
+}
+.dkAudioBar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Audio that runs past the end of the show. */
+.dkAudioOverrun {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  border-radius: 0 6px 6px 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    135deg,
+    #ffffff1f 0 4px,
+    transparent 4px 8px
+  );
+  border-left: 1px solid var(--muted);
+}
+
+.dkAudioHeader {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  padding: 0 6px;
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+.dtRoot .dkAudioHeader button {
+  min-height: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.dtRoot .dkAudioHeader button svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.dkAudioHeader .dkAudioAdd {
+  flex: 1;
+}
+.dkAudioName,
+.dkAudioHeader .dkAudioReimport {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+}
+.dkAudioHeader .dkAudioReimport {
+  color: var(--volt);
+}
+.dkAudioHeader .dkAudioReimport span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dkAudioHeader input[type="range"] {
+  flex: 0 0 56px;
+  width: 56px;
+  margin: 0;
+  accent-color: var(--cyan);
+}
+.dtRoot .dkAudioHeader .dkAudioRemove {
+  padding: 0;
+}
