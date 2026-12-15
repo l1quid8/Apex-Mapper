@@ -1,5 +1,6 @@
 const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("mapperDisplays", {
+  save: (name, text) => ipcRenderer.invoke("mapper:save", name, text),
   list: () => ipcRenderer.invoke("mapper:displays"),
   onClosed(callback) {
     const closed = () => callback();

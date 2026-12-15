@@ -1,3 +1,4 @@
+import { exportDoc } from "./exportDoc";
 import { requestName } from "./requestName";
 import { useState } from "react";
 import { Download, Upload, Settings2, Trash2 } from "lucide-react";
@@ -6,16 +7,14 @@ import { Pod, Ticks, type Props } from "./controls";
 import { formatBytes } from "./media";
 import type { Studio } from "./store";
 import { noticeOverCap, UnlockRows } from "./PaywallSheet";
-export function download(app: Studio) {
-  const a = document.createElement("a");
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(app.doc, null, 2)], { type: "application/json" }),
+export function download(app: Studio): Promise<void> {
+  const bridge = window.mapperDisplays;
+  return exportDoc(
+    app.doc.name + ".mapping.json",
+    JSON.stringify(app.doc, null, 2),
+    app.toast,
+    bridge?.save?.bind(bridge),
   );
-  a.href = url;
-  a.download = app.doc.name + ".mapping.json";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  app.toast("Exported " + a.download);
 }
 export function Import({ app }: Props) {
   return (

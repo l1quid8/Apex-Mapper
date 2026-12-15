@@ -64,6 +64,11 @@ async function smoke() {
     const displays = await page.evaluate(() => window.mapperDisplays.list());
     console.log("Displays:", displays.length);
     assert.ok(displays.length);
+    // The save bridge exists; never invoked here so no dialog opens.
+    assert.equal(
+      await page.evaluate(() => typeof window.mapperDisplays.save),
+      "function",
+    );
     assert.equal(await page.evaluate(() => typeof require), "undefined");
     const start = page.getByRole("button", {
       name: "Start output",
