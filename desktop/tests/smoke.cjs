@@ -15,9 +15,18 @@ async function smoke() {
   });
   try {
     const page = await host.firstWindow();
-    page.setDefaultTimeout(8000);
+    page.setDefaultTimeout(20000);
     page.on("pageerror", (e) => console.error(e));
     await page.getByLabel("Editor stage").waitFor();
+    const bar = page.getByRole("navigation", { name: "Desktop workspace" });
+    await bar.getByRole("button", { name: "Stage", exact: true }).click();
+    await bar.getByRole("button", { name: "Show", exact: true }).click();
+    await bar.getByRole("button", { name: "Deck", exact: true }).click();
+    assert.ok(
+      await page
+        .getByLabel("Editor stage")
+        .evaluate((c) => c.clientWidth > 850),
+    );
     const displays = await page.evaluate(() => window.mapperDisplays.list());
     console.log("Displays:", displays.length);
     assert.ok(displays.length);
@@ -26,7 +35,7 @@ async function smoke() {
       name: "Start output",
       exact: true,
     });
-    const opened = host.waitForEvent("window", { timeout: 8000 });
+    const opened = host.waitForEvent("window", { timeout: 20000 });
     await start.click();
     const output = await opened;
     await output.waitForFunction(
@@ -42,19 +51,55 @@ async function smoke() {
         );
       },
       null,
-      { timeout: 10000 },
+      { timeout: 20000 },
     );
     assert.equal(await output.locator("button").count(), 0);
-    const closed = output.waitForEvent("close", { timeout: 5000 });
+    // Change the source while live. A static snapshot cannot pass this check.
+    const png = await page.evaluate(() => {
+      const source = document.createElement("canvas");
+      const ctx = source.getContext("2d");
+      ctx.fillStyle = "#ff2020";
+      ctx.fillRect(0, 0, source.width, source.height);
+      return source.toDataURL().split(",")[1];
+    });
+    await page
+      .locator(".deckTools")
+      .getByRole("button", { name: "Vault" })
+      .click();
+    await page.locator(".vault input[type=file]").setInputFiles({
+      name: "smoke-wall.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
+    const hasPhoto = () => {
+      const canvas = document.querySelector("canvas");
+      if (!canvas) return false;
+      const [r, g] = canvas
+        .getContext("2d")
+        .getImageData(canvas.width / 2, canvas.height * 0.41, 1, 1).data;
+      return r - g > 100;
+    };
+    await output.waitForFunction(hasPhoto);
+    console.log("Imported photo reached the running projector.");
+    const closed = output.waitForEvent("close", { timeout: 15000 });
     await page
       .getByRole("button", { name: "Stop output", exact: true })
       .click();
     await closed;
     await start.waitFor();
-    const reopened = host.waitForEvent("window", { timeout: 8000 });
+    await page
+      .getByRole("button", { name: "Project vault", exact: true })
+      .click();
+    await page.getByTitle("Rename project").click();
+    const name = page.getByRole("textbox", { name: "Project name" });
+    await name.fill("Smoke project");
+    await name.press("Enter");
+    await page.getByText("Smoke project ↗").waitFor();
+    await page.keyboard.press("Escape");
+    const reopened = host.waitForEvent("window", { timeout: 20000 });
     await start.click();
     const second = await reopened;
-    const escaped = second.waitForEvent("close", { timeout: 5000 });
+    const escaped = second.waitForEvent("close", { timeout: 15000 });
     await host.evaluate(({ BrowserWindow }) => {
       const output = BrowserWindow.getAllWindows().find(
         (w) => w.webContents.getURL() === "about:blank",

@@ -189,11 +189,13 @@ function Frame() {
     [failure, fail] = useState("");
   const [, refresh] = useReducer((n: number) => n + 1, 0);
   app.refresh = refresh;
-  const activeDevice = controls
-      ? device
-      : size[0] <= 850 || size[1] <= 650 || isCoarsePointer()
-        ? 3
-        : 0,
+  const activeDevice = window.mapperDisplays
+      ? 3
+      : controls
+        ? device
+        : size[0] <= 850 || size[1] <= 650 || isCoarsePointer()
+          ? 3
+          : 0,
     [, width, height] = devices[activeDevice],
     factor = width
       ? Math.min(1, (size[0] - 20) / width, (size[1] - 20) / height)
@@ -479,6 +481,7 @@ function Frame() {
         app.refresh();
       }
       if (
+        !window.mapperDisplays &&
         e.key === "M" &&
         e.shiftKey &&
         !e.metaKey &&
@@ -545,9 +548,41 @@ function Frame() {
     >
       <div className="workspace">
         {window.mapperDisplays && (
-          <div id="desktop-output">
-            <Projector app={app} screen={screen} />
-          </div>
+          <nav className="desktopBar" aria-label="Desktop workspace">
+            <strong>
+              <Prism />
+              Apex Mapper
+            </strong>
+            <div className="row">
+              {modes.map((mode) => (
+                <button
+                  key={mode}
+                  aria-pressed={app.mode === mode}
+                  className={app.mode === mode ? "on" : ""}
+                  onClick={() => app.switchMode(mode)}
+                >
+                  {mode}
+                </button>
+              ))}
+              <button
+                aria-label="Undo"
+                disabled={!app.canUndo}
+                onClick={app.undo}
+              >
+                <Undo2 />
+              </button>
+              <button
+                aria-label="Redo"
+                disabled={!app.canRedo}
+                onClick={app.redo}
+              >
+                <Redo2 />
+              </button>
+            </div>
+            <div id="desktop-output" className="row">
+              <Projector app={app} screen={screen} />
+            </div>
+          </nav>
         )}
         {controls && (
           <nav>
@@ -669,7 +704,9 @@ function Frame() {
                           className="topRight glass"
                           title={
                             app.connected
-                              ? "Edits live on simulated projector"
+                              ? window.mapperDisplays
+                                ? "Output active"
+                                : "Edits live on simulated projector"
                               : "Output offline"
                           }
                         >

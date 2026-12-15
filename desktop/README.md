@@ -22,7 +22,8 @@ npm --prefix desktop start
 
 Rebuild `web/` after editor or shader changes. The smoke test uses a temporary
 profile and a graphical session. It checks that a separate preview gets a
-nonblack 1920×1080 frame, stops, reopens and closes on Escape.
+nonblack 1920×1080 frame, updates on photo import, stops, reopens and closes
+on Escape. It also checks project rename.
 
 ## Project a show
 

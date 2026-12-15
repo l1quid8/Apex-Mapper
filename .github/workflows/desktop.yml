@@ -105,6 +105,14 @@ jobs:
         working-directory: desktop
         run: npm run package
 
+      - name: Test packaged Mac app
+        if: runner.os == 'macOS'
+        working-directory: desktop
+        run: |
+          app=$(find release -type d -name "Apex Mapper.app" -print -quit)
+          test -n "$app"
+          MAPPER_EXECUTABLE="$PWD/$app/Contents/MacOS/Apex Mapper" node tests/smoke.cjs
+
       - name: Upload the unsigned ${{ matrix.name }} build
         uses: actions/upload-artifact@v4
         with:
