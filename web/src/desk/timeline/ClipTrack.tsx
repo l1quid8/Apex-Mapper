@@ -145,19 +145,16 @@ export function ClipTrack({
     if (!d) return;
     if (d.kind === "move") swallowClick.current = d.active;
     else {
-      // An abandoned trim puts the clip back as it was when the drag began.
-      const clip = app.doc.play.show.clips.find((c) => c.id === d.id);
-      if (clip)
-        app.edit(
-          "Trim clip",
-          () =>
-            Object.assign(clip, {
-              durationTicks: d.durationTicks,
-              sourceStartTicks: d.sourceStartTicks,
-            }),
-          true,
-        );
-      app.end();
+      // An abandoned trim puts the clip back as it was when the drag began
+      // and leaves nothing to undo.
+      app.abandon(() => {
+        const clip = app.doc.play.show.clips.find((c) => c.id === d.id);
+        if (clip)
+          Object.assign(clip, {
+            durationTicks: d.durationTicks,
+            sourceStartTicks: d.sourceStartTicks,
+          });
+      });
     }
     update(null);
   };

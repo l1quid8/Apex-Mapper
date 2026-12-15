@@ -148,6 +148,23 @@ test("end handle trims, snaps to the playhead and whole seconds, Alt disables", 
   await expect(page.getByLabel("Playhead ticks")).toHaveText("2100");
 });
 
+test("Escape abandons a trim and leaves nothing to undo", async ({ page }) => {
+  await open(page);
+  const before = await order(page).textContent();
+  const end = await box(page, ".dkClip >> nth=0 >> [data-trim=end]");
+  const x = end.x + end.width / 2,
+    y = end.y + end.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 40, y);
+  await page.mouse.move(x + 90, y);
+  await expect(order(page)).not.toHaveText(before!);
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(order(page)).toHaveText(before!);
+  await expect(undoSteps(page)).toHaveText("0");
+});
+
 test("start handle trims and moves the source start by the same amount", async ({
   page,
 }) => {

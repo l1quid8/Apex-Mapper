@@ -226,6 +226,89 @@ test("a tool's tab stays open across workspaces and its Close goes back to the M
   await expect(page.locator(".dtFrame .drawing")).toHaveCount(0);
 });
 
+const workspace = (page: Page, mode: string) =>
+  page.getByRole("tablist", { name: "Workspace" }).getByRole("tab", {
+    name: mode,
+  });
+
+test("a reload with Crop open comes back, and its box stays off Stage and a hidden HUD", async ({
+  page,
+}) => {
+  const cropBox = page.locator(".dtFrame .cropBox");
+  await dock(page, "right").getByRole("tab", { name: "Crop" }).click();
+  await expect(cropBox).toBeVisible();
+  await page.reload();
+  await expect(page.locator("main.dtRoot")).toBeVisible();
+  await expect(dock(page, "right").locator(".cropMenu")).toBeVisible();
+  await expect(cropBox).toBeVisible();
+  // Show crops the scene under the playhead the same way.
+  await workspace(page, "Show").click();
+  await expect(cropBox).toBeVisible();
+  await page.getByRole("button", { name: "Hide HUD" }).click();
+  await expect(cropBox).toHaveCount(0);
+  await page.getByRole("button", { name: "Restore HUD" }).click();
+  await expect(cropBox).toBeVisible();
+  // Stage keeps its own handles; the Crop tab stays open beside them.
+  await workspace(page, "Stage").click();
+  await expect(cropBox).toHaveCount(0);
+  await expect(dock(page, "right").locator(".cropMenu")).toBeVisible();
+  await page.reload();
+  await expect(page.locator("main.dtRoot")).toBeVisible();
+  await expect(cropBox).toHaveCount(0);
+});
+
+test("opening a tool in Stage leaves the next press on the canvas alone", async ({
+  page,
+}) => {
+  await workspace(page, "Stage").click();
+  const tune = dock(page, "right").getByRole("tab", { name: "Tune" });
+  await tune.click();
+  await expect(page.locator(".tuner")).toBeVisible();
+  const frame = await box(page.locator(".dtFrame"));
+  await page.mouse.click(frame.x + frame.width / 2, frame.y + frame.height / 2);
+  await expect(tune).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator(".tuner")).toBeVisible();
+  // The tool is live again once the workspace has a use for it.
+  await workspace(page, "Deck").click();
+  await dock(page, "right").getByRole("tab", { name: "Crop" }).click();
+  await expect(page.locator(".dtFrame .cropBox")).toBeVisible();
+});
+
+test("Open scene from Stage goes to Show on that clip", async ({ page }) => {
+  await timeline(page)
+    .getByRole("button", { name: /Add Scene 1/ })
+    .click();
+  await workspace(page, "Stage").click();
+  await timeline(page)
+    .locator(".dkClip")
+    .first()
+    .getByRole("button")
+    .click({ button: "right" });
+  await page
+    .getByRole("menu", { name: "Clip actions" })
+    .getByRole("menuitem", { name: "Open scene" })
+    .click();
+  await expect(workspace(page, "Show")).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
+  await expect(page.getByLabel("Slot name")).toBeVisible();
+});
+
+test("a tool moved away from the Mixer still closes", async ({ page }) => {
+  await dock(page, "right").getByRole("tab", { name: "Crop" }).click();
+  await dock(page, "right").getByRole("button", { name: "Move Crop" }).click();
+  await page.getByRole("menuitem", { name: "Move to left" }).click();
+  await expect(dock(page, "left").locator(".cropMenu")).toBeVisible();
+  await expect(page.locator(".dtFrame .cropBox")).toBeVisible();
+  await page.getByLabel("Close crop").click();
+  await expect(page.locator(".cropMenu")).toHaveCount(0);
+  await expect(page.locator(".dtFrame .cropBox")).toHaveCount(0);
+  await expect(
+    dock(page, "left").getByRole("tab", { selected: true }),
+  ).not.toHaveAccessibleName("Crop");
+});
+
 test("shortcuts play, scrub, zoom and fold the docks", async ({ page }) => {
   await timeline(page)
     .getByRole("button", { name: /Add Scene 1/ })

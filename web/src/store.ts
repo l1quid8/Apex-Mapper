@@ -622,6 +622,16 @@ export class Studio {
     this.grouping = false;
     this.grouped = false;
   };
+  /** Abandons the gesture opened by `begin`: `revert` puts the document back
+   * and the gesture's undo entry, if it made one, is dropped. */
+  abandon = (revert: () => void) => {
+    if (this.grouping && this.grouped) this.undoStack.pop();
+    this.end();
+    revert();
+    this.layout();
+    this.schedule();
+    this.refresh();
+  };
   edit = (label: string, mutate: () => void, timeline = false) => {
     const snapshot =
       !this.grouping || !this.grouped ? structuredClone(this.doc) : null;

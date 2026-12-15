@@ -56,7 +56,7 @@ export const bindings: { command: Command; keys: string; label: string }[] = [
     label: "Show / hide bottom dock",
   },
   { command: "toggleRight", keys: "⌘/Ctrl+3", label: "Show / hide right dock" },
-  { command: "blackout", keys: "H", label: "Blackout output" },
+  { command: "blackout", keys: "H", label: "Hide / show HUD" },
   { command: "escape", keys: "Escape", label: "Close / deselect" },
 ];
 

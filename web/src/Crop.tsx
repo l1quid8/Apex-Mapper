@@ -80,7 +80,7 @@ export function Crop({ app }: Props) {
   }
   const drawing = (
     <svg
-      className="drawing"
+      className="drawing cropBox"
       onPointerDown={down}
       onPointerMove={move}
       onLostPointerCapture={(e) => contacts.current.delete(e.pointerId)}
@@ -124,11 +124,18 @@ export function Crop({ app }: Props) {
       ))}
     </svg>
   );
+  // The desktop dock keeps this panel mounted across workspaces, and restores
+  // it before the preview frame exists. The crop box goes over the preview
+  // only while the preview shows the crop view (see `render`): never over the
+  // Stage handles, a hidden HUD, or another tool's view.
+  const overlay = !app.desktop
+    ? drawing
+    : app.frame && !app.black && app.panel === "Crop" && app.mode !== "Stage"
+      ? createPortal(drawing, app.frame)
+      : null;
   return (
     <>
-      {app.frame.closest(".dtRoot")
-        ? createPortal(drawing, app.frame)
-        : drawing}
+      {overlay}
       <div className="glass cropMenu">
         <div className="row">
           {["Crop", "Aspect", "Uniform"].map((k) => (

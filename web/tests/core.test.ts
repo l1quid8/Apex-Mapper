@@ -204,6 +204,26 @@ test("undo groups cap at 30 and branch edits clear redo", () => {
   assert.equal(app.canRedo, false);
 });
 
+test("abandon drops only the current gesture's undo entry", () => {
+  const app = new Studio();
+  app.schedule = () => {};
+  app.toast = () => {};
+  app.edit("First", () => (app.doc.name = "A"));
+  assert.equal(app.undoStack.length, 1);
+  // Abandoning before any edit keeps earlier undo history intact.
+  app.begin();
+  app.abandon(() => {});
+  assert.equal(app.undoStack.length, 1);
+  // Abandoning after grouped edits pops only that gesture's entry.
+  app.begin();
+  app.edit("Drag", () => (app.slot.opacity = 0.5));
+  app.edit("Drag", () => (app.slot.opacity = 0.25));
+  assert.equal(app.undoStack.length, 2);
+  app.abandon(() => (app.slot.opacity = 1));
+  assert.equal(app.undoStack.length, 1);
+  assert.equal(app.slot.opacity, 1);
+});
+
 test("invalid FX, fit, color and geometry fail before rendering", () => {
   for (const corrupt of [
     (s: any) => (s.fxStack = [{ kind: "fx_zoom", params: { zoom: "bad" } }]),

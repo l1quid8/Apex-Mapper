@@ -87,15 +87,26 @@ export function useLayout(app: Studio): {
       setStore(next);
       const was = shownTools(before.current),
         now = shownTools(next.current);
-      const opened = now.find((p) => !was.includes(p));
+      // Moving a tool keeps focus on the moved tool instead of whatever tab
+      // was uncovered in the dock it left.
+      const moved =
+        action.type === "move" &&
+        tools[action.panel] &&
+        now.includes(action.panel)
+          ? action.panel
+          : undefined;
+      const opened = moved ?? now.find((p) => !was.includes(p));
+      // Stage keeps `app.panel` clear (see below); the tool is remembered and
+      // opens when the workspace changes.
+      const stage = app.mode === "Stage";
       if (opened) {
         lastTool.current = opened;
-        app.open(tools[opened]!);
+        if (!stage && app.panel !== tools[opened]!) app.open(tools[opened]!);
       } else if (
         toolNames.includes(app.panel) &&
         !now.some((p) => tools[p] === app.panel)
       )
-        app.open(now[0] ? tools[now[0]]! : "");
+        app.open(now[0] && !stage ? tools[now[0]]! : "");
     },
     [app],
   );
@@ -117,19 +128,25 @@ export function useLayout(app: Studio): {
       const home = dockIds.find((id) =>
         store.current.docks[id].tabs.includes(closed),
       )!;
-      if (store.current.docks[home].tabs.includes("mixer")) {
-        dispatch({ type: "activate", dock: home, panel: "mixer" });
-        return;
-      }
+      // A tool moved away from the Mixer falls back to whatever else shares
+      // its dock, and a dock holding only tools folds away.
+      const tabs = store.current.docks[home].tabs,
+        rest = tabs.includes("mixer") ? "mixer" : tabs.find((p) => !tools[p]);
+      dispatch(
+        rest
+          ? { type: "activate", dock: home, panel: rest }
+          : { type: "collapse", dock: home, collapsed: true },
+      );
+      return;
     }
     const wanted =
       lastTool.current && now.includes(lastTool.current)
         ? lastTool.current
         : now[0];
-    const name = wanted ? tools[wanted]! : "";
+    const name = wanted && app.mode !== "Stage" ? tools[wanted]! : "";
     const stale =
       toolNames.includes(app.panel) && !now.some((p) => tools[p] === app.panel);
-    if (stale || (app.panel === "" && name && app.mode !== "Stage")) {
+    if (stale || (app.panel === "" && name)) {
       if (app.panel === name) return;
       app.panel = name;
       seen.current.panel = name;

@@ -209,6 +209,8 @@ export function Timeline({
             run: () => {
               const i = clips.findIndex((c) => c.id === clipID);
               if (i < 0) return;
+              // Stage neither previews the timeline nor follows the playhead.
+              if (app.mode === "Stage") app.switchMode("Show");
               const local = app.playheadTicks - at[i];
               if (local < 0 || local >= clips[i].durationTicks) app.seek(at[i]);
               else app.seek(app.playheadTicks);

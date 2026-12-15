@@ -257,8 +257,7 @@ export class Renderer {
             prefs.deviceMappingStyle,
             app.panel === "Precision" && !w.isSelected,
           );
-          if (mirror)
-            surfaceStyle(output!, ext!, w, projectorStyle);
+          if (mirror) surfaceStyle(output!, ext!, w, projectorStyle);
         }
       if (mirror && prefs.showBorder) {
         output!.strokeStyle = "white";
@@ -304,12 +303,16 @@ export class Renderer {
       if (mirror && mapping && app.paywall.entitlement !== "unlocked") {
         // Free Map mode projects only the calibration pattern, so it stays unmetered (docs/paywall.md rule 5).
         for (const v of doc.mapping.warpViews)
-          if (v.isVisible)
-            surfaceStyle(output!, ext!, v, projectorStyle);
+          if (v.isVisible) surfaceStyle(output!, ext!, v, projectorStyle);
         if (prefs.showBorder) {
           output!.strokeStyle = "white";
           output!.lineWidth = 3;
-          output!.strokeRect(ext!.x + 1.5, ext!.y + 1.5, ext!.w - 3, ext!.h - 3);
+          output!.strokeRect(
+            ext!.x + 1.5,
+            ext!.y + 1.5,
+            ext!.w - 3,
+            ext!.h - 3,
+          );
         }
       } else if (mirror) {
         // Only the projector gets the watermark, so the editor preview pays nothing for it.
@@ -322,10 +325,13 @@ export class Renderer {
         output!.drawImage(shown, ext!.x, ext!.y, ext!.w, ext!.h);
         projecting = true;
       }
+      // The desktop crops where the show plays: with Crop open in Show the
+      // preview is the uncropped source of the scene under the playhead.
       if (
-        app.mode === "Deck" &&
         !app.black &&
-        (app.panel === "Crop" || app.monitor !== "Projector")
+        (app.mode === "Deck"
+          ? app.panel === "Crop" || app.monitor !== "Projector"
+          : app.desktop && app.mode === "Show" && app.panel === "Crop")
       ) {
         const slot = doc.play.slots[doc.play.activeSlotIndex];
         ctx.save();
