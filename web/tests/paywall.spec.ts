@@ -1,0 +1,133 @@
+import { test, expect, type Page, type Locator } from "@playwright/test";
+import type { Project } from "../src/document";
+const doc = async (p: Page): Promise<Project> =>
+  JSON.parse(await p.locator("textarea").inputValue());
+const count = async (p: Page) => (await doc(p)).mapping.warpViews.length;
+const button = (p: Page | Locator, name: string) =>
+  p.getByRole("button", { name, exact: true });
+const sheet = (p: Page) =>
+  p.getByRole("dialog", { name: "Unlock Apex Mapper" });
+const saved = (p: Page) =>
+  p.evaluate(
+    () =>
+      JSON.parse(localStorage.getItem("apex.focus.mapping.v1") || "null")
+        ?.mapping.warpViews.length,
+  );
+const watch = (p: Page) =>
+  p.on("pageerror", (e) => {
+    throw e;
+  });
+test.afterEach(async ({ page }) => {
+  await expect(page.locator("pre[role=alert]")).toHaveCount(0);
+});
+
+test.describe("Aperture", () => {
+  test.beforeEach(async ({ page: p }) => {
+    watch(p);
+    await p.goto("/?mockup");
+    await p.getByTitle("Fluid").click();
+    await p.getByTitle("Workbench", { exact: true }).click();
+    await p.locator(".orb").click();
+    await p.locator(".ringArcs").getByText("Stage", { exact: true }).click();
+  });
+  const add = async (p: Page, shape: string) => {
+    await p.getByTitle("Shape Forge").click();
+    await button(p.locator(".halo"), shape).click();
+  };
+  test("a free project stops at 4 surfaces and opens the sheet", async ({
+    page: p,
+  }) => {
+    expect(await count(p)).toBe(3);
+    await add(p, "Square");
+    expect(await count(p)).toBe(4);
+    await expect(sheet(p)).toHaveCount(0);
+    await add(p, "Square");
+    await expect(sheet(p)).toBeVisible();
+    await expect(sheet(p)).toContainText(
+      "Free projects hold up to 4 shapes. Unlock to add as many as your wall needs.",
+    );
+    await expect(sheet(p)).toContainText("Prototype · no payment");
+    expect(await count(p)).toBe(4);
+    await button(sheet(p), "Not Now").click();
+    await expect(sheet(p)).toHaveCount(0);
+    await p.keyboard.press("Escape");
+    // Templates add several shapes at once and are gated as a whole.
+    await add(p, "Cube");
+    await expect(sheet(p)).toBeVisible();
+    expect(await count(p)).toBe(4);
+    await p.keyboard.press("Escape");
+    await expect(sheet(p)).toHaveCount(0);
+  });
+  // Needs Task 10's Paywall.setPretendUnlocked.
+  test("Pretend unlocked lifts the cap", async ({ page: p }) => {
+    await add(p, "Square");
+    await p.getByLabel("Pretend unlocked").check();
+    await add(p, "Square");
+    await expect(sheet(p)).toHaveCount(0);
+    expect(await count(p)).toBe(5);
+    await p.getByLabel("Pretend unlocked").uncheck();
+  });
+  test("applying an over-cap project explains the watermark once", async ({
+    page: p,
+  }) => {
+    const d = await doc(p);
+    for (let i = 0; i < 2; i++)
+      d.mapping.warpViews.push({
+        ...structuredClone(d.mapping.warpViews[0]),
+        warpID: crypto.randomUUID(),
+        isSelected: false,
+      });
+    await p.getByText("Document & history").click();
+    await p.locator("textarea").fill(JSON.stringify(d));
+    await button(p, "Apply JSON").click();
+    await expect(sheet(p)).toContainText(
+      "This project has 5 shapes. Free projects with more than 4 shapes show the Apex Mapper mark on the projector.",
+    );
+    expect(await count(p)).toBe(5);
+    await button(sheet(p), "Not Now").click();
+    await expect(p.locator(".paywallBanner")).toHaveText(
+      "Watermark on: more than 4 shapes · Unlock",
+    );
+  });
+});
+
+test.describe("phone studies", () => {
+  test.use({
+    viewport: { width: 393, height: 852 },
+    hasTouch: true,
+    isMobile: true,
+  });
+  test("Focus Map Add is gated", async ({ page: p }) => {
+    watch(p);
+    await p.goto("/?focus");
+    await p.locator(".focusNav").getByText("Map", { exact: true }).tap();
+    await p.getByTitle("Shape Forge").tap();
+    await p.locator(".halo").getByText("Circle").tap();
+    await expect(sheet(p)).toHaveCount(0);
+    await expect.poll(() => saved(p)).toBe(4);
+    await p.getByTitle("Shape Forge").tap();
+    await p.locator(".halo").getByText("Circle").tap();
+    await expect(sheet(p)).toBeVisible();
+    await button(sheet(p), "Not Now").tap();
+    await expect(sheet(p)).toHaveCount(0);
+    await expect.poll(() => saved(p)).toBe(4);
+  });
+  test("Map Pad duplicate and Add surface are gated", async ({ page: p }) => {
+    watch(p);
+    await p.goto("/?map-pad");
+    await button(p, "Map").tap();
+    await button(p, "More surface tools").tap();
+    await button(p, "Duplicate").tap();
+    await expect(p.locator(".mapFaces button")).toHaveCount(4);
+    await button(p, "More surface tools").tap();
+    await button(p, "Duplicate").tap();
+    await expect(sheet(p)).toBeVisible();
+    await button(sheet(p), "Not Now").tap();
+    await button(p, "Close tools").tap();
+    await button(p, "Add surface").tap();
+    await button(p, "Circle").tap();
+    await expect(sheet(p)).toBeVisible();
+    await button(sheet(p), "Not Now").tap();
+    await expect(p.locator(".mapFaces button")).toHaveCount(4);
+  });
+});

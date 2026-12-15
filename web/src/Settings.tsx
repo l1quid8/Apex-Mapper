@@ -3,6 +3,7 @@ import { Download, Upload, Settings2, Trash2 } from "lucide-react";
 import { parse, preset, presets, style } from "./document";
 import { Pod, Ticks, type Props } from "./controls";
 import type { Studio } from "./store";
+import { noticeOverCap, UnlockRows } from "./PaywallSheet";
 export function download(app: Studio) {
   const a = document.createElement("a");
   const url = URL.createObjectURL(
@@ -29,6 +30,7 @@ export function Import({ app }: Props) {
             try {
               const d = parse(await f.text());
               app.replace(d, "Imported " + d.name);
+              noticeOverCap(app);
             } catch (error) {
               app.toast("Import failed · " + (error as Error).message);
             }
@@ -102,6 +104,7 @@ export function Settings({
         {app.focus && openBench && (
           <button onClick={openBench}>Workbench</button>
         )}
+        <UnlockRows app={app} />
         <h4>Starter projects</h4>
         {presets.map((name, i) => (
           <button
@@ -115,6 +118,7 @@ export function Settings({
               ) {
                 const project = app.starter(i);
                 app.replace(project, "Loaded " + name);
+                noticeOverCap(app);
               }
             }}
           >

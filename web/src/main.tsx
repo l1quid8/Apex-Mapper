@@ -36,6 +36,7 @@ import { Settings, rename } from "./Settings";
 import { position, type Props } from "./controls";
 import { fitted, dist, pt, sub, type Point } from "./geometry";
 import { FocusUI } from "./Focus";
+import { Paywall } from "./PaywallSheet";
 import { focusView } from "./focusView";
 const app = new Studio();
 if (app.mapPad) document.title = "Map Pad · Apex Mapper";
@@ -466,6 +467,7 @@ function Frame() {
       )
         return;
       if (e.key === "Escape") {
+        app.paywallReason = null;
         app.black = false;
         app.open("");
       }
@@ -783,6 +785,7 @@ function Frame() {
                 )}
               </>
             )}
+            <Paywall app={app} />
             {failure && <pre role="alert">{failure}</pre>}
           </div>
         </div>
