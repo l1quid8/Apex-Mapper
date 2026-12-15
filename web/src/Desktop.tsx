@@ -60,6 +60,9 @@ import { params, lanesOf, isFX, laneName, split, total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
 import { kindOf } from "./media";
+import lockup from "../../ios/ApexMapper/Resources/Assets.xcassets/ApexMapperHorizontal.imageset/ApexMapperHorizontal@2x.png";
+import mark from "../../ios/ApexMapper/Resources/Assets.xcassets/ApexMapperMark.imageset/ApexMapperMark@1x.png";
+import { version } from "../../desktop/package.json";
 import { MediaLibrary, Import, download, rename } from "./Settings";
 import {
   FreeTierBench,
@@ -84,23 +87,6 @@ const clock = (t: number) =>
   String(Math.floor((t % 600) / 6)).padStart(2, "0");
 const demo = "apex-demo-pulse.mp4";
 const categories = Object.keys(groups);
-function Logo() {
-  return (
-    <svg
-      width="24"
-      height="22"
-      viewBox="0 0 36 32"
-      fill="none"
-      strokeWidth="3"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M3 28L18 3L33 28H25L18 16L11 28Z" stroke="var(--volt)" />
-      <path d="M13 29L18 21L23 29" stroke="var(--cyan)" />
-    </svg>
-  );
-}
-
 /* ── Project menu and history ─────────────────────────────────────────── */
 
 function ProjectMenu({ app }: { app: Studio }) {
@@ -122,7 +108,6 @@ function ProjectMenu({ app }: { app: Studio }) {
         aria-haspopup="menu"
         onClick={() => setOpen(!open)}
       >
-        <Logo />
         <span>Project · {app.doc.name}</span>
         <ChevronDown />
       </button>
@@ -1569,6 +1554,10 @@ export function Desktop({
       data-right={right ? "on" : "off"}
     >
       <header className="dtTop">
+        <picture className="dtBrand">
+          <source media="(max-width: 1180px)" srcSet={mark} />
+          <img src={lockup} alt="Apex Mapper" height="36" />
+        </picture>
         <ProjectMenu app={app} />
         <History app={app} />
         <Workspaces app={app} />
@@ -1626,6 +1615,10 @@ export function Desktop({
               <MediaLibrary app={app} />
             </section>
           )}
+          <footer className="dtBrandFooter">
+            <img src={lockup} alt="Apex Mapper" height="40" />
+            <code>Version {version}</code>
+          </footer>
         </aside>
         <div className="dtMain">
           <Canvas app={app} frame={frame} stage={stage} />

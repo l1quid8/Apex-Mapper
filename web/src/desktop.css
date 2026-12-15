@@ -53,12 +53,22 @@ main.dtRoot {
   flex: none;
   min-width: 0;
 }
+.dtBrand img {
+  display: block;
+}
+.dtBrandFooter {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 20px 0;
+}
 .dtMenuWrap {
+  min-width: 0;
   position: relative;
 }
 .dtProject {
   gap: 8px;
-  max-width: 260px;
+  max-width: min(260px, 100%);
   font-size: 13.5px;
   font-weight: 600;
 }
