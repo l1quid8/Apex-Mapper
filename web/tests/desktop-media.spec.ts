@@ -235,3 +235,38 @@ test("the browser build keeps media in memory only", async ({ page }) => {
   // Nothing is written to disk, and no missing-file warning appears.
   expect(await keys(page)).toEqual([]);
 });
+
+test("the desktop workspace imports, restores and relinks a file", async ({
+  page,
+}) => {
+  await page.goto("/?desktop");
+  await expect(page.getByRole("region", { name: "Media library" })).toBeVisible();
+  const picker = page.locator('.dtImport input[type="file"]').first();
+  await picker.setInputFiles({
+    name: "panel.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(PNG, "base64"),
+  });
+  const tile = page.locator(".dtTileWrap").filter({ hasText: "panel.png" });
+  await expect(tile).toHaveCount(1);
+  await expect(tile).not.toHaveClass(/missing/);
+  expect(await keys(page)).toContain("panel.png");
+
+  // Restart: the tile comes back from disk, not from memory.
+  await page.reload();
+  await expect(tile).toHaveCount(1);
+  await expect(tile).not.toHaveClass(/missing/);
+
+  // Delete the saved copy; the slot still names the file, so it offers Relink.
+  await tile.getByRole("button", { name: /Remove panel\.png/ }).click();
+  await expect(tile).toHaveClass(/missing/);
+  await expect(tile).toContainText("File not on this device");
+  expect(await keys(page)).not.toContain("panel.png");
+  await tile.locator('input[type="file"]').setInputFiles({
+    name: "panel.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(PNG, "base64"),
+  });
+  await expect(tile).not.toHaveClass(/missing/);
+  expect(await keys(page)).toContain("panel.png");
+});

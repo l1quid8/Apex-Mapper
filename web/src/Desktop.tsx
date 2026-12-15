@@ -65,6 +65,7 @@ import {
   UnlockRows,
   noticeOverCap,
 } from "./PaywallSheet";
+import { formatBytes } from "./media";
 import { Stage } from "./Stage";
 import { Deck } from "./Deck";
 import { Show } from "./Show";
@@ -482,11 +483,19 @@ function Media({ app }: { app: Studio }) {
     delete slot.apexAdjust.solidColorHex;
     return slot;
   }
-  function file(f: File) {
+  async function file(f: File) {
     const ext = f.name.match(/\.([^.]+)$/)?.[1];
     const image =
       f.type.startsWith("image/") ||
       (!f.type && /^(png|jpe?g|gif|webp|avif|heic|bmp)$/i.test(ext ?? ""));
+    // The desktop shell keeps imported files on disk, so a reopened project
+    // still finds them. The store decodes, reports and saves them for us.
+    if (app.hasVault) {
+      const kind = image ? "image" : "video";
+      if (await app.remember(f.name, f, kind)) pick(f.name, kind, ext);
+      app.refresh();
+      return;
+    }
     const url = URL.createObjectURL(f);
     if (image) {
       const img = new Image();
@@ -542,9 +551,21 @@ function Media({ app }: { app: Studio }) {
     app.audition = slot;
     app.refresh();
   };
-  const mediaNames = [demo, ...app.media.keys()].filter((name) => {
+  const known = [
+    ...app.media.keys(),
+    ...app.mediaEntries.keys(),
+    ...app.mediaErrors.keys(),
+    // A slot whose file is gone stays listed so it can be relinked.
+    ...(app.hasVault
+      ? app.doc.play.slots
+          .filter((s) => ["video", "image"].includes(s.input.kind))
+          .map((s) => s.input.name)
+      : []),
+  ];
+  const mediaNames = [demo, ...new Set(known)].filter((name) => {
     const kind =
-      app.media.get(name) instanceof HTMLImageElement
+      app.media.get(name) instanceof HTMLImageElement ||
+      app.mediaEntries.get(name)?.kind === "image"
         ? "image photo"
         : "video movie";
     const text = (
@@ -570,27 +591,73 @@ function Media({ app }: { app: Studio }) {
           delete s.apexAdjust.solidColorHex;
           return s;
         };
+      // Desktop promises a file back after a restart, so a slot whose file is
+      // gone says so and offers a Relink picker instead of rendering black.
+      const problem = !app.hasVault
+        ? undefined
+        : (app.mediaErrors.get(name) ??
+          (source || name === demo
+            ? undefined
+            : app.mediaRestoring
+              ? "Reading from disk…"
+              : "File not on this device"));
       return (
-        <button
+        <div
           key={name}
-          className="dtTile"
-          onClick={() => apply(slot())}
-          onPointerDown={() => {
-            setHeld(name);
-            timer.current = window.setTimeout(() => audition(slot()), 350);
-          }}
-          onPointerUp={release}
-          onPointerCancel={release}
-          onPointerLeave={release}
-          onContextMenu={(e) => e.preventDefault()}
+          className={problem ? "dtTileWrap missing" : "dtTileWrap"}
         >
-          <span className="dtTileArt">
-            {image ? <img src={source!.src} alt="" /> : <Video />}
-          </span>
-          <span className="dtTileName">
-            {name === demo ? "Demo video loop" : name}
-          </span>
-        </button>
+          <button
+            className="dtTile"
+            onClick={() => apply(slot())}
+            onPointerDown={() => {
+              setHeld(name);
+              timer.current = window.setTimeout(() => audition(slot()), 350);
+            }}
+            onPointerUp={release}
+            onPointerCancel={release}
+            onPointerLeave={release}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <span className="dtTileArt">
+              {image ? <img src={source!.src} alt="" /> : <Video />}
+            </span>
+            <span className="dtTileName">
+              {name === demo ? "Demo video loop" : name}
+            </span>
+          </button>
+          {problem && (
+            <p className="dtTileProblem" role="status">
+              {problem}
+              <label className="dtFile">
+                Relink
+                <input
+                  type="file"
+                  accept=".mp4,.mov,.m4v,video/*,image/*"
+                  onChange={async (e) => {
+                    const f = e.target.files?.[0];
+                    e.target.value = "";
+                    if (f) {
+                      await app.relink(name, f);
+                      app.refresh();
+                    }
+                  }}
+                />
+              </label>
+            </p>
+          )}
+          {app.hasVault && app.mediaEntries.has(name) && (
+            <button
+              className="dtTileForget"
+              aria-label={"Remove " + name + " from this device"}
+              onClick={async () => {
+                await app.forget(name);
+                app.refresh();
+              }}
+            >
+              <X />
+            </button>
+          )}
+        </div>
       );
     },
   );
@@ -664,6 +731,11 @@ function Media({ app }: { app: Studio }) {
           </button>
         ))}
       </div>
+      {app.mediaBusy && (
+        <p className="dtHint" role="status">
+          Saving to this device…
+        </p>
+      )}
       <div className="dtImport">
         <label className="dtFile">
           <Upload />
@@ -830,11 +902,82 @@ function Project({ app }: { app: Studio }) {
           Export
         </button>
       </div>
+      {app.hasVault && <SavedMedia app={app} />}
       <div className="dtFreeTier">
         <UnlockRows app={app} />
         <FreeTierBench app={app} />
       </div>
     </section>
+  );
+}
+
+/* ── Saved media ──────────────────────────────────────────────────────── */
+
+function SavedMedia({ app }: { app: Studio }) {
+  const rows = [...app.mediaEntries.values()].sort(
+    (a, b) =>
+      b.savedAt.localeCompare(a.savedAt) || a.name.localeCompare(b.name),
+  );
+  const total = rows.reduce((sum, r) => sum + r.size, 0);
+  return (
+    <div className="dtSaved">
+      <header className="dtPanelHead">
+        <h3>
+          Saved media · {rows.length} {rows.length === 1 ? "file" : "files"}
+        </h3>
+        <code>{formatBytes(total)}</code>
+      </header>
+      <p className="dtHint">
+        Imported files are kept on this device so a reopened project still
+        plays. Clearing removes them from disk; projects keep the file names.
+      </p>
+      {app.mediaRestoring && <p role="status">Reading saved media…</p>}
+      {!rows.length && !app.mediaRestoring && <p>Nothing saved yet.</p>}
+      {rows.map((row) => {
+        const problem = app.mediaErrors.get(row.name);
+        return (
+          <div className="dtSavedRow" key={row.name}>
+            <span>{row.name}</span>
+            <code>{formatBytes(row.size)}</code>
+            {problem ? (
+              <span className="problem" role="status">
+                {problem}
+              </span>
+            ) : (
+              <span>{app.media.has(row.name) ? "Ready" : "Not loaded"}</span>
+            )}
+            <button
+              aria-label={"Remove " + row.name + " from this device"}
+              onClick={async () => {
+                await app.forget(row.name);
+                app.refresh();
+              }}
+            >
+              <Trash2 />
+            </button>
+          </div>
+        );
+      })}
+      {!!rows.length && (
+        <button
+          onClick={async () => {
+            if (
+              confirm(
+                "Delete " +
+                  rows.length +
+                  " saved file(s) from this device? Projects keep their file names and will show as missing.",
+              )
+            ) {
+              await app.forgetAll();
+              app.refresh();
+            }
+          }}
+        >
+          <Trash2 />
+          Clear saved media
+        </button>
+      )}
+    </div>
   );
 }
 
