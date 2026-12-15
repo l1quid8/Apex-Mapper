@@ -353,6 +353,10 @@ extension ProjectStore {
             setLastMappingImportResult(.success(updatedSuccess))
             statusMessage = "Imported \"\(document.name)\" (\(imported.warpCount) quads, \(imported.sceneCount) scenes)"
             commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: true)
+            // Over-cap files still open. Explain the watermark once.
+            if isProjectOverCap {
+                paywallReason = .overCapProject
+            }
             return .success(updatedSuccess)
 
         case .failure(let error):

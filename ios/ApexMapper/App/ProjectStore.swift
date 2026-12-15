@@ -734,6 +734,7 @@ final class ProjectStore: ObservableObject {
     }
 
     func addQuad() {
+        guard requestShapeCapacity(1) else { return }
         pushUndoSnapshot()
         let offset = Double(document.mapping.warpViews.count % 4) * 0.04
         let newID = UUID().uuidString
