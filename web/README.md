@@ -32,6 +32,14 @@ The opening view is Deck with Starter Cube. Mockup controls (device switcher, fo
 - **Show** — Use the scene cue to capture and add scenes. Trim or set durations to 3, 2 and 3 seconds. Scrub to 2.40 seconds, split, edit curves and make one clip unique. Open its scene and return at the same tick. The sample clock uses 600 ticks per second.
 - **Workbench** — Check phone, rotated phone, tablet and fluid layouts. Inspect live JSON, assignments, extension fields and undo groups. Try an interruption, missing media or recovery failure. Choose the full-resolution buffer for pixel inspection. The default preview downsamples to conserve GPU resources while preserving output coordinates.
 
+## Desktop workspace
+
+Open `/?desktop` for the wide desktop shell. It mounts the same engine and project data, but lays the app out for a laptop or desktop screen: a media library, surface list, scenes and project settings on the left, the mapping canvas in the middle, an inspector with the mixer, tune, crop and effects tools on the right, and a timeline across the bottom. The phone, landscape and tablet layouts stay exactly as they were.
+
+The toolbar carries the projector output controls (canvas aspect, rotation, render size, calibration grid and connect/disconnect), an always-visible `#desktop-output` mount for host-specific projector controls, and a hidden clean-output canvas the render loop paints into. Hold a media tile to audition on both screens, release to restore and click to keep.
+
+Both shells share one render loop in `src/loop.ts`, so ticking, video sync and painting behave the same in either layout.
+
 ## Verification
 
 Run `npm test` for geometry, timeline, state and serialization. Run `npm run check:browser` with Chrome installed for Playwright pointer workflows and WebGL pixel checks. Set `PW_CHANNEL=chromium` to use a local Playwright Chromium installation.

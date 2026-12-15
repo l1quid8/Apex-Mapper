@@ -1,0 +1,892 @@
+/* Wide desktop workspace. Aperture keeps its phone layout; this file only
+   styles the ?desktop shell. */
+main.dtRoot {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-width: 0;
+  background: #080a0e;
+  color: #f1f5fa;
+  font-size: 13px;
+  overflow: hidden;
+}
+.dtRoot button {
+  min-height: 32px;
+  min-width: 32px;
+  border-radius: 10px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+.dtRoot button svg {
+  width: 16px;
+  height: 16px;
+}
+.dtRoot code {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.dtRoot :focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+.dtGrow {
+  flex: 1;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── top bar ─────────────────────────────────────────────────────────── */
+.dtTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(#0d1118, #0a0d13);
+  flex: none;
+  min-width: 0;
+}
+.dtMenuWrap {
+  position: relative;
+}
+.dtProject {
+  gap: 8px;
+  max-width: 260px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.dtProject span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtMenu {
+  position: absolute;
+  z-index: 40;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  border-radius: 14px;
+  background: #0d1119;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px #000a;
+}
+.dtMenu button,
+.dtMenu .file {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 10px;
+}
+.dtMenu hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 6px 0;
+  width: 100%;
+}
+.dtSeg {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 12px;
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+  flex: none;
+}
+.dtSeg button {
+  min-height: 28px;
+}
+.dtSeg button.on {
+  background: #ffffff17;
+  color: #fff;
+}
+.dtWorkspaces button {
+  gap: 6px;
+}
+.dtChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dtChip i,
+.dtOutBar .dtChip i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #475569;
+}
+.dtChip i.live,
+.dtOutBar .dtChip.live i {
+  background: var(--volt);
+  box-shadow: 0 0 8px var(--volt);
+}
+.dtIcon {
+  padding: 0 8px;
+}
+
+/* ── projector output ────────────────────────────────────────────────── */
+.dtOut {
+  flex: none;
+  border-bottom: 1px solid var(--line);
+  background: #0a0d13;
+}
+.dtOutBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 6px 12px;
+}
+.dtOutToggle {
+  gap: 6px;
+  font-weight: 600;
+}
+.dtOutToggle svg {
+  transition: transform 0.15s;
+}
+.dtOutToggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.dtOutControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dtField {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dtField select,
+.dtField input {
+  min-height: 30px;
+  min-width: 0;
+  padding: 0 8px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #ffffff08;
+  color: #e8eef7;
+  font-size: 12.5px;
+}
+.dtField.wide {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+}
+.dtField.wide input[type="range"] {
+  width: 100%;
+}
+.dtOutMeta {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+.dtOutScreen {
+  padding: 0 12px 10px;
+  max-height: 260px;
+  overflow: hidden;
+}
+.dtOut[data-open="false"] .dtOutScreen {
+  height: 0;
+  padding: 0 12px;
+  max-height: 0;
+}
+.dtOutFrame {
+  position: relative;
+  width: 100%;
+  max-height: 240px;
+  margin: 0 auto;
+  max-width: 640px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #000;
+  overflow: hidden;
+}
+.dtOutFoot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 8px;
+  flex-wrap: wrap;
+}
+.dtOutFoot [role="status"] {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* ── body layout ─────────────────────────────────────────────────────── */
+.dtBody {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+}
+.dtLeft {
+  width: 296px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #0a0d13;
+}
+.dtRoot[data-left="off"] .dtLeft {
+  display: none;
+}
+.dtMain {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.dtInspector {
+  width: 320px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  background: #0a0d13;
+  min-height: 0;
+}
+.dtRoot[data-right="off"] .dtInspector {
+  display: none;
+}
+
+/* ── library panels ──────────────────────────────────────────────────── */
+.dtPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  min-height: 0;
+  overflow: hidden;
+}
+.dtLeft .dtPanel {
+  flex: none;
+}
+.dtLeft .dtPanel:first-child {
+  height: 46%;
+  min-height: 300px;
+}
+.dtLeft .dtPanel:first-child .dtTileGrid {
+  min-height: 180px;
+}
+.dtPanelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dtPanelHead h2 {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #9fb0c4;
+  margin: 0;
+}
+.dtCount {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.dtSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+}
+.dtSearch svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.dtSearch input {
+  min-height: 30px;
+  border: 0;
+  background: none;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  font-size: 12.5px;
+}
+.dtChips {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+.dtChips button {
+  flex: none;
+  min-height: 26px;
+  padding: 0 9px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.dtChips button.on {
+  color: #08120f;
+  background: var(--volt);
+  border-color: transparent;
+  font-weight: 600;
+}
+.dtImport {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dtFile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px dashed #ffffff2b;
+  cursor: pointer;
+  font-size: 12px;
+  overflow: hidden;
+}
+.dtFile input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.dtImport input[type="color"] {
+  width: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+}
+.dtTileGrid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  align-content: start;
+  padding-right: 2px;
+}
+.dtTile {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 0;
+  min-height: 0;
+  text-align: left;
+  border-radius: 10px;
+}
+.dtTile:hover {
+  background: #ffffff0d;
+}
+.dtTileArt {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0e131b;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.dtTileArt canvas,
+.dtTileArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.dtTileName {
+  font-size: 11.5px;
+  color: #c9d5e4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 2px 3px;
+}
+.dtHint {
+  margin: 0;
+  font-size: 11px;
+  color: #7f8da1;
+  line-height: 1.4;
+}
+.dtEmpty {
+  margin: 0;
+  font-size: 11.5px;
+  color: #7f8da1;
+}
+.dtList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 168px;
+  overflow-y: auto;
+  min-height: 0;
+}
+.dtScene,
+.dtSurface,
+.dtSlot {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 5px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  text-align: left;
+  flex: none;
+}
+.dtScene.on,
+.dtSurface.on,
+.dtSlot.on {
+  border-color: #ffffff26;
+  background: #ffffff10;
+}
+.dtScene > i {
+  width: 10px;
+  height: 26px;
+  border-radius: 4px;
+  flex: none;
+}
+.dtScene span,
+.dtSurface span,
+.dtSlot span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.dtScene strong,
+.dtSurface strong,
+.dtSlot strong {
+  font-size: 12.5px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtScene small,
+.dtSurface small,
+.dtSlot small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.dtSurface > .dtIcon,
+.dtScene > svg {
+  flex: none;
+}
+.dtSurfaceMain {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  min-height: 0;
+  justify-content: flex-start;
+}
+.dtSlot canvas {
+  width: 48px;
+  height: 27px;
+  border-radius: 5px;
+  background: #000;
+  flex: none;
+}
+.dtActions,
+.dtRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dtDanger {
+  color: #ff8497;
+}
+.dtChecks {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+}
+.dtChecks label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #cbd6e4;
+}
+.dtChecks input {
+  accent-color: var(--volt);
+}
+
+/* ── canvas ──────────────────────────────────────────────────────────── */
+.dtCenter {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background:
+    radial-gradient(#ffffff12 0.8px, transparent 1px) center/18px 18px,
+    #0b0e13;
+}
+.dtCanvasBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  flex: none;
+}
+.dtChipButton {
+  margin-left: auto;
+  gap: 6px;
+}
+.dtStageWrap {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+}
+.dtFrame {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  overflow: hidden;
+  background: #000;
+  border-radius: 8px;
+  box-shadow:
+    0 0 0 1px #ffffff1f,
+    0 24px 70px #000b;
+  user-select: none;
+  touch-action: none;
+}
+.dtStage,
+.dtFrame .drawing,
+.dtFrame .restore {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.dtStage {
+  pointer-events: none;
+}
+.dtFrame .restore {
+  opacity: 0;
+}
+.dtFrame .pod,
+.dtFrame .layers {
+  width: min(340px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+}
+/* The clean projector canvas keeps a real layout size (so the renderer can
+   size its output buffer) but is invisible to the editor. */
+.dtClean {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.dtOutPlaceholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+}
+.dtOutputMount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.dtOutputMount:empty {
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ── inspector ───────────────────────────────────────────────────────── */
+.dtTabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.dtTabs button {
+  flex-direction: column;
+  gap: 3px;
+  min-height: 44px;
+  font-size: 10.5px;
+  color: var(--muted);
+  border-radius: 9px;
+}
+.dtTabs button.on {
+  background: #ffffff12;
+  color: #fff;
+}
+.dtInspectorBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dtMixer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dtMixer .dtList {
+  max-height: none;
+}
+/* Tune, Crop and FX normally float over the phone stage. Embed them here. */
+.dtInspectorBody .tuner,
+.dtInspectorBody .effects,
+.dtInspectorBody .cropMenu {
+  position: static;
+  transform: none;
+  left: auto;
+  top: auto;
+  bottom: auto;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.dtInspectorBody .tuner header button[title="Move tuner"] {
+  display: none;
+}
+.dtInspectorBody .cropMenu .row {
+  flex-wrap: wrap;
+}
+.dtInspectorBody .drawing {
+  display: none;
+}
+
+/* ── timeline ────────────────────────────────────────────────────────── */
+.dtTimeline {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+  background: #090c12;
+  min-height: 56px;
+  overflow: hidden;
+}
+.dtTimelineHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  flex-wrap: wrap;
+  flex: none;
+}
+.dtTimelineHead > strong {
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #9fb0c4;
+}
+.dtRuler {
+  position: relative;
+  height: 26px;
+  margin: 0 12px 0 108px;
+  border-bottom: 1px solid var(--line);
+  cursor: crosshair;
+  touch-action: none;
+  flex: none;
+}
+.dtRuler span {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: #6b7a8f;
+  white-space: nowrap;
+}
+.dtPlayhead {
+  position: absolute;
+  top: 0;
+  bottom: -200px;
+  width: 2px;
+  background: var(--volt);
+  box-shadow: 0 0 8px var(--volt);
+}
+.dtTracks {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 12px 8px;
+}
+.dtLane {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+}
+.dtLaneLabel {
+  width: 96px;
+  flex: none;
+  font-size: 10.5px;
+  color: #7f8da1;
+  text-transform: capitalize;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dtLaneBody {
+  position: relative;
+  flex: 1;
+  height: 22px;
+  border-radius: 6px;
+  background: #ffffff07;
+  overflow: hidden;
+}
+.dtClip {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 10.5px;
+  overflow: hidden;
+  white-space: nowrap;
+  min-height: 0;
+  padding: 0 6px;
+  justify-content: flex-start;
+}
+.dtKey {
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 2px;
+  background: var(--cyan);
+  transform: rotate(45deg);
+}
+.dtKey.fx {
+  background: var(--volt);
+}
+.dtLaneBody .dtEmpty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+  font-size: 10.5px;
+}
+
+/* ── status ──────────────────────────────────────────────────────────── */
+.dtStatus {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: #080b10;
+  min-height: 28px;
+  overflow: hidden;
+}
+.dtStatus code {
+  margin-left: auto;
+}
+.dtMissing {
+  color: #ffc46b;
+}
+
+@media (max-width: 1180px) {
+  .dtLeft,
+  .dtInspector {
+    width: 264px;
+  }
+}
+@media (max-width: 900px) {
+  .dtTop {
+    flex-wrap: wrap;
+  }
+  .dtWorkspaces button {
+    padding: 0 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dtRoot * {
+    transition: none !important;
+  }
+}
+
+.dtFailure {
+  position: fixed;
+  inset: auto 12px 40px 12px;
+  z-index: 90;
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ff3355;
+  background: #1a0b10f2;
+  color: #ffd7de;
+  font-size: 12px;
+  white-space: pre-wrap;
+}
