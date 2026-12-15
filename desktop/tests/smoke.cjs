@@ -64,11 +64,28 @@ async function smoke() {
     const displays = await page.evaluate(() => window.mapperDisplays.list());
     console.log("Displays:", displays.length);
     assert.ok(displays.length);
-    // The save bridge exists; never invoked here so no dialog opens.
-    assert.equal(
-      await page.evaluate(() => typeof window.mapperDisplays.save),
-      "function",
+    assert.equal(await page.locator(".dtTimeline").count(), 1);
+    assert.equal(await page.locator(".dtFreeTier input").count(), 0);
+    // Stub only the OS picker. Exercise the real preload, IPC and disk write.
+    const exportPath = path.join(profile, "smoke.mapping.json");
+    await host.evaluate(({ dialog }, filePath) => {
+      let cancel = true;
+      dialog.showSaveDialog = async () => {
+        if (cancel) {
+          cancel = false;
+          return { canceled: true };
+        }
+        return { canceled: false, filePath };
+      };
+    }, exportPath);
+    const save = () => page.evaluate(() =>
+      window.mapperDisplays.save("smoke.mapping.json", "{}"),
     );
+    assert.equal((await save()).status, "cancelled");
+    assert.ok(!fs.existsSync(exportPath));
+    assert.equal((await save()).status, "saved");
+    assert.equal(fs.readFileSync(exportPath, "utf8"), "{}");
+    console.log("Export cancellation and save passed.");
     assert.equal(await page.evaluate(() => typeof require), "undefined");
     const start = page.getByRole("button", {
       name: "Start output",

@@ -60,8 +60,10 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
     return 246;
   });
   const timeline = useRef<HTMLElement>(null);
+  const [fitCurves, setFitCurves] = useState(false);
   const changeHeight = (next: number) => {
     const h = clamp(next, 92, Math.max(92, innerHeight - 350));
+    setFitCurves(false);
     resize(h);
     try {
       localStorage.setItem("mapper.timeline.height", String(h));
@@ -83,6 +85,11 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
     [detent, set] = useState(1),
     [zoom, scale] = useState(72),
     [duration, dur] = useState(3);
+  const dockHeight = !detent
+    ? 92
+    : detent === 2 && fitCurves
+      ? Math.max(height, 482)
+      : height;
   const clip = clips.find((c) => c.id === id) ?? hit?.clip ?? clips[0],
     index = clips.indexOf(clip),
     start = total(clips.slice(0, index)),
@@ -181,7 +188,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
     }
     select(c.id);
     set(2);
-    if (docked && detent !== 2) resize((h) => Math.max(h, 482));
+    if (docked && detent !== 2) setFitCurves(true);
     const bank = scenes.find((s) => s.id === c.sceneID)!,
       v = bank.slots[bank.activeSlotIndex];
     // Opening a clip only shows its curves; nothing is added until one is picked.
@@ -380,7 +387,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
           <section
             ref={timeline}
             aria-label={docked ? "Timeline" : undefined}
-            style={docked ? { height: detent ? height : 92 } : undefined}
+            style={docked ? { height: dockHeight } : undefined}
             className={docked ? "dtTimeline" : "glass sequence detent" + detent}
           >
             {docked && (
@@ -388,11 +395,10 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                 role="separator"
                 aria-label="Resize timeline"
                 aria-orientation="horizontal"
-                aria-valuenow={
-                  detent
-                    ? Math.min(height, Math.max(92, innerHeight - 350))
-                    : 92
-                }
+                aria-valuenow={Math.min(
+                  dockHeight,
+                  Math.max(92, innerHeight - 350),
+                )}
                 aria-valuemin={92}
                 aria-valuemax={Math.max(92, innerHeight - 350)}
                 tabIndex={0}
@@ -426,7 +432,6 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                     title={detent ? "Collapse timeline" : "Expand timeline"}
                     onClick={() => {
                       set(detent ? 0 : 1);
-                      resize((h) => Math.max(246, h));
                     }}
                   >
                     {detent ? <ChevronDown /> : <ChevronUp />}
@@ -508,7 +513,6 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                 <div className="row transport">
                   {docked ? null : (
                     <>
-                      {" "}
                       <button
                         title="Timeline undo"
                         disabled={!app.canUndo}
@@ -527,7 +531,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                         + Scene
                       </button>
                     </>
-                  )}{" "}
+                  )}
                   <button title="Audio" onClick={() => app.open("Audio")}>
                     <Music2 />
                   </button>
@@ -937,6 +941,12 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                         ))}
                       </select>
                       <button onClick={() => set(1)}>Done</button>
+                      {docked && lane && (
+                        <small>
+                          Click to add a keyframe. Drag to adjust. Delete
+                          removes an interior keyframe.
+                        </small>
+                      )}
                     </div>
                     <div className="row">
                       {lanes.map((l) => (
