@@ -731,8 +731,12 @@ main.dtRoot {
 /* ── timeline ────────────────────────────────────────────────────────── */
 
 .dtTimeline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 286px);
+  align-content: start;
+  grid-auto-rows: max-content;
   flex: none;
-  max-height: max(76px, 100dvh - 350px);
+  max-height: max(92px, 100dvh - 350px);
   padding: 0 16px 10px;
   background: #0a0e16;
   border-top: 1px solid var(--line);
@@ -784,15 +788,37 @@ main.dtRoot {
   display: block;
   height: 18px;
 }
-.dtTimeline .transport input {
-  max-width: 200px;
+.dtTimeline > * {
+  grid-column: 1/-1;
+  min-width: 0;
+}
+.dtTimeline > .dtTimelineResize + .row {
+  grid-column: 1;
+  grid-row: 2;
 }
 .dtTimeline .transport {
-  float: right;
-  width: min(44%, 420px);
+  grid-column: 2;
+  grid-row: 2;
   justify-content: end;
 }
-
+.dtTimeline .transport input {
+  max-width: 152px;
+}
+.dtTimeline > input[type="range"] {
+  height: 22px;
+  margin: 2px 0;
+}
+.dtTimeline .timeScroll {
+  background:
+    repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 72px),
+    #080b11;
+}
+.dtTimeline .dtClip button {
+  padding-block: 0;
+}
+.dtTimeline .dtCurveEditor svg {
+  display: block;
+}
 .dtTimeline .dtRuler {
   height: 24px;
   background-color: #111925;
@@ -854,19 +880,12 @@ main.dtRoot {
   padding: 0;
   color: var(--cyan);
 }
-@media (min-width: 1100px) {
-  .dtTimeline .transport {
-    margin-top: -46px;
+@media (max-width: 900px) {
+  .dtTimeline {
+    display: block;
   }
-  .dtTimeline > .row:not(.transport, .clipActions) {
-    margin-right: 430px;
-  }
-}
-@media (max-width: 1099px) {
   .dtTimeline .transport {
-    float: none;
-    width: 100%;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
   }
 }
 /* ── status ──────────────────────────────────────────────────────────── */

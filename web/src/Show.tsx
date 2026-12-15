@@ -48,10 +48,27 @@ const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
 const clock = (t: number) =>
   two(t / 36000) + ":" + two((t / 600) % 60) + "." + two((t % 600) / 6);
 export function Show({ app, docked = false }: Props & { docked?: boolean }) {
-  const [height, resize] = useState(246);
+  const [height, resize] = useState(() => {
+    if (docked) {
+      try {
+        const saved = Number(localStorage.getItem("mapper.timeline.height"));
+        if (Number.isFinite(saved) && saved >= 92) return saved;
+      } catch {
+        /* Storage may be disabled. */
+      }
+    }
+    return 246;
+  });
   const timeline = useRef<HTMLElement>(null);
-  const changeHeight = (next: number) =>
-    resize(clamp(next, 76, Math.max(76, innerHeight - 350)));
+  const changeHeight = (next: number) => {
+    const h = clamp(next, 92, Math.max(92, innerHeight - 350));
+    resize(h);
+    try {
+      localStorage.setItem("mapper.timeline.height", String(h));
+    } catch {
+      /* Resizing still works without storage. */
+    }
+  };
   const p = app.doc.play,
     show = p.show,
     { clips, scenes } = show,
@@ -164,7 +181,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
     }
     select(c.id);
     set(2);
-    if (docked) resize((h) => Math.max(h, 482));
+    if (docked && detent !== 2) resize((h) => Math.max(h, 482));
     const bank = scenes.find((s) => s.id === c.sceneID)!,
       v = bank.slots[bank.activeSlotIndex];
     // Opening a clip only shows its curves; nothing is added until one is picked.
@@ -363,7 +380,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
           <section
             ref={timeline}
             aria-label={docked ? "Timeline" : undefined}
-            style={docked ? { height: detent ? height : 76 } : undefined}
+            style={docked ? { height: detent ? height : 92 } : undefined}
             className={docked ? "dtTimeline" : "glass sequence detent" + detent}
           >
             {docked && (
@@ -373,11 +390,11 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                 aria-orientation="horizontal"
                 aria-valuenow={
                   detent
-                    ? Math.min(height, Math.max(76, innerHeight - 350))
-                    : 76
+                    ? Math.min(height, Math.max(92, innerHeight - 350))
+                    : 92
                 }
-                aria-valuemin={76}
-                aria-valuemax={Math.max(76, innerHeight - 350)}
+                aria-valuemin={92}
+                aria-valuemax={Math.max(92, innerHeight - 350)}
                 tabIndex={0}
                 className="dtTimelineResize"
                 onPointerDown={(e) => {
@@ -489,24 +506,32 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
             {detent > 0 && (
               <>
                 <div className="row transport">
-                  <button
-                    title="Timeline undo"
-                    disabled={!app.canUndo}
-                    onClick={app.undo}
-                  >
-                    <Undo2 />
-                  </button>
-                  <button
-                    title="Timeline redo"
-                    disabled={!app.canRedo}
-                    onClick={app.redo}
-                  >
-                    <Redo2 />
-                  </button>
-                  <button onClick={() => app.open("Scenes")}>+ Scene</button>
+                  {docked ? null : (
+                    <>
+                      {" "}
+                      <button
+                        title="Timeline undo"
+                        disabled={!app.canUndo}
+                        onClick={app.undo}
+                      >
+                        <Undo2 />
+                      </button>
+                      <button
+                        title="Timeline redo"
+                        disabled={!app.canRedo}
+                        onClick={app.redo}
+                      >
+                        <Redo2 />
+                      </button>
+                      <button onClick={() => app.open("Scenes")}>
+                        + Scene
+                      </button>
+                    </>
+                  )}{" "}
                   <button title="Audio" onClick={() => app.open("Audio")}>
                     <Music2 />
                   </button>
+                  {docked && <code>Zoom</code>}
                   <input
                     aria-label="Timeline zoom"
                     type="range"
@@ -526,9 +551,15 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                   <div
                     ref={scroller}
                     className="timeScroll"
+                    style={
+                      docked ? { backgroundSize: zoom + "px 100%" } : undefined
+                    }
                     onScroll={(e) => setScroll(e.currentTarget.scrollLeft)}
                     onWheel={(e) => {
-                      if (Math.abs(e.deltaY) > Math.abs(e.deltaX))
+                      if (
+                        (!docked || e.ctrlKey) &&
+                        Math.abs(e.deltaY) > Math.abs(e.deltaX)
+                      )
                         scale(
                           clamp(zoom * Math.exp(-e.deltaY * 0.002), 12, 480),
                         );
@@ -929,6 +960,21 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                               keyEdit(e, false, lane);
                           }}
                         >
+                          {docked && (
+                            <line
+                              x1={
+                                clamp((t - start) / clip.durationTicks) * 100 +
+                                "%"
+                              }
+                              x2={
+                                clamp((t - start) / clip.durationTicks) * 100 +
+                                "%"
+                              }
+                              y1="0"
+                              y2="100%"
+                              stroke="var(--volt)"
+                            />
+                          )}
                           {lane.keyframes.map((k, i, a) => (
                             <g key={k.id}>
                               {i > 0 && (
