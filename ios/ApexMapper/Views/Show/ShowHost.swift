@@ -279,7 +279,8 @@ struct ShowPreviewStage: View {
                 videoPool: store.videoPool,
                 showsTestPattern: store.showsTestPattern,
                 renderClock: store.renderClock,
-                syncVideoPool: false
+                syncVideoPool: false,
+                watermark: store.previewWatermark
             )
             .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
         }

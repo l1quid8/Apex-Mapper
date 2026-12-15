@@ -241,7 +241,8 @@ private struct ParameterDetailSheet: View {
                     videoPool: store.videoPool,
                     showsTestPattern: false,
                     renderClock: store.renderClock,
-                    syncVideoPool: false
+                    syncVideoPool: false,
+                    watermark: store.previewWatermark
                 )
                 .aspectRatio(16.0 / 9.0, contentMode: .fit)
                 .frame(maxHeight: 150)

@@ -124,7 +124,8 @@ struct MappingCanvasView: View {
                     videoPool: store.videoPool,
                     showsTestPattern: store.showsTestPattern,
                     renderClock: store.renderClock,
-                    syncVideoPool: false
+                    syncVideoPool: false,
+                    watermark: store.previewWatermark
                 )
                 .frame(width: fitted.width, height: fitted.height)
                 .overlay {
