@@ -58,7 +58,35 @@ test.describe("Aperture", () => {
     await p.keyboard.press("Escape");
     await expect(sheet(p)).toHaveCount(0);
   });
-  // Needs Task 10's Paywall.setPretendUnlocked.
+  test("the sheet is modal for keyboard users", async ({ page: p }) => {
+    await add(p, "Square");
+    await p.getByTitle("Shape Forge").click();
+    const square = button(p.locator(".halo"), "Square");
+    await square.focus();
+    await p.keyboard.press("Enter");
+    await expect(sheet(p)).toBeVisible();
+    await expect(button(sheet(p), "Unlock")).toBeFocused();
+    const before = await doc(p);
+    // Editor shortcuts don't run behind the sheet.
+    for (const k of ["h", "Control+z", "Meta+z", "Control+Shift+z"])
+      await p.keyboard.press(k);
+    await expect(p.getByLabel("Restore HUD")).toHaveCount(0);
+    expect(await doc(p)).toEqual(before);
+    await expect(sheet(p)).toBeVisible();
+    // Tab and Shift+Tab stay inside.
+    for (let i = 0; i < 5; i++) {
+      await p.keyboard.press("Tab");
+      expect(
+        await sheet(p).evaluate((el) => el.contains(document.activeElement)),
+      ).toBe(true);
+    }
+    await button(sheet(p), "Unlock").focus();
+    await p.keyboard.press("Shift+Tab");
+    await expect(button(sheet(p), "Not Now")).toBeFocused();
+    await p.keyboard.press("Escape");
+    await expect(sheet(p)).toHaveCount(0);
+    await expect(square).toBeFocused();
+  });
   test("Pretend unlocked lifts the cap", async ({ page: p }) => {
     await add(p, "Square");
     await p.getByLabel("Pretend unlocked").check();
@@ -88,6 +116,12 @@ test.describe("Aperture", () => {
     await expect(p.locator(".paywallBanner")).toHaveText(
       "Watermark on: more than 4 shapes · Unlock",
     );
+    // Undo while the notice is open closes it instead of showing a stale count.
+    await p.locator(".paywallBanner").click();
+    await expect(sheet(p)).toContainText("This project has 5 shapes.");
+    await p.getByTitle("2-finger undo").click();
+    await expect(sheet(p)).toHaveCount(0);
+    expect(await count(p)).toBe(3);
   });
 });
 

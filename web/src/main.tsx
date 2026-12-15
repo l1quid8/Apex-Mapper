@@ -461,13 +461,20 @@ function Frame() {
     };
     raf = requestAnimationFrame(loop);
     function key(e: KeyboardEvent) {
+      // The paywall sheet is modal: only Escape, which closes it.
+      if (app.paywallReason) {
+        if (e.key === "Escape") {
+          app.paywallReason = null;
+          app.refresh();
+        }
+        return;
+      }
       if (
         e.target instanceof HTMLElement &&
         e.target.closest("input,textarea,select")
       )
         return;
       if (e.key === "Escape") {
-        app.paywallReason = null;
         app.black = false;
         app.open("");
       }

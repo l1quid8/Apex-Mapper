@@ -1,4 +1,4 @@
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useRef, type KeyboardEvent } from "react";
 import { Check, LockOpen } from "lucide-react";
 import { FREE_TIER, type MeterStatus } from "./paywall";
 import type { Props } from "./controls";
@@ -26,11 +26,16 @@ const until = (status: MeterStatus) =>
         minute: "2-digit",
       })
     : "";
-/** Call after replacing the project. A free project over the cap explains the watermark once. */
-export function noticeOverCap(app: Studio) {
-  if (!app.isProjectOverCap) return;
+// Shape count when the over-cap notice opened, so undo can't change the copy under it.
+const noticed = new WeakMap<Studio, number>();
+function openOverCap(app: Studio) {
+  noticed.set(app, app.warps.length);
   app.paywallReason = "overCapProject";
   app.refresh();
+}
+/** Call after replacing the project. A free project over the cap explains the watermark once. */
+export function noticeOverCap(app: Studio) {
+  if (app.isProjectOverCap) openOverCap(app);
 }
 export function openPaywall(app: Studio) {
   app.paywallReason = "manual";
@@ -52,7 +57,7 @@ function message(app: Studio) {
     case "shapeCap":
       return `Free projects hold up to ${cap} shapes. Unlock to add as many as your wall needs.`;
     case "overCapProject":
-      return `This project has ${app.warps.length} shapes. Free projects with more than ${cap} shapes show the Apex Mapper mark on the projector.`;
+      return `This project has ${noticed.get(app) ?? app.warps.length} shapes. Free projects with more than ${cap} shapes show the Apex Mapper mark on the projector.`;
     case "outputLocked":
       return `Your ${FREE_TIER.outputAllowance / 60} free minutes of projection are used. The Apex Mapper mark stays on the projector until ${until(app.paywall.status)}.`;
     default:
@@ -79,6 +84,7 @@ function Banner({ app }: Props) {
     <button
       className="glass paywallBanner"
       onClick={() => {
+        if (reason === "overCapProject") return openOverCap(app);
         app.paywallReason = reason as typeof app.paywallReason;
         app.refresh();
       }}
@@ -90,9 +96,13 @@ function Banner({ app }: Props) {
 export function Paywall({ app }: Props) {
   useSecond();
   const reason = app.paywallReason;
-  // The sheet closes itself once the unlock arrives.
+  // Close once the unlock arrives, or once undo leaves the project within the cap.
   useEffect(() => {
-    if (reason && app.paywall.entitlement === "unlocked") {
+    if (
+      reason &&
+      (app.paywall.entitlement === "unlocked" ||
+        (reason === "overCapProject" && !app.isProjectOverCap))
+    ) {
       app.paywallReason = null;
       app.refresh();
     }
@@ -104,47 +114,76 @@ export function Paywall({ app }: Props) {
   return (
     <>
       <Banner app={app} />
-      {reason && (
-        <div className="paywallScrim" onClick={close}>
-          <section
-            className="glass paywallSheet"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="paywallTitle"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <LockOpen />
-            <h3 id="paywallTitle">Unlock Apex Mapper</h3>
-            <p>{message(app)}</p>
-            <ul>
-              {[
-                "Unlimited shapes in every project",
-                "No watermark and no time limit",
-                "One-time purchase, no subscription",
-                "Shared with your family",
-              ].map((k) => (
-                <li key={k}>
-                  <Check />
-                  {k}
-                </li>
-              ))}
-            </ul>
-            <small>Prototype · no payment</small>
-            <button
-              className="paywallBuy"
-              onClick={() => {
-                app.paywall.setPretendUnlocked(true);
-                close();
-              }}
-            >
-              Unlock
-            </button>
-            <button onClick={() => restore(app)}>Restore Purchase</button>
-            <button onClick={close}>Not Now</button>
-          </section>
-        </div>
-      )}
+      {reason && <Sheet app={app} close={close} />}
     </>
+  );
+}
+/** Modal: takes focus, keeps Tab inside and gives focus back on close. main.tsx blocks shortcuts. */
+function Sheet({ app, close }: Props & { close: () => void }) {
+  const sheet = useRef<HTMLElement>(null),
+    buy = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const prior = document.activeElement as HTMLElement | null;
+    buy.current?.focus();
+    return () => {
+      if (prior?.isConnected && prior !== document.body) prior.focus();
+    };
+  }, []);
+  const trap = (e: KeyboardEvent) => {
+    if (e.key !== "Tab") return;
+    const list = sheet.current!.querySelectorAll<HTMLElement>("button");
+    const first = list[0],
+      last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+  return (
+    <div className="paywallScrim" onClick={close}>
+      <section
+        ref={sheet}
+        className="glass paywallSheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="paywallTitle"
+        onClick={(e) => e.stopPropagation()}
+        onKeyDown={trap}
+      >
+        <LockOpen />
+        <h3 id="paywallTitle">Unlock Apex Mapper</h3>
+        <p>{message(app)}</p>
+        <ul>
+          {[
+            "Unlimited shapes in every project",
+            "No watermark and no time limit",
+            "One-time purchase, no subscription",
+            "Shared with your family",
+          ].map((k) => (
+            <li key={k}>
+              <Check />
+              {k}
+            </li>
+          ))}
+        </ul>
+        <small>Prototype · no payment</small>
+        <button
+          ref={buy}
+          className="paywallBuy"
+          onClick={() => {
+            app.paywall.setPretendUnlocked(true);
+            close();
+          }}
+        >
+          Unlock
+        </button>
+        <button onClick={() => restore(app)}>Restore Purchase</button>
+        <button onClick={close}>Not Now</button>
+      </section>
+    </div>
   );
 }
 /** Workbench group: pretend switch, meter debug buttons and the live status. */
