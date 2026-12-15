@@ -214,7 +214,20 @@ export function Effects({
         item && (
           <div className="params">
             {def && def.code === 11 ? (
-              <SlidePad app={app} item={item} />
+              <>
+                <SlidePad app={app} item={item} />
+                {animate && (
+                  <div className="dtFxDials">
+                    {dials(def).map((dial) => (
+                      <AnimateButton
+                        key={dial.key}
+                        target={{ kind: "fx", slot: s, effect: def, dial }}
+                        label={def.label + " " + dial.label}
+                      />
+                    ))}
+                  </div>
+                )}
+              </>
             ) : (
               def &&
               ![2, 7, 8, 9].includes(def.code) &&

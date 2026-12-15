@@ -10,3 +10,9 @@
 .dtFxDial > .dtAnimate {
   flex: 0 0 auto;
 }
+.dtFxDials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
