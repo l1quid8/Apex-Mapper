@@ -24,8 +24,6 @@ struct SlideDirectionPadView: View {
     @State private var isDragging = false
     /// True while a touch is down on the pad (set on the first change, cleared on end or cancel).
     @State private var touchInProgress = false
-    /// True once the current touch has travelled past the tap slop and counts as a drag.
-    @State private var touchIsDrag = false
     @State private var tapTracker = SlidePadTapTracker()
     @GestureState private var dragGestureActive = false
 
@@ -82,7 +80,7 @@ struct SlideDirectionPadView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Slide direction")
         .accessibilityValue(statusLabel)
-        .accessibilityHint("Drag to set scroll direction and speed. Double-tap to stop.")
+        .accessibilityHint("Drag to set scroll direction and speed. Swipe up or down for actions, including Stop.")
         .accessibilityAction(named: "Nudge left") { applyNudge(dx: -0.05, dy: 0) }
         .accessibilityAction(named: "Nudge right") { applyNudge(dx: 0.05, dy: 0) }
         .accessibilityAction(named: "Nudge up") { applyNudge(dx: 0, dy: 0.05) }
@@ -251,15 +249,12 @@ struct SlideDirectionPadView: View {
     private func handleDragChanged(value: DragGesture.Value, size: CGSize) {
         if !touchInProgress {
             touchInProgress = true
-            touchIsDrag = false
+            tapTracker.touchBegan()
         }
-        if !touchIsDrag {
-            guard SlidePadTapTracker.isDrag(
-                translationX: Double(value.translation.width),
-                translationY: Double(value.translation.height)
-            ) else { return }
-            touchIsDrag = true
-        }
+        guard tapTracker.touchMoved(
+            translationX: Double(value.translation.width),
+            translationY: Double(value.translation.height)
+        ) else { return }
         let speeds = SlidePadMath.speeds(
             forPoint: (Double(value.location.x), Double(value.location.y)),
             in: (Double(size.width), Double(size.height)),
@@ -274,18 +269,14 @@ struct SlideDirectionPadView: View {
     }
 
     private func handleDragEnded(value: DragGesture.Value) {
-        let wasDrag = touchIsDrag || SlidePadTapTracker.isDrag(
-            translationX: Double(value.translation.width),
-            translationY: Double(value.translation.height)
-        )
         touchInProgress = false
-        touchIsDrag = false
         finishDragIfNeeded()
         let isDoubleTap = tapTracker.registerRelease(
             x: Double(value.location.x),
             y: Double(value.location.y),
-            time: Date().timeIntervalSinceReferenceDate,
-            wasDrag: wasDrag
+            translationX: Double(value.translation.width),
+            translationY: Double(value.translation.height),
+            time: Date().timeIntervalSinceReferenceDate
         )
         if isDoubleTap {
             applyStop()
@@ -294,11 +285,10 @@ struct SlideDirectionPadView: View {
 
     /// Runs when the gesture ends or is cancelled (for example by a system interruption).
     private func handleGestureInactive() {
-        // A cancelled touch never reaches onEnded. Clearing the touch here is safe in either
-        // order: onEnded falls back to the translation to decide tap vs drag. The tap tracker is
-        // left alone so a pending first tap still expires on its own after 0.35 s.
+        // A cancelled touch never reaches onEnded. This may also run before onEnded, so the tap
+        // tracker is left alone: its drag latch survives until the next touch begins, and a
+        // pending first tap still expires on its own after 0.35 s.
         touchInProgress = false
-        touchIsDrag = false
         finishDragIfNeeded()
     }
 

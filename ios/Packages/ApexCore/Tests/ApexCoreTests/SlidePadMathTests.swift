@@ -137,34 +137,57 @@ final class SlidePadTapTrackerTests: XCTestCase {
 
     func testTwoQuickNearbyTapsAreADoubleTap() {
         var tracker = SlidePadTapTracker()
-        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 10.0, wasDrag: false))
-        XCTAssertTrue(tracker.registerRelease(x: 106, y: 84, time: 10.25, wasDrag: false))
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, translationX: 0, translationY: 0, time: 10.0))
+        XCTAssertTrue(tracker.registerRelease(x: 106, y: 84, translationX: 0, translationY: 0, time: 10.25))
         // A third tap starts a fresh pair rather than chaining.
-        XCTAssertFalse(tracker.registerRelease(x: 106, y: 84, time: 10.4, wasDrag: false))
+        XCTAssertFalse(tracker.registerRelease(x: 106, y: 84, translationX: 0, translationY: 0, time: 10.4))
     }
 
     func testSlowOrDistantTapsAreNotADoubleTap() {
         var slow = SlidePadTapTracker()
-        XCTAssertFalse(slow.registerRelease(x: 100, y: 80, time: 1.0, wasDrag: false))
-        XCTAssertFalse(slow.registerRelease(x: 100, y: 80, time: 1.4, wasDrag: false))
+        XCTAssertFalse(slow.registerRelease(x: 100, y: 80, translationX: 0, translationY: 0, time: 1.0))
+        XCTAssertFalse(slow.registerRelease(x: 100, y: 80, translationX: 0, translationY: 0, time: 1.4))
 
         var far = SlidePadTapTracker()
-        XCTAssertFalse(far.registerRelease(x: 20, y: 20, time: 1.0, wasDrag: false))
-        XCTAssertFalse(far.registerRelease(x: 120, y: 20, time: 1.1, wasDrag: false))
+        XCTAssertFalse(far.registerRelease(x: 20, y: 20, translationX: 0, translationY: 0, time: 1.0))
+        XCTAssertFalse(far.registerRelease(x: 120, y: 20, translationX: 0, translationY: 0, time: 1.1))
     }
 
     func testDragBetweenTapsBreaksTheDoubleTap() {
         var tracker = SlidePadTapTracker()
-        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.0, wasDrag: false))
-        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.1, wasDrag: true))
-        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.2, wasDrag: false))
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, translationX: 0, translationY: 0, time: 1.0))
+        tracker.touchBegan()
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, translationX: 20, translationY: 0, time: 1.1))
+        tracker.touchBegan()
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, translationX: 0, translationY: 0, time: 1.2))
     }
 
-    func testResetForgetsPendingTap() {
+    func testDragThatReturnsNearItsStartIsStillADrag() {
         var tracker = SlidePadTapTracker()
-        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.0, wasDrag: false))
-        tracker.reset()
-        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, time: 1.1, wasDrag: false))
+        tracker.touchBegan()
+        XCTAssertFalse(tracker.registerRelease(x: 100, y: 80, translationX: 0, translationY: 0, time: 1.0))
+        // Second touch travels 30pt out, then comes back to 2pt from where it started.
+        tracker.touchBegan()
+        XCTAssertFalse(tracker.touchMoved(translationX: 4, translationY: 0))
+        XCTAssertTrue(tracker.touchMoved(translationX: 30, translationY: 0))
+        XCTAssertTrue(tracker.touchMoved(translationX: 2, translationY: 0))
+        // Ending within the slop must not count as the second tap of a double-tap.
+        XCTAssertFalse(tracker.registerRelease(x: 102, y: 80, translationX: 2, translationY: 0, time: 1.2))
+        // The drag also cleared the pending tap, and the next touch starts fresh as a tap.
+        tracker.touchBegan()
+        XCTAssertFalse(tracker.currentTouchIsDrag)
+        XCTAssertFalse(tracker.registerRelease(x: 102, y: 80, translationX: 0, translationY: 0, time: 1.3))
+    }
+
+    func testDragLatchSurvivesUntilNextTouchBegins() {
+        // The view may clear its own touch state before onEnded; the latch must not depend on it.
+        var tracker = SlidePadTapTracker()
+        tracker.touchBegan()
+        tracker.touchMoved(translationX: 0, translationY: 12)
+        XCTAssertTrue(tracker.currentTouchIsDrag)
+        XCTAssertFalse(tracker.registerRelease(x: 50, y: 50, translationX: 0, translationY: 1, time: 2.0))
+        tracker.touchBegan()
+        XCTAssertFalse(tracker.currentTouchIsDrag)
     }
 
     func testSameVelocityTolerance() {
