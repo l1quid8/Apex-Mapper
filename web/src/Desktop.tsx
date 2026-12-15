@@ -53,7 +53,7 @@ import {
   type Slot,
 } from "./document";
 import { clamp, fitted, warp } from "./geometry";
-import { presentation, total } from "./timeline";
+import { total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
 import { kindOf } from "./media";
@@ -76,6 +76,7 @@ import { Effects } from "./Effects";
 import "./desktop.css";
 import "./desktop-mixer-animate.css";
 import { AnimateButton } from "./AnimateButton";
+import { animated, setAnimated } from "./desk/keys";
 import "./desktop-fx.css";
 import "./desktop-watermark.css";
 import "./desktop-fx-animate.css";
@@ -921,9 +922,13 @@ function Surfaces({ app }: { app: Studio }) {
 function Mixer({ app }: { app: Studio }) {
   const slot = app.slot,
     p = app.doc.play;
-  const opacity =
-    presentation(app).play.slots.find((s) => s.slotID === slot.slotID)
-      ?.opacity ?? slot.opacity;
+  const target = {
+    slotID: slot.slotID,
+    kind: "param",
+    param: "opacity",
+  } as const;
+  // Shows the curve under the playhead when opacity is animated.
+  const opacity = animated(app, target)?.value ?? slot.opacity;
   return (
     <div className="dtMixer">
       <label className="dtField wide">
@@ -955,16 +960,20 @@ function Mixer({ app }: { app: Studio }) {
             onPointerDown={() => app.begin()}
             value={opacity}
             onChange={(e) =>
-              app.edit(
+              setAnimated(
+                app,
+                slot,
+                target,
+                clamp(e.target.valueAsNumber),
                 "Opacity",
-                () => (slot.opacity = clamp(e.target.valueAsNumber)),
               )
             }
           />
         </label>
         <AnimateButton
           app={app}
-          target={{ kind: "param", slot, param: "opacity" }}
+          slot={slot}
+          target={target}
           label={slot.name + " Opacity"}
         />
       </div>

@@ -44,6 +44,17 @@ async function addFX(page: Page) {
 const fxAnimate = (page: Page) =>
   inspector(page).locator(".effects .params .dtAnimate").first();
 
+// The diamond keys the playhead without opening anything; the curve editor
+// opens from the selected clip's Curves button.
+async function openCurve(page: Page, name: RegExp) {
+  await timeline(page)
+    .locator(".clipActions")
+    .getByRole("button", { name: "Curves", exact: true })
+    .click();
+  await expect(editor(page)).toBeVisible();
+  await editor(page).getByRole("button", { name }).click();
+}
+
 // Reads the persisted project from the recovery snapshot (debounced flush).
 async function savedClip(page: Page) {
   return page.evaluate(() => {
@@ -81,10 +92,14 @@ test("Tune animate button creates an opacity lane with two keyframes", async ({
   await openTune(page);
   const btn = tuneOpacityAnimate(page);
   await expect(btn).toHaveAttribute("aria-pressed", "false");
+  await expect(btn).toHaveAttribute("data-animated", "false");
   await btn.click();
+  // The playhead sits on the first keyframe, so the diamond reads as keyed.
   await expect(btn).toHaveAttribute("aria-pressed", "true");
-  await expect(editor(page)).toBeVisible();
-  await expect(editor(page)).toContainText(/opacity/i);
+  await expect(btn).toHaveAttribute("data-animated", "true");
+  await expect(editor(page)).toHaveCount(0);
+  await expect.poll(async () => (await opacityKeys(page)).length).toBe(2);
+  await openCurve(page, /^opacity$/i);
   await expect(keyframes(page)).toHaveCount(2);
 });
 
@@ -98,11 +113,12 @@ test("FX dial animate button creates an effect lane with two keyframes", async (
   await expect(btn).toHaveAttribute("aria-pressed", "false");
   await btn.click();
   await expect(btn).toHaveAttribute("aria-pressed", "true");
-  await expect(editor(page)).toBeVisible();
-  await expect(keyframes(page)).toHaveCount(2);
+  await expect(editor(page)).toHaveCount(0);
   await expect
     .poll(async () => (await savedClip(page))?.apexFXLanes?.length ?? 0)
     .toBe(1);
+  const fx = (await savedClip(page)).apexFXLanes[0];
+  expect(fx.keyframes).toHaveLength(2);
 });
 
 test("dragging a keyframe vertically changes its value and Undo restores it", async ({
@@ -111,6 +127,7 @@ test("dragging a keyframe vertically changes its value and Undo restores it", as
   await addClip(page);
   await openTune(page);
   await tuneOpacityAnimate(page).click();
+  await openCurve(page, /^opacity$/i);
   await expect(keyframes(page)).toHaveCount(2);
   await expect.poll(async () => (await opacityKeys(page)).length).toBe(2);
   const before = (await opacityKeys(page))[1].value;
@@ -132,6 +149,7 @@ test("double-click adds a keyframe and Delete/Backspace removes the focused one"
   await addClip(page);
   await openTune(page);
   await tuneOpacityAnimate(page).click();
+  await openCurve(page, /^opacity$/i);
   await expect(keyframes(page)).toHaveCount(2);
   const box = (await editor(page).locator("svg").boundingBox())!;
   await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2);
@@ -157,6 +175,7 @@ test("scrubbing the playhead changes the animated control's value", async ({
     .locator(".dtMixer .dtAnimate")
     .and(page.getByRole("button", { name: /Animate .*opacity/i }));
   await btn.click();
+  await openCurve(page, /^opacity$/i);
   await expect(keyframes(page)).toHaveCount(2);
   // Make the lane non-flat: pull the last keyframe down.
   await dragKeyframe(page, 1, 50);
@@ -170,23 +189,28 @@ test("scrubbing the playhead changes the animated control's value", async ({
   await expect.poll(async () => await at(0.95)).not.toBeCloseTo(early, 2);
 });
 
-test("clicking animate again reopens the same lane", async ({ page }) => {
+test("clicking animate again on an end keyframe keeps the lane", async ({
+  page,
+}) => {
   await addClip(page);
   await openTune(page);
   const btn = tuneOpacityAnimate(page);
   await btn.click();
   await expect(btn).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(async () => (await opacityKeys(page)).length).toBe(2);
+  // The first and last keyframes cannot be removed.
   await btn.click();
   await expect(btn).toHaveAttribute("aria-pressed", "true");
-  await expect(editor(page)).toBeVisible();
-  await expect(keyframes(page)).toHaveCount(2);
-  await expect(editor(page).locator("button.on")).toHaveCount(1);
+  await expect(btn).toHaveAttribute("data-animated", "true");
+  expect(await opacityKeys(page)).toHaveLength(2);
+  await expect(editor(page)).toHaveCount(0);
 });
 
 test("animation persists across reload", async ({ page }) => {
   await addClip(page);
   await openTune(page);
   await tuneOpacityAnimate(page).click();
+  await openCurve(page, /^opacity$/i);
   await expect(keyframes(page)).toHaveCount(2);
   await dragKeyframe(page, 1, 40);
   await expect.poll(async () => (await opacityKeys(page)).length).toBe(2);
@@ -204,11 +228,11 @@ test("animation persists across reload", async ({ page }) => {
     "aria-pressed",
     "true",
   );
-  await tuneOpacityAnimate(page).click(); // select/reveal the lane
+  await openCurve(page, /^opacity$/i);
   await expect(keyframes(page)).toHaveCount(2);
 });
 
-test("an inline curve targets the playhead occurrence of a repeated scene", async ({
+test("animating targets the playhead occurrence of a repeated scene", async ({
   page,
 }) => {
   await addClip(page);
@@ -217,15 +241,46 @@ test("an inline curve targets the playhead occurrence of a repeated scene", asyn
     .click();
   await expect(timeline(page).locator(".dtClip")).toHaveCount(2);
   await openTune(page);
+  await timeline(page)
+    .locator(".dtClip")
+    .last()
+    .locator("button")
+    .first()
+    .click();
   await tuneOpacityAnimate(page).click();
-  await expect(keyframes(page)).toHaveCount(2);
-  await editor(page).getByText("Done", { exact: true }).click();
-  await timeline(page).locator(".dtClip").first().click();
+  await expect
+    .poll(async () =>
+      page.evaluate(() => {
+        const key = Object.keys(localStorage).find((k) =>
+          k.endsWith(".mapping.v1"),
+        )!;
+        const doc = JSON.parse(localStorage.getItem(key)!);
+        return doc.play.show.clips.map(
+          (c: { apexParamLanes: unknown[] }) => c.apexParamLanes.length,
+        );
+      }),
+    )
+    .toEqual([0, 1]);
+  await timeline(page)
+    .locator(".dtClip")
+    .first()
+    .locator("button")
+    .first()
+    .click();
   await expect(tuneOpacityAnimate(page)).toHaveAttribute(
     "aria-pressed",
     "false",
   );
-  await timeline(page).locator(".dtClip").last().click();
+  await expect(tuneOpacityAnimate(page)).toHaveAttribute(
+    "data-animated",
+    "false",
+  );
+  await timeline(page)
+    .locator(".dtClip")
+    .last()
+    .locator("button")
+    .first()
+    .click();
   await expect(tuneOpacityAnimate(page)).toHaveAttribute(
     "aria-pressed",
     "true",
