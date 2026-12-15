@@ -8,7 +8,6 @@ function target(url, name, displays) {
     ...display.bounds,
     frame: false,
     movable: false,
-    resizable: false,
     alwaysOnTop: true,
     skipTaskbar: true,
   };

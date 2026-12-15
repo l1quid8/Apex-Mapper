@@ -16,7 +16,10 @@ async function smoke() {
   try {
     const page = await host.firstWindow();
     page.setDefaultTimeout(20000);
-    page.on("pageerror", (e) => console.error(e));
+    const errors = [];
+    host
+      .context()
+      .on("weberror", (event) => errors.push(String(event.error())));
     await page.getByLabel("Editor stage").waitFor();
     const bar = page.getByRole("navigation", { name: "Desktop workspace" });
     await bar.getByRole("button", { name: "Stage", exact: true }).click();
@@ -109,6 +112,31 @@ async function smoke() {
     });
     await escaped;
     await start.waitFor();
+    async function openPreview() {
+      const [preview] = await Promise.all([
+        host.waitForEvent("window", { timeout: 20000 }),
+        start.click(),
+      ]);
+      await preview.waitForFunction(
+        () => document.querySelector("canvas")?.width === 1920,
+      );
+      return preview;
+    }
+    const live = await openPreview();
+    await Promise.all([
+      live.waitForEvent("close", { timeout: 15000 }),
+      page.reload(),
+    ]);
+    const afterReload = await openPreview();
+    await page
+      .getByRole("button", { name: "Stop output", exact: true })
+      .click();
+    const immediate = await openPreview();
+    assert.ok(afterReload.isClosed());
+    await immediate.close();
+    await start.waitFor();
+    assert.deepEqual(errors, []);
+    console.log("Reload, rapid restart and native close passed.");
     console.log("Clean 1920×1080 preview opened, drew content and closed.");
   } finally {
     await host.close();

@@ -4,10 +4,17 @@ const {
   ipcMain,
   screen,
   session,
+  protocol,
   powerSaveBlocker,
 } = require("electron");
 const path = require("node:path");
 const { target, choices } = require("./output.cjs");
+
+// Keep storage independent of the portable executable's extraction path.
+const studio = "mapper://studio/index.html?desktop=1";
+protocol.registerSchemesAsPrivileged([
+  { scheme: "mapper", privileges: { standard: true, secure: true } },
+]);
 
 function restrict(contents) {
   contents.on("will-navigate", (event) => event.preventDefault());
@@ -15,6 +22,16 @@ function restrict(contents) {
 }
 
 app.whenReady().then(async () => {
+  const html = await require("node:fs/promises").readFile(
+    path.join(__dirname, "studio.html"),
+  );
+  protocol.handle("mapper", ({ url }) =>
+    url === studio
+      ? new Response(html, {
+          headers: { "Content-Type": "text/html; charset=utf-8" },
+        })
+      : new Response(null, { status: 404 }),
+  );
   session.defaultSession.setPermissionRequestHandler(
     (_contents, _permission, reply) => reply(false),
   );
@@ -36,6 +53,9 @@ app.whenReady().then(async () => {
   const ui = editor.webContents;
   restrict(ui);
   let output;
+  function closeOutput() {
+    if (output && !output.isDestroyed()) output.destroy();
+  }
   ipcMain.handle("mapper:displays", (event) =>
     event.sender === ui && event.senderFrame === ui.mainFrame
       ? choices(screen.getAllDisplays())
@@ -68,17 +88,30 @@ app.whenReady().then(async () => {
     child.once("closed", () => {
       powerSaveBlocker.stop(blocker);
       output = undefined;
+      if (!ui.isDestroyed()) ui.send("mapper:output-closed");
     });
     child.webContents.on("before-input-event", (_, input) => {
-      if (input.key === "Escape") child.close();
+      if (
+        input.type === "keyDown" &&
+        input.key === "Escape" &&
+        !child.isDestroyed()
+      )
+        child.close();
     });
     if (frameName !== "mapper-preview") {
-      if (process.platform === "darwin") child.setSimpleFullScreen(true);
-      else child.setFullScreen(true);
+      const display = screen
+        .getAllDisplays()
+        .find((d) => frameName === "mapper-display-" + d.id);
+      if (!display) return closeOutput();
+      child.setBounds(display.bounds);
     }
     if (frameName !== "mapper-preview" && screen.getAllDisplays().length === 1)
       child.show();
     else child.showInactive();
+    if (frameName !== "mapper-preview") {
+      if (process.platform === "darwin") child.setSimpleFullScreen(true);
+      else child.setFullScreen(true);
+    }
   });
   for (const event of [
     "display-added",
@@ -91,13 +124,14 @@ app.whenReady().then(async () => {
         !metrics.some((k) => ["bounds", "rotation", "scaleFactor"].includes(k))
       )
         return;
-      if (event !== "display-added") output?.close();
+      if (event !== "display-added") closeOutput();
       if (!ui.isDestroyed()) ui.send("mapper:change");
     });
   }
   editor.on("closed", () => app.quit());
-  ui.on("render-process-gone", () => output?.close());
-  await editor.loadFile(path.join(__dirname, "studio.html"), {
-    query: { desktop: "1" },
+  ui.on("render-process-gone", closeOutput);
+  ui.on("did-start-navigation", (details) => {
+    if (details.isMainFrame && !details.isSameDocument) closeOutput();
   });
+  await editor.loadURL(studio);
 });

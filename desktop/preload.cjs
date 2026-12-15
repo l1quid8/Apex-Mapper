@@ -1,6 +1,13 @@
 const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("mapperDisplays", {
   list: () => ipcRenderer.invoke("mapper:displays"),
+  onClosed(callback) {
+    const closed = () => callback();
+    ipcRenderer.on("mapper:output-closed", closed);
+    return () => {
+      ipcRenderer.off("mapper:output-closed", closed);
+    };
+  },
   subscribe(callback) {
     const update = () => callback();
     ipcRenderer.on("mapper:change", update);

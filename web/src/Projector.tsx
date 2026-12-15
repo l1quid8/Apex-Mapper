@@ -6,6 +6,7 @@ declare global {
   interface Window {
     mapperDisplays?: {
       list(): Promise<Display[]>;
+      onClosed(fn: () => void): () => void;
       subscribe(fn: () => void): () => void;
     };
   }
@@ -30,10 +31,14 @@ export function Projector({
   const [live, setLive] = useState(false);
 
   function stop() {
-    const previous = child.current;
+    screen.current = null;
+    child.current?.close();
+  }
+
+  // Keep Start disabled until the host has released the window.
+  function closed() {
     child.current = null;
     screen.current = null;
-    previous?.close();
     app.connected = false;
     app.fullPixels = false;
     app.layout();
@@ -55,13 +60,12 @@ export function Projector({
     }
     void update();
     const unsubscribe = bridge.subscribe(update);
-    // A native close or unplug can destroy the window without a DOM unload.
-    const poll = setInterval(() => {
-      if (child.current?.closed) stop();
-    }, 200);
+    const unsubscribeClose = bridge.onClosed(closed);
+    window.addEventListener("beforeunload", stop);
     return () => {
       unsubscribe();
-      clearInterval(poll);
+      unsubscribeClose();
+      window.removeEventListener("beforeunload", stop);
       stop();
     };
   }, []);
@@ -73,6 +77,13 @@ export function Projector({
     if (!win || win.closed)
       return app.toast("Output unavailable. Check your display.");
     child.current = win;
+    win.addEventListener(
+      "pagehide",
+      () => {
+        if (child.current === win) screen.current = null;
+      },
+      { once: true },
+    );
     const doc = win.document;
     doc.title = "Apex Mapper Output";
     doc.body.style.cssText =
