@@ -1,0 +1,40 @@
+name: retry stuck runners
+
+# GitHub sometimes can't find a free macOS runner. The job then sits in the queue for about
+# 15 minutes and is cancelled before running a single step, which fails the whole run even
+# though no code ran. This re-runs those jobs automatically, up to two more times.
+#
+# Only runs GitHub marked as failed are looked at. A run cancelled because a newer push
+# replaced it ends as "cancelled", not "failure", so it is left alone. A job that started
+# any step is a real result and is never retried.
+
+on:
+  workflow_run:
+    workflows: [tests]
+    types: [completed]
+
+permissions:
+  actions: write
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Re-run jobs that never got a runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/attempts/$ATTEMPT/jobs" --paginate \
+            --jq '.jobs[] | select(.conclusion == "cancelled" and (.steps | length) == 0) | .name')
+          if [ -z "$jobs" ]; then
+            echo "Every job got a runner, so this failure is real. Nothing to retry."
+            exit 0
+          fi
+          echo "These jobs never got a runner: $jobs"
+          echo "Re-running them (attempt $((ATTEMPT + 1)) of 3)."
+          gh run rerun "$RUN_ID" --failed --repo "$REPO"
