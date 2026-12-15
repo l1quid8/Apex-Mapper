@@ -96,7 +96,13 @@ test("projector output toolbar drives aspect, grid and connection", async ({
   page,
 }) => {
   const output = page.getByRole("region", { name: "Projector output" });
+  // Canvas lives in the Output settings popover.
+  await output.getByRole("button", { name: "Output settings" }).click();
   await output.getByLabel("Canvas").selectOption("4:3");
+  await page.keyboard.press("Escape");
+  await expect(
+    output.getByRole("status", { name: "Output summary" }),
+  ).toContainText("4:3");
   await expect(output.locator(".dtChip")).toContainText("Connected");
   const grid = output.getByRole("button", { name: "Grid", exact: true });
   await grid.click();
