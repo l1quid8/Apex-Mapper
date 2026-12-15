@@ -24,12 +24,21 @@ jobs:
         run: python3 tests/test_convert_lazylighting_project.py
 
   ios:
-    runs-on: macos-15
+    # Runs on Wiseup2Riseup's Mac (self-hosted, label apex-mac) when the repo variable IOS_RUNNER is
+    # "self-hosted"; otherwise on GitHub's macos-15. Pull requests from forks always get the hosted
+    # runner, so outside code never lands on the Mac through this file. A fork could still edit this
+    # file in its PR, so the repo also requires approval before any outside contributor's workflow runs.
+    # Mac offline? `gh variable set IOS_RUNNER --body hosted` sends jobs back to GitHub's runners.
+    runs-on: >-
+      ${{ vars.IOS_RUNNER == 'self-hosted'
+          && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+          && fromJSON('["self-hosted", "macOS", "ARM64", "apex-mac"]')
+          || 'macos-15' }}
     steps:
       - uses: actions/checkout@v4
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: command -v xcodegen || brew install xcodegen
 
       - name: Run the package unit tests
         run: |
@@ -44,13 +53,41 @@ jobs:
           git diff --exit-code -- ApexMapper/Info.plist
           xcodebuild build -project ApexMapper.xcodeproj -scheme ApexMapper -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO
 
-      - name: Run Studio integration tests on an available iPhone
+      # A throwaway simulator per run, so CI never boots or changes anyone's own simulators.
+      # Leftovers from a run that was killed before cleanup are swept first.
+      - name: Create a CI iPhone simulator
+        run: |
+          xcrun simctl list devices -j | python3 -c '
+          import json, sys
+          for rows in json.load(sys.stdin)["devices"].values():
+              for d in rows:
+                  if d["name"].startswith("apex-ci-"):
+                      print(d["udid"])
+          ' | while read -r old; do xcrun simctl delete "$old" || true; done
+          read -r RUNTIME DEVTYPE < <(xcrun simctl list runtimes available -j | python3 -c '
+          import json, re, sys
+          # A standard "iPhone N" model over special ones, then the newest runtime and model.
+          pairs = [(r, d) for r in json.load(sys.stdin)["runtimes"]
+                   if r["platform"] == "iOS" and r["isAvailable"]
+                   for d in r["supportedDeviceTypes"] if d["productFamily"] == "iPhone"]
+          def rank(pair):
+              r, d = pair
+              plain = re.fullmatch(r"iPhone (\d+)", d["name"])
+              return (plain is not None, [int(x) for x in r["version"].split(".")], int(plain[1]) if plain else 0)
+          r, d = max(pairs, key=rank)
+          print(r["identifier"], d["identifier"])
+          ')
+          DEVICE_ID=$(xcrun simctl create "apex-ci-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" "$DEVTYPE" "$RUNTIME")
+          echo "DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
+          echo "Created $DEVTYPE on $RUNTIME: $DEVICE_ID"
+
+      - name: Run Studio integration tests on the CI iPhone
         run: |
           cd ios
-          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c '
-          import json, sys
-          devices = json.load(sys.stdin)["devices"]
-          print(next(d["udid"] for runtime, rows in devices.items() if ".iOS-" in runtime
-                     for d in rows if d["name"].startswith("iPhone")))
-          ')
           xcodebuild test -project ApexMapper.xcodeproj -scheme ApexMapper -destination "id=$DEVICE_ID" -derivedDataPath build -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+
+      - name: Delete the CI iPhone simulator
+        if: always() && env.DEVICE_ID != ''
+        run: |
+          xcrun simctl shutdown "$DEVICE_ID" || true
+          xcrun simctl delete "$DEVICE_ID"
