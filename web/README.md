@@ -12,7 +12,7 @@ Run `npm run build` for a self-contained `dist/index.html` with embedded fonts, 
 
 Open the page with `?desktop` (what the desktop shell does) and imported videos and photos are also written to an IndexedDB library, so a project reopened after a restart still finds its files. Without the flag nothing changes: a plain browser tab keeps media in memory for the session only.
 
-The library lives in `src/media.ts` and is reached through `Studio`: `remember` saves and loads a file, `restoreMedia` rebuilds every element at startup, `relink` repoints a missing name at a file you pick, and `forget` / `forgetAll` delete saved files. **Project vault** lists the saved files with their sizes and a Clear button. A slot whose file is gone shows `File not on this Mac` with a Relink control in the vault instead of silently rendering black. Files above 2 GB, quota errors and blocked storage are reported next to the tile rather than thrown.
+The library lives in `src/media.ts` and is reached through `Studio`: `remember` saves and loads a file, `restoreMedia` rebuilds every element at startup, `relink` repoints a missing name at a file you pick, and `forget` / `forgetAll` delete saved files. The left sidebar lists saved files and their sizes below project settings. Missing sources have a Relink picker. Files are decoded before saving, and a failed save leaves the previous source in place. The studio loop plays restored videos when their slot is active.
 
 ## Focus phone study
 
@@ -43,7 +43,7 @@ The opening view is Deck with Starter Cube. Mockup controls (device switcher, fo
 
 Open `/?desktop` for the wide desktop shell. It mounts the same engine and project data, but lays the app out for a laptop or desktop screen: a media library, surface list, scenes and project settings on the left, the mapping canvas in the middle, an inspector with the mixer, tune, crop and effects tools on the right, and a timeline across the bottom. The phone, landscape and tablet layouts stay exactly as they were.
 
-The toolbar carries the projector output controls (canvas aspect, rotation, render size, calibration grid and connect/disconnect), an always-visible `#desktop-output` mount for host-specific projector controls, and a hidden clean-output canvas the render loop paints into. Hold a media tile to audition on both screens, release to restore and click to keep.
+The native toolbar selects a display and starts or stops a clean output window. The browser preview simulates the connection with a hidden canvas. Use `?desktop&mockup` to exercise the phone workbench with desktop storage. Hold a media tile to audition on both screens, release to restore and click to keep.
 
 Both shells share one render loop in `src/loop.ts`, so ticking, video sync and painting behave the same in either layout.
 

@@ -48,7 +48,21 @@ export function useStudioLoop(
               if (speed > 0) {
                 v.playbackRate = Math.max(0.0625, speed);
                 if (v.paused && v.readyState >= 2 && !v.dataset.blocked)
-                  v.play().catch(() => {
+                  v.play().catch(async (error) => {
+                    if (
+                      app.desktop &&
+                      !v.muted &&
+                      error.name === "NotAllowedError"
+                    ) {
+                      v.muted = true;
+                      if (
+                        await v.play().then(
+                          () => true,
+                          () => false,
+                        )
+                      )
+                        return;
+                    }
                     v.dataset.blocked = "true";
                     app.toast("Click the stage to resume video");
                   });

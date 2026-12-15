@@ -181,6 +181,8 @@ test.describe("desktop", () => {
     }
     await button(surfaces, "Add").click();
     await expect(sheet(p)).toBeVisible();
+    await p.keyboard.press("h");
+    await expect(p.getByText("Hide HUD", { exact: true })).toBeVisible();
     await p.keyboard.press("Escape");
     await expect(sheet(p)).toHaveCount(0);
     await button(surfaces, "Duplicate").click();

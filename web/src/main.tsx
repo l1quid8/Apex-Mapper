@@ -37,6 +37,7 @@ import { fitted, dist, pt, sub, type Point } from "./geometry";
 import { FocusUI } from "./Focus";
 import { Paywall } from "./PaywallSheet";
 import { focusView } from "./focusView";
+import { nudge } from "./controls";
 import { Desktop } from "./Desktop";
 import { useStudioLoop } from "./loop";
 const desktopParam =
@@ -733,13 +734,62 @@ function DesktopRoot() {
     screen = useRef<HTMLCanvasElement>(null),
     [failure, fail] = useState("");
   useStudioLoop(app, renderer, stage, screen, showFps, fail);
+  useEffect(() => {
+    const end = () => app.end();
+    function key(e: KeyboardEvent) {
+      if (
+        app.paywallReason ||
+        e.defaultPrevented ||
+        (e.target instanceof HTMLElement &&
+          e.target.closest("input,textarea,select,dialog,[contenteditable]"))
+      )
+        return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        e.shiftKey ? app.redo() : app.undo();
+        return;
+      }
+      if (e.metaKey || e.altKey || e.ctrlKey) return;
+      if (e.key === "Escape") app.open("");
+      if (e.key.toLowerCase() === "h" && !e.repeat) {
+        app.black = !app.black;
+        app.refresh();
+      }
+      if (
+        app.mode === "Stage" &&
+        app.selected &&
+        /^Arrow(Left|Right|Up|Down)$/.test(e.key)
+      ) {
+        e.preventDefault();
+        nudge(
+          app,
+          pt(
+            (Number(e.key === "ArrowRight") - Number(e.key === "ArrowLeft")) *
+              app.step,
+            (Number(e.key === "ArrowDown") - Number(e.key === "ArrowUp")) *
+              app.step,
+          ),
+        );
+      }
+    }
+    window.addEventListener("pointerup", end, true);
+    window.addEventListener("pointercancel", end, true);
+    window.addEventListener("blur", end);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("pointerup", end, true);
+      window.removeEventListener("pointercancel", end, true);
+      window.removeEventListener("blur", end);
+      window.removeEventListener("keydown", key);
+    };
+  }, []);
   return (
     <>
       <Desktop
         app={app}
         stage={stage}
         screen={screen}
-        onTiles={() => renderer.refreshTiles(app.frame)}
+        onTiles={() => renderer.refreshTiles(app.frame.closest("main")!)}
       />
       {failure && (
         <pre className="dtFailure" role="alert">
@@ -750,5 +800,5 @@ function DesktopRoot() {
   );
 }
 createRoot(document.getElementById("root")!).render(
-  desktopParam ? <DesktopRoot /> : <Frame />,
+  desktopParam && !mockupParam ? <DesktopRoot /> : <Frame />,
 );

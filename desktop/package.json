@@ -1,0 +1,49 @@
+{
+  "name": "apex-mapper",
+  "productName": "Apex Mapper",
+  "description": "Projection mapping studio",
+  "author": "Apex Mapper",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-ui": "node prepare-ui.cjs",
+    "start": "npm run prepare-ui && electron .",
+    "test": "node --test tests/*.test.cjs",
+    "smoke": "npm run prepare-ui && node tests/smoke.cjs",
+    "package": "npm run prepare-ui && electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.apexmapper.studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "studio.html",
+      "preload.cjs",
+      "output.cjs"
+    ],
+    "mac": {
+      "target": "zip",
+      "identity": null,
+      "category": "public.app-category.video"
+    },
+    "win": {
+      "target": "portable"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Graphics"
+    },
+    "icon": "../ios/ApexMapper/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+    "compression": "store"
+  },
+  "overrides": {
+    "tar": "8.1.8"
+  }
+}
