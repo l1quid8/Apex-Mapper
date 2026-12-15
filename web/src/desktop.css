@@ -441,92 +441,11 @@ main.dtRoot {
   white-space: nowrap;
   padding: 0 2px 3px;
 }
-.dtTileWrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.dtTileWrap.missing .dtTileArt {
-  border-style: dashed;
-  opacity: 0.5;
-}
-.dtTileProblem {
-  margin: 0;
-  font-size: 10.5px;
-  line-height: 1.35;
-  color: var(--warn, #f0b429);
-  overflow-wrap: anywhere;
-}
-.dtTileProblem .dtFile {
-  display: inline-flex;
-  margin-left: 4px;
-  font-size: 10.5px;
-  cursor: pointer;
-  color: var(--cyan);
-  text-decoration: underline;
-}
-.dtTileForget {
-  position: absolute;
-  top: 2px;
-  right: 2px;
-  padding: 2px;
-  border-radius: 6px;
-  background: #0b0f16cc;
-  color: #c9d5e4;
-}
-.dtTileForget svg {
-  width: 12px;
-  height: 12px;
-}
 .dtHint {
   margin: 0;
   font-size: 11px;
   color: #7f8da1;
   line-height: 1.4;
-}
-.dtSaved {
-  display: grid;
-  gap: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-}
-.dtSaved h3 {
-  margin: 0;
-  font-size: 11px;
-  font-weight: 600;
-  color: #c9d5e4;
-}
-.dtSavedRow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  color: #c9d5e4;
-}
-.dtSavedRow > span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.dtSavedRow code {
-  font-size: 10.5px;
-  color: #7f8da1;
-}
-.dtSavedRow .problem {
-  color: var(--warn, #f0b429);
-}
-.dtSavedRow button {
-  padding: 2px;
-  border-radius: 6px;
-  background: none;
-  color: #7f8da1;
-}
-.dtSavedRow button svg {
-  width: 12px;
-  height: 12px;
 }
 .dtEmpty {
   margin: 0;
@@ -798,9 +717,6 @@ main.dtRoot {
 .dtInspectorBody .cropMenu .row {
   flex-wrap: wrap;
 }
-.dtInspectorBody .drawing {
-  display: none;
-}
 
 /* ── timeline ────────────────────────────────────────────────────────── */
 .dtTimeline {
@@ -970,6 +886,47 @@ main.dtRoot {
   color: #ffd7de;
   font-size: 12px;
   white-space: pre-wrap;
+}
+.dtLeft .dtPanel:first-child {
+  height: 58%;
+  min-height: 416px;
+}
+.dtChips,
+.dtSearch,
+.dtImport {
+  flex-shrink: 0;
+}
+.dtTileGrid {
+  grid-auto-rows: max-content;
+}
+.dtRoot .dtTile {
+  padding: 0;
+  height: auto;
+  min-width: 0;
+}
+.dtTileArt {
+  width: 100%;
+  flex: none;
+}
+.dtTileName {
+  min-height: 18px;
+}
+.dtLeft .library {
+  overflow-wrap: anywhere;
+}
+.dtLeft .libraryRow {
+  flex-wrap: wrap;
+}
+.dtOutputMount select {
+  width: 215px;
+}
+.dtOutputMount button {
+  background: var(--volt);
+  color: #08120f;
+  font-weight: 600;
+}
+.dtOutputMount button.live {
+  background: #ff8181;
 }
 
 /* Free tier. The shared sheet and banner position against the phone frame;

@@ -130,6 +130,22 @@ function prepare(
   ctx.fillRect(0, 0, width, height);
   return ctx;
 }
+function prepareOutput(
+  canvas: HTMLCanvasElement,
+  w: number,
+  h: number,
+  scale: number,
+) {
+  // Native teardown can precede the host's close notification by a frame.
+  try {
+    const view = canvas.ownerDocument.defaultView;
+    if (view && !view.closed && canvas.getContext("2d", { alpha: false }))
+      return prepare(canvas, w, h, scale);
+  } catch (error) {
+    console.warn("Output canvas unavailable", error);
+  }
+}
+
 export class Renderer {
   gpu: GPU | undefined;
   // The mark drifts on wall time, so pausing the show doesn't park it.
@@ -178,7 +194,10 @@ export class Renderer {
       const scale = app.fullPixels
         ? 1
         : Math.min(1, (Math.max(1, screen.clientWidth) * 2) / w);
-      output = prepare(screen, w, h, scale);
+      output = prepareOutput(screen, w, h, scale);
+    }
+    if (output) {
+      const [w, h] = app.resolution;
       output.save();
       const turn = [
         "Default",

@@ -163,3 +163,60 @@ test("the phone shell is unchanged without the desktop flag", async ({
   await expect(page.locator("main.dtRoot")).toHaveCount(0);
   await expect(page.locator("canvas.stage")).toBeVisible();
 });
+
+test("library previews, search, solid color and crop use the desktop workspace", async ({
+  page,
+}) => {
+  await expect(page.locator(".deckTools,.slots,.capsule")).toHaveCount(0);
+  for (const selector of [".dtTileArt canvas", ".dtSlot canvas"]) {
+    await expect
+      .poll(
+        () =>
+          page
+            .locator(selector)
+            .first()
+            .evaluate((c: HTMLCanvasElement) =>
+              c
+                .getContext("2d")!
+                .getImageData(0, 0, c.width, c.height)
+                .data.some((v, i) => i % 4 !== 3 && v > 32),
+            ),
+        { timeout: 10000 },
+      )
+      .toBe(true);
+  }
+  await page
+    .getByPlaceholder("Search visuals and media")
+    .fill("Calibration Grid");
+  await expect(page.locator(".dtTile")).toHaveCount(1);
+  await page.getByRole("button", { name: "Apply", exact: true }).click();
+  await expect(page.locator(".dtSlot.on strong")).toHaveText("solid:#22d3ee");
+  await page.getByRole("tab", { name: "Crop" }).click();
+  await expect(page.locator(".dtFrame .drawing")).toBeVisible();
+  await page.getByLabel("Close crop").click();
+  await expect(page.getByLabel("Slot name")).toBeVisible();
+  await page.getByLabel("Close inspector").click();
+  await expect(page.locator(".dtInspector")).toBeHidden();
+});
+
+test("desktop import, reload, removal and relink", async ({ page }) => {
+  const file = {
+    name: "wall.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+      "base64",
+    ),
+  };
+  await page.locator(".dtFile input").first().setInputFiles(file);
+  const slot = page.locator(".dtSlot.on strong");
+  await expect(slot).toHaveText(file.name);
+  await page.reload();
+  await expect(slot).toHaveText(file.name);
+  const tile = page.locator(".dtTile").filter({ hasText: file.name });
+  await expect(tile).toBeVisible();
+  await page.getByRole("button", { name: /Remove wall.png from/ }).click();
+  await expect(tile).toHaveCount(0);
+  await page.getByLabel(/Missing · wall.png/).setInputFiles(file);
+  await expect(tile).toBeVisible();
+});

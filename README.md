@@ -9,6 +9,8 @@ with `git lfs install` in place or they come down as pointer files.
 
 ## Layout
 
+- `desktop/` — [macOS, Windows and Linux app](desktop/README.md) with a separate projector window.
+- `web/` — React editor and WebGL renderer shared by the browser and desktop builds.
 - `ios/` — clean-room iOS 17+ SwiftUI + Metal projection mapping app (`ApexMapper`) and local Swift packages (`ApexCore`, `ApexRender`, `ApexMedia`). See `ios/README.md`.
 - `lazylighting/` — everything taken out of the Lazy Lighting `.ipa`: the app
   bundle, its metal shaders as LLVM bitcode and disassembly, the gallery

@@ -1,3 +1,4 @@
+import { requestName } from "./requestName";
 import { useRef, useState, useEffect, type PointerEvent } from "react";
 import {
   ChevronUp,
@@ -943,8 +944,9 @@ export function Show({ app }: Props) {
                   <div className="row">
                     <button
                       onClick={() => {
-                        const n = prompt("Scene name", s.name)?.trim();
-                        if (n) edit("Rename", () => (s.name = n));
+                        requestName("Scene name", s.name, (n) =>
+                          edit("Rename", () => (s.name = n)),
+                        );
                       }}
                     >
                       Rename
