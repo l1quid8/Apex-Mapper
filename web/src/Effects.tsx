@@ -9,10 +9,14 @@ import {
   ArrowLeftRight,
   CircleHelp,
 } from "lucide-react";
-import { effects, spec, moveFX, type Spec } from "./catalog";
+import { effects, spec, moveFX, dials, type Spec } from "./catalog";
+import { AnimateButton } from "./AnimateButton";
 import type { Props } from "./controls";
 import { SlidePad } from "./SlidePad";
-export function Effects({ app }: Props) {
+export function Effects({
+  app,
+  animate = false,
+}: Props & { animate?: boolean }) {
   const s = app.slot,
     list = s.fxStack,
     gate = s.fxCropSplitIndex;
@@ -133,7 +137,9 @@ export function Effects({ app }: Props) {
                   ? 50
                   : 100),
           );
-    return (
+    const dial =
+      animate && def ? dials(def).find((d) => d.key === key) : undefined;
+    const row = (
       <label key={key}>
         {key === "intensity" ? "Amount" : key} <code>{display}</code>
         <input
@@ -148,6 +154,17 @@ export function Effects({ app }: Props) {
           }
         />
       </label>
+    );
+    return dial && def ? (
+      <div className="dtFxDial" key={key}>
+        {row}
+        <AnimateButton
+          target={{ kind: "fx", slot: s, effect: def, dial }}
+          label={def.label + " " + dial.label}
+        />
+      </div>
+    ) : (
+      row
     );
   }
   return (

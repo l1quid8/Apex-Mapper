@@ -77,6 +77,7 @@ import { Tune } from "./Tune";
 import { Crop } from "./Crop";
 import { Effects } from "./Effects";
 import "./desktop.css";
+import "./desktop-fx-animate.css";
 
 type Icon = LucideIcon;
 const clock = (t: number) =>
@@ -1075,7 +1076,7 @@ function Inspector({ app, close }: { app: Studio; close: () => void }) {
         {tab === "Mixer" && <Mixer app={app} />}
         {tab === "Tune" && <Tune app={app} />}
         {tab === "Crop" && <Crop app={app} />}
-        {tab === "FX" && <Effects app={app} />}
+        {tab === "FX" && <Effects app={app} animate />}
       </div>
     </aside>
   );
