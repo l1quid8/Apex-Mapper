@@ -77,6 +77,8 @@ import { Tune } from "./Tune";
 import { Crop } from "./Crop";
 import { Effects } from "./Effects";
 import "./desktop.css";
+import "./desktop-mixer-animate.css";
+import { AnimateButton } from "./AnimateButton";
 
 type Icon = LucideIcon;
 const clock = (t: number) =>
@@ -943,25 +945,31 @@ function Mixer({ app }: { app: Studio }) {
           }}
         />
       </label>
-      <label className="dtField wide">
-        <span>
-          Opacity <code>{Math.round(slot.opacity * 100)}%</code>
-        </span>
-        <input
-          type="range"
-          min="0"
-          max="1"
-          step="0.01"
-          onPointerDown={() => app.begin()}
-          value={slot.opacity}
-          onChange={(e) =>
-            app.edit(
-              "Opacity",
-              () => (slot.opacity = clamp(e.target.valueAsNumber)),
-            )
-          }
+      <div className="dtMixerParam">
+        <label className="dtField wide">
+          <span>
+            Opacity <code>{Math.round(slot.opacity * 100)}%</code>
+          </span>
+          <input
+            type="range"
+            min="0"
+            max="1"
+            step="0.01"
+            onPointerDown={() => app.begin()}
+            value={slot.opacity}
+            onChange={(e) =>
+              app.edit(
+                "Opacity",
+                () => (slot.opacity = clamp(e.target.valueAsNumber)),
+              )
+            }
+          />
+        </label>
+        <AnimateButton
+          target={{ kind: "param", slot, param: "opacity" }}
+          label={slot.name + " Opacity"}
         />
-      </label>
+      </div>
       <div className="dtRow">
         <button
           className={slot.isVisible ? "on" : ""}
