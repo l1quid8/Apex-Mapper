@@ -79,7 +79,7 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: web/package-lock.json
+          cache-dependency-path: '**/package-lock.json'
 
       # desktop/ lands alongside this workflow, so a branch without it yet reports a
       # notice instead of failing on a missing folder. Once desktop/package.json exists
