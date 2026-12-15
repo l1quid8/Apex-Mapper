@@ -1,0 +1,63 @@
+/* Inline animate buttons beside Tune controls (desktop inspector only). */
+.dtInspectorBody .tuner .mixer > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dtInspectorBody .tuner .dtTuneParam {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dtInspectorBody .tuner .dtTuneParam > .param {
+  flex: 1;
+  min-width: 0;
+}
+.dtInspectorBody .tuner .dtAnimate {
+  flex: none;
+}
+.dtInspectorBody .tuner .dtTuneDetail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dtInspectorBody .tuner .dtTuneDetail > input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
+.dtInspectorBody .tuner {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dtInspectorBody .tuner .row {
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.dtInspectorBody .tuner .row button {
+  padding: 0 5px;
+  font-size: 11px;
+}
+.dtInspectorBody .tuner .row:has(.dtTuneParam) {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-top: 6px;
+}
+.dtInspectorBody .tuner .dtTuneParam .param {
+  flex-direction: row;
+  justify-content: space-between;
+}
+.dtInspectorBody .tuner .pad {
+  order: 1;
+}
+.dtInspectorBody .tuner .presets {
+  order: 2;
+}
+.dtInspectorBody .tuner .mixer {
+  grid-template-columns: repeat(auto-fit, minmax(47px, 1fr));
+  row-gap: 14px;
+}
+.dtInspectorBody .tuner .mixer button {
+  padding: 0;
+}

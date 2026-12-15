@@ -9,10 +9,14 @@ import {
   ArrowLeftRight,
   CircleHelp,
 } from "lucide-react";
-import { effects, spec, moveFX, type Spec } from "./catalog";
+import { effects, spec, moveFX, dials, type Spec } from "./catalog";
+import { AnimateButton } from "./AnimateButton";
 import type { Props } from "./controls";
 import { SlidePad } from "./SlidePad";
-export function Effects({ app }: Props) {
+export function Effects({
+  app,
+  animate = false,
+}: Props & { animate?: boolean }) {
   const s = app.slot,
     list = s.fxStack,
     gate = s.fxCropSplitIndex;
@@ -101,9 +105,15 @@ export function Effects({ app }: Props) {
               const r = v.getBoundingClientRect();
               return r.left + r.width / 2;
             };
-          const pre = e.clientX < mid(track.querySelector(".gate")!);
+          const before = (node: Element) => {
+            const r = node.getBoundingClientRect();
+            if (animate && e.clientY < r.top) return true;
+            if (animate && e.clientY > r.bottom) return false;
+            return e.clientX < mid(node);
+          };
+          const pre = before(track.querySelector(".gate")!);
           const to = [...track.querySelectorAll("[data-node]")].filter(
-            (v) => v !== e.currentTarget && mid(v) < e.clientX,
+            (v) => v !== e.currentTarget && !before(v),
           ).length;
           move(i, to, pre);
         }}
@@ -133,9 +143,12 @@ export function Effects({ app }: Props) {
                   ? 50
                   : 100),
           );
-    return (
+    const dial =
+      animate && def ? dials(def).find((d) => d.key === key) : undefined;
+    const row = (
       <label key={key}>
-        {key === "intensity" ? "Amount" : key} <code>{display}</code>
+        {dial?.label ?? (key === "intensity" ? "Amount" : key)}{" "}
+        <code>{display}</code>
         <input
           type="range"
           min={min}
@@ -148,6 +161,18 @@ export function Effects({ app }: Props) {
           }
         />
       </label>
+    );
+    return dial && def ? (
+      <div className="dtFxDial" key={key}>
+        {row}
+        <AnimateButton
+          app={app}
+          target={{ kind: "fx", slot: s, effect: def, dial }}
+          label={def.label + " " + dial.label}
+        />
+      </div>
+    ) : (
+      row
     );
   }
   return (
@@ -196,16 +221,29 @@ export function Effects({ app }: Props) {
       ) : (
         item && (
           <div className="params">
-            {def && def.code === 11 ? (
-              <SlidePad app={app} item={item} />
-            ) : (
-              def &&
-              ![2, 7, 8, 9].includes(def.code) &&
-              slider(def.key, def.min, def.max, def.initial)
-            )}
+            {def?.code === 11 && <SlidePad app={app} item={item} />}
             {def &&
-              [3, 7, 8, 9].includes(def.code) &&
-              slider("intensity", 0, 1, def.intensity)}
+              (animate ? (
+                dials(def).map((d) =>
+                  slider(
+                    d.key,
+                    d.min,
+                    d.max,
+                    d.key === "intensity"
+                      ? def.intensity
+                      : d.key === def.key
+                        ? def.initial
+                        : 0,
+                  ),
+                )
+              ) : (
+                <>
+                  {![2, 7, 8, 9, 11].includes(def.code) &&
+                    slider(def.key, def.min, def.max, def.initial)}
+                  {[3, 7, 8, 9].includes(def.code) &&
+                    slider("intensity", 0, 1, def.intensity)}
+                </>
+              ))}
             <div className="row scroll">
               <button
                 onClick={() =>

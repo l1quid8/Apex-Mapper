@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Studio } from "./store";
+import type { SaveResult } from "./exportDoc";
 
 type Display = { name: string; label: string; width: number; height: number };
 declare global {
@@ -8,6 +9,7 @@ declare global {
       list(): Promise<Display[]>;
       onClosed(fn: () => void): () => void;
       subscribe(fn: () => void): () => void;
+      save?(name: string, text: string): Promise<SaveResult>;
     };
   }
 }

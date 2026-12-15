@@ -220,3 +220,15 @@ test("desktop import, reload, removal and relink", async ({ page }) => {
   await page.getByLabel(/Missing · wall.png/).setInputFiles(file);
   await expect(tile).toBeVisible();
 });
+
+test("undo enables right after adding a mixer slot in Show", async ({
+  page,
+}) => {
+  await page.getByRole("tab", { name: "Show" }).click();
+  const undo = page.getByRole("button", { name: "Undo", exact: true });
+  await expect(undo).toBeDisabled();
+  await page.getByRole("button", { name: "Slot", exact: true }).click();
+  await expect(undo).toBeEnabled();
+  await undo.click();
+  await expect(undo).toBeDisabled();
+});
