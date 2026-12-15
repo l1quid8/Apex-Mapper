@@ -28,3 +28,44 @@ public struct WatermarkStyle: Equatable, Hashable, Sendable {
         return SIMD2(Float(x), Float(y))
     }
 }
+
+/// GPU uniform buffer for the watermark at fragment `buffer(1)` of both warp shaders.
+/// Byte layout matches `WatermarkUniforms` in `ApexShaders.metal` (32 bytes).
+public struct WatermarkUniforms: Equatable, Sendable {
+    /// Mark rect in shape UV: x, y, w, h.
+    public var rect: SIMD4<Float>
+    public var opacity: Float
+    /// 0 = off, 1 = on.
+    public var enabled: Float
+    /// Mip level of the mark for its size on the target.
+    public var lod: Float
+    public var pad: Float
+
+    public init(rect: SIMD4<Float> = .zero, opacity: Float = 0, enabled: Float = 0, lod: Float = 0) {
+        self.rect = rect
+        self.opacity = opacity
+        self.enabled = enabled
+        self.lod = lod
+        self.pad = 0
+    }
+
+    public static let off = WatermarkUniforms()
+}
+
+extension WatermarkStyle {
+    /// Uniforms for one shape whose bounding box on the target is `shapePixelSize`.
+    /// The mark is `sizeFraction` of the shorter side, so it stays square on the wall.
+    /// `markTexels` is the mark texture's width, used to pick the mip level.
+    func uniforms(center: SIMD2<Float>, shapePixelSize: SIMD2<Float>, markTexels: Float = 256) -> WatermarkUniforms {
+        guard isEnabled, shapePixelSize.x >= 1, shapePixelSize.y >= 1 else { return .off }
+        let side = sizeFraction * min(shapePixelSize.x, shapePixelSize.y)
+        let size = SIMD2<Float>(side / shapePixelSize.x, side / shapePixelSize.y)
+        let origin = center - size * 0.5
+        return WatermarkUniforms(
+            rect: SIMD4<Float>(origin.x, origin.y, size.x, size.y),
+            opacity: opacity,
+            enabled: 1,
+            lod: max(0, log2(markTexels / max(side, 1)))
+        )
+    }
+}

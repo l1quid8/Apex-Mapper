@@ -16,6 +16,7 @@ import ApexMedia
 ///    post-crop FX stages (`batch.postCropFX`) inside the cropped frame.
 /// 4. If `batch.maskQuads` is non-empty, rasterize mask quads into the stencil buffer.
 /// 5. Warp each targeted quad via its CPU-solved 3x3 inverse homography matrix (`WarpUniforms`).
+///    When the watermark is on, the mark is drawn inside each shape's UV space (`WatermarkUniforms`).
 public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     public let device: MTLDevice
     public let mode: RenderSurfaceMode
@@ -36,6 +37,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     private let stencilWriteState: MTLDepthStencilState
     private let stencilKeepInsideState: MTLDepthStencilState
     private let stencilKeepOutsideState: MTLDepthStencilState
+    private let markTexture: MTLTexture
 
     private var offscreenA: MTLTexture?
     private var offscreenB: MTLTexture?
@@ -190,6 +192,9 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             outsideDesc.backFaceStencil = outsideStencil
             guard let outsideState = device.makeDepthStencilState(descriptor: outsideDesc) else { return nil }
             self.stencilKeepOutsideState = outsideState
+
+            guard let mark = WatermarkMarkTexture.texture(for: device) else { return nil }
+            self.markTexture = mark
         } catch {
             return nil
         }
@@ -268,6 +273,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         stateLock.lock()
         let currentBatches = batches
         let currentProjection = projectionConfig
+        let currentWatermark = watermark
         stateLock.unlock()
 
         let now = CACurrentMediaTime()
@@ -280,6 +286,9 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             targetTexture: drawable.texture,
             stencilTexture: passDesc.stencilAttachment.texture,
             elapsed: elapsed,
+            // Wall time, not the show clock, so pausing the show doesn't park the mark.
+            watermark: currentWatermark,
+            watermarkTime: now - startTime,
             waitsForVisualLibrary: false
         ) { [videoPool] batch in
             guard batch.source.isMedia else { return nil }
@@ -292,7 +301,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
 
     /// Headless render entry point used for deterministic GPU verification and offscreen export.
     /// It waits for the visual library to finish compiling when a batch needs it, so call it off
-    /// the main thread.
+    /// the main thread. It ignores the stored watermark and draws only the one passed in.
     @discardableResult
     public func renderOffscreen(
         batches: [RenderSlotBatch],
@@ -300,10 +309,40 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         stencilTexture: MTLTexture? = nil,
         elapsed: Float = 0,
         projection: RenderProjectionConfig = RenderProjectionConfig(),
-        externalTextureForSlot: ((RenderSlotBatch) -> MTLTexture?)? = nil
+        externalTextureForSlot: ((RenderSlotBatch) -> MTLTexture?)? = nil,
+        watermark: WatermarkStyle = .off,
+        watermarkTime: Double = 0
     ) -> Bool {
-        guard let commandBuffer = commandQueue.makeCommandBuffer() else {
+        guard let commandBuffer = makeOffscreenCommandBuffer(
+            batches: batches,
+            targetTexture: targetTexture,
+            stencilTexture: stencilTexture,
+            elapsed: elapsed,
+            projection: projection,
+            externalTextureForSlot: externalTextureForSlot,
+            watermark: watermark,
+            watermarkTime: watermarkTime
+        ) else {
             return false
+        }
+        commandBuffer.commit()
+        commandBuffer.waitUntilCompleted()
+        return commandBuffer.status == .completed
+    }
+
+    /// Encodes one offscreen frame without committing it. Throughput benchmarks queue many of these.
+    func makeOffscreenCommandBuffer(
+        batches: [RenderSlotBatch],
+        targetTexture: MTLTexture,
+        stencilTexture: MTLTexture?,
+        elapsed: Float,
+        projection: RenderProjectionConfig,
+        externalTextureForSlot: ((RenderSlotBatch) -> MTLTexture?)?,
+        watermark: WatermarkStyle,
+        watermarkTime: Double
+    ) -> MTLCommandBuffer? {
+        guard let commandBuffer = commandQueue.makeCommandBuffer() else {
+            return nil
         }
         encodeFrame(
             batches: batches,
@@ -312,12 +351,12 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             targetTexture: targetTexture,
             stencilTexture: stencilTexture,
             elapsed: elapsed,
+            watermark: watermark,
+            watermarkTime: watermarkTime,
             waitsForVisualLibrary: true,
             externalTextureForSlot: externalTextureForSlot
         )
-        commandBuffer.commit()
-        commandBuffer.waitUntilCompleted()
-        return commandBuffer.status == .completed
+        return commandBuffer
     }
 
     private func encodeFrame(
@@ -327,6 +366,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         targetTexture: MTLTexture,
         stencilTexture: MTLTexture?,
         elapsed: Float,
+        watermark: WatermarkStyle,
+        watermarkTime: Double,
         waitsForVisualLibrary: Bool,
         externalTextureForSlot: ((RenderSlotBatch) -> MTLTexture?)?
     ) {
@@ -370,6 +411,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         )
         let scissor = MTLScissorRect(x: originX, y: originY, width: vpWidth, height: vpHeight)
         let renderSize = SIMD2<Float>(Float(vpWidth), Float(vpHeight))
+        let markCenter = WatermarkStyle.driftCenter(at: watermarkTime)
 
         // Calibration test pattern replaces content inside the letterboxed projection viewport.
         if projection.showsTestPattern {
@@ -516,8 +558,17 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
                 enc.setDepthStencilState(stencilDisabledState)
             }
             enc.setFragmentTexture(currentSource, index: 0)
+            enc.setFragmentTexture(markTexture, index: 1)
 
             for quad in batch.quads {
+                var mark = watermark.isEnabled
+                    ? watermark.uniforms(
+                        center: markCenter,
+                        shapePixelSize: Self.shapePixelSize(of: quad, renderSize: renderSize),
+                        markTexels: Float(markTexture.width)
+                    )
+                    : WatermarkUniforms.off
+                enc.setFragmentBytes(&mark, length: MemoryLayout<WatermarkUniforms>.stride, index: 1)
                 var uniforms = WarpUniforms(
                     homographyInverse: quad.homographyInverse,
                     cropRect: warpCropRect,
@@ -654,6 +705,31 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         enc.setFragmentBytes(&uniforms, length: MemoryLayout<FXUniforms>.stride, index: 0)
         enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
         enc.endEncoding()
+    }
+
+    /// Size of a shape's bounding box on the target, in pixels. Fill-view and source-preview
+    /// quads use the identity homography, so they cover the whole viewport.
+    static func shapePixelSize(of quad: RenderQuadCommand, renderSize: SIMD2<Float>) -> SIMD2<Float> {
+        var lo = SIMD2<Float>(repeating: .greatestFiniteMagnitude)
+        var hi = SIMD2<Float>(repeating: -.greatestFiniteMagnitude)
+        if !quad.meshVertices.isEmpty {
+            for vertex in quad.meshVertices {
+                lo = simd_min(lo, vertex.position)
+                hi = simd_max(hi, vertex.position)
+            }
+        } else {
+            let forward = quad.homographyInverse.inverse
+            for corner in 0..<4 {
+                let p = forward * SIMD3<Float>(corner == 1 || corner == 2 ? 1 : 0, corner >= 2 ? 1 : 0, 1)
+                guard abs(p.z) > 1e-6 else { return renderSize }
+                let point = SIMD2<Float>(p.x, p.y) / p.z
+                lo = simd_min(lo, point)
+                hi = simd_max(hi, point)
+            }
+        }
+        let size = (hi - lo) * renderSize
+        guard size.x.isFinite, size.y.isFinite else { return renderSize }
+        return size
     }
 
     private func drawMeshVertices(
