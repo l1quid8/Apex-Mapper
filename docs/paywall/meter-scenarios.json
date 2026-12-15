@@ -193,6 +193,18 @@
         { "op": "reboot", "bootID": "boot-c", "offFor": 60, "uptimeAfterBoot": 30 },
         { "op": "expect", "status": "locked", "remaining": 86220, "tamperEvents": 1 }
       ]
+        },
+    {
+      "name": "holding the clock behind before the lock starts doesn't shorten it after a reboot",
+      "steps": [
+        { "op": "reconcile" },
+        { "op": "setWall", "delta": -86400 },
+        { "op": "advance", "seconds": 82800 },
+        { "op": "charge", "seconds": 600 },
+        { "op": "setWall", "delta": 86400 },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 86310, "tamperEvents": 0 }
+      ]
     }
   ]
 }

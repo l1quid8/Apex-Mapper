@@ -47,10 +47,24 @@ public struct OutputMeterState: Codable, Equatable, Sendable {
     public var lock: Lock?
     /// Latest wall clock ever seen. A clock far behind it has been wound back.
     public var highWaterWall: Date
+    /// Uptime and boot when `highWaterWall` was last seen. Inside that boot the mark moves forward with uptime,
+    /// so holding the wall clock behind doesn't hold the mark back. Nil in states written before this field.
+    public var highWaterUptime: TimeInterval?
+    public var highWaterBootID: String?
     /// Times a lock restarted because the clock had been wound back. Diagnostic only.
     public var tamperEvents: Int
 
-    public init(version: Int = OutputMeterState.currentVersion, usedSeconds: TimeInterval, lock: Lock?, highWaterWall: Date, tamperEvents: Int) {
+    public init(
+        version: Int = OutputMeterState.currentVersion,
+        usedSeconds: TimeInterval,
+        lock: Lock?,
+        highWaterWall: Date,
+        tamperEvents: Int,
+        highWaterUptime: TimeInterval? = nil,
+        highWaterBootID: String? = nil
+    ) {
+        self.highWaterUptime = highWaterUptime
+        self.highWaterBootID = highWaterBootID
         self.version = version
         self.usedSeconds = usedSeconds
         self.lock = lock
@@ -59,7 +73,14 @@ public struct OutputMeterState: Codable, Equatable, Sendable {
     }
 
     public static func fresh(at sample: ClockSample) -> OutputMeterState {
-        OutputMeterState(usedSeconds: 0, lock: nil, highWaterWall: sample.wall, tamperEvents: 0)
+        OutputMeterState(
+            usedSeconds: 0,
+            lock: nil,
+            highWaterWall: sample.wall,
+            tamperEvents: 0,
+            highWaterUptime: sample.uptime,
+            highWaterBootID: sample.bootID
+        )
     }
 
     /// The stored form: JSON with dates as seconds since 1970, shared with web's `localStorage` copy.
@@ -106,7 +127,8 @@ public enum OutputMeterPolicy {
     /// high-water mark. Call it on launch, on returning to the foreground and before every charge.
     public static func reconcile(_ state: OutputMeterState, at sample: ClockSample) -> OutputMeterState {
         var next = sanitized(state)
-        let woundBack = sample.wall < next.highWaterWall.addingTimeInterval(-FreeTier.rollbackTolerance)
+        let floor = wallFloor(next, at: sample)
+        let woundBack = sample.wall < floor.addingTimeInterval(-FreeTier.rollbackTolerance)
 
         if let lock = next.lock {
             if isSameBoot(lock, sample) {
@@ -116,7 +138,7 @@ public enum OutputMeterPolicy {
                 }
             } else if woundBack {
                 next.tamperEvents += 1
-                next.lock = startLock(next, at: sample)
+                next.lock = startLock(floor: floor, at: sample)
             } else {
                 let elapsed = max(0, sample.wall.timeIntervalSince(lock.startedWall))
                 if elapsed >= FreeTier.lockDuration {
@@ -133,12 +155,12 @@ public enum OutputMeterPolicy {
             }
         } else if next.usedSeconds >= FreeTier.outputAllowance {
             // A pre-charged allowance from a session that was killed before it could start the lock.
-            next.lock = startLock(next, at: sample)
+            next.lock = startLock(floor: floor, at: sample)
         }
 
-        if sample.wall > next.highWaterWall {
-            next.highWaterWall = sample.wall
-        }
+        next.highWaterWall = max(sample.wall, floor)
+        next.highWaterUptime = sample.uptime
+        next.highWaterBootID = sample.bootID
         return next
     }
 
@@ -149,19 +171,32 @@ public enum OutputMeterPolicy {
         guard next.lock == nil, seconds.isFinite, seconds > 0 else { return next }
         next.usedSeconds = min(FreeTier.outputAllowance, next.usedSeconds + seconds)
         if next.usedSeconds >= FreeTier.outputAllowance {
-            next.lock = startLock(next, at: sample)
+            next.lock = startLock(floor: wallFloor(next, at: sample), at: sample)
         }
         return next
     }
 
-    /// A new lock. Its wall time is never before the high-water mark, so a clock wound back when the lock
-    /// starts can't count as time served after the next reboot.
-    static func startLock(_ state: OutputMeterState, at sample: ClockSample) -> OutputMeterState.Lock {
+    /// A new lock. Its wall time is never before the wall floor, so a clock wound back when the lock starts,
+    /// or held back for a while before it, can't count as time served after the next reboot.
+    static func startLock(floor: Date, at sample: ClockSample) -> OutputMeterState.Lock {
         OutputMeterState.Lock(
-            startedWall: max(sample.wall, state.highWaterWall),
+            startedWall: max(sample.wall, floor),
             startedUptime: sample.uptime,
             bootID: sample.bootID
         )
+    }
+
+    /// The latest wall time the meter can vouch for: the high-water mark, carried forward by uptime when it
+    /// was recorded in this boot. Across a reboot only the mark itself is known.
+    static func wallFloor(_ state: OutputMeterState, at sample: ClockSample) -> Date {
+        guard let anchorUptime = state.highWaterUptime, let anchorBoot = state.highWaterBootID else {
+            return state.highWaterWall
+        }
+        let sameBoot = !anchorBoot.isEmpty && !sample.bootID.isEmpty
+            ? anchorBoot == sample.bootID
+            : sample.uptime >= anchorUptime
+        guard sameBoot, sample.uptime >= anchorUptime else { return state.highWaterWall }
+        return state.highWaterWall.addingTimeInterval(sample.uptime - anchorUptime)
     }
 
     /// The status at `sample`, after reconciling.

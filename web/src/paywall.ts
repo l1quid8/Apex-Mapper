@@ -32,6 +32,9 @@ export interface MeterState {
   usedSeconds: number;
   lock: MeterLock | null;
   highWaterWall: number;
+  /** Uptime and boot when highWaterWall was last seen. Absent in states written before these fields. */
+  highWaterUptime?: number | null;
+  highWaterBootID?: string | null;
   tamperEvents: number;
 }
 
@@ -49,14 +52,34 @@ export function isOverCap(shapeCount: number, entitlement: Entitlement) {
 }
 
 export function freshMeter(s: ClockSample): MeterState {
-  return { version: 1, usedSeconds: 0, lock: null, highWaterWall: s.wall, tamperEvents: 0 };
+  return {
+    version: 1,
+    usedSeconds: 0,
+    lock: null,
+    highWaterWall: s.wall,
+    tamperEvents: 0,
+    highWaterUptime: s.uptime,
+    highWaterBootID: s.bootID,
+  };
 }
 
-const lockAt = (s: ClockSample): MeterLock => ({
-  startedWall: s.wall,
+/** A new lock never starts before the wall floor. See OutputMeterPolicy.startLock in Swift. */
+const lockAt = (s: ClockSample, floor: number): MeterLock => ({
+  startedWall: Math.max(s.wall, floor),
   startedUptime: s.uptime,
   bootID: s.bootID,
 });
+
+/** See OutputMeterPolicy.wallFloor in Swift. */
+export function wallFloor(state: MeterState, s: ClockSample) {
+  const anchorUptime = state.highWaterUptime,
+    anchorBoot = state.highWaterBootID;
+  if (anchorUptime == null || anchorBoot == null) return state.highWaterWall;
+  const same =
+    anchorBoot && s.bootID ? anchorBoot === s.bootID : s.uptime >= anchorUptime;
+  if (!same || s.uptime < anchorUptime) return state.highWaterWall;
+  return state.highWaterWall + (s.uptime - anchorUptime);
+}
 
 function sameBoot(lock: MeterLock, s: ClockSample) {
   if (lock.bootID && s.bootID) return lock.bootID === s.bootID;
@@ -75,7 +98,8 @@ function sanitized(state: MeterState): MeterState {
 /** See OutputMeterPolicy.reconcile in Swift. */
 export function reconcile(state: MeterState, s: ClockSample): MeterState {
   const next = sanitized(state);
-  const woundBack = s.wall < next.highWaterWall - FREE_TIER.rollbackTolerance;
+  const floor = wallFloor(next, s);
+  const woundBack = s.wall < floor - FREE_TIER.rollbackTolerance;
   const lock = next.lock;
   if (lock) {
     if (sameBoot(lock, s)) {
@@ -85,7 +109,7 @@ export function reconcile(state: MeterState, s: ClockSample): MeterState {
       }
     } else if (woundBack) {
       next.tamperEvents += 1;
-      next.lock = lockAt(s);
+      next.lock = lockAt(s, floor);
     } else {
       const elapsed = Math.max(0, s.wall - lock.startedWall);
       if (elapsed >= FREE_TIER.lockDuration) {
@@ -96,9 +120,11 @@ export function reconcile(state: MeterState, s: ClockSample): MeterState {
       }
     }
   } else if (next.usedSeconds >= FREE_TIER.outputAllowance) {
-    next.lock = lockAt(s);
+    next.lock = lockAt(s, floor);
   }
-  if (s.wall > next.highWaterWall) next.highWaterWall = s.wall;
+  next.highWaterWall = Math.max(s.wall, floor);
+  next.highWaterUptime = s.uptime;
+  next.highWaterBootID = s.bootID;
   return next;
 }
 
@@ -106,7 +132,7 @@ export function reconcile(state: MeterState, s: ClockSample): MeterState {
 export function charge(state: MeterState, seconds: number, s: ClockSample): MeterState {
   if (state.lock || !Number.isFinite(seconds) || seconds <= 0) return state;
   const used = Math.min(FREE_TIER.outputAllowance, state.usedSeconds + seconds);
-  return { ...state, usedSeconds: used, lock: used >= FREE_TIER.outputAllowance ? lockAt(s) : null };
+  return { ...state, usedSeconds: used, lock: used >= FREE_TIER.outputAllowance ? lockAt(s, wallFloor(state, s)) : null };
 }
 
 export function meterStatus(state: MeterState, s: ClockSample): MeterStatus {
@@ -122,7 +148,15 @@ export function parseMeter(raw: string | null, s: ClockSample): MeterState {
   try {
     const v = raw ? JSON.parse(raw) : null;
     if (v && v.version === 1 && typeof v.usedSeconds === "number" && typeof v.highWaterWall === "number")
-      return { version: 1, usedSeconds: v.usedSeconds, lock: v.lock ?? null, highWaterWall: v.highWaterWall, tamperEvents: v.tamperEvents ?? 0 };
+      return {
+        version: 1,
+        usedSeconds: v.usedSeconds,
+        lock: v.lock ?? null,
+        highWaterWall: v.highWaterWall,
+        tamperEvents: v.tamperEvents ?? 0,
+        highWaterUptime: typeof v.highWaterUptime === "number" ? v.highWaterUptime : null,
+        highWaterBootID: typeof v.highWaterBootID === "string" ? v.highWaterBootID : null,
+      };
   } catch {
     // Fall through to a fresh meter.
   }
