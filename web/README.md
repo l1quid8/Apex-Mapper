@@ -8,6 +8,12 @@ Use Node 22.13+ and a browser with WebGL 2. From this directory run `npm ci` and
 
 Run `npm run build` for a self-contained `dist/index.html` with embedded fonts, JS, CSS and shaders. It opens offline in Chrome. Project JSON and preferences use browser-local storage when available. Use **Project vault → Export** to keep an explicit copy. Imported media is session-local. Reattach the files by name after reloading. The reference image stays on the editor only.
 
+## Desktop media library
+
+Open the page with `?desktop` (what the desktop shell does) and imported videos and photos are also written to an IndexedDB library, so a project reopened after a restart still finds its files. Without the flag nothing changes: a plain browser tab keeps media in memory for the session only.
+
+The library lives in `src/media.ts` and is reached through `Studio`: `remember` saves and loads a file, `restoreMedia` rebuilds every element at startup, `relink` repoints a missing name at a file you pick, and `forget` / `forgetAll` delete saved files. **Project vault** lists the saved files with their sizes and a Clear button. A slot whose file is gone shows `File not on this Mac` with a Relink control in the vault instead of silently rendering black. Files above 2 GB, quota errors and blocked storage are reported next to the tile rather than thrown.
+
 ## Focus phone study
 
 Append `?focus` to the local page address or serve the standalone file as `focus/index.html` and open `/focus/`. The default page still opens Aperture. Each design uses separate recovery and preference keys. Export and import a project to compare it in both.
