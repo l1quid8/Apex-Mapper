@@ -8,6 +8,12 @@ Use Node 22.13+ and a browser with WebGL 2. From this directory run `npm ci` and
 
 Run `npm run build` for a self-contained `dist/index.html` with embedded fonts, JS, CSS and shaders. It opens offline in Chrome. Project JSON and preferences use browser-local storage when available. Use **Project vault → Export** to keep an explicit copy. Imported media is session-local. Reattach the files by name after reloading. The reference image stays on the editor only.
 
+## Desktop media library
+
+Open the page with `?desktop` (what the desktop shell does) and imported videos and photos are also written to an IndexedDB library, so a project reopened after a restart still finds its files. Without the flag nothing changes: a plain browser tab keeps media in memory for the session only.
+
+The library lives in `src/media.ts` and is reached through `Studio`: `remember` saves and loads a file, `restoreMedia` rebuilds every element at startup, `relink` repoints a missing name at a file you pick, and `forget` / `forgetAll` delete saved files. **Project vault** lists the saved files with their sizes and a Clear button. A slot whose file is gone shows `File not on this Mac` with a Relink control in the vault instead of silently rendering black. Files above 2 GB, quota errors and blocked storage are reported next to the tile rather than thrown.
+
 ## Focus phone study
 
 Append `?focus` to the local page address or serve the standalone file as `focus/index.html` and open `/focus/`. The default page still opens Aperture. Each design uses separate recovery and preference keys. Export and import a project to compare it in both.
@@ -32,6 +38,14 @@ The opening view is Deck with Starter Cube. Mockup controls (device switcher, fo
 - **Show** — Use the scene cue to capture and add scenes. Trim or set durations to 3, 2 and 3 seconds. Scrub to 2.40 seconds, split, edit curves and make one clip unique. Open its scene and return at the same tick. The sample clock uses 600 ticks per second.
 - **Free tier** — Add a fifth surface to see the paywall. Set usage to 9:50 in the Workbench, connect the projector and wait for the drifting mark on the output canvas. **Pretend unlocked** lifts both limits. The rules match iOS (`docs/paywall.md`). No payment is taken.
 - **Workbench** — Check phone, rotated phone, tablet and fluid layouts. Inspect live JSON, assignments, extension fields and undo groups. Try an interruption, missing media or recovery failure. Choose the full-resolution buffer for pixel inspection. The default preview downsamples to conserve GPU resources while preserving output coordinates.
+
+## Desktop workspace
+
+Open `/?desktop` for the wide desktop shell. It mounts the same engine and project data, but lays the app out for a laptop or desktop screen: a media library, surface list, scenes and project settings on the left, the mapping canvas in the middle, an inspector with the mixer, tune, crop and effects tools on the right, and a timeline across the bottom. The phone, landscape and tablet layouts stay exactly as they were.
+
+The toolbar carries the projector output controls (canvas aspect, rotation, render size, calibration grid and connect/disconnect), an always-visible `#desktop-output` mount for host-specific projector controls, and a hidden clean-output canvas the render loop paints into. Hold a media tile to audition on both screens, release to restore and click to keep.
+
+Both shells share one render loop in `src/loop.ts`, so ticking, video sync and painting behave the same in either layout.
 
 ## Verification
 

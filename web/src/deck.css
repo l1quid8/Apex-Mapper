@@ -334,6 +334,47 @@
 .tileGrid button.visualTile {
   width: 100%;
 }
+.mediaTile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mediaTile > button {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.mediaTile.missing > button {
+  outline: 1px solid var(--amber, #f59e0b);
+  outline-offset: -1px;
+}
+.mediaTile p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--amber, #f59e0b);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.mediaTile .forget {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #000c;
+  line-height: 0;
+}
+.mediaTile .forget svg {
+  width: 14px;
+  height: 14px;
+}
 @container (width < 600px) {
   .tuner {
     left: 50%;

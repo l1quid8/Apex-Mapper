@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Download, Upload, Settings2, Trash2 } from "lucide-react";
 import { parse, preset, presets, style } from "./document";
 import { Pod, Ticks, type Props } from "./controls";
+import { formatBytes } from "./media";
 import type { Studio } from "./store";
 import { noticeOverCap, UnlockRows } from "./PaywallSheet";
 export function download(app: Studio) {
@@ -53,6 +54,66 @@ const bools = {
   muteImportedVideos: "Mute imported videos",
   invertedLayerOrder: "Invert layer order",
 } as const;
+function MediaLibrary({ app }: Props) {
+  const rows = [...app.mediaEntries.values()].sort(
+    (a, b) =>
+      b.savedAt.localeCompare(a.savedAt) || a.name.localeCompare(b.name),
+  );
+  const total = rows.reduce((sum, r) => sum + r.size, 0);
+  return (
+    <details className="library" open>
+      <summary>
+        Media library · {rows.length} {rows.length === 1 ? "file" : "files"} ·{" "}
+        {formatBytes(total)}
+      </summary>
+      <p>
+        Imported files are kept on this Mac so a reopened project still plays.
+        Clearing removes them from disk; projects keep the file names.
+      </p>
+      {app.mediaRestoring && <p role="status">Reading saved media…</p>}
+      {!rows.length && !app.mediaRestoring && <p>Nothing saved yet.</p>}
+      {rows.map((row) => {
+        const problem = app.mediaErrors.get(row.name);
+        return (
+          <div className="row libraryRow" key={row.name}>
+            <span>{row.name}</span>
+            <code>{formatBytes(row.size)}</code>
+            {problem ? (
+              <span className="problem" role="status">
+                {problem}
+              </span>
+            ) : (
+              <span>{app.media.has(row.name) ? "Ready" : "Not loaded"}</span>
+            )}
+            <button
+              aria-label={"Remove " + row.name + " from this Mac"}
+              onClick={() => void app.forget(row.name)}
+            >
+              <Trash2 />
+            </button>
+          </div>
+        );
+      })}
+      {!!rows.length && (
+        <button
+          onClick={() => {
+            if (
+              confirm(
+                "Delete " +
+                  rows.length +
+                  " saved file(s) from this Mac? Projects keep their file names and will show as missing.",
+              )
+            )
+              void app.forgetAll();
+          }}
+        >
+          <Trash2 />
+          Clear saved media
+        </button>
+      )}
+    </details>
+  );
+}
 export function Settings({
   app,
   openBench,
@@ -101,6 +162,7 @@ export function Settings({
           <Settings2 />
           Preferences
         </button>
+        {app.hasVault && <MediaLibrary app={app} />}
         {app.focus && openBench && (
           <button onClick={openBench}>Workbench</button>
         )}
