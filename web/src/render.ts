@@ -269,7 +269,17 @@ export class Renderer {
         ctx.clip();
       }
       ctx.drawImage(image, r.x, r.y, r.w, r.h);
-      if (mirror) {
+      if (mirror && mapping && app.paywall.entitlement !== "unlocked") {
+        // Free Map mode projects only the calibration pattern, so it stays unmetered (docs/paywall.md rule 5).
+        for (const v of doc.mapping.warpViews)
+          if (v.isVisible)
+            surfaceStyle(output!, ext!, v, prefs.externalMappingStyle);
+        if (prefs.showBorder) {
+          output!.strokeStyle = "white";
+          output!.lineWidth = 3;
+          output!.strokeRect(ext!.x + 1.5, ext!.y + 1.5, ext!.w - 3, ext!.h - 3);
+        }
+      } else if (mirror) {
         // Only the projector gets the watermark, so the editor preview pays nothing for it.
         const shown = app.watermarkActive
           ? gpu.render(doc, w, h, time, app.media, undefined, false, {

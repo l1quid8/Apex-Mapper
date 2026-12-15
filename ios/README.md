@@ -9,6 +9,10 @@ Clean-room SwiftUI + Metal projection mapping app with zero tracking or cloud an
 - **`Packages/ApexMedia`** — Starter visual catalog (`VisualCatalog`) preserving exact media identifiers, local sandbox `MediaAssetStore`, `SampleVideoGenerator`, thread-safe `VideoFrameProvider` (`AVPlayer` + `CVMetalTextureCache`), and shared `SlotVideoPlaybackPool`.
 - **`ApexMapper/`** — iOS 17+ SwiftUI app with dual `UIWindowScene` support (`MainSceneDelegate` for the editor and `ExternalDisplaySceneDelegate` for clean fullscreen projection output), Play-mode Source/Crop/FX inspector, and `.mapping.json` import/export.
 
+## Free tier and unlock
+
+A free project holds up to 4 shapes. Free projection lasts 10 minutes, after which the Apex Mapper mark stays on the projector for 24 hours. One non-consumable purchase (`com.apexmapper.ios.unlock`) removes both limits. `docs/paywall.md` has the rules and the anti-gaming design. The scheme's Run action uses `ApexMapper/Resources/ApexMapper.storekit`, so purchase and restore work in the simulator. DEBUG builds have a Paywall section in Settings.
+
 ## Generate & Build
 
 ```bash

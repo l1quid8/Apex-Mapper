@@ -37,9 +37,9 @@ struct RootEditorView: View {
             PaywallBanner(store: store)
                 .padding(.top, 50)
         }
-        .sheet(item: $store.paywallReason) { _ in
-            PaywallSheet(store: store, entitlements: .shared)
-        }
+        // In its own window, so it shows even when raised from inside another sheet.
+        .onAppear { PaywallPresenter.shared.sync(with: store) }
+        .onChange(of: store.paywallReason) { _, _ in PaywallPresenter.shared.sync(with: store) }
         .preferredColorScheme(.dark)
         .environment(\.thumbnailRevision, store.mediaRevision)
         .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
