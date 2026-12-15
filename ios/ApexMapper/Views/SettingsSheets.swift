@@ -392,7 +392,10 @@ struct MappingPatternShapeFill: View {
 /// Studio preferences sheet matching Lazy Lighting's General Settings (Orientation, Visual toggles, Output FPS/Res).
 struct GeneralSettingsSheet: View {
     @ObservedObject var store: ProjectStore
+    @ObservedObject var entitlements: EntitlementStore = .shared
     @Environment(\.dismiss) private var dismiss
+    /// The paywall sheet lives on the root view, so this sheet closes first and asks for it on the way out.
+    @State private var openPaywallOnClose = false
 
     var body: some View {
         NavigationStack {
@@ -556,6 +559,12 @@ struct GeneralSettingsSheet: View {
                         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
 
+                    unlockSection
+
+                    #if DEBUG
+                    paywallDebugSection
+                    #endif
+
                     BrandFooter()
                 }
                 .padding(16)
@@ -577,7 +586,132 @@ struct GeneralSettingsSheet: View {
             }
         }
         .preferredColorScheme(.dark)
+        .onDisappear {
+            if openPaywallOnClose {
+                openPaywallOnClose = false
+                store.paywallReason = .manual
+            }
+        }
     }
+
+    // MARK: Unlock
+
+    private var unlockSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("APEX MAPPER")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
+            VStack(spacing: 0) {
+                if store.entitlement == .unlocked {
+                    HStack(spacing: 12) {
+                        Text("Apex Mapper Unlocked")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(ApexTheme.Palette.textPrimary)
+                        Spacer(minLength: 8)
+                        Image(systemName: "checkmark")
+                            .font(.system(size: 14, weight: .bold))
+                            .foregroundStyle(ApexTheme.Palette.action)
+                    }
+                    .padding(16)
+                    .accessibilityElement(children: .combine)
+                } else {
+                    unlockRow("Unlock Apex Mapper", detail: meterStatusLine) {
+                        openPaywallOnClose = true
+                        dismiss()
+                    }
+                    Divider().overlay(ApexTheme.Palette.hairline)
+                    unlockRow("Restore Purchase", detail: nil) {
+                        Task { await entitlements.restore() }
+                    }
+                    if case .failed(let message) = entitlements.purchaseState {
+                        Text(message)
+                            .font(.system(size: 13))
+                            .foregroundStyle(ApexTheme.Palette.destructive)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 12)
+                    }
+                }
+            }
+            .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+    }
+
+    private var meterStatusLine: Text {
+        switch store.meterStatus {
+        case .allowance(let remaining):
+            return Text("Free projection left: \(PaywallBanner.clock(remaining))")
+        case .locked(_, let until):
+            return Text("Watermark until \(Text(until, style: .time))")
+        }
+    }
+
+    private func unlockRow(_ title: String, detail: Text?, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundStyle(ApexTheme.Palette.textPrimary)
+                    if let detail {
+                        detail
+                            .font(ApexTheme.numberFont(13))
+                            .foregroundStyle(ApexTheme.Palette.textSecondary)
+                    }
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(ApexTheme.Palette.textTertiary)
+            }
+            .padding(16)
+            .frame(minHeight: ApexTheme.minTarget)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    #if DEBUG
+    private var paywallDebugSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("PAYWALL (DEBUG)")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(spacing: 8) {
+                    ApexButton("Reset meter", style: .quiet) { store.outputMeter.debugReset() }
+                    ApexButton("Set usage to 9:50", style: .quiet) {
+                        store.outputMeter.debugSetUsed(FreeTier.outputAllowance - 10)
+                    }
+                }
+                ApexButton("End lock", style: .quiet) { store.outputMeter.debugExpireLock() }
+                Text(debugStateText)
+                    .font(.system(size: 12, design: .monospaced))
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+                    .textSelection(.enabled)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(14)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+    }
+
+    private var debugStateText: String {
+        let state = store.outputMeter.state
+        let lock = state.lock.map { "started \($0.startedWall.formatted()) uptime \(Int($0.startedUptime)) boot \($0.bootID)" } ?? "none"
+        return [
+            "entitlement: \(store.entitlement.rawValue) (store kit: \(entitlements.entitlement.rawValue))",
+            "status: \(store.meterStatus)",
+            "used: \(Int(state.usedSeconds)) s of \(Int(FreeTier.outputAllowance)) s",
+            "lock: \(lock)",
+            "tamper events: \(state.tamperEvents)",
+            "output live: \(store.isOutputLive)",
+            "shapes: \(store.document.mapping.warpViews.count), over cap: \(store.isProjectOverCap)",
+            "watermark: \(store.isWatermarkActive)",
+        ].joined(separator: "\n")
+    }
+    #endif
 
     private func settingToggle(_ title: String, subtitle: String, isOn: Binding<Bool>) -> some View {
         HStack(spacing: 12) {
