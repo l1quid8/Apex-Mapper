@@ -6,9 +6,12 @@ const {
   session,
   protocol,
   powerSaveBlocker,
+  dialog,
 } = require("electron");
 const path = require("node:path");
 const { target, choices } = require("./output.cjs");
+
+const MAX_EXPORT_BYTES = 32 * 1024 * 1024;
 
 // Keep storage independent of the portable executable's extraction path.
 const studio = "mapper://studio/index.html?desktop=1";
@@ -61,6 +64,26 @@ app.whenReady().then(async () => {
       ? choices(screen.getAllDisplays())
       : [],
   );
+  ipcMain.handle("mapper:save", async (event, name, text) => {
+    if (event.sender !== ui || event.senderFrame !== ui.mainFrame)
+      throw new Error("Save refused");
+    if (typeof name !== "string" || typeof text !== "string")
+      throw new Error("Invalid export");
+    if (Buffer.byteLength(text) > MAX_EXPORT_BYTES)
+      throw new Error("Export too large");
+    const suggested =
+      path
+        .basename(name)
+        .replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_")
+        .slice(0, 120) || "export.mapping.json";
+    const { canceled, filePath } = await dialog.showSaveDialog(editor, {
+      defaultPath: suggested,
+      filters: [{ name: "Apex Mapper mapping", extensions: ["json"] }],
+    });
+    if (canceled || !filePath) return { status: "cancelled" };
+    await require("node:fs/promises").writeFile(filePath, text, "utf8");
+    return { status: "saved", name: path.basename(filePath) };
+  });
   ui.setWindowOpenHandler(({ url, frameName }) => {
     const bounds = target(url, frameName, screen.getAllDisplays());
     if (output || !bounds) return { action: "deny" };
