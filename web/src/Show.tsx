@@ -988,6 +988,24 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                                 />
                               )}
                               <circle
+                                data-keyframe={k.id}
+                                tabIndex={docked ? 0 : undefined}
+                                aria-label={
+                                  docked ? "Keyframe " + (i + 1) : undefined
+                                }
+                                onKeyDown={(e) => {
+                                  if (
+                                    !docked ||
+                                    !["Backspace", "Delete"].includes(e.key)
+                                  )
+                                    return;
+                                  e.stopPropagation();
+                                  e.preventDefault();
+                                  if (i > 0 && i < a.length - 1)
+                                    edit("Delete keyframe", () =>
+                                      a.splice(i, 1),
+                                    );
+                                }}
                                 cx={k.time * 100 + "%"}
                                 cy={(1 - k.value) * 100 + "%"}
                                 r="6"

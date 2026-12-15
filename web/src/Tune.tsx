@@ -103,7 +103,8 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
   }
   function animateBtn(k: Param) {
     return animate ? (
-      <AnimateButton app={app}
+      <AnimateButton
+        app={app}
         target={{ kind: "param", slot: s, param: k }}
         label={title(k)}
       />
@@ -176,9 +177,11 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
           ) : (
             slider(detail)
           )}
-          <button onClick={() => app.animate(detail)}>
-            Animate in timeline
-          </button>
+          {!animate && (
+            <button onClick={() => app.animate(detail)}>
+              Animate in timeline
+            </button>
+          )}
         </>
       ) : mixer ? (
         <div className="mixer">

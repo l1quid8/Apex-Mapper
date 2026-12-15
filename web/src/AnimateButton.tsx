@@ -81,6 +81,7 @@ export function AnimateButton({
     <button
       type="button"
       className="dtAnimate"
+      aria-pressed={!!existing}
       aria-label={"Animate " + label}
       title={"Animate " + label}
       onClick={animate}

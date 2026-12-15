@@ -53,7 +53,7 @@ import {
   type Slot,
 } from "./document";
 import { clamp, fitted, warp } from "./geometry";
-import { total } from "./timeline";
+import { presentation, total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
 import { kindOf } from "./media";
@@ -918,6 +918,9 @@ function Surfaces({ app }: { app: Studio }) {
 function Mixer({ app }: { app: Studio }) {
   const slot = app.slot,
     p = app.doc.play;
+  const opacity =
+    presentation(app).play.slots.find((s) => s.slotID === slot.slotID)
+      ?.opacity ?? slot.opacity;
   return (
     <div className="dtMixer">
       <label className="dtField wide">
@@ -939,7 +942,7 @@ function Mixer({ app }: { app: Studio }) {
       <div className="dtMixerParam">
         <label className="dtField wide">
           <span>
-            Opacity <code>{Math.round(slot.opacity * 100)}%</code>
+            Opacity <code>{Math.round(opacity * 100)}%</code>
           </span>
           <input
             type="range"
@@ -947,7 +950,7 @@ function Mixer({ app }: { app: Studio }) {
             max="1"
             step="0.01"
             onPointerDown={() => app.begin()}
-            value={slot.opacity}
+            value={opacity}
             onChange={(e) =>
               app.edit(
                 "Opacity",
@@ -956,7 +959,8 @@ function Mixer({ app }: { app: Studio }) {
             }
           />
         </label>
-        <AnimateButton app={app}
+        <AnimateButton
+          app={app}
           target={{ kind: "param", slot, param: "opacity" }}
           label={slot.name + " Opacity"}
         />
