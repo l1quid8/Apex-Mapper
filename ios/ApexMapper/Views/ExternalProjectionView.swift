@@ -74,7 +74,7 @@ struct ExternalProjectionView: View {
             in: size,
             aspectRatio: store.projectionSettings.aspect.ratio
         )
-        let style = store.preferences.externalMappingStyle
+        let style = store.projectorMappingStyle
         let primaryColor = Color(studioHex: ApexTheme.mappingHex(style.primaryColorHex))
         let secondaryColor = Color(studioHex: ApexTheme.mappingHex(style.secondaryColorHex))
         let borderColor = Color(studioHex: style.borderColorHex)

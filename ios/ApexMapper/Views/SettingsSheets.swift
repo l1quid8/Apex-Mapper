@@ -615,7 +615,7 @@ struct GeneralSettingsSheet: View {
                     .padding(16)
                     .accessibilityElement(children: .combine)
                 } else {
-                    unlockRow("Unlock Apex Mapper", detail: meterStatusLine) {
+                    unlockRow("Unlock Apex Mapper", detail: AnyView(MeterStatusLine(meter: store.outputMeter))) {
                         openPaywallOnClose = true
                         dismiss()
                     }
@@ -637,16 +637,7 @@ struct GeneralSettingsSheet: View {
         }
     }
 
-    private var meterStatusLine: Text {
-        switch store.meterStatus {
-        case .allowance(let remaining):
-            return Text("Free projection left: \(PaywallBanner.clock(remaining))")
-        case .locked(_, let until):
-            return Text("Watermark until \(Text(until, style: .time))")
-        }
-    }
-
-    private func unlockRow(_ title: String, detail: Text?, action: @escaping () -> Void) -> some View {
+    private func unlockRow(_ title: String, detail: AnyView?, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -702,7 +693,7 @@ struct GeneralSettingsSheet: View {
         let lock = state.lock.map { "started \($0.startedWall.formatted()) uptime \(Int($0.startedUptime)) boot \($0.bootID)" } ?? "none"
         return [
             "entitlement: \(store.entitlement.rawValue) (store kit: \(entitlements.entitlement.rawValue))",
-            "status: \(store.meterStatus)",
+            "status: \(store.outputMeter.status)",
             "used: \(Int(state.usedSeconds)) s of \(Int(FreeTier.outputAllowance)) s",
             "lock: \(lock)",
             "tamper events: \(state.tamperEvents)",
@@ -760,5 +751,19 @@ extension Color {
         #else
         return "#6454EC"
         #endif
+    }
+}
+
+/// The free-projection countdown, observed on the meter so only this line redraws every second.
+private struct MeterStatusLine: View {
+    @ObservedObject var meter: OutputMeter
+
+    var body: some View {
+        switch meter.status {
+        case .allowance(let remaining):
+            Text("Free projection left: \(PaywallBanner.clock(remaining))")
+        case .locked(_, let until):
+            Text("Watermark until \(Text(until, style: .time))")
+        }
     }
 }

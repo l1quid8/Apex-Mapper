@@ -29,7 +29,10 @@ protocol EntitlementSource: AnyObject {
 @MainActor
 final class EntitlementStore: ObservableObject {
     static let unlockProductID = "com.apexmapper.ios.unlock"
-    static let shared = EntitlementStore(source: StoreKitEntitlementSource())
+    static let shared = EntitlementStore(source: StoreKitEntitlementSource(), launchHints: .standard)
+    /// UserDefaults key for "the last answer was unlocked". Only ever lengthens the wait before falling back
+    /// to free, so a paying user on a slow launch never sees the watermark. It never grants anything.
+    static let lastKnownUnlockedKey = "apex.paywall.lastKnownUnlocked"
 
     enum PurchaseState: Equatable {
         case idle
@@ -44,10 +47,28 @@ final class EntitlementStore: ObservableObject {
 
     let source: EntitlementSource
     let resolveTimeout: TimeInterval
+    /// How long to wait instead when the last launch was unlocked.
+    let unlockedResolveTimeout: TimeInterval
+    /// Where the launch hint lives. Nil in tests.
+    let launchHints: UserDefaults?
 
-    init(source: EntitlementSource, resolveTimeout: TimeInterval = 3) {
+    init(
+        source: EntitlementSource,
+        resolveTimeout: TimeInterval = 3,
+        unlockedResolveTimeout: TimeInterval = 30,
+        launchHints: UserDefaults? = nil
+    ) {
         self.source = source
         self.resolveTimeout = resolveTimeout
+        self.unlockedResolveTimeout = unlockedResolveTimeout
+        self.launchHints = launchHints
+    }
+
+    /// The wait before an unanswered launch falls back to `.free`.
+    var effectiveResolveTimeout: TimeInterval {
+        launchHints?.bool(forKey: Self.lastKnownUnlockedKey) == true
+            ? max(resolveTimeout, unlockedResolveTimeout)
+            : resolveTimeout
     }
 
     private var started = false
@@ -67,8 +88,8 @@ final class EntitlementStore: ObservableObject {
         }
         Task { [weak self] in await self?.refresh() }
         Task { [weak self] in await self?.loadPrice() }
-        Task { [weak self, resolveTimeout] in
-            try? await Task.sleep(nanoseconds: UInt64(max(0, resolveTimeout) * 1_000_000_000))
+        Task { [weak self, timeout = effectiveResolveTimeout] in
+            try? await Task.sleep(nanoseconds: UInt64(max(0, timeout) * 1_000_000_000))
             guard let self, self.entitlement == .pending else { return }
             self.entitlement = .free
         }
@@ -82,6 +103,7 @@ final class EntitlementStore: ObservableObject {
         // A newer refresh has started; let it decide.
         guard generation == refreshGeneration else { return }
         entitlement = owned.contains(Self.unlockProductID) ? .unlocked : .free
+        launchHints?.set(entitlement == .unlocked, forKey: Self.lastKnownUnlockedKey)
         if entitlement == .unlocked, purchaseState == .awaitingApproval {
             purchaseState = .idle
         }
@@ -113,6 +135,15 @@ final class EntitlementStore: ObservableObject {
             purchaseState = .failed(error.localizedDescription)
         }
         await refresh()
+    }
+
+    /// Clears a waiting or failed message when the sheet closes. A declined Ask to Buy sends no transaction,
+    /// so nothing else would clear it. An approval that arrives later still unlocks through the updates stream.
+    func sheetDidClose() {
+        switch purchaseState {
+        case .awaitingApproval, .failed: purchaseState = .idle
+        case .idle, .purchasing: break
+        }
     }
 
     private func loadPrice() async {

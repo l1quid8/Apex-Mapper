@@ -169,4 +169,42 @@ final class OutputMeterTests: XCTestCase {
         XCTAssertEqual(persistence.stored?.usedSeconds, 0)
     }
     #endif
+
+    func testUnreadableStorageIsNeverOverwritten() {
+        // Before the first unlock the Keychain can't be read. A stored lock must survive this session.
+        let locked = OutputMeterPolicy.charge(.fresh(at: clock.now()), seconds: FreeTier.outputAllowance, at: clock.now())
+        persistence.stored = locked
+        persistence.isUnavailable = true
+        let meter = liveMeter()
+        tick(meter, times: 20)
+        meter.flush()
+        XCTAssertEqual(persistence.saveCount, 0)
+        XCTAssertEqual(persistence.stored, locked)
+
+        // Once it can be read, the stored lock wins and this session's usage can't undo it.
+        persistence.isUnavailable = false
+        tick(meter, times: 1)
+        XCTAssertTrue(meter.status.isLocked)
+        XCTAssertNotNil(persistence.stored?.lock)
+    }
+
+    func testUnreadableStorageAddsSessionUsageOnceReadable() {
+        persistence.stored = OutputMeterPolicy.charge(.fresh(at: clock.now()), seconds: 500, at: clock.now())
+        persistence.isUnavailable = true
+        let meter = liveMeter()
+        tick(meter, times: 30)
+        persistence.isUnavailable = false
+        meter.reconcileNow()
+        XCTAssertEqual(meter.state.usedSeconds, 530, accuracy: 0.001)
+    }
+
+    func testLockEndIsNoticedWithoutOutput() {
+        let meter = OutputMeter(persistence: persistence, clock: clock)
+        meter.debugSetUsed(FreeTier.outputAllowance)
+        XCTAssertTrue(meter.status.isLocked)
+        clock.advance(by: FreeTier.lockDuration + 1)
+        // The one-shot timer fires at the lock's end; calling what it calls stands in for waiting a day.
+        meter.reconcileNow()
+        XCTAssertFalse(meter.status.isLocked)
+    }
 }

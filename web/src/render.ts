@@ -1,6 +1,12 @@
 import { GPU, WATERMARK, driftCenter } from "./gpu";
 import { driveMeter } from "./meterDriver";
-import { createSlot, type Project, type Slot, type style } from "./document";
+import {
+  createSlot,
+  preferences,
+  type Project,
+  type Slot,
+  type style,
+} from "./document";
 import {
   project,
   fitted,
@@ -11,6 +17,8 @@ import {
 } from "./geometry";
 import { names } from "./catalog";
 import type { Studio } from "./store";
+
+const defaultProjectorStyle = preferences().externalMappingStyle;
 type Ctx = CanvasRenderingContext2D;
 export function path(ctx: Ctx, ps: Point[], close = true) {
   ctx.beginPath();
@@ -190,6 +198,11 @@ export class Renderer {
       if (app.connected && app.grid) pattern(output, ext);
     }
     const mirror = output && ext && app.connected && !app.grid;
+    // Free installs project the fixed calibration style, so a custom fill can't stand in for a show.
+    const projectorStyle =
+      app.paywall.entitlement === "unlocked"
+        ? prefs.externalMappingStyle
+        : defaultProjectorStyle;
     let projecting = false;
     if (mapping && (!app.mapPad || app.background)) {
       ctx.save();
@@ -226,7 +239,7 @@ export class Renderer {
             app.panel === "Precision" && !w.isSelected,
           );
           if (mirror)
-            surfaceStyle(output!, ext!, w, prefs.externalMappingStyle);
+            surfaceStyle(output!, ext!, w, projectorStyle);
         }
       if (mirror && prefs.showBorder) {
         output!.strokeStyle = "white";
@@ -273,7 +286,7 @@ export class Renderer {
         // Free Map mode projects only the calibration pattern, so it stays unmetered (docs/paywall.md rule 5).
         for (const v of doc.mapping.warpViews)
           if (v.isVisible)
-            surfaceStyle(output!, ext!, v, prefs.externalMappingStyle);
+            surfaceStyle(output!, ext!, v, projectorStyle);
         if (prefs.showBorder) {
           output!.strokeStyle = "white";
           output!.lineWidth = 3;

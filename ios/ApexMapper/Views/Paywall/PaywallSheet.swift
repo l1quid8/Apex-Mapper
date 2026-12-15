@@ -19,6 +19,7 @@ struct PaywallSheet: View {
             onNotNow: { store.paywallReason = nil }
         )
         .onAppear { closeIfUnlocked() }
+        .onDisappear { entitlements.sheetDidClose() }
         .onChange(of: store.entitlement) { _, _ in closeIfUnlocked() }
         .onChange(of: entitlements.entitlement) { _, _ in closeIfUnlocked() }
     }

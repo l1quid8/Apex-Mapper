@@ -230,10 +230,28 @@ public enum OutputMeterPolicy {
     }
 }
 
+/// What a read of the stored meter found.
+public enum MeterLoadResult: Equatable, Sendable {
+    case found(OutputMeterState)
+    /// Nothing stored yet: a first launch.
+    case empty
+    /// Storage couldn't be read right now (for example before the first unlock after a reboot). The meter
+    /// must not overwrite what's there until a later read succeeds.
+    case unavailable
+}
+
 /// Where the meter keeps its state. iOS uses the Keychain; tests use `InMemoryMeterPersistence`.
 public protocol OutputMeterPersistence: AnyObject {
     func load() -> OutputMeterState?
     func save(_ state: OutputMeterState)
+    /// Tells "nothing stored" apart from "couldn't read". Defaults to `load()`, which can't fail.
+    func loadResult() -> MeterLoadResult
+}
+
+extension OutputMeterPersistence {
+    public func loadResult() -> MeterLoadResult {
+        load().map(MeterLoadResult.found) ?? .empty
+    }
 }
 
 /// Where the meter reads the time. iOS uses the system clocks; tests use `ManualClock`.
@@ -244,6 +262,13 @@ public protocol ClockSource: AnyObject {
 public final class InMemoryMeterPersistence: OutputMeterPersistence {
     public var stored: OutputMeterState?
     public private(set) var saveCount = 0
+    /// Tests set this to make reads fail, as the Keychain does before the first unlock.
+    public var isUnavailable = false
+
+    public func loadResult() -> MeterLoadResult {
+        if isUnavailable { return .unavailable }
+        return stored.map(MeterLoadResult.found) ?? .empty
+    }
 
     public init(stored: OutputMeterState? = nil) {
         self.stored = stored

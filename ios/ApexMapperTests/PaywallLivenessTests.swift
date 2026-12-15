@@ -68,14 +68,30 @@ final class PaywallLivenessTests: XCTestCase {
         XCTAssertFalse(store.isOutputLive)
     }
 
-    func testCapturedWithoutProjectorIsLive() {
+    func testCapturedEditorIsWatermarkedNotMetered() {
+        // Only a projector scene spends the allowance. A captured editor carries the mark from the start.
         let store = freshStore()
         store.isMainSceneCaptured = true
-        XCTAssertTrue(store.isOutputLive)
-
-        // Capture counts in Map mode too: the editor itself is the output.
+        XCTAssertFalse(store.isOutputLive)
+        XCTAssertEqual(store.previewWatermark, .standard)
         store.editorMode = .mapping
-        XCTAssertTrue(store.isOutputLive)
+        XCTAssertFalse(store.isOutputLive)
+        XCTAssertEqual(store.previewWatermark, .standard)
+    }
+
+    func testEditorWindowsAreTrackedSeparately() {
+        let store = freshStore()
+        // Both objects must stay alive, or the second can reuse the first's address and identifier.
+        let firstObject = NSObject()
+        let secondObject = NSObject()
+        let first = ObjectIdentifier(firstObject)
+        let second = ObjectIdentifier(secondObject)
+        store.setEditorWindow(first, isOutput: true)
+        store.setEditorWindow(second, isOutput: false)
+        XCTAssertTrue(store.isMainSceneCaptured, "a window that isn't output mustn't clear another that is")
+        store.setEditorWindow(first, isOutput: false)
+        XCTAssertFalse(store.isMainSceneCaptured)
+        withExtendedLifetime((firstObject, secondObject)) {}
     }
 
     func testCapturedWithProjectorInMapModeIsNotLive() {
@@ -143,10 +159,6 @@ final class PaywallLivenessTests: XCTestCase {
         store.entitlement = .free
         store.setExternalDisplayConnected(false, resolution: nil)
         store.isMainSceneCaptured = true
-        settle()
-        XCTAssertTrue(store.outputMeter.isOutputLive)
-
-        store.isMainSceneCaptured = false
         settle()
         XCTAssertFalse(store.outputMeter.isOutputLive)
     }

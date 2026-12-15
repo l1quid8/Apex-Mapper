@@ -10,7 +10,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         // Unit tests set the entitlement themselves and must never reach StoreKit.
         if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
             EntitlementStore.shared.$entitlement
-                .receive(on: RunLoop.main)
+                .receive(on: DispatchQueue.main)
                 .assign(to: &ProjectStore.shared.$entitlement)
             EntitlementStore.shared.start()
         }

@@ -219,4 +219,38 @@ final class EntitlementStoreTests: XCTestCase {
         await store.refresh()
         XCTAssertEqual(store.entitlement, .free)
     }
+
+    func testUnlockedLastTimeWaitsLongerBeforeFallingBackToFree() {
+        let suite = "apex.paywall.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
+        let store = EntitlementStore(source: FakeEntitlementSource(), resolveTimeout: 3, unlockedResolveTimeout: 30, launchHints: defaults)
+        XCTAssertEqual(store.effectiveResolveTimeout, 3)
+        defaults.set(true, forKey: EntitlementStore.lastKnownUnlockedKey)
+        XCTAssertEqual(store.effectiveResolveTimeout, 30)
+    }
+
+    func testRefreshRecordsTheLaunchHint() async {
+        let suite = "apex.paywall.tests.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        addTeardownBlock { UserDefaults().removePersistentDomain(forName: suite) }
+        let source = FakeEntitlementSource()
+        source.owned = [EntitlementStore.unlockProductID]
+        let store = EntitlementStore(source: source, launchHints: defaults)
+        await store.refresh()
+        XCTAssertTrue(defaults.bool(forKey: EntitlementStore.lastKnownUnlockedKey))
+        source.owned = []
+        await store.refresh()
+        XCTAssertFalse(defaults.bool(forKey: EntitlementStore.lastKnownUnlockedKey))
+    }
+
+    func testClosingTheSheetClearsAWaitingApproval() async {
+        let source = FakeEntitlementSource()
+        source.purchaseOutcome = .pending
+        let store = makeStore(source)
+        await store.purchase()
+        XCTAssertEqual(store.purchaseState, .awaitingApproval)
+        store.sheetDidClose()
+        XCTAssertEqual(store.purchaseState, .idle)
+    }
 }

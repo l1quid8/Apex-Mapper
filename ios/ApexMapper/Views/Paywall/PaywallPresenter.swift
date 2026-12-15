@@ -42,15 +42,31 @@ final class PaywallPresenter: NSObject, UIAdaptivePresentationControllerDelegate
     private func hide() {
         guard let overlay = window else { return }
         window = nil
-        let finish = {
+        let finish = { [weak overlay] in
+            guard let overlay, !overlay.isHidden else { return }
             overlay.isHidden = true
             overlay.windowScene?.windows.first { $0 !== overlay && $0.windowLevel == .normal }?.makeKey()
         }
-        if let sheet = overlay.rootViewController?.presentedViewController, !sheet.isBeingDismissed {
-            sheet.dismiss(animated: true, completion: finish)
-        } else {
+        guard let sheet = overlay.rootViewController?.presentedViewController else {
             finish()
+            return
         }
+        if sheet.isBeingPresented, let coordinator = sheet.transitionCoordinator {
+            // UIKit drops a dismiss issued mid-presentation, so wait for the slide-in to finish.
+            coordinator.animate(alongsideTransition: nil) { _ in
+                sheet.dismiss(animated: true, completion: finish)
+            }
+        } else if sheet.isBeingDismissed {
+            if let coordinator = sheet.transitionCoordinator {
+                coordinator.animate(alongsideTransition: nil) { _ in finish() }
+            } else {
+                finish()
+            }
+        } else {
+            sheet.dismiss(animated: true, completion: finish)
+        }
+        // Never leave an invisible window over the editor, whatever UIKit does with the dismiss.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { finish() }
     }
 
     /// Swiped down.

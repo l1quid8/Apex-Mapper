@@ -32,22 +32,37 @@ final class KeychainMeterPersistence: OutputMeterPersistence {
     }
 
     func load() -> OutputMeterState? {
+        let (status, data) = read()
+        guard status == errSecSuccess else { return nil }
+        return data.flatMap(OutputMeterState.decoded(from:))
+    }
+
+    /// Unlike `load()`, tells a missing item apart from a Keychain that can't be read yet, so the meter never
+    /// replaces a stored lock with a fresh allowance. Unreadable data fails closed: the allowance counts as used.
+    func loadResult() -> MeterLoadResult {
+        let (status, data) = read()
+        switch status {
+        case errSecSuccess:
+            if let state = data.flatMap(OutputMeterState.decoded(from:)) {
+                return .found(state)
+            }
+            paywallLog.error("Meter item unreadable")
+            return .found(OutputMeterState(usedSeconds: FreeTier.outputAllowance, lock: nil, highWaterWall: Date(), tamperEvents: 0))
+        case errSecItemNotFound:
+            return .empty
+        default:
+            paywallLog.error("Meter load failed: \(status, privacy: .public)")
+            return .unavailable
+        }
+    }
+
+    private func read() -> (OSStatus, Data?) {
         var request = query
         request[kSecReturnData as String] = true
         request[kSecMatchLimit as String] = kSecMatchLimitOne
         var result: CFTypeRef?
         let status = SecItemCopyMatching(request as CFDictionary, &result)
-        guard status == errSecSuccess else {
-            if status != errSecItemNotFound {
-                paywallLog.error("Meter load failed: \(status, privacy: .public)")
-            }
-            return nil
-        }
-        guard let data = result as? Data, let state = OutputMeterState.decoded(from: data) else {
-            paywallLog.error("Meter item unreadable")
-            return nil
-        }
-        return state
+        return (status, result as? Data)
     }
 
     func save(_ state: OutputMeterState) {

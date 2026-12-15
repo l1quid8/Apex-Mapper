@@ -33,11 +33,29 @@ final class MainEditorHostingController: UIHostingController<RootEditorView> {
         }
     }
 
+    /// This window is output when it is captured (mirroring, recording, a capture card), when Stage Manager
+    /// has put it on a screen other than the device's own, or when the app runs on a Mac.
     private func publishSceneCaptureState() {
         let captured = traitCollection.sceneCaptureState == .active
-        if ProjectStore.shared.isMainSceneCaptured != captured {
-            ProjectStore.shared.isMainSceneCaptured = captured
-        }
+        let onOtherScreen = view.window?.windowScene.map { !Self.isDeviceScreen($0.screen) } ?? false
+        let isOutput = captured || onOtherScreen || ProcessInfo.processInfo.isiOSAppOnMac
+        ProjectStore.shared.setEditorWindow(ObjectIdentifier(self), isOutput: isOutput)
+    }
+
+    @available(iOS, deprecated: 16.0, message: "UIScreen.main is the only public way to name the built-in screen")
+    private static func isDeviceScreen(_ screen: UIScreen) -> Bool {
+        screen === UIScreen.main
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        // Moving the window to another screen resizes it, so this catches Stage Manager moves.
+        publishSceneCaptureState()
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        ProjectStore.shared.setEditorWindow(ObjectIdentifier(self), isOutput: false)
     }
 
     override func viewDidAppear(_ animated: Bool) {

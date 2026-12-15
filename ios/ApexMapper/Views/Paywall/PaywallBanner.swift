@@ -5,6 +5,13 @@ import ApexCore
 /// projection is left. Never shown while the entitlement is `pending`, and never blocks the show.
 struct PaywallBanner: View {
     @ObservedObject var store: ProjectStore
+    /// The countdown changes every second, so it's read from the meter rather than the whole store.
+    @ObservedObject private var meter: OutputMeter
+
+    init(store: ProjectStore) {
+        self.store = store
+        self.meter = store.outputMeter
+    }
 
     enum Kind: Equatable {
         case locked(until: Date)
@@ -34,7 +41,7 @@ struct PaywallBanner: View {
     private var kind: Kind? {
         Self.kind(
             entitlement: store.entitlement,
-            meterStatus: store.meterStatus,
+            meterStatus: meter.status,
             isProjectOverCap: store.isProjectOverCap,
             isOutputLive: store.isOutputLive
         )
@@ -109,7 +116,7 @@ private func previewBanner(_ configure: (ProjectStore) -> Void) -> some View {
 }
 
 #Preview("Locked") {
-    previewBanner { $0.meterStatus = .locked(remaining: 3_600, until: Date().addingTimeInterval(3_600)) }
+    previewBanner { $0.outputMeter.debugSetUsed(FreeTier.outputAllowance) }
 }
 #Preview("Over cap") {
     previewBanner { store in
@@ -127,7 +134,7 @@ private func previewBanner(_ configure: (ProjectStore) -> Void) -> some View {
 #Preview("Pending shows nothing") {
     previewBanner { store in
         store.entitlement = .pending
-        store.meterStatus = .locked(remaining: 3_600, until: Date().addingTimeInterval(3_600))
+        store.outputMeter.debugSetUsed(FreeTier.outputAllowance)
     }
 }
 #endif

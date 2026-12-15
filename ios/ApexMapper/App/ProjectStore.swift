@@ -83,8 +83,10 @@ final class ProjectStore: ObservableObject {
     @Published var entitlement: Entitlement = .pending
     /// Non-nil while the paywall sheet should show.
     @Published var paywallReason: PaywallReason?
-    /// True while the main editor scene is mirrored, recorded or otherwise captured.
+    /// True while any editor window is acting as output: mirrored, recorded or captured, shown on a screen
+    /// other than the device's own, or running on a Mac. Fed per window by `setEditorWindow(_:isOutput:)`.
     @Published var isMainSceneCaptured: Bool = false
+    internal var outputEditorWindows: Set<ObjectIdentifier> = []
     /// True while the app is in the background (output is not being drawn).
     @Published var isAppInBackground: Bool = false
     /// Mirrors `outputMeter.status`.

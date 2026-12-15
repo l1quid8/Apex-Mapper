@@ -92,17 +92,31 @@ final class PaywallOutputTests: XCTestCase {
         XCTAssertEqual(ExternalProjectionView(store: store).renderedDocument, store.presentationDocument)
     }
 
-    func testPreviewWatermarkOnlyWhenCapturedWithoutProjector() {
-        let store = makeStore(entitlement: .free, locked: true)
+    func testPreviewWatermarkWheneverAFreeEditorIsOutput() {
+        // Even with allowance left: only the projector scene gets clean minutes.
+        let store = makeStore(entitlement: .free, locked: false)
         store.isMainSceneCaptured = false
-        store.isExternalDisplayConnected = false
         XCTAssertEqual(store.previewWatermark, .off)
 
         store.isMainSceneCaptured = true
         XCTAssertEqual(store.previewWatermark, .standard)
 
         store.isExternalDisplayConnected = true
+        XCTAssertEqual(store.previewWatermark, .standard)
+        XCTAssertEqual(ExternalProjectionView(store: store).watermark, .off)
+
+        store.entitlement = .unlocked
         XCTAssertEqual(store.previewWatermark, .off)
-        XCTAssertEqual(ExternalProjectionView(store: store).watermark, .standard)
+    }
+
+    func testFreeProjectorCalibrationUsesTheFixedStyle() {
+        let store = makeStore(entitlement: .free, locked: false)
+        var custom = MappingSurfaceStyle.externalDefault
+        custom.pattern = .fill
+        custom.primaryColorHex = "#FF0000"
+        store.preferences.externalMappingStyle = custom
+        XCTAssertEqual(store.projectorMappingStyle, .externalDefault)
+        store.entitlement = .unlocked
+        XCTAssertEqual(store.projectorMappingStyle, custom)
     }
 }

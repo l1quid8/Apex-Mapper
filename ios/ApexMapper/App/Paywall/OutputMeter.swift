@@ -17,12 +17,29 @@ final class OutputMeter: ObservableObject {
     private var persisted: OutputMeterState?
     private var timer: Timer?
     private var lastTickTime: CFTimeInterval = 0
+    /// False while storage can't be read (before the first unlock after a reboot). Nothing is written until a
+    /// read succeeds, so a lock stored there is never replaced by this session's fresh allowance.
+    private var storageReadable: Bool
+    /// Fires when the current lock is due to end, so the watermark comes off without waiting for output.
+    private var lockEndTimer: Timer?
+    private var lockEndDate: Date?
 
     init(persistence: OutputMeterPersistence, clock: ClockSource) {
         self.persistence = persistence
         self.clock = clock
         let now = clock.now()
-        let loaded = persistence.load()
+        let loaded: OutputMeterState?
+        switch persistence.loadResult() {
+        case .found(let stored):
+            loaded = stored
+            storageReadable = true
+        case .empty:
+            loaded = nil
+            storageReadable = true
+        case .unavailable:
+            loaded = nil
+            storageReadable = false
+        }
         let reconciled = OutputMeterPolicy.reconcile(loaded ?? .fresh(at: now), at: now)
         self.state = reconciled
         self.status = OutputMeterPolicy.status(reconciled, at: now)
@@ -31,6 +48,7 @@ final class OutputMeter: ObservableObject {
         if reconciled != loaded {
             save(reconciled)
         }
+        scheduleLockEnd(for: status)
     }
 
     /// The production meter: Keychain storage and the system clocks.
@@ -68,6 +86,7 @@ final class OutputMeter: ObservableObject {
         guard isOutputLive else { return }
         let seconds = elapsed.isFinite ? min(max(elapsed, 0), 2) : 0
         let now = clock.now()
+        recoverStorageIfNeeded(at: now)
         state = OutputMeterPolicy.charge(OutputMeterPolicy.reconcile(state, at: now), seconds: seconds, at: now)
 
         // Write ahead before the in-memory usage can pass what's stored, so a kill never refunds time.
@@ -83,6 +102,7 @@ final class OutputMeter: ObservableObject {
     /// Reconciles against the clocks now (launch, foreground) and publishes the status.
     func reconcileNow() {
         let now = clock.now()
+        recoverStorageIfNeeded(at: now)
         let before = state
         state = OutputMeterPolicy.reconcile(state, at: now)
         if state != before {
@@ -93,6 +113,7 @@ final class OutputMeter: ObservableObject {
 
     /// Writes the exact usage, dropping any pre-charge (resign active, background, output stopped).
     func flush() {
+        recoverStorageIfNeeded(at: clock.now())
         guard state != persisted else { return }
         save(state)
     }
@@ -137,8 +158,46 @@ final class OutputMeter: ObservableObject {
     }
 
     private func save(_ copy: OutputMeterState) {
+        guard storageReadable else { return }
         persistence.save(copy)
         persisted = copy
+    }
+
+    /// Once storage can be read again, adopts what it holds and adds this session's usage on top.
+    private func recoverStorageIfNeeded(at now: ClockSample) {
+        guard !storageReadable else { return }
+        switch persistence.loadResult() {
+        case .found(let stored):
+            storageReadable = true
+            persisted = stored
+            let sessionUsage = state.usedSeconds
+            state = OutputMeterPolicy.charge(OutputMeterPolicy.reconcile(stored, at: now), seconds: sessionUsage, at: now)
+            if state != stored {
+                save(isOutputLive ? precharged(state) : state)
+            }
+        case .empty:
+            storageReadable = true
+        case .unavailable:
+            break
+        }
+    }
+
+    /// Keeps one timer aimed at the end of the current lock.
+    private func scheduleLockEnd(for status: MeterStatus) {
+        guard case .locked(_, let until) = status else {
+            lockEndTimer?.invalidate()
+            lockEndTimer = nil
+            lockEndDate = nil
+            return
+        }
+        if let lockEndDate, abs(lockEndDate.timeIntervalSince(until)) < 5 { return }
+        lockEndTimer?.invalidate()
+        let timer = Timer(fire: until.addingTimeInterval(1), interval: 0, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated { self?.reconcileNow() }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        lockEndTimer = timer
+        lockEndDate = until
     }
 
     /// Publishes only when the status changed at whole-second resolution, to keep SwiftUI quiet.
@@ -147,6 +206,7 @@ final class OutputMeter: ObservableObject {
         if Self.wholeSeconds(next) != Self.wholeSeconds(status) {
             status = next
         }
+        scheduleLockEnd(for: next)
     }
 
     private static func wholeSeconds(_ status: MeterStatus) -> (locked: Bool, seconds: Int) {
