@@ -1066,11 +1066,9 @@ function Inspector({ app, close }: { app: Studio; close: () => void }) {
             role="tab"
             aria-selected={tab === name}
             className={tab === name ? "on" : ""}
-            onClick={() => {
-              if (name !== "Mixer" && app.mode !== "Deck")
-                app.switchMode("Deck");
-              app.open(name === "Mixer" ? "" : name);
-            }}
+            // Tools never change the workspace: in Show they edit the scene
+            // under the playhead while the preview keeps running.
+            onClick={() => app.open(name === "Mixer" ? "" : name)}
           >
             <Icon />
             {name}
