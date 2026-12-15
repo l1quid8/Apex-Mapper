@@ -48,7 +48,8 @@ struct PlayFitPanel: View {
                     videoPool: store.videoPool,
                     showsTestPattern: false,
                     renderClock: store.renderClock,
-                    syncVideoPool: false
+                    syncVideoPool: false,
+                    watermark: store.previewWatermark
                 )
                 .frame(width: size.width, height: size.height)
                 .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))

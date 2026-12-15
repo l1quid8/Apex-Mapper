@@ -1,5 +1,12 @@
-import { GPU } from "./gpu";
-import { createSlot, type Project, type Slot, type style } from "./document";
+import { GPU, WATERMARK, driftCenter } from "./gpu";
+import { driveMeter } from "./meterDriver";
+import {
+  createSlot,
+  preferences,
+  type Project,
+  type Slot,
+  type style,
+} from "./document";
 import {
   project,
   fitted,
@@ -10,6 +17,8 @@ import {
 } from "./geometry";
 import { names } from "./catalog";
 import type { Studio } from "./store";
+
+const defaultProjectorStyle = preferences().externalMappingStyle;
 type Ctx = CanvasRenderingContext2D;
 export function path(ctx: Ctx, ps: Point[], close = true) {
   ctx.beginPath();
@@ -139,6 +148,8 @@ function prepareOutput(
 
 export class Renderer {
   gpu: GPU | undefined;
+  // The mark drifts on wall time, so pausing the show doesn't park it.
+  started = performance.now();
   lastThumb = 0;
   visible = new Set<HTMLCanvasElement>();
   observer = new IntersectionObserver((entries) => {
@@ -206,6 +217,12 @@ export class Renderer {
       if (app.connected && app.grid) pattern(output, ext);
     }
     const mirror = output && ext && app.connected && !app.grid;
+    // Free installs project the fixed calibration style, so a custom fill can't stand in for a show.
+    const projectorStyle =
+      app.paywall.entitlement === "unlocked"
+        ? prefs.externalMappingStyle
+        : defaultProjectorStyle;
+    let projecting = false;
     if (mapping && (!app.mapPad || app.background)) {
       ctx.save();
       if (app.mapPad && app.previewClip) {
@@ -241,7 +258,7 @@ export class Renderer {
             app.panel === "Precision" && !w.isSelected,
           );
           if (mirror)
-            surfaceStyle(output!, ext!, w, prefs.externalMappingStyle);
+            surfaceStyle(output!, ext!, w, projectorStyle);
         }
       if (mirror && prefs.showBorder) {
         output!.strokeStyle = "white";
@@ -284,7 +301,27 @@ export class Renderer {
         ctx.clip();
       }
       ctx.drawImage(image, r.x, r.y, r.w, r.h);
-      if (mirror) output!.drawImage(image, ext!.x, ext!.y, ext!.w, ext!.h);
+      if (mirror && mapping && app.paywall.entitlement !== "unlocked") {
+        // Free Map mode projects only the calibration pattern, so it stays unmetered (docs/paywall.md rule 5).
+        for (const v of doc.mapping.warpViews)
+          if (v.isVisible)
+            surfaceStyle(output!, ext!, v, projectorStyle);
+        if (prefs.showBorder) {
+          output!.strokeStyle = "white";
+          output!.lineWidth = 3;
+          output!.strokeRect(ext!.x + 1.5, ext!.y + 1.5, ext!.w - 3, ext!.h - 3);
+        }
+      } else if (mirror) {
+        // Only the projector gets the watermark, so the editor preview pays nothing for it.
+        const shown = app.watermarkActive
+          ? gpu.render(doc, w, h, time, app.media, undefined, false, {
+              ...WATERMARK,
+              center: driftCenter((performance.now() - this.started) / 1000),
+            })
+          : image;
+        output!.drawImage(shown, ext!.x, ext!.y, ext!.w, ext!.h);
+        projecting = true;
+      }
       if (
         app.mode === "Deck" &&
         !app.black &&
@@ -309,6 +346,11 @@ export class Renderer {
       ctx.restore();
     }
     output?.restore();
+    driveMeter(
+      app,
+      performance.now(),
+      projecting && document.visibilityState === "visible",
+    );
     if (this.visible.size && performance.now() - this.lastThumb > 100) {
       this.lastThumb = performance.now();
       const gpu = (this.gpu ??= new GPU()),

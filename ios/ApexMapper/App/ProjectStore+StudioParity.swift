@@ -258,10 +258,19 @@ extension ProjectStore {
         case box = "Box"
 
         var id: String { rawValue }
+
+        /// Shapes this template adds. The shape gate asks for this many.
+        var shapeCount: Int {
+            switch self {
+            case .square, .circle, .text, .outline: return 1
+            case .cube, .box: return 3
+            }
+        }
     }
 
     @discardableResult
     func addStudioShape(_ template: StudioShapeTemplate) -> [WarpView] {
+        guard requestShapeCapacity(template.shapeCount) else { return [] }
         pushUndoSnapshot()
         let canvas = document.mapping.canvasRect
         let cx = canvas.midX

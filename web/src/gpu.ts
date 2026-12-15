@@ -2,6 +2,21 @@ import { sourceGLSL, fxGLSL } from "./visuals";
 import { names, fxUniforms } from "./catalog";
 import { assigned, type Project, type Slot } from "./document";
 import { corners, unit, warp, surface, weights, type Warp } from "./geometry";
+import markURL from "./assets/watermark-mark.png";
+/** Free-tier mark, same numbers as WatermarkStyle.standard in ApexRender. */
+export const WATERMARK = { opacity: 0.7, sizeFraction: 0.24 } as const;
+export type WatermarkStyle = {
+  center: [number, number];
+  opacity: number;
+  sizeFraction: number;
+};
+/** Shape-local UV centre of the mark, as WatermarkStyle.driftCenter. */
+export function driftCenter(seconds: number): [number, number] {
+  return [
+    0.5 + 0.28 * Math.sin((2 * Math.PI * seconds) / 47),
+    0.5 + 0.28 * Math.sin((2 * Math.PI * seconds) / 31 + 1.3),
+  ];
+}
 const full = warp(corners(unit));
 const vertex = `#version 300 es
 layout(location=0) in vec3 position;
@@ -61,6 +76,9 @@ uniform vec4 shape;
 uniform vec4 radius;
 uniform vec3 transformUV;
 uniform vec2 fit;
+uniform vec4 watermarkRect;
+uniform float watermarkOpacity;
+uniform sampler2D watermarkTex;
 void main(){
  vec2 v=uv-.5;
  float coverage=1.;
@@ -88,6 +106,11 @@ void main(){
  vec3 c=texture(src,v+.5).rgb;
  float edge=.5-max(abs(uv.x-.5),abs(uv.y-.5));
  c+=vec3(.55,.85,1.)*exp(-edge*34.)*shape.y*.65;
+ if(watermarkOpacity>0.){
+   vec2 m=(uv-watermarkRect.xy)/watermarkRect.zw;
+   vec4 k=texture(watermarkTex,m)*step(0.,min(m.x,m.y))*step(max(m.x,m.y),1.);
+   c=mix(c,k.rgb,k.a*watermarkOpacity);
+ }
  frag=vec4(c,shape.z*coverage);
 }`;
 export function mesh(w: Warp) {
@@ -153,7 +176,8 @@ export class GPU {
         if (!uniforms.has(name))
           uniforms.set(name, gl.getUniformLocation(program, name));
         const u = uniforms.get(name)!;
-        if (name === "selector") gl.uniform1i(u, args[0]);
+        if (name === "selector" || name === "watermarkTex")
+          gl.uniform1i(u, args[0]);
         else if (args.length === 1) gl.uniform1f(u, args[0]);
         else if (args.length === 2) gl.uniform2fv(u, args);
         else if (args.length === 3) gl.uniform3fv(u, args);
@@ -203,6 +227,36 @@ export class GPU {
   private fx = this.compile(fx);
   private projection = this.compile(projection);
   private video = this.texture();
+  private mark: WebGLTexture | undefined;
+  private markImage: HTMLImageElement | undefined;
+  // Loads on first use and binds to unit 1. Until the image decodes there is no mark.
+  private markTexture() {
+    const gl = this.gl;
+    if (!this.markImage) {
+      this.markImage = new Image();
+      this.markImage.src = markURL;
+    }
+    if (!this.mark && this.markImage.complete && this.markImage.naturalWidth) {
+      gl.activeTexture(gl.TEXTURE1);
+      this.mark = this.texture();
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        this.markImage,
+      );
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(
+        gl.TEXTURE_2D,
+        gl.TEXTURE_MIN_FILTER,
+        gl.LINEAR_MIPMAP_LINEAR,
+      );
+      gl.activeTexture(gl.TEXTURE0);
+    }
+    return this.mark;
+  }
   private targets = new Map<
     string,
     { tex: WebGLTexture; fb: WebGLFramebuffer }[]
@@ -277,8 +331,15 @@ export class GPU {
     media: Map<string, HTMLVideoElement | HTMLImageElement>,
     preview?: Slot,
     raw = false,
+    watermark?: WatermarkStyle,
   ) {
     const gl = this.gl;
+    const mark = watermark && !preview && !raw && this.markTexture();
+    if (mark) {
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, mark);
+      gl.activeTexture(gl.TEXTURE0);
+    }
     const thumb = width === 160 && height === 90;
     if ((!thumb || this.canvas.width < width) && this.canvas.width !== width)
       this.canvas.width = width;
@@ -401,6 +462,24 @@ export class GPU {
         const k =
           a.fitMode === "Aspect" ? Math.min(1, factor) : Math.max(1, factor);
         draw("fit", factor / k, 1 / k);
+        if (mark && watermark && !mask) {
+          // Square on the wall: size from the shape's shorter side in target pixels.
+          const xs = ps.map((p) => p.x * width),
+            ys = ps.map((p) => p.y * height),
+            pw = Math.max(1, Math.max(...xs) - Math.min(...xs)),
+            ph = Math.max(1, Math.max(...ys) - Math.min(...ys)),
+            side = watermark.sizeFraction * Math.min(pw, ph),
+            [cx, cy] = watermark.center;
+          draw(
+            "watermarkRect",
+            cx - side / pw / 2,
+            cy - side / ph / 2,
+            side / pw,
+            side / ph,
+          );
+          draw("watermarkOpacity", watermark.opacity);
+          draw("watermarkTex", 1);
+        } else draw("watermarkOpacity", 0);
         this.draw(w);
       };
       if (!preview && slot.maskWarpIDs.length) {

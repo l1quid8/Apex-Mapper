@@ -113,6 +113,7 @@ extension ProjectStore {
               ) else {
             return
         }
+        guard requestShapeCapacity(1) else { return }
         pushUndoSnapshot()
         let newID = UUID().uuidString
         let copy = WarpView(

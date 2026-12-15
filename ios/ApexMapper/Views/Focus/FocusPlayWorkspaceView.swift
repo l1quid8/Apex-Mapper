@@ -112,7 +112,8 @@ struct FocusPlayWorkspaceView: View {
                         videoPool: store.videoPool,
                         showsTestPattern: store.showsTestPattern,
                         renderClock: store.renderClock,
-                        syncVideoPool: false
+                        syncVideoPool: false,
+                        watermark: store.previewWatermark
                     )
                     .frame(width: fitted.width, height: fitted.height)
                     .scaleEffect(vp.zoom)
@@ -129,7 +130,8 @@ struct FocusPlayWorkspaceView: View {
                             videoPool: store.videoPool,
                             showsTestPattern: store.showsTestPattern,
                             renderClock: store.renderClock,
-                            syncVideoPool: false
+                            syncVideoPool: false,
+                            watermark: store.previewWatermark
                         )
                         .aspectRatio(aspect, contentMode: .fit)
                         .allowsHitTesting(false)
@@ -151,7 +153,8 @@ struct FocusPlayWorkspaceView: View {
             videoPool: store.videoPool,
             showsTestPattern: false,
             renderClock: store.renderClock,
-            syncVideoPool: false
+            syncVideoPool: false,
+            watermark: store.previewWatermark
         )
         .aspectRatio(16.0 / 9.0, contentMode: .fit)
         .allowsHitTesting(false)

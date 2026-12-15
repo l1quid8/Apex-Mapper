@@ -35,6 +35,7 @@ import { Settings, rename } from "./Settings";
 import { position, type Props } from "./controls";
 import { fitted, dist, pt, sub, type Point } from "./geometry";
 import { FocusUI } from "./Focus";
+import { Paywall } from "./PaywallSheet";
 import { focusView } from "./focusView";
 import { nudge } from "./controls";
 import { Desktop } from "./Desktop";
@@ -407,6 +408,14 @@ function Frame() {
   }, []);
   useEffect(() => {
     function key(e: KeyboardEvent) {
+      // The paywall sheet is modal: only Escape, which closes it.
+      if (app.paywallReason) {
+        if (e.key === "Escape") {
+          app.paywallReason = null;
+          app.refresh();
+        }
+        return;
+      }
       if (
         e.target instanceof HTMLElement &&
         e.target.closest("input,textarea,select")
@@ -700,6 +709,7 @@ function Frame() {
                 )}
               </>
             )}
+            <Paywall app={app} />
             {failure && <pre role="alert">{failure}</pre>}
           </div>
         </div>
@@ -728,6 +738,7 @@ function DesktopRoot() {
     const end = () => app.end();
     function key(e: KeyboardEvent) {
       if (
+        app.paywallReason ||
         e.defaultPrevented ||
         (e.target instanceof HTMLElement &&
           e.target.closest("input,textarea,select,dialog,[contenteditable]"))

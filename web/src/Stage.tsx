@@ -149,7 +149,9 @@ export function Stage({ app }: Props) {
     app.warps.forEach((t) => (t.isSelected = t === v));
     app.refresh();
   };
-  const addShapes = (list: Warp[]) =>
+  // Every surface create path (Forge, templates, Duplicate) ends here.
+  const addShapes = (list: Warp[]) => {
+    if (!app.requestShapeCapacity(list.length)) return;
     app.edit("Added " + list[0].kind, () => {
       app.warps.push(...list);
       select(list.at(-1)!);
@@ -158,6 +160,7 @@ export function Stage({ app }: Props) {
       app.open("");
       if (app.mapPad) app.fitPad();
     });
+  };
   const duplicate = () => {
     let v = transform(
       w,

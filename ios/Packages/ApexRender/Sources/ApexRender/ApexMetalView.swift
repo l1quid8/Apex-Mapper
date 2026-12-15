@@ -13,6 +13,8 @@ public struct ApexMetalView: UIViewRepresentable {
     public let showsTestPattern: Bool
     public let renderClock: SharedRenderClock?
     public let syncVideoPool: Bool
+    /// Free-tier watermark. Only the projector output and captured editor previews ever pass `.standard`.
+    public let watermark: WatermarkStyle
 
     public init(
         document: MappingDocument,
@@ -21,7 +23,8 @@ public struct ApexMetalView: UIViewRepresentable {
         videoPool: SlotVideoPlaybackPool? = nil,
         showsTestPattern: Bool = false,
         renderClock: SharedRenderClock? = nil,
-        syncVideoPool: Bool = true
+        syncVideoPool: Bool = true,
+        watermark: WatermarkStyle = .off
     ) {
         self.document = document
         self.selectedWarpID = selectedWarpID
@@ -30,6 +33,7 @@ public struct ApexMetalView: UIViewRepresentable {
         self.showsTestPattern = showsTestPattern
         self.renderClock = renderClock
         self.syncVideoPool = syncVideoPool
+        self.watermark = watermark
     }
 
     public final class Coordinator {
@@ -64,7 +68,8 @@ public struct ApexMetalView: UIViewRepresentable {
                 document: document,
                 selectedWarpID: selectedWarpID,
                 showsTestPattern: showsTestPattern,
-                syncVideoPool: syncVideoPool
+                syncVideoPool: syncVideoPool,
+                watermark: watermark
             )
             context.coordinator.renderer = renderer
         }
@@ -76,7 +81,8 @@ public struct ApexMetalView: UIViewRepresentable {
             document: document,
             selectedWarpID: selectedWarpID,
             showsTestPattern: showsTestPattern,
-            syncVideoPool: syncVideoPool
+            syncVideoPool: syncVideoPool,
+            watermark: watermark
         )
     }
 }

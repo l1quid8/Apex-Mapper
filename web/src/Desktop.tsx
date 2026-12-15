@@ -61,6 +61,12 @@ import type { Studio } from "./store";
 import { Projector } from "./Projector";
 import { kindOf } from "./media";
 import { MediaLibrary, Import, download, rename } from "./Settings";
+import {
+  FreeTierBench,
+  Paywall,
+  UnlockRows,
+  noticeOverCap,
+} from "./PaywallSheet";
 import { Stage } from "./Stage";
 import { Deck } from "./Deck";
 import { Show } from "./Show";
@@ -172,8 +178,10 @@ function ProjectMenu({ app }: { app: Studio }) {
                       name +
                       "? You can undo this.",
                   )
-                )
+                ) {
                   app.replace(app.starter(i), "Loaded " + name);
+                  noticeOverCap(app);
+                }
               }}
             >
               <LayoutGrid />
@@ -813,6 +821,10 @@ function Project({ app }: { app: Studio }) {
           Export
         </button>
       </div>
+      <div className="dtFreeTier">
+        <UnlockRows app={app} />
+        <FreeTierBench app={app} />
+      </div>
     </section>
   );
 }
@@ -823,6 +835,7 @@ function Surfaces({ app }: { app: Studio }) {
   const warps = app.warps,
     slot = app.slot;
   function add() {
+    if (!app.requestShapeCapacity(1)) return;
     const w = warp([
       { x: 0.32, y: 0.32 },
       { x: 0.68, y: 0.32 },
@@ -837,6 +850,7 @@ function Surfaces({ app }: { app: Studio }) {
     });
   }
   function duplicate() {
+    if (!app.requestShapeCapacity(1)) return;
     const source = app.selected,
       copy = structuredClone(source);
     copy.warpID = crypto.randomUUID();
@@ -1526,6 +1540,17 @@ export function Desktop({
     onTiles();
   });
   useEffect(() => {
+    // The paywall sheet is modal: Escape closes it and nothing else reacts.
+    function key(e: KeyboardEvent) {
+      if (!app.paywallReason || e.key !== "Escape") return;
+      e.stopPropagation();
+      app.paywallReason = null;
+      app.refresh();
+    }
+    window.addEventListener("keydown", key, true);
+    return () => window.removeEventListener("keydown", key, true);
+  }, []);
+  useEffect(() => {
     if (innerWidth < 900) {
       setLeft(false);
       setRight(false);
@@ -1616,6 +1641,7 @@ export function Desktop({
       {!window.mapperDisplays && (
         <canvas ref={screen} className="dtClean" aria-hidden="true" />
       )}
+      <Paywall app={app} />
       <footer className="dtStatus" role="status">
         <span>{app.event}</span>
         {!!app.status && app.status !== app.event && <span>{app.status}</span>}

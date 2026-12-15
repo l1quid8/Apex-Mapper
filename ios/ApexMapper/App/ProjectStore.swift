@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import CoreGraphics
 import Metal
 import QuartzCore
@@ -45,7 +46,7 @@ enum VideoImportError: Error, Equatable, LocalizedError, Sendable {
 /// Shared application state synchronized between the Main editor scene and External Display output scene.
 @MainActor
 final class ProjectStore: ObservableObject {
-    static let shared = ProjectStore(restoreRecovery: true)
+    static let shared = ProjectStore(restoreRecovery: true, outputMeter: .keychain())
 
     @Published var document: MappingDocument
     @Published private(set) var presentationDocument: MappingDocument
@@ -76,6 +77,22 @@ final class ProjectStore: ObservableObject {
         }
     }
     @Published var customAdjustPresets: [SlotAdjustPreset] = []
+
+    // MARK: Paywall (ProjectStore+Paywall.swift, docs/paywall.md)
+    /// Mirrors `EntitlementStore.shared.entitlement` in the app; tests set it directly.
+    @Published var entitlement: Entitlement = .pending
+    /// Non-nil while the paywall sheet should show.
+    @Published var paywallReason: PaywallReason?
+    /// True while any editor window is acting as output: mirrored, recorded or captured, shown on a screen
+    /// other than the device's own, or running on a Mac. Fed per window by `setEditorWindow(_:isOutput:)`.
+    @Published var isMainSceneCaptured: Bool = false
+    internal var outputEditorWindows: Set<ObjectIdentifier> = []
+    /// True while the app is in the background (output is not being drawn).
+    @Published var isAppInBackground: Bool = false
+    /// Mirrors `outputMeter.status`.
+    @Published internal(set) var meterStatus: MeterStatus
+    let outputMeter: OutputMeter
+    internal var paywallCancellables: Set<AnyCancellable> = []
     #if canImport(UIKit)
     @Published var mappingBackgroundImage: UIImage?
     #endif
@@ -136,8 +153,12 @@ final class ProjectStore: ObservableObject {
         document: MappingDocument = PresetLoader.makeBuiltIn(.starterCube),
         mediaStore: MediaAssetStore = .shared,
         recoveryStore: ProjectRecoveryStore = .shared,
-        restoreRecovery: Bool = false
+        restoreRecovery: Bool = false,
+        outputMeter: OutputMeter? = nil
     ) {
+        let meter = outputMeter ?? OutputMeter(persistence: InMemoryMeterPersistence(), clock: ManualClock())
+        self.outputMeter = meter
+        self.meterStatus = meter.status
         self.mediaStore = mediaStore
         self.recoveryStore = recoveryStore
         self.renderClock = SharedRenderClock()
@@ -174,6 +195,7 @@ final class ProjectStore: ObservableObject {
 
         refreshPresentationAndMedia(forceVideoSeek: false)
         registerLifecycleObservers()
+        bindPaywall()
     }
 
     deinit {
@@ -714,6 +736,7 @@ final class ProjectStore: ObservableObject {
     }
 
     func addQuad() {
+        guard requestShapeCapacity(1) else { return }
         pushUndoSnapshot()
         let offset = Double(document.mapping.warpViews.count % 4) * 0.04
         let newID = UUID().uuidString

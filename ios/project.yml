@@ -21,6 +21,11 @@ targets:
     deploymentTarget: "17.0"
     sources:
       - path: ApexMapper
+        excludes:
+          - Resources/ApexMapper.storekit
+      # Local StoreKit testing only; not copied into the app.
+      - path: ApexMapper/Resources/ApexMapper.storekit
+        buildPhase: none
     info:
       path: ApexMapper/Info.plist
       properties:
@@ -87,3 +92,4 @@ schemes:
         - ApexMapperTests
     run:
       config: Debug
+      storeKitConfiguration: ApexMapper/Resources/ApexMapper.storekit

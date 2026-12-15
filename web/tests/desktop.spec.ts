@@ -127,6 +127,8 @@ test("timeline adds a scene clip, plays and splits", async ({ page }) => {
 test("surfaces list adds, duplicates and deletes a mapped surface", async ({
   page,
 }) => {
+  // Unlocked, so the free-tier shape cap stays out of the way (paywall.spec.ts covers it).
+  await page.getByLabel("Pretend unlocked").check();
   const surfaces = page.getByRole("region", { name: "Surfaces" });
   const count = surfaces.locator(".dtSurface");
   const before = await count.count();
