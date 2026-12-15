@@ -818,3 +818,24 @@ aside footer {
     padding: 2px;
   }
 }
+
+.nameDialog {
+  width: min(360px, 90vw);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #10151e;
+  padding: 20px;
+}
+.nameDialog::backdrop {
+  background: #0009;
+}
+.nameDialog input {
+  display: block;
+  margin: 12px 0;
+  width: 100%;
+}
+.nameDialog form > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

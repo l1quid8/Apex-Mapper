@@ -56,7 +56,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14
+          - os: macos-15
             name: mac
             artifact: mac
             files: desktop/release/*.zip
@@ -79,79 +79,33 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: web/package-lock.json
-
-      # desktop/ lands alongside this workflow, so a branch without it yet reports a
-      # notice instead of failing on a missing folder. Once desktop/package.json exists
-      # its scripts are checked, so a missing package script is an error, not a skip.
-      - name: Look for the desktop app
-        id: probe
-        shell: bash
-        run: |
-          if [ ! -f desktop/package.json ]; then
-            echo "present=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::desktop/package.json is not on this branch, so there is nothing to package yet."
-            exit 0
-          fi
-          echo "present=true" >> "$GITHUB_OUTPUT"
-          if [ -f desktop/package-lock.json ]; then
-            echo "lock=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "lock=false" >> "$GITHUB_OUTPUT"
-          fi
-          scripts=$(node -p "Object.keys(require('./desktop/package.json').scripts || {}).join(' ')")
-          case " $scripts " in
-            *" test "*) echo "test=true" >> "$GITHUB_OUTPUT" ;;
-            *) echo "test=false" >> "$GITHUB_OUTPUT" ;;
-          esac
-          case " $scripts " in
-            *" package "*) echo "package=true" >> "$GITHUB_OUTPUT" ;;
-            *) echo "package=false" >> "$GITHUB_OUTPUT"
-               echo "::error::desktop/package.json has no package script."
-               exit 1 ;;
-          esac
+          cache-dependency-path: |
+            web/package-lock.json
+            desktop/package-lock.json
 
       # The desktop build embeds web/dist, so every platform rebuilds it here. The web
       # job above already ran the web tests once; this only needs the built output.
       - name: Install the web dependencies
-        if: steps.probe.outputs.present == 'true'
         working-directory: web
         run: npm ci
 
       - name: Build the web app
-        if: steps.probe.outputs.present == 'true'
         working-directory: web
         run: npm run build
 
       - name: Install the desktop dependencies
-        if: steps.probe.outputs.present == 'true' && steps.probe.outputs.lock == 'true'
         working-directory: desktop
         run: npm ci
 
-      # Until desktop/package-lock.json is committed, fall back to a plain install so the
-      # PR still produces artifacts.
-      - name: Install the desktop dependencies without a lock file
-        if: steps.probe.outputs.present == 'true' && steps.probe.outputs.lock != 'true'
-        working-directory: desktop
-        run: npm install --no-audit --no-fund
-
       - name: Test the desktop app
-        if: steps.probe.outputs.present == 'true' && steps.probe.outputs.test == 'true'
         working-directory: desktop
         run: npm test
 
       - name: Package the desktop app
-        if: steps.probe.outputs.present == 'true'
         working-directory: desktop
         run: npm run package
 
-      - name: List the packaged files
-        if: steps.probe.outputs.present == 'true'
-        shell: bash
-        run: ls -R desktop/release
-
       - name: Upload the unsigned ${{ matrix.name }} build
-        if: steps.probe.outputs.present == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: apex-mapper-${{ matrix.artifact }}

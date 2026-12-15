@@ -1,0 +1,48 @@
+# Apex Mapper desktop
+
+Electron loads a local, single-file build of the web editor. The renderer draws
+directly into a second window's canvas, so both views share one timeline, media
+library and WebGL renderer. The display bridge lists connected displays and
+reports changes. Window placement stays in the main process.
+
+## Run from the repository root
+
+Use Node 24 and npm. The web build reads shader and catalog sources in `ios/`.
+No running web server or LFS reference bundle is required.
+
+```sh
+npm --prefix web ci
+npm --prefix web run build
+npm --prefix web test
+npm --prefix desktop ci
+npm --prefix desktop test
+npm --prefix desktop run smoke
+npm --prefix desktop start
+```
+
+Rebuild `web/` after editor or shader changes. The smoke test uses a temporary
+profile and a graphical session. It checks that a separate preview gets a
+nonblack 1920×1080 frame, stops, reopens and closes on Escape.
+
+## Project a show
+
+Start with **Window preview**. For a projector, configure the OS to extend the
+desktop, select the display by name and resolution and click **Start output**.
+Use **Stop output** in the editor or Escape in the focused output window.
+Display removal or a change to display geometry closes the output. Check the
+target before starting again. On Wayland the compositor may control placement.
+Verify the calibration grid on the intended screen before a live performance.
+
+## Build for testing
+
+Run `npm --prefix desktop run package` on the target OS after building the web
+app. Look in `desktop/release/` for a macOS ZIP, Windows portable executable
+or Linux AppImage. These are local test artifacts without distribution signing
+or notarization. Set `MAPPER_EXECUTABLE` to an absolute path to the packaged
+binary to run the smoke test against that build.
+
+For hardware acceptance, check the calibration grid, corner edits, scene
+changes, video playback, reconnect and sleep behavior on a real extended
+display. Test representative files and sustained playback at the actual
+output resolution. A preview smoke test does not establish frame rate or
+codec compatibility.

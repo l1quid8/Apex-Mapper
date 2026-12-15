@@ -1,3 +1,4 @@
+import { requestName } from "./requestName";
 import { useState } from "react";
 import { Download, Upload, Settings2, Trash2 } from "lucide-react";
 import { parse, preset, presets, style } from "./document";
@@ -38,8 +39,9 @@ export function Import({ app }: Props) {
   );
 }
 export function rename(app: Studio) {
-  const name = prompt("Project name", app.doc.name)?.trim();
-  if (name) app.edit("Rename project", () => (app.doc.name = name));
+  requestName("Project name", app.doc.name, (name) =>
+    app.edit("Rename project", () => (app.doc.name = name)),
+  );
 }
 const bools = {
   showBorder: "Outer border",
@@ -139,16 +141,18 @@ export function Settings({
   if (app.panel === "Rig")
     return (
       <Pod app={app} title="Projector rig" className="settings">
-        <button
-          className={app.connected ? "live" : ""}
-          onClick={() => {
-            app.connected = !app.connected;
-            app.layout();
-            app.refresh();
-          }}
-        >
-          {app.connected ? "Disconnect" : "Connect"} simulated output
-        </button>
+        {!window.mapperDisplays && (
+          <button
+            className={app.connected ? "live" : ""}
+            onClick={() => {
+              app.connected = !app.connected;
+              app.layout();
+              app.refresh();
+            }}
+          >
+            {app.connected ? "Disconnect" : "Connect"} simulated output
+          </button>
+        )}
         <label>
           Canvas
           <select

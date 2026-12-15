@@ -37,6 +37,7 @@ import { position, type Props } from "./controls";
 import { fitted, dist, pt, sub, type Point } from "./geometry";
 import { FocusUI } from "./Focus";
 import { focusView } from "./focusView";
+import { Projector } from "./Projector";
 const app = new Studio();
 if (app.mapPad) document.title = "Map Pad · Apex Mapper";
 else if (app.focus) document.title = "Focus · Apex Mapper";
@@ -543,6 +544,11 @@ function Frame() {
       }
     >
       <div className="workspace">
+        {window.mapperDisplays && (
+          <div id="desktop-output">
+            <Projector app={app} screen={screen} />
+          </div>
+        )}
         {controls && (
           <nav>
             <strong>
