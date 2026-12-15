@@ -17,6 +17,7 @@ import { type Scene, type Slot } from "./document";
 import { dials, effects, type Dial, type Spec } from "./catalog";
 import { clamp } from "./geometry";
 import { Pod, type Props } from "./controls";
+import { DialogHost, notice } from "./desk/Dialog";
 import {
   params,
   laneFor,
@@ -340,6 +341,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
   const first = Math.floor(scroll / zoom / step);
   return (
     <>
+      <DialogHost app={app} />
       {app.mode === "Deck" &&
         app.editingReturnTicks !== null &&
         (!app.focus || !app.panel) && (
@@ -1076,9 +1078,10 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
             <button onClick={capture}>Capture new scene</button>
             <button
               onClick={() =>
-                alert(
-                  "Scenes remember visual slots. Surfaces are shared across all scenes. Repeated clips reference the same scene until you make one unique.",
-                )
+                void notice(app, {
+                  title: "About scenes",
+                  body: "Scenes remember visual slots. Surfaces are shared across all scenes. Repeated clips reference the same scene until you make one unique.",
+                })
               }
             >
               About scenes
@@ -1142,16 +1145,17 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                       className="danger"
                       onClick={() => {
                         if (count || scenes.length === 1)
-                          return alert(
-                            scenes.length === 1
-                              ? "Cannot delete the last remaining scene."
-                              : "Scene '" +
-                                  s.id +
-                                  "' is still referenced by " +
+                          return void notice(app, {
+                            title: "Cannot delete scene",
+                            body:
+                              scenes.length === 1
+                                ? "Cannot delete the last remaining scene."
+                                : s.name +
+                                  " is still used by " +
                                   count +
                                   " timeline " +
                                   (count === 1 ? "clip." : "clips."),
-                          );
+                          });
                         edit("Delete scene", () => {
                           scenes.splice(i, 1);
                           if (show.activeSceneID === s.id) cue(scenes[0]);

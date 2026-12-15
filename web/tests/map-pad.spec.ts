@@ -192,7 +192,6 @@ test("tools stay below the canvas and starters open their intended workspace", a
     "aria-pressed",
     "true",
   );
-  page.on("dialog", (d) => d.accept());
   for (const [name, tab] of [
     ["Calibration Quad", "Map"],
     ["Dual Panels", "Play"],
@@ -200,6 +199,7 @@ test("tools stay below the canvas and starters open their intended workspace", a
   ]) {
     await button(page, "Project vault").tap();
     await page.locator(".starter").filter({ hasText: name }).tap();
+    await button(page, "Replace").tap();
     await expect(button(page, tab)).toHaveAttribute("aria-pressed", "true");
   }
 });

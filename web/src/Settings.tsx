@@ -7,6 +7,7 @@ import { Pod, Ticks, type Props } from "./controls";
 import { formatBytes } from "./media";
 import type { Studio } from "./store";
 import { noticeOverCap, UnlockRows } from "./PaywallSheet";
+import { ask, DialogHost } from "./desk/Dialog";
 export function download(app: Studio): Promise<void> {
   const bridge = window.mapperDisplays;
   return exportDoc(
@@ -97,13 +98,17 @@ export function MediaLibrary({ app }: Props) {
       })}
       {!!rows.length && (
         <button
-          onClick={() => {
+          onClick={async () => {
             if (
-              confirm(
-                "Delete " +
+              await ask(app, {
+                title: "Clear saved media?",
+                body:
+                  "Delete " +
                   rows.length +
                   " saved file(s) from this device? Projects keep their file names and will show as missing.",
-              )
+                confirm: "Delete files",
+                danger: true,
+              })
             )
               void app.forgetAll();
           }}
@@ -115,10 +120,15 @@ export function MediaLibrary({ app }: Props) {
     </details>
   );
 }
-export function Settings({
-  app,
-  openBench,
-}: Props & { openBench?: () => void }) {
+export function Settings(props: Props & { openBench?: () => void }) {
+  return (
+    <>
+      <DialogHost app={props.app} />
+      <Panel {...props} />
+    </>
+  );
+}
+function Panel({ app, openBench }: Props & { openBench?: () => void }) {
   const p = app.preferences,
     [external, set] = useState(false),
     key = external ? "externalMappingStyle" : "deviceMappingStyle",
@@ -173,11 +183,13 @@ export function Settings({
           <button
             className="starter"
             key={name}
-            onClick={() => {
+            onClick={async () => {
               if (
-                confirm(
-                  "Replace this project with " + name + "? You can undo this.",
-                )
+                await ask(app, {
+                  title: "Replace this project with " + name + "?",
+                  body: "You can undo this.",
+                  confirm: "Replace",
+                })
               ) {
                 const project = app.starter(i);
                 app.replace(project, "Loaded " + name);
