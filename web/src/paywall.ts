@@ -200,6 +200,33 @@ export function mergeMeter(a: MeterState, b: MeterState): MeterState {
 const meaningful = (s: MeterState) =>
   JSON.stringify([s.usedSeconds, s.lock, s.tamperEvents]);
 
+/**
+ * Pre-charges kept beside the meter, one per live tab: the usage that tab has claimed ahead (absolute
+ * seconds). usedSeconds stays exact, so tabs syncing usage never pick up, and compound, each other's
+ * pre-charge. Only a page load folds them in, which is what makes a crashed or killed tab forfeit its own.
+ */
+export const CHARGES_FIELD = "charges";
+type Charges = Record<string, number>;
+
+export function parseCharges(raw: string | null): Charges {
+  const out: Charges = {};
+  try {
+    const v = raw ? JSON.parse(raw)?.[CHARGES_FIELD] : null;
+    if (v && typeof v === "object")
+      for (const [k, n] of Object.entries(v))
+        if (typeof n === "number" && Number.isFinite(n))
+          out[k] = Math.min(Math.max(n, 0), FREE_TIER.outputAllowance);
+  } catch {
+    // No charges.
+  }
+  return out;
+}
+
+const tabID = () =>
+  typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : String(Math.random());
+
 /** Runtime meter: counts projected seconds, pre-charges storage, publishes status. Mirrors iOS OutputMeter. */
 export class Paywall {
   entitlement: Entitlement = "free";
@@ -209,7 +236,9 @@ export class Paywall {
   };
   live = false;
   state: MeterState;
-  /** Usage last written to storage, pre-charge included. */
+  /** This tab's key in the stored pre-charges. */
+  private readonly tab = tabID();
+  /** Usage this tab last claimed in storage, pre-charge included. */
   private storedUsage = 0;
   private storedLock = "null";
   /** What this tab last wrote (usage, lock, tamper events), so an unchanged flush writes nothing. */
@@ -221,7 +250,12 @@ export class Paywall {
     readonly clock: () => ClockSample = systemClock,
   ) {
     const now = clock();
-    this.state = reconcile(parseMeter(this.read(METER_KEY), now), now);
+    const raw = this.read(METER_KEY);
+    const loaded = parseMeter(raw, now);
+    // A load counts every stored pre-charge as used: a tab that closed without flushing forfeits its own.
+    // A still-live tab's pre-charge is counted too; that costs at most one pre-charge per page load.
+    const claimed = Math.max(loaded.usedSeconds, ...Object.values(parseCharges(raw)));
+    this.state = reconcile({ ...loaded, usedSeconds: claimed }, now);
     this.status = meterStatus(this.state, now);
     if (this.read(UNLOCK_KEY) === "1") this.entitlement = "unlocked";
     // Store the reconciled state so a lock started here keeps its start time across reloads.
@@ -317,8 +351,9 @@ export class Paywall {
     this.status = meterStatus(this.state, now);
   }
   /**
-   * Merges with what other tabs stored, then writes, ahead by the pre-charge when asked so a closed tab
-   * can't refund usage.
+   * Merges with what other tabs stored, then writes the exact usage plus, when asked, this tab's
+   * pre-charge as its own entry, so a closed tab can't refund usage. Other tabs' entries are kept until
+   * the exact usage passes them.
    */
   private save(ahead: boolean, merge = true) {
     if (merge) {
@@ -326,17 +361,19 @@ export class Paywall {
       const theirs = this.readStored(now);
       if (theirs) this.state = mergeMeter(reconcile(this.state, now), theirs);
     }
-    const used = ahead
-      ? Math.min(
-          FREE_TIER.outputAllowance,
-          this.state.usedSeconds + FREE_TIER.precharge,
-        )
-      : this.state.usedSeconds;
-    const next = { ...this.state, usedSeconds: used };
-    this.storedUsage = used;
+    const used = this.state.usedSeconds;
+    const charges = merge ? parseCharges(this.read(METER_KEY)) : {};
+    delete charges[this.tab];
+    for (const [k, n] of Object.entries(charges))
+      if (this.state.lock || n <= used) delete charges[k];
+    const claimed = ahead
+      ? Math.min(FREE_TIER.outputAllowance, used + FREE_TIER.precharge)
+      : used;
+    if (claimed > used) charges[this.tab] = claimed;
+    this.storedUsage = claimed;
     this.storedLock = JSON.stringify(this.state.lock);
-    this.written = meaningful(next);
-    this.writtenRaw = JSON.stringify(next);
+    this.written = meaningful(this.state) + (claimed > used ? "+" : "");
+    this.writtenRaw = JSON.stringify({ ...this.state, [CHARGES_FIELD]: charges });
     try {
       this.storage?.setItem(METER_KEY, this.writtenRaw);
     } catch {

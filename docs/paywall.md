@@ -71,7 +71,7 @@ pausing in the debugger never adds or removes usage.
 | Import a bigger project (from web, a friend or a hand-edited file) | Over-cap projects are watermarked on output |
 | Duplicate the project or start a new one to reset the timer | The meter belongs to the device |
 | Stop at 9:59 and start again | Usage adds up and resets only when a lock ends |
-| Force-quit just before 10:00 | Usage is written 5 s ahead (`precharge`). A used-up allowance with no lock locks at the next launch |
+| Force-quit just before 10:00 | Usage is written 5 s ahead (`precharge`). A used-up allowance with no lock locks at the next launch. On web each live tab stores its pre-charge as its own entry beside the exact usage, so tabs syncing usage never compound each other's pre-charge; only a page load folds the entries in |
 | Delete and reinstall the app | The meter lives in the Keychain, which survives deleting the app |
 | Change the clock without rebooting | A lock is timed by uptime, which the clock doesn't affect |
 | Reboot and wind the clock back | Wall clock behind the high-water mark: the lock restarts (`tamperEvents`) |

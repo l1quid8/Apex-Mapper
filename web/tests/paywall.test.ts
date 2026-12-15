@@ -11,6 +11,7 @@ import {
   freshMeter,
   isOverCap,
   meterStatus,
+  parseCharges,
   reconcile,
   type ClockSample,
   type MeterState,
@@ -70,6 +71,48 @@ const fakeStorage = (initial: Record<string, string> = {}) => {
 
 const stored = (storage: Storage): MeterState =>
   JSON.parse(storage.getItem(METER_KEY)!);
+
+/** The most any tab has claimed: exact usage or a live tab's pre-charge. What a reload counts. */
+const claimed = (storage: Storage) => {
+  const raw = storage.getItem(METER_KEY);
+  return Math.max(stored(storage).usedSeconds, ...Object.values(parseCharges(raw)));
+};
+
+/** Shared storage that, like a browser, fires the storage event on every other tab after each write. */
+const browserTabs = () => {
+  const storage = fakeStorage();
+  const tabs: Paywall[] = [];
+  const setItem = storage.setItem;
+  const tabStorage = (self: () => Paywall | undefined) =>
+    ({
+      ...storage,
+      get length() {
+        return storage.length;
+      },
+      setItem(k: string, v: string) {
+        const before = storage.getItem(k);
+        setItem(k, v);
+        if (before === v) return;
+        for (const t of tabs) if (t !== self()) t.syncFromStorage();
+      },
+    }) satisfies Storage;
+  return {
+    storage,
+    open(clock: ReturnType<typeof fakeClock>) {
+      let tab: Paywall | undefined;
+      tab = new Paywall(tabStorage(() => tab), clock.now);
+      tabs.push(tab);
+      return tab;
+    },
+    close(tab: Paywall) {
+      tab.flush();
+      tabs.splice(tabs.indexOf(tab), 1);
+    },
+    crash(tab: Paywall) {
+      tabs.splice(tabs.indexOf(tab), 1);
+    },
+  };
+};
 
 const need = <T>(v: T | undefined, label: string): T => {
   assert.notEqual(v, undefined, label + ": missing field");
@@ -187,8 +230,9 @@ test("precharge is stored ahead of usage", () => {
   for (let i = 0; i < 40; i++) {
     clock.advance(0.7);
     paywall.tick(0.7);
-    const used = stored(storage).usedSeconds;
+    const used = claimed(storage);
     assert.ok(used >= paywall.state.usedSeconds, `step ${i}: ${used}`);
+    assert.ok(stored(storage).usedSeconds <= paywall.state.usedSeconds, "usage is stored exact");
     assert.ok(used <= paywall.state.usedSeconds + FREE_TIER.precharge);
   }
   // Closing the tab now reloads at least the in-memory usage.
@@ -201,9 +245,10 @@ test("flush writes exact usage", () => {
   const paywall = new Paywall(storage, fakeClock().now);
   paywall.setOutputLive(true);
   paywall.tick(1.5);
-  assert.equal(stored(storage).usedSeconds, 1.5 + FREE_TIER.precharge);
+  assert.equal(claimed(storage), 1.5 + FREE_TIER.precharge);
   paywall.flush();
-  assert.equal(stored(storage).usedSeconds, 1.5);
+  assert.equal(claimed(storage), 1.5);
+  assert.deepEqual(parseCharges(storage.getItem(METER_KEY)), {});
   paywall.tick(1);
   paywall.setOutputLive(false);
   assert.equal(stored(storage).usedSeconds, 2.5);
@@ -419,4 +464,80 @@ test("reconcileNow clears an expired lock without output", () => {
   assert.equal(counter.writes, 1);
   assert.equal(stored(storage).lock, null);
   assert.equal(stored(storage).usedSeconds, 0);
+});
+
+test("live tabs: two projecting windows don't compound each other's pre-charge", () => {
+  const browser = browserTabs();
+  const clockA = fakeClock({ wall: 1_800_000_000, uptime: 10, bootID: "a" });
+  const clockB = fakeClock({ wall: 1_800_000_000, uptime: 20, bootID: "b" });
+  const a = browser.open(clockA);
+  const b = browser.open(clockB);
+  a.setOutputLive(true);
+  b.setOutputLive(true);
+  // One minute at 60 fps in both windows at once.
+  for (let i = 0; i < 3600; i++) {
+    clockA.advance(1 / 60);
+    clockB.advance(1 / 60);
+    a.tick(1 / 60);
+    b.tick(1 / 60);
+  }
+  assert.equal(a.status.kind, "allowance");
+  assert.equal(b.status.kind, "allowance");
+  assert.ok(a.state.usedSeconds <= 61, `a used ${a.state.usedSeconds}`);
+  assert.ok(b.state.usedSeconds <= 61, `b used ${b.state.usedSeconds}`);
+  assert.ok(stored(browser.storage).usedSeconds <= 61);
+  a.setOutputLive(false);
+  b.setOutputLive(false);
+  assert.ok(claimed(browser.storage) <= 61, `${claimed(browser.storage)} claimed after both stop`);
+});
+
+test("live tabs: an idle tab never writes back another tab's pre-charge", () => {
+  const browser = browserTabs();
+  const clockA = fakeClock({ wall: 1_800_000_000, uptime: 10, bootID: "a" });
+  const clockB = fakeClock({ wall: 1_800_000_000, uptime: 20, bootID: "b" });
+  const a = browser.open(clockA);
+  const idle = browser.open(clockB);
+  a.setOutputLive(true);
+  for (let i = 0; i < 10; i++) {
+    clockA.advance(1);
+    clockB.advance(1);
+    a.tick(1);
+  }
+  assert.ok(idle.state.usedSeconds <= 10, `idle adopted ${idle.state.usedSeconds}`);
+  a.setOutputLive(false);
+  browser.close(idle);
+  browser.close(a);
+  assert.equal(claimed(browser.storage), 10);
+  assert.equal(new Paywall(browser.storage, clockA.now).state.usedSeconds, 10);
+});
+
+test("live tabs: a tab that crashes mid-projection still forfeits its pre-charge", () => {
+  const browser = browserTabs();
+  const clockA = fakeClock({ wall: 1_800_000_000, uptime: 10, bootID: "a" });
+  const clockB = fakeClock({ wall: 1_800_000_000, uptime: 20, bootID: "b" });
+  const a = browser.open(clockA);
+  const idle = browser.open(clockB);
+  a.setOutputLive(true);
+  for (let i = 0; i < 10; i++) {
+    clockA.advance(1);
+    a.tick(1);
+  }
+  browser.crash(a);
+  // Ticks keep at least a second claimed ahead, and the idle tab's own writes keep that claim.
+  browser.close(idle);
+  const reloaded = new Paywall(browser.storage, clockB.now);
+  assert.ok(
+    reloaded.state.usedSeconds >= 11,
+    `reload counted ${reloaded.state.usedSeconds}`,
+  );
+  // Projecting 598 s and crashing locks at the next load.
+  const browser2 = browserTabs();
+  const c = browser2.open(clockA);
+  c.setOutputLive(true);
+  for (let i = 0; i < 299; i++) {
+    clockA.advance(2);
+    c.tick(2);
+  }
+  browser2.crash(c);
+  assert.equal(new Paywall(browser2.storage, clockA.now).status.kind, "locked");
 });
