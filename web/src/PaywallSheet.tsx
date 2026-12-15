@@ -3,6 +3,7 @@ import { Check, LockOpen } from "lucide-react";
 import { FREE_TIER, type MeterStatus } from "./paywall";
 import type { Props } from "./controls";
 import type { Studio } from "./store";
+import { DEBUG_CONTROLS } from "./debugFlag";
 import "./paywall.css";
 
 // Free tier UI for every study variant. Copy matches the iOS sheet (docs/paywall.md).
@@ -188,6 +189,10 @@ function Sheet({ app, close }: Props & { close: () => void }) {
 }
 /** Workbench group: pretend switch, meter debug buttons and the live status. */
 export function FreeTierBench({ app }: Props) {
+  if (!DEBUG_CONTROLS) return null;
+  return <FreeTierBenchControls app={app} />;
+}
+function FreeTierBenchControls({ app }: Props) {
   useSecond();
   const p = app.paywall;
   const run = (f: () => void) => {
