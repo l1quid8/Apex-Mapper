@@ -1,0 +1,27 @@
+/* Inline animate buttons beside Tune controls (desktop inspector only). */
+.dtInspectorBody .tuner .mixer > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dtInspectorBody .tuner .dtTuneParam {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dtInspectorBody .tuner .dtTuneParam > .param {
+  flex: 1;
+  min-width: 0;
+}
+.dtInspectorBody .tuner .dtAnimate {
+  flex: none;
+}
+.dtInspectorBody .tuner .dtTuneDetail {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dtInspectorBody .tuner .dtTuneDetail > input[type="range"] {
+  flex: 1;
+  min-width: 0;
+}
