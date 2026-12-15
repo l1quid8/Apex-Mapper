@@ -26,11 +26,24 @@ final class MainEditorHostingController: UIHostingController<RootEditorView> {
         super.viewDidLoad()
         view.backgroundColor = .black
         registerExternalDisplayAccessoryIfNeeded()
+        // Mirroring, recording or a capture card counts as output (docs/paywall.md).
+        publishSceneCaptureState()
+        registerForTraitChanges([UITraitSceneCaptureState.self]) { (self: Self, _: UITraitCollection) in
+            self.publishSceneCaptureState()
+        }
+    }
+
+    private func publishSceneCaptureState() {
+        let captured = traitCollection.sceneCaptureState == .active
+        if ProjectStore.shared.isMainSceneCaptured != captured {
+            ProjectStore.shared.isMainSceneCaptured = captured
+        }
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         registerExternalDisplayAccessoryIfNeeded()
+        publishSceneCaptureState()
     }
 
     private func registerExternalDisplayAccessoryIfNeeded() {

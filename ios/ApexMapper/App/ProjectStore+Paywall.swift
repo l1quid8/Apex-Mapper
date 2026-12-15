@@ -2,6 +2,9 @@ import Foundation
 import Combine
 import ApexCore
 import ApexRender
+#if canImport(UIKit)
+import UIKit
+#endif
 
 /// The paywall's view of the project: the shape gate every create path asks, the watermark every output
 /// surface draws, and the liveness signal that drives the output meter. Rules: `docs/paywall.md`.
@@ -56,16 +59,61 @@ extension ProjectStore {
     /// (connected, no test pattern, not the free Map-mode calibration view) or, with no projector scene,
     /// the main screen is being captured.
     var isOutputLive: Bool {
-        // Task 4 implements.
-        false
+        guard entitlement == .free, !isAppInBackground else { return false }
+        if isExternalDisplayConnected {
+            // Free Map mode shows only the calibration pattern over black.
+            let isFreeCalibrationView = editorMode == .mapping && !isTimelinePreviewActive
+                && suppressesProjectorContentWhileMapping
+            return !showsTestPattern && !isFreeCalibrationView
+        }
+        return isMainSceneCaptured
     }
 
     /// Wires the paywall inputs together. Called once at the end of `init`.
-    /// Task 4 extends this to drive `outputMeter.setOutputLive(isOutputLive)` and lifecycle reconciling.
     func bindPaywall() {
         outputMeter.$status
             .removeDuplicates()
             .sink { [weak self] status in self?.meterStatus = status }
             .store(in: &paywallCancellables)
+
+        // @Published fires before the value is stored, so read isOutputLive on the next main turn.
+        let inputs: [AnyPublisher<Void, Never>] = [
+            $entitlement.map { _ in () }.eraseToAnyPublisher(),
+            $isMainSceneCaptured.map { _ in () }.eraseToAnyPublisher(),
+            $isAppInBackground.map { _ in () }.eraseToAnyPublisher(),
+            $isExternalDisplayConnected.map { _ in () }.eraseToAnyPublisher(),
+            $showsTestPattern.map { _ in () }.eraseToAnyPublisher(),
+            $editorMode.map { _ in () }.eraseToAnyPublisher(),
+            $isTimelinePreviewActive.map { _ in () }.eraseToAnyPublisher()
+        ]
+        Publishers.MergeMany(inputs)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] in
+                guard let self else { return }
+                self.outputMeter.setOutputLive(self.isOutputLive)
+            }
+            .store(in: &paywallCancellables)
+
+        #if canImport(UIKit)
+        let center = NotificationCenter.default
+        center.publisher(for: UIApplication.didEnterBackgroundNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                self?.isAppInBackground = true
+                self?.outputMeter.flush()
+            }
+            .store(in: &paywallCancellables)
+        center.publisher(for: UIApplication.willEnterForegroundNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                self?.isAppInBackground = false
+                self?.outputMeter.reconcileNow()
+            }
+            .store(in: &paywallCancellables)
+        center.publisher(for: UIApplication.willResignActiveNotification)
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in self?.outputMeter.flush() }
+            .store(in: &paywallCancellables)
+        #endif
     }
 }
