@@ -30,49 +30,34 @@ import {
   Plus,
   Redo2,
   RotateCcw,
-  Search,
   SkipBack,
   SlidersHorizontal,
   Sparkles,
   Trash2,
   Undo2,
   Unplug,
-  Upload,
-  Video,
   Workflow,
   X,
   type LucideIcon,
 } from "lucide-react";
-import { library } from "./library";
-import { groups } from "./catalog";
-import {
-  assigned,
-  createSlot,
-  presets,
-  removeWarp,
-  type Slot,
-} from "./document";
+import { assigned, createSlot, presets, removeWarp } from "./document";
 import { clamp, fitted, warp } from "./geometry";
 import { presentation, total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
-import { kindOf } from "./media";
 import lockup from "../../ios/ApexMapper/Resources/Assets.xcassets/ApexMapperHorizontal.imageset/ApexMapperHorizontal@2x.png";
 import mark from "../../ios/ApexMapper/Resources/Assets.xcassets/ApexMapperMark.imageset/ApexMapperMark@1x.png";
 import { version } from "../../desktop/package.json";
-import { MediaLibrary, Import, download, rename } from "./Settings";
-import {
-  FreeTierBench,
-  Paywall,
-  UnlockRows,
-  noticeOverCap,
-} from "./PaywallSheet";
+import { Import, download, rename } from "./Settings";
+import { Paywall, noticeOverCap } from "./PaywallSheet";
 import { Stage } from "./Stage";
 import { Deck } from "./Deck";
 import { Show } from "./Show";
 import { Tune } from "./Tune";
 import { Crop } from "./Crop";
 import { Effects } from "./Effects";
+import { MediaPanel } from "./desk/panels/MediaPanel";
+import { ProjectPanel } from "./desk/panels/ProjectPanel";
 import "./desktop.css";
 import "./desktop-mixer-animate.css";
 import { AnimateButton } from "./AnimateButton";
@@ -81,8 +66,6 @@ import "./desktop-watermark.css";
 import "./desktop-fx-animate.css";
 
 type Icon = LucideIcon;
-const demo = "apex-demo-pulse.mp4";
-const categories = Object.keys(groups);
 /* ── Project menu and history ─────────────────────────────────────────── */
 
 function ProjectMenu({ app }: { app: Studio }) {
@@ -452,232 +435,10 @@ function Output({
 /* ── Media library ────────────────────────────────────────────────────── */
 
 function Media({ app }: { app: Studio }) {
-  const [search, setSearch] = useState(""),
-    [filter, setFilter] = useState("All"),
-    [color, setColor] = useState("#22d3ee"),
-    [held, setHeld] = useState("");
-  const timer = useRef(0);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const words = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  function apply(slot: Slot) {
-    const p = app.doc.play;
-    app.edit("Replace · " + slot.name, () => {
-      p.slots[p.activeSlotIndex] = slot;
-    });
-    app.missingTest = false;
-    app.toast(slot.name);
-  }
-  function pick(name: string, kind: string, ext?: string) {
-    const slot = structuredClone(app.slot);
-    slot.name = name;
-    slot.input = { kind, name, ext };
-    if (!["video", "image"].includes(kind)) delete slot.input.ext;
-    if (name.startsWith("solid:"))
-      slot.apexAdjust.solidColorHex = name.slice(6);
-    else delete slot.apexAdjust.solidColorHex;
-    apply(slot);
-  }
-  function visual(index: number) {
-    const slot = structuredClone(app.slot);
-    slot.name = library[index].title;
-    slot.input = { kind: "shader", name: library[index].name };
-    delete slot.apexAdjust.solidColorHex;
-    return slot;
-  }
-  async function file(f: File) {
-    const name = f.name.trim(),
-      kind = kindOf(f, name),
-      target = app.slot;
-    if (!(await app.remember(name, f, kind))) return;
-    if (app.slot === target) pick(name, kind, name.match(/\.([^.]+)$/)?.[1]);
-    else app.toast("Saved " + name + " to the library");
-  }
-  function release() {
-    clearTimeout(timer.current);
-    if (app.audition) {
-      app.audition = null;
-      app.refresh();
-    }
-    setHeld("");
-  }
-  const audition = (slot: Slot) => {
-    app.audition = slot;
-    app.refresh();
-  };
-  const mediaNames = [demo, ...app.media.keys()].filter((name) => {
-    const kind =
-      app.media.get(name) instanceof HTMLImageElement
-        ? "image photo"
-        : "video movie";
-    const text = (
-      name +
-      " " +
-      kind +
-      (name === demo ? " demo loop" : "")
-    ).toLowerCase();
-    return words.every((w) => text.includes(w));
-  });
-  const tiles = (filter === "All" || filter === "Videos" ? mediaNames : []).map(
-    (name) => {
-      const source = app.media.get(name),
-        image = source instanceof HTMLImageElement,
-        slot = () => {
-          const s = structuredClone(app.slot);
-          s.name = name;
-          s.input = {
-            kind: image ? "image" : "video",
-            name,
-            ext: name.split(".").pop(),
-          };
-          delete s.apexAdjust.solidColorHex;
-          return s;
-        };
-      return (
-        <button
-          key={name}
-          className="dtTile"
-          onClick={() => apply(slot())}
-          onPointerDown={() => {
-            setHeld(name);
-            timer.current = window.setTimeout(() => audition(slot()), 350);
-          }}
-          onPointerUp={release}
-          onPointerCancel={release}
-          onPointerLeave={release}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          <span className="dtTileArt">
-            {image ? <img src={source!.src} alt="" /> : <Video />}
-          </span>
-          <span className="dtTileName">
-            {name === demo ? "Demo video loop" : name}
-          </span>
-        </button>
-      );
-    },
-  );
-  const indexes =
-    filter === "Videos"
-      ? []
-      : (filter === "All"
-          ? groups.Shaders
-          : (groups[filter] ?? groups.Shaders)
-        ).filter((i) => {
-          const s = library[i];
-          const text = [
-            s.title,
-            s.name,
-            s.terms,
-            "shader",
-            ...categories.filter((k) => groups[k].includes(i)),
-          ]
-            .join(" ")
-            .toLowerCase();
-          return words.every((w) => text.includes(w));
-        });
-  const shaders = indexes.map((i) => (
-    <button
-      key={i}
-      className="dtTile"
-      onClick={() => apply(visual(i))}
-      onPointerDown={() => {
-        setHeld(library[i].title);
-        timer.current = window.setTimeout(() => audition(visual(i)), 350);
-      }}
-      onPointerUp={release}
-      onPointerCancel={release}
-      onPointerLeave={release}
-      onContextMenu={(e) => e.preventDefault()}
-    >
-      <span className="dtTileArt">
-        <canvas data-shader={i} />
-      </span>
-      <span className="dtTileName">{library[i].title}</span>
-    </button>
-  ));
-  const results = [...shaders, ...tiles];
   return (
-    <section
-      className="dtPanel"
-      aria-label="Media library"
-      style={{ opacity: app.audition ? 0.4 : 1 }}
-    >
-      <header className="dtPanelHead">
-        <h2>Media</h2>
-        <span className="dtCount">
-          {app.mediaRestoring
-            ? "Restoring…"
-            : app.mediaBusy
-              ? "Saving…"
-              : app.media.size + " imported"}
-        </span>
-      </header>
-      <label className="dtSearch">
-        <Search />
-        <input
-          type="search"
-          placeholder="Search visuals and media"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </label>
-      <div className="dtChips">
-        {["All", ...categories].map((k) => (
-          <button
-            key={k}
-            className={k === filter ? "on" : ""}
-            aria-pressed={k === filter}
-            onClick={() => setFilter(k)}
-          >
-            {k}
-          </button>
-        ))}
-      </div>
-      <div className="dtImport">
-        <label className="dtFile">
-          <Upload />
-          Import media
-          <input
-            type="file"
-            accept=".mp4,.mov,.m4v,video/*,image/*"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              e.target.value = "";
-              if (f) file(f);
-            }}
-          />
-        </label>
-        <input
-          type="color"
-          aria-label="Solid colour"
-          value={color}
-          onChange={(e) => setColor(e.target.value)}
-        />
-        <button
-          onClick={() => pick("solid:" + color, "shader", undefined)}
-          title="Replace the current slot with this solid colour"
-        >
-          <Check />
-          Apply
-        </button>
-      </div>
-      <div className="dtTileGrid">
-        {results.length ? (
-          results
-        ) : (
-          <p className="dtEmpty">No matches. Try a shorter search.</p>
-        )}
-      </div>
-      <p className="dtHint">
-        Hold a tile to audition on both screens. Release to restore, click to
-        keep.
-      </p>
-      {held && (
-        <span className="srOnly" role="status">
-          Audition {held}
-        </span>
-      )}
-    </section>
+    <div className="dtPanel dkHost">
+      <MediaPanel app={app} />
+    </div>
   );
 }
 
@@ -728,85 +489,11 @@ function Scenes({ app }: { app: Studio }) {
 
 /* ── Project settings ─────────────────────────────────────────────────── */
 
-const bools = [
-  ["showBorder", "Outer border"],
-  ["miniMapThumbnails", "Mini map thumbnails"],
-  ["showProjectNameInTopBar", "Project name in HUD"],
-  ["showShapeOutlineInCrop", "Crop outline"],
-  ["muteImportedVideos", "Mute imported videos"],
-  ["invertedLayerOrder", "Invert layer order"],
-  ["disableAppAnimations", "Disable animations"],
-] as const;
-
 function Project({ app }: { app: Studio }) {
-  const p = app.preferences;
   return (
-    <section className="dtPanel" aria-label="Project settings">
-      <header className="dtPanelHead">
-        <h2>Project</h2>
-        <span className="dtCount">v1</span>
-      </header>
-      <label className="dtField wide">
-        Name
-        <input
-          key={app.doc.name}
-          defaultValue={app.doc.name}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") e.currentTarget.blur();
-          }}
-          onBlur={(e) => {
-            const name = e.currentTarget.value.trim() || "Untitled";
-            e.currentTarget.value = name;
-            if (name !== app.doc.name)
-              app.edit("Rename project", () => (app.doc.name = name));
-          }}
-        />
-      </label>
-      <div className="dtField wide">
-        <span>Target frame rate</span>
-        <div className="dtSeg">
-          {[30, 60].map((k) => (
-            <button
-              key={k}
-              className={p.targetFPS === k ? "on" : ""}
-              aria-pressed={p.targetFPS === k}
-              onClick={() => {
-                p.targetFPS = k;
-                app.savePrefs();
-              }}
-            >
-              {k} fps
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="dtChecks">
-        {bools.map(([key, label]) => (
-          <label key={key}>
-            <input
-              type="checkbox"
-              checked={p[key]}
-              onChange={() => {
-                p[key] = !p[key];
-                app.savePrefs();
-              }}
-            />
-            {label}
-          </label>
-        ))}
-      </div>
-      <div className="dtImport">
-        <Import app={app} />
-        <button onClick={() => download(app)}>
-          <Download />
-          Export
-        </button>
-      </div>
-      <div className="dtFreeTier">
-        <UnlockRows app={app} />
-        <FreeTierBench app={app} />
-      </div>
-    </section>
+    <div className="dtPanel dkHost">
+      <ProjectPanel app={app} />
+    </div>
   );
 }
 
@@ -1348,33 +1035,9 @@ export function Desktop({
       <div className="dtBody">
         <aside className="dtLeft" aria-label="Library">
           <Media app={app} />
-          {[...new Set(app.missing.map((slot) => slot.input.name))].map(
-            (name) => (
-              <label className="dtPanel" key={name}>
-                Missing · {name}
-                <span className="dtFile">
-                  Relink
-                  <input
-                    type="file"
-                    accept="image/*,video/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) void app.relink(name, file);
-                      e.target.value = "";
-                    }}
-                  />
-                </span>
-              </label>
-            ),
-          )}
           <Surfaces app={app} />
           <Scenes app={app} />
           <Project app={app} />
-          {app.hasVault && (
-            <section className="dtPanel">
-              <MediaLibrary app={app} />
-            </section>
-          )}
           <footer className="dtBrandFooter">
             <img src={lockup} alt="Apex Mapper" height="40" />
             <code>Version {version}</code>
