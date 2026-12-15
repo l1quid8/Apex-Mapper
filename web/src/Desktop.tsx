@@ -7,12 +7,10 @@ import {
   type CSSProperties,
 } from "react";
 import {
-  BoxSelect,
   Check,
   ChevronDown,
   ChevronRight,
   Clapperboard,
-  Copy,
   Crop as CropIcon,
   Download,
   Eye,
@@ -46,13 +44,11 @@ import {
 import { library } from "./library";
 import { groups } from "./catalog";
 import {
-  assigned,
   createSlot,
   presets,
-  removeWarp,
   type Slot,
 } from "./document";
-import { clamp, fitted, warp } from "./geometry";
+import { clamp, fitted } from "./geometry";
 import { presentation, total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
@@ -76,6 +72,8 @@ import { Effects } from "./Effects";
 import "./desktop.css";
 import "./desktop-mixer-animate.css";
 import { AnimateButton } from "./AnimateButton";
+import { ScenesPanel } from "./desk/panels/ScenesPanel";
+import { SurfacesPanel } from "./desk/panels/SurfacesPanel";
 import "./desktop-fx.css";
 import "./desktop-watermark.css";
 import "./desktop-fx-animate.css";
@@ -684,44 +682,13 @@ function Media({ app }: { app: Studio }) {
 /* ── Scenes ───────────────────────────────────────────────────────────── */
 
 function Scenes({ app }: { app: Studio }) {
-  const p = app.doc.play,
-    show = p.show,
-    scenes = show.scenes;
-  function recall(id: string) {
-    const scene = scenes.find((s) => s.id === id);
-    if (!scene) return;
-    app.edit("Recall " + scene.name, () => {
-      p.slots = structuredClone(scene.slots);
-      p.activeSlotIndex = scene.activeSlotIndex;
-      show.activeSceneID = scene.id;
-    });
-  }
   return (
     <section className="dtPanel" aria-label="Scenes">
       <header className="dtPanelHead">
         <h2>Scenes</h2>
-        <span className="dtCount">{scenes.length}</span>
+        <span className="dtCount">{app.doc.play.show.scenes.length}</span>
       </header>
-      <div className="dtList">
-        {scenes.map((s) => (
-          <button
-            key={s.id}
-            className={"dtScene" + (s.id === show.activeSceneID ? " on" : "")}
-            aria-pressed={s.id === show.activeSceneID}
-            onClick={() => recall(s.id)}
-          >
-            <i style={{ background: s.color }} />
-            <span>
-              <strong>{s.name}</strong>
-              <small>{s.slots.length} slots</small>
-            </span>
-            {s.id === show.activeSceneID && <Check />}
-          </button>
-        ))}
-      </div>
-      <p className="dtHint">
-        Scenes live on the timeline. Recall one here to edit its slots.
-      </p>
+      <ScenesPanel app={app} />
     </section>
   );
 }
@@ -813,105 +780,13 @@ function Project({ app }: { app: Studio }) {
 /* ── Surfaces ─────────────────────────────────────────────────────────── */
 
 function Surfaces({ app }: { app: Studio }) {
-  const warps = app.warps,
-    slot = app.slot;
-  function add() {
-    if (!app.requestShapeCapacity(1)) return;
-    const w = warp([
-      { x: 0.32, y: 0.32 },
-      { x: 0.68, y: 0.32 },
-      { x: 0.68, y: 0.68 },
-      { x: 0.32, y: 0.68 },
-    ]);
-    app.edit("Added surface", () => {
-      warps.push(w);
-      warps.forEach((v) => (v.isSelected = v === w));
-      if (slot.selectedWarpIDs.length || slot.apexExplicitSelection)
-        slot.selectedWarpIDs.push(w.warpID);
-    });
-  }
-  function duplicate() {
-    if (!app.requestShapeCapacity(1)) return;
-    const source = app.selected,
-      copy = structuredClone(source);
-    copy.warpID = crypto.randomUUID();
-    copy.apexFaceName = source.apexFaceName
-      ? source.apexFaceName + " copy"
-      : undefined;
-    copy.points = copy.points.map((q) => ({
-      x: clamp(q.x + 0.04),
-      y: clamp(q.y + 0.04),
-    }));
-    copy.apexShapeGeometry.edgePoints.forEach(
-      (e) => (e.id = crypto.randomUUID()),
-    );
-    app.edit("Duplicated " + copy.kind, () => {
-      warps.push(copy);
-      warps.forEach((v) => (v.isSelected = v === copy));
-    });
-  }
   return (
     <section className="dtPanel" aria-label="Surfaces">
       <header className="dtPanelHead">
         <h2>Surfaces</h2>
-        <span className="dtCount">{warps.length}</span>
+        <span className="dtCount">{app.warps.length}</span>
       </header>
-      <div className="dtList">
-        {warps.map((w) => (
-          <div
-            key={w.warpID}
-            className={"dtSurface" + (w.isSelected ? " on" : "")}
-          >
-            <button
-              className="dtSurfaceMain"
-              aria-pressed={w.isSelected}
-              onClick={() => {
-                warps.forEach((v) => (v.isSelected = v === w));
-                app.refresh();
-              }}
-            >
-              <BoxSelect />
-              <span>
-                <strong>{w.apexFaceName ?? w.kind}</strong>
-                <small>
-                  {assigned(slot, w) ? "Mapped to this slot" : "Unassigned"}
-                </small>
-              </span>
-            </button>
-            <button
-              className="dtIcon"
-              aria-label={(w.isVisible ? "Hide " : "Show ") + w.kind}
-              onClick={() =>
-                app.edit((w.isVisible ? "Hide " : "Show ") + w.kind, () => {
-                  w.isVisible = !w.isVisible;
-                })
-              }
-            >
-              {w.isVisible ? <Eye /> : <EyeOff />}
-            </button>
-          </div>
-        ))}
-      </div>
-      <div className="dtActions">
-        <button onClick={add}>
-          <Plus />
-          Add
-        </button>
-        <button onClick={duplicate}>
-          <Copy />
-          Duplicate
-        </button>
-        <button
-          className="dtDanger"
-          disabled={warps.length < 2}
-          onClick={() =>
-            app.edit("Removed surface", () => removeWarp(app.doc, app.selected))
-          }
-        >
-          <Trash2 />
-          Delete
-        </button>
-      </div>
+      <SurfacesPanel app={app} />
     </section>
   );
 }
