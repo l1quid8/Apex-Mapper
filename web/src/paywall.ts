@@ -143,33 +143,124 @@ export const systemClock = (): ClockSample => ({
 export const METER_KEY = "apex.paywall.meter.v1";
 export const UNLOCK_KEY = "apex.paywall.unlocked";
 
-/** Runtime meter: counts projected seconds, pre-charges storage, publishes status. Task 10 implements. */
+/** Runtime meter: counts projected seconds, pre-charges storage, publishes status. Mirrors iOS OutputMeter. */
 export class Paywall {
   entitlement: Entitlement = "free";
-  status: MeterStatus = { kind: "allowance", remaining: FREE_TIER.outputAllowance };
+  status: MeterStatus = {
+    kind: "allowance",
+    remaining: FREE_TIER.outputAllowance,
+  };
   live = false;
   state: MeterState;
+  /** Usage last written to storage, pre-charge included. */
+  private storedUsage = 0;
+  private storedLock = "null";
   constructor(
     readonly storage: Storage | null,
     readonly clock: () => ClockSample = systemClock,
   ) {
     const now = clock();
-    this.state = reconcile(parseMeter(storage?.getItem(METER_KEY) ?? null, now), now);
+    this.state = reconcile(parseMeter(this.read(METER_KEY), now), now);
     this.status = meterStatus(this.state, now);
-    if (storage?.getItem(UNLOCK_KEY) === "1") this.entitlement = "unlocked";
+    if (this.read(UNLOCK_KEY) === "1") this.entitlement = "unlocked";
+    // Store the reconciled state so a lock started here keeps its start time across reloads.
+    this.save(false);
   }
   /** Starts or stops counting. Stopping writes the exact usage. */
   setOutputLive(live: boolean) {
+    if (live === this.live) return;
     this.live = live;
+    if (!live) this.flush();
   }
   /** Adds elapsed monotonic seconds of live output, clamped to 0..2. Called from the render loop. */
-  tick(_elapsedSeconds: number) {}
-  reconcileNow() {}
+  tick(elapsedSeconds: number) {
+    // Only free output counts; web has no separate liveness rule for the entitlement.
+    if (!this.live || this.entitlement !== "free") return;
+    const seconds = Number.isFinite(elapsedSeconds)
+      ? Math.min(Math.max(elapsedSeconds, 0), 2)
+      : 0;
+    const now = this.clock();
+    this.state = charge(reconcile(this.state, now), seconds, now);
+    if (
+      this.state.usedSeconds + 1 > this.storedUsage ||
+      JSON.stringify(this.state.lock) !== this.storedLock
+    )
+      this.save(true);
+    this.status = meterStatus(this.state, now);
+  }
+  reconcileNow() {
+    const now = this.clock();
+    const next = reconcile(this.state, now);
+    const changed = JSON.stringify(next) !== JSON.stringify(this.state);
+    this.state = next;
+    if (changed) this.save(this.live);
+    this.status = meterStatus(this.state, now);
+  }
   /** Writes the exact usage, dropping any pre-charge (page hidden, output stopped). */
-  flush() {}
+  flush() {
+    this.save(false);
+  }
   /** Workbench switch. Persisted under UNLOCK_KEY. */
-  setPretendUnlocked(_on: boolean) {}
-  debugReset() {}
-  debugSetUsed(_seconds: number) {}
-  debugExpireLock() {}
+  setPretendUnlocked(on: boolean) {
+    this.entitlement = on ? "unlocked" : "free";
+    try {
+      if (on) this.storage?.setItem(UNLOCK_KEY, "1");
+      else this.storage?.removeItem(UNLOCK_KEY);
+    } catch {
+      // In memory only.
+    }
+    if (on) this.flush();
+  }
+  debugReset() {
+    this.edit(freshMeter(this.clock()));
+  }
+  debugSetUsed(seconds: number) {
+    this.edit({ ...this.state, usedSeconds: seconds, lock: null });
+  }
+  debugExpireLock() {
+    const lock = this.state.lock;
+    if (!lock) return;
+    const d = FREE_TIER.lockDuration;
+    this.edit({
+      ...this.state,
+      lock: {
+        ...lock,
+        startedWall: lock.startedWall - d,
+        startedUptime: lock.startedUptime - d,
+      },
+    });
+  }
+
+  private edit(state: MeterState) {
+    const now = this.clock();
+    this.state = reconcile(state, now);
+    this.save(this.live);
+    this.status = meterStatus(this.state, now);
+  }
+  /** Writes the state, ahead by the pre-charge when asked, so a closed tab can't refund usage. */
+  private save(ahead: boolean) {
+    const used = ahead
+      ? Math.min(
+          FREE_TIER.outputAllowance,
+          this.state.usedSeconds + FREE_TIER.precharge,
+        )
+      : this.state.usedSeconds;
+    this.storedUsage = used;
+    this.storedLock = JSON.stringify(this.state.lock);
+    try {
+      this.storage?.setItem(
+        METER_KEY,
+        JSON.stringify({ ...this.state, usedSeconds: used }),
+      );
+    } catch {
+      // Quota or privacy mode: keep counting in memory.
+    }
+  }
+  private read(key: string) {
+    try {
+      return this.storage?.getItem(key) ?? null;
+    } catch {
+      return null;
+    }
+  }
 }
