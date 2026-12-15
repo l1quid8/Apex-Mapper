@@ -1,0 +1,26 @@
+/* Timeline zoom bar (ZoomBar.tsx). */
+.dkZoomBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.dkZoomBar button {
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+}
+.dkZoomBar button:disabled {
+  color: var(--muted);
+  opacity: 0.5;
+}
+.dkZoomBar .dkZoomFit {
+  font-weight: 600;
+}
+.dkZoomSlider {
+  width: 112px;
+  min-width: 48px;
+  accent-color: var(--cyan);
+}
