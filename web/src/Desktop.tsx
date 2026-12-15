@@ -1479,7 +1479,9 @@ function Canvas({
             ref={stage}
             aria-label="Projection preview"
           />
-          {!app.black && app.mode === "Stage" && <Stage app={app} />}
+          {/* Restored Stage reads app.frame during render. The first fit
+              completes after the frame ref has been attached. */}
+          {box.w > 0 && !app.black && app.mode === "Stage" && <Stage app={app} />}
           {!app.black &&
             app.mode === "Deck" &&
             app.panel &&
