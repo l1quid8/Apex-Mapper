@@ -38,7 +38,12 @@ test("desktop opens with the logo building, then hands over to the editor", asyn
   const finished = await lit(page);
   expect(partial).toBeGreaterThan(0);
   expect(finished).toBeGreaterThan(partial * 1.2);
-  await expect(splash(page)).toHaveClass(/fading/, { timeout: 2500 });
+  // The fade lasts 0.4s, shorter than expect's later poll gaps, so watch every frame.
+  await page.waitForFunction(
+    () => document.querySelector(".launchSplash")?.classList.contains("fading"),
+    null,
+    { polling: "raf", timeout: 2500 },
+  );
   await expect(splash(page)).toHaveCount(0, { timeout: 2000 });
   expect(Date.now() - opened).toBeGreaterThanOrEqual(2000);
   // Nothing is left blocking the editor.

@@ -64,12 +64,12 @@ export function LaunchSplash({
         // A hidden tab pauses animation frames; show the finished logo either way.
         cancelAnimationFrame(frame);
         draw(Infinity);
-        if (animates) setFading(true);
-        else finished.current();
+        if (!animates) return finished.current();
+        // Time the fade from when it starts, so a busy main thread can't cut it short.
+        setFading(true);
+        timers.push(setTimeout(() => finished.current(), fade * 1000));
       }, hold * 1000),
     ];
-    if (animates)
-      timers.push(setTimeout(() => finished.current(), (hold + fade) * 1000));
     return () => {
       cancelAnimationFrame(frame);
       timers.forEach(clearTimeout);
