@@ -1,0 +1,57 @@
+/* Dock edge handle: a 6px hit area around a 1px line. */
+.dkSplitter {
+  position: relative;
+  flex: none;
+  z-index: 1;
+  touch-action: none;
+  outline: none;
+}
+.dkSplitter[aria-orientation="vertical"] {
+  width: 6px;
+  align-self: stretch;
+  cursor: col-resize;
+}
+.dkSplitter[aria-orientation="horizontal"] {
+  height: 6px;
+  cursor: row-resize;
+}
+.dkSplitter::before {
+  content: "";
+  position: absolute;
+  background: var(--line);
+  transition: background-color 0.12s;
+}
+.dkSplitter[aria-orientation="vertical"]::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+}
+.dkSplitter[aria-orientation="horizontal"]::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+}
+.dkSplitter:hover::before,
+.dkSplitter:focus-visible::before,
+.dkSplitter[data-dragging]::before {
+  background: var(--cyan);
+}
+.dkSplitter[aria-orientation="vertical"]:hover::before,
+.dkSplitter[aria-orientation="vertical"]:focus-visible::before,
+.dkSplitter[aria-orientation="vertical"][data-dragging]::before {
+  width: 2px;
+}
+.dkSplitter[aria-orientation="horizontal"]:hover::before,
+.dkSplitter[aria-orientation="horizontal"]:focus-visible::before,
+.dkSplitter[aria-orientation="horizontal"][data-dragging]::before {
+  height: 2px;
+}
+/* The highlighted line is the focus indicator; the global ring would be
+   clipped by the neighbouring panels. */
+.dtRoot .dkSplitter:focus-visible {
+  outline: none;
+}
