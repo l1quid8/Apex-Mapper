@@ -1,0 +1,58 @@
+/* Transport row and duration field. Colours come from the .dtRoot scope. */
+.dkTransport {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 12px;
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+  flex: none;
+}
+.dkTransport button {
+  min-height: 28px;
+  padding: 0 8px;
+}
+.dkTransport button.on {
+  background: #ffffff17;
+  color: var(--cyan);
+}
+.dkTransport button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.dkTransport .dkTransportPlay:not(:disabled) {
+  color: var(--volt);
+}
+.dkTimecode {
+  padding: 0 8px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.dkDuration {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.dkDuration input {
+  width: 64px;
+  min-height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff0a;
+  color: inherit;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.dkDuration input:focus-visible {
+  color: #fff;
+}
+.dkDuration input[aria-invalid="true"] {
+  border-color: var(--red);
+}
