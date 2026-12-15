@@ -4,43 +4,29 @@ import {
   useReducer,
   useRef,
   useState,
-  type CSSProperties,
 } from "react";
 import {
-  Check,
   ChevronDown,
-  ChevronRight,
   Clapperboard,
-  Crop as CropIcon,
   Download,
   Eye,
   EyeOff,
   Focus,
-  Gauge,
-  Grid2x2,
+  Keyboard,
   Layers3,
   LayoutGrid,
   Maximize2,
   Minus,
-  MonitorPlay,
-  Pause,
-  Play,
   Plus,
   Redo2,
-  RotateCcw,
-  SkipBack,
-  SlidersHorizontal,
   Sparkles,
   Trash2,
   Undo2,
-  Unplug,
-  Workflow,
-  X,
   type LucideIcon,
 } from "lucide-react";
 import { createSlot, presets } from "./document";
 import { clamp, fitted } from "./geometry";
-import { total } from "./timeline";
+import { resolve, total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
 import { OutputBar } from "./desk/OutputBar";
@@ -51,7 +37,6 @@ import { Import, download, rename } from "./Settings";
 import { Paywall, noticeOverCap } from "./PaywallSheet";
 import { Stage } from "./Stage";
 import { Deck } from "./Deck";
-import { Show } from "./Show";
 import { Tune } from "./Tune";
 import { Crop } from "./Crop";
 import { Effects } from "./Effects";
@@ -66,6 +51,26 @@ import { animated, setAnimated } from "./desk/keys";
 import "./desktop-fx.css";
 import "./desktop-watermark.css";
 import "./desktop-fx-animate.css";
+import type { PanelId, Selection } from "./desk/contracts";
+import { ask, DialogHost } from "./desk/Dialog";
+import { LayoutMenu } from "./desk/LayoutMenu";
+import { isModified } from "./desk/layout";
+import { ShortcutSheet, useShortcuts } from "./desk/shortcuts";
+import { FRAME } from "./desk/timecode";
+import { Transport } from "./desk/Transport";
+import { useLayout, Workspace } from "./desk/Workspace";
+import {
+  deleteClip,
+  duplicateClip,
+  splitAtPlayhead,
+} from "./desk/timeline/clipActions";
+import {
+  findLaneRef,
+  stepLaneKey,
+  Timeline,
+  toggleLaneKey,
+  type TimelineControls,
+} from "./desk/timeline/Timeline";
 
 type Icon = LucideIcon;
 /* ── Project menu and history ─────────────────────────────────────────── */
@@ -119,14 +124,16 @@ function ProjectMenu({ app }: { app: Studio }) {
             role="menuitem"
             onClick={() => {
               setOpen(false);
-              if (
-                confirm(
-                  "Remove the autosaved recovery copy? The current project stays open.",
-                )
-              ) {
+              void ask(app, {
+                title: "Forget the recovery copy?",
+                body: "The autosaved recovery copy is removed. The current project stays open.",
+                confirm: "Forget it",
+                danger: true,
+              }).then((ok) => {
+                if (!ok) return;
                 app.clear();
                 app.toast("Recovery copy removed");
-              }
+              });
             }}
           >
             Forget recovery copy
@@ -138,16 +145,15 @@ function ProjectMenu({ app }: { app: Studio }) {
               key={name}
               onClick={() => {
                 setOpen(false);
-                if (
-                  confirm(
-                    "Replace this project with " +
-                      name +
-                      "? You can undo this.",
-                  )
-                ) {
+                void ask(app, {
+                  title: "Load " + name + "?",
+                  body: "It replaces the project that is open. You can undo this.",
+                  confirm: "Replace project",
+                }).then((ok) => {
+                  if (!ok) return;
                   app.replace(app.starter(i), "Loaded " + name);
                   noticeOverCap(app);
-                }
+                });
               }}
             >
               <LayoutGrid />
@@ -204,54 +210,6 @@ function Workspaces({ app }: { app: Studio }) {
           {name}
         </button>
       ))}
-    </div>
-  );
-}
-
-function Transport({ app }: { app: Studio }) {
-  const show = app.doc.play.show,
-    end = total(show.clips),
-    playing = app.isPlaying && !!end;
-  return (
-    <div className="dtSeg dtTransport" role="group" aria-label="Playback">
-      <button
-        title="Restart show"
-        aria-label="Restart show"
-        disabled={!end}
-        onClick={() => {
-          app.isTimelinePreviewActive = true;
-          app.playheadTicks = 0;
-          app.follow();
-          app.refresh();
-        }}
-      >
-        <SkipBack />
-      </button>
-      <button
-        title={playing ? "Pause" : "Play show"}
-        aria-label={playing ? "Pause" : "Play show"}
-        disabled={!end}
-        onClick={() => {
-          app.isTimelinePreviewActive = true;
-          app.isPlaying = !playing;
-          app.follow();
-          app.refresh();
-        }}
-      >
-        {playing ? <Pause /> : <Play />}
-      </button>
-      <button
-        title="Loop the show"
-        aria-label="Loop the show"
-        aria-pressed={app.isLooping}
-        className={app.isLooping ? "on" : ""}
-        onClick={() => {
-          app.isLooping = !app.isLooping;
-          app.refresh();
-        }}
-      >
-        <RotateCcw />
-      </button>
     </div>
   );
 }
@@ -447,52 +405,6 @@ function Mixer({ app }: { app: Studio }) {
   );
 }
 
-type Tab = "Mixer" | "Tune" | "Crop" | "FX";
-function Inspector({ app, close }: { app: Studio; close: () => void }) {
-  const tab =
-    app.panel === "Tune" || app.panel === "Crop" || app.panel === "FX"
-      ? app.panel
-      : "Mixer";
-  const tools: [Tab, Icon][] = [
-    ["Mixer", SlidersHorizontal],
-    ["Tune", Gauge],
-    ["Crop", CropIcon],
-    ["FX", Workflow],
-  ];
-  return (
-    <aside className="dtInspector" aria-label="Inspector">
-      <header className="dtPanelHead">
-        <h2>Inspector</h2>
-        <button className="dtIcon" aria-label="Close inspector" onClick={close}>
-          <X />
-        </button>
-      </header>
-      <div className="dtTabs" role="tablist" aria-label="Inspector tools">
-        {tools.map(([name, Icon]) => (
-          <button
-            key={name}
-            role="tab"
-            aria-selected={tab === name}
-            className={tab === name ? "on" : ""}
-            // Tools never change the workspace: in Show they edit the scene
-            // under the playhead while the preview keeps running.
-            onClick={() => app.open(name === "Mixer" ? "" : name)}
-          >
-            <Icon />
-            {name}
-          </button>
-        ))}
-      </div>
-      <div className="dtInspectorBody">
-        {tab === "Mixer" && <Mixer app={app} />}
-        {tab === "Tune" && <Tune app={app} animate />}
-        {tab === "Crop" && <Crop app={app} />}
-        {tab === "FX" && <Effects app={app} animate />}
-      </div>
-    </aside>
-  );
-}
-
 function Canvas({
   app,
   frame,
@@ -558,7 +470,7 @@ function Canvas({
             ? "Mapping canvas"
             : app.mode === "Show"
               ? "Show preview"
-              : "Play preview"}
+              : "Deck preview"}
         </span>
         <code>
           {box.w} × {box.h}
@@ -656,7 +568,51 @@ function Canvas({
   );
 }
 
+/* ── Help ─────────────────────────────────────────────────────────────── */
+
+function Help() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    window.addEventListener("keydown", key, true);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      window.removeEventListener("keydown", key, true);
+    };
+  }, [open]);
+  return (
+    <div className="dkHelp" ref={box}>
+      <button
+        className="dtIcon"
+        aria-label="Keyboard shortcuts"
+        title="Keyboard shortcuts"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <Keyboard />
+      </button>
+      {open && (
+        <div className="dkHelpSheet">
+          <ShortcutSheet />
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ── Desktop workspace ────────────────────────────────────────────────── */
+
+const noSelection: Selection = { clipID: null, laneID: null };
 
 export function Desktop({
   app,
@@ -671,11 +627,12 @@ export function Desktop({
 }) {
   const frame = useRef<HTMLDivElement>(null),
     [, bump] = useReducer((n: number) => n + 1, 0),
-    [left, setLeft] = useState(true),
-    [right, setRight] = useState(true);
+    [picked, setSelection] = useState<Selection>(noSelection),
+    zoom = useRef<TimelineControls | null>(null);
   // The store talks back through app.refresh; in the desktop shell that is a
   // re-render of this component, exactly like the phone shell does it.
   app.refresh = bump;
+  const { store, dispatch } = useLayout(app);
   useLayoutEffect(() => {
     app.frame = frame.current!;
     const ro = new ResizeObserver(() => {
@@ -703,22 +660,135 @@ export function Desktop({
     window.addEventListener("keydown", key, true);
     return () => window.removeEventListener("keydown", key, true);
   }, []);
-  useEffect(() => {
-    if (innerWidth < 900) {
-      setLeft(false);
-      setRight(false);
+
+  // A selection outlives undo, delete and project loads only while its clip
+  // and lane still exist.
+  const clips = app.doc.play.show.clips,
+    end = total(clips),
+    clipID = clips.some((c) => c.id === picked.clipID) ? picked.clipID : null,
+    lane = clipID ? findLaneRef(app, picked.laneID) : undefined,
+    selection: Selection = { clipID, laneID: lane ? picked.laneID : null };
+  const toggleDock = (dock: "left" | "right" | "bottom") =>
+    dispatch({
+      type: "collapse",
+      dock,
+      collapsed: !store.current.docks[dock].collapsed,
+    });
+  // Stepping the playhead previews the show; Stage keeps its handles instead.
+  const go = (ticks: number) => {
+    if (end && app.mode !== "Stage") app.seek(ticks);
+  };
+  useShortcuts(
+    {
+      playPause: app.togglePlay,
+      split: () => {
+        const id =
+          selection.clipID ?? resolve(clips, app.playheadTicks)?.clip.id;
+        if (id && !splitAtPlayhead(app, id))
+          app.toast("Move the playhead inside the clip to split it");
+      },
+      delete: () => {
+        if (!selection.clipID || selection.laneID) return;
+        deleteClip(app, selection.clipID);
+        setSelection(noSelection);
+      },
+      duplicate: () => {
+        if (!selection.clipID) return;
+        const copy = duplicateClip(app, selection.clipID);
+        if (copy) setSelection({ clipID: copy, laneID: null });
+      },
+      undo: app.undo,
+      redo: app.redo,
+      prevFrame: () => go(app.playheadTicks - FRAME),
+      nextFrame: () => go(app.playheadTicks + FRAME),
+      prevSecond: () => go(app.playheadTicks - 600),
+      nextSecond: () => go(app.playheadTicks + 600),
+      home: () => go(0),
+      end: () => go(end),
+      zoomIn: () => zoom.current?.zoomIn(),
+      zoomOut: () => zoom.current?.zoomOut(),
+      zoomFit: () => zoom.current?.fit(),
+      toggleKey: () => lane && toggleLaneKey(app, lane),
+      prevKey: () => lane && stepLaneKey(app, lane, -1),
+      nextKey: () => lane && stepLaneKey(app, lane, 1),
+      toggleLeft: () => toggleDock("left"),
+      toggleRight: () => toggleDock("right"),
+      toggleBottom: () => toggleDock("bottom"),
+      blackout: () => {
+        app.black = !app.black;
+        app.refresh();
+      },
+      escape: () => {
+        if (selection.clipID) setSelection(noSelection);
+        else app.open("");
+      },
+    },
+    true,
+    // The paywall is modal, and arrows nudge the selected surface in Stage.
+    (e) =>
+      !!app.paywallReason ||
+      (app.mode === "Stage" && !!app.selected && e.key.startsWith("Arrow")),
+  );
+
+  const panel = (id: PanelId) => {
+    switch (id) {
+      case "media":
+        return <Media app={app} />;
+      case "surfaces":
+        return <Surfaces app={app} />;
+      case "scenes":
+        return <Scenes app={app} />;
+      case "project":
+        return (
+          <>
+            <Project app={app} />
+            <footer className="dtBrandFooter">
+              <img src={lockup} alt="Apex Mapper" height="40" />
+              <code>Version {version}</code>
+            </footer>
+          </>
+        );
+      case "mixer":
+        return (
+          <div className="dtInspectorBody">
+            <Mixer app={app} />
+          </div>
+        );
+      case "tune":
+        return (
+          <div className="dtInspectorBody">
+            <Tune app={app} animate />
+          </div>
+        );
+      case "crop":
+        return (
+          <div className="dtInspectorBody">
+            <Crop app={app} />
+          </div>
+        );
+      case "fx":
+        return (
+          <div className="dtInspectorBody">
+            <Effects app={app} animate />
+          </div>
+        );
+      case "timeline":
+        return (
+          <Timeline
+            app={app}
+            selection={selection}
+            onSelection={setSelection}
+            controls={zoom}
+          />
+        );
     }
-  }, []);
+  };
+
   const missing = app.missingTest
     ? "tour-loop.mov"
     : app.missing.map((s) => s.input.name).join(", ");
   return (
-    <main
-      className="dtRoot"
-      data-mode={app.mode.toLowerCase()}
-      data-left={left ? "on" : "off"}
-      data-right={right ? "on" : "off"}
-    >
+    <main className="dtRoot" data-mode={app.mode.toLowerCase()}>
       <header className="dtTop">
         <picture className="dtBrand">
           <source media="(max-width: 1180px)" srcSet={mark} />
@@ -730,55 +800,23 @@ export function Desktop({
         <span className="dtGrow" />
         <Transport app={app} />
         <span className="dtGrow" />
-        <button
-          className="dtIcon"
-          aria-label="Toggle media library"
-          aria-pressed={left}
-          onClick={() => setLeft(!left)}
-        >
-          <LayoutGrid />
-        </button>
-        <button
-          className="dtIcon"
-          aria-label="Toggle inspector"
-          aria-pressed={right}
-          onClick={() => {
-            if (right) app.open("");
-            setRight(!right);
-          }}
-        >
-          <SlidersHorizontal />
-        </button>
+        <LayoutMenu
+          store={store}
+          dispatch={dispatch}
+          modified={isModified(store)}
+        />
+        <Help />
       </header>
       <Output app={app} screen={screen} />
-      <div className="dtBody">
-        <aside className="dtLeft" aria-label="Library">
-          <Media app={app} />
-          <Surfaces app={app} />
-          <Scenes app={app} />
-          <Project app={app} />
-          <footer className="dtBrandFooter">
-            <img src={lockup} alt="Apex Mapper" height="40" />
-            <code>Version {version}</code>
-          </footer>
-        </aside>
-        <div className="dtMain">
-          <Canvas app={app} frame={frame} stage={stage} />
-        </div>
-        <Inspector
-          app={app}
-          close={() => {
-            setRight(false);
-            app.open("");
-          }}
-        />
-      </div>
-      <Show app={app} docked />
+      <Workspace store={store} dispatch={dispatch} render={panel}>
+        <Canvas app={app} frame={frame} stage={stage} />
+      </Workspace>
       {/* Clean projector output target for the desktop host. */}
       {!window.mapperDisplays && (
         <canvas ref={screen} className="dtClean" aria-hidden="true" />
       )}
       <Paywall app={app} />
+      <DialogHost app={app} />
       <footer className="dtStatus" role="status">
         <span>{app.event}</span>
         {!!app.status && app.status !== app.event && <span>{app.status}</span>}

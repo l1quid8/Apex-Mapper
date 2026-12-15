@@ -42,8 +42,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator("main.dtRoot")).toBeVisible();
 });
 
-const inspector = (page: Page) =>
-  page.getByRole("complementary", { name: "Inspector" });
+const inspector = (page: Page) => page.locator('[data-dock="right"]');
 
 async function saved(page: Page): Promise<Doc | null> {
   return page.evaluate(() => {
@@ -88,8 +87,12 @@ async function seed(page: Page, change?: (doc: Doc) => void) {
 
 /** Moves the playhead to a fraction of the whole timeline with the ruler. */
 async function seek(page: Page, fraction: number) {
-  const box = (await page.locator(".dtTimeline .dtRuler").boundingBox())!;
-  await page.mouse.click(box.x + box.width * fraction, box.y + box.height / 2);
+  const box = (await page.locator(".dkRuler").boundingBox())!;
+  // The ruler runs 240px past the end of the show.
+  await page.mouse.click(
+    box.x + (box.width - 240) * fraction,
+    box.y + box.height / 2,
+  );
 }
 
 async function openTuneMixer(page: Page) {
@@ -115,7 +118,7 @@ test("the diamond adds and removes a keyframe at the playhead without changing w
     .getByRole("tablist", { name: "Workspace" })
     .getByRole("tab", { selected: true })
     .textContent();
-  const height = (await page.locator(".dtTimeline").boundingBox())!.height;
+  const height = (await page.locator(".dkTimeline").boundingBox())!.height;
   const diamond = tuneDiamond(page, "opacity");
   await expect(diamond).toHaveAttribute("aria-pressed", "false");
   await expect(diamond).toHaveAttribute("data-animated", "false");
@@ -132,14 +135,18 @@ test("the diamond adds and removes a keyframe at the playhead without changing w
   expect(keys[2].time).toBe(1);
   expect(new Set(keys.map((k) => k.value)).size).toBe(1);
 
-  // Nothing else moved: same workspace, no curve editor, same timeline height.
+  // Nothing else moved: same workspace, same timeline height. The parameter
+  // shows up as a row under its clip on the shared time axis.
   await expect(
     page
       .getByRole("tablist", { name: "Workspace" })
       .getByRole("tab", { selected: true }),
   ).toHaveText(workspace!);
-  await expect(page.locator(".dtCurveEditor")).toHaveCount(0);
-  expect((await page.locator(".dtTimeline").boundingBox())!.height).toBe(
+  await expect(
+    page.getByRole("group", { name: "Opacity", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".dkLaneRow .dkLaneKey")).toHaveCount(3);
+  expect((await page.locator(".dkTimeline").boundingBox())!.height).toBe(
     height,
   );
   await expect(page.locator(".tuner")).toBeVisible();
@@ -228,7 +235,7 @@ test("a slider moved while the playhead is outside any clip of the scene changes
       id: "other-clip",
     } as Doc["play"]["show"]["clips"][number]);
   });
-  await inspector(page).getByRole("tab", { name: "Mixer" }).click();
+  // The Mixer is the right dock's tab at launch.
   const slider = inspector(page).locator(".dtMixerParam input[type=range]");
   // Seeking recalls the scene under the playhead, so the edit lands there.
   await seek(page, 0.75);

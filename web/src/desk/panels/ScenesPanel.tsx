@@ -114,8 +114,8 @@ export function ScenesPanel({ app }: { app: Studio }) {
       }),
     );
     app.switchMode("Show");
-    app.playheadTicks = start;
-    app.refresh();
+    // seek recalls the scene under the new clip in the same step.
+    app.seek(start);
   }
   function capture() {
     const current = app.current().play;

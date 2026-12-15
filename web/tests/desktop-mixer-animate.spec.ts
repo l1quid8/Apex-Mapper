@@ -11,8 +11,11 @@ test.beforeEach(async ({ page }) => {
 test("each mixer slot's opacity control has an animate button naming slot and param", async ({
   page,
 }) => {
-  const inspector = page.getByRole("complementary", { name: "Inspector" });
-  await inspector.getByRole("tab", { name: "Mixer" }).click();
+  const inspector = page.locator('[data-dock="right"]');
+  await expect(inspector.getByRole("tab", { name: "Mixer" })).toHaveAttribute(
+    "aria-selected",
+    "true",
+  );
   await inspector.getByRole("button", { name: "Slot", exact: true }).click();
   await expect(page.locator(".dtSlot")).toHaveCount(2);
 

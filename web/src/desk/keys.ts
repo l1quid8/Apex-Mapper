@@ -181,7 +181,12 @@ export function toggleKey(
     apexParamLanes: [],
   };
   const lane = findLane(clip, t);
-  const at = clipAt(app);
+  // A clip made here for an empty timeline starts at 0, under the playhead.
+  const at =
+    clipAt(app) ??
+    (!existing && !show.clips.length && app.playheadTicks <= clip.durationTicks
+      ? { clip, time: clamp(app.playheadTicks / clip.durationTicks) }
+      : undefined);
   // Keying over this scene's clip turns the timeline preview on, so the curve
   // being written is the one on screen. A scene recalled away from the
   // playhead stays on screen instead.

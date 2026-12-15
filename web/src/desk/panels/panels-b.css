@@ -269,15 +269,3 @@
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 }
-
-/* Until the integration pass docks these panels, Desktop.tsx still stacks
-   them in the fixed left column, where the lists keep their old height cap. */
-.dtLeft .dkScenes,
-.dtLeft .dkSurfaces {
-  padding: 0;
-}
-.dtLeft .dkScenesList,
-.dtLeft .dkSurfacesList {
-  max-height: 168px;
-  overflow-y: auto;
-}

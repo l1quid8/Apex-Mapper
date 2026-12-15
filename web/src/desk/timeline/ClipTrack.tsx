@@ -144,16 +144,30 @@ export function ClipTrack({
     const d = dragRef.current;
     if (!d) return;
     if (d.kind === "move") swallowClick.current = d.active;
-    else app.end();
+    else {
+      // An abandoned trim puts the clip back as it was when the drag began.
+      const clip = app.doc.play.show.clips.find((c) => c.id === d.id);
+      if (clip)
+        app.edit(
+          "Trim clip",
+          () =>
+            Object.assign(clip, {
+              durationTicks: d.durationTicks,
+              sourceStartTicks: d.sourceStartTicks,
+            }),
+          true,
+        );
+      app.end();
+    }
     update(null);
   };
 
-  // Escape abandons a reorder drag wherever focus is.
-  const dragging = drag?.kind === "move";
+  // Escape abandons a reorder or trim drag wherever focus is.
+  const dragging = !!drag;
   useEffect(() => {
     if (!dragging) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key !== "Escape" || dragRef.current?.kind !== "move") return;
+      if (e.key !== "Escape" || !dragRef.current) return;
       e.preventDefault();
       e.stopPropagation();
       cancel();
@@ -197,8 +211,11 @@ export function ClipTrack({
           [app.playheadTicks, Math.round(raw / TICKS) * TICKS],
           pxToTicks(SNAP_PX, scale),
         );
+    const live = findClip(t.id);
+    // Undo or a project load can take the clip away mid-drag.
+    if (!live) return;
     const original = {
-      ...findClip(t.id)!,
+      ...live,
       durationTicks: t.durationTicks,
       sourceStartTicks: t.sourceStartTicks,
     };
@@ -368,7 +385,8 @@ export function ClipTrack({
                 onPointerDown={(e) => trimDown(e, c, edge)}
                 onPointerMove={trimMove}
                 onPointerUp={trimUp}
-                onPointerCancel={trimUp}
+                onPointerCancel={cancel}
+                onLostPointerCapture={trimUp}
               />
             ))}
           </div>

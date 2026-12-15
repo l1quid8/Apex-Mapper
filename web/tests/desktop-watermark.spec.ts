@@ -12,10 +12,14 @@ test.beforeEach(async ({ page }) => {
 // notice lives in the output bar: a short chip there and the full line inside
 // the Output settings popover.
 async function showNotice(page: Page) {
+  // The debug unlock is in the Project panel, the surface list in Surfaces.
+  await page.getByRole("tab", { name: "Project", exact: true }).click();
   await page.getByLabel("Pretend unlocked").check();
+  await page.getByRole("tab", { name: "Surfaces", exact: true }).click();
   const surfaces = page.getByRole("region", { name: "Surfaces" });
   const add = surfaces.getByRole("button", { name: "Add", exact: true });
   for (let i = 0; i < 3; i++) await add.click();
+  await page.getByRole("tab", { name: "Project", exact: true }).click();
   await page.getByLabel("Pretend unlocked").uncheck();
   const output = page.getByRole("region", { name: "Projector output" });
   const chip = output.getByRole("button", { name: /^Watermark on/ });

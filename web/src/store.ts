@@ -791,8 +791,8 @@ export class Studio {
   /** Recalls the scene under the playhead into the live bank. Outside undo:
    * the bank only mirrors a scene, and every edit already synced it back.
    * Called wherever the playhead or the preview changes (seek, play, mode,
-   * panel, edit) and once a frame by `tick`; never from a getter. Returns
-   * whether the bank changed. */
+   * panel) and once a frame by `tick`; never from a getter or from `edit`.
+   * Returns whether the bank changed. */
   follow() {
     if (!this.editsShow || this.followsPlayhead) return false;
     const p = this.doc.play,

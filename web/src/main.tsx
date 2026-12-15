@@ -745,17 +745,8 @@ function DesktopRoot() {
           e.target.closest("input,textarea,select,dialog,[contenteditable]"))
       )
         return;
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
-        e.preventDefault();
-        e.shiftKey ? app.redo() : app.undo();
-        return;
-      }
+      // Undo, Escape, H and the rest live in the workspace shortcut layer.
       if (e.metaKey || e.altKey || e.ctrlKey) return;
-      if (e.key === "Escape") app.open("");
-      if (e.key.toLowerCase() === "h" && !e.repeat) {
-        app.black = !app.black;
-        app.refresh();
-      }
       if (
         app.mode === "Stage" &&
         app.selected &&

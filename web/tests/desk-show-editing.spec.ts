@@ -1,7 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const inspector = (page: Page) =>
-  page.getByRole("complementary", { name: "Inspector" });
+const inspector = (page: Page) => page.locator('[data-dock="right"]');
 const workspace = (page: Page, name: string) =>
   page.getByRole("tablist", { name: "Workspace" }).getByRole("tab", { name });
 
@@ -85,7 +84,7 @@ test.beforeEach(async ({ page }) => {
   // page starts instead of before the reload.
   await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [key, text]);
   await page.reload();
-  await expect(page.locator(".dtClip")).toHaveCount(2);
+  await expect(page.locator(".dkClip")).toHaveCount(2);
 });
 
 test("Tune in Show edits the scene under the playhead and the preview stays live", async ({
@@ -97,9 +96,9 @@ test("Tune in Show edits the scene under the playhead and the preview stays live
     "true",
   );
   // Park the playhead in the second clip.
-  const ruler = (await page.locator(".dtTimeline .dtRuler").boundingBox())!;
+  const ruler = (await page.locator(".dkRuler").boundingBox())!;
   await page.mouse.click(
-    ruler.x + ruler.width * 0.75,
+    ruler.x + (ruler.width - 240) * 0.75,
     ruler.y + ruler.height / 2,
   );
   const opacity = inspector(page).locator(".dtMixer input[type=range]");
