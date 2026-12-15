@@ -1,5 +1,9 @@
 import Foundation
+import Security
+import os
 import ApexCore
+
+private let paywallLog = Logger(subsystem: "com.apexmapper.ios", category: "Paywall")
 
 /// Keeps the meter in the Keychain, which outlives deleting and reinstalling the app.
 /// One generic-password item: service `com.apexmapper.ios.paywall`, account `output-meter.v1`,
@@ -17,25 +21,90 @@ final class KeychainMeterPersistence: OutputMeterPersistence {
         self.account = account
     }
 
+    /// Finds the item. Never matches a synced copy.
+    private var query: [String: Any] {
+        [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: account,
+            kSecAttrSynchronizable as String: kCFBooleanFalse as Any,
+        ]
+    }
+
     func load() -> OutputMeterState? {
-        // Task 2 implements.
-        nil
+        var request = query
+        request[kSecReturnData as String] = true
+        request[kSecMatchLimit as String] = kSecMatchLimitOne
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(request as CFDictionary, &result)
+        guard status == errSecSuccess else {
+            if status != errSecItemNotFound {
+                paywallLog.error("Meter load failed: \(status, privacy: .public)")
+            }
+            return nil
+        }
+        guard let data = result as? Data, let state = OutputMeterState.decoded(from: data) else {
+            paywallLog.error("Meter item unreadable")
+            return nil
+        }
+        return state
     }
 
     func save(_ state: OutputMeterState) {
-        // Task 2 implements.
+        let data: Data
+        do {
+            data = try state.encoded()
+        } catch {
+            paywallLog.error("Meter encode failed: \(error.localizedDescription, privacy: .public)")
+            return
+        }
+        let attributes: [String: Any] = [
+            kSecValueData as String: data,
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
+        ]
+        var status = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
+        if status == errSecItemNotFound {
+            var item = query
+            item.merge(attributes) { _, new in new }
+            status = SecItemAdd(item as CFDictionary, nil)
+        }
+        if status != errSecSuccess {
+            paywallLog.error("Meter save failed: \(status, privacy: .public)")
+        }
     }
 
     /// Deletes the item. Tests and the DEBUG reset only.
     func remove() {
-        // Task 2 implements.
+        let status = SecItemDelete(query as CFDictionary)
+        if status != errSecSuccess, status != errSecItemNotFound {
+            paywallLog.error("Meter remove failed: \(status, privacy: .public)")
+        }
     }
 }
 
 /// The real clocks: wall time, uptime that keeps counting through sleep, and this boot's ID.
 final class SystemClock: ClockSource {
+    /// Fixed for the life of the process, so read it once.
+    static let bootID: String = readBootID()
+
     func now() -> ClockSample {
-        // Task 2 implements: clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) and sysctl kern.bootsessionuuid.
-        ClockSample(wall: Date(), uptime: ProcessInfo.processInfo.systemUptime, bootID: "")
+        // CLOCK_MONOTONIC_RAW counts sleep and the person can't set it. CLOCK_UPTIME_RAW and
+        // ProcessInfo.systemUptime stop while asleep.
+        let uptime = Double(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW)) / 1e9
+        return ClockSample(wall: Date(), uptime: uptime, bootID: SystemClock.bootID)
+    }
+
+    private static func readBootID() -> String {
+        var size = 0
+        guard sysctlbyname("kern.bootsessionuuid", nil, &size, nil, 0) == 0, size > 0 else {
+            paywallLog.error("Boot ID unavailable")
+            return ""
+        }
+        var buffer = [CChar](repeating: 0, count: size)
+        guard sysctlbyname("kern.bootsessionuuid", &buffer, &size, nil, 0) == 0 else {
+            paywallLog.error("Boot ID unavailable")
+            return ""
+        }
+        return String(cString: buffer)
     }
 }
