@@ -10,6 +10,8 @@ import {
 import { params, value, setValue, type Param } from "./timeline";
 import { position, type Props } from "./controls";
 import { clamp, pt, sub, type Point } from "./geometry";
+import { AnimateButton } from "./AnimateButton";
+import "./desktop-tune-animate.css";
 const presets = [
   [1, 0.35, 0.45, 0.15, 0, 0.9, 0.9],
   [1, 0.72, 0.72, 0.65, 0.38, 1, 1],
@@ -21,7 +23,8 @@ const axes: Param[][] = [
   ["speed", "density"],
   ["brightness", "glow"],
 ];
-export function Tune({ app }: Props) {
+const title = (k: Param) => k[0].toUpperCase() + k.slice(1);
+export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
   const [axis, choose] = useState(0),
     [mixer, toggle] = useState(app.focus),
     [detail, inspect] = useState<Param | null>(null),
@@ -98,6 +101,14 @@ export function Tune({ app }: Props) {
       />
     );
   }
+  function animateBtn(k: Param) {
+    return animate ? (
+      <AnimateButton app={app}
+        target={{ kind: "param", slot: s, param: k }}
+        label={title(k)}
+      />
+    ) : null;
+  }
   return (
     <section
       className="glass tuner"
@@ -157,7 +168,14 @@ export function Tune({ app }: Props) {
           <code>
             {detail} {display(detail)}
           </code>
-          {slider(detail)}
+          {animate ? (
+            <div className="dtTuneDetail">
+              {slider(detail)}
+              {animateBtn(detail)}
+            </div>
+          ) : (
+            slider(detail)
+          )}
           <button onClick={() => app.animate(detail)}>
             Animate in timeline
           </button>
@@ -171,6 +189,7 @@ export function Tune({ app }: Props) {
               <button title={k} onClick={() => inspect(k)}>
                 {k.slice(0, 3)}
               </button>
+              {animateBtn(k)}
             </div>
           ))}
         </div>
@@ -208,12 +227,22 @@ export function Tune({ app }: Props) {
             </div>
           </div>
           <div className="row">
-            {[x, y, "opacity" as Param].map((k) => (
-              <button className="param" key={k} onClick={() => inspect(k)}>
-                {k}
-                <code>{display(k)}</code>
-              </button>
-            ))}
+            {[x, y, "opacity" as Param].map((k) => {
+              const b = (
+                <button className="param" key={k} onClick={() => inspect(k)}>
+                  {k}
+                  <code>{display(k)}</code>
+                </button>
+              );
+              return animate ? (
+                <span className="dtTuneParam" key={k}>
+                  {b}
+                  {animateBtn(k)}
+                </span>
+              ) : (
+                b
+              );
+            })}
           </div>
         </>
       )}

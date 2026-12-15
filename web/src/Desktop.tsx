@@ -1064,7 +1064,7 @@ function Inspector({ app, close }: { app: Studio; close: () => void }) {
       </div>
       <div className="dtInspectorBody">
         {tab === "Mixer" && <Mixer app={app} />}
-        {tab === "Tune" && <Tune app={app} />}
+        {tab === "Tune" && <Tune app={app} animate />}
         {tab === "Crop" && <Crop app={app} />}
         {tab === "FX" && <Effects app={app} />}
       </div>
