@@ -40,6 +40,7 @@ import { focusView } from "./focusView";
 import { nudge } from "./controls";
 import { Desktop } from "./Desktop";
 import { useStudioLoop } from "./loop";
+import { LaunchSplash, wantsSplash } from "./Splash";
 const desktopParam =
   typeof location !== "undefined" &&
   new URLSearchParams(location.search).has("desktop");
@@ -799,6 +800,19 @@ function DesktopRoot() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  desktopParam && !mockupParam ? <DesktopRoot /> : <Frame />,
-);
+const splashOnLoad = wantsSplash(location.search, navigator.webdriver);
+function Root() {
+  const [splash, setSplash] = useState(splashOnLoad);
+  return (
+    <>
+      {desktopParam && !mockupParam ? <DesktopRoot /> : <Frame />}
+      {splash && (
+        <LaunchSplash
+          animate={!app.preferences.disableAppAnimations}
+          onFinished={() => setSplash(false)}
+        />
+      )}
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Root />);
