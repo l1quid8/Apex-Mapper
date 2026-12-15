@@ -189,6 +189,9 @@ test("animated reads the curve under the playhead", () => {
   l.keyframes[1].value = 1;
   c.apexParamLanes.push(l);
   app.playheadTicks = 300;
+  // Outside the timeline preview the picture ignores curves, and so does this.
+  assert.equal(animated(app, opacity(app)), undefined);
+  app.isTimelinePreviewActive = true;
   const a = animated(app, opacity(app))!;
   assert.equal(a.lane, l);
   assert.equal(a.clip, c);
@@ -284,6 +287,7 @@ test("setAnimated writes a key at the playhead when animated", () => {
   const l = laneFor(app.slot, "opacity");
   c.apexParamLanes.push(l);
   app.playheadTicks = 600;
+  app.isTimelinePreviewActive = true;
   setAnimated(app, app.slot, opacity(app), 0.9, "Opacity");
   assert.equal(l.keyframes.length, 3);
   near(l.keyframes[1].time, 1 / 3);
@@ -356,4 +360,46 @@ test("setAnimated falls through to the effect's own parameter when not animated"
   );
   assert.equal(app.slot.fxStack[0].params.intensity, 0.25);
   assert.equal(app.doc.play.show.clips.length, 0);
+});
+
+test("outside the timeline preview an animated slider edits the base value", () => {
+  // The Deck preview ignores curves, so a slider there must not write keys.
+  const app = studio(),
+    show = app.doc.play.show,
+    c = clip(show.activeSceneID, 1800);
+  show.clips.push(c);
+  app.slot.opacity = 0.5;
+  const l = laneFor(app.slot, "opacity");
+  c.apexParamLanes.push(l);
+  app.playheadTicks = 600;
+  app.isTimelinePreviewActive = false;
+  setAnimated(app, app.slot, opacity(app), 0.9, "Opacity");
+  assert.equal(l.keyframes.length, 2);
+  assert.equal(app.slot.opacity, 0.9);
+});
+
+test("toggleKey over the scene's clip turns the desktop timeline preview on", () => {
+  const app = studio();
+  Object.defineProperty(app, "desktop", { value: true });
+  const show = app.doc.play.show,
+    c = clip(show.activeSceneID, 1800);
+  show.clips.push(c);
+  app.mode = "Deck";
+  app.playheadTicks = 600;
+  app.isTimelinePreviewActive = false;
+  toggleKey(app, app.slot, opacity(app), "Opacity");
+  assert.equal(app.isTimelinePreviewActive, true);
+  assert.ok(animated(app, opacity(app)));
+});
+
+test("toggleKey leaves a scene recalled away from the playhead on screen", () => {
+  const app = studio();
+  Object.defineProperty(app, "desktop", { value: true });
+  const show = app.doc.play.show;
+  show.clips.push(clip("another-scene", 1800), clip(show.activeSceneID, 1800));
+  app.mode = "Deck";
+  app.playheadTicks = 600;
+  app.isTimelinePreviewActive = false;
+  toggleKey(app, app.slot, opacity(app), "Opacity");
+  assert.equal(app.isTimelinePreviewActive, false);
 });

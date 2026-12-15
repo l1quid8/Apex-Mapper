@@ -100,12 +100,10 @@ async function openTuneMixer(page: Page) {
 const tuneSlider = (page: Page, k: string) =>
   page.locator(".tuner .mixer").getByLabel(k, { exact: true });
 const tuneDiamond = (page: Page, k: string) =>
-  page
-    .locator(".tuner .mixer")
-    .getByRole("button", {
-      name: "Animate " + k[0].toUpperCase() + k.slice(1),
-      exact: true,
-    });
+  page.locator(".tuner .mixer").getByRole("button", {
+    name: "Animate " + k[0].toUpperCase() + k.slice(1),
+    exact: true,
+  });
 
 test("the diamond adds and removes a keyframe at the playhead without changing workspace or timeline", async ({
   page,
@@ -232,12 +230,14 @@ test("a slider moved while the playhead is outside any clip of the scene changes
   });
   await inspector(page).getByRole("tab", { name: "Mixer" }).click();
   const slider = inspector(page).locator(".dtMixerParam input[type=range]");
+  // Seeking recalls the scene under the playhead, so the edit lands there.
   await seek(page, 0.75);
   await slider.fill("0.3");
   await expect
     .poll(async () => (await saved(page))?.play.slots[0].opacity)
     .toBe(0.3);
   const doc = (await saved(page))!;
+  expect(doc.play.show.activeSceneID).toBe("other-scene");
   const lane = doc.play.show.clips[0].apexParamLanes[0];
   expect(lane.keyframes.map((k) => [k.time, k.value])).toEqual([
     [0, 1],
@@ -260,7 +260,13 @@ test("a slider moved while the playhead is outside any clip of the scene changes
           .length,
     )
     .toBe(3);
-  expect((await saved(page))!.play.slots[0].opacity).toBe(0.3);
+  // Keying leaves both scenes' base values alone.
+  const after = (await saved(page))!;
+  expect(after.play.slots[0].opacity).toBe(1);
+  expect(
+    after.play.show.scenes.find((s) => s.id === "other-scene")!.slots[0]
+      .opacity,
+  ).toBe(0.3);
 });
 
 test("an FX dial keys its effect lane and shows the curve in its own units", async ({

@@ -221,6 +221,7 @@ function Transport({ app }: { app: Studio }) {
         onClick={() => {
           app.isTimelinePreviewActive = true;
           app.playheadTicks = 0;
+          app.follow();
           app.refresh();
         }}
       >
@@ -233,6 +234,7 @@ function Transport({ app }: { app: Studio }) {
         onClick={() => {
           app.isTimelinePreviewActive = true;
           app.isPlaying = !playing;
+          app.follow();
           app.refresh();
         }}
       >

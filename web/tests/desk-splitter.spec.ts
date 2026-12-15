@@ -28,6 +28,9 @@ test("each splitter is a labelled, focusable separator with its range", async ({
       name: `Resize ${dock} dock`,
     });
     await expect(s).toHaveAttribute("aria-orientation", orientation);
+    // [data-dock] is the dock root's contract (tab drag looks docks up by it).
+    await expect(s).toHaveAttribute("data-splitter", dock);
+    await expect(s).not.toHaveAttribute("data-dock");
     await expect(s).toHaveAttribute("tabindex", "0");
     await expect(s).toHaveAttribute(
       "aria-valuemin",

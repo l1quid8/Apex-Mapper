@@ -125,6 +125,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
   function seek(ticks: number) {
     app.isTimelinePreviewActive = true;
     app.playheadTicks = clamp(Math.round(ticks), 0, end);
+    app.follow();
     app.refresh();
   }
   const scrubbing = (e: PointerEvent<HTMLElement>) => {
@@ -457,6 +458,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                   if (t >= end) seek(0);
                   app.isPlaying = !app.isPlaying;
                   app.isTimelinePreviewActive = true;
+                  app.follow();
                   app.refresh();
                 }}
               >

@@ -373,7 +373,7 @@ function MoveMenu({
   return (
     <div
       ref={ref}
-      className="dkMenu"
+      className="dkMoveMenu"
       role="menu"
       aria-label={`Move ${name}`}
       style={pos}

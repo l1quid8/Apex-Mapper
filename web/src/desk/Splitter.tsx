@@ -114,7 +114,7 @@ export function Splitter({
   return (
     <div
       className="dkSplitter"
-      data-dock={dock}
+      data-splitter={dock}
       data-dragging={dragging ? "true" : undefined}
       role="separator"
       aria-orientation={vertical ? "vertical" : "horizontal"}

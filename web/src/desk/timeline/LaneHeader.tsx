@@ -68,7 +68,7 @@ export function LaneHeader({
       </button>
       <button
         type="button"
-        className="dkLaneBtn dkLaneKey"
+        className="dkLaneBtn dkLaneKeyToggle"
         aria-label={label + " keyframe at playhead"}
         aria-pressed={keyed}
         title={keyed ? "Remove keyframe" : "Add keyframe"}

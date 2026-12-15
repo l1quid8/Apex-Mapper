@@ -17,6 +17,7 @@ export function playFrom(app: Studio) {
   if (app.playheadTicks >= end) app.playheadTicks = 0;
   app.isTimelinePreviewActive = true;
   app.isPlaying = true;
+  app.follow();
   app.refresh();
 }
 
@@ -34,6 +35,7 @@ export function Transport({ app }: TransportProps) {
         onClick={() => {
           app.isTimelinePreviewActive = true;
           app.playheadTicks = 0;
+          app.follow();
           app.refresh();
         }}
       >

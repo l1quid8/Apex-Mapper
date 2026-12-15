@@ -196,3 +196,35 @@ test("a track saved without its file offers Reimport", async ({ page }) => {
     page.getByRole("button", { name: "Reimport audio" }),
   ).toHaveCount(0);
 });
+
+test("changing the volume keeps the show playing", async ({ page }) => {
+  await choose(page, "Add audio", {
+    name: "silence.wav",
+    mimeType: "audio/wav",
+    buffer: silentWav(1),
+  });
+  type Playing = {
+    labApp: {
+      isPlaying: boolean;
+      isLooping: boolean;
+      togglePlay(): void;
+      doc: { play: { show: { clips: unknown[] } } };
+    };
+  };
+  // The import itself pauses; start playback once it has landed.
+  await expect.poll(() => track(page)).toBeTruthy();
+  const clips = await page.evaluate(() => {
+    const app = (window as unknown as Playing).labApp;
+    app.isLooping = true;
+    app.togglePlay();
+    return app.doc.play.show.clips.length;
+  });
+  expect(clips).toBeGreaterThan(0);
+  const volume = page.getByRole("slider", { name: "Audio volume" });
+  await volume.focus();
+  await page.keyboard.press("ArrowLeft");
+  expect((await track(page))!.volume).toBeCloseTo(0.99, 5);
+  expect(
+    await page.evaluate(() => (window as unknown as Playing).labApp.isPlaying),
+  ).toBe(true);
+});

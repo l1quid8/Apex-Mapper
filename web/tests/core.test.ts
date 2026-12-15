@@ -154,6 +154,7 @@ test("3/2/3 show is half open, splits at 2.4s, preserves automation and forks sl
     isLooping: false,
     playheadTicks: 900,
     refresh: () => {},
+    follow: () => false,
   } as Studio;
   near(presentation(app).play.slots[0].opacity, 0.5);
   near(slot.opacity, 0.27);
@@ -325,7 +326,11 @@ test("effect curves drive intensity and dials, survive split and load, and skip 
   assert.equal(presentation(app).play.slots[0].fxStack.length, 0);
   clip.apexFXLanes = [up, dial];
   slot.fxStack = [
-    { kind: "fx_kaleido", isEnabled: true, params: { intensity: 1, slices: 6 } },
+    {
+      kind: "fx_kaleido",
+      isEnabled: true,
+      params: { intensity: 1, slices: 6 },
+    },
   ];
 
   const right = split(clip, 1200)!;

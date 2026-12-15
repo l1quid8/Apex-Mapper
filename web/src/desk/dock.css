@@ -168,7 +168,7 @@
 }
 
 /* ── move menu ───────────────────────────────────────────────────────── */
-.dkMenu {
+.dkMoveMenu {
   position: fixed;
   z-index: 60;
   display: flex;
@@ -181,14 +181,14 @@
   border: 1px solid var(--line);
   box-shadow: 0 24px 60px #000a;
 }
-.dkMenu button {
+.dkMoveMenu button {
   justify-content: flex-start;
   width: 100%;
   min-height: 30px;
   border-radius: 8px;
   font-size: 12.5px;
 }
-.dkMenu button:hover,
-.dkMenu button:focus-visible {
+.dkMoveMenu button:hover,
+.dkMoveMenu button:focus-visible {
   background: #ffffff12;
 }

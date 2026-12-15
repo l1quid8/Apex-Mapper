@@ -124,6 +124,9 @@ export function animated(
   app: Studio,
   t: LaneTarget,
 ): { lane: AnyLane; clip: Clip; time: number; value: number } | undefined {
+  // Curves only reach the picture while the timeline preview is live; outside
+  // it the slider shows and edits the base value, like the preview does.
+  if (!app.isTimelinePreviewActive) return;
   const at = clipAt(app);
   const lane = at && findLane(at.clip, t);
   if (!at || !lane || !lane.keyframes.length) return;
@@ -179,6 +182,11 @@ export function toggleKey(
   };
   const lane = findLane(clip, t);
   const at = clipAt(app);
+  // Keying over this scene's clip turns the timeline preview on, so the curve
+  // being written is the one on screen. A scene recalled away from the
+  // playhead stays on screen instead.
+  if (at && app.desktop && app.mode !== "Stage")
+    app.isTimelinePreviewActive = true;
   const here = at?.clip === clip ? at.time : undefined;
   if (!lane) {
     const created = newLane(slot, t);

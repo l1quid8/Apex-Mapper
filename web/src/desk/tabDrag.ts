@@ -100,7 +100,9 @@ type Found = DropDock & { el: HTMLElement | null };
 /** Reads the docks from the page; docks with no visible element become bands. */
 function findDocks(): Found[] {
   const found: Found[] = [];
-  for (const el of document.querySelectorAll<HTMLElement>("[data-dock]")) {
+  for (const el of document.querySelectorAll<HTMLElement>(
+    '[data-dock]:not([role="separator"])',
+  )) {
     const dock = el.getAttribute("data-dock");
     if (!isDock(dock) || found.some((f) => f.dock === dock)) continue;
     const rect = el.getBoundingClientRect();

@@ -77,7 +77,8 @@ export function importAudio(app: Studio, file: File): Promise<void> {
 
 export function setVolume(app: Studio, volume: number) {
   const track = app.doc.play.show.apexAudioTrack;
-  if (track) timelineEdit(app, "Volume", () => (track.volume = volume));
+  // Not `timelineEdit`: that pauses, and the level is set by ear while playing.
+  if (track) app.edit("Volume", () => (track.volume = volume), true);
 }
 
 export function removeAudio(app: Studio) {

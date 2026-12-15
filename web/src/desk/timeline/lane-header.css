@@ -58,10 +58,10 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.dkLaneHeader .dkLaneKey[aria-pressed="true"] {
+.dkLaneHeader .dkLaneKeyToggle[aria-pressed="true"] {
   color: var(--volt);
 }
-.dkLaneHeader .dkLaneKey[aria-pressed="true"] svg {
+.dkLaneHeader .dkLaneKeyToggle[aria-pressed="true"] svg {
   fill: currentColor;
 }
 .dkLaneHeader .dkLaneRemove:hover {

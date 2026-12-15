@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { preset, type Clip, type Scene } from "../src/document";
-import { fork, laneFor, presentation, setValue } from "../src/timeline";
+import { fork, laneFor, presentation, setValue, tick } from "../src/timeline";
 import { Studio } from "../src/store";
 
 const clip = (sceneID: string): Clip => ({
@@ -187,7 +187,51 @@ test("an edit that lands before the bank follows a clip boundary keeps the previ
   assert.equal(app.isTimelinePreviewActive, true);
   assert.equal(a().slots[0].apexAdjust.brightness, 0.65);
   assert.equal(b().slots[0].apexAdjust.brightness, 0.5);
+  // The next frame's tick recalls the scene now under the playhead.
+  assert.equal(app.follow(), true);
   assert.equal(app.slot.slotID, b().slots[0].slotID);
+});
+
+test("reading app.slot never changes the document", () => {
+  const { app, a } = studio();
+  app.seek(300);
+  app.playheadTicks = 2700;
+  const before = JSON.stringify(app.doc);
+  void app.slot;
+  assert.equal(JSON.stringify(app.doc), before);
+  assert.equal(app.doc.play.show.activeSceneID, a().id);
+});
+
+test("seek, play and the frame tick recall the scene under the playhead", () => {
+  const { app, a, b } = studio();
+  app.seek(2700);
+  assert.equal(app.doc.play.show.activeSceneID, b().id);
+  app.seek(300);
+  assert.equal(app.doc.play.show.activeSceneID, a().id);
+  app.playheadTicks = 2700;
+  tick(app, 0);
+  assert.equal(app.doc.play.show.activeSceneID, b().id);
+  assert.equal(app.undoStack.length, 0);
+});
+
+test("scrubbing in desktop Deck follows the playhead and keeps the preview on an edit", () => {
+  const { app, b } = studio();
+  app.switchMode("Deck");
+  app.seek(2700);
+  assert.equal(app.editsShow, true);
+  assert.equal(app.slot.slotID, b().slots[0].slotID);
+  app.edit("brightness", () => setValue(app.slot, "brightness", 0.7));
+  assert.equal(app.isTimelinePreviewActive, true);
+  assert.equal(b().slots[0].apexAdjust.brightness, 0.7);
+});
+
+test("a mapping edit in Stage still leaves the timeline preview", () => {
+  const { app } = studio();
+  app.switchMode("Stage");
+  app.seek(2700);
+  assert.equal(app.editsShow, false);
+  app.edit("nudge", () => (app.doc.play.slots[0].opacity = 0.3));
+  assert.equal(app.isTimelinePreviewActive, false);
 });
 
 test("the phone keeps editing the active scene and stops the Show preview", () => {

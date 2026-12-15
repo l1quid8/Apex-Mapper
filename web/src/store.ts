@@ -330,7 +330,6 @@ export class Studio {
     return this.warps.find((w) => w.isSelected) ?? this.warps[0];
   }
   get slot() {
-    this.follow();
     return this.doc.play.slots[this.doc.play.activeSlotIndex];
   }
   get missing() {
@@ -383,6 +382,7 @@ export class Studio {
       this.zoom = 1;
     }
     this.mode = mode;
+    this.follow();
     this.monitor = "Projector";
     this.doc.lastMode = mode === "Stage" ? "mapping" : "play";
     this.layout();
@@ -635,7 +635,7 @@ export class Studio {
     if (!timeline) syncBank(this.doc);
     // Recalling a scene other than the one under the playhead leaves the
     // preview. An edit to a bank the playhead has just moved past still lands
-    // in that scene and the show keeps running; the next read follows.
+    // in that scene and the show keeps running; the next tick follows.
     if (
       live &&
       this.doc.play.show.activeSceneID !== recalled &&
@@ -775,9 +775,12 @@ export class Studio {
    * edits through `app.slot`) follows the clip under the playhead, so an
    * ordinary `edit` lands in that scene via `syncBank` and `presentation`
    * shows it with curves applied. The phone keeps today's behaviour. */
-  /** Desktop Show with the timeline preview live. */
+  /** Desktop with the timeline preview live. Stage is left out: there the
+   * preview hides the mapping handles and a mapping edit must leave it. */
   get editsShow() {
-    return this.desktop && this.mode === "Show" && this.isTimelinePreviewActive;
+    return (
+      this.desktop && this.mode !== "Stage" && this.isTimelinePreviewActive
+    );
   }
   /** The active scene is the one under the playhead, or there is no clip. */
   get followsPlayhead() {
@@ -786,16 +789,20 @@ export class Studio {
     return !hit || hit.clip.sceneID === show.activeSceneID;
   }
   /** Recalls the scene under the playhead into the live bank. Outside undo:
-   * the bank only mirrors a scene, and every edit already synced it back. */
+   * the bank only mirrors a scene, and every edit already synced it back.
+   * Called wherever the playhead or the preview changes (seek, play, mode,
+   * panel, edit) and once a frame by `tick`; never from a getter. Returns
+   * whether the bank changed. */
   follow() {
-    if (!this.editsShow || this.followsPlayhead) return;
+    if (!this.editsShow || this.followsPlayhead) return false;
     const p = this.doc.play,
       id = resolve(p.show.clips, this.playheadTicks)!.clip.sceneID,
       scene = p.show.scenes.find((s) => s.id === id);
-    if (!scene) return;
+    if (!scene) return false;
     p.slots = structuredClone(scene.slots);
     p.activeSlotIndex = scene.activeSlotIndex;
     p.show.activeSceneID = scene.id;
+    return true;
   }
   togglePlay = () => {
     const end = total(this.doc.play.show.clips);
@@ -805,6 +812,7 @@ export class Studio {
       if (this.playheadTicks >= end) this.playheadTicks = 0;
       this.isTimelinePreviewActive = true;
       this.isPlaying = true;
+      this.follow();
     }
     this.refresh();
   };
@@ -815,6 +823,7 @@ export class Studio {
       0,
       total(this.doc.play.show.clips),
     );
+    this.follow();
     this.refresh();
   };
   current() {
