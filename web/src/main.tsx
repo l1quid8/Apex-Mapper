@@ -30,18 +30,28 @@ import { Stage } from "./Stage";
 import { Deck } from "./Deck";
 import { Show } from "./Show";
 import { Renderer } from "./render";
-import { sourceTime, tick } from "./timeline";
 import { Workbench, bindings } from "./Workbench";
 import { Settings, rename } from "./Settings";
 import { position, type Props } from "./controls";
 import { fitted, dist, pt, sub, type Point } from "./geometry";
 import { FocusUI } from "./Focus";
 import { focusView } from "./focusView";
-import { Projector } from "./Projector";
+import { Desktop } from "./Desktop";
+import { useStudioLoop } from "./loop";
+const desktopParam =
+  typeof location !== "undefined" &&
+  new URLSearchParams(location.search).has("desktop");
 const app = new Studio();
 if (app.mapPad) document.title = "Map Pad · Apex Mapper";
 else if (app.focus) document.title = "Focus · Apex Mapper";
+else if (desktopParam) document.title = "Apex Mapper Desktop";
 const renderer = new Renderer();
+function showFps(fps: number) {
+  for (const id of ["fps", "dt-fps"]) {
+    const node = document.getElementById(id);
+    if (node) node.textContent = fps + " FPS";
+  }
+}
 const devices = [
   ["Phone", 393, 852, Smartphone],
   ["Landscape", 852, 393, Smartphone],
@@ -189,13 +199,11 @@ function Frame() {
     [failure, fail] = useState("");
   const [, refresh] = useReducer((n: number) => n + 1, 0);
   app.refresh = refresh;
-  const activeDevice = window.mapperDisplays
-      ? 3
-      : controls
-        ? device
-        : size[0] <= 850 || size[1] <= 650 || isCoarsePointer()
-          ? 3
-          : 0,
+  const activeDevice = controls
+      ? device
+      : size[0] <= 850 || size[1] <= 650 || isCoarsePointer()
+        ? 3
+        : 0,
     [, width, height] = devices[activeDevice],
     factor = width
       ? Math.min(1, (size[0] - 20) / width, (size[1] - 20) / height)
@@ -379,89 +387,24 @@ function Frame() {
     )
       refresh();
   });
+  useStudioLoop(app, renderer, stage, screen, showFps, fail);
   useEffect(() => {
-    let raf = 0,
-      then = performance.now(),
-      elapsed = 0,
-      frames = 0,
-      start = then;
-    const loop = (now: number) => {
-      const dt = now - then;
-      if (dt >= 1000 / app.preferences.targetFPS - 1) {
-        then = now;
-        if (!document.hidden) {
-          elapsed += dt / 1000;
-          tick(app, dt / 1000);
-          const doc = app.current(),
-            time = sourceTime(app, elapsed);
-          for (const [name, v] of app.media) {
-            if (!(v instanceof HTMLVideoElement)) continue;
-            const active = doc.play.slots.find(
-              (s) => s.input.name === name && s.isVisible,
-            );
-            const playing =
-              !app.interrupted &&
-              !!active &&
-              (app.mode !== "Stage" || app.mapPad) &&
-              (!app.isTimelinePreviewActive || app.isPlaying);
-            if (document.hidden || !playing || active?.apexAdjust.speed === 0) {
-              if (!v.paused) v.pause();
-            } else if (active) {
-              const speed = active.apexAdjust.speed * 2;
-              if (speed > 0) {
-                v.playbackRate = Math.max(0.0625, speed);
-                if (v.paused && v.readyState >= 2 && !v.dataset.blocked)
-                  v.play().catch(() => {
-                    v.dataset.blocked = "true";
-                    app.toast("Tap the stage to resume video");
-                  });
-              } else if (v.duration && Number.isFinite(v.duration)) {
-                v.pause();
-                const next = app.isTimelinePreviewActive
-                  ? time * speed
-                  : v.currentTime + (speed * dt) / 1000;
-                if (!v.seeking)
-                  v.currentTime =
-                    ((next % v.duration) + v.duration) % v.duration;
-              }
-            }
-
-            v.muted = app.preferences.muteImportedVideos;
-            if (
-              active &&
-              app.isTimelinePreviewActive &&
-              v.duration &&
-              !v.seeking
-            ) {
-              const target =
-                (((time * active.apexAdjust.speed * 2) % v.duration) +
-                  v.duration) %
-                v.duration;
-              if (Math.abs(v.currentTime - target) > 0.15)
-                v.currentTime = target;
-            }
-          }
-          try {
-            renderer.paint(app, doc, time, stage.current!, screen.current);
-          } catch (e) {
-            console.error(e);
-            fail(String(e));
-            return;
-          }
-          frames++;
-          if (now - start > 1000) {
-            const fps = document.getElementById("fps");
-            if (fps)
-              fps.textContent =
-                Math.round((frames * 1000) / (now - start)) + " FPS";
-            frames = 0;
-            start = now;
-          }
-        }
-      }
-      raf = requestAnimationFrame(loop);
+    const end = (event: globalThis.PointerEvent) => {
+        // A control may disappear before its touch ends outside the frame.
+        if (contacts.current.delete(event.pointerId)) two.current = false;
+        if (!contacts.current.size) app.end();
+      },
+      space = () => app.frame.classList.remove("space");
+    window.addEventListener("keyup", space);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+    return () => {
+      window.removeEventListener("keyup", space);
+      window.removeEventListener("pointerup", end);
+      window.removeEventListener("pointercancel", end);
     };
-    raf = requestAnimationFrame(loop);
+  }, []);
+  useEffect(() => {
     function key(e: KeyboardEvent) {
       if (
         e.target instanceof HTMLElement &&
@@ -481,7 +424,6 @@ function Frame() {
         app.refresh();
       }
       if (
-        !window.mapperDisplays &&
         e.key === "M" &&
         e.shiftKey &&
         !e.metaKey &&
@@ -498,38 +440,8 @@ function Frame() {
         e.preventDefault();
       }
     }
-    function visible() {
-      if (document.hidden) {
-        app.interrupt();
-        for (const v of app.media.values())
-          if (v instanceof HTMLVideoElement) v.pause();
-      }
-      then = performance.now();
-    }
-    const save = () => {
-        if (!app.recoveryCleared) app.flush();
-      },
-      end = (event: globalThis.PointerEvent) => {
-        // A control may disappear before its touch ends outside the frame.
-        if (contacts.current.delete(event.pointerId)) two.current = false;
-        if (!contacts.current.size) app.end();
-      },
-      space = () => app.frame.classList.remove("space");
     window.addEventListener("keydown", key);
-    window.addEventListener("keyup", space);
-    window.addEventListener("pointerup", end);
-    window.addEventListener("pointercancel", end);
-    window.addEventListener("pagehide", save);
-    document.addEventListener("visibilitychange", visible);
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("keydown", key);
-      window.removeEventListener("keyup", space);
-      window.removeEventListener("pointerup", end);
-      window.removeEventListener("pointercancel", end);
-      window.removeEventListener("pagehide", save);
-      document.removeEventListener("visibilitychange", visible);
-    };
+    return () => window.removeEventListener("keydown", key);
   }, []);
   const missing = app.missingTest
     ? "tour-loop.mov"
@@ -547,43 +459,6 @@ function Frame() {
       }
     >
       <div className="workspace">
-        {window.mapperDisplays && (
-          <nav className="desktopBar" aria-label="Desktop workspace">
-            <strong>
-              <Prism />
-              Apex Mapper
-            </strong>
-            <div className="row">
-              {modes.map((mode) => (
-                <button
-                  key={mode}
-                  aria-pressed={app.mode === mode}
-                  className={app.mode === mode ? "on" : ""}
-                  onClick={() => app.switchMode(mode)}
-                >
-                  {mode}
-                </button>
-              ))}
-              <button
-                aria-label="Undo"
-                disabled={!app.canUndo}
-                onClick={app.undo}
-              >
-                <Undo2 />
-              </button>
-              <button
-                aria-label="Redo"
-                disabled={!app.canRedo}
-                onClick={app.redo}
-              >
-                <Redo2 />
-              </button>
-            </div>
-            <div id="desktop-output" className="row">
-              <Projector app={app} screen={screen} />
-            </div>
-          </nav>
-        )}
         {controls && (
           <nav>
             <strong>
@@ -704,9 +579,7 @@ function Frame() {
                           className="topRight glass"
                           title={
                             app.connected
-                              ? window.mapperDisplays
-                                ? "Output active"
-                                : "Edits live on simulated projector"
+                              ? "Edits live on simulated projector"
                               : "Output offline"
                           }
                         >
@@ -845,4 +718,27 @@ function Frame() {
     </main>
   );
 }
-createRoot(document.getElementById("root")!).render(<Frame />);
+function DesktopRoot() {
+  const stage = useRef<HTMLCanvasElement>(null),
+    screen = useRef<HTMLCanvasElement>(null),
+    [failure, fail] = useState("");
+  useStudioLoop(app, renderer, stage, screen, showFps, fail);
+  return (
+    <>
+      <Desktop
+        app={app}
+        stage={stage}
+        screen={screen}
+        onTiles={() => renderer.refreshTiles(app.frame)}
+      />
+      {failure && (
+        <pre className="dtFailure" role="alert">
+          {failure}
+        </pre>
+      )}
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(
+  desktopParam ? <DesktopRoot /> : <Frame />,
+);

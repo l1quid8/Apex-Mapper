@@ -20,16 +20,19 @@ async function smoke() {
     host
       .context()
       .on("weberror", (event) => errors.push(String(event.error())));
-    await page.getByLabel("Editor stage").waitFor();
-    const bar = page.getByRole("navigation", { name: "Desktop workspace" });
-    await bar.getByRole("button", { name: "Stage", exact: true }).click();
-    await bar.getByRole("button", { name: "Show", exact: true }).click();
-    await bar.getByRole("button", { name: "Deck", exact: true }).click();
-    assert.ok(
-      await page
-        .getByLabel("Editor stage")
-        .evaluate((c) => c.clientWidth > 850),
-    );
+    await page.locator("canvas.dtStage").waitFor();
+    for (const name of ["Stage", "Show", "Deck"])
+      await page.getByRole("tab", { name, exact: true }).click();
+    for (const selector of [
+      ".dtLeft",
+      ".dtInspector",
+      ".dtStage",
+      "#desktop-output",
+    ])
+      assert.ok(await page.locator(selector).isVisible(), selector);
+    assert.equal(await page.locator(".dtClean").count(), 0);
+    if (process.env.MAPPER_SCREENSHOT)
+      await page.screenshot({ path: process.env.MAPPER_SCREENSHOT });
     const displays = await page.evaluate(() => window.mapperDisplays.list());
     console.log("Displays:", displays.length);
     assert.ok(displays.length);
@@ -66,14 +69,12 @@ async function smoke() {
       return source.toDataURL().split(",")[1];
     });
     await page
-      .locator(".deckTools")
-      .getByRole("button", { name: "Vault" })
-      .click();
-    await page.locator(".vault input[type=file]").setInputFiles({
-      name: "smoke-wall.png",
-      mimeType: "image/png",
-      buffer: Buffer.from(png, "base64"),
-    });
+      .locator(".dtImport input[type=file][accept*='video']")
+      .setInputFiles({
+        name: "smoke-wall.png",
+        mimeType: "image/png",
+        buffer: Buffer.from(png, "base64"),
+      });
     const hasPhoto = () => {
       const canvas = document.querySelector("canvas");
       if (!canvas) return false;
@@ -90,14 +91,12 @@ async function smoke() {
       .click();
     await closed;
     await start.waitFor();
-    await page
-      .getByRole("button", { name: "Project vault", exact: true })
-      .click();
-    await page.getByTitle("Rename project").click();
+    await page.locator(".dtProject").click();
+    await page.getByRole("menuitem", { name: "Rename project" }).click();
     const name = page.getByRole("textbox", { name: "Project name" });
     await name.fill("Smoke project");
     await name.press("Enter");
-    await page.getByText("Smoke project ↗").waitFor();
+    await page.locator(".dtProject").getByText("Smoke project").waitFor();
     await page.keyboard.press("Escape");
     const reopened = host.waitForEvent("window", { timeout: 20000 });
     await start.click();
