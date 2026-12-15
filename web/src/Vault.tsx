@@ -17,12 +17,10 @@ export function Vault({ app }: Props) {
     },
     [],
   );
-  const p = app.doc.play;
-  function make(name: string, input: Slot["input"]) {
-    const slot =
-      app.panel === "Add slot"
-        ? createSlot(name, input.name)
-        : structuredClone(app.slot);
+  // Read before any await: the vault can close while a large file is saving.
+  const adding = () => app.panel === "Add slot";
+  function make(name: string, input: Slot["input"], add = adding()) {
+    const slot = add ? createSlot(name, input.name) : structuredClone(app.slot);
     slot.name = name;
     slot.input = { ...slot.input, ...input };
     if (!["video", "image"].includes(input.kind)) delete slot.input.ext;
@@ -31,13 +29,13 @@ export function Vault({ app }: Props) {
     else delete slot.apexAdjust.solidColorHex;
     return slot;
   }
-  function apply(slot: Slot) {
-    const add = app.panel === "Add slot";
+  function apply(slot: Slot, add = adding()) {
     app.edit((add ? "Add " : "Replace · ") + slot.name, () => {
+      const play = app.doc.play;
       if (add) {
-        p.slots.push(slot);
-        p.activeSlotIndex = p.slots.length - 1;
-      } else p.slots[p.activeSlotIndex] = slot;
+        play.slots.push(slot);
+        play.activeSlotIndex = play.slots.length - 1;
+      } else play.slots[play.activeSlotIndex] = slot;
     });
     app.missingTest = false;
     app.open("");
@@ -48,23 +46,26 @@ export function Vault({ app }: Props) {
     const image =
       file.type.startsWith("image/") ||
       (!file.type && /^(png|jpe?g|gif|webp|avif|heic|bmp)$/i.test(ext ?? ""));
+    const add = adding();
     // Desktop keeps the file on disk first, so a reopened project still finds it.
+    // It also owns decoding and error messages, so a failed save stops here
+    // instead of quietly falling into the unmanaged browser path below.
     if (app.hasVault) {
-      const saved = await app.remember(
-        file.name,
-        file,
-        image ? "image" : "video",
-      );
-      if (saved) {
+      const kind = image ? "image" : "video";
+      if (await app.remember(file.name, file, kind))
         apply(
-          make(file.name, {
-            kind: image ? "image" : "video",
-            name: file.name,
-            ext,
-          }),
+          make(
+            file.name,
+            {
+              kind,
+              name: file.name,
+              ext,
+            },
+            add,
+          ),
+          add,
         );
-        return;
-      }
+      return;
     }
     if (image) {
       const img = new Image(),
@@ -135,9 +136,15 @@ export function Vault({ app }: Props) {
         .filter((s) => ["video", "image"].includes(s.input.kind))
         .map((s) => s.input.name)
     : [];
+  // Failed imports stay listed so their message has somewhere to appear.
   const names = [
     "apex-demo-pulse.mp4",
-    ...new Set([...app.media.keys(), ...app.mediaEntries.keys(), ...wanted]),
+    ...new Set([
+      ...app.media.keys(),
+      ...app.mediaEntries.keys(),
+      ...app.mediaErrors.keys(),
+      ...wanted,
+    ]),
   ];
   const kind = (name: string) =>
     app.media.get(name) instanceof HTMLImageElement ||
@@ -173,7 +180,7 @@ export function Vault({ app }: Props) {
               ? undefined
               : app.mediaRestoring
                 ? "Reading from disk…"
-                : "File not on this Mac"))
+                : "File not on this device"))
           : undefined;
         return (
           <div
@@ -219,7 +226,7 @@ export function Vault({ app }: Props) {
               <button
                 className="forget"
                 onClick={() => void app.forget(name)}
-                aria-label={"Remove " + name + " from this Mac"}
+                aria-label={"Remove " + name + " from this device"}
               >
                 <X />
               </button>
@@ -360,7 +367,7 @@ export function Vault({ app }: Props) {
       </div>
       <p>
         Hold to audition on both screens. Release to restore, tap to keep.
-        {app.mediaBusy && <span role="status"> Saving to this Mac…</span>}
+        {app.mediaBusy && <span role="status"> Saving to this device…</span>}
       </p>
       {grid ? (
         <div className="tileGrid">

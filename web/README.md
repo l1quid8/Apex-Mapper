@@ -12,7 +12,7 @@ Run `npm run build` for a self-contained `dist/index.html` with embedded fonts, 
 
 Open the page with `?desktop` (what the desktop shell does) and imported videos and photos are also written to an IndexedDB library, so a project reopened after a restart still finds its files. Without the flag nothing changes: a plain browser tab keeps media in memory for the session only.
 
-The library lives in `src/media.ts` and is reached through `Studio`: `remember` saves and loads a file, `restoreMedia` rebuilds every element at startup, `relink` repoints a missing name at a file you pick, and `forget` / `forgetAll` delete saved files. **Project vault** lists the saved files with their sizes and a Clear button. A slot whose file is gone shows `File not on this Mac` with a Relink control in the vault instead of silently rendering black. Files above 2 GB, quota errors and blocked storage are reported next to the tile rather than thrown.
+The library lives in `src/media.ts` and is reached through `Studio`: `remember` saves and loads a file, `restoreMedia` rebuilds every element at startup, `relink` repoints a missing name at a file you pick, and `forget` / `forgetAll` delete saved files. **Project vault** lists the saved files with their sizes and a Clear button. A slot whose file is gone shows `File not on this device` with a Relink control in the vault instead of silently rendering black. Files above 2 GB, quota errors and blocked storage are reported next to the tile rather than thrown. A file is decoded before it is written, so an unreadable one is reported once and never comes back after a restart, and restored videos start playing by themselves.
 
 ## Focus phone study
 
