@@ -8,13 +8,23 @@ import ApexCore
 final class KeychainMeterPersistenceTests: XCTestCase {
     private var persistence: KeychainMeterPersistence!
 
-    override func setUp() {
-        super.setUp()
+    override func setUpWithError() throws {
+        try super.setUpWithError()
         persistence = KeychainMeterPersistence(account: "test-\(UUID())")
+        // An unsigned build (CI uses CODE_SIGNING_ALLOWED=NO) has no Keychain on the simulator. Signed builds,
+        // including every shipped one, do. Run the tests signed to cover this file.
+        let probe: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: persistence.service,
+            kSecAttrAccount as String: "probe",
+        ]
+        if SecItemCopyMatching(probe as CFDictionary, nil) == errSecMissingEntitlement {
+            throw XCTSkip("Keychain needs a signed build (errSecMissingEntitlement).")
+        }
     }
 
     override func tearDown() {
-        persistence.remove()
+        persistence?.remove()
         persistence = nil
         super.tearDown()
     }

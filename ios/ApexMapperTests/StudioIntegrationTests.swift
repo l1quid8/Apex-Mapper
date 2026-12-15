@@ -12,8 +12,11 @@ final class StudioIntegrationTests: XCTestCase {
     private func freshStore() -> ProjectStore {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         addTeardownBlock { try? FileManager.default.removeItem(at: root) }
-        return ProjectStore(mediaStore: MediaAssetStore(mediaDirectory: root.appendingPathComponent("Media")),
-                            recoveryStore: ProjectRecoveryStore(directoryURL: root))
+        let store = ProjectStore(mediaStore: MediaAssetStore(mediaDirectory: root.appendingPathComponent("Media")),
+                                 recoveryStore: ProjectRecoveryStore(directoryURL: root))
+        // These tests cover Studio features, not the free tier (PaywallGateTests does), so run unlocked.
+        store.entitlement = .unlocked
+        return store
     }
 
     func testProjectedTemplatesAndShapeGlyphs() async throws {
