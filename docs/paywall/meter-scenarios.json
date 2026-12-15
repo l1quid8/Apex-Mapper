@@ -170,6 +170,29 @@
         { "op": "reboot", "bootID": "", "offFor": 60, "uptimeAfterBoot": 30 },
         { "op": "expect", "status": "locked", "remaining": 82710 }
       ]
+    },
+    {
+      "name": "a clock wound back when the lock starts doesn't count as time served after a reboot",
+      "steps": [
+        { "op": "setWall", "delta": -86400 },
+        { "op": "charge", "seconds": 600 },
+        { "op": "setWall", "delta": 86400 },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 86310, "tamperEvents": 0 }
+      ]
+    },
+    {
+      "name": "putting the clock right after a wound-back restart doesn't end the lock",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "setWall", "delta": -172800 },
+        { "op": "reconcile" },
+        { "op": "setWall", "delta": 172800 },
+        { "op": "reboot", "bootID": "boot-c", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 86220, "tamperEvents": 1 }
+      ]
     }
   ]
 }

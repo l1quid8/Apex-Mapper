@@ -116,7 +116,7 @@ public enum OutputMeterPolicy {
                 }
             } else if woundBack {
                 next.tamperEvents += 1
-                next.lock = OutputMeterState.Lock(at: sample)
+                next.lock = startLock(next, at: sample)
             } else {
                 let elapsed = max(0, sample.wall.timeIntervalSince(lock.startedWall))
                 if elapsed >= FreeTier.lockDuration {
@@ -133,7 +133,7 @@ public enum OutputMeterPolicy {
             }
         } else if next.usedSeconds >= FreeTier.outputAllowance {
             // A pre-charged allowance from a session that was killed before it could start the lock.
-            next.lock = OutputMeterState.Lock(at: sample)
+            next.lock = startLock(next, at: sample)
         }
 
         if sample.wall > next.highWaterWall {
@@ -149,9 +149,19 @@ public enum OutputMeterPolicy {
         guard next.lock == nil, seconds.isFinite, seconds > 0 else { return next }
         next.usedSeconds = min(FreeTier.outputAllowance, next.usedSeconds + seconds)
         if next.usedSeconds >= FreeTier.outputAllowance {
-            next.lock = OutputMeterState.Lock(at: sample)
+            next.lock = startLock(next, at: sample)
         }
         return next
+    }
+
+    /// A new lock. Its wall time is never before the high-water mark, so a clock wound back when the lock
+    /// starts can't count as time served after the next reboot.
+    static func startLock(_ state: OutputMeterState, at sample: ClockSample) -> OutputMeterState.Lock {
+        OutputMeterState.Lock(
+            startedWall: max(sample.wall, state.highWaterWall),
+            startedUptime: sample.uptime,
+            bootID: sample.bootID
+        )
     }
 
     /// The status at `sample`, after reconciling.
