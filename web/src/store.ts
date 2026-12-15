@@ -648,13 +648,17 @@ export class Studio {
   get canUndo() {
     return (
       !!this.undoStack.length &&
-      (this.mode !== "Show" || this.undoStack.at(-1)!.isTimelineEdit)
+      (this.desktop ||
+        this.mode !== "Show" ||
+        this.undoStack.at(-1)!.isTimelineEdit)
     );
   }
   get canRedo() {
     return (
       !!this.redoStack.length &&
-      (this.mode !== "Show" || this.redoStack.at(-1)!.isTimelineEdit)
+      (this.desktop ||
+        this.mode !== "Show" ||
+        this.redoStack.at(-1)!.isTimelineEdit)
     );
   }
   private restore(back: boolean) {
