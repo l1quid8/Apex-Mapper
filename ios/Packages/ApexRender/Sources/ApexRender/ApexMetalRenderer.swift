@@ -38,6 +38,15 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     private let stencilKeepInsideState: MTLDepthStencilState
     private let stencilKeepOutsideState: MTLDepthStencilState
     private let markTexture: MTLTexture
+    private let cutoutPlanLock = NSLock()
+    private var cutoutPlans: [String: CachedCutoutPlan] = [:]
+
+    private struct CachedCutoutPlan {
+        let vertices: [WarpMeshVertex]
+        let renderSize: SIMD2<Float>
+        let sizeFraction: Float
+        let plan: CutoutWatermarkPlan?
+    }
 
     private var offscreenA: MTLTexture?
     private var offscreenB: MTLTexture?
@@ -561,13 +570,18 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
             enc.setFragmentTexture(markTexture, index: 1)
 
             for quad in batch.quads {
-                var mark = watermark.isEnabled
-                    ? watermark.uniforms(
-                        center: markCenter,
-                        shapePixelSize: Self.shapePixelSize(of: quad, renderSize: renderSize),
-                        markTexels: Float(markTexture.width)
-                    )
-                    : WatermarkUniforms.off
+                var mark = WatermarkUniforms.off
+                if watermark.isEnabled {
+                    if let plan = cutoutPlan(for: quad, renderSize: renderSize, sizeFraction: watermark.sizeFraction) {
+                        mark = watermark.uniforms(plan: plan, time: watermarkTime, markTexels: Float(markTexture.width))
+                    } else {
+                        mark = watermark.uniforms(
+                            center: markCenter,
+                            shapePixelSize: Self.shapePixelSize(of: quad, renderSize: renderSize),
+                            markTexels: Float(markTexture.width)
+                        )
+                    }
+                }
                 enc.setFragmentBytes(&mark, length: MemoryLayout<WatermarkUniforms>.stride, index: 1)
                 var uniforms = WarpUniforms(
                     homographyInverse: quad.homographyInverse,
@@ -705,6 +719,33 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         enc.setFragmentBytes(&uniforms, length: MemoryLayout<FXUniforms>.stride, index: 0)
         enc.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
         enc.endEncoding()
+    }
+
+    /// Watermark plan for a planar cutout shape, or `nil` for quads, circles and Coons meshes.
+    /// Cached per shape until its mesh or the target size changes.
+    private func cutoutPlan(
+        for quad: RenderQuadCommand,
+        renderSize: SIMD2<Float>,
+        sizeFraction: Float
+    ) -> CutoutWatermarkPlan? {
+        guard let first = quad.meshVertices.first, first.shape.y > 0.5 else { return nil }
+        cutoutPlanLock.lock()
+        defer { cutoutPlanLock.unlock() }
+        if let cached = cutoutPlans[quad.warpID],
+           cached.renderSize == renderSize,
+           cached.sizeFraction == sizeFraction,
+           cached.vertices == quad.meshVertices {
+            return cached.plan
+        }
+        let plan = CutoutWatermarkPlan(vertices: quad.meshVertices, renderSize: renderSize, sizeFraction: sizeFraction)
+        if cutoutPlans.count > 256 { cutoutPlans.removeAll() }
+        cutoutPlans[quad.warpID] = CachedCutoutPlan(
+            vertices: quad.meshVertices,
+            renderSize: renderSize,
+            sizeFraction: sizeFraction,
+            plan: plan
+        )
+        return plan
     }
 
     /// Size of a shape's bounding box on the target, in pixels. Fill-view and source-preview

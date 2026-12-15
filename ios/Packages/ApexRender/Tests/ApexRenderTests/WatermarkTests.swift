@@ -111,6 +111,52 @@ final class WatermarkTests: XCTestCase {
         }
     }
 
+    func testDoorFrameShapeGetsMarkOnTheFrame() throws {
+        // A ⊓ frame: 0.15-wide legs and a 0.2-high top bar around an open middle.
+        var warp = quad("frame", 0.1, 0.1, 0.9, 0.9)
+        warp.shapeGeometry = WarpShapeGeometry(edgePoints: [
+            WarpEdgeControlPoint(id: "p1", side: 2, position: NormalizedPoint(x: 0.75, y: 0.9)),
+            WarpEdgeControlPoint(id: "p2", side: 2, position: NormalizedPoint(x: 0.75, y: 0.3)),
+            WarpEdgeControlPoint(id: "p3", side: 2, position: NormalizedPoint(x: 0.25, y: 0.3)),
+            WarpEdgeControlPoint(id: "p4", side: 2, position: NormalizedPoint(x: 0.25, y: 0.9))
+        ])
+        try assertMarkLandsOnContent(warp)
+    }
+
+    func testLShapeGetsMarkOnTheContent() throws {
+        var warp = WarpView(warpID: "ell", kind: .quad, points: [
+            NormalizedPoint(x: 0.1, y: 0.1), NormalizedPoint(x: 0.35, y: 0.1),
+            NormalizedPoint(x: 0.9, y: 0.9), NormalizedPoint(x: 0.1, y: 0.9)
+        ])
+        warp.shapeGeometry = WarpShapeGeometry(edgePoints: [
+            WarpEdgeControlPoint(id: "p1", side: 1, position: NormalizedPoint(x: 0.35, y: 0.65)),
+            WarpEdgeControlPoint(id: "p2", side: 1, position: NormalizedPoint(x: 0.9, y: 0.65))
+        ])
+        try assertMarkLandsOnContent(warp)
+    }
+
+    /// Over 20 drift steps the mark shows on the shape's content in at least 18.
+    private func assertMarkLandsOnContent(_ warp: WarpView, file: StaticString = #filePath, line: UInt = #line) throws {
+        let doc = document(warps: [warp])
+        let batch = try XCTUnwrap(RenderSceneBuilder.buildBatches(document: doc).first)
+        XCTAssertEqual(batch.quads[0].meshVertices.first?.shape.y, 1, "expected a planar cutout", file: file, line: line)
+        let device = try metalDevice()
+        let renderer = try XCTUnwrap(ApexMetalRenderer(device: device, mode: .externalOutput))
+        var hits = 0
+        var centres = Set<SIMD2<Int>>()
+        for step in 0..<20 {
+            let time = Double(step) * CutoutWatermarkPlan.stepSeconds + 1
+            let marked = markPixels(try render(doc, watermark: .standard, time: time, renderer: renderer))
+            if marked.count > 150 {
+                hits += 1
+                let c = centroid(marked)
+                centres.insert(SIMD2(Int(c.x / 32), Int(c.y / 32)))
+            }
+        }
+        XCTAssertGreaterThanOrEqual(hits, 18, "mark missed the content too often", file: file, line: line)
+        XCTAssertGreaterThanOrEqual(centres.count, 5, "mark should move around the shape", file: file, line: line)
+    }
+
     func testDriftStaysInBounds() {
         var t = 0.0
         while t <= 600 {
