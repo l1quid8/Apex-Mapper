@@ -1,4 +1,5 @@
 import Foundation
+import QuartzCore
 import ApexCore
 
 /// Runs `OutputMeterPolicy` against the real clocks and storage: counts projected seconds while output is live,
@@ -12,13 +13,24 @@ final class OutputMeter: ObservableObject {
     private(set) var state: OutputMeterState
     private(set) var isOutputLive = false
 
+    /// The copy last written to (or read from) storage. While live its usage runs up to `precharge` ahead.
+    private var persisted: OutputMeterState?
+    private var timer: Timer?
+    private var lastTickTime: CFTimeInterval = 0
+
     init(persistence: OutputMeterPersistence, clock: ClockSource) {
         self.persistence = persistence
         self.clock = clock
         let now = clock.now()
-        let reconciled = OutputMeterPolicy.reconcile(persistence.load() ?? .fresh(at: now), at: now)
+        let loaded = persistence.load()
+        let reconciled = OutputMeterPolicy.reconcile(loaded ?? .fresh(at: now), at: now)
         self.state = reconciled
         self.status = OutputMeterPolicy.status(reconciled, at: now)
+        self.persisted = loaded
+        // Keep a lock that started at launch (a killed, pre-charged session) from moving on every launch.
+        if reconciled != loaded {
+            save(reconciled)
+        }
     }
 
     /// The production meter: Keychain storage and the system clocks.
@@ -28,29 +40,119 @@ final class OutputMeter: ObservableObject {
 
     /// Starts or stops counting. Stopping writes the exact usage.
     func setOutputLive(_ live: Bool) {
-        // Task 3 implements: 1 s timer while live, flush on stop.
+        guard live != isOutputLive else { return }
         isOutputLive = live
+        if live {
+            lastTickTime = CACurrentMediaTime()
+            let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    let now = CACurrentMediaTime()
+                    let elapsed = now - self.lastTickTime
+                    self.lastTickTime = now
+                    self.tick(elapsed: elapsed)
+                }
+            }
+            RunLoop.main.add(timer, forMode: .common)
+            self.timer = timer
+        } else {
+            timer?.invalidate()
+            timer = nil
+            flush()
+        }
     }
 
     /// Adds `elapsed` monotonic seconds of live output (clamped to 0...2), reconciling first.
     /// Called by the timer; exposed for tests.
     func tick(elapsed: TimeInterval) {
-        // Task 3 implements.
+        guard isOutputLive else { return }
+        let seconds = elapsed.isFinite ? min(max(elapsed, 0), 2) : 0
+        let now = clock.now()
+        state = OutputMeterPolicy.charge(OutputMeterPolicy.reconcile(state, at: now), seconds: seconds, at: now)
+
+        // Write ahead before the in-memory usage can pass what's stored, so a kill never refunds time.
+        let ahead = precharged(state)
+        let storedUsage = persisted?.usedSeconds ?? -1
+        let lockChanged = persisted?.lock != state.lock
+        if lockChanged || (state.usedSeconds + 1 > storedUsage && ahead.usedSeconds > storedUsage) {
+            save(ahead)
+        }
+        publish(at: now)
     }
 
     /// Reconciles against the clocks now (launch, foreground) and publishes the status.
     func reconcileNow() {
-        // Task 3 implements.
+        let now = clock.now()
+        let before = state
+        state = OutputMeterPolicy.reconcile(state, at: now)
+        if state != before {
+            save(isOutputLive ? precharged(state) : state)
+        }
+        publish(at: now)
     }
 
     /// Writes the exact usage, dropping any pre-charge (resign active, background, output stopped).
     func flush() {
-        // Task 3 implements.
+        guard state != persisted else { return }
+        save(state)
     }
 
     #if DEBUG
-    func debugReset() {}
-    func debugSetUsed(_ seconds: TimeInterval) {}
-    func debugExpireLock() {}
+    func debugReset() {
+        state = .fresh(at: clock.now())
+        debugCommit()
+    }
+
+    func debugSetUsed(_ seconds: TimeInterval) {
+        state.lock = nil
+        state.usedSeconds = seconds
+        debugCommit()
+    }
+
+    func debugExpireLock() {
+        guard state.lock != nil else { return }
+        let now = clock.now()
+        state.lock = OutputMeterState.Lock(
+            startedWall: now.wall.addingTimeInterval(-FreeTier.lockDuration),
+            startedUptime: now.uptime - FreeTier.lockDuration,
+            bootID: now.bootID
+        )
+        debugCommit()
+    }
+
+    private func debugCommit() {
+        let now = clock.now()
+        state = OutputMeterPolicy.reconcile(state, at: now)
+        save(isOutputLive ? precharged(state) : state)
+        publish(at: now)
+    }
     #endif
+
+    // MARK: - Private
+
+    private func precharged(_ state: OutputMeterState) -> OutputMeterState {
+        var copy = state
+        copy.usedSeconds = min(FreeTier.outputAllowance, state.usedSeconds + FreeTier.precharge)
+        return copy
+    }
+
+    private func save(_ copy: OutputMeterState) {
+        persistence.save(copy)
+        persisted = copy
+    }
+
+    /// Publishes only when the status changed at whole-second resolution, to keep SwiftUI quiet.
+    private func publish(at now: ClockSample) {
+        let next = OutputMeterPolicy.status(state, at: now)
+        if Self.wholeSeconds(next) != Self.wholeSeconds(status) {
+            status = next
+        }
+    }
+
+    private static func wholeSeconds(_ status: MeterStatus) -> (locked: Bool, seconds: Int) {
+        switch status {
+        case .allowance(let remaining): return (false, Int(remaining.rounded(.up)))
+        case .locked(let remaining, _): return (true, Int(remaining.rounded(.up)))
+        }
+    }
 }
