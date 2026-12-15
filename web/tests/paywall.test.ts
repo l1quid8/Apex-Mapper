@@ -312,3 +312,111 @@ test("storage null (no localStorage) still works in memory", () => {
   assert.equal(paywall.entitlement, "unlocked");
   assert.deepEqual(paywall.status, { kind: "allowance", remaining: 595 });
 });
+
+/** Counts writes to a fake Storage. */
+const counted = (storage: Storage) => {
+  const counter = { writes: 0 };
+  const setItem = storage.setItem;
+  storage.setItem = (k: string, v: string) => {
+    counter.writes++;
+    setItem(k, v);
+  };
+  return counter;
+};
+
+test("two tabs: a stale tab flushing after the other locks keeps the lock", () => {
+  const storage = fakeStorage();
+  const start = { wall: 1_800_000_000, uptime: 1000 };
+  const clockA = fakeClock({ ...start, bootID: "tab-a" });
+  const clockB = fakeClock({ ...start, uptime: 5, bootID: "tab-b" });
+  const stale = new Paywall(storage, clockA.now);
+  const active = new Paywall(storage, clockB.now);
+  active.setOutputLive(true);
+  for (let i = 0; i < 300; i++) {
+    clockA.advance(2);
+    clockB.advance(2);
+    active.tick(2);
+  }
+  assert.equal(active.status.kind, "locked");
+  // Unchanged: hiding the stale tab writes nothing.
+  const counter = counted(storage);
+  stale.flush();
+  assert.equal(counter.writes, 0);
+  assert.notEqual(stored(storage).lock, null);
+  // Changed: the stale tab merges instead of overwriting.
+  stale.setOutputLive(true);
+  stale.tick(1);
+  stale.setOutputLive(false);
+  assert.notEqual(stored(storage).lock, null);
+  assert.equal(stored(storage).usedSeconds, 600);
+  assert.equal(stale.status.kind, "locked");
+  assert.equal(new Paywall(storage, clockA.now).status.kind, "locked");
+  // The storage event path picks up the other tab too.
+  const other = new Paywall(storage, clockA.now);
+  other.debugReset();
+  active.syncFromStorage();
+  assert.equal(active.status.kind, "locked", "a sync never loosens");
+});
+
+test("two tabs: usage from both adds up and the unlock syncs", () => {
+  const storage = fakeStorage();
+  const a = new Paywall(
+    storage,
+    fakeClock({ wall: 1_800_000_000, uptime: 1, bootID: "a" }).now,
+  );
+  const b = new Paywall(
+    storage,
+    fakeClock({ wall: 1_800_000_000, uptime: 2, bootID: "b" }).now,
+  );
+  b.setOutputLive(true);
+  for (let i = 0; i < 50; i++) b.tick(2);
+  b.setOutputLive(false);
+  a.syncFromStorage();
+  assert.equal(a.state.usedSeconds, 100);
+  b.setPretendUnlocked(true);
+  a.syncFromStorage();
+  assert.equal(a.entitlement, "unlocked");
+});
+
+test("no writes while locked and live over many ticks", () => {
+  const storage = fakeStorage();
+  const clock = fakeClock();
+  const paywall = new Paywall(storage, clock.now);
+  const counter = counted(storage);
+  paywall.debugSetUsed(590);
+  paywall.setOutputLive(true);
+  counter.writes = 0;
+  for (let i = 0; i < 1000; i++) {
+    clock.advance(0.016);
+    paywall.tick(0.016);
+  }
+  // Near the cap the pre-charge is capped at 600, so writes stop well before it.
+  assert.ok(counter.writes <= 4, `${counter.writes} writes near the cap`);
+  paywall.debugSetUsed(600);
+  assert.equal(paywall.status.kind, "locked");
+  counter.writes = 0;
+  for (let i = 0; i < 1000; i++) {
+    clock.advance(0.016);
+    paywall.tick(0.016);
+  }
+  assert.equal(counter.writes, 0);
+});
+
+test("reconcileNow clears an expired lock without output", () => {
+  const storage = fakeStorage();
+  const clock = fakeClock();
+  const paywall = new Paywall(storage, clock.now);
+  const counter = counted(storage);
+  paywall.debugSetUsed(600);
+  assert.equal(paywall.status.kind, "locked");
+  counter.writes = 0;
+  clock.advance(60);
+  paywall.reconcileNow();
+  assert.equal(counter.writes, 0, "nothing changed, nothing written");
+  clock.advance(FREE_TIER.lockDuration);
+  paywall.reconcileNow();
+  assert.deepEqual(paywall.status, { kind: "allowance", remaining: 600 });
+  assert.equal(counter.writes, 1);
+  assert.equal(stored(storage).lock, null);
+  assert.equal(stored(storage).usedSeconds, 0);
+});

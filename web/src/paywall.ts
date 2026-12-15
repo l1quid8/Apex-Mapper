@@ -177,6 +177,29 @@ export const systemClock = (): ClockSample => ({
 export const METER_KEY = "apex.paywall.meter.v1";
 export const UNLOCK_KEY = "apex.paywall.unlocked";
 
+/** The more restrictive of two reconciled states: more usage, any lock (the earliest), the later wall high-water mark. */
+export function mergeMeter(a: MeterState, b: MeterState): MeterState {
+  const lock =
+    a.lock && b.lock
+      ? a.lock.startedWall <= b.lock.startedWall
+        ? a.lock
+        : b.lock
+      : (a.lock ?? b.lock);
+  const high = b.highWaterWall > a.highWaterWall ? b : a;
+  return {
+    ...a,
+    usedSeconds: Math.max(a.usedSeconds, b.usedSeconds),
+    lock,
+    highWaterWall: high.highWaterWall,
+    highWaterUptime: high.highWaterUptime,
+    highWaterBootID: high.highWaterBootID,
+    tamperEvents: Math.max(a.tamperEvents, b.tamperEvents),
+  };
+}
+
+const meaningful = (s: MeterState) =>
+  JSON.stringify([s.usedSeconds, s.lock, s.tamperEvents]);
+
 /** Runtime meter: counts projected seconds, pre-charges storage, publishes status. Mirrors iOS OutputMeter. */
 export class Paywall {
   entitlement: Entitlement = "free";
@@ -189,6 +212,10 @@ export class Paywall {
   /** Usage last written to storage, pre-charge included. */
   private storedUsage = 0;
   private storedLock = "null";
+  /** What this tab last wrote (usage, lock, tamper events), so an unchanged flush writes nothing. */
+  private written = "";
+  /** The raw JSON this tab last wrote. Storage still holding it means no other tab wrote since. */
+  private writtenRaw: string | null = null;
   constructor(
     readonly storage: Storage | null,
     readonly clock: () => ClockSample = systemClock,
@@ -215,24 +242,41 @@ export class Paywall {
       : 0;
     const now = this.clock();
     this.state = charge(reconcile(this.state, now), seconds, now);
+    const ahead = Math.min(
+      FREE_TIER.outputAllowance,
+      this.state.usedSeconds + FREE_TIER.precharge,
+    );
     if (
-      this.state.usedSeconds + 1 > this.storedUsage ||
+      (this.state.usedSeconds + 1 > this.storedUsage &&
+        ahead > this.storedUsage) ||
       JSON.stringify(this.state.lock) !== this.storedLock
     )
       this.save(true);
     this.status = meterStatus(this.state, now);
   }
+  /** Reconciles against the clocks now. Writes only when usage, the lock or tamper events changed. */
   reconcileNow() {
     const now = this.clock();
     const next = reconcile(this.state, now);
-    const changed = JSON.stringify(next) !== JSON.stringify(this.state);
+    const changed = meaningful(next) !== meaningful(this.state);
     this.state = next;
     if (changed) this.save(this.live);
     this.status = meterStatus(this.state, now);
   }
-  /** Writes the exact usage, dropping any pre-charge (page hidden, output stopped). */
+  /** Writes the exact usage, dropping any pre-charge (page hidden, output stopped). Skips if unchanged. */
   flush() {
+    if (meaningful(this.state) === this.written) return;
     this.save(false);
+    this.status = meterStatus(this.state, this.clock());
+  }
+  /** Picks up another tab's writes (the window storage event). Never loosens this tab's meter. */
+  syncFromStorage() {
+    const now = this.clock();
+    if (this.entitlement !== "pending")
+      this.entitlement = this.read(UNLOCK_KEY) === "1" ? "unlocked" : "free";
+    const theirs = this.readStored(now);
+    if (theirs) this.state = mergeMeter(reconcile(this.state, now), theirs);
+    this.status = meterStatus(this.state, now);
   }
   /** Workbench switch. Persisted under UNLOCK_KEY. */
   setPretendUnlocked(on: boolean) {
@@ -265,30 +309,45 @@ export class Paywall {
     });
   }
 
+  /** Debug edits overwrite storage instead of merging, so they can loosen the meter. */
   private edit(state: MeterState) {
     const now = this.clock();
     this.state = reconcile(state, now);
-    this.save(this.live);
+    this.save(this.live, false);
     this.status = meterStatus(this.state, now);
   }
-  /** Writes the state, ahead by the pre-charge when asked, so a closed tab can't refund usage. */
-  private save(ahead: boolean) {
+  /**
+   * Merges with what other tabs stored, then writes, ahead by the pre-charge when asked so a closed tab
+   * can't refund usage.
+   */
+  private save(ahead: boolean, merge = true) {
+    if (merge) {
+      const now = this.clock();
+      const theirs = this.readStored(now);
+      if (theirs) this.state = mergeMeter(reconcile(this.state, now), theirs);
+    }
     const used = ahead
       ? Math.min(
           FREE_TIER.outputAllowance,
           this.state.usedSeconds + FREE_TIER.precharge,
         )
       : this.state.usedSeconds;
+    const next = { ...this.state, usedSeconds: used };
     this.storedUsage = used;
     this.storedLock = JSON.stringify(this.state.lock);
+    this.written = meaningful(next);
+    this.writtenRaw = JSON.stringify(next);
     try {
-      this.storage?.setItem(
-        METER_KEY,
-        JSON.stringify({ ...this.state, usedSeconds: used }),
-      );
+      this.storage?.setItem(METER_KEY, this.writtenRaw);
     } catch {
       // Quota or privacy mode: keep counting in memory.
     }
+  }
+  /** Another tab's stored meter, reconciled to this tab's clocks. Null if storage holds this tab's own write. */
+  private readStored(now: ClockSample) {
+    const raw = this.read(METER_KEY);
+    if (!raw || raw === this.writtenRaw) return null;
+    return reconcile(parseMeter(raw, now), now);
   }
   private read(key: string) {
     try {
