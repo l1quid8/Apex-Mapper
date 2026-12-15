@@ -161,7 +161,7 @@ test("scrubbing the playhead changes the animated control's value", async ({
   await inspector(page).getByRole("tab", { name: "Mixer" }).click();
   const btn = inspector(page)
     .locator(".dtMixer .dtAnimate")
-    .and(page.getByRole("button", { name: /Animate opacity/i }));
+    .and(page.getByRole("button", { name: /^Animate .*opacity$/i }));
   await btn.click();
   await expect(keyframes(page)).toHaveCount(2);
   // Make the lane non-flat: pull the last keyframe down.
