@@ -23,7 +23,7 @@ const presets: Record<string, Rect> = {
   Right: { x: 0.5, y: 0, w: 0.5, h: 1 },
   Fit: unit,
 };
-export function Crop({ app }: Props) {
+export function Crop({ app, onClose }: Props & { onClose?: () => void }) {
   const s = app.slot,
     r = app.rect,
     c = s.cropRect,
@@ -149,7 +149,10 @@ export function Crop({ app }: Props) {
               {k}
             </button>
           ))}
-          <button aria-label="Close crop" onClick={() => app.open("")}>
+          <button
+            aria-label="Close crop"
+            onClick={() => (onClose ? onClose() : app.open(""))}
+          >
             <X />
           </button>
         </div>

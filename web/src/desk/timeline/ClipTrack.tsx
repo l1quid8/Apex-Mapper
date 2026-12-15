@@ -1,7 +1,6 @@
 // The clip row of the one-axis timeline. Clips sit back to back on the shared
 // TimeScale; the track starts at tick 0 (the header column is the caller's).
 import {
-  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -31,6 +30,7 @@ const SNAP_PX = 6;
 const TAIL_PX = 240;
 /** Length of a clip added from the trailing button. */
 const NEW_CLIP_TICKS = 3 * TICKS;
+const MODIFIERS = new Set(["Alt", "Shift", "Control", "Meta", "AltGraph"]);
 
 type Move = {
   kind: "move";
@@ -144,30 +144,28 @@ export function ClipTrack({
     const d = dragRef.current;
     if (!d) return;
     if (d.kind === "move") swallowClick.current = d.active;
-    else {
-      // An abandoned trim puts the clip back as it was when the drag began
-      // and leaves nothing to undo.
-      app.abandon(() => {
-        const clip = app.doc.play.show.clips.find((c) => c.id === d.id);
-        if (clip)
-          Object.assign(clip, {
-            durationTicks: d.durationTicks,
-            sourceStartTicks: d.sourceStartTicks,
-          });
-      });
-    }
+    else app.abandon();
     update(null);
   };
 
-  // Escape abandons a reorder or trim drag wherever focus is.
+  // Escape abandons a reorder or trim drag wherever focus is, and competing
+  // shortcuts stay quiet while a trim or reorder drag owns the clip.
   const dragging = !!drag;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!dragging) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key !== "Escape" || !dragRef.current) return;
-      e.preventDefault();
-      e.stopPropagation();
-      cancel();
+      const d = dragRef.current;
+      if (!d) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        cancel();
+        return;
+      }
+      if ((d.kind === "trim" || d.active) && !MODIFIERS.has(e.key)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
     };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);

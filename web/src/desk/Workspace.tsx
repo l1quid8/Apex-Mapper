@@ -71,6 +71,7 @@ function initial(): LayoutStore {
 export function useLayout(app: Studio): {
   store: LayoutStore;
   dispatch: LayoutDispatch;
+  close: (panel: PanelId) => void;
 } {
   const [store, setStore] = useState(initial);
   const live = useRef(store);
@@ -105,16 +106,40 @@ export function useLayout(app: Studio): {
       } else if (
         toolNames.includes(app.panel) &&
         !now.some((p) => tools[p] === app.panel)
-      )
+      ) {
+        lastTool.current = now[0] ?? null;
         app.open(now[0] && !stage ? tools[now[0]]! : "");
+      } else if (lastTool.current && !now.includes(lastTool.current)) {
+        lastTool.current = now[0] ?? null;
+      }
     },
     [app],
   );
 
-  // `app.panel` is also cleared from outside. A tool's own Close button or
-  // Escape means "back to the Mixer", as it always has; a mode switch clears
-  // it too, and then the visible tool is put back. Stage is left alone: an
-  // open panel there swallows the first press on the canvas.
+  // Close one specific tool panel: return to the Mixer if it shares a dock,
+  // otherwise another non-tool tab, or fold a tools-only dock away.
+  const close = useCallback(
+    (panel: PanelId) => {
+      const home = dockIds.find((id) =>
+        live.current.current.docks[id].tabs.includes(panel),
+      );
+      if (!home) return;
+      const dock = live.current.current.docks[home];
+      if (dock.collapsed || dock.active !== panel) return;
+      const tabs = dock.tabs,
+        rest = tabs.includes("mixer") ? "mixer" : tabs.find((p) => !tools[p]);
+      dispatch(
+        rest
+          ? { type: "activate", dock: home, panel: rest }
+          : { type: "collapse", dock: home, collapsed: true },
+      );
+    },
+    [dispatch],
+  );
+
+  // `app.panel` is also cleared from outside (Escape or a mode switch). Escape
+  // closes the focused tool; a mode switch restores the visible tool unless
+  // entering Stage, where an open panel swallows the first press on the canvas.
   const seen = useRef({ panel: app.panel, mode: app.mode });
   useEffect(() => {
     const before = seen.current;
@@ -125,18 +150,7 @@ export function useLayout(app: Studio): {
       before.mode === app.mode &&
       now.find((p) => tools[p] === before.panel);
     if (closed) {
-      const home = dockIds.find((id) =>
-        store.current.docks[id].tabs.includes(closed),
-      )!;
-      // A tool moved away from the Mixer falls back to whatever else shares
-      // its dock, and a dock holding only tools folds away.
-      const tabs = store.current.docks[home].tabs,
-        rest = tabs.includes("mixer") ? "mixer" : tabs.find((p) => !tools[p]);
-      dispatch(
-        rest
-          ? { type: "activate", dock: home, panel: rest }
-          : { type: "collapse", dock: home, collapsed: true },
-      );
+      close(closed);
       return;
     }
     const wanted =
@@ -154,7 +168,7 @@ export function useLayout(app: Studio): {
     }
   });
 
-  return { store, dispatch };
+  return { store, dispatch, close };
 }
 
 /** Width of a collapsed side strip and height of the collapsed bottom bar. */

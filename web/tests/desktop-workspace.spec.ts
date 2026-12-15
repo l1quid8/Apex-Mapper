@@ -295,18 +295,69 @@ test("Open scene from Stage goes to Show on that clip", async ({ page }) => {
   await expect(page.getByLabel("Slot name")).toBeVisible();
 });
 
-test("a tool moved away from the Mixer still closes", async ({ page }) => {
+test("a tool moved away from the Mixer still closes its own panel, including in Stage", async ({
+  page,
+}) => {
   await dock(page, "right").getByRole("tab", { name: "Crop" }).click();
   await dock(page, "right").getByRole("button", { name: "Move Crop" }).click();
   await page.getByRole("menuitem", { name: "Move to left" }).click();
   await expect(dock(page, "left").locator(".cropMenu")).toBeVisible();
+  await expect(dock(page, "right").locator(".tuner")).toBeVisible();
   await expect(page.locator(".dtFrame .cropBox")).toBeVisible();
+  // Closing Tune on the right leaves Crop open on the left.
+  await page.getByLabel("Close tuner").click();
+  await expect(dock(page, "right").getByLabel("Slot name")).toBeVisible();
+  await expect(dock(page, "left").locator(".cropMenu")).toBeVisible();
+  await expect(page.locator(".dtFrame .cropBox")).toBeVisible();
+  // Closing Crop on the left leaves the left dock on a non-tool tab.
   await page.getByLabel("Close crop").click();
   await expect(page.locator(".cropMenu")).toHaveCount(0);
   await expect(page.locator(".dtFrame .cropBox")).toHaveCount(0);
   await expect(
     dock(page, "left").getByRole("tab", { selected: true }),
   ).not.toHaveAccessibleName("Crop");
+  // In Stage, Close effects still returns its dock to the Mixer.
+  await workspace(page, "Stage").click();
+  await dock(page, "right").getByRole("tab", { name: "FX" }).click();
+  await expect(dock(page, "right").locator(".effects")).toBeVisible();
+  await page.getByLabel("Close effects").click();
+  await expect(dock(page, "right").locator(".effects")).toHaveCount(0);
+  await expect(dock(page, "right").getByLabel("Slot name")).toBeVisible();
+});
+
+test("cancelling a trim preserves redo and ignores competing edit shortcuts", async ({
+  page,
+}) => {
+  const add = timeline(page).getByRole("button", { name: /Add Scene 1/ });
+  await add.click();
+  await add.click();
+  await expect(timeline(page).locator(".dkClip")).toHaveCount(2);
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(timeline(page).locator(".dkClip")).toHaveCount(1);
+  const redo = page.getByRole("button", { name: "Redo", exact: true });
+  await expect(redo).toBeEnabled();
+  const clip = timeline(page).locator(".dkClip").first();
+  await clip.getByRole("button").click();
+  const before = await clip.locator(".dkClipTime").textContent();
+  const handle = await box(clip.locator("[data-trim=end]"));
+  const x = handle.x + handle.width / 2,
+    y = handle.y + handle.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 90, y);
+  await expect(clip.locator(".dkClipTime")).not.toHaveText(before!);
+  // Duplicate during an active trim must not fire.
+  await page.keyboard.press(
+    process.platform === "darwin" ? "Meta+d" : "Control+d",
+  );
+  await expect(timeline(page).locator(".dkClip")).toHaveCount(1);
+  await page.keyboard.press("Escape");
+  await page.mouse.up();
+  await expect(timeline(page).locator(".dkClip")).toHaveCount(1);
+  await expect(clip.locator(".dkClipTime")).toHaveText(before!);
+  await expect(redo).toBeEnabled();
+  await redo.click();
+  await expect(timeline(page).locator(".dkClip")).toHaveCount(2);
 });
 
 test("shortcuts play, scrub, zoom and fold the docks", async ({ page }) => {

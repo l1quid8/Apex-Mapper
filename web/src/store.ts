@@ -166,6 +166,11 @@ export class Studio {
   redoStack: Snapshot[] = [];
   grouping = false;
   grouped = false;
+  private gesture: {
+    undoStack: Snapshot[];
+    redoStack: Snapshot[];
+    event: string;
+  } | null = null;
   frame!: HTMLDivElement;
   rect: Rect = { x: 0, y: 0, w: 1, h: 1 };
   background: HTMLImageElement | null = null;
@@ -616,18 +621,29 @@ export class Studio {
     if (!this.grouping) {
       this.grouping = true;
       this.grouped = false;
+      this.gesture = null;
     }
   };
   end = () => {
     this.grouping = false;
     this.grouped = false;
+    this.gesture = null;
   };
-  /** Abandons the gesture opened by `begin`: `revert` puts the document back
-   * and the gesture's undo entry, if it made one, is dropped. */
-  abandon = (revert: () => void) => {
-    if (this.grouping && this.grouped) this.undoStack.pop();
+  /** Abandons the gesture opened by `begin`: puts the document and undo/redo
+   * history back as they were before the gesture made any edit. */
+  abandon = () => {
+    const saved = this.grouping && this.grouped ? this.gesture : null;
+    const snap = saved ? this.undoStack.pop() : undefined;
     this.end();
-    revert();
+    if (!saved || !snap) return;
+    this.doc = snap.doc;
+    this.undoStack = saved.undoStack;
+    this.redoStack = saved.redoStack;
+    this.event = saved.event;
+    this.playheadTicks = Math.min(
+      this.playheadTicks,
+      this.doc.play.show.clips.reduce((s, c) => s + c.durationTicks, 0),
+    );
     this.layout();
     this.schedule();
     this.refresh();
@@ -659,6 +675,12 @@ export class Studio {
         this.refresh();
         return;
       }
+      if (this.grouping)
+        this.gesture = {
+          undoStack: [...this.undoStack],
+          redoStack: [...this.redoStack],
+          event: this.event,
+        };
       this.undoStack.push({ doc: snapshot, label, isTimelineEdit: timeline });
       if (this.undoStack.length > 30) this.undoStack.shift();
       this.grouped = this.grouping;

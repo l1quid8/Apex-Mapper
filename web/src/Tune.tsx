@@ -25,7 +25,11 @@ const axes: Param[][] = [
   ["brightness", "glow"],
 ];
 const title = (k: Param) => k[0].toUpperCase() + k.slice(1);
-export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
+export function Tune({
+  app,
+  animate = false,
+  onClose,
+}: Props & { animate?: boolean; onClose?: () => void }) {
   const [axis, choose] = useState(0),
     [mixer, toggle] = useState(app.focus),
     [detail, inspect] = useState<Param | null>(null),
@@ -183,7 +187,9 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
         </button>
         <button
           aria-label="Close tuner"
-          onClick={() => (detail ? inspect(null) : app.open(""))}
+          onClick={() =>
+            detail ? inspect(null) : onClose ? onClose() : app.open("")
+          }
         >
           <X />
         </button>

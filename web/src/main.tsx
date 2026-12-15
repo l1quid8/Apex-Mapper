@@ -740,6 +740,7 @@ function DesktopRoot() {
     function key(e: KeyboardEvent) {
       if (
         app.paywallReason ||
+        app.grouping ||
         e.defaultPrevented ||
         (e.target instanceof HTMLElement &&
           e.target.closest("input,textarea,select,dialog,[contenteditable]"))

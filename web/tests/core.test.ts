@@ -204,23 +204,43 @@ test("undo groups cap at 30 and branch edits clear redo", () => {
   assert.equal(app.canRedo, false);
 });
 
-test("abandon drops only the current gesture's undo entry", () => {
+test("abandon restores the document and undo/redo history", () => {
   const app = new Studio();
   app.schedule = () => {};
   app.toast = () => {};
   app.edit("First", () => (app.doc.name = "A"));
+  app.edit("Second", () => (app.doc.name = "B"));
+  app.undo();
+  assert.equal(app.doc.name, "A");
   assert.equal(app.undoStack.length, 1);
-  // Abandoning before any edit keeps earlier undo history intact.
+  assert.equal(app.canRedo, true);
+  // Abandoning before any edit keeps earlier undo/redo history intact.
   app.begin();
-  app.abandon(() => {});
+  app.abandon();
   assert.equal(app.undoStack.length, 1);
-  // Abandoning after grouped edits pops only that gesture's entry.
+  assert.equal(app.canRedo, true);
+  // Abandoning after grouped edits restores the doc, redo stack and event.
+  const eventBefore = app.event;
   app.begin();
   app.edit("Drag", () => (app.slot.opacity = 0.5));
   app.edit("Drag", () => (app.slot.opacity = 0.25));
   assert.equal(app.undoStack.length, 2);
-  app.abandon(() => (app.slot.opacity = 1));
+  app.abandon();
   assert.equal(app.undoStack.length, 1);
+  assert.equal(app.slot.opacity, 1);
+  assert.equal(app.canRedo, true);
+  assert.equal(app.event, eventBefore);
+  // At the 30-entry undo cap, abandoning restores the entry that was shifted off.
+  app.redo();
+  for (let i = 0; i < 30; i++)
+    app.edit("Rename", () => (app.doc.name = "N" + i));
+  assert.equal(app.undoStack.length, 30);
+  const oldest = app.undoStack[0].doc.name;
+  app.begin();
+  app.edit("Drag", () => (app.slot.opacity = 0.4));
+  app.abandon();
+  assert.equal(app.undoStack.length, 30);
+  assert.equal(app.undoStack[0].doc.name, oldest);
   assert.equal(app.slot.opacity, 1);
 });
 

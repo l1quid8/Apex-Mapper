@@ -632,7 +632,7 @@ export function Desktop({
   // The store talks back through app.refresh; in the desktop shell that is a
   // re-render of this component, exactly like the phone shell does it.
   app.refresh = bump;
-  const { store, dispatch } = useLayout(app);
+  const { store, dispatch, close } = useLayout(app);
   useLayoutEffect(() => {
     app.frame = frame.current!;
     const ro = new ResizeObserver(() => {
@@ -724,9 +724,11 @@ export function Desktop({
       },
     },
     true,
-    // The paywall is modal, and arrows nudge the selected surface in Stage.
+    // The paywall is modal, an active gesture owns the document, and arrows
+    // nudge the selected surface in Stage.
     (e) =>
       !!app.paywallReason ||
+      (app.grouping && e.key !== "Escape") ||
       (app.mode === "Stage" && !!app.selected && e.key.startsWith("Arrow")),
   );
 
@@ -757,19 +759,19 @@ export function Desktop({
       case "tune":
         return (
           <div className="dtInspectorBody">
-            <Tune app={app} animate />
+            <Tune app={app} animate onClose={() => close("tune")} />
           </div>
         );
       case "crop":
         return (
           <div className="dtInspectorBody">
-            <Crop app={app} />
+            <Crop app={app} onClose={() => close("crop")} />
           </div>
         );
       case "fx":
         return (
           <div className="dtInspectorBody">
-            <Effects app={app} animate />
+            <Effects app={app} animate onClose={() => close("fx")} />
           </div>
         );
       case "timeline":

@@ -17,7 +17,8 @@ import { SlidePad } from "./SlidePad";
 export function Effects({
   app,
   animate = false,
-}: Props & { animate?: boolean }) {
+  onClose,
+}: Props & { animate?: boolean; onClose?: () => void }) {
   const s = app.slot,
     list = s.fxStack,
     gate = s.fxCropSplitIndex;
@@ -204,7 +205,10 @@ export function Effects({
         <button title="About FX and crop" onClick={() => explain(!help)}>
           <CircleHelp />
         </button>
-        <button aria-label="Close effects" onClick={() => app.open("")}>
+        <button
+          aria-label="Close effects"
+          onClick={() => (onClose ? onClose() : app.open(""))}
+        >
           <X />
         </button>
       </header>
