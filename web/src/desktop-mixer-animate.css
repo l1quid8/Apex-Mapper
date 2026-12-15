@@ -1,0 +1,14 @@
+/* Inline animate button beside each animatable Mixer control (desktop only). */
+.dtMixerParam {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.dtMixerParam > .dtField {
+  flex: 1;
+  min-width: 0;
+}
+.dtMixerParam > .dtAnimate {
+  flex: none;
+  margin-bottom: 2px;
+}
