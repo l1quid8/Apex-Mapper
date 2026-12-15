@@ -90,8 +90,12 @@ test("reduce motion shows the finished logo at once", async ({ browser }) => {
   await context.close();
 });
 
-test("the Map Pad remote never shows the splash", async ({ page }) => {
-  await page.goto("/?map-pad&splash");
-  await page.waitForTimeout(200);
-  await expect(splash(page)).toHaveCount(0);
-});
+for (const address of ["/?map-pad&splash", "/map-pad/?splash", "/map-pad/index.html?splash"]) {
+  test(`the Map Pad remote never shows the splash (${address})`, async ({ page }) => {
+    await page.goto(address);
+    // It really is the Map Pad, not the editor with the splash merely missing.
+    await expect(page).toHaveTitle(/Map Pad/);
+    await page.waitForTimeout(200);
+    await expect(splash(page)).toHaveCount(0);
+  });
+}

@@ -62,13 +62,13 @@ export const letterSpans: readonly Range[] = [
 export const letterPadding = 12;
 
 /**
- * Whether this page load opens with the splash. The phone's Map Pad remote skips it, and so do
- * automated browsers (so every end-to-end test isn't 2.4s slower) unless `?splash` asks for it.
+ * Whether this page load opens with the splash. The phone's Map Pad remote skips it (`mapPad` is
+ * the store's own rule, so `?map-pad` and `/map-pad/` both count), and so do automated browsers
+ * (so every end-to-end test isn't 2.4s slower) unless `?splash` asks for it.
  */
-export function wantsSplash(search: string, automated: boolean): boolean {
-  const params = new URLSearchParams(search);
-  if (params.has("map-pad")) return false;
-  return params.has("splash") || !automated;
+export function wantsSplash(mapPad: boolean, search: string, automated: boolean): boolean {
+  if (mapPad) return false;
+  return new URLSearchParams(search).has("splash") || !automated;
 }
 
 // Progress

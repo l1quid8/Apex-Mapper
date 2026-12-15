@@ -800,7 +800,7 @@ function DesktopRoot() {
     </>
   );
 }
-const splashOnLoad = wantsSplash(location.search, navigator.webdriver);
+const splashOnLoad = wantsSplash(app.mapPad, location.search, navigator.webdriver);
 function Root() {
   const [splash, setSplash] = useState(splashOnLoad);
   return (

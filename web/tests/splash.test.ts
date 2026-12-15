@@ -53,10 +53,10 @@ test("letter cells don't overlap and stay on the canvas", () => {
 });
 
 test("the splash shows on normal loads, not on the Map Pad or in automated tests", () => {
-  assert.equal(wantsSplash("", false), true);
-  assert.equal(wantsSplash("?desktop=1", false), true);
-  assert.equal(wantsSplash("?map-pad", false), false);
-  assert.equal(wantsSplash("", true), false);
-  assert.equal(wantsSplash("?splash", true), true);
-  assert.equal(wantsSplash("?map-pad&splash", true), false);
+  assert.equal(wantsSplash(false, "", false), true);
+  assert.equal(wantsSplash(false, "?desktop=1", false), true);
+  assert.equal(wantsSplash(true, "", false), false);
+  assert.equal(wantsSplash(false, "", true), false);
+  assert.equal(wantsSplash(false, "?splash", true), true);
+  assert.equal(wantsSplash(true, "?splash", true), false);
 });
