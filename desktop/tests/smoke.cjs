@@ -1,0 +1,121 @@
+const { _electron } = require("../../web/node_modules/playwright");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+
+async function smoke() {
+  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "apex-mapper-"));
+  const host = await _electron.launch({
+    executablePath: process.env.MAPPER_EXECUTABLE || require("electron"),
+    args: [
+      "--user-data-dir=" + profile,
+      ...(process.env.MAPPER_EXECUTABLE ? [] : [path.resolve(__dirname, "..")]),
+    ],
+  });
+  try {
+    const page = await host.firstWindow();
+    page.setDefaultTimeout(20000);
+    page.on("pageerror", (e) => console.error(e));
+    await page.getByLabel("Editor stage").waitFor();
+    const bar = page.getByRole("navigation", { name: "Desktop workspace" });
+    await bar.getByRole("button", { name: "Stage", exact: true }).click();
+    await bar.getByRole("button", { name: "Show", exact: true }).click();
+    await bar.getByRole("button", { name: "Deck", exact: true }).click();
+    assert.ok(
+      await page
+        .getByLabel("Editor stage")
+        .evaluate((c) => c.clientWidth > 850),
+    );
+    const displays = await page.evaluate(() => window.mapperDisplays.list());
+    console.log("Displays:", displays.length);
+    assert.ok(displays.length);
+    assert.equal(await page.evaluate(() => typeof require), "undefined");
+    const start = page.getByRole("button", {
+      name: "Start output",
+      exact: true,
+    });
+    const opened = host.waitForEvent("window", { timeout: 20000 });
+    await start.click();
+    const output = await opened;
+    await output.waitForFunction(
+      () => {
+        const c = document.querySelector("canvas");
+        return (
+          c?.width === 1920 &&
+          c.height === 1080 &&
+          c
+            .getContext("2d")
+            .getImageData(0, 0, c.width, c.height)
+            .data.some((v, i) => i % 4 !== 3 && v > 32)
+        );
+      },
+      null,
+      { timeout: 20000 },
+    );
+    assert.equal(await output.locator("button").count(), 0);
+    // Change the source while live. A static snapshot cannot pass this check.
+    const png = await page.evaluate(() => {
+      const source = document.createElement("canvas");
+      const ctx = source.getContext("2d");
+      ctx.fillStyle = "#ff2020";
+      ctx.fillRect(0, 0, source.width, source.height);
+      return source.toDataURL().split(",")[1];
+    });
+    await page
+      .locator(".deckTools")
+      .getByRole("button", { name: "Vault" })
+      .click();
+    await page.locator(".vault input[type=file]").setInputFiles({
+      name: "smoke-wall.png",
+      mimeType: "image/png",
+      buffer: Buffer.from(png, "base64"),
+    });
+    const hasPhoto = () => {
+      const canvas = document.querySelector("canvas");
+      if (!canvas) return false;
+      const [r, g] = canvas
+        .getContext("2d")
+        .getImageData(canvas.width / 2, canvas.height * 0.41, 1, 1).data;
+      return r - g > 100;
+    };
+    await output.waitForFunction(hasPhoto);
+    console.log("Imported photo reached the running projector.");
+    const closed = output.waitForEvent("close", { timeout: 15000 });
+    await page
+      .getByRole("button", { name: "Stop output", exact: true })
+      .click();
+    await closed;
+    await start.waitFor();
+    await page
+      .getByRole("button", { name: "Project vault", exact: true })
+      .click();
+    await page.getByTitle("Rename project").click();
+    const name = page.getByRole("textbox", { name: "Project name" });
+    await name.fill("Smoke project");
+    await name.press("Enter");
+    await page.getByText("Smoke project ↗").waitFor();
+    await page.keyboard.press("Escape");
+    const reopened = host.waitForEvent("window", { timeout: 20000 });
+    await start.click();
+    const second = await reopened;
+    const escaped = second.waitForEvent("close", { timeout: 15000 });
+    await host.evaluate(({ BrowserWindow }) => {
+      const output = BrowserWindow.getAllWindows().find(
+        (w) => w.webContents.getURL() === "about:blank",
+      );
+      output.focus();
+      output.webContents.sendInputEvent({ type: "keyDown", keyCode: "Escape" });
+    });
+    await escaped;
+    await start.waitFor();
+    console.log("Clean 1920×1080 preview opened, drew content and closed.");
+  } finally {
+    await host.close();
+    fs.rmSync(profile, { recursive: true, force: true });
+  }
+}
+smoke().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
