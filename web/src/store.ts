@@ -18,6 +18,16 @@ import {
 } from "./geometry";
 import { focusView } from "./focusView";
 import { presentation, tracks } from "./timeline";
+import {
+  MAX_FILE_BYTES,
+  createMediaStore,
+  describeError,
+  desktopRequested,
+  formatBytes,
+  indexedDbBackend,
+  type MediaEntry,
+  type MediaKind,
+} from "./media";
 type Snapshot = { doc: Project; label: string; isTimelineEdit: boolean };
 const mapPad =
   typeof location !== "undefined" &&
@@ -34,6 +44,17 @@ const recovery = namespace + ".mapping.v1",
 export class Studio {
   readonly focus = focus;
   readonly mapPad = mapPad;
+  // The desktop shell opens the same build with ?desktop; only then do imported
+  // files get written to disk. A plain browser stays session-only.
+  readonly desktop =
+    typeof location !== "undefined" && desktopRequested(location.search);
+  readonly vault = this.desktop ? createMediaStore(indexedDbBackend()) : null;
+  /** Persisted library rows by file name; empty in the browser build. */
+  mediaEntries = new Map<string, MediaEntry>();
+  /** Last storage failure per file name, shown beside the tile. */
+  mediaErrors = new Map<string, string>();
+  mediaRestoring = false;
+  mediaBusy = false;
   mapBox: Rect | null = null;
   mapClose = true;
   get showsMapPad() {
@@ -172,6 +193,8 @@ export class Studio {
       this.mode = "Stage";
     }
     this.doc.lastMode = this.mode === "Stage" ? "mapping" : "play";
+    // Desktop picks up its library in the background; the browser build has none.
+    if (this.vault) void this.restoreMedia();
   }
   get portrait() {
     return (
@@ -268,7 +291,12 @@ export class Studio {
       (s) =>
         ["video", "image"].includes(s.input.kind) &&
         !s.input.name.includes("apex-demo-pulse") &&
-        !this.media.has(s.input.name),
+        !this.media.has(s.input.name) &&
+        // A row that is still being read back from disk is not missing yet.
+        !(
+          this.mediaEntries.has(s.input.name) &&
+          !this.mediaErrors.has(s.input.name)
+        ),
     );
   }
   hit = (x: number, y: number) =>
@@ -348,6 +376,158 @@ export class Studio {
     clearTimeout(this.timer);
     this.timer = window.setTimeout(this.flush, 250);
   };
+  private urls = new Map<string, string>();
+  /** Decodes a stored blob into the element the renderer draws. */
+  private async elementFor(name: string, blob: Blob, kind: MediaKind) {
+    const url = URL.createObjectURL(blob),
+      previous = this.media.get(name),
+      swap = () => {
+        const old = this.urls.get(name);
+        if (old) URL.revokeObjectURL(old);
+        this.urls.set(name, url);
+        if (previous instanceof HTMLVideoElement) previous.pause();
+      };
+    if (kind === "image") {
+      const img = new Image(),
+        loaded = await new Promise<boolean>((resolve) => {
+          img.onload = () => resolve(true);
+          img.onerror = () => resolve(false);
+          img.src = url;
+        });
+      if (!loaded) {
+        URL.revokeObjectURL(url);
+        throw new Error("Cannot decode this image");
+      }
+      swap();
+      this.media.set(name, img);
+      return img;
+    }
+    const v = document.createElement("video"),
+      ready = await new Promise<boolean>((resolve) => {
+        v.playsInline = true;
+        v.loop = true;
+        v.muted = this.preferences.muteImportedVideos;
+        v.onloadeddata = () => resolve(true);
+        v.onerror = () => resolve(false);
+        v.src = url;
+      });
+    if (!ready) {
+      URL.revokeObjectURL(url);
+      throw new Error("Video cannot be decoded by this player");
+    }
+    swap();
+    this.media.set(name, v);
+    return v;
+  }
+  /** Builds the session element and records the row; storage errors surface in the UI. */
+  adopt = async (name: string, blob: Blob, kind: MediaKind) => {
+    await this.elementFor(name, blob, kind);
+    this.mediaEntries.set(name, {
+      name,
+      kind,
+      type: blob.type,
+      size: blob.size,
+      savedAt: new Date().toISOString(),
+      blob,
+    });
+    this.mediaErrors.delete(name);
+    this.refresh();
+  };
+  /** Keeps an imported file on disk so a reopened project still finds it. */
+  remember = async (name: string, blob: Blob, kind: MediaKind) => {
+    if (!this.vault) return true;
+    if (blob.size > MAX_FILE_BYTES) {
+      this.mediaErrors.set(
+        name,
+        "Too large to keep (" + formatBytes(MAX_FILE_BYTES) + " limit)",
+      );
+      this.refresh();
+      return false;
+    }
+    this.mediaBusy = true;
+    this.refresh();
+    try {
+      await this.vault.save(name, blob, kind);
+      await this.adopt(name, blob, kind);
+      this.toast("Saved · " + name);
+      return true;
+    } catch (error) {
+      this.mediaErrors.set(name, describeError(error));
+      this.toast("Not saved · " + describeError(error));
+      return false;
+    } finally {
+      this.mediaBusy = false;
+      this.refresh();
+    }
+  };
+  /** Re-reads the library after a restart and rebuilds every playable element. */
+  restoreMedia = async () => {
+    if (!this.vault || this.mediaRestoring) return;
+    this.mediaRestoring = true;
+    this.refresh();
+    let rows: MediaEntry[] = [];
+    try {
+      rows = await this.vault.list();
+    } catch (error) {
+      this.toast("Media library unavailable · " + describeError(error));
+    }
+    for (const row of rows) {
+      this.mediaEntries.set(row.name, row);
+      if (this.media.has(row.name)) continue;
+      try {
+        await this.elementFor(row.name, row.blob, row.kind);
+        this.mediaErrors.delete(row.name);
+      } catch (error) {
+        this.mediaErrors.set(row.name, describeError(error));
+      }
+    }
+    this.mediaRestoring = false;
+    this.refresh();
+  };
+  /** Points a missing slot at a file the person picked. */
+  relink = async (name: string, file: File) => {
+    const kind: MediaKind = file.type.startsWith("image/")
+      ? "image"
+      : file.type.startsWith("video/")
+        ? "video"
+        : name.match(/\.(png|jpe?g|gif|webp|avif|heic|bmp)$/i)
+          ? "image"
+          : "video";
+    const saved = await this.remember(name, file, kind);
+    if (saved) this.toast("Relinked · " + name);
+    return saved;
+  };
+  /** Drops one file from disk and from this session. */
+  forget = async (name: string) => {
+    const element = this.media.get(name),
+      url = this.urls.get(name);
+    if (element instanceof HTMLVideoElement) element.pause();
+    if (url) URL.revokeObjectURL(url);
+    this.urls.delete(name);
+    this.media.delete(name);
+    this.mediaEntries.delete(name);
+    this.mediaErrors.delete(name);
+    if (this.vault)
+      try {
+        await this.vault.remove(name);
+      } catch (error) {
+        this.toast("Could not delete · " + describeError(error));
+      }
+    this.refresh();
+  };
+  /** Empties the desktop library; imported files on disk go away. */
+  forgetAll = async () => {
+    for (const name of [
+      ...new Set([...this.media.keys(), ...this.mediaEntries.keys()]),
+    ])
+      await this.forget(name);
+    this.mediaEntries.clear();
+    this.refresh();
+  };
+  /** IndexedDB is only reachable from a real window; tests get the browser path. */
+  get hasVault() {
+    return !!this.vault;
+  }
   begin = () => {
     if (!this.grouping) {
       this.grouping = true;
