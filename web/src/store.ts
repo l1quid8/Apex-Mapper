@@ -25,9 +25,21 @@ import {
   desktopRequested,
   formatBytes,
   indexedDbBackend,
+  kindOf,
   type MediaEntry,
   type MediaKind,
+  type MediaRecord,
 } from "./media";
+/** Stored rows are keyed by their trimmed name everywhere. */
+const key = (name: string) => name.trim() || name;
+/** Metadata only, so a saved 2 GB video is not also pinned in memory. */
+const record = (entry: MediaEntry): MediaRecord => ({
+  name: entry.name,
+  kind: entry.kind,
+  type: entry.type,
+  size: entry.size,
+  savedAt: entry.savedAt,
+});
 type Snapshot = { doc: Project; label: string; isTimelineEdit: boolean };
 const mapPad =
   typeof location !== "undefined" &&
@@ -50,11 +62,15 @@ export class Studio {
     typeof location !== "undefined" && desktopRequested(location.search);
   readonly vault = this.desktop ? createMediaStore(indexedDbBackend()) : null;
   /** Persisted library rows by file name; empty in the browser build. */
-  mediaEntries = new Map<string, MediaEntry>();
+  mediaEntries = new Map<string, MediaRecord>();
   /** Last storage failure per file name, shown beside the tile. */
   mediaErrors = new Map<string, string>();
   mediaRestoring = false;
-  mediaBusy = false;
+  /** Counts overlapping saves so one finishing early cannot hide the rest. */
+  mediaBusyCount = 0;
+  get mediaBusy() {
+    return this.mediaBusyCount > 0;
+  }
   mapBox: Rect | null = null;
   mapClose = true;
   get showsMapPad() {
@@ -287,12 +303,14 @@ export class Studio {
     return this.doc.play.slots[this.doc.play.activeSlotIndex];
   }
   get missing() {
+    // Nothing is reported missing while the library is still being read back.
+    if (this.mediaRestoring) return [];
     return this.doc.play.slots.filter(
       (s) =>
         ["video", "image"].includes(s.input.kind) &&
         !s.input.name.includes("apex-demo-pulse") &&
         !this.media.has(s.input.name) &&
-        // A row that is still being read back from disk is not missing yet.
+        // A row that is still decoding is not missing yet.
         !(
           this.mediaEntries.has(s.input.name) &&
           !this.mediaErrors.has(s.input.name)
@@ -390,8 +408,16 @@ export class Studio {
     if (kind === "image") {
       const img = new Image(),
         loaded = await new Promise<boolean>((resolve) => {
-          img.onload = () => resolve(true);
-          img.onerror = () => resolve(false);
+          img.onload = () => {
+            img.onload = null;
+            img.onerror = null;
+            resolve(true);
+          };
+          img.onerror = () => {
+            img.onload = null;
+            img.onerror = null;
+            resolve(false);
+          };
           img.src = url;
         });
       if (!loaded) {
@@ -407,8 +433,16 @@ export class Studio {
         v.playsInline = true;
         v.loop = true;
         v.muted = this.preferences.muteImportedVideos;
-        v.onloadeddata = () => resolve(true);
-        v.onerror = () => resolve(false);
+        v.onloadeddata = () => {
+          v.onloadeddata = null;
+          v.onerror = null;
+          resolve(true);
+        };
+        v.onerror = () => {
+          v.onloadeddata = null;
+          v.onerror = null;
+          resolve(false);
+        };
         v.src = url;
       });
     if (!ready) {
@@ -417,46 +451,55 @@ export class Studio {
     }
     swap();
     this.media.set(name, v);
+    // The renderer only draws video that is running, so start it here. A
+    // blocked autoplay retries muted; the stage offers a tap after that.
+    const started = await v.play().then(
+      () => true,
+      () => false,
+    );
+    if (!started) {
+      v.muted = true;
+      await v.play().catch(() => {});
+    }
     return v;
   }
-  /** Builds the session element and records the row; storage errors surface in the UI. */
-  adopt = async (name: string, blob: Blob, kind: MediaKind) => {
-    await this.elementFor(name, blob, kind);
-    this.mediaEntries.set(name, {
-      name,
-      kind,
-      type: blob.type,
-      size: blob.size,
-      savedAt: new Date().toISOString(),
-      blob,
-    });
-    this.mediaErrors.delete(name);
-    this.refresh();
-  };
   /** Keeps an imported file on disk so a reopened project still finds it. */
   remember = async (name: string, blob: Blob, kind: MediaKind) => {
     if (!this.vault) return true;
+    const file = key(name);
     if (blob.size > MAX_FILE_BYTES) {
       this.mediaErrors.set(
-        name,
+        file,
         "Too large to keep (" + formatBytes(MAX_FILE_BYTES) + " limit)",
       );
       this.refresh();
       return false;
     }
-    this.mediaBusy = true;
+    this.mediaBusyCount++;
     this.refresh();
     try {
-      await this.vault.save(name, blob, kind);
-      await this.adopt(name, blob, kind);
-      this.toast("Saved · " + name);
-      return true;
-    } catch (error) {
-      this.mediaErrors.set(name, describeError(error));
-      this.toast("Not saved · " + describeError(error));
-      return false;
+      // Decode first: a file this player cannot read must never reach disk,
+      // or it would fail again on every restart.
+      try {
+        await this.elementFor(file, blob, kind);
+      } catch (error) {
+        this.mediaErrors.set(file, describeError(error));
+        this.toast("Not saved · " + describeError(error));
+        return false;
+      }
+      try {
+        const entry = await this.vault.save(file, blob, kind);
+        this.mediaEntries.set(entry.name, record(entry));
+        this.mediaErrors.delete(entry.name);
+        this.toast("Saved · " + entry.name);
+        return true;
+      } catch (error) {
+        this.mediaErrors.set(file, describeError(error));
+        this.toast("Not saved · " + describeError(error));
+        return false;
+      }
     } finally {
-      this.mediaBusy = false;
+      this.mediaBusyCount = Math.max(0, this.mediaBusyCount - 1);
       this.refresh();
     }
   };
@@ -471,8 +514,11 @@ export class Studio {
     } catch (error) {
       this.toast("Media library unavailable · " + describeError(error));
     }
+    // Every row is known before the first decode, so a slot is never briefly
+    // reported missing just because its turn has not come yet.
+    for (const row of rows) this.mediaEntries.set(row.name, record(row));
+    this.refresh();
     for (const row of rows) {
-      this.mediaEntries.set(row.name, row);
       if (this.media.has(row.name)) continue;
       try {
         await this.elementFor(row.name, row.blob, row.kind);
@@ -486,30 +532,32 @@ export class Studio {
   };
   /** Points a missing slot at a file the person picked. */
   relink = async (name: string, file: File) => {
-    const kind: MediaKind = file.type.startsWith("image/")
-      ? "image"
-      : file.type.startsWith("video/")
-        ? "video"
-        : name.match(/\.(png|jpe?g|gif|webp|avif|heic|bmp)$/i)
-          ? "image"
-          : "video";
-    const saved = await this.remember(name, file, kind);
-    if (saved) this.toast("Relinked · " + name);
-    return saved;
+    const file_ = key(name),
+      kind = kindOf(file, file.name || file_);
+    const saved = await this.remember(file_, file, kind);
+    if (!saved) return false;
+    // A relinked file may be the other kind, so slots naming it follow along.
+    this.edit("Relink " + file_, () => {
+      for (const s of this.doc.play.slots)
+        if (s.input.name === file_) s.input.kind = kind;
+    });
+    this.toast("Relinked · " + file_);
+    return true;
   };
   /** Drops one file from disk and from this session. */
   forget = async (name: string) => {
-    const element = this.media.get(name),
-      url = this.urls.get(name);
+    const file = key(name),
+      element = this.media.get(file),
+      url = this.urls.get(file);
     if (element instanceof HTMLVideoElement) element.pause();
     if (url) URL.revokeObjectURL(url);
-    this.urls.delete(name);
-    this.media.delete(name);
-    this.mediaEntries.delete(name);
-    this.mediaErrors.delete(name);
+    this.urls.delete(file);
+    this.media.delete(file);
+    this.mediaEntries.delete(file);
+    this.mediaErrors.delete(file);
     if (this.vault)
       try {
-        await this.vault.remove(name);
+        await this.vault.remove(file);
       } catch (error) {
         this.toast("Could not delete · " + describeError(error));
       }
@@ -522,6 +570,13 @@ export class Studio {
     ])
       await this.forget(name);
     this.mediaEntries.clear();
+    // The engine clears every row, including ones this session never loaded.
+    if (this.vault)
+      try {
+        await this.vault.clear();
+      } catch (error) {
+        this.toast("Could not delete · " + describeError(error));
+      }
     this.refresh();
   };
   /** IndexedDB is only reachable from a real window; tests get the browser path. */

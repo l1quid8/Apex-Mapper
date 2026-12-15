@@ -67,8 +67,8 @@ function MediaLibrary({ app }: Props) {
         {formatBytes(total)}
       </summary>
       <p>
-        Imported files are kept on this Mac so a reopened project still plays.
-        Clearing removes them from disk; projects keep the file names.
+        Imported files are kept on this device so a reopened project still
+        plays. Clearing removes them from disk; projects keep the file names.
       </p>
       {app.mediaRestoring && <p role="status">Reading saved media…</p>}
       {!rows.length && !app.mediaRestoring && <p>Nothing saved yet.</p>}
@@ -86,7 +86,7 @@ function MediaLibrary({ app }: Props) {
               <span>{app.media.has(row.name) ? "Ready" : "Not loaded"}</span>
             )}
             <button
-              aria-label={"Remove " + row.name + " from this Mac"}
+              aria-label={"Remove " + row.name + " from this device"}
               onClick={() => void app.forget(row.name)}
             >
               <Trash2 />
@@ -101,7 +101,7 @@ function MediaLibrary({ app }: Props) {
               confirm(
                 "Delete " +
                   rows.length +
-                  " saved file(s) from this Mac? Projects keep their file names and will show as missing.",
+                  " saved file(s) from this device? Projects keep their file names and will show as missing.",
               )
             )
               void app.forgetAll();
