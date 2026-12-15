@@ -77,6 +77,7 @@ import { Tune } from "./Tune";
 import { Crop } from "./Crop";
 import { Effects } from "./Effects";
 import "./desktop.css";
+import "./desktop-fx.css";
 
 type Icon = LucideIcon;
 const clock = (t: number) =>
