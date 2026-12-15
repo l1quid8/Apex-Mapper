@@ -38,3 +38,6 @@
 .dtInspectorBody .effects .palette > strong {
   flex-basis: 100%;
 }
+.dtInspectorBody .effects {
+  flex: none;
+}
