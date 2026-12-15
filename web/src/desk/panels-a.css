@@ -1,0 +1,224 @@
+/* Media and Project dock panels. Each panel root is a size container so the
+   same panel fits a 200–560px side dock and a 92–720px bottom dock. */
+
+.dkPanel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.dkPanel .dtFile:focus-within {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* ── Media ─────────────────────────────────────────────────────────── */
+.dkMedia {
+  container: dkmedia / size;
+}
+.dkMediaBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+  padding: 10px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.dkMediaBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+}
+.dkMediaBar .dtSearch {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.dkMediaBar .dtCount {
+  flex: none;
+}
+.dkMediaBar .dtChips {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.dkMediaBar .dtImport {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.dkMedia .dtFile {
+  max-width: 100%;
+}
+/* The tiles scroll on their own so search and filters stay in view; when the
+   dock is too short even for that, the whole body scrolls. */
+.dkTileGrid.dtTileGrid {
+  flex: 1 1 0;
+  min-height: 160px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding-right: 0;
+}
+.dkMediaMore {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: none;
+  min-width: 0;
+}
+.dkRelink {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.dkRelink > span:first-child {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+.dkMedia .library {
+  overflow-wrap: anywhere;
+}
+.dkMedia .libraryRow {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.dkMedia .libraryRow > span {
+  min-width: 0;
+}
+
+/* Room for more than two columns: tiles keep a readable width. */
+@container dkmedia (width >= 360px) {
+  .dkTileGrid.dtTileGrid {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  }
+}
+/* Wide: search, chips and import share one row. */
+@container dkmedia (width >= 720px) {
+  .dkMediaBar .dtSearch {
+    flex: 0 1 280px;
+  }
+  .dkMediaBar .dtChips {
+    flex: 1 1 200px;
+  }
+  .dkMediaBar .dtImport {
+    flex: none;
+    flex-wrap: nowrap;
+  }
+}
+/* Short and wide (a low bottom dock): controls on the left, tiles scroll on
+   the right so they stay in view. */
+@container dkmedia (height < 300px) and (width >= 520px) {
+  .dkMediaBody {
+    display: grid;
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 6px 12px;
+    padding: 8px 12px;
+  }
+  .dkMediaBar {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 6px;
+  }
+  .dkMediaBar .dtSearch {
+    flex: 1 1 160px;
+  }
+  .dkMediaBar .dtChips,
+  .dkMediaBar .dtImport {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+  }
+  .dkMediaMore {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .dkTileGrid.dtTileGrid {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: stretch;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+/* Very low: thumbnails become strips so a whole tile fits the dock. */
+@container dkmedia (height < 160px) {
+  .dkTileGrid .dtTileArt {
+    aspect-ratio: auto;
+    height: 32px;
+  }
+  .dkMediaMore .dtHint {
+    display: none;
+  }
+}
+
+/* ── Project ───────────────────────────────────────────────────────── */
+.dkProject {
+  container: dkproject / inline-size;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.dkProjectBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.dkProjectGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.dkProject .dtField.wide {
+  white-space: normal;
+}
+.dkProject .dtFreeTier {
+  margin-top: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dkProject .dtFreeTier > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container dkproject (width >= 420px) {
+  .dkProjectChecks.dtChecks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Bottom dock: settings sit side by side instead of in one tall column. */
+@container dkproject (width >= 720px) {
+  .dkProjectBody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    align-items: start;
+    column-gap: 20px;
+  }
+  .dkProjectChecks.dtChecks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The legacy left column hosts the panels until the dock workspace lands. */
+.dtPanel.dkHost {
+  padding: 0;
+  gap: 0;
+}
