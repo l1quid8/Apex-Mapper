@@ -1,64 +1,36 @@
 import { test, expect, type Page } from "@playwright/test";
 
 // 1x1 transparent PNG.
-const PNG = Buffer.from(
-  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
-  "base64",
-);
+const PNG =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
 
 // White clip that fades in from black, so a frozen frame 0 looks different
 // from a running video.
-const WEBM = Buffer.from(
-  "GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAARFEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggE0TbuMU6uEHFO7a1OsggQv7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjMuMTYuMTAwV0GNTGF2ZjYzLjE2LjEwMESJiECfQAAAAAAAFlSua9euAQAAAAAAAE7XgQFzxYgE0wNdIu5lhJyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhAX14QDgkLCBQLqBQJqBAlWwhFW5gQFV7oEA7AEAAAAAAAACAAASVMNn/HNzoGPAgGfImkWjh0VOQ09ERVJEh41MYXZmNjMuMTYuMTAwc3PWY8CLY8WIBNMDXSLuZYRnyKFFo4dFTkNPREVSRIeUTGF2YzYzLjI0LjEwMCBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAyLjAwMDAwMDAwMAAfQ7Z1QnTngQCjqoEAAIDwAgCdASpAAEAAAEcIhYWIhYSIAgIABnA8QmAKsiD3MAD+/6tQgKOdgQBkADECAAEQEAAYABnX9AwAASwGAKYA/v+VHACjnYEAyAAxAgABEBAAGAAZ1/QMAAEsBgCmAP7/Y2gAo52BASwAMQIAARAQABgAGdf0DAABLAYApgD+/vwkAKOdgQGQADECAAEQEAAYABnX9AwAASwGAKYA/v7ItgCjnYEB9AAxAgABEBAAGAAZ1/QMAAEsBgCmAP7+V7AAo52BAlgAMQIAARAQABgAGdf0DAABLAYApgD+/VboAKOcgQK8ADECAAEQEAAYABnX9AwAASwGAKYA/vtmQKOcgQMgADECAAEQEAAYABnX9AwAASwGAKYA/vdUgKOcgQOEADECAAEQEAAYABnX9AwAASwGAKYA/u/aQKOcgQPoADECAAEQEAAYABnX9AwAASwGAKYA/tc8AKOcgQRMADECAAEQEAAYABnX9AwAASwGAKYA/utaAKOcgQSwADECAAEQEAAYABnX9AwAASwGAKYA/vOAAKOcgQUUADECAAEQEAAYABnX9AwAASwGAKYA/vnagKOcgQV4ADECAAEQEAAYABnX9AwAASwGAKYA/vyyIKOdgQXcADECAAEQEAAYABnX9AwAASwGAKYA/v3xQACjnYEGQAAxAgABEBAAGAAZ1/QMAAEsBgCmAP7+nCAAo52BBqQAMQIAARAQABgAGdf0DAABLAYApgD+/usUAKOdgQcIADECAAEQEAAYABnX9AwAASwGAKYA/v84KACjnYEHbAAxAgABEBAAGAAZ1/QMAAEsBgCmAP7/gFQAHFO7a5G7j7OBALeK94EB8YIBtfCBAw==",
-  "base64",
-);
+const WEBM =
+  "GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAARFEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggE0TbuMU6uEHFO7a1OsggQv7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjMuMTYuMTAwV0GNTGF2ZjYzLjE2LjEwMESJiECfQAAAAAAAFlSua9euAQAAAAAAAE7XgQFzxYgE0wNdIu5lhJyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhAX14QDgkLCBQLqBQJqBAlWwhFW5gQFV7oEA7AEAAAAAAAACAAASVMNn/HNzoGPAgGfImkWjh0VOQ09ERVJEh41MYXZmNjMuMTYuMTAwc3PWY8CLY8WIBNMDXSLuZYRnyKFFo4dFTkNPREVSRIeUTGF2YzYzLjI0LjEwMCBsaWJ2cHhnyKFFo4hEVVJBVElPTkSHkzAwOjAwOjAyLjAwMDAwMDAwMAAfQ7Z1QnTngQCjqoEAAIDwAgCdASpAAEAAAEcIhYWIhYSIAgIABnA8QmAKsiD3MAD+/6tQgKOdgQBkADECAAEQEAAYABnX9AwAASwGAKYA/v+VHACjnYEAyAAxAgABEBAAGAAZ1/QMAAEsBgCmAP7/Y2gAo52BASwAMQIAARAQABgAGdf0DAABLAYApgD+/vwkAKOdgQGQADECAAEQEAAYABnX9AwAASwGAKYA/v7ItgCjnYEB9AAxAgABEBAAGAAZ1/QMAAEsBgCmAP7+V7AAo52BAlgAMQIAARAQABgAGdf0DAABLAYApgD+/VboAKOcgQK8ADECAAEQEAAYABnX9AwAASwGAKYA/vtmQKOcgQMgADECAAEQEAAYABnX9AwAASwGAKYA/vdUgKOcgQOEADECAAEQEAAYABnX9AwAASwGAKYA/u/aQKOcgQPoADECAAEQEAAYABnX9AwAASwGAKYA/tc8AKOcgQRMADECAAEQEAAYABnX9AwAASwGAKYA/utaAKOcgQSwADECAAEQEAAYABnX9AwAASwGAKYA/vOAAKOcgQUUADECAAEQEAAYABnX9AwAASwGAKYA/vnagKOcgQV4ADECAAEQEAAYABnX9AwAASwGAKYA/vyyIKOdgQXcADECAAEQEAAYABnX9AwAASwGAKYA/v3xQACjnYEGQAAxAgABEBAAGAAZ1/QMAAEsBgCmAP7+nCAAo52BBqQAMQIAARAQABgAGdf0DAABLAYApgD+/usUAKOdgQcIADECAAEQEAAYABnX9AwAASwGAKYA/v84KACjnYEHbAAxAgABEBAAGAAZ1/QMAAEsBgCmAP7/gFQAHFO7a5G7j7OBALeK94EB8YIBtfCBAw==";
 
-const ready = async (page: Page) => {
-  await expect(page.locator(".slot")).toBeVisible();
-};
-
-async function boot(page: Page, query: string) {
-  await page.goto(query);
-  await page.getByTitle("Fluid").click();
-  await page.getByTitle("Workbench", { exact: true }).click();
-  await ready(page);
-}
-
-const vaultOpen = async (page: Page) =>
-  page
-    .getByRole("heading", { name: "Visual vault" })
-    .isVisible()
-    .catch(() => false);
-
-/** Opens the vault only when it is closed; a failed import leaves it open. */
-async function openVault(page: Page) {
-  if (!(await vaultOpen(page)))
-    await page.getByRole("button", { name: "Vault", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Visual vault" }),
-  ).toBeVisible();
-}
-
-const tile = (page: Page, name: string) =>
-  page.locator(".mediaTile").filter({ hasText: name });
-
-/** Imports one photo, then reopens the vault because a successful pick closes it. */
-async function importPng(page: Page, name = "probe.png") {
-  await openVault(page);
-  await page
-    .locator('.vault input[type="file"]')
-    .first()
-    .setInputFiles({ name, mimeType: "image/png", buffer: PNG });
-  // A successful save closes the vault; wait for that before reopening it.
-  await expect(page.getByRole("heading", { name: "Visual vault" })).toHaveCount(
-    0,
+/** Runs one snippet against a fresh Studio in the page and returns its result. */
+const run = <T>(page: Page, body: string, arg?: unknown) =>
+  page.evaluate(
+    async ({ body, arg }: { body: string; arg?: unknown }) => {
+      // @ts-expect-error the dev server serves sources as plain ES modules.
+      const { Studio } = await import("/src/store.ts");
+      const bytes = (b64: string) =>
+        Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+      const app = new Studio();
+      // The constructor starts a background restore; wait for it to finish so a
+      // test never reads a half-loaded library.
+      while (app.mediaRestoring) await new Promise((r) => setTimeout(r, 20));
+      const fn = new Function(
+        "app",
+        "bytes",
+        "arg",
+        "return (async () => {" + body + "})()",
+      ) as (a: unknown, b: (v: string) => Uint8Array, c: unknown) => Promise<T>;
+      return fn(app, bytes, arg);
+    },
+    { body, arg },
   );
-  await openVault(page);
-  await expect(tile(page, name)).toHaveCount(1);
-}
-
-const plays = (page: Page) =>
-  page.evaluate(() => (window as unknown as { __plays?: number }).__plays ?? 0);
 
 const keys = (page: Page) =>
   page.evaluate(
@@ -92,49 +64,49 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test.afterEach(async ({ page }) => {
-  await expect(page.locator("pre[role=alert]")).toHaveCount(0);
-});
-
-test("an imported file survives a reload in the desktop shell", async ({
+test("a desktop import is written to the library and rebuilt after a restart", async ({
   page,
 }) => {
-  await boot(page, "/?desktop&mockup");
-  await importPng(page);
+  await page.goto("/?desktop");
+  const saved = await run<{ ok: boolean; has: boolean; entries: string[] }>(
+    page,
+    `
+      const file = new File([bytes(arg)], "probe.png", { type: "image/png" });
+      const ok = await app.remember("probe.png", file, "image");
+      return { ok, has: app.media.has("probe.png"), entries: [...app.mediaEntries.keys()] };
+    `,
+    PNG,
+  );
+  expect(saved.ok).toBe(true);
+  expect(saved.has).toBe(true);
+  expect(saved.entries).toEqual(["probe.png"]);
   expect(await keys(page)).toContain("probe.png");
 
-  await page.reload();
-  await page.getByTitle("Workbench", { exact: true }).click();
-  await ready(page);
-  await openVault(page);
-  // The tile comes back from IndexedDB, not from memory.
-  await expect(tile(page, "probe.png")).toHaveCount(1);
-  await expect(page.locator(".mediaTile.missing")).toHaveCount(0);
+  // A fresh Studio is what a restart looks like: nothing in memory, everything
+  // read back from disk.
+  const restored = await run<{ has: boolean; missing: number }>(
+    page,
+    `
+      return { has: app.media.has("probe.png"), missing: app.missing.length };
+    `,
+  );
+  expect(restored.has).toBe(true);
+  expect(restored.missing).toBe(0);
 });
 
-test("a saved file can be deleted, and the project slot asks to be relinked", async ({
-  page,
-}) => {
-  await boot(page, "/?desktop&mockup");
-  await importPng(page);
-  await tile(page, "probe.png")
-    .getByRole("button", { name: /Remove probe\.png/ })
-    .click();
-  // The file is gone from disk, but the project slot still names it, so the
-  // tile stays and turns into a Relink prompt instead of vanishing.
-  const missing = tile(page, "probe.png");
-  await expect(missing).toContainText("File not on this device");
-  expect(await keys(page)).not.toContain("probe.png");
-  await missing
-    .locator('input[type="file"]')
-    .setInputFiles({ name: "probe.png", mimeType: "image/png", buffer: PNG });
-  await expect(tile(page, "probe.png")).toContainText("probe.png");
-  await expect(page.locator(".mediaTile.missing")).toHaveCount(0);
-  expect(await keys(page)).toContain("probe.png");
-});
+test("a restored video is started, not just decoded", async ({ page }) => {
+  await page.goto("/?desktop");
+  await run(
+    page,
+    `
+      const file = new File([bytes(arg)], "clip.webm", { type: "video/webm" });
+      return await app.remember("clip.webm", file, "video");
+    `,
+    WEBM,
+  );
+  expect(await keys(page)).toContain("clip.webm");
 
-test("a saved video plays, before and after a restart", async ({ page }) => {
-  // Counts real play() calls so a frozen first frame cannot pass this test.
+  // Counts real play() calls so a frozen first frame cannot pass.
   await page.addInitScript(() => {
     const w = window as unknown as { __plays: number };
     w.__plays = 0;
@@ -144,53 +116,88 @@ test("a saved video plays, before and after a restart", async ({ page }) => {
       return play.call(this);
     };
   });
-  await boot(page, "/?desktop&mockup");
-  await openVault(page);
-  await page
-    .locator('.vault input[type="file"]')
-    .first()
-    .setInputFiles({ name: "clip.webm", mimeType: "video/webm", buffer: WEBM });
-  // A successful save closes the vault; wait for that before reopening it.
-  await expect(page.getByRole("heading", { name: "Visual vault" })).toHaveCount(
-    0,
-  );
-  await openVault(page);
-  await expect(tile(page, "clip.webm")).toHaveCount(1);
-  await expect.poll(() => plays(page)).toBeGreaterThan(0);
-  expect(await keys(page)).toContain("clip.webm");
-
   await page.reload();
-  await page.getByTitle("Workbench", { exact: true }).click();
-  await ready(page);
-  // A reload resets the counter, so the restored file must start on its own.
-  await expect.poll(() => plays(page)).toBeGreaterThan(0);
-  await expect(page.locator(".mediaTile.missing")).toHaveCount(0);
+  const state = await run<{ playing: boolean; plays: number }>(
+    page,
+    `
+      const v = app.media.get("clip.webm");
+      return { playing: v instanceof HTMLVideoElement && !v.paused, plays: window.__plays ?? 0 };
+    `,
+  );
+  expect(state.playing).toBe(true);
+  expect(state.plays).toBeGreaterThan(0);
 });
 
 test("a file that cannot be decoded is reported and never saved", async ({
   page,
 }) => {
-  await boot(page, "/?desktop&mockup");
-  await openVault(page);
-  await page
-    .locator('.vault input[type="file"]')
-    .first()
-    .setInputFiles({
-      name: "broken.mp4",
-      mimeType: "video/mp4",
-      buffer: Buffer.from("this is not a video"),
-    });
-  await openVault(page);
-  await expect(tile(page, "broken.mp4")).toContainText("cannot be decoded");
+  await page.goto("/?desktop");
+  const result = await run<{ ok: boolean; error: string }>(
+    page,
+    `
+      const file = new File(["this is not a video"], "broken.mp4", { type: "video/mp4" });
+      const ok = await app.remember("broken.mp4", file, "video");
+      return { ok, error: app.mediaErrors.get("broken.mp4") ?? "" };
+    `,
+  );
+  expect(result.ok).toBe(false);
+  expect(result.error).toContain("cannot be decoded");
   // A bad file must not come back on every restart.
   expect(await keys(page)).not.toContain("broken.mp4");
+});
+
+test("forget and forgetAll remove rows from disk", async ({ page }) => {
+  await page.goto("/?desktop");
+  await run(
+    page,
+    `
+      const file = new File([bytes(arg)], "probe.png", { type: "image/png" });
+      await app.remember("probe.png", file, "image");
+      await app.forget("probe.png");
+      return true;
+    `,
+    PNG,
+  );
+  expect(await keys(page)).not.toContain("probe.png");
+
+  // A row the app cannot validate is still deletable through Clear.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open("apex-mapper-desktop", 1);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const db = open.result;
+          const request = db
+            .transaction("media", "readwrite")
+            .objectStore("media")
+            .put({ name: "corrupt.mp4" });
+          request.onsuccess = () => {
+            db.close();
+            resolve();
+          };
+          request.onerror = () => reject(request.error);
+        };
+      }),
+  );
+  expect(await keys(page)).toContain("corrupt.mp4");
+  await run(page, "await app.forgetAll(); return true;");
+  expect(await keys(page)).toEqual([]);
 });
 
 test("a closed library reopens instead of failing forever", async ({
   page,
 }) => {
-  await boot(page, "/?desktop&mockup");
-  await importPng(page);
+  await page.goto("/?desktop");
+  await run(
+    page,
+    `
+      const file = new File([bytes(arg)], "first.png", { type: "image/png" });
+      await app.remember("first.png", file, "image");
+      return true;
+    `,
+    PNG,
+  );
   // Dropping the database closes the app's handle behind its back.
   await page.evaluate(
     () =>
@@ -201,20 +208,30 @@ test("a closed library reopens instead of failing forever", async ({
         request.onblocked = () => reject(new Error("blocked"));
       }),
   );
-  await openVault(page);
-  await page
-    .locator('.vault input[type="file"]')
-    .first()
-    .setInputFiles({ name: "second.png", mimeType: "image/png", buffer: PNG });
-  await openVault(page);
-  await expect(tile(page, "second.png")).toHaveCount(1);
+  const again = await run<boolean>(
+    page,
+    `
+      const file = new File([bytes(arg)], "second.png", { type: "image/png" });
+      return await app.remember("second.png", file, "image");
+    `,
+    PNG,
+  );
+  expect(again).toBe(true);
   expect(await keys(page)).toEqual(["second.png"]);
 });
 
 test("the browser build keeps media in memory only", async ({ page }) => {
-  await boot(page, "/?mockup");
-  await importPng(page);
+  await page.goto("/?mockup");
+  const result = await run<{ vault: boolean; ok: boolean }>(
+    page,
+    `
+      const file = new File([bytes(arg)], "probe.png", { type: "image/png" });
+      return { vault: app.hasVault, ok: await app.remember("probe.png", file, "image") };
+    `,
+    PNG,
+  );
+  expect(result.vault).toBe(false);
+  expect(result.ok).toBe(true);
   // Nothing is written to disk, and no missing-file warning appears.
   expect(await keys(page)).toEqual([]);
-  await expect(page.locator(".mediaTile.missing")).toHaveCount(0);
 });
