@@ -1,0 +1,160 @@
+name: desktop
+
+# Builds the macOS, Windows and Linux desktop app on every pull request and uploads
+# unsigned artifacts for testing. Nothing here is signed or notarized, so these builds
+# are for local testing only, not for release.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  # The lazylighting/ LFS binaries are large and nothing here reads them.
+  GIT_LFS_SKIP_SMUDGE: '1'
+  # Unsigned builds only: stop electron-builder hunting for a signing identity.
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      # shaders.mjs runs from the prebuild and pretest hooks and slices the iOS .metal
+      # files, so this job also proves an iOS shader edit did not break the web renderer.
+      - name: Install the web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Build the web app
+        working-directory: web
+        run: npm run build
+
+      - name: Test the web app
+        working-directory: web
+        run: npm test
+
+  package:
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            name: mac
+            artifact: mac
+            files: desktop/release/*.zip
+          - os: windows-latest
+            name: windows
+            artifact: windows
+            files: desktop/release/*.exe
+          - os: ubuntu-latest
+            name: linux
+            artifact: linux
+            files: desktop/release/*.AppImage
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+
+      # desktop/ lands alongside this workflow, so a branch without it yet reports a
+      # notice instead of failing on a missing folder. Once desktop/package.json exists
+      # its scripts are checked, so a missing package script is an error, not a skip.
+      - name: Look for the desktop app
+        id: probe
+        shell: bash
+        run: |
+          if [ ! -f desktop/package.json ]; then
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::desktop/package.json is not on this branch, so there is nothing to package yet."
+            exit 0
+          fi
+          echo "present=true" >> "$GITHUB_OUTPUT"
+          if [ -f desktop/package-lock.json ]; then
+            echo "lock=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "lock=false" >> "$GITHUB_OUTPUT"
+          fi
+          scripts=$(node -p "Object.keys(require('./desktop/package.json').scripts || {}).join(' ')")
+          case " $scripts " in
+            *" test "*) echo "test=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "test=false" >> "$GITHUB_OUTPUT" ;;
+          esac
+          case " $scripts " in
+            *" package "*) echo "package=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "package=false" >> "$GITHUB_OUTPUT"
+               echo "::error::desktop/package.json has no package script."
+               exit 1 ;;
+          esac
+
+      # The desktop build embeds web/dist, so every platform rebuilds it here. The web
+      # job above already ran the web tests once; this only needs the built output.
+      - name: Install the web dependencies
+        if: steps.probe.outputs.present == 'true'
+        working-directory: web
+        run: npm ci
+
+      - name: Build the web app
+        if: steps.probe.outputs.present == 'true'
+        working-directory: web
+        run: npm run build
+
+      - name: Install the desktop dependencies
+        if: steps.probe.outputs.present == 'true' && steps.probe.outputs.lock == 'true'
+        working-directory: desktop
+        run: npm ci
+
+      # Until desktop/package-lock.json is committed, fall back to a plain install so the
+      # PR still produces artifacts.
+      - name: Install the desktop dependencies without a lock file
+        if: steps.probe.outputs.present == 'true' && steps.probe.outputs.lock != 'true'
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Test the desktop app
+        if: steps.probe.outputs.present == 'true' && steps.probe.outputs.test == 'true'
+        working-directory: desktop
+        run: npm test
+
+      - name: Package the desktop app
+        if: steps.probe.outputs.present == 'true'
+        working-directory: desktop
+        run: npm run package
+
+      - name: List the packaged files
+        if: steps.probe.outputs.present == 'true'
+        shell: bash
+        run: ls -R desktop/release
+
+      - name: Upload the unsigned ${{ matrix.name }} build
+        if: steps.probe.outputs.present == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: apex-mapper-${{ matrix.artifact }}
+          path: ${{ matrix.files }}
+          if-no-files-found: error
+          retention-days: 14
