@@ -1,0 +1,84 @@
+/* Output bar: summary, watermark chip and the Output settings popover. The
+   bar itself reuses the .dtOut* styles from desktop.css. */
+.dkOutEnd {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.dkOutSummary {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #e8eef7;
+  white-space: nowrap;
+}
+.dkOutFps {
+  white-space: nowrap;
+}
+.dkOutSettings {
+  position: relative;
+}
+.dkOutSettings > button {
+  gap: 6px;
+}
+.dtRoot .dkOutWatermark {
+  min-height: 26px;
+  padding: 0 10px;
+  border-radius: 20px;
+  border: 1px solid #ffb02e66;
+  background: #ffb02e14;
+  color: #ffd38a;
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.dkOutPopover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  gap: 10px;
+  width: min(300px, calc(100vw - 24px));
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #0d1118;
+  box-shadow: 0 12px 32px #000a;
+}
+.dkOutPopover .dtField {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+}
+.dkOutPopover .dtField select {
+  width: 100%;
+}
+.dkOutPopover > button {
+  justify-self: start;
+  gap: 6px;
+}
+/* The notice sits in normal flow at the end of the popover, so it can never
+   cover a control. */
+.dkOutNotice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #ffb02e66;
+  background: #ffb02e14;
+  color: #ffd38a;
+  font-size: 12px;
+}
+.dkOutNotice span {
+  flex: 1;
+  min-width: 0;
+}
+.dkOutNotice button {
+  flex: none;
+}
+/* With the output bar mounted the shared floating watermark banner gives way:
+   the notice shows as the chip in the bar and the full line in the popover. */
+main.dtRoot:has(.dkOutBar) > .paywallBanner {
+  display: none;
+}
