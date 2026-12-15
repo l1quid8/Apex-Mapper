@@ -18,6 +18,12 @@ import {
 } from "./geometry";
 import { focusView } from "./focusView";
 import { presentation, tracks } from "./timeline";
+import {
+  allowsAdding,
+  isOverCap,
+  Paywall,
+  type PaywallReason,
+} from "./paywall";
 type Snapshot = { doc: Project; label: string; isTimelineEdit: boolean };
 const mapPad =
   typeof location !== "undefined" &&
@@ -143,6 +149,30 @@ export class Studio {
   recoveryCleared = false;
   timer = 0;
   toastTimer = 0;
+  // Free tier (docs/paywall.md). One meter per browser, shared by every study variant.
+  paywall = new Paywall(
+    typeof localStorage === "undefined" ? null : localStorage,
+  );
+  /** Non-null while the paywall sheet should show. */
+  paywallReason: PaywallReason | null = null;
+  /** Every path that adds shapes calls this first with the number it is about to add. */
+  requestShapeCapacity = (count: number) => {
+    if (allowsAdding(count, this.warps.length, this.paywall.entitlement))
+      return true;
+    this.paywallReason = "shapeCap";
+    this.refresh();
+    return false;
+  };
+  get isProjectOverCap() {
+    return isOverCap(this.warps.length, this.paywall.entitlement);
+  }
+  /** Free, and either the allowance is used up or the project is over the cap. Projector output only. */
+  get watermarkActive() {
+    return (
+      this.paywall.entitlement === "free" &&
+      (this.paywall.status.kind === "locked" || this.isProjectOverCap)
+    );
+  }
   constructor() {
     if (typeof window === "undefined") return;
     try {

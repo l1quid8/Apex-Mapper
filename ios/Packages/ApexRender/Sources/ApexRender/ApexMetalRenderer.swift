@@ -45,6 +45,14 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
     private let stateLock = NSLock()
     private var batches: [RenderSlotBatch] = []
     private var projectionConfig = RenderProjectionConfig()
+    private var watermark = WatermarkStyle.off
+
+    /// The watermark this renderer was last told to draw. `.off` unless the paywall turned it on.
+    public var currentWatermark: WatermarkStyle {
+        stateLock.lock()
+        defer { stateLock.unlock() }
+        return watermark
+    }
 
     /// Compiles `ApexShaders.metal` from the package bundle for a given Metal device.
     public static func makeShaderLibrary(device: MTLDevice) throws -> MTLLibrary {
@@ -196,7 +204,8 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         document: MappingDocument,
         selectedWarpID: String? = nil,
         showsTestPattern: Bool = false,
-        syncVideoPool: Bool = true
+        syncVideoPool: Bool = true,
+        watermark: WatermarkStyle = .off
     ) {
         let compiled: [RenderSlotBatch]
         if mode == .sourcePreview {
@@ -223,6 +232,7 @@ public final class ApexMetalRenderer: NSObject, MTKViewDelegate {
         stateLock.lock()
         batches = compiled
         projectionConfig = config
+        self.watermark = watermark
         stateLock.unlock()
     }
 
