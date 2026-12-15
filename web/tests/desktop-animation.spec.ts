@@ -253,8 +253,9 @@ test("animating targets the playhead occurrence of a repeated scene", async ({
       page.evaluate(() => {
         const key = Object.keys(localStorage).find((k) =>
           k.endsWith(".mapping.v1"),
-        )!;
-        const doc = JSON.parse(localStorage.getItem(key)!);
+        );
+        const doc = key ? JSON.parse(localStorage.getItem(key)!) : null;
+        if (!doc) return null;
         return doc.play.show.clips.map(
           (c: { apexParamLanes: unknown[] }) => c.apexParamLanes.length,
         );
