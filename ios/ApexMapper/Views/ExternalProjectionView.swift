@@ -16,6 +16,21 @@ struct ExternalProjectionView: View {
         store.editorMode == .mapping && !store.isTimelinePreviewActive && !store.showsTestPattern
     }
 
+    /// What the projector's Metal view draws. A free projector in Map mode shows only the calibration
+    /// pattern over black, so its slots are dropped.
+    var renderedDocument: MappingDocument {
+        var rendered = store.presentationDocument
+        if showsExternalMappingOverlay && store.suppressesProjectorContentWhileMapping {
+            rendered.play.slots = []
+        }
+        return rendered
+    }
+
+    /// The projector feed carries the free-tier watermark when it applies.
+    var watermark: WatermarkStyle {
+        store.projectorWatermark
+    }
+
     var body: some View {
         GeometryReader { geo in
             let orientation = store.preferences.projectorOrientation
@@ -37,13 +52,14 @@ struct ExternalProjectionView: View {
     private func projectionStage(size: CGSize) -> some View {
         ZStack {
             ApexMetalView(
-                document: store.presentationDocument,
+                document: renderedDocument,
                 selectedWarpID: nil,
                 mode: .externalOutput,
                 videoPool: store.videoPool,
                 showsTestPattern: store.showsTestPattern,
                 renderClock: store.renderClock,
-                syncVideoPool: false
+                syncVideoPool: false,
+                watermark: watermark
             )
 
             if showsExternalMappingOverlay {
@@ -58,7 +74,7 @@ struct ExternalProjectionView: View {
             in: size,
             aspectRatio: store.projectionSettings.aspect.ratio
         )
-        let style = store.preferences.externalMappingStyle
+        let style = store.projectorMappingStyle
         let primaryColor = Color(studioHex: ApexTheme.mappingHex(style.primaryColorHex))
         let secondaryColor = Color(studioHex: ApexTheme.mappingHex(style.secondaryColorHex))
         let borderColor = Color(studioHex: style.borderColorHex)

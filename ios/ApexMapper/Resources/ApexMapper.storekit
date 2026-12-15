@@ -1,0 +1,38 @@
+{
+  "identifier" : "5E7A2C1B",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : true,
+      "internalID" : "6754120001",
+      "localizations" : [
+        {
+          "description" : "Unlimited shapes and projection with no watermark.",
+          "displayName" : "Unlock Apex Mapper",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.apexmapper.ios.unlock",
+      "referenceName" : "Apex Mapper Unlock",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}

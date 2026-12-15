@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "about": "Shared by ios/Packages/ApexCore/Tests/ApexCoreTests/OutputMeterScenarioTests.swift and web/tests/paywall.test.ts. Each scenario starts from a fresh meter at `start`. Ops: charge {seconds} reconciles then charges; reconcile; setUsed {seconds} overwrites usage without reconciling; advance {seconds} moves wall and uptime; setWall {delta} moves only the wall clock; reboot {bootID, offFor, uptimeAfterBoot} adds offFor+uptimeAfterBoot to the wall and resets uptime; expect {status, remaining, tamperEvents?} checks status() and, when given, reconcile().tamperEvents. Times are seconds; wall is seconds since 1970.",
+  "start": { "wall": 1800000000, "uptime": 1000, "bootID": "boot-a" },
+  "scenarios": [
+    {
+      "name": "a fresh meter has the whole allowance",
+      "steps": [{ "op": "expect", "status": "allowance", "remaining": 600 }]
+    },
+    {
+      "name": "usage counts down the allowance",
+      "steps": [
+        { "op": "charge", "seconds": 599 },
+        { "op": "expect", "status": "allowance", "remaining": 1 }
+      ]
+    },
+    {
+      "name": "using the allowance starts a 24 hour lock",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "expect", "status": "locked", "remaining": 86400 }
+      ]
+    },
+    {
+      "name": "overshooting the allowance still locks for exactly 24 hours",
+      "steps": [
+        { "op": "charge", "seconds": 400 },
+        { "op": "charge", "seconds": 400 },
+        { "op": "expect", "status": "locked", "remaining": 86400 }
+      ]
+    },
+    {
+      "name": "the lock holds one minute before it ends",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "advance", "seconds": 86340 },
+        { "op": "expect", "status": "locked", "remaining": 60 }
+      ]
+    },
+    {
+      "name": "the lock ends after 24 hours and the allowance is whole again",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "advance", "seconds": 86400 },
+        { "op": "expect", "status": "allowance", "remaining": 600 }
+      ]
+    },
+    {
+      "name": "usage charged while locked is not carried into the next allowance",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "charge", "seconds": 120 },
+        { "op": "advance", "seconds": 86400 },
+        { "op": "expect", "status": "allowance", "remaining": 600 }
+      ]
+    },
+    {
+      "name": "negative usage is ignored",
+      "steps": [
+        { "op": "charge", "seconds": 100 },
+        { "op": "charge", "seconds": -50 },
+        { "op": "expect", "status": "allowance", "remaining": 500 }
+      ]
+    },
+    {
+      "name": "winding the clock forward without a reboot changes nothing",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "setWall", "delta": 172800 },
+        { "op": "expect", "status": "locked", "remaining": 86400 }
+      ]
+    },
+    {
+      "name": "winding the clock back without a reboot changes nothing",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "advance", "seconds": 3600 },
+        { "op": "reconcile" },
+        { "op": "setWall", "delta": -200000 },
+        { "op": "expect", "status": "locked", "remaining": 82800, "tamperEvents": 0 }
+      ]
+    },
+    {
+      "name": "a reboot keeps the time already served",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "advance", "seconds": 3600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 600, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 82170 },
+        { "op": "reconcile" },
+        { "op": "advance", "seconds": 82170 },
+        { "op": "expect", "status": "allowance", "remaining": 600 }
+      ]
+    },
+    {
+      "name": "after a reboot the lock is timed by uptime again, so a later clock change does nothing",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "reconcile" },
+        { "op": "setWall", "delta": 172800 },
+        { "op": "expect", "status": "locked", "remaining": 86310 }
+      ]
+    },
+    {
+      "name": "rebooting and winding the clock back restarts the lock",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "advance", "seconds": 3600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "setWall", "delta": -7200 },
+        { "op": "expect", "status": "locked", "remaining": 86400, "tamperEvents": 1 }
+      ]
+    },
+    {
+      "name": "a small clock correction across a reboot is not tampering",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "setWall", "delta": -200 },
+        { "op": "expect", "status": "locked", "remaining": 86400, "tamperEvents": 0 }
+      ]
+    },
+    {
+      "name": "known offline hole: rebooting and winding the clock a day forward ends the lock",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "setWall", "delta": 86400 },
+        { "op": "expect", "status": "allowance", "remaining": 600 }
+      ]
+    },
+    {
+      "name": "after using the hole, putting the clock right and rebooting restarts the next lock",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "setWall", "delta": 86400 },
+        { "op": "reconcile" },
+        { "op": "charge", "seconds": 600 },
+        { "op": "setWall", "delta": -86400 },
+        { "op": "expect", "status": "locked", "remaining": 86400 },
+        { "op": "reconcile" },
+        { "op": "advance", "seconds": 3600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-c", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 86400, "tamperEvents": 1 }
+      ]
+    },
+    {
+      "name": "a used-up allowance with no lock (killed while pre-charged) locks on the next launch",
+      "steps": [
+        { "op": "setUsed", "seconds": 600 },
+        { "op": "expect", "status": "locked", "remaining": 86400 }
+      ]
+    },
+    {
+      "name": "without boot IDs, uptime going backwards counts as a reboot",
+      "start": { "wall": 1800000000, "uptime": 1000, "bootID": "" },
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "advance", "seconds": 3600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 82710 }
+      ]
+    },
+    {
+      "name": "a clock wound back when the lock starts doesn't count as time served after a reboot",
+      "steps": [
+        { "op": "setWall", "delta": -86400 },
+        { "op": "charge", "seconds": 600 },
+        { "op": "setWall", "delta": 86400 },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 86310, "tamperEvents": 0 }
+      ]
+    },
+    {
+      "name": "putting the clock right after a wound-back restart doesn't end the lock",
+      "steps": [
+        { "op": "charge", "seconds": 600 },
+        { "op": "reconcile" },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "setWall", "delta": -172800 },
+        { "op": "reconcile" },
+        { "op": "setWall", "delta": 172800 },
+        { "op": "reboot", "bootID": "boot-c", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 86220, "tamperEvents": 1 }
+      ]
+        },
+    {
+      "name": "holding the clock behind before the lock starts doesn't shorten it after a reboot",
+      "steps": [
+        { "op": "reconcile" },
+        { "op": "setWall", "delta": -86400 },
+        { "op": "advance", "seconds": 82800 },
+        { "op": "charge", "seconds": 600 },
+        { "op": "setWall", "delta": 86400 },
+        { "op": "reboot", "bootID": "boot-b", "offFor": 60, "uptimeAfterBoot": 30 },
+        { "op": "expect", "status": "locked", "remaining": 86310, "tamperEvents": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+.paywallBanner {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 17;
+  max-width: 92%;
+  min-height: 36px;
+  border-radius: 20px;
+  padding: 0 14px;
+  font: 12px var(--mono);
+  color: var(--volt);
+  white-space: normal;
+}
+.focus .paywallBanner {
+  top: calc(var(--nav) + 8px);
+}
+.frame:has(.paywallBanner) .toast {
+  top: 122px;
+}
+.paywallScrim {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: end center;
+  padding: 12px;
+  background: #000a;
+}
+.paywallSheet {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: min(380px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  padding: 22px 20px 16px;
+  border-radius: 28px;
+  background: rgba(12, 16, 23, 0.96);
+}
+.paywallSheet > svg {
+  width: 30px;
+  height: 30px;
+  color: var(--volt);
+  align-self: center;
+}
+.paywallSheet h3 {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  text-align: center;
+}
+.paywallSheet p {
+  margin: 4px 0 8px;
+  line-height: 1.5;
+  color: #c4cfdc;
+  text-align: center;
+}
+.paywallSheet ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.paywallSheet li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.paywallSheet li svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--cyan);
+}
+.paywallSheet small {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+.paywallSheet .paywallBuy {
+  background: var(--volt);
+  color: #111807;
+  font-weight: 650;
+}
+.paywallSheet .paywallBuy:not(:disabled):hover {
+  background: #ecff97;
+  color: #000;
+}
+.freeTier output {
+  display: block;
+  margin: 6px 0;
+  color: var(--muted);
+}
+.freeTier .row {
+  flex-wrap: wrap;
+}
+.unlockRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+}
+.unlockRow svg {
+  width: 19px;
+  height: 19px;
+}
+.settings .unlockStatus {
+  font-size: 12px;
+  color: var(--muted);
+}

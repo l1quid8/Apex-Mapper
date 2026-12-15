@@ -44,6 +44,14 @@ struct RootEditorView: View {
                 .transition(.identity)
             }
         }
+        // Paywall covers Classic and Focus alike. The banner pill is the only part that takes touches.
+        .overlay(alignment: .top) {
+            PaywallBanner(store: store)
+                .padding(.top, 50)
+        }
+        // In its own window, so it shows even when raised from inside another sheet.
+        .onAppear { PaywallPresenter.shared.sync(with: store) }
+        .onChange(of: store.paywallReason) { _, _ in PaywallPresenter.shared.sync(with: store) }
         .preferredColorScheme(.dark)
         .environment(\.thumbnailRevision, store.mediaRevision)
         .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),

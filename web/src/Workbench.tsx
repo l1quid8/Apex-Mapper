@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Import, download } from "./Settings";
 import { parse } from "./document";
+import { FreeTierBench, noticeOverCap } from "./PaywallSheet";
 import type { Props } from "./controls";
 export const bindings: Record<string, string[]> = {
   Stage: ["Forge", "Layers", "Precision", "Wall"],
@@ -132,6 +133,7 @@ export function Workbench({
           </button>
         </div>
       </section>
+      <FreeTierBench app={app} />
       <details open>
         <summary>
           <HelpCircle />
@@ -195,6 +197,7 @@ export function Workbench({
               try {
                 const next = parse(editor!, app.doc);
                 app.replace(next, "Applied JSON");
+                noticeOverCap(app);
                 write(null);
                 setError("");
               } catch (e) {

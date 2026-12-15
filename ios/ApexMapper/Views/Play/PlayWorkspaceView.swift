@@ -138,7 +138,8 @@ struct PlayWorkspaceView: View {
             videoPool: store.videoPool,
             showsTestPattern: store.showsTestPattern,
             renderClock: store.renderClock,
-            syncVideoPool: false
+            syncVideoPool: false,
+            watermark: store.previewWatermark
         )
         .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
         .accessibilityElement(children: .ignore)
@@ -153,7 +154,8 @@ struct PlayWorkspaceView: View {
             videoPool: store.videoPool,
             showsTestPattern: false,
             renderClock: store.renderClock,
-            syncVideoPool: false
+            syncVideoPool: false,
+            watermark: store.previewWatermark
         )
         .aspectRatio(16.0 / 9.0, contentMode: .fit)
         .accessibilityElement(children: .ignore)

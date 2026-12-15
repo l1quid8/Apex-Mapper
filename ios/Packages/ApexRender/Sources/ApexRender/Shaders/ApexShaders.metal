@@ -17,6 +17,14 @@ struct WarpUniforms {
     float4 cornerMask;  // x=TL, y=TR, z=BR, w=BL (1=rounded, 0=sharp)
 };
 
+struct WatermarkUniforms {
+    float4 rect;    // x, y, w, h in shape UV
+    float opacity;
+    float enabled;  // 0 = off
+    float lod;      // mip level for the mark's size on the target
+    float pad;
+};
+
 struct MeshWarpVertexIn {
     float2 position;
     float2 uv;
@@ -495,6 +503,8 @@ static float4 shadeWarpedQuadUV(
     float2 quadUV,
     texture2d<float, access::sample> sourceTex,
     constant WarpUniforms& u,
+    texture2d<float, access::sample> markTex,
+    constant WatermarkUniforms& wm,
     thread bool& shouldDiscard,
     float outlineDistance = -1.0
 ) {
@@ -546,6 +556,18 @@ static float4 shadeWarpedQuadUV(
         color.rgb = mix(color.rgb, u.tintColor.rgb, u.tintColor.a);
     }
 
+    // Free-tier watermark in the shape's own UV space. The mark is premultiplied.
+    // The mip level comes from the CPU, so the edge of the rect needs no derivatives.
+    if (wm.enabled > 0.5) {
+        float2 markUV = (quadUV - wm.rect.xy) / wm.rect.zw;
+        if (all(markUV >= 0.0) && all(markUV <= 1.0)) {
+            constexpr sampler markSampler(mag_filter::linear, min_filter::linear, mip_filter::linear, address::clamp_to_edge);
+            float4 mark = markTex.sample(markSampler, markUV, level(wm.lod));
+            // Same as mix(color, mark.rgb / mark.a, mark.a * opacity), without the divide.
+            color.rgb = color.rgb * (1.0 - mark.a * wm.opacity) + mark.rgb * wm.opacity;
+        }
+    }
+
     float alpha = saturate(color.a * u.opacity * shapeAlpha);
     return float4(color.rgb, alpha);
 }
@@ -553,7 +575,9 @@ static float4 shadeWarpedQuadUV(
 fragment float4 apex_quad_warp_fragment(
     FullscreenVertexOut in [[stage_in]],
     texture2d<float, access::sample> sourceTex [[texture(0)]],
-    constant WarpUniforms& u [[buffer(0)]]
+    texture2d<float, access::sample> markTex [[texture(1)]],
+    constant WarpUniforms& u [[buffer(0)]],
+    constant WatermarkUniforms& wm [[buffer(1)]]
 ) {
     float3 projected = u.homographyInverse * float3(in.uv, 1.0);
     if (projected.z <= 1e-5) {
@@ -566,7 +590,7 @@ fragment float4 apex_quad_warp_fragment(
     }
 
     bool shouldDiscard = false;
-    float4 out = shadeWarpedQuadUV(quadUV, sourceTex, u, shouldDiscard);
+    float4 out = shadeWarpedQuadUV(quadUV, sourceTex, u, markTex, wm, shouldDiscard);
     if (shouldDiscard) {
         discard_fragment();
     }
@@ -608,11 +632,13 @@ vertex MeshWarpVertexOut apex_mesh_warp_vertex(
 fragment float4 apex_mesh_warp_fragment(
     MeshWarpVertexOut in [[stage_in]],
     texture2d<float, access::sample> sourceTex [[texture(0)]],
-    constant WarpUniforms& u [[buffer(0)]]
+    texture2d<float, access::sample> markTex [[texture(1)]],
+    constant WarpUniforms& u [[buffer(0)]],
+    constant WatermarkUniforms& wm [[buffer(1)]]
 ) {
     bool shouldDiscard = false;
     float outlineDistance = in.shape.y > 0.5 ? max(in.shape.x, 0.0) : -1.0;
-    float4 out = shadeWarpedQuadUV(in.uv, sourceTex, u, shouldDiscard, outlineDistance);
+    float4 out = shadeWarpedQuadUV(in.uv, sourceTex, u, markTex, wm, shouldDiscard, outlineDistance);
     if (shouldDiscard) {
         discard_fragment();
     }
