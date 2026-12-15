@@ -1,0 +1,12 @@
+.dtFxDial {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dtFxDial > label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.dtFxDial > .dtAnimate {
+  flex: 0 0 auto;
+}

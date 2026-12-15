@@ -78,6 +78,7 @@ import "./desktop-mixer-animate.css";
 import { AnimateButton } from "./AnimateButton";
 import "./desktop-fx.css";
 import "./desktop-watermark.css";
+import "./desktop-fx-animate.css";
 
 type Icon = LucideIcon;
 const demo = "apex-demo-pulse.mp4";
@@ -1080,7 +1081,7 @@ function Inspector({ app, close }: { app: Studio; close: () => void }) {
         {tab === "Mixer" && <Mixer app={app} />}
         {tab === "Tune" && <Tune app={app} animate />}
         {tab === "Crop" && <Crop app={app} />}
-        {tab === "FX" && <Effects app={app} />}
+        {tab === "FX" && <Effects app={app} animate />}
       </div>
     </aside>
   );
