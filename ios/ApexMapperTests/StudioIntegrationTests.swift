@@ -619,6 +619,24 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(imageViews.first?.contentMode, .scaleAspectFit)
     }
 
+    /// The in-app splash repeats the launch storyboard, so its logo must match the storyboard's
+    /// size exactly or the hand-off from the system launch screen visibly jumps.
+    func testLaunchSplashMatchesLaunchStoryboardLogo() throws {
+        let storyboard = UIStoryboard(name: "LaunchScreen", bundle: Bundle.main)
+        let vc = try XCTUnwrap(storyboard.instantiateInitialViewController())
+        vc.loadViewIfNeeded()
+        let logoView = try XCTUnwrap(vc.view.subviews.compactMap { $0 as? UIImageView }.first)
+        let width = try XCTUnwrap(logoView.constraints.first { $0.firstAttribute == .width }).constant
+        let height = try XCTUnwrap(logoView.constraints.first { $0.firstAttribute == .height }).constant
+        XCTAssertEqual(width, LaunchSplashMetrics.logoWidth, accuracy: 0.5)
+        XCTAssertEqual(height, LaunchSplashMetrics.logoHeight, accuracy: 0.5)
+
+        // Long enough to read: the storyboard alone shows only until the first frame draws.
+        XCTAssertGreaterThanOrEqual(SplashTiming.hold, 1.2)
+        XCTAssertGreaterThanOrEqual(SplashTiming.fade, 0.2)
+        XCTAssertLessThan(LaunchSplashMetrics.revealDuration, SplashTiming.hold)
+    }
+
     func testBrandFooterVersionText() {
         XCTAssertEqual(
             BrandFooter.versionText(info: ["CFBundleShortVersionString": "0.1.0", "CFBundleVersion": "56"]),

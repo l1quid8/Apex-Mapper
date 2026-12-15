@@ -21,15 +21,27 @@ struct RootEditorView: View {
     @State private var renameDraft = ""
     @State private var timeline = false
     @State private var addingVisual = false
+    @State private var splashFinished = false
 
     private var isPlay: Bool { store.editorMode == .play }
 
     var body: some View {
-        Group {
-            if store.preferences.interfaceStyle == .focus {
-                FocusRootView(store: store)
-            } else {
-                classicBody
+        ZStack {
+            Group {
+                if store.preferences.interfaceStyle == .focus {
+                    FocusRootView(store: store)
+                } else {
+                    classicBody
+                }
+            }
+            .accessibilityHidden(!splashFinished)
+
+            if !splashFinished {
+                LaunchSplashView(animate: !store.preferences.disableAppAnimations) {
+                    splashFinished = true
+                }
+                .zIndex(1)
+                .transition(.identity)
             }
         }
         .preferredColorScheme(.dark)
