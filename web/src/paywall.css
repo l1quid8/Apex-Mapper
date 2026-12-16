@@ -86,8 +86,7 @@
   font-weight: 650;
 }
 .paywallSheet .paywallBuy:not(:disabled):hover {
-  background: #ecff97;
-  color: #000;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--volt) 40%, transparent);
 }
 .freeTier output {
   display: block;

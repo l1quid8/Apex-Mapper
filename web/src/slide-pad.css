@@ -82,7 +82,7 @@
   border-radius: 999px;
   transform: translate(-50%, -50%);
   background: var(--volt);
-  border: 2px solid #111609;
+  border: 2px solid var(--volt-ink);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--volt) 22%, transparent);
 }
 .slidePadPlane.stopped .slidePadPuck {

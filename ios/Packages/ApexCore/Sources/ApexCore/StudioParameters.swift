@@ -626,10 +626,21 @@ public enum AccentColor {
         return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b)
     }
 
-    /// True when dark ink reads better than white on a solid fill of `hex`: whichever has the higher contrast ratio.
-    public static func prefersDarkInk(_ hex: String) -> Bool {
-        guard let l = luminance(hex) else { return true }
-        let darkInk = 0.0072 // #111609
-        return (l + 0.05) / (darkInk + 0.05) >= 1.05 / (l + 0.05)
+    /// The house dark ink, tinted to sit with Laser Volt.
+    public static let darkInkHex = "#111609"
+
+    /// WCAG contrast ratio between two relative luminances.
+    public static func contrast(_ a: Double, _ b: Double) -> Double { (max(a, b) + 0.05) / (min(a, b) + 0.05) }
+
+    /// Ink for text and icons on a solid fill of `hex`: the tinted dark ink when it clears 4.5:1, else white
+    /// when that does, else pure black. One of white or black always clears 4.5:1 on any fill.
+    public static func inkHex(_ hex: String) -> String {
+        guard let l = luminance(hex) else { return darkInkHex }
+        if contrast(l, luminance(darkInkHex) ?? 0) >= 4.5 { return darkInkHex }
+        if contrast(l, 1) >= 4.5 { return "#FFFFFF" }
+        return "#000000"
     }
+
+    /// True when the ink on `hex` is dark, so the accent itself is light.
+    public static func prefersDarkInk(_ hex: String) -> Bool { inkHex(hex) != "#FFFFFF" }
 }

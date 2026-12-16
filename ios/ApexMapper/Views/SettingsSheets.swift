@@ -589,7 +589,6 @@ struct GeneralSettingsSheet: View {
         }
         .preferredColorScheme(.dark)
         .onDisappear {
-            store.applyAccentToEditor()
             if openPaywallOnClose {
                 openPaywallOnClose = false
                 store.paywallReason = .manual

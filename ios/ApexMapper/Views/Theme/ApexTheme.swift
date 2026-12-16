@@ -8,16 +8,27 @@ enum ApexTheme {
     /// shared sheets, canvas and timeline wear the Focus palette in Focus and stay violet in Classic v1.0.
     static var interfaceStyle: InterfaceStyle = .classic
 
+    /// Observable home of the accent, so any view body that reads an accent token redraws when it
+    /// changes, with no identity reset and no lost editor state.
+    @Observable final class AccentStore {
+        var hex: String?
+    }
+    static let accentStore = AccentStore()
+
     /// The person's accent (`#RRGGBB`), or nil for the shell's own. `ProjectStore` keeps this in step with
-    /// the saved preference; `RootEditorView` rebuilds the tree when it changes, since statics aren't observed.
-    static var accentHex: String?
+    /// the saved preference.
+    static var accentHex: String? {
+        get { accentStore.hex }
+        set { if accentStore.hex != newValue { accentStore.hex = newValue } }
+    }
 
     private static var isFocus: Bool { interfaceStyle == .focus }
 
     /// Custom accent colour and its ink, when one is set and valid.
-    private static var customAccent: (fill: SwiftUI.Color, darkInk: Bool)? {
-        guard let hex = accentHex, let c = AccentColor.components(hex) else { return nil }
-        return (SwiftUI.Color(red: c.r, green: c.g, blue: c.b), AccentColor.prefersDarkInk(hex))
+    private static var customAccent: (fill: SwiftUI.Color, ink: SwiftUI.Color)? {
+        guard let hex = accentHex, let c = AccentColor.components(hex),
+              let i = AccentColor.components(AccentColor.inkHex(hex)) else { return nil }
+        return (SwiftUI.Color(red: c.r, green: c.g, blue: c.b), SwiftUI.Color(red: i.r, green: i.g, blue: i.b))
     }
 
     /// The accent fill: the custom colour, else Laser Volt in Focus and violet in Classic.
@@ -25,7 +36,7 @@ enum ApexTheme {
 
     /// Text and icons drawn on a solid accent fill.
     static var accentInk: SwiftUI.Color {
-        if let custom = customAccent { return custom.darkInk ? rgb(17, 22, 9) : .white }
+        if let custom = customAccent { return custom.ink }
         return isFocus ? rgb(17, 22, 9) : .white
     }
 
