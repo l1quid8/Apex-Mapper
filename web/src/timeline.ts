@@ -226,6 +226,9 @@ export function tick(app: Studio, dt: number) {
     app.isPlaying = false;
     app.playheadTicks = Math.min(app.playheadTicks, end);
   }
+  // Playback crossing into another scene's clip, or a control that moved the
+  // playhead directly, recalls that scene here rather than during a render.
+  if (app.follow()) app.refresh();
   const track = show.apexAudioTrack;
   for (const [name, audio] of tracks) {
     if (

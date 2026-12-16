@@ -6,7 +6,7 @@ test("each animatable FX dial gets an Animate button", async ({ page }) => {
     throw error;
   });
   await page.goto("/?desktop");
-  const inspector = page.getByRole("complementary", { name: "Inspector" });
+  const inspector = page.locator('[data-dock="right"]');
   await inspector.getByRole("tab", { name: "FX" }).click();
   for (const effect of effects) {
     await inspector.getByTitle("Add post-crop effect").click();

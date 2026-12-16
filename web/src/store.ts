@@ -17,7 +17,7 @@ import {
   type Point,
 } from "./geometry";
 import { focusView } from "./focusView";
-import { presentation, tracks } from "./timeline";
+import { presentation, resolve, total, tracks } from "./timeline";
 import {
   allowsAdding,
   isOverCap,
@@ -166,6 +166,11 @@ export class Studio {
   redoStack: Snapshot[] = [];
   grouping = false;
   grouped = false;
+  private gesture: {
+    undoStack: Snapshot[];
+    redoStack: Snapshot[];
+    event: string;
+  } | null = null;
   frame!: HTMLDivElement;
   rect: Rect = { x: 0, y: 0, w: 1, h: 1 };
   background: HTMLImageElement | null = null;
@@ -364,6 +369,7 @@ export class Studio {
     this.refresh();
   };
   open = (panel: string) => {
+    this.follow();
     this.audition = null;
     this.panel = panel;
     this.black = false;
@@ -381,6 +387,7 @@ export class Studio {
       this.zoom = 1;
     }
     this.mode = mode;
+    this.follow();
     this.monitor = "Projector";
     this.doc.lastMode = mode === "Stage" ? "mapping" : "play";
     this.layout();
@@ -614,26 +621,66 @@ export class Studio {
     if (!this.grouping) {
       this.grouping = true;
       this.grouped = false;
+      this.gesture = null;
     }
   };
   end = () => {
     this.grouping = false;
     this.grouped = false;
+    this.gesture = null;
+  };
+  /** Abandons the gesture opened by `begin`: puts the document and undo/redo
+   * history back as they were before the gesture made any edit. */
+  abandon = () => {
+    const saved = this.grouping && this.grouped ? this.gesture : null;
+    const snap = saved ? this.undoStack.pop() : undefined;
+    this.end();
+    if (!saved || !snap) return;
+    this.doc = snap.doc;
+    this.undoStack = saved.undoStack;
+    this.redoStack = saved.redoStack;
+    this.event = saved.event;
+    this.playheadTicks = Math.min(
+      this.playheadTicks,
+      this.doc.play.show.clips.reduce((s, c) => s + c.durationTicks, 0),
+    );
+    this.layout();
+    this.schedule();
+    this.refresh();
   };
   edit = (label: string, mutate: () => void, timeline = false) => {
     const snapshot =
       !this.grouping || !this.grouped ? structuredClone(this.doc) : null;
-    if (!timeline) {
+    const live = !timeline && this.editsShow,
+      recalled = this.doc.play.show.activeSceneID;
+    if (!timeline && !live) {
       this.isPlaying = false;
       this.isTimelinePreviewActive = false;
     }
     mutate();
     if (!timeline) syncBank(this.doc);
+    // Recalling a scene other than the one under the playhead leaves the
+    // preview. An edit to a bank the playhead has just moved past still lands
+    // in that scene and the show keeps running; the next tick follows.
+    if (
+      live &&
+      this.doc.play.show.activeSceneID !== recalled &&
+      !this.followsPlayhead
+    ) {
+      this.isPlaying = false;
+      this.isTimelinePreviewActive = false;
+    }
     if (snapshot) {
       if (JSON.stringify(snapshot) === JSON.stringify(this.doc)) {
         this.refresh();
         return;
       }
+      if (this.grouping)
+        this.gesture = {
+          undoStack: [...this.undoStack],
+          redoStack: [...this.redoStack],
+          event: this.event,
+        };
       this.undoStack.push({ doc: snapshot, label, isTimelineEdit: timeline });
       if (this.undoStack.length > 30) this.undoStack.shift();
       this.grouped = this.grouping;
@@ -669,7 +716,7 @@ export class Studio {
     const snap = (back ? this.undoStack : this.redoStack).pop()!;
     (back ? this.redoStack : this.undoStack).push({ ...snap, doc: this.doc });
     this.end();
-    this.panel = "";
+    if (!this.desktop) this.panel = "";
     this.doc = snap.doc;
     this.doc.lastMode = this.mode === "Stage" ? "mapping" : "play";
     this.isPlaying = false;
@@ -753,6 +800,63 @@ export class Studio {
       (l) => l.slotID === slot.slotID && l.param === param,
     )!.id;
     this.open("Curves");
+  };
+  /* ── Desktop: edit while the show previews ──────────────────────────────
+   * On desktop the Inspector never leaves Show. While the timeline preview is
+   * live, the active scene (and so the `doc.play.slots` mirror every slider
+   * edits through `app.slot`) follows the clip under the playhead, so an
+   * ordinary `edit` lands in that scene via `syncBank` and `presentation`
+   * shows it with curves applied. The phone keeps today's behaviour. */
+  /** Desktop with the timeline preview live. Stage is left out: there the
+   * preview hides the mapping handles and a mapping edit must leave it. */
+  get editsShow() {
+    return (
+      this.desktop && this.mode !== "Stage" && this.isTimelinePreviewActive
+    );
+  }
+  /** The active scene is the one under the playhead, or there is no clip. */
+  get followsPlayhead() {
+    const show = this.doc.play.show,
+      hit = resolve(show.clips, this.playheadTicks);
+    return !hit || hit.clip.sceneID === show.activeSceneID;
+  }
+  /** Recalls the scene under the playhead into the live bank. Outside undo:
+   * the bank only mirrors a scene, and every edit already synced it back.
+   * Called wherever the playhead or the preview changes (seek, play, mode,
+   * panel) and once a frame by `tick`; never from a getter or from `edit`.
+   * Returns whether the bank changed. */
+  follow() {
+    if (!this.editsShow || this.followsPlayhead) return false;
+    const p = this.doc.play,
+      id = resolve(p.show.clips, this.playheadTicks)!.clip.sceneID,
+      scene = p.show.scenes.find((s) => s.id === id);
+    if (!scene) return false;
+    p.slots = structuredClone(scene.slots);
+    p.activeSlotIndex = scene.activeSlotIndex;
+    p.show.activeSceneID = scene.id;
+    return true;
+  }
+  togglePlay = () => {
+    const end = total(this.doc.play.show.clips);
+    if (!end) return;
+    if (this.isPlaying) this.isPlaying = false;
+    else {
+      if (this.playheadTicks >= end) this.playheadTicks = 0;
+      this.isTimelinePreviewActive = true;
+      this.isPlaying = true;
+      this.follow();
+    }
+    this.refresh();
+  };
+  seek = (ticks: number) => {
+    this.isTimelinePreviewActive = true;
+    this.playheadTicks = clamp(
+      Math.round(ticks),
+      0,
+      total(this.doc.play.show.clips),
+    );
+    this.follow();
+    this.refresh();
   };
   current() {
     const doc = presentation(this) as Project;

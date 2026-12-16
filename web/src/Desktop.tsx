@@ -4,85 +4,75 @@ import {
   useReducer,
   useRef,
   useState,
-  type CSSProperties,
 } from "react";
 import {
-  BoxSelect,
-  Check,
   ChevronDown,
-  ChevronRight,
   Clapperboard,
-  Copy,
-  Crop as CropIcon,
   Download,
   Eye,
   EyeOff,
   Focus,
-  Gauge,
-  Grid2x2,
+  Keyboard,
   Layers3,
   LayoutGrid,
   Maximize2,
   Minus,
-  MonitorPlay,
-  Pause,
-  Play,
   Plus,
   Redo2,
-  RotateCcw,
-  Search,
-  SkipBack,
-  SlidersHorizontal,
   Sparkles,
   Trash2,
   Undo2,
-  Unplug,
-  Upload,
-  Video,
-  Workflow,
-  X,
   type LucideIcon,
 } from "lucide-react";
-import { library } from "./library";
-import { groups } from "./catalog";
-import {
-  assigned,
-  createSlot,
-  presets,
-  removeWarp,
-  type Slot,
-} from "./document";
-import { clamp, fitted, warp } from "./geometry";
-import { presentation, total } from "./timeline";
+import { createSlot, presets } from "./document";
+import { clamp, fitted } from "./geometry";
+import { resolve, total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
-import { kindOf } from "./media";
+import { OutputBar } from "./desk/OutputBar";
 import lockup from "../../ios/ApexMapper/Resources/Assets.xcassets/ApexMapperHorizontal.imageset/ApexMapperHorizontal@2x.png";
 import mark from "../../ios/ApexMapper/Resources/Assets.xcassets/ApexMapperMark.imageset/ApexMapperMark@1x.png";
 import { version } from "../../desktop/package.json";
-import { MediaLibrary, Import, download, rename } from "./Settings";
-import {
-  FreeTierBench,
-  Paywall,
-  UnlockRows,
-  noticeOverCap,
-} from "./PaywallSheet";
+import { Import, download, rename } from "./Settings";
+import { Paywall, noticeOverCap } from "./PaywallSheet";
 import { Stage } from "./Stage";
 import { Deck } from "./Deck";
-import { Show } from "./Show";
 import { Tune } from "./Tune";
 import { Crop } from "./Crop";
 import { Effects } from "./Effects";
+import { MediaPanel } from "./desk/panels/MediaPanel";
+import { ProjectPanel } from "./desk/panels/ProjectPanel";
 import "./desktop.css";
 import "./desktop-mixer-animate.css";
 import { AnimateButton } from "./AnimateButton";
+import { ScenesPanel } from "./desk/panels/ScenesPanel";
+import { SurfacesPanel } from "./desk/panels/SurfacesPanel";
+import { animated, setAnimated } from "./desk/keys";
 import "./desktop-fx.css";
 import "./desktop-watermark.css";
 import "./desktop-fx-animate.css";
+import type { PanelId, Selection } from "./desk/contracts";
+import { ask, DialogHost } from "./desk/Dialog";
+import { LayoutMenu } from "./desk/LayoutMenu";
+import { isModified } from "./desk/layout";
+import { ShortcutSheet, useShortcuts } from "./desk/shortcuts";
+import { FRAME } from "./desk/timecode";
+import { Transport } from "./desk/Transport";
+import { useLayout, Workspace } from "./desk/Workspace";
+import {
+  deleteClip,
+  duplicateClip,
+  splitAtPlayhead,
+} from "./desk/timeline/clipActions";
+import {
+  findLaneRef,
+  stepLaneKey,
+  Timeline,
+  toggleLaneKey,
+  type TimelineControls,
+} from "./desk/timeline/Timeline";
 
 type Icon = LucideIcon;
-const demo = "apex-demo-pulse.mp4";
-const categories = Object.keys(groups);
 /* ── Project menu and history ─────────────────────────────────────────── */
 
 function ProjectMenu({ app }: { app: Studio }) {
@@ -134,14 +124,16 @@ function ProjectMenu({ app }: { app: Studio }) {
             role="menuitem"
             onClick={() => {
               setOpen(false);
-              if (
-                confirm(
-                  "Remove the autosaved recovery copy? The current project stays open.",
-                )
-              ) {
+              void ask(app, {
+                title: "Forget the recovery copy?",
+                body: "The autosaved recovery copy is removed. The current project stays open.",
+                confirm: "Forget it",
+                danger: true,
+              }).then((ok) => {
+                if (!ok) return;
                 app.clear();
                 app.toast("Recovery copy removed");
-              }
+              });
             }}
           >
             Forget recovery copy
@@ -153,16 +145,15 @@ function ProjectMenu({ app }: { app: Studio }) {
               key={name}
               onClick={() => {
                 setOpen(false);
-                if (
-                  confirm(
-                    "Replace this project with " +
-                      name +
-                      "? You can undo this.",
-                  )
-                ) {
+                void ask(app, {
+                  title: "Load " + name + "?",
+                  body: "It replaces the project that is open. You can undo this.",
+                  confirm: "Replace project",
+                }).then((ok) => {
+                  if (!ok) return;
                   app.replace(app.starter(i), "Loaded " + name);
                   noticeOverCap(app);
-                }
+                });
               }}
             >
               <LayoutGrid />
@@ -223,52 +214,6 @@ function Workspaces({ app }: { app: Studio }) {
   );
 }
 
-function Transport({ app }: { app: Studio }) {
-  const show = app.doc.play.show,
-    end = total(show.clips),
-    playing = app.isPlaying && !!end;
-  return (
-    <div className="dtSeg dtTransport" role="group" aria-label="Playback">
-      <button
-        title="Restart show"
-        aria-label="Restart show"
-        disabled={!end}
-        onClick={() => {
-          app.isTimelinePreviewActive = true;
-          app.playheadTicks = 0;
-          app.refresh();
-        }}
-      >
-        <SkipBack />
-      </button>
-      <button
-        title={playing ? "Pause" : "Play show"}
-        aria-label={playing ? "Pause" : "Play show"}
-        disabled={!end}
-        onClick={() => {
-          app.isTimelinePreviewActive = true;
-          app.isPlaying = !playing;
-          app.refresh();
-        }}
-      >
-        {playing ? <Pause /> : <Play />}
-      </button>
-      <button
-        title="Loop the show"
-        aria-label="Loop the show"
-        aria-pressed={app.isLooping}
-        className={app.isLooping ? "on" : ""}
-        onClick={() => {
-          app.isLooping = !app.isLooping;
-          app.refresh();
-        }}
-      >
-        <RotateCcw />
-      </button>
-    </div>
-  );
-}
-
 /* ── Projector output toolbar ─────────────────────────────────────────── */
 
 function Output({
@@ -278,640 +223,53 @@ function Output({
   app: Studio;
   screen: React.RefObject<HTMLCanvasElement | null>;
 }) {
-  const native = !!window.mapperDisplays;
-  const [step, setStep] = useState(1),
-    [open, setOpen] = useState(false),
-    [fps, setFps] = useState("–");
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      const text = document.getElementById("dt-fps")?.textContent ?? "";
-      setFps(text.replace(/\s*FPS$/, "") || "–");
-    }, 500);
-    return () => clearInterval(timer);
-  }, []);
-  const [w, h] = app.resolution,
-    portrait = app.preferences.projectorOrientation.startsWith("Vertical");
-  return (
-    <section className="dtOut" aria-label="Projector output">
-      <div className="dtOutBar">
-        {native ? (
-          <div id="desktop-output" className="dtOutputMount">
-            <Projector app={app} screen={screen} />
-          </div>
-        ) : (
-          <button
-            className="dtOutToggle"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            <ChevronRight />
-            Projector output
-          </button>
-        )}
-        <span className={"dtChip " + (app.connected ? "live" : "")}>
-          <i />
-          {app.connected ? "Connected" : "Offline"}
-        </span>
-        <div className="dtOutControls">
-          <label className="dtField">
-            Canvas
-            <select
-              value={app.doc.mapping.projection.aspect}
-              onChange={(e) =>
-                app.edit(
-                  "Canvas aspect",
-                  () => (app.doc.mapping.projection.aspect = e.target.value),
-                )
-              }
-            >
-              {["16:9", "4:3", "1:1", "display"].map((k) => (
-                <option key={k}>{k}</option>
-              ))}
-            </select>
-          </label>
-          <label className="dtField">
-            Rotation
-            <select
-              value={app.preferences.projectorOrientation}
-              onChange={(e) => {
-                app.preferences.projectorOrientation = e.target.value;
-                app.savePrefs();
-              }}
-            >
-              {[
-                "Default",
-                "Vertical Left",
-                "Vertical Right",
-                "Upside Down",
-              ].map((k) => (
-                <option key={k}>{k}</option>
-              ))}
-            </select>
-          </label>
-          <label className="dtField">
-            Render size
-            <select
-              value={app.preferences.outputResolution}
-              onChange={(e) => {
-                app.preferences.outputResolution = e.target.value;
-                app.savePrefs();
-              }}
-            >
-              {["720p", "1080p", "4K"].map((k) => (
-                <option key={k}>{k}</option>
-              ))}
-            </select>
-          </label>
-          <button
-            className={app.grid ? "on" : ""}
-            aria-pressed={app.grid}
-            onClick={() => {
-              app.grid = !app.grid;
-              app.refresh();
-            }}
-          >
-            <Grid2x2 />
-            Grid
-          </button>
-          {!native && (
-            <>
-              {" "}
-              <button
-                className={app.fullPixels ? "on" : ""}
-                aria-pressed={app.fullPixels}
-                title="Render the clean output canvas at full resolution"
-                onClick={() => {
-                  app.fullPixels = !app.fullPixels;
-                  app.refresh();
-                }}
-              >
-                <Maximize2 />
-                Full-res buffer
-              </button>
-              <button
-                className={app.connected ? "on" : ""}
-                aria-pressed={app.connected}
-                onClick={() => {
-                  app.connected = !app.connected;
-                  app.layout();
-                  app.refresh();
-                }}
-              >
-                {app.connected ? <Unplug /> : <MonitorPlay />}
-                {app.connected ? "Disconnect" : "Connect"}
-              </button>
-            </>
-          )}{" "}
-        </div>
-        {/* Mount point for desktop-host projector controls. */}
-        {!native && <div id="desktop-output" className="dtOutputMount" />}
-        <span className="dtOutMeta">
-          <code>{portrait ? h + "×" + w : w + "×" + h}</code>
-          <code>{fps} fps</code>
-        </span>
-      </div>
-      {/* The render loop paints the clean projector frame into the hidden
-          screen canvas mounted by the desktop shell. */}
-      {open && (
-        <div className="dtOutScreen">
-          <div
-            className="dtOutFrame"
-            style={{ aspectRatio: String(app.aspect) } as CSSProperties}
-          >
-            <span className="dtOutPlaceholder">
-              Clean projector output — the desktop host renders this display.
-            </span>
-          </div>
-        </div>
-      )}
-      {app.mode === "Stage" && (
-        <div className="dtOutFoot">
-          Nudge
-          <div className="dtSeg" role="group" aria-label="Nudge step">
-            {[1, 5, 20].map((k) => (
-              <button
-                key={k}
-                className={k === step ? "on" : ""}
-                aria-pressed={k === step}
-                onClick={() => {
-                  setStep(k);
-                  app.step = k;
-                  app.refresh();
-                }}
-              >
-                {k} px
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </section>
-  );
+  return <OutputBar app={app} screen={screen} />;
 }
 
 /* ── Media library ────────────────────────────────────────────────────── */
 
 function Media({ app }: { app: Studio }) {
-  const [search, setSearch] = useState(""),
-    [filter, setFilter] = useState("All"),
-    [color, setColor] = useState("#22d3ee"),
-    [held, setHeld] = useState("");
-  const timer = useRef(0);
-  useEffect(() => () => clearTimeout(timer.current), []);
-  const words = search.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  function apply(slot: Slot) {
-    const p = app.doc.play;
-    app.edit("Replace · " + slot.name, () => {
-      p.slots[p.activeSlotIndex] = slot;
-    });
-    app.missingTest = false;
-    app.toast(slot.name);
-  }
-  function pick(name: string, kind: string, ext?: string) {
-    const slot = structuredClone(app.slot);
-    slot.name = name;
-    slot.input = { kind, name, ext };
-    if (!["video", "image"].includes(kind)) delete slot.input.ext;
-    if (name.startsWith("solid:"))
-      slot.apexAdjust.solidColorHex = name.slice(6);
-    else delete slot.apexAdjust.solidColorHex;
-    apply(slot);
-  }
-  function visual(index: number) {
-    const slot = structuredClone(app.slot);
-    slot.name = library[index].title;
-    slot.input = { kind: "shader", name: library[index].name };
-    delete slot.apexAdjust.solidColorHex;
-    return slot;
-  }
-  async function file(f: File) {
-    const name = f.name.trim(),
-      kind = kindOf(f, name),
-      target = app.slot;
-    if (!(await app.remember(name, f, kind))) return;
-    if (app.slot === target) pick(name, kind, name.match(/\.([^.]+)$/)?.[1]);
-    else app.toast("Saved " + name + " to the library");
-  }
-  function release() {
-    clearTimeout(timer.current);
-    if (app.audition) {
-      app.audition = null;
-      app.refresh();
-    }
-    setHeld("");
-  }
-  const audition = (slot: Slot) => {
-    app.audition = slot;
-    app.refresh();
-  };
-  const mediaNames = [demo, ...app.media.keys()].filter((name) => {
-    const kind =
-      app.media.get(name) instanceof HTMLImageElement
-        ? "image photo"
-        : "video movie";
-    const text = (
-      name +
-      " " +
-      kind +
-      (name === demo ? " demo loop" : "")
-    ).toLowerCase();
-    return words.every((w) => text.includes(w));
-  });
-  const tiles = (filter === "All" || filter === "Videos" ? mediaNames : []).map(
-    (name) => {
-      const source = app.media.get(name),
-        image = source instanceof HTMLImageElement,
-        slot = () => {
-          const s = structuredClone(app.slot);
-          s.name = name;
-          s.input = {
-            kind: image ? "image" : "video",
-            name,
-            ext: name.split(".").pop(),
-          };
-          delete s.apexAdjust.solidColorHex;
-          return s;
-        };
-      return (
-        <button
-          key={name}
-          className="dtTile"
-          onClick={() => apply(slot())}
-          onPointerDown={() => {
-            setHeld(name);
-            timer.current = window.setTimeout(() => audition(slot()), 350);
-          }}
-          onPointerUp={release}
-          onPointerCancel={release}
-          onPointerLeave={release}
-          onContextMenu={(e) => e.preventDefault()}
-        >
-          <span className="dtTileArt">
-            {image ? <img src={source!.src} alt="" /> : <Video />}
-          </span>
-          <span className="dtTileName">
-            {name === demo ? "Demo video loop" : name}
-          </span>
-        </button>
-      );
-    },
-  );
-  const indexes =
-    filter === "Videos"
-      ? []
-      : (filter === "All"
-          ? groups.Shaders
-          : (groups[filter] ?? groups.Shaders)
-        ).filter((i) => {
-          const s = library[i];
-          const text = [
-            s.title,
-            s.name,
-            s.terms,
-            "shader",
-            ...categories.filter((k) => groups[k].includes(i)),
-          ]
-            .join(" ")
-            .toLowerCase();
-          return words.every((w) => text.includes(w));
-        });
-  const shaders = indexes.map((i) => (
-    <button
-      key={i}
-      className="dtTile"
-      onClick={() => apply(visual(i))}
-      onPointerDown={() => {
-        setHeld(library[i].title);
-        timer.current = window.setTimeout(() => audition(visual(i)), 350);
-      }}
-      onPointerUp={release}
-      onPointerCancel={release}
-      onPointerLeave={release}
-      onContextMenu={(e) => e.preventDefault()}
-    >
-      <span className="dtTileArt">
-        <canvas data-shader={i} />
-      </span>
-      <span className="dtTileName">{library[i].title}</span>
-    </button>
-  ));
-  const results = [...shaders, ...tiles];
   return (
-    <section
-      className="dtPanel"
-      aria-label="Media library"
-      style={{ opacity: app.audition ? 0.4 : 1 }}
-    >
-      <header className="dtPanelHead">
-        <h2>Media</h2>
-        <span className="dtCount">
-          {app.mediaRestoring
-            ? "Restoring…"
-            : app.mediaBusy
-              ? "Saving…"
-              : app.media.size + " imported"}
-        </span>
-      </header>
-      <label className="dtSearch">
-        <Search />
-        <input
-          type="search"
-          placeholder="Search visuals and media"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </label>
-      <div className="dtChips">
-        {["All", ...categories].map((k) => (
-          <button
-            key={k}
-            className={k === filter ? "on" : ""}
-            aria-pressed={k === filter}
-            onClick={() => setFilter(k)}
-          >
-            {k}
-          </button>
-        ))}
-      </div>
-      <div className="dtImport">
-        <label className="dtFile">
-          <Upload />
-          Import media
-          <input
-            type="file"
-            accept=".mp4,.mov,.m4v,video/*,image/*"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              e.target.value = "";
-              if (f) file(f);
-            }}
-          />
-        </label>
-        <input
-          type="color"
-          aria-label="Solid colour"
-          value={color}
-          onChange={(e) => setColor(e.target.value)}
-        />
-        <button
-          onClick={() => pick("solid:" + color, "shader", undefined)}
-          title="Replace the current slot with this solid colour"
-        >
-          <Check />
-          Apply
-        </button>
-      </div>
-      <div className="dtTileGrid">
-        {results.length ? (
-          results
-        ) : (
-          <p className="dtEmpty">No matches. Try a shorter search.</p>
-        )}
-      </div>
-      <p className="dtHint">
-        Hold a tile to audition on both screens. Release to restore, click to
-        keep.
-      </p>
-      {held && (
-        <span className="srOnly" role="status">
-          Audition {held}
-        </span>
-      )}
-    </section>
+    <div className="dtPanel dkHost">
+      <MediaPanel app={app} />
+    </div>
   );
 }
 
 /* ── Scenes ───────────────────────────────────────────────────────────── */
 
 function Scenes({ app }: { app: Studio }) {
-  const p = app.doc.play,
-    show = p.show,
-    scenes = show.scenes;
-  function recall(id: string) {
-    const scene = scenes.find((s) => s.id === id);
-    if (!scene) return;
-    app.edit("Recall " + scene.name, () => {
-      p.slots = structuredClone(scene.slots);
-      p.activeSlotIndex = scene.activeSlotIndex;
-      show.activeSceneID = scene.id;
-    });
-  }
   return (
     <section className="dtPanel" aria-label="Scenes">
       <header className="dtPanelHead">
         <h2>Scenes</h2>
-        <span className="dtCount">{scenes.length}</span>
+        <span className="dtCount">{app.doc.play.show.scenes.length}</span>
       </header>
-      <div className="dtList">
-        {scenes.map((s) => (
-          <button
-            key={s.id}
-            className={"dtScene" + (s.id === show.activeSceneID ? " on" : "")}
-            aria-pressed={s.id === show.activeSceneID}
-            onClick={() => recall(s.id)}
-          >
-            <i style={{ background: s.color }} />
-            <span>
-              <strong>{s.name}</strong>
-              <small>{s.slots.length} slots</small>
-            </span>
-            {s.id === show.activeSceneID && <Check />}
-          </button>
-        ))}
-      </div>
-      <p className="dtHint">
-        Scenes live on the timeline. Recall one here to edit its slots.
-      </p>
+      <ScenesPanel app={app} />
     </section>
   );
 }
 
 /* ── Project settings ─────────────────────────────────────────────────── */
 
-const bools = [
-  ["showBorder", "Outer border"],
-  ["miniMapThumbnails", "Mini map thumbnails"],
-  ["showProjectNameInTopBar", "Project name in HUD"],
-  ["showShapeOutlineInCrop", "Crop outline"],
-  ["muteImportedVideos", "Mute imported videos"],
-  ["invertedLayerOrder", "Invert layer order"],
-  ["disableAppAnimations", "Disable animations"],
-] as const;
-
 function Project({ app }: { app: Studio }) {
-  const p = app.preferences;
   return (
-    <section className="dtPanel" aria-label="Project settings">
-      <header className="dtPanelHead">
-        <h2>Project</h2>
-        <span className="dtCount">v1</span>
-      </header>
-      <label className="dtField wide">
-        Name
-        <input
-          key={app.doc.name}
-          defaultValue={app.doc.name}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") e.currentTarget.blur();
-          }}
-          onBlur={(e) => {
-            const name = e.currentTarget.value.trim() || "Untitled";
-            e.currentTarget.value = name;
-            if (name !== app.doc.name)
-              app.edit("Rename project", () => (app.doc.name = name));
-          }}
-        />
-      </label>
-      <div className="dtField wide">
-        <span>Target frame rate</span>
-        <div className="dtSeg">
-          {[30, 60].map((k) => (
-            <button
-              key={k}
-              className={p.targetFPS === k ? "on" : ""}
-              aria-pressed={p.targetFPS === k}
-              onClick={() => {
-                p.targetFPS = k;
-                app.savePrefs();
-              }}
-            >
-              {k} fps
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="dtChecks">
-        {bools.map(([key, label]) => (
-          <label key={key}>
-            <input
-              type="checkbox"
-              checked={p[key]}
-              onChange={() => {
-                p[key] = !p[key];
-                app.savePrefs();
-              }}
-            />
-            {label}
-          </label>
-        ))}
-      </div>
-      <div className="dtImport">
-        <Import app={app} />
-        <button onClick={() => download(app)}>
-          <Download />
-          Export
-        </button>
-      </div>
-      <div className="dtFreeTier">
-        <UnlockRows app={app} />
-        <FreeTierBench app={app} />
-      </div>
-    </section>
+    <div className="dtPanel dkHost">
+      <ProjectPanel app={app} />
+    </div>
   );
 }
 
 /* ── Surfaces ─────────────────────────────────────────────────────────── */
 
 function Surfaces({ app }: { app: Studio }) {
-  const warps = app.warps,
-    slot = app.slot;
-  function add() {
-    if (!app.requestShapeCapacity(1)) return;
-    const w = warp([
-      { x: 0.32, y: 0.32 },
-      { x: 0.68, y: 0.32 },
-      { x: 0.68, y: 0.68 },
-      { x: 0.32, y: 0.68 },
-    ]);
-    app.edit("Added surface", () => {
-      warps.push(w);
-      warps.forEach((v) => (v.isSelected = v === w));
-      if (slot.selectedWarpIDs.length || slot.apexExplicitSelection)
-        slot.selectedWarpIDs.push(w.warpID);
-    });
-  }
-  function duplicate() {
-    if (!app.requestShapeCapacity(1)) return;
-    const source = app.selected,
-      copy = structuredClone(source);
-    copy.warpID = crypto.randomUUID();
-    copy.apexFaceName = source.apexFaceName
-      ? source.apexFaceName + " copy"
-      : undefined;
-    copy.points = copy.points.map((q) => ({
-      x: clamp(q.x + 0.04),
-      y: clamp(q.y + 0.04),
-    }));
-    copy.apexShapeGeometry.edgePoints.forEach(
-      (e) => (e.id = crypto.randomUUID()),
-    );
-    app.edit("Duplicated " + copy.kind, () => {
-      warps.push(copy);
-      warps.forEach((v) => (v.isSelected = v === copy));
-    });
-  }
   return (
     <section className="dtPanel" aria-label="Surfaces">
       <header className="dtPanelHead">
         <h2>Surfaces</h2>
-        <span className="dtCount">{warps.length}</span>
+        <span className="dtCount">{app.warps.length}</span>
       </header>
-      <div className="dtList">
-        {warps.map((w) => (
-          <div
-            key={w.warpID}
-            className={"dtSurface" + (w.isSelected ? " on" : "")}
-          >
-            <button
-              className="dtSurfaceMain"
-              aria-pressed={w.isSelected}
-              onClick={() => {
-                warps.forEach((v) => (v.isSelected = v === w));
-                app.refresh();
-              }}
-            >
-              <BoxSelect />
-              <span>
-                <strong>{w.apexFaceName ?? w.kind}</strong>
-                <small>
-                  {assigned(slot, w) ? "Mapped to this slot" : "Unassigned"}
-                </small>
-              </span>
-            </button>
-            <button
-              className="dtIcon"
-              aria-label={(w.isVisible ? "Hide " : "Show ") + w.kind}
-              onClick={() =>
-                app.edit((w.isVisible ? "Hide " : "Show ") + w.kind, () => {
-                  w.isVisible = !w.isVisible;
-                })
-              }
-            >
-              {w.isVisible ? <Eye /> : <EyeOff />}
-            </button>
-          </div>
-        ))}
-      </div>
-      <div className="dtActions">
-        <button onClick={add}>
-          <Plus />
-          Add
-        </button>
-        <button onClick={duplicate}>
-          <Copy />
-          Duplicate
-        </button>
-        <button
-          className="dtDanger"
-          disabled={warps.length < 2}
-          onClick={() =>
-            app.edit("Removed surface", () => removeWarp(app.doc, app.selected))
-          }
-        >
-          <Trash2 />
-          Delete
-        </button>
-      </div>
+      <SurfacesPanel app={app} />
     </section>
   );
 }
@@ -921,9 +279,13 @@ function Surfaces({ app }: { app: Studio }) {
 function Mixer({ app }: { app: Studio }) {
   const slot = app.slot,
     p = app.doc.play;
-  const opacity =
-    presentation(app).play.slots.find((s) => s.slotID === slot.slotID)
-      ?.opacity ?? slot.opacity;
+  const target = {
+    slotID: slot.slotID,
+    kind: "param",
+    param: "opacity",
+  } as const;
+  // Shows the curve under the playhead when opacity is animated.
+  const opacity = animated(app, target)?.value ?? slot.opacity;
   return (
     <div className="dtMixer">
       <label className="dtField wide">
@@ -955,16 +317,20 @@ function Mixer({ app }: { app: Studio }) {
             onPointerDown={() => app.begin()}
             value={opacity}
             onChange={(e) =>
-              app.edit(
+              setAnimated(
+                app,
+                slot,
+                target,
+                clamp(e.target.valueAsNumber),
                 "Opacity",
-                () => (slot.opacity = clamp(e.target.valueAsNumber)),
               )
             }
           />
         </label>
         <AnimateButton
           app={app}
-          target={{ kind: "param", slot, param: "opacity" }}
+          slot={slot}
+          target={target}
           label={slot.name + " Opacity"}
         />
       </div>
@@ -1039,54 +405,6 @@ function Mixer({ app }: { app: Studio }) {
   );
 }
 
-type Tab = "Mixer" | "Tune" | "Crop" | "FX";
-function Inspector({ app, close }: { app: Studio; close: () => void }) {
-  const tab =
-    app.panel === "Tune" || app.panel === "Crop" || app.panel === "FX"
-      ? app.panel
-      : "Mixer";
-  const tools: [Tab, Icon][] = [
-    ["Mixer", SlidersHorizontal],
-    ["Tune", Gauge],
-    ["Crop", CropIcon],
-    ["FX", Workflow],
-  ];
-  return (
-    <aside className="dtInspector" aria-label="Inspector">
-      <header className="dtPanelHead">
-        <h2>Inspector</h2>
-        <button className="dtIcon" aria-label="Close inspector" onClick={close}>
-          <X />
-        </button>
-      </header>
-      <div className="dtTabs" role="tablist" aria-label="Inspector tools">
-        {tools.map(([name, Icon]) => (
-          <button
-            key={name}
-            role="tab"
-            aria-selected={tab === name}
-            className={tab === name ? "on" : ""}
-            onClick={() => {
-              if (name !== "Mixer" && app.mode !== "Deck")
-                app.switchMode("Deck");
-              app.open(name === "Mixer" ? "" : name);
-            }}
-          >
-            <Icon />
-            {name}
-          </button>
-        ))}
-      </div>
-      <div className="dtInspectorBody">
-        {tab === "Mixer" && <Mixer app={app} />}
-        {tab === "Tune" && <Tune app={app} animate />}
-        {tab === "Crop" && <Crop app={app} />}
-        {tab === "FX" && <Effects app={app} animate />}
-      </div>
-    </aside>
-  );
-}
-
 function Canvas({
   app,
   frame,
@@ -1152,7 +470,7 @@ function Canvas({
             ? "Mapping canvas"
             : app.mode === "Show"
               ? "Show preview"
-              : "Play preview"}
+              : "Deck preview"}
         </span>
         <code>
           {box.w} × {box.h}
@@ -1250,7 +568,51 @@ function Canvas({
   );
 }
 
+/* ── Help ─────────────────────────────────────────────────────────────── */
+
+function Help() {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => {
+      if (!box.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopPropagation();
+      setOpen(false);
+    };
+    document.addEventListener("pointerdown", away);
+    window.addEventListener("keydown", key, true);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      window.removeEventListener("keydown", key, true);
+    };
+  }, [open]);
+  return (
+    <div className="dkHelp" ref={box}>
+      <button
+        className="dtIcon"
+        aria-label="Keyboard shortcuts"
+        title="Keyboard shortcuts"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        <Keyboard />
+      </button>
+      {open && (
+        <div className="dkHelpSheet">
+          <ShortcutSheet />
+        </div>
+      )}
+    </div>
+  );
+}
+
 /* ── Desktop workspace ────────────────────────────────────────────────── */
+
+const noSelection: Selection = { clipID: null, laneID: null };
 
 export function Desktop({
   app,
@@ -1265,11 +627,12 @@ export function Desktop({
 }) {
   const frame = useRef<HTMLDivElement>(null),
     [, bump] = useReducer((n: number) => n + 1, 0),
-    [left, setLeft] = useState(true),
-    [right, setRight] = useState(true);
+    [picked, setSelection] = useState<Selection>(noSelection),
+    zoom = useRef<TimelineControls | null>(null);
   // The store talks back through app.refresh; in the desktop shell that is a
   // re-render of this component, exactly like the phone shell does it.
   app.refresh = bump;
+  const { store, dispatch, close } = useLayout(app);
   useLayoutEffect(() => {
     app.frame = frame.current!;
     const ro = new ResizeObserver(() => {
@@ -1297,22 +660,137 @@ export function Desktop({
     window.addEventListener("keydown", key, true);
     return () => window.removeEventListener("keydown", key, true);
   }, []);
-  useEffect(() => {
-    if (innerWidth < 900) {
-      setLeft(false);
-      setRight(false);
+
+  // A selection outlives undo, delete and project loads only while its clip
+  // and lane still exist.
+  const clips = app.doc.play.show.clips,
+    end = total(clips),
+    clipID = clips.some((c) => c.id === picked.clipID) ? picked.clipID : null,
+    lane = clipID ? findLaneRef(app, picked.laneID) : undefined,
+    selection: Selection = { clipID, laneID: lane ? picked.laneID : null };
+  const toggleDock = (dock: "left" | "right" | "bottom") =>
+    dispatch({
+      type: "collapse",
+      dock,
+      collapsed: !store.current.docks[dock].collapsed,
+    });
+  // Stepping the playhead previews the show; Stage keeps its handles instead.
+  const go = (ticks: number) => {
+    if (end && app.mode !== "Stage") app.seek(ticks);
+  };
+  useShortcuts(
+    {
+      playPause: app.togglePlay,
+      split: () => {
+        const id =
+          selection.clipID ?? resolve(clips, app.playheadTicks)?.clip.id;
+        if (id && !splitAtPlayhead(app, id))
+          app.toast("Move the playhead inside the clip to split it");
+      },
+      delete: () => {
+        if (!selection.clipID || selection.laneID) return;
+        deleteClip(app, selection.clipID);
+        setSelection(noSelection);
+      },
+      duplicate: () => {
+        if (!selection.clipID) return;
+        const copy = duplicateClip(app, selection.clipID);
+        if (copy) setSelection({ clipID: copy, laneID: null });
+      },
+      undo: app.undo,
+      redo: app.redo,
+      prevFrame: () => go(app.playheadTicks - FRAME),
+      nextFrame: () => go(app.playheadTicks + FRAME),
+      prevSecond: () => go(app.playheadTicks - 600),
+      nextSecond: () => go(app.playheadTicks + 600),
+      home: () => go(0),
+      end: () => go(end),
+      zoomIn: () => zoom.current?.zoomIn(),
+      zoomOut: () => zoom.current?.zoomOut(),
+      zoomFit: () => zoom.current?.fit(),
+      toggleKey: () => lane && toggleLaneKey(app, lane),
+      prevKey: () => lane && stepLaneKey(app, lane, -1),
+      nextKey: () => lane && stepLaneKey(app, lane, 1),
+      toggleLeft: () => toggleDock("left"),
+      toggleRight: () => toggleDock("right"),
+      toggleBottom: () => toggleDock("bottom"),
+      blackout: () => {
+        app.black = !app.black;
+        app.refresh();
+      },
+      escape: () => {
+        if (selection.clipID) setSelection(noSelection);
+        else app.open("");
+      },
+    },
+    true,
+    // The paywall is modal, an active gesture owns the document, and arrows
+    // nudge the selected surface in Stage.
+    (e) =>
+      !!app.paywallReason ||
+      (app.grouping && e.key !== "Escape") ||
+      (app.mode === "Stage" && !!app.selected && e.key.startsWith("Arrow")),
+  );
+
+  const panel = (id: PanelId) => {
+    switch (id) {
+      case "media":
+        return <Media app={app} />;
+      case "surfaces":
+        return <Surfaces app={app} />;
+      case "scenes":
+        return <Scenes app={app} />;
+      case "project":
+        return (
+          <>
+            <Project app={app} />
+            <footer className="dtBrandFooter">
+              <img src={lockup} alt="Apex Mapper" height="40" />
+              <code>Version {version}</code>
+            </footer>
+          </>
+        );
+      case "mixer":
+        return (
+          <div className="dtInspectorBody">
+            <Mixer app={app} />
+          </div>
+        );
+      case "tune":
+        return (
+          <div className="dtInspectorBody">
+            <Tune app={app} animate onClose={() => close("tune")} />
+          </div>
+        );
+      case "crop":
+        return (
+          <div className="dtInspectorBody">
+            <Crop app={app} onClose={() => close("crop")} />
+          </div>
+        );
+      case "fx":
+        return (
+          <div className="dtInspectorBody">
+            <Effects app={app} animate onClose={() => close("fx")} />
+          </div>
+        );
+      case "timeline":
+        return (
+          <Timeline
+            app={app}
+            selection={selection}
+            onSelection={setSelection}
+            controls={zoom}
+          />
+        );
     }
-  }, []);
+  };
+
   const missing = app.missingTest
     ? "tour-loop.mov"
     : app.missing.map((s) => s.input.name).join(", ");
   return (
-    <main
-      className="dtRoot"
-      data-mode={app.mode.toLowerCase()}
-      data-left={left ? "on" : "off"}
-      data-right={right ? "on" : "off"}
-    >
+    <main className="dtRoot" data-mode={app.mode.toLowerCase()}>
       <header className="dtTop">
         <picture className="dtBrand">
           <source media="(max-width: 1180px)" srcSet={mark} />
@@ -1324,79 +802,23 @@ export function Desktop({
         <span className="dtGrow" />
         <Transport app={app} />
         <span className="dtGrow" />
-        <button
-          className="dtIcon"
-          aria-label="Toggle media library"
-          aria-pressed={left}
-          onClick={() => setLeft(!left)}
-        >
-          <LayoutGrid />
-        </button>
-        <button
-          className="dtIcon"
-          aria-label="Toggle inspector"
-          aria-pressed={right}
-          onClick={() => {
-            if (right) app.open("");
-            setRight(!right);
-          }}
-        >
-          <SlidersHorizontal />
-        </button>
+        <LayoutMenu
+          store={store}
+          dispatch={dispatch}
+          modified={isModified(store)}
+        />
+        <Help />
       </header>
       <Output app={app} screen={screen} />
-      <div className="dtBody">
-        <aside className="dtLeft" aria-label="Library">
-          <Media app={app} />
-          {[...new Set(app.missing.map((slot) => slot.input.name))].map(
-            (name) => (
-              <label className="dtPanel" key={name}>
-                Missing · {name}
-                <span className="dtFile">
-                  Relink
-                  <input
-                    type="file"
-                    accept="image/*,video/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) void app.relink(name, file);
-                      e.target.value = "";
-                    }}
-                  />
-                </span>
-              </label>
-            ),
-          )}
-          <Surfaces app={app} />
-          <Scenes app={app} />
-          <Project app={app} />
-          {app.hasVault && (
-            <section className="dtPanel">
-              <MediaLibrary app={app} />
-            </section>
-          )}
-          <footer className="dtBrandFooter">
-            <img src={lockup} alt="Apex Mapper" height="40" />
-            <code>Version {version}</code>
-          </footer>
-        </aside>
-        <div className="dtMain">
-          <Canvas app={app} frame={frame} stage={stage} />
-        </div>
-        <Inspector
-          app={app}
-          close={() => {
-            setRight(false);
-            app.open("");
-          }}
-        />
-      </div>
-      <Show app={app} docked />
+      <Workspace store={store} dispatch={dispatch} render={panel}>
+        <Canvas app={app} frame={frame} stage={stage} />
+      </Workspace>
       {/* Clean projector output target for the desktop host. */}
       {!window.mapperDisplays && (
         <canvas ref={screen} className="dtClean" aria-hidden="true" />
       )}
       <Paywall app={app} />
+      <DialogHost app={app} />
       <footer className="dtStatus" role="status">
         <span>{app.event}</span>
         {!!app.status && app.status !== app.event && <span>{app.status}</span>}

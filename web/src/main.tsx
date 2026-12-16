@@ -39,6 +39,7 @@ import { Paywall } from "./PaywallSheet";
 import { focusView } from "./focusView";
 import { nudge } from "./controls";
 import { Desktop } from "./Desktop";
+import { Lab } from "./desk/lab";
 import { useStudioLoop } from "./loop";
 import { LaunchSplash, wantsSplash } from "./Splash";
 const desktopParam =
@@ -740,22 +741,14 @@ function DesktopRoot() {
     function key(e: KeyboardEvent) {
       if (
         app.paywallReason ||
+        app.grouping ||
         e.defaultPrevented ||
         (e.target instanceof HTMLElement &&
           e.target.closest("input,textarea,select,dialog,[contenteditable]"))
       )
         return;
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
-        e.preventDefault();
-        e.shiftKey ? app.redo() : app.undo();
-        return;
-      }
+      // Undo, Escape, H and the rest live in the workspace shortcut layer.
       if (e.metaKey || e.altKey || e.ctrlKey) return;
-      if (e.key === "Escape") app.open("");
-      if (e.key.toLowerCase() === "h" && !e.repeat) {
-        app.black = !app.black;
-        app.refresh();
-      }
       if (
         app.mode === "Stage" &&
         app.selected &&
@@ -774,12 +767,14 @@ function DesktopRoot() {
       }
     }
     window.addEventListener("pointerup", end, true);
-    window.addEventListener("pointercancel", end, true);
+    // Bubble phase lets target cancel handlers (like ClipTrack trim) run
+    // app.abandon() before the window fallback commits the gesture.
+    window.addEventListener("pointercancel", end);
     window.addEventListener("blur", end);
     window.addEventListener("keydown", key);
     return () => {
       window.removeEventListener("pointerup", end, true);
-      window.removeEventListener("pointercancel", end, true);
+      window.removeEventListener("pointercancel", end);
       window.removeEventListener("blur", end);
       window.removeEventListener("keydown", key);
     };
@@ -800,12 +795,24 @@ function DesktopRoot() {
     </>
   );
 }
-const splashOnLoad = wantsSplash(app.mapPad, location.search, navigator.webdriver);
+// Development bench for one desktop module at a time: /?desktop&lab=<name>.
+const labParam = import.meta.env.DEV
+  ? new URLSearchParams(location.search).get("lab")
+  : null;
+const splashOnLoad =
+  !(desktopParam && labParam) &&
+  wantsSplash(app.mapPad, location.search, navigator.webdriver);
 function Root() {
   const [splash, setSplash] = useState(splashOnLoad);
   return (
     <>
-      {desktopParam && !mockupParam ? <DesktopRoot /> : <Frame />}
+      {desktopParam && labParam ? (
+        <Lab app={app} name={labParam} />
+      ) : desktopParam && !mockupParam ? (
+        <DesktopRoot />
+      ) : (
+        <Frame />
+      )}
       {splash && (
         <LaunchSplash
           animate={!app.preferences.disableAppAnimations}

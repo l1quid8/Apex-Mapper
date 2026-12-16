@@ -1,0 +1,55 @@
+/* Tab dragging between docks (tabDrag.ts). */
+body.dkTabDragging,
+body.dkTabDragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.dkTabGhost {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(16, 20, 27, 0.92);
+  color: #f1f5fa;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+[data-dock][data-drop="ok"],
+.dkDropZone[data-drop="ok"] {
+  box-shadow: inset 0 0 0 2px var(--cyan);
+}
+[data-dock][data-drop="no"],
+.dkDropZone[data-drop="no"] {
+  box-shadow: inset 0 0 0 2px var(--red);
+  cursor: no-drop;
+}
+
+.dkDropZone {
+  position: fixed;
+  z-index: 999;
+  pointer-events: none;
+  background: rgba(34, 211, 238, 0.12);
+}
+.dkDropZone[data-drop="no"] {
+  background: rgba(255, 51, 85, 0.12);
+}
+
+.dkDropMarker {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  border-radius: 1px;
+  background: var(--cyan);
+}
+
+.dkTabGhost[hidden],
+.dkDropZone[hidden],
+.dkDropMarker[hidden] {
+  display: none;
+}

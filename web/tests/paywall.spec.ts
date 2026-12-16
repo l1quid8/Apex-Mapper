@@ -172,9 +172,13 @@ test.describe("desktop", () => {
   }) => {
     watch(p);
     await p.goto("/?desktop");
+    await p.getByRole("tab", { name: "Project", exact: true }).click();
+    await expect(p.locator(".dtFreeTier")).toContainText(
+      "Free projection left",
+    );
+    await p.getByRole("tab", { name: "Surfaces", exact: true }).click();
     const surfaces = p.getByRole("region", { name: "Surfaces" });
     const rows = surfaces.locator(".dtSurface");
-    await expect(p.locator(".dtFreeTier")).toContainText("Free projection left");
     while ((await rows.count()) < 4) {
       await button(surfaces, "Add").click();
       await expect(sheet(p)).toHaveCount(0);
@@ -190,7 +194,9 @@ test.describe("desktop", () => {
     await button(sheet(p), "Not Now").click();
     await expect(rows).toHaveCount(4);
     // Pretend unlock from the project panel lifts the cap.
+    await p.getByRole("tab", { name: "Project", exact: true }).click();
     await p.getByLabel("Pretend unlocked").check();
+    await p.getByRole("tab", { name: "Surfaces", exact: true }).click();
     await button(surfaces, "Add").click();
     await expect(sheet(p)).toHaveCount(0);
     await expect(rows).toHaveCount(5);

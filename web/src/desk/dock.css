@@ -1,0 +1,194 @@
+/* Dock: tab strip, collapse toggle, move menu and scrolling panel body.
+   Expanded size comes from --dkSize (state.size); a parent can override the
+   rendered size by setting --dkFit (for example the result of fit()). */
+.dkDock {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: #0a0d13;
+  flex: none;
+}
+.dkDock[data-dock="left"] {
+  width: var(--dkFit, var(--dkSize));
+  border-right: 1px solid var(--line);
+}
+.dkDock[data-dock="right"] {
+  width: var(--dkFit, var(--dkSize));
+  border-left: 1px solid var(--line);
+}
+.dkDock[data-dock="bottom"] {
+  height: var(--dkFit, var(--dkSize));
+  border-top: 1px solid var(--line);
+}
+
+/* ── header ──────────────────────────────────────────────────────────── */
+.dkHead {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+  min-width: 0;
+}
+.dkTabs {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  /* room for the focus ring inside the scroller */
+  padding: 3px;
+}
+.dkTabWrap {
+  display: flex;
+  align-items: center;
+  flex: none;
+  border-radius: 8px;
+}
+.dkTabWrap[data-on="true"] {
+  background: #ffffff14;
+}
+.dkDock .dkTab {
+  min-height: 28px;
+  min-width: 0;
+  padding: 0 8px;
+  gap: 6px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.dkDock .dkTab[aria-selected="true"] {
+  color: #fff;
+}
+.dkDock .dkTab:hover {
+  color: #fff;
+}
+.dkDock .dkTab svg {
+  width: 14px;
+  height: 14px;
+}
+.dkDock .dkMoveButton,
+.dkDock .dkCollapse {
+  min-height: 24px;
+  min-width: 20px;
+  padding: 0 2px;
+  border-radius: 6px;
+  color: var(--muted);
+}
+.dkDock .dkCollapse {
+  min-width: 26px;
+  flex: none;
+}
+.dkDock .dkMoveButton:hover,
+.dkDock .dkCollapse:hover {
+  color: #fff;
+  background: #ffffff12;
+}
+.dkDock .dkMoveButton svg {
+  width: 14px;
+  height: 14px;
+}
+.dkDock .dkCollapse svg {
+  width: 15px;
+  height: 15px;
+}
+.dkSr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── body ────────────────────────────────────────────────────────────── */
+.dkBody {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+/* ── collapsed ───────────────────────────────────────────────────────── */
+.dkDock[data-dock="left"][data-collapsed="true"],
+.dkDock[data-dock="right"][data-collapsed="true"] {
+  width: 36px;
+}
+.dkDock[data-dock="bottom"][data-collapsed="true"] {
+  height: 28px;
+}
+.dkDock:is([data-dock="left"], [data-dock="right"])[data-collapsed="true"]
+  .dkHead {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 4px 0;
+  border-bottom: 0;
+}
+.dkDock:is([data-dock="left"], [data-dock="right"])[data-collapsed="true"]
+  .dkTabs {
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 3px 0;
+}
+.dkDock:is([data-dock="left"], [data-dock="right"])[data-collapsed="true"]
+  .dkTab {
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+}
+.dkDock[data-dock="bottom"][data-collapsed="true"] .dkHead {
+  height: 100%;
+  padding: 0 6px;
+  border-bottom: 0;
+}
+.dkDock[data-dock="bottom"][data-collapsed="true"] .dkTabs {
+  padding: 0 3px;
+}
+.dkDock[data-dock="bottom"][data-collapsed="true"] .dkTab,
+.dkDock[data-dock="bottom"][data-collapsed="true"] .dkMoveButton,
+.dkDock[data-dock="bottom"][data-collapsed="true"] .dkCollapse {
+  min-height: 22px;
+}
+.dkDock[data-collapsed="true"] .dkTabWrap[data-on="true"] {
+  background: none;
+}
+
+/* ── move menu ───────────────────────────────────────────────────────── */
+.dkMoveMenu {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #0d1119;
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 60px #000a;
+}
+.dkMoveMenu button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 30px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+.dkMoveMenu button:hover,
+.dkMoveMenu button:focus-visible {
+  background: #ffffff12;
+}

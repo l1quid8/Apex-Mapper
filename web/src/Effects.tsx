@@ -11,12 +11,14 @@ import {
 } from "lucide-react";
 import { effects, spec, moveFX, dials, type Spec } from "./catalog";
 import { AnimateButton } from "./AnimateButton";
+import { animated, fromCurve, setAnimated } from "./desk/keys";
 import type { Props } from "./controls";
 import { SlidePad } from "./SlidePad";
 export function Effects({
   app,
   animate = false,
-}: Props & { animate?: boolean }) {
+  onClose,
+}: Props & { animate?: boolean; onClose?: () => void }) {
   const s = app.slot,
     list = s.fxStack,
     gate = s.fxCropSplitIndex;
@@ -129,7 +131,18 @@ export function Effects({
     );
   }
   function slider(key: string, min: number, max: number, initial: number) {
-    const val = item.params[key] ?? initial,
+    const dial =
+      animate && def ? dials(def).find((d) => d.key === key) : undefined;
+    const target =
+      dial && def
+        ? ({ slotID: s.slotID, kind: "fx", effect: def.kind, key } as const)
+        : undefined;
+    // Desktop dials show the curve under the playhead when animated.
+    const curve = target && animated(app, target);
+    const val =
+        curve && dial
+          ? fromCurve(key, curve.value, dial)
+          : (item.params[key] ?? initial),
       integer = ["slices", "tiles"].includes(key);
     const display = integer
       ? val
@@ -143,8 +156,6 @@ export function Effects({
                   ? 50
                   : 100),
           );
-    const dial =
-      animate && def ? dials(def).find((d) => d.key === key) : undefined;
     const row = (
       <label key={key}>
         {dial?.label ?? (key === "intensity" ? "Amount" : key)}{" "}
@@ -157,17 +168,29 @@ export function Effects({
           value={val}
           onPointerDown={app.begin}
           onChange={(e) =>
-            app.edit("FX " + key, () => (item.params[key] = +e.target.value))
+            target && dial && animated(app, target)
+              ? setAnimated(
+                  app,
+                  s,
+                  target,
+                  (+e.target.value - dial.min) / (dial.max - dial.min),
+                  "FX " + key,
+                )
+              : app.edit(
+                  "FX " + key,
+                  () => (item.params[key] = +e.target.value),
+                )
           }
         />
       </label>
     );
-    return dial && def ? (
+    return dial && def && target ? (
       <div className="dtFxDial" key={key}>
         {row}
         <AnimateButton
           app={app}
-          target={{ kind: "fx", slot: s, effect: def, dial }}
+          slot={s}
+          target={target}
           label={def.label + " " + dial.label}
         />
       </div>
@@ -182,7 +205,10 @@ export function Effects({
         <button title="About FX and crop" onClick={() => explain(!help)}>
           <CircleHelp />
         </button>
-        <button aria-label="Close effects" onClick={() => app.open("")}>
+        <button
+          aria-label="Close effects"
+          onClick={() => (onClose ? onClose() : app.open(""))}
+        >
           <X />
         </button>
       </header>

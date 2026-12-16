@@ -52,8 +52,9 @@ async function smoke() {
     for (const name of ["Show", "Deck"])
       await page.getByRole("tab", { name, exact: true }).click();
     for (const selector of [
-      ".dtLeft",
-      ".dtInspector",
+      'section[data-dock="left"]',
+      'section[data-dock="right"]',
+      'section[data-dock="bottom"]',
       ".dtStage",
       "#desktop-output",
     ])
@@ -64,8 +65,17 @@ async function smoke() {
     const displays = await page.evaluate(() => window.mapperDisplays.list());
     console.log("Displays:", displays.length);
     assert.ok(displays.length);
-    assert.equal(await page.locator(".dtTimeline").count(), 1);
+    assert.equal(await page.locator(".dkTimeline").count(), 1);
+    // The Project panel carries the free-tier status, never the debug
+    // switches, and the brand footer with the app version.
+    await page.getByRole("tab", { name: "Project", exact: true }).click();
+    await page.locator(".dtFreeTier").waitFor();
     assert.equal(await page.locator(".dtFreeTier input").count(), 0);
+    assert.ok(await page.locator(".dtBrandFooter img").isVisible());
+    assert.match(
+      await page.locator(".dtBrandFooter code").textContent(),
+      /^Version \d+\.\d+\.\d+/,
+    );
     // Stub only the OS picker. Exercise the real preload, IPC and disk write.
     const exportPath = path.join(profile, "smoke.mapping.json");
     await host.evaluate(({ dialog }, filePath) => {
@@ -118,6 +128,7 @@ async function smoke() {
       ctx.fillRect(0, 0, source.width, source.height);
       return source.toDataURL().split(",")[1];
     });
+    await page.getByRole("tab", { name: "Media", exact: true }).click();
     await page
       .locator(".dtImport input[type=file][accept*='video']")
       .setInputFiles({

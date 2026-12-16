@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function addEffects(page: Page, count: number) {
-  const inspector = page.getByRole("complementary", { name: "Inspector" });
+  const inspector = page.locator('[data-dock="right"]');
   await inspector.getByRole("tab", { name: "FX" }).click();
   for (let i = 0; i < count; i++) {
     await inspector.getByTitle("Add post-crop effect").click();

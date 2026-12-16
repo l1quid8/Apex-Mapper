@@ -23,7 +23,7 @@ const presets: Record<string, Rect> = {
   Right: { x: 0.5, y: 0, w: 0.5, h: 1 },
   Fit: unit,
 };
-export function Crop({ app }: Props) {
+export function Crop({ app, onClose }: Props & { onClose?: () => void }) {
   const s = app.slot,
     r = app.rect,
     c = s.cropRect,
@@ -80,7 +80,7 @@ export function Crop({ app }: Props) {
   }
   const drawing = (
     <svg
-      className="drawing"
+      className="drawing cropBox"
       onPointerDown={down}
       onPointerMove={move}
       onLostPointerCapture={(e) => contacts.current.delete(e.pointerId)}
@@ -124,11 +124,18 @@ export function Crop({ app }: Props) {
       ))}
     </svg>
   );
+  // The desktop dock keeps this panel mounted across workspaces, and restores
+  // it before the preview frame exists. The crop box goes over the preview
+  // only while the preview shows the crop view (see `render`): never over the
+  // Stage handles, a hidden HUD, or another tool's view.
+  const overlay = !app.desktop
+    ? drawing
+    : app.frame && !app.black && app.panel === "Crop" && app.mode !== "Stage"
+      ? createPortal(drawing, app.frame)
+      : null;
   return (
     <>
-      {app.frame.closest(".dtRoot")
-        ? createPortal(drawing, app.frame)
-        : drawing}
+      {overlay}
       <div className="glass cropMenu">
         <div className="row">
           {["Crop", "Aspect", "Uniform"].map((k) => (
@@ -142,7 +149,10 @@ export function Crop({ app }: Props) {
               {k}
             </button>
           ))}
-          <button aria-label="Close crop" onClick={() => app.open("")}>
+          <button
+            aria-label="Close crop"
+            onClick={() => (onClose ? onClose() : app.open(""))}
+          >
             <X />
           </button>
         </div>

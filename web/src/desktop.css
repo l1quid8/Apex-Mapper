@@ -247,44 +247,14 @@ main.dtRoot {
   color: var(--muted);
 }
 
-/* ── body layout ─────────────────────────────────────────────────────── */
-.dtBody {
-  flex: 1;
-  display: flex;
-  min-height: 0;
-  min-width: 0;
-}
-.dtLeft {
-  width: 296px;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid var(--line);
-  overflow-y: auto;
-  overflow-x: hidden;
-  background: #0a0d13;
-}
-.dtRoot[data-left="off"] .dtLeft {
-  display: none;
-}
+/* ── preview column ──────────────────────────────────────────────────── */
+
 .dtMain {
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-}
-.dtInspector {
-  width: 320px;
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  border-left: 1px solid var(--line);
-  background: #0a0d13;
-  min-height: 0;
-}
-.dtRoot[data-right="off"] .dtInspector {
-  display: none;
 }
 
 /* ── library panels ──────────────────────────────────────────────────── */
@@ -296,16 +266,6 @@ main.dtRoot {
   border-bottom: 1px solid var(--line);
   min-height: 0;
   overflow: hidden;
-}
-.dtLeft .dtPanel {
-  flex: none;
-}
-.dtLeft .dtPanel:first-child {
-  height: 46%;
-  min-height: 300px;
-}
-.dtLeft .dtPanel:first-child .dtTileGrid {
-  min-height: 180px;
 }
 .dtPanelHead {
   display: flex;
@@ -728,146 +688,6 @@ main.dtRoot {
   flex-wrap: wrap;
 }
 
-/* ── timeline ────────────────────────────────────────────────────────── */
-
-.dtTimeline {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 286px);
-  align-content: start;
-  grid-auto-rows: max-content;
-  flex: none;
-  max-height: max(92px, 100dvh - 350px);
-  padding: 0 16px 10px;
-  background: #0a0e16;
-  border-top: 1px solid var(--line);
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-.dtTimelineResize {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: #0a0e16;
-  height: 12px;
-  cursor: ns-resize;
-  touch-action: none;
-  display: grid;
-  place-items: center;
-}
-.dtTimelineResize::before {
-  content: "";
-  width: 68px;
-  height: 4px;
-  border-radius: 4px;
-  background: #47566d;
-}
-.dtTimelineResize:hover::before,
-.dtTimelineResize:focus::before {
-  background: var(--cyan);
-}
-.dtTimeline .row {
-  flex-wrap: wrap;
-  gap: 5px;
-}
-.dtTimeline .row strong {
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  color: #b2c1d6;
-}
-.dtTimeline button,
-.dtTimeline select {
-  min-height: 28px;
-  height: 28px;
-  font-size: 12px;
-  border-radius: 7px;
-}
-.dtTimeline input[type="range"] {
-  width: 100%;
-  margin: 0;
-  display: block;
-  height: 18px;
-}
-.dtTimeline > * {
-  grid-column: 1/-1;
-  min-width: 0;
-}
-.dtTimeline > .dtTimelineResize + .row {
-  grid-column: 1;
-  grid-row: 2;
-}
-.dtTimeline .transport {
-  grid-column: 2;
-  grid-row: 2;
-  justify-content: end;
-}
-.dtTimeline .transport input {
-  max-width: 152px;
-}
-.dtTimeline > input[type="range"] {
-  height: 22px;
-  margin: 2px 0;
-}
-.dtTimeline .timeScroll {
-  background:
-    repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 72px),
-    #080b11;
-}
-.dtTimeline .dtClip button {
-  padding-block: 0;
-}
-.dtTimeline .dtCurveEditor svg {
-  display: block;
-}
-.dtTimeline .dtRuler {
-  height: 24px;
-  background-color: #111925;
-  overflow: hidden;
-}
-.dtRuler code {
-  top: 2px;
-}
-.dtTimeline .dtClip {
-  height: 36px;
-  border-radius: 6px;
-}
-.dtClip button:first-child {
-  height: 100%;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.dtClip button.trim {
-  height: 100%;
-  min-width: 18px;
-}
-.dtTimeline .audioRow {
-  height: 26px;
-  min-height: 26px;
-  border-bottom: 1px solid var(--line);
-}
-.dtTimeline .clipActions {
-  margin-top: 6px;
-}
-.dtTimeline .timeScroll {
-  clear: both;
-}
-.dtCurveEditor {
-  margin-top: 6px;
-  border-top: 1px solid var(--line);
-  background: #0f1520;
-}
-.dtCurveEditor .row + .row {
-  margin-top: 5px;
-}
-.dtCurveEditor svg {
-  cursor: crosshair;
-}
-.dtCurveEditor select {
-  max-width: 26%;
-}
-.dtReturn {
-  align-self: center;
-}
 .dtRoot > .pod {
   position: fixed;
 }
@@ -879,14 +699,6 @@ main.dtRoot {
   min-height: 28px;
   padding: 0;
   color: var(--cyan);
-}
-@media (max-width: 900px) {
-  .dtTimeline {
-    display: block;
-  }
-  .dtTimeline .transport {
-    margin-bottom: 6px;
-  }
 }
 /* ── status ──────────────────────────────────────────────────────────── */
 .dtStatus {
@@ -907,13 +719,6 @@ main.dtRoot {
 }
 .dtMissing {
   color: #ffc46b;
-}
-
-@media (max-width: 1180px) {
-  .dtLeft,
-  .dtInspector {
-    width: 264px;
-  }
 }
 @media (max-width: 900px) {
   .dtTop {
@@ -942,10 +747,6 @@ main.dtRoot {
   font-size: 12px;
   white-space: pre-wrap;
 }
-.dtLeft .dtPanel:first-child {
-  height: 58%;
-  min-height: 416px;
-}
 .dtChips,
 .dtSearch,
 .dtImport {
@@ -965,12 +766,6 @@ main.dtRoot {
 }
 .dtTileName {
   min-height: 18px;
-}
-.dtLeft .library {
-  overflow-wrap: anywhere;
-}
-.dtLeft .libraryRow {
-  flex-wrap: wrap;
 }
 .dtOutputMount select {
   width: 215px;

@@ -11,6 +11,7 @@ import { params, value, setValue, type Param } from "./timeline";
 import { position, type Props } from "./controls";
 import { clamp, pt, sub, type Point } from "./geometry";
 import { AnimateButton } from "./AnimateButton";
+import { animated, setAnimated } from "./desk/keys";
 import "./desktop-tune-animate.css";
 const presets = [
   [1, 0.35, 0.45, 0.15, 0, 0.9, 0.9],
@@ -24,7 +25,11 @@ const axes: Param[][] = [
   ["brightness", "glow"],
 ];
 const title = (k: Param) => k[0].toUpperCase() + k.slice(1);
-export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
+export function Tune({
+  app,
+  animate = false,
+  onClose,
+}: Props & { animate?: boolean; onClose?: () => void }) {
   const [axis, choose] = useState(0),
     [mixer, toggle] = useState(app.focus),
     [detail, inspect] = useState<Param | null>(null),
@@ -50,9 +55,22 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
   function read(k: Param) {
     return k === "opacity" ? s.opacity : s.apexAdjust[k];
   }
+  const target = (k: Param) =>
+    ({ slotID: s.slotID, kind: "param", param: k }) as const;
+  // Desktop sliders show the curve under the playhead when the value is animated.
+  function norm(k: Param) {
+    return (
+      (animate ? animated(app, target(k))?.value : undefined) ?? value(s, k)
+    );
+  }
+  function shown(k: Param) {
+    const a = animate ? animated(app, target(k)) : undefined;
+    return a ? (k === "speed" ? a.value * 2 - 1 : a.value) : read(k);
+  }
   function display(k: Param) {
     return (
-      Math.round(read(k) * (k === "hue" ? 360 : 100)) + (k === "hue" ? "°" : "")
+      Math.round(shown(k) * (k === "hue" ? 360 : 100)) +
+      (k === "hue" ? "°" : "")
     );
   }
   function apply(values: number[]) {
@@ -80,7 +98,18 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
       angle.current = next;
       const turns =
         Math.atan2(Math.sin(delta), Math.cos(delta)) / (2 * Math.PI);
-      app.edit("Opacity", () => (s.opacity = clamp(s.opacity + turns)));
+      if (animate)
+        setAnimated(
+          app,
+          s,
+          target("opacity"),
+          clamp(norm("opacity") + turns),
+          "Opacity",
+        );
+      else app.edit("Opacity", () => (s.opacity = clamp(s.opacity + turns)));
+    } else if (animate) {
+      setAnimated(app, s, target(x), clamp(0.5 + dx / 0.58), x + " × " + y);
+      setAnimated(app, s, target(y), clamp(0.5 - dy / 0.58), x + " × " + y);
     } else
       app.edit(x + " × " + y, () => {
         setValue(s, x, 0.5 + dx / 0.58);
@@ -94,20 +123,20 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
         min={0}
         max={1}
         step={0.001}
-        value={value(s, k)}
+        value={norm(k)}
         aria-label={k}
         onPointerDown={app.begin}
-        onChange={(e) => app.edit(k, () => setValue(s, k, +e.target.value))}
+        onChange={(e) =>
+          animate
+            ? setAnimated(app, s, target(k), +e.target.value, k)
+            : app.edit(k, () => setValue(s, k, +e.target.value))
+        }
       />
     );
   }
   function animateBtn(k: Param) {
     return animate ? (
-      <AnimateButton
-        app={app}
-        target={{ kind: "param", slot: s, param: k }}
-        label={title(k)}
-      />
+      <AnimateButton app={app} slot={s} target={target(k)} label={title(k)} />
     ) : null;
   }
   return (
@@ -158,7 +187,9 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
         </button>
         <button
           aria-label="Close tuner"
-          onClick={() => (detail ? inspect(null) : app.open(""))}
+          onClick={() =>
+            detail ? inspect(null) : onClose ? onClose() : app.open("")
+          }
         >
           <X />
         </button>
@@ -214,7 +245,7 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
             style={{
               background:
                 "conic-gradient(var(--volt) " +
-                s.opacity * 360 +
+                norm("opacity") * 360 +
                 "deg,#ffffff18 0)",
             }}
             onPointerDown={(e) => xy(e, true)}
@@ -223,8 +254,8 @@ export function Tune({ app, animate = false }: Props & { animate?: boolean }) {
             <div>
               <i
                 style={{
-                  left: value(s, x) * 100 + "%",
-                  top: (1 - value(s, y)) * 100 + "%",
+                  left: norm(x) * 100 + "%",
+                  top: (1 - norm(y)) * 100 + "%",
                 }}
               />
             </div>

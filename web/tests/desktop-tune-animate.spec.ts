@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/?desktop");
   await expect(page.locator("main.dtRoot")).toBeVisible();
   await page
-    .getByRole("complementary", { name: "Inspector" })
+    .locator('[data-dock="right"]')
     .getByRole("tab", { name: "Tune" })
     .click();
   await expect(page.locator(".tuner")).toBeVisible();

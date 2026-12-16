@@ -31,7 +31,7 @@ async function painted(page: Page) {
   });
 }
 
-test("desktop shell lays out library, canvas, inspector and timeline", async ({
+test("desktop shell lays out the docks, canvas and timeline", async ({
   page,
 }) => {
   await expect(page.locator(".frame")).toHaveCount(0);
@@ -42,10 +42,13 @@ test("desktop shell lays out library, canvas, inspector and timeline", async ({
   await expect(
     page.getByRole("region", { name: "Media library" }),
   ).toBeVisible();
-  await expect(
-    page.getByRole("complementary", { name: "Inspector" }),
-  ).toBeVisible();
+  for (const dock of ["left", "right", "bottom"])
+    await expect(page.locator(`[data-dock="${dock}"]`)).toBeVisible();
+  await expect(page.getByLabel("Slot name")).toBeVisible();
   await expect(page.getByRole("region", { name: "Timeline" })).toBeVisible();
+  // One transport and one scrubber for the whole window.
+  await expect(page.getByRole("group", { name: "Transport" })).toHaveCount(1);
+  await expect(page.getByRole("slider", { name: "Playhead" })).toHaveCount(1);
   await expect(page.getByRole("tab", { name: "Stage" })).toHaveAttribute(
     "aria-selected",
     "false",
@@ -96,7 +99,13 @@ test("projector output toolbar drives aspect, grid and connection", async ({
   page,
 }) => {
   const output = page.getByRole("region", { name: "Projector output" });
+  // Canvas lives in the Output settings popover.
+  await output.getByRole("button", { name: "Output settings" }).click();
   await output.getByLabel("Canvas").selectOption("4:3");
+  await page.keyboard.press("Escape");
+  await expect(
+    output.getByRole("status", { name: "Output summary" }),
+  ).toContainText("4:3");
   await expect(output.locator(".dtChip")).toContainText("Connected");
   const grid = output.getByRole("button", { name: "Grid", exact: true });
   await grid.click();
@@ -112,23 +121,33 @@ test("projector output toolbar drives aspect, grid and connection", async ({
 
 test("timeline adds a scene clip, plays and splits", async ({ page }) => {
   const timeline = page.getByRole("region", { name: "Timeline" });
+  const transport = page.getByRole("group", { name: "Transport" });
   await timeline.getByRole("button", { name: /Add Scene 1/ }).click();
-  await expect(timeline.locator(".dtClip")).toHaveCount(1);
-  await timeline.getByRole("button", { name: "Play" }).click();
-  await expect(timeline.getByRole("button", { name: "Pause" })).toBeVisible();
-  await timeline.getByRole("button", { name: "Pause" }).click();
-  const ruler = timeline.locator(".dtRuler");
+  await expect(timeline.locator(".dkClip")).toHaveCount(1);
+  await transport.getByRole("button", { name: "Play" }).click();
+  await expect(transport.getByRole("button", { name: "Pause" })).toBeVisible();
+  // Space pauses again wherever focus is outside a field.
+  await page.locator(".dtStatus").click();
+  await page.keyboard.press("Space");
+  await expect(transport.getByRole("button", { name: "Play" })).toBeVisible();
+  // The ruler scrubs; S splits the clip under the playhead.
+  const ruler = timeline.locator(".dkRuler");
   const box = (await ruler.boundingBox())!;
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await timeline.getByRole("button", { name: "Split" }).click();
-  await expect(timeline.locator(".dtClip")).toHaveCount(2);
+  await page.mouse.click(box.x + 108, box.y + box.height / 2);
+  await page.locator(".dtStatus").click();
+  await page.keyboard.press("s");
+  await expect(timeline.locator(".dkClip")).toHaveCount(2);
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(timeline.locator(".dkClip")).toHaveCount(1);
 });
 
 test("surfaces list adds, duplicates and deletes a mapped surface", async ({
   page,
 }) => {
   // Unlocked, so the free-tier shape cap stays out of the way (paywall.spec.ts covers it).
+  await page.getByRole("tab", { name: "Project", exact: true }).click();
   await page.getByLabel("Pretend unlocked").check();
+  await page.getByRole("tab", { name: "Surfaces", exact: true }).click();
   const surfaces = page.getByRole("region", { name: "Surfaces" });
   const count = surfaces.locator(".dtSurface");
   const before = await count.count();
@@ -143,7 +162,7 @@ test("surfaces list adds, duplicates and deletes a mapped surface", async ({
 });
 
 test("inspector tabs embed tune, crop and FX controls", async ({ page }) => {
-  const inspector = page.getByRole("complementary", { name: "Inspector" });
+  const inspector = page.locator('[data-dock="right"]');
   await inspector.getByRole("tab", { name: "Tune" }).click();
   await expect(inspector.locator(".tuner")).toBeVisible();
   await expect(inspector.locator(".tuner .pad")).toBeVisible();
@@ -195,8 +214,10 @@ test("library previews, search, solid color and crop use the desktop workspace",
   await expect(page.locator(".dtFrame .drawing")).toBeVisible();
   await page.getByLabel("Close crop").click();
   await expect(page.getByLabel("Slot name")).toBeVisible();
-  await page.getByLabel("Close inspector").click();
-  await expect(page.locator(".dtInspector")).toBeHidden();
+  await page.getByRole("button", { name: "Collapse right dock" }).click();
+  await expect(page.getByLabel("Slot name")).toHaveCount(0);
+  await page.getByRole("button", { name: "Expand right dock" }).click();
+  await expect(page.getByLabel("Slot name")).toBeVisible();
 });
 
 test("desktop import, reload, removal and relink", async ({ page }) => {

@@ -1,0 +1,52 @@
+/* Workspace frame: side docks and the preview in a row, the bottom dock
+   under them, a splitter on each dock's inner edge. */
+.dkWorkspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.dkWsRow {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+}
+.dkFit {
+  display: contents;
+}
+/* Panels fill the dock body they are shown in. */
+.dkBody > .dtPanel {
+  min-height: 100%;
+  box-sizing: border-box;
+  border-bottom: 0;
+  overflow: visible;
+}
+.dkBody .library {
+  overflow-wrap: anywhere;
+}
+.dkBody .libraryRow {
+  flex-wrap: wrap;
+}
+.dkBody > .dtInspectorBody {
+  overflow: visible;
+}
+/* Only the active tab shows its Move button; the rest keep the right-click
+   menu. A narrow dock shows the other tabs as icons so all of them fit. */
+.dkWorkspace .dkTabWrap:not([data-on="true"]) .dkMoveButton {
+  display: none;
+}
+.dkWorkspace .dkHead {
+  container-type: inline-size;
+}
+@container (max-width: 300px) {
+  .dkWorkspace .dkTabWrap:not([data-on="true"]) .dkTabLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

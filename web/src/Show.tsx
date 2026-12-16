@@ -17,6 +17,7 @@ import { type Scene, type Slot } from "./document";
 import { dials, effects, type Dial, type Spec } from "./catalog";
 import { clamp } from "./geometry";
 import { Pod, type Props } from "./controls";
+import { DialogHost, notice } from "./desk/Dialog";
 import {
   params,
   laneFor,
@@ -47,30 +48,7 @@ const colors = [
 const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
 const clock = (t: number) =>
   two(t / 36000) + ":" + two((t / 600) % 60) + "." + two((t % 600) / 6);
-export function Show({ app, docked = false }: Props & { docked?: boolean }) {
-  const [height, resize] = useState(() => {
-    if (docked) {
-      try {
-        const saved = Number(localStorage.getItem("mapper.timeline.height"));
-        if (Number.isFinite(saved) && saved >= 92) return saved;
-      } catch {
-        /* Storage may be disabled. */
-      }
-    }
-    return 246;
-  });
-  const timeline = useRef<HTMLElement>(null);
-  const [fitCurves, setFitCurves] = useState(false);
-  const changeHeight = (next: number) => {
-    const h = clamp(next, 92, Math.max(92, innerHeight - 350));
-    setFitCurves(false);
-    resize(h);
-    try {
-      localStorage.setItem("mapper.timeline.height", String(h));
-    } catch {
-      /* Resizing still works without storage. */
-    }
-  };
+export function Show({ app }: Props) {
   const p = app.doc.play,
     show = p.show,
     { clips, scenes } = show,
@@ -85,11 +63,6 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
     [detent, set] = useState(1),
     [zoom, scale] = useState(72),
     [duration, dur] = useState(3);
-  const dockHeight = !detent
-    ? 92
-    : detent === 2 && fitCurves
-      ? Math.max(height, 482)
-      : height;
   const clip = clips.find((c) => c.id === id) ?? hit?.clip ?? clips[0],
     index = clips.indexOf(clip),
     start = total(clips.slice(0, index)),
@@ -124,6 +97,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
   function seek(ticks: number) {
     app.isTimelinePreviewActive = true;
     app.playheadTicks = clamp(Math.round(ticks), 0, end);
+    app.follow();
     app.refresh();
   }
   const scrubbing = (e: PointerEvent<HTMLElement>) => {
@@ -188,14 +162,13 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
     }
     select(c.id);
     set(2);
-    if (docked && detent !== 2) setFitCurves(true);
     const bank = scenes.find((s) => s.id === c.sceneID)!,
       v = bank.slots[bank.activeSlotIndex];
     // Opening a clip only shows its curves; nothing is added until one is picked.
     slotSelect(v.slotID);
   }
   useEffect(() => {
-    if (app.panel === "Curves" || (docked && app.targetLane)) {
+    if (app.panel === "Curves") {
       if (hit) {
         expand(hit.clip);
         const last = lanesOf(hit.clip).find((l) => l.id === app.targetLane);
@@ -210,10 +183,6 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
   }, [app.panel, app.targetLane]);
   useEffect(() => {
     app.refresh();
-    if (docked && detent === 2)
-      timeline.current
-        ?.querySelector(".automation")
-        ?.scrollIntoView({ block: "nearest" });
   }, [detent, laneID]);
   useEffect(() => {
     // Audio and empty track space can release outside the scroller.
@@ -329,9 +298,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
     };
   }
   const dragScale = () =>
-    docked
-      ? 1
-      : app.frame.clientWidth / app.frame.getBoundingClientRect().width;
+    app.frame.clientWidth / app.frame.getBoundingClientRect().width;
   const track = show.apexAudioTrack;
   const step =
     [0.5, 1, 2, 5, 10, 15, 30, 60, 120, 300].find((n) => n * zoom >= 60) ?? 300;
@@ -340,11 +307,12 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
   const first = Math.floor(scroll / zoom / step);
   return (
     <>
+      <DialogHost app={app} />
       {app.mode === "Deck" &&
         app.editingReturnTicks !== null &&
         (!app.focus || !app.panel) && (
           <button
-            className={docked ? "dtReturn" : "glass backShow"}
+            className="glass backShow"
             onClick={() => {
               const saved = app.editingReturnTicks!;
               app.editingReturnTicks = null;
@@ -355,7 +323,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
             Return to timeline
           </button>
         )}
-      {!docked && app.focus && app.mode === "Show" && !end && (
+      {app.focus && app.mode === "Show" && !end && (
         <section className="sequence glass focusStart">
           <h2>Start your show</h2>
           <p>Arrange scenes in the order you want them to play.</p>
@@ -373,77 +341,14 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
           </div>
         </section>
       )}
-      {(docked || (app.mode === "Show" && (!app.focus || end > 0))) && (
+      {app.mode === "Show" && (!app.focus || end > 0) && (
         <>
-          {!docked && (
-            <button
-              className="glass sceneCue"
-              onClick={() => app.open("Scenes")}
-            >
-              <Layers3 />
-              {scenes.find((s) => s.id === hit?.clip.sceneID)?.name ?? "Scenes"}
-            </button>
-          )}
-          <section
-            ref={timeline}
-            aria-label={docked ? "Timeline" : undefined}
-            style={docked ? { height: dockHeight } : undefined}
-            className={docked ? "dtTimeline" : "glass sequence detent" + detent}
-          >
-            {docked && (
-              <div
-                role="separator"
-                aria-label="Resize timeline"
-                aria-orientation="horizontal"
-                aria-valuenow={Math.min(
-                  dockHeight,
-                  Math.max(92, innerHeight - 350),
-                )}
-                aria-valuemin={92}
-                aria-valuemax={Math.max(92, innerHeight - 350)}
-                tabIndex={0}
-                className="dtTimelineResize"
-                onPointerDown={(e) => {
-                  grip.current = e.clientY + timeline.current!.clientHeight;
-                  e.currentTarget.setPointerCapture(e.pointerId);
-                }}
-                onPointerMove={(e) => {
-                  if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
-                  if (!detent) set(1);
-                  changeHeight(grip.current - e.clientY);
-                }}
-                onKeyDown={(e) => {
-                  if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
-                  e.preventDefault();
-                  e.stopPropagation();
-                  if (!detent) set(1);
-                  changeHeight(
-                    timeline.current!.clientHeight +
-                      (e.key === "ArrowUp" ? 24 : -24),
-                  );
-                }}
-              />
-            )}
+          <button className="glass sceneCue" onClick={() => app.open("Scenes")}>
+            <Layers3 />
+            {scenes.find((s) => s.id === hit?.clip.sceneID)?.name ?? "Scenes"}
+          </button>
+          <section className={"glass sequence detent" + detent}>
             <div className="row">
-              {docked && (
-                <>
-                  <strong>Timeline</strong>
-                  <button
-                    title={detent ? "Collapse timeline" : "Expand timeline"}
-                    onClick={() => {
-                      set(detent ? 0 : 1);
-                    }}
-                  >
-                    {detent ? <ChevronDown /> : <ChevronUp />}
-                  </button>
-                  <button onClick={() => app.open("Scenes")}>Scenes</button>
-                  {end > 0 && (
-                    <button onClick={() => append(activeScene)}>
-                      + Add {activeScene.name}
-                    </button>
-                  )}
-                </>
-              )}
               <button title="Restart" disabled={!end} onClick={() => seek(0)}>
                 <SkipBack />
               </button>
@@ -455,6 +360,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                   if (t >= end) seek(0);
                   app.isPlaying = !app.isPlaying;
                   app.isTimelinePreviewActive = true;
+                  app.follow();
                   app.refresh();
                 }}
               >
@@ -473,29 +379,27 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
               <code>
                 {clock(t)} / {clock(end)}
               </code>
-              {!docked && (
-                <button
-                  title="Resize timeline"
-                  style={{ touchAction: "none" }}
-                  onPointerDown={(e) => {
-                    grip.current = e.clientY;
-                    e.currentTarget.setPointerCapture(e.pointerId);
-                  }}
-                  onPointerUp={(e) => {
-                    const dy = e.clientY - grip.current;
-                    set(
-                      Math.abs(dy) < 20
-                        ? (detent + 1) % 3
-                        : clamp(detent - Math.sign(dy), 0, 2),
-                    );
-                  }}
-                  onClick={(e) => {
-                    if (!e.detail) set((detent + 1) % 3);
-                  }}
-                >
-                  <GripHorizontal />
-                </button>
-              )}
+              <button
+                title="Resize timeline"
+                style={{ touchAction: "none" }}
+                onPointerDown={(e) => {
+                  grip.current = e.clientY;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }}
+                onPointerUp={(e) => {
+                  const dy = e.clientY - grip.current;
+                  set(
+                    Math.abs(dy) < 20
+                      ? (detent + 1) % 3
+                      : clamp(detent - Math.sign(dy), 0, 2),
+                  );
+                }}
+                onClick={(e) => {
+                  if (!e.detail) set((detent + 1) % 3);
+                }}
+              >
+                <GripHorizontal />
+              </button>
             </div>
             <input
               aria-label="Scrub show"
@@ -511,31 +415,24 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
             {detent > 0 && (
               <>
                 <div className="row transport">
-                  {docked ? null : (
-                    <>
-                      <button
-                        title="Timeline undo"
-                        disabled={!app.canUndo}
-                        onClick={app.undo}
-                      >
-                        <Undo2 />
-                      </button>
-                      <button
-                        title="Timeline redo"
-                        disabled={!app.canRedo}
-                        onClick={app.redo}
-                      >
-                        <Redo2 />
-                      </button>
-                      <button onClick={() => app.open("Scenes")}>
-                        + Scene
-                      </button>
-                    </>
-                  )}
+                  <button
+                    title="Timeline undo"
+                    disabled={!app.canUndo}
+                    onClick={app.undo}
+                  >
+                    <Undo2 />
+                  </button>
+                  <button
+                    title="Timeline redo"
+                    disabled={!app.canRedo}
+                    onClick={app.redo}
+                  >
+                    <Redo2 />
+                  </button>
+                  <button onClick={() => app.open("Scenes")}>+ Scene</button>
                   <button title="Audio" onClick={() => app.open("Audio")}>
                     <Music2 />
                   </button>
-                  {docked && <code>Zoom</code>}
                   <input
                     aria-label="Timeline zoom"
                     type="range"
@@ -555,15 +452,9 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                   <div
                     ref={scroller}
                     className="timeScroll"
-                    style={
-                      docked ? { backgroundSize: zoom + "px 100%" } : undefined
-                    }
                     onScroll={(e) => setScroll(e.currentTarget.scrollLeft)}
                     onWheel={(e) => {
-                      if (
-                        (!docked || e.ctrlKey) &&
-                        Math.abs(e.deltaY) > Math.abs(e.deltaX)
-                      )
+                      if (Math.abs(e.deltaY) > Math.abs(e.deltaX))
                         scale(
                           clamp(zoom * Math.exp(-e.deltaY * 0.002), 12, 480),
                         );
@@ -620,7 +511,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                   >
                     <div style={{ width, position: "relative" }}>
                       <div
-                        className={docked ? "ruler dtRuler" : "ruler"}
+                        className="ruler"
                         style={{ backgroundSize: (step * zoom) / 5 + "px 9px" }}
                         onPointerDown={(e) => {
                           e.currentTarget.setPointerCapture(e.pointerId);
@@ -656,10 +547,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                           return (
                             <div
                               key={c.id}
-                              className={
-                                (docked ? "clip dtClip " : "clip ") +
-                                (c === clip ? "chosen" : "")
-                              }
+                              className={"clip " + (c === clip ? "chosen" : "")}
                               style={{
                                 width: (c.durationTicks / 600) * zoom,
                                 borderTopColor: s.color,
@@ -776,11 +664,8 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                     </div>
                   </div>
                 ) : (
-                  <button
-                    className="addScene"
-                    onClick={() => append(docked ? activeScene : scene)}
-                  >
-                    + Add {docked ? activeScene.name : scene.name} to timeline
+                  <button className="addScene" onClick={() => append(scene)}>
+                    + Add {scene.name} to timeline
                   </button>
                 )}
                 {clip && (
@@ -879,11 +764,7 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                   </div>
                 )}
                 {detent === 2 && clip && (
-                  <div
-                    className={
-                      docked ? "automation dtCurveEditor" : "automation"
-                    }
-                  >
+                  <div className="automation">
                     <div className="row">
                       <select
                         aria-label="Visual track"
@@ -941,12 +822,6 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                         ))}
                       </select>
                       <button onClick={() => set(1)}>Done</button>
-                      {docked && lane && (
-                        <small>
-                          Click to add a keyframe. Drag to adjust. Delete
-                          removes an interior keyframe.
-                        </small>
-                      )}
                     </div>
                     <div className="row">
                       {lanes.map((l) => (
@@ -970,21 +845,6 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                               keyEdit(e, false, lane);
                           }}
                         >
-                          {docked && (
-                            <line
-                              x1={
-                                clamp((t - start) / clip.durationTicks) * 100 +
-                                "%"
-                              }
-                              x2={
-                                clamp((t - start) / clip.durationTicks) * 100 +
-                                "%"
-                              }
-                              y1="0"
-                              y2="100%"
-                              stroke="var(--volt)"
-                            />
-                          )}
                           {lane.keyframes.map((k, i, a) => (
                             <g key={k.id}>
                               {i > 0 && (
@@ -999,23 +859,6 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                               )}
                               <circle
                                 data-keyframe={k.id}
-                                tabIndex={docked ? 0 : undefined}
-                                aria-label={
-                                  docked ? "Keyframe " + (i + 1) : undefined
-                                }
-                                onKeyDown={(e) => {
-                                  if (
-                                    !docked ||
-                                    !["Backspace", "Delete"].includes(e.key)
-                                  )
-                                    return;
-                                  e.stopPropagation();
-                                  e.preventDefault();
-                                  if (i > 0 && i < a.length - 1)
-                                    edit("Delete keyframe", () =>
-                                      a.splice(i, 1),
-                                    );
-                                }}
                                 cx={k.time * 100 + "%"}
                                 cy={(1 - k.value) * 100 + "%"}
                                 r="6"
@@ -1076,9 +919,10 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
             <button onClick={capture}>Capture new scene</button>
             <button
               onClick={() =>
-                alert(
-                  "Scenes remember visual slots. Surfaces are shared across all scenes. Repeated clips reference the same scene until you make one unique.",
-                )
+                void notice(app, {
+                  title: "About scenes",
+                  body: "Scenes remember visual slots. Surfaces are shared across all scenes. Repeated clips reference the same scene until you make one unique.",
+                })
               }
             >
               About scenes
@@ -1142,16 +986,17 @@ export function Show({ app, docked = false }: Props & { docked?: boolean }) {
                       className="danger"
                       onClick={() => {
                         if (count || scenes.length === 1)
-                          return alert(
-                            scenes.length === 1
-                              ? "Cannot delete the last remaining scene."
-                              : "Scene '" +
-                                  s.id +
-                                  "' is still referenced by " +
+                          return void notice(app, {
+                            title: "Cannot delete scene",
+                            body:
+                              scenes.length === 1
+                                ? "Cannot delete the last remaining scene."
+                                : s.name +
+                                  " is still used by " +
                                   count +
                                   " timeline " +
                                   (count === 1 ? "clip." : "clips."),
-                          );
+                          });
                         edit("Delete scene", () => {
                           scenes.splice(i, 1);
                           if (show.activeSceneID === s.id) cue(scenes[0]);
