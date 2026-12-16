@@ -485,6 +485,40 @@ final class ShowTimelineTests: XCTestCase {
         XCTAssertEqual(atCut.clip.id, "clip-2-right")
     }
 
+    func testSplitClipCutsAutomationCurvesLikeWeb() throws {
+        var show = makeTwoSceneShow()
+        let index = try XCTUnwrap(show.clips.firstIndex { $0.id == "clip-2" })
+        let original = ClipParamLane(id: "lane", slotID: "s1", param: .opacity, keyframes: [
+            ParamKeyframe(id: "a", time: 0, value: 0, bend: -0.7),
+            ParamKeyframe(id: "b", time: 0.6, value: 1, bend: 0.4),
+            ParamKeyframe(id: "c", time: 1, value: 0.2)
+        ])
+        show.clips[index].paramLanes = [original]
+        let duration = show.clips[index].durationTicks
+
+        // clip-2 runs 1800..<3600, so a cut at 2400 is a third of the way in.
+        let (left, right) = try ShowTimelineEngine.splitClip(at: 2_400, rightClipID: "clip-2-right", in: &show)
+        let ratio = Double(left.durationTicks) / Double(duration)
+        let leftLane = try XCTUnwrap(left.paramLanes.first)
+        let rightLane = try XCTUnwrap(right.paramLanes.first)
+
+        // Each half replays only its own stretch of the original curve: exact at the cut and at the
+        // refitted midpoint, and close elsewhere (a bend refit matches the midpoint, as on web).
+        let cutValue = original.evaluate(at: ratio)
+        XCTAssertEqual(leftLane.evaluate(at: 1), cutValue, accuracy: 1e-12)
+        XCTAssertEqual(rightLane.evaluate(at: 0), cutValue, accuracy: 1e-12)
+        XCTAssertEqual(leftLane.evaluate(at: 0), original.evaluate(at: 0), accuracy: 1e-12)
+        XCTAssertEqual(rightLane.evaluate(at: 1), original.evaluate(at: 1), accuracy: 1e-12)
+        XCTAssertEqual(leftLane.evaluate(at: 0.5), original.evaluate(at: 0.5 * ratio), accuracy: 1e-9)
+        for f in stride(from: 0.0, through: 1.0, by: 0.125) {
+            XCTAssertEqual(leftLane.evaluate(at: f), original.evaluate(at: f * ratio), accuracy: 0.02)
+            XCTAssertEqual(rightLane.evaluate(at: f), original.evaluate(at: ratio + f * (1 - ratio)), accuracy: 0.02)
+        }
+        XCTAssertEqual(leftLane.id, "lane")
+        XCTAssertNotEqual(rightLane.id, "lane")
+        XCTAssertEqual(show.clips.first { $0.id == "clip-2-right" }?.paramLanes.first?.id, rightLane.id)
+    }
+
     func testTrimMoveDuplicateAndMakeClipUnique() throws {
         var show = makeTwoSceneShow()
 
