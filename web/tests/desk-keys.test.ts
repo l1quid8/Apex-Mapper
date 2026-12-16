@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { Studio } from "../src/store";
 import type { Clip, Lane } from "../src/document";
 import { effects, dials } from "../src/catalog";
-import { fxLaneFor, laneFor, uid, value } from "../src/timeline";
+import { evaluate, fxLaneFor, laneFor, uid, value } from "../src/timeline";
 import type { LaneTarget } from "../src/desk/contracts";
 import {
   animated,
+  bendKey,
   clipAt,
   deleteKey,
   findLane,
@@ -402,4 +403,61 @@ test("toggleKey leaves a scene recalled away from the playhead on screen", () =>
   app.isTimelinePreviewActive = false;
   toggleKey(app, app.slot, opacity(app), "Opacity");
   assert.equal(app.isTimelinePreviewActive, false);
+});
+
+test("bendKey sets, clamps and clears the bend of a segment", () => {
+  const l = lane([0, 0], [0.5, 1], [1, 0]);
+  const [a, m, z] = l.keyframes;
+  assert.equal(bendKey(l, a.id, 0.4), true);
+  assert.equal(a.bend, 0.4);
+  assert.equal(bendKey(l, m.id, -3), true);
+  assert.equal(m.bend, -1);
+  assert.equal(bendKey(l, a.id, 0), true);
+  assert.ok(!("bend" in a));
+  assert.equal(bendKey(l, m.id, NaN), true);
+  assert.ok(!("bend" in m));
+  assert.equal(bendKey(l, z.id, 0.5), false);
+  assert.equal(bendKey(l, "nope", 0.5), false);
+  assert.ok(!("bend" in z));
+});
+
+test("writeKey on a bent segment refits at the curve value and keeps the bend otherwise", () => {
+  const original = lane([0, 0], [1, 1]);
+  bendKey(original, original.keyframes[0].id, 0.5);
+  const l = structuredClone(original);
+  writeKey(l, 0.4, evaluate(original, 0.4));
+  assert.deepEqual(times(l), [0, 0.4, 1]);
+  near(l.keyframes[1].value, evaluate(original, 0.4));
+  near(evaluate(l, 0.2), evaluate(original, 0.2));
+  near(evaluate(l, 0.7), evaluate(original, 0.7));
+  assert.ok(l.keyframes[0].bend! > 0 && l.keyframes[1].bend! > 0);
+  // An explicit different value: the earlier key keeps its bend, the new key is straight.
+  const e = structuredClone(original);
+  writeKey(e, 0.4, 0.1);
+  assert.equal(e.keyframes[0].bend, 0.5);
+  assert.ok(!("bend" in e.keyframes[1]));
+  // Straight segments stay straight.
+  const s = lane([0, 0], [1, 1]);
+  writeKey(s, 0.4, 0.4);
+  assert.ok(s.keyframes.every((k) => !("bend" in k)));
+});
+
+test("toggleKey on a bent curve keeps its shape", () => {
+  const app = studio(),
+    show = app.doc.play.show,
+    c = clip(show.activeSceneID, 1800);
+  show.clips.push(c);
+  app.playheadTicks = 900;
+  toggleKey(app, app.slot, opacity(app), "Opacity");
+  const l = c.apexParamLanes[0];
+  toggleKey(app, app.slot, opacity(app), "Opacity");
+  l.keyframes[0].value = 0;
+  l.keyframes[1].value = 1;
+  bendKey(l, l.keyframes[0].id, -0.6);
+  const original = structuredClone(l);
+  app.playheadTicks = 1260;
+  toggleKey(app, app.slot, opacity(app), "Opacity");
+  assert.deepEqual(times(l), [0, 0.7, 1]);
+  near(evaluate(l, 0.35), evaluate(original, 0.35));
+  near(evaluate(l, 0.85), evaluate(original, 0.85));
 });

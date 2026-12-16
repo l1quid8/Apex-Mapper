@@ -8,6 +8,7 @@ import ApexCore
 /// - Scene Track: colored rounded clips (`Scene 1`, `3s · 1 visual`), white selection border, live right-edge trim handle
 /// - Visual Sub-Track under each clip: filmstrip preview + `N param` badge (tap to expand parameter automation lanes!)
 /// - Interactive Parameter Automation Curve Editor (`Opacity` + any param): draggable green keyframes, tap-to-add,
+///   round bend handles mid-segment (drag to curve, double-tap to straighten),
 ///   evaluated live during playback & scrubbing, with `Flatten | Delete | Done` context toolbar!
 /// - Audio Track row (when imported)
 /// - Scene Context Toolbar: `Edit` (Duration h/m/s wheel picker), `Split`, `Duplicate`, `Color`, `Delete`, `Open Scene`
@@ -866,6 +867,67 @@ struct ShowTimelineView: View {
 
 // MARK: - Interactive Parameter Automation Curve Lane
 
+/// Bend-handle geometry, drawing samples and VoiceOver text for the curve tile.
+/// The curve maths itself lives in `CurveBend` (ApexCore); this only places things on screen.
+enum TimelineCurveBendUI {
+    /// A segment whose two values differ by less than this is flat: bending cannot change it, so it gets no handle.
+    static let flatThreshold = 0.01
+    /// Points drawn along each bent segment. Straight segments stay a single line.
+    static let samplesPerSegment = 24
+    /// Bend added or removed per VoiceOver swipe.
+    static let accessibilityStep = 0.1
+
+    static func isFlat(_ a: ParamKeyframe, _ b: ParamKeyframe) -> Bool {
+        abs(b.value - a.value) < flatThreshold
+    }
+
+    /// Where the handle for the segment `a → b` sits: halfway in time, on the bent curve.
+    static func handlePoint(_ a: ParamKeyframe, _ b: ParamKeyframe) -> (time: Double, value: Double) {
+        ((a.time + b.time) / 2, a.value + (b.value - a.value) * CurveBend.shape(0.5, bend: a.bend))
+    }
+
+    /// How far the handle sits above the point where the finger grabbed it, in value units.
+    /// Added to the finger's value on every drag update, so the handle stays under the finger
+    /// where it was grabbed instead of jumping to the finger.
+    static func grabOffset(_ a: ParamKeyframe, _ b: ParamKeyframe, grabbedAt value: Double) -> Double {
+        handlePoint(a, b).value - value
+    }
+
+    /// Bend that puts the segment's midpoint at `value` (the finger's height plus the grab offset), clamped to `[-1, 1]`.
+    static func bend(_ a: ParamKeyframe, _ b: ParamKeyframe, draggedTo value: Double) -> Double {
+        CurveBend.clamped(CurveBend.bend(from: a.value, to: b.value, through: value))
+    }
+
+    static func steppedBend(_ bend: Double, by step: Double) -> Double {
+        let next = CurveBend.clamped(bend + step)
+        return abs(next) < 1e-6 ? 0 : next
+    }
+
+    static func accessibilityValue(forBend bend: Double) -> String {
+        let percent = Int((CurveBend.clamped(bend) * 100).rounded())
+        if percent == 0 { return "Straight" }
+        return percent > 0 ? "+\(percent)%" : "\(percent)%"
+    }
+
+    /// The whole curve as a polyline in normalized `(time, value)`, following bends.
+    /// `lane.keyframes` must already be sorted by time so segment indices line up.
+    static func curvePoints(_ lane: ClipParamLane) -> [(time: Double, value: Double)] {
+        let keyframes = lane.keyframes
+        guard let first = keyframes.first else { return [] }
+        var points: [(time: Double, value: Double)] = [(first.time, first.value)]
+        for index in 0..<max(keyframes.count - 1, 0) {
+            let a = keyframes[index]
+            let b = keyframes[index + 1]
+            if abs(CurveBend.clamped(a.bend)) < 1e-6 {
+                points.append((b.time, b.value))
+            } else {
+                points.append(contentsOf: lane.sampledSegment(at: index, count: samplesPerSegment).dropFirst())
+            }
+        }
+        return points
+    }
+}
+
 private struct TimelineParamCurveView: View {
     let lane: ClipParamLane
     let isExpanded: Bool
@@ -873,8 +935,52 @@ private struct TimelineParamCurveView: View {
     let onUpdate: (ClipParamLane, Bool) -> Void
 
     @State private var draggedKeyframeID: String?
+    /// ID of the keyframe whose outgoing segment is being bent, so one drag is one undo step.
+    @State private var draggedBendID: String?
+    /// Handle value minus finger value when the bend drag began; see `TimelineCurveBendUI.grabOffset`.
+    @State private var bendGrabOffset: Double = 0
 
     private var curveHeight: CGFloat { isExpanded ? 74 : 26 }
+
+    private static let keyframeHitSize: CGFloat = 34
+    private static let bendHandleSize: CGFloat = 9
+    private static let bendHitSize: CGFloat = 30
+    /// A finger wobbles a few points during a tap; below this a touch on a handle stays a tap,
+    /// so a double-tap straightens instead of starting a bend.
+    private static let bendDragMinimumDistance: CGFloat = 6
+
+    /// One bend handle: the segment leaving keyframe `a` toward `b`, numbered from 1 for VoiceOver.
+    private struct BendHandle: Identifiable {
+        let number: Int
+        let a: ParamKeyframe
+        let b: ParamKeyframe
+        var id: String { a.id }
+    }
+
+    private func bendHandles(_ sorted: [ParamKeyframe]) -> [BendHandle] {
+        guard isExpanded, sorted.count > 1 else { return [] }
+        return (0..<(sorted.count - 1)).compactMap { index in
+            let a = sorted[index]
+            let b = sorted[index + 1]
+            guard !TimelineCurveBendUI.isFlat(a, b) else { return nil }
+            return BendHandle(number: index + 1, a: a, b: b)
+        }
+    }
+
+    private func point(time: Double, value: Double, in size: CGSize) -> CGPoint {
+        CGPoint(x: time * size.width, y: (1 - value) * size.height)
+    }
+
+    private func handlePoint(_ handle: BendHandle, in size: CGSize) -> CGPoint {
+        let mid = TimelineCurveBendUI.handlePoint(handle.a, handle.b)
+        return point(time: mid.time, value: mid.value, in: size)
+    }
+
+    private func setBend(_ bend: Double, for handle: BendHandle, isFirst: Bool) {
+        var next = lane
+        next.setBend(bend, forSegmentStartingAt: handle.a.id)
+        onUpdate(next, isFirst)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -895,17 +1001,20 @@ private struct TimelineParamCurveView: View {
             GeometryReader { geo in
                 let size = geo.size
                 let sorted = lane.keyframes.sorted { $0.time < $1.time }
+                let sortedLane: ClipParamLane = {
+                    var copy = lane
+                    copy.keyframes = sorted
+                    return copy
+                }()
+                let curve = TimelineCurveBendUI.curvePoints(sortedLane).map { point(time: $0.time, value: $0.value, in: size) }
+                let handles = bendHandles(sorted)
                 ZStack(alignment: .topLeading) {
-                    // Green filled gradient under automation curve
+                    // Green filled gradient under automation curve (follows bends)
                     Path { p in
-                        guard let first = sorted.first else { return }
-                        p.move(to: CGPoint(x: first.time * size.width, y: size.height))
-                        for kf in sorted {
-                            p.addLine(to: CGPoint(x: kf.time * size.width, y: (1 - kf.value) * size.height))
-                        }
-                        if let last = sorted.last {
-                            p.addLine(to: CGPoint(x: last.time * size.width, y: size.height))
-                        }
+                        guard let first = curve.first, let last = curve.last else { return }
+                        p.move(to: CGPoint(x: first.x, y: size.height))
+                        for pt in curve { p.addLine(to: pt) }
+                        p.addLine(to: CGPoint(x: last.x, y: size.height))
                         p.closeSubpath()
                     }
                     .fill(
@@ -916,24 +1025,76 @@ private struct TimelineParamCurveView: View {
                         )
                     )
 
-                    // Crisp green curve stroke
+                    // Crisp green curve stroke (follows bends)
                     Path { p in
-                        guard let first = sorted.first else { return }
-                        p.move(to: CGPoint(x: first.time * size.width, y: (1 - first.value) * size.height))
-                        for kf in sorted.dropFirst() {
-                            p.addLine(to: CGPoint(x: kf.time * size.width, y: (1 - kf.value) * size.height))
-                        }
+                        guard let first = curve.first else { return }
+                        p.move(to: first)
+                        for pt in curve.dropFirst() { p.addLine(to: pt) }
                     }
-                    .stroke(ApexTheme.Palette.activeTab, lineWidth: 2)
+                    .stroke(ApexTheme.Palette.activeTab, style: StrokeStyle(lineWidth: 2, lineCap: .round, lineJoin: .round))
+
+                    // Hollow round bend handles at the middle of each non-flat segment (expanded only).
+                    // Drawn before the keyframe nodes so a node wins where the two overlap on short segments.
+                    ForEach(handles) { handle in
+                        Circle()
+                            .fill(ApexTheme.Palette.panel)
+                            .overlay(Circle().stroke(ApexTheme.Palette.activeTab, lineWidth: 1.5))
+                            .frame(width: Self.bendHandleSize, height: Self.bendHandleSize)
+                            .frame(width: Self.bendHitSize, height: Self.bendHitSize)
+                            .contentShape(Rectangle())
+                            .position(handlePoint(handle, in: size))
+                            // Double-tap straightens the segment; the single tap is swallowed so it never
+                            // reaches the background tap that adds a point.
+                            .onTapGesture(count: 2) {
+                                guard abs(handle.a.bend) >= 1e-6 else { return }
+                                setBend(0, for: handle, isFirst: true)
+                            }
+                            .onTapGesture(count: 1) {}
+                            .gesture(
+                                DragGesture(minimumDistance: Self.bendDragMinimumDistance)
+                                    .onChanged { val in
+                                        let height = Double(max(size.height, 1))
+                                        let isFirst = draggedBendID != handle.id
+                                        var grab = bendGrabOffset
+                                        if isFirst {
+                                            // Keep the handle under the finger where it was grabbed: the
+                                            // touch area is far larger than the drawn handle.
+                                            grab = TimelineCurveBendUI.grabOffset(
+                                                handle.a, handle.b,
+                                                grabbedAt: 1.0 - Double(val.startLocation.y) / height
+                                            )
+                                            bendGrabOffset = grab
+                                            draggedBendID = handle.id
+                                            onSelect()
+                                        }
+                                        let fingerValue = 1.0 - Double(val.location.y) / height
+                                        let bend = TimelineCurveBendUI.bend(handle.a, handle.b, draggedTo: fingerValue + grab)
+                                        setBend(bend, for: handle, isFirst: isFirst)
+                                    }
+                                    .onEnded { _ in draggedBendID = nil }
+                            )
+                            .accessibilityElement()
+                            .accessibilityLabel("Bend, segment \(handle.number)")
+                            .accessibilityValue(TimelineCurveBendUI.accessibilityValue(forBend: handle.a.bend))
+                            .accessibilityAdjustableAction { direction in
+                                let step: Double
+                                switch direction {
+                                case .increment: step = TimelineCurveBendUI.accessibilityStep
+                                case .decrement: step = -TimelineCurveBendUI.accessibilityStep
+                                @unknown default: return
+                                }
+                                setBend(TimelineCurveBendUI.steppedBend(handle.a.bend, by: step), for: handle, isFirst: true)
+                            }
+                    }
 
                     // Draggable square keyframe nodes
                     ForEach(sorted) { kf in
-                        let pt = CGPoint(x: kf.time * size.width, y: (1 - kf.value) * size.height)
+                        let pt = point(time: kf.time, value: kf.value, in: size)
                         RoundedRectangle(cornerRadius: 2)
                             .fill(ApexTheme.Palette.activeTab)
                             .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.black.opacity(0.5), lineWidth: 1))
                             .frame(width: isExpanded ? 12 : 8, height: isExpanded ? 12 : 8)
-                            .frame(width: 34, height: 34)
+                            .frame(width: Self.keyframeHitSize, height: Self.keyframeHitSize)
                             .contentShape(Rectangle())
                             .position(pt)
                             .gesture(
@@ -965,11 +1126,18 @@ private struct TimelineParamCurveView: View {
                         onSelect()
                         return
                     }
+                    // Belt and braces: a tap that lands on a handle or keyframe node never adds a point,
+                    // even if gesture arbitration hands it to the background.
+                    func hits(_ target: CGPoint, _ hitSize: CGFloat) -> Bool {
+                        abs(loc.x - target.x) <= hitSize / 2 && abs(loc.y - target.y) <= hitSize / 2
+                    }
+                    if handles.contains(where: { hits(handlePoint($0, in: size), Self.bendHitSize) }) { return }
+                    if sorted.contains(where: { hits(point(time: $0.time, value: $0.value, in: size), Self.keyframeHitSize) }) { return }
                     let nx = SlotAdjustParams.clamp(Double(loc.x / max(size.width, 1)), 0.02...0.98)
                     let ny = SlotAdjustParams.clamp(1.0 - Double(loc.y / max(size.height, 1)), 0.0...1.0)
                     var next = lane
-                    next.keyframes.append(ParamKeyframe(time: nx, value: ny))
-                    next.keyframes.sort { $0.time < $1.time }
+                    // Explicit value: the point lands where tapped and other segments keep their bends.
+                    next.insertKeyframe(time: nx, value: ny)
                     onUpdate(next, true)
                 }
             }

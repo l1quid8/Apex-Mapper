@@ -121,15 +121,86 @@ export function fxLaneFor(slot: Slot, e: Spec, d: Dial): FXLane {
     keyframes: [0, 1].map((time) => ({ id: uid(), time, value: v })),
   };
 }
+type Key = AnyLane["keyframes"][number];
+/** How far a bend of ±1 moves a segment's half-time value off the straight line. */
+export const BEND_RANGE = 0.45;
+/**
+ * Fraction of the way from one keyframe's value to the next at segment
+ * fraction `f`. Positive bends rise early, negative ones late; at f = 0.5 the
+ * result is 0.5 + BEND_RANGE * bend. Matches iOS `CurveBend.shape`.
+ */
+export function shape(f: number, bend?: number): number {
+  const c = clamp(bend ?? 0, -1, 1);
+  if (!Number.isFinite(c) || Math.abs(c) < 1e-6) return f;
+  const p = Math.log2(1 / (0.5 - BEND_RANGE * Math.abs(c)));
+  return c > 0 ? 1 - (1 - f) ** p : f ** p;
+}
+/** Bend that puts the half-time value of a segment from `a` to `b` at `mid`; 0 when a ≈ b. */
+export function bendThrough(a: number, b: number, mid: number): number {
+  if (Math.abs(b - a) < 1e-6) return 0;
+  const bend = clamp(((mid - a) / (b - a) - 0.5) / BEND_RANGE, -1, 1);
+  return Number.isFinite(bend) ? bend : 0;
+}
+/** Stores a bend on a key, omitting it when it is (effectively) 0. */
+export function setBend<K extends Key>(k: K, bend: number): K {
+  const c = clamp(bend, -1, 1);
+  if (!Number.isFinite(c) || Math.abs(c) < 1e-6) delete k.bend;
+  else k.bend = c;
+  return k;
+}
+const segmentValue = (a: Key, b: Key, t: number) =>
+  a.value +
+  (b.value - a.value) * shape((t - a.time) / (b.time - a.time || 1), a.bend);
+/** `count` (>=2) points {time, value} along the curve between keyframes i and i+1, both ends included; [] if out of range. */
+export function sampleSegment(
+  l: AnyLane,
+  i: number,
+  count: number,
+): { time: number; value: number }[] {
+  const ks = l.keyframes,
+    a = ks[i],
+    b = ks[i + 1];
+  if (!Number.isInteger(i) || !a || !b) return [];
+  const n = Math.max(2, Math.floor(count) || 2);
+  return Array.from({ length: n }, (_, j) => {
+    const f = j / (n - 1);
+    return j === n - 1
+      ? { time: b.time, value: b.value }
+      : {
+          time: a.time + (b.time - a.time) * f,
+          value: a.value + (b.value - a.value) * shape(f, a.bend),
+        };
+  });
+}
 export function evaluate(l: AnyLane, t: number) {
   const ks = l.keyframes;
   const i = ks.findIndex((k) => k.time >= t);
   if (i <= 0) return ks[i === 0 ? 0 : ks.length - 1].value;
-  const a = ks[i - 1],
-    b = ks[i];
-  return (
-    a.value + ((b.value - a.value) * (t - a.time)) / (b.time - a.time || 1)
-  );
+  return segmentValue(ks[i - 1], ks[i], t);
+}
+/**
+ * Cuts the segment from `ks[i]` to `ks[i + 1]` at time `s` (strictly inside):
+ * the new key sits on the curve, and when the segment is bent both halves get
+ * the bends that keep their half-time values on the original curve.
+ * Returns the bends for the left half and for the new key.
+ */
+export function refit(
+  ks: readonly Key[],
+  i: number,
+  s: number,
+): { left?: number; right?: number; value: number } {
+  const a = ks[i],
+    b = ks[i + 1],
+    value = segmentValue(a, b, s);
+  if (!a.bend) return { value };
+  const curve = (t: number) => segmentValue(a, b, t),
+    l = (a.time + s) / 2,
+    r = (s + b.time) / 2;
+  return {
+    value,
+    left: bendThrough(a.value, value, curve(l)),
+    right: bendThrough(value, b.value, curve(r)),
+  };
 }
 export function split(clip: Clip, at: number) {
   if (at < 60 || clip.durationTicks - at < 60) return;
@@ -142,10 +213,21 @@ export function split(clip: Clip, at: number) {
   const rightLanes = lanesOf(right);
   lanesOf(clip).forEach((l, i) => {
     const boundary = evaluate(l, ratio),
-      r = rightLanes[i];
+      r = rightLanes[i],
+      ks = l.keyframes,
+      next = ks.findIndex((k) => k.time >= ratio);
+    // A key exactly at the cut hands its bend to the right half's first key;
+    // a bent segment the cut crosses is refitted on both sides.
+    let leftBend: number | undefined, rightBend: number | undefined;
+    if (next >= 0 && ks[next].time === ratio) rightBend = ks[next].bend;
+    else if (next > 0) {
+      const fit = refit(ks, next - 1, ratio);
+      if (fit.left !== undefined) leftBend = fit.left;
+      rightBend = fit.right;
+    }
     r.id = uid();
     r.keyframes = [
-      { id: uid(), time: 0, value: boundary },
+      setBend({ id: uid(), time: 0, value: boundary }, rightBend ?? 0),
       ...l.keyframes
         .filter((k) => k.time > ratio)
         .map((k) => ({
@@ -160,6 +242,8 @@ export function split(clip: Clip, at: number) {
         .map((k) => ({ ...k, time: k.time / ratio })),
       { id: uid(), time: 1, value: boundary },
     ];
+    if (leftBend !== undefined)
+      setBend(l.keyframes[l.keyframes.length - 2], leftBend);
   });
   return right;
 }

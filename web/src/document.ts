@@ -65,7 +65,8 @@ export type Lane = {
   id: string;
   slotID: string;
   param: string;
-  keyframes: { id: string; time: number; value: number }[];
+  /** `bend` (-1…1) bows the segment leaving the key; omitted when 0. Shared with iOS. */
+  keyframes: { id: string; time: number; value: number; bend?: number }[];
 };
 // Effect curves live beside parameter curves so older builds, which reject
 // unknown `param` values, never see them. Shared with iOS `EffectLaneRecord`.
@@ -208,6 +209,17 @@ function unique(items: any[], field: string) {
       new Set(items.map((item) => item[field])).size === items.length,
     "Invalid or duplicate " + field,
   );
+}
+/** A bad bend never rejects a curve: non-numbers and anything under 1e-6 (as on iOS) go, the rest clamp to -1…1. */
+function sanitizeBend(k: Lane["keyframes"][number]) {
+  if (!("bend" in k)) return;
+  if (
+    typeof k.bend !== "number" ||
+    !Number.isFinite(k.bend) ||
+    Math.abs(k.bend) < 1e-6
+  )
+    delete k.bend;
+  else k.bend = clamp(k.bend, -1, 1);
 }
 function bank(b: Project["play"] | Scene) {
   unique(b.slots, "slotID");
@@ -473,6 +485,7 @@ export function parse(text: string, previous?: Project): Project {
         )
           return false;
         l.keyframes.sort((a, b) => a.time - b.time);
+        l.keyframes.forEach(sanitizeBend);
         return true;
       },
     );
@@ -500,6 +513,7 @@ export function parse(text: string, previous?: Project): Project {
           ),
         "Invalid automation curve",
       );
+      lane.keyframes.forEach(sanitizeBend);
     }
   }
   // Native file loads take the active scene as authoritative. The inspector

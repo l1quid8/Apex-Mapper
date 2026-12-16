@@ -274,11 +274,40 @@ public struct ParamKeyframe: Identifiable, Equatable, Hashable, Sendable, Codabl
     public var time: Double
     /// Normalized parameter value `[0, 1]`.
     public var value: Double
+    /// Bend `[-1, 1]` of the segment leaving this keyframe (see `CurveBend`); 0 is a straight line.
+    public var bend: Double
 
-    public init(id: String = UUID().uuidString, time: Double, value: Double) {
+    public init(id: String = UUID().uuidString, time: Double, value: Double, bend: Double = 0) {
         self.id = id
         self.time = SlotAdjustParams.clamp(time, 0.0...1.0)
         self.value = SlotAdjustParams.clamp(value, 0.0...1.0)
+        self.bend = CurveBend.clamped(bend)
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, time, value, bend
+    }
+
+    /// A missing, non-numeric or non-finite `bend` reads as 0; out-of-range bends are clamped.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        time = try c.decode(Double.self, forKey: .time)
+        value = try c.decode(Double.self, forKey: .value)
+        let raw: Double? = try? c.decodeIfPresent(Double.self, forKey: .bend)
+        bend = CurveBend.clamped(raw ?? 0)
+    }
+
+    /// Omits `bend` when it is 0 so straight curves encode exactly as before.
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: CodingKeys.self)
+        try c.encode(id, forKey: .id)
+        try c.encode(time, forKey: .time)
+        try c.encode(value, forKey: .value)
+        let b = CurveBend.clamped(bend)
+        if b != 0 {
+            try c.encode(b, forKey: .bend)
+        }
     }
 }
 
@@ -322,7 +351,7 @@ public struct ClipParamLane: Identifiable, Equatable, Hashable, Sendable, Codabl
         )
     }
 
-    /// Piecewise-linear evaluation at normalized clip time `t` in `[0, 1]`.
+    /// Piecewise evaluation at normalized clip time `t` in `[0, 1]`; each segment is shaped by its start keyframe's `bend`.
     public func evaluate(at normalizedTime: Double) -> Double {
         let sorted = keyframes.sorted { $0.time < $1.time }
         guard let first = sorted.first else { return 0.5 }
@@ -337,7 +366,7 @@ public struct ClipParamLane: Identifiable, Equatable, Hashable, Sendable, Codabl
                 let span = b.time - a.time
                 guard span > 1e-6 else { return b.value }
                 let frac = (t - a.time) / span
-                return a.value + (b.value - a.value) * frac
+                return a.value + (b.value - a.value) * CurveBend.shape(frac, bend: a.bend)
             }
         }
         return sorted.last?.value ?? first.value

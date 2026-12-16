@@ -167,6 +167,11 @@ export type LaneRowProps = {
   onAddKey: (time: number, value: number) => void;
   onMoveKey: (keyID: string, time: number, value: number) => void;
   onDeleteKey: (keyID: string) => void;
+  /**
+   * Sets the bend (-1…1, 0 = straight) of the segment that starts at
+   * `keyID`. A handle drag reports many of these inside one gesture.
+   */
+  onBendKey: (keyID: string, bend: number) => void;
   /** Called on pointer down and up so a drag is one undo step. */
   onGesture: (phase: "begin" | "end") => void;
   onSelect: () => void;

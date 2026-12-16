@@ -1,5 +1,6 @@
 // Bench for LaneRow: a hue lane held in React state, shown collapsed and
-// expanded on the same 240 px/s axis, with a plain-text dump for tests.
+// expanded on the same 240 px/s axis, with a plain-text dump for tests (a
+// fourth column is the bend of the segment leaving that key, when it has one).
 import { useState } from "react";
 import type { Clip, Lane } from "../../document";
 import type { Studio } from "../../store";
@@ -38,6 +39,17 @@ function addKey(keys: Key[], time: number, value: number) {
   return [...keys, { id, time, value: clamp(value) }].sort(
     (a, b) => a.time - b.time,
   );
+}
+// Bends belong to the segment leaving a key; the last key has none.
+function bendKey(keys: Key[], id: string, bend: number) {
+  const i = keys.findIndex((k) => k.id === id);
+  if (i < 0 || i === keys.length - 1) return keys;
+  return keys.map((k, j) => {
+    if (j !== i) return k;
+    const { bend: _old, ...rest } = k;
+    const b = clamp(bend, -1, 1);
+    return Math.abs(b) < 1e-6 ? rest : { ...rest, bend: b };
+  });
 }
 function deleteKey(keys: Key[], id: string) {
   const i = keys.findIndex((k) => k.id === id);
@@ -80,6 +92,7 @@ export default function LaneRowLab({ app }: { app: Studio }) {
         onAddKey={(t, v) => setKeys((ks) => addKey(ks, t, v))}
         onMoveKey={(id, t, v) => setKeys((ks) => moveKey(ks, id, t, v))}
         onDeleteKey={(id) => setKeys((ks) => deleteKey(ks, id))}
+        onBendKey={(id, b) => setKeys((ks) => bendKey(ks, id, b))}
         onGesture={(phase) =>
           setGestures((g) => ({ ...g, [phase]: g[phase] + 1 }))
         }
@@ -97,7 +110,11 @@ export default function LaneRowLab({ app }: { app: Studio }) {
       </output>
       <pre data-testid="lane-dump">
         {keys
-          .map((k) => `${k.id} ${k.time.toFixed(3)} ${k.value.toFixed(3)}`)
+          .map(
+            (k) =>
+              `${k.id} ${k.time.toFixed(3)} ${k.value.toFixed(3)}` +
+              (k.bend ? ` ${k.bend.toFixed(3)}` : ""),
+          )
           .join("\n")}
       </pre>
     </div>

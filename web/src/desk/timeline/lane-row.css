@@ -49,6 +49,27 @@
   stroke: var(--cyan);
   stroke-width: 3;
 }
+/* Bend handles: small hollow diamonds mid-segment, set apart from the keys. */
+.dkLaneBend {
+  fill: #080a0e;
+  stroke: var(--cyan);
+  stroke-width: 1.5;
+  cursor: ns-resize;
+}
+.dkLaneBend:hover,
+.dkLaneBendOn {
+  fill: var(--cyan);
+  stroke: #fff;
+}
+.dtRoot .dkLaneBend:focus-visible {
+  outline: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+/* Alt over a curve segment: dragging it will bend that segment. */
+.dkLaneClip[data-alt-bend] {
+  cursor: ns-resize;
+}
 .dkLaneTip {
   position: absolute;
   transform: translate(-50%, calc(-100% - 8px));

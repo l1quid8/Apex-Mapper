@@ -27,6 +27,9 @@ import {
   isFX,
   type AnyLane,
   evaluate,
+  sampleSegment,
+  shape,
+  bendThrough,
   resolve,
   total,
   tracks,
@@ -34,6 +37,7 @@ import {
   fork,
   uid,
 } from "./timeline";
+import { bendKey } from "./desk/keys";
 import "./show.css";
 const colors = [
   "#8B5CF6",
@@ -48,6 +52,27 @@ const colors = [
 const two = (n: number) => String(Math.floor(n)).padStart(2, "0");
 const clock = (t: number) =>
   two(t / 36000) + ":" + two((t / 600) % 60) + "." + two((t % 600) / 6);
+// Curve points in the 0…1 box, y down; bent segments need samples to bow.
+const curve = (l: AnyLane) =>
+  l.keyframes
+    .slice(0, -1)
+    .flatMap((a, i) => sampleSegment(l, i, a.bend ? 24 : 2).slice(i && 1))
+    .map((p) => p.time + "," + (1 - p.value))
+    .join(" ");
+// A bend handle sits on the curve at mid-time of every segment that can bow.
+const handles = (l: AnyLane) =>
+  l.keyframes.slice(0, -1).flatMap((a, i) => {
+    const b = l.keyframes[i + 1];
+    return Math.abs(b.value - a.value) < 0.01
+      ? []
+      : [
+          {
+            id: a.id,
+            time: (a.time + b.time) / 2,
+            value: a.value + (b.value - a.value) * shape(0.5, a.bend),
+          },
+        ];
+  });
 export function Show({ app }: Props) {
   const p = app.doc.play,
     show = p.show,
@@ -83,7 +108,9 @@ export function Show({ app }: Props) {
     scrolling = useRef(false),
     initialScroll = useRef(0),
     pinch = useRef({ zoom, x: 0, y: 0 }),
-    pointer = useRef("");
+    pointer = useRef(""),
+    bending = useRef({ id: "", grab: 0 }),
+    tapped = useRef({ id: "", at: 0 });
   const edit = (label: string, fn: () => void) =>
     app.edit(
       label,
@@ -242,16 +269,35 @@ export function Show({ app }: Props) {
     const r = e.currentTarget.getBoundingClientRect(),
       x = clamp((e.clientX - r.left) / r.width),
       y = clamp(1 - (e.clientY - r.top) / r.height),
-      keys = l.keyframes;
+      keys = l.keyframes,
+      gap = (k: { time: number; value: number }) =>
+        Math.hypot((k.time - x) * r.width, (k.value - y) * r.height);
     if (down) {
       e.currentTarget.setPointerCapture(e.pointerId);
       app.begin();
+      pointer.current = bending.current.id = "";
       const nearest = keys
-        .slice()
-        .sort((a, b) => Math.abs(a.time - x) - Math.abs(b.time - x))[0];
-      if (Math.abs(nearest.time - x) * r.width < 18)
+          .slice()
+          .sort((a, b) => Math.abs(a.time - x) - Math.abs(b.time - x))[0],
+        h = handles(l).sort((a, b) => gap(a) - gap(b))[0],
+        near = h && gap(h) < 16;
+      // A key within 18px in time wins unless a handle is closer in 2-D.
+      if (
+        Math.abs(nearest.time - x) * r.width < 18 &&
+        !(near && gap(h) < gap(nearest))
+      )
         pointer.current = nearest.id;
-      else {
+      else if (near) {
+        const last = tapped.current;
+        tapped.current = { id: h.id, at: e.timeStamp };
+        if (last.id === h.id && e.timeStamp - last.at < 350) {
+          tapped.current.id = "";
+          return edit("Reset bend", () => bendKey(l, h.id, 0));
+        }
+        // Grabbing off-centre does not make the curve jump.
+        bending.current = { id: h.id, grab: h.value - y };
+        return;
+      } else {
         const k = { id: uid(), time: clamp(x, 0.02, 0.98), value: y };
         pointer.current = k.id;
         edit("Insert keyframe", () => {
@@ -259,6 +305,15 @@ export function Show({ app }: Props) {
           keys.sort((a, b) => a.time - b.time);
         });
       }
+    }
+    const b = bending.current,
+      j = keys.findIndex((k) => k.id === b.id);
+    if (b.id && j >= 0 && j < keys.length - 1) {
+      const [p, q] = [keys[j], keys[j + 1]];
+      edit("Bend curve", () =>
+        bendKey(l, b.id, bendThrough(p.value, q.value, y + b.grab)),
+      );
+      return seek(start + ((p.time + q.time) / 2) * clip.durationTicks);
     }
     const i = keys.findIndex((k) => k.id === pointer.current);
     if (i < 0) return;
@@ -845,26 +900,40 @@ export function Show({ app }: Props) {
                               keyEdit(e, false, lane);
                           }}
                         >
-                          {lane.keyframes.map((k, i, a) => (
-                            <g key={k.id}>
-                              {i > 0 && (
-                                <line
-                                  x1={a[i - 1].time * 100 + "%"}
-                                  y1={(1 - a[i - 1].value) * 100 + "%"}
-                                  x2={k.time * 100 + "%"}
-                                  y2={(1 - k.value) * 100 + "%"}
-                                  stroke="var(--cyan)"
-                                  strokeWidth="2"
-                                />
-                              )}
-                              <circle
-                                data-keyframe={k.id}
-                                cx={k.time * 100 + "%"}
-                                cy={(1 - k.value) * 100 + "%"}
-                                r="6"
-                                fill="var(--cyan)"
-                              />
-                            </g>
+                          <svg
+                            viewBox="0 0 1 1"
+                            preserveAspectRatio="none"
+                            overflow="visible"
+                          >
+                            <polyline
+                              points={curve(lane)}
+                              fill="none"
+                              stroke="var(--cyan)"
+                              strokeWidth="2"
+                              vectorEffect="non-scaling-stroke"
+                            />
+                          </svg>
+                          {handles(lane).map((h) => (
+                            <circle
+                              key={"bend" + h.id}
+                              data-bend={h.id}
+                              cx={h.time * 100 + "%"}
+                              cy={(1 - h.value) * 100 + "%"}
+                              r="5"
+                              fill="#0b0f14"
+                              stroke="var(--cyan)"
+                              strokeWidth="2"
+                            />
+                          ))}
+                          {lane.keyframes.map((k) => (
+                            <circle
+                              key={k.id}
+                              data-keyframe={k.id}
+                              cx={k.time * 100 + "%"}
+                              cy={(1 - k.value) * 100 + "%"}
+                              r="6"
+                              fill="var(--cyan)"
+                            />
                           ))}
                         </svg>
                         <div className="row">

@@ -10,7 +10,9 @@ import {
   fxLaneFor,
   isFX,
   laneFor,
+  refit,
   resolve,
+  setBend,
   setValue,
   total,
   uid,
@@ -65,7 +67,12 @@ export function keyAt(
   return best;
 }
 
-/** Updates the keyframe at `time` (within tolerance) or inserts one in order. */
+/**
+ * Updates the keyframe at `time` (within tolerance) or inserts one in order.
+ * A key inserted on a bent segment at the curve's own value refits both
+ * halves so the curve keeps its shape; any other value leaves the earlier
+ * key's bend alone and the new key straight.
+ */
 export function writeKey(lane: AnyLane, time: number, value: number): void {
   const v = clamp(value),
     at = clamp(time),
@@ -74,10 +81,29 @@ export function writeKey(lane: AnyLane, time: number, value: number): void {
     hit.value = v;
     return;
   }
-  const i = lane.keyframes.findIndex((k) => k.time > at);
-  const key = { id: uid(), time: at, value: v };
-  if (i < 0) lane.keyframes.push(key);
-  else lane.keyframes.splice(i, 0, key);
+  const ks = lane.keyframes,
+    i = ks.findIndex((k) => k.time > at);
+  const key: Keyframe = { id: uid(), time: at, value: v };
+  if (i < 0) {
+    ks.push(key);
+    return;
+  }
+  if (i > 0 && ks[i - 1].bend) {
+    const fit = refit(ks, i - 1, at);
+    if (Math.abs(fit.value - v) <= 1e-6) {
+      setBend(ks[i - 1], fit.left ?? 0);
+      setBend(key, fit.right ?? 0);
+    }
+  }
+  ks.splice(i, 0, key);
+}
+
+/** Sets the bend of the segment starting at `keyID` (clamped; 0 deletes the property). False for the last keyframe or an unknown id. */
+export function bendKey(lane: AnyLane, keyID: string, bend: number): boolean {
+  const i = lane.keyframes.findIndex((k) => k.id === keyID);
+  if (i < 0 || i === lane.keyframes.length - 1) return false;
+  setBend(lane.keyframes[i], bend);
+  return true;
 }
 
 /** The first and last keyframes keep their time; interior ones stay strictly between neighbours. */

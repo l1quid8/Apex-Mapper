@@ -22,7 +22,14 @@ import {
   type MenuItem,
   type Selection,
 } from "../contracts";
-import { deleteKey, keyAt, moveKey, neighbourKey, writeKey } from "../keys";
+import {
+  bendKey,
+  deleteKey,
+  keyAt,
+  moveKey,
+  neighbourKey,
+  writeKey,
+} from "../keys";
 import { laneFormat, laneLabel } from "../laneFormat";
 import { AudioHeader, AudioRow } from "./AudioRow";
 import { ClipTrack } from "./ClipTrack";
@@ -376,6 +383,13 @@ export function Timeline({
                       true,
                     );
                   }}
+                  onBendKey={(id, bend) =>
+                    app.edit(
+                      "Bend curve · " + laneLabel(ref.lane),
+                      () => bendKey(ref.lane, id, bend),
+                      true,
+                    )
+                  }
                   onGesture={(phase) =>
                     phase === "begin" ? app.begin() : app.end()
                   }
