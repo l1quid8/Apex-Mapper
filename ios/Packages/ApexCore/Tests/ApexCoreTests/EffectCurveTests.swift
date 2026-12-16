@@ -134,4 +134,96 @@ final class EffectCurveTests: XCTestCase {
             [.invert]
         )
     }
+
+    private func unknownFXRecord(id: String, effect: String, key: String) -> JSONValue {
+        .object([
+            "id": .string(id),
+            "slotID": .string("s1"),
+            "effect": .string(effect),
+            "key": .string(key),
+            "keyframes": .array([
+                .object(["id": .string(id + "-a"), "time": .number(0), "value": .number(0.25)]),
+                .object(["id": .string(id + "-b"), "time": .number(1), "value": .number(0.75)])
+            ])
+        ])
+    }
+
+    func testUnknownEffectLanesSurviveParamLaneEdits() throws {
+        var clip = ShowClip(id: "c1", sceneID: "scene", durationTicks: ShowTime.ticks(for: 4))
+        clip.paramLanes = [ClipParamLane(
+            id: "known",
+            slotID: "s1",
+            param: .opacity,
+            effect: EffectCurveTarget(kind: .kaleido, key: "slices"),
+            keyframes: [ParamKeyframe(time: 0, value: 0), ParamKeyframe(time: 1, value: 1)]
+        )]
+        // One lane for an effect this build lacks and one for a dial this build lacks.
+        let futureKind = unknownFXRecord(id: "u-kind", effect: "fx_future", key: "intensity")
+        let futureDial = unknownFXRecord(id: "u-dial", effect: "fx_kaleido", key: "futureDial")
+        guard case .array(var fx)? = clip.extraFields["apexFXLanes"] else { return XCTFail("Missing fx lanes") }
+        fx.insert(futureKind, at: 0)
+        fx.append(futureDial)
+        clip.extraFields["apexFXLanes"] = .array(fx)
+        XCTAssertEqual(clip.paramLanes.map(\.id), ["known"])
+
+        // Editing a slot lane rewrites both lane arrays, but the unreadable ones stay untouched.
+        var lanes = clip.paramLanes
+        lanes.append(ClipParamLane(
+            id: "hue",
+            slotID: "s1",
+            param: .hue,
+            keyframes: [ParamKeyframe(time: 0, value: 0.2), ParamKeyframe(time: 1, value: 0.8)]
+        ))
+        clip.paramLanes = lanes
+        XCTAssertEqual(clip.paramLanes.map(\.id), ["hue", "known"])
+        guard case .array(let saved)? = clip.extraFields["apexFXLanes"] else { return XCTFail("Missing fx lanes") }
+        XCTAssertEqual(saved.count, 3)
+        XCTAssertTrue(saved.contains(futureKind))
+        XCTAssertTrue(saved.contains(futureDial))
+
+        let decoded = try JSONDecoder().decode(ShowClip.self, from: JSONEncoder().encode(clip))
+        guard case .array(let roundTripped)? = decoded.extraFields["apexFXLanes"] else { return XCTFail("Missing fx lanes") }
+        XCTAssertTrue(roundTripped.contains(futureKind))
+        XCTAssertTrue(roundTripped.contains(futureDial))
+
+        // Removing the known effect lane leaves the unreadable ones alone.
+        clip.paramLanes = clip.paramLanes.filter { $0.effect == nil }
+        XCTAssertEqual(clip.paramLanes.map(\.id), ["hue"])
+        guard case .array(let remaining)? = clip.extraFields["apexFXLanes"] else { return XCTFail("Missing fx lanes") }
+        XCTAssertEqual(remaining.count, 2)
+        XCTAssertTrue(remaining.contains(futureKind))
+        XCTAssertTrue(remaining.contains(futureDial))
+    }
+
+    func testSplitClipPreservesUnknownEffectLanes() throws {
+        var clip = ShowClip(id: "c1", sceneID: "scene", durationTicks: ShowTime.ticks(for: 4))
+        clip.paramLanes = [ClipParamLane(
+            id: "known",
+            slotID: "s1",
+            param: .opacity,
+            effect: EffectCurveTarget(kind: .zoom, key: "zoom"),
+            keyframes: [ParamKeyframe(time: 0, value: 0), ParamKeyframe(time: 1, value: 1)]
+        )]
+        let future = unknownFXRecord(id: "u", effect: "fx_future", key: "intensity")
+        guard case .array(var fx)? = clip.extraFields["apexFXLanes"] else { return XCTFail("Missing fx lanes") }
+        fx.append(future)
+        clip.extraFields["apexFXLanes"] = .array(fx)
+
+        var show = ShowSection(
+            activeSceneID: "scene",
+            scenes: [ShowScene(id: "scene", name: "Scene", slots: [])],
+            clips: [clip]
+        )
+        let (left, right) = try ShowTimelineEngine.splitClip(
+            at: ShowTime.ticks(for: 2),
+            rightClipID: "c2",
+            in: &show
+        )
+        XCTAssertEqual(left.paramLanes.map(\.effect?.kind), [.zoom])
+        XCTAssertEqual(right.paramLanes.map(\.effect?.kind), [.zoom])
+        for half in [left, right] {
+            guard case .array(let saved)? = half.extraFields["apexFXLanes"] else { return XCTFail("Missing fx lanes") }
+            XCTAssertTrue(saved.contains(future))
+        }
+    }
 }
