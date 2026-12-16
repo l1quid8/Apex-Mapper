@@ -44,7 +44,7 @@
   background: color-mix(in srgb, var(--dk-scene) 30%, var(--ui-clip-background));
 }
 .dkClipSelected .dkClipBody {
-  box-shadow: inset 0 0 0 2px var(--volt);
+  box-shadow: inset 0 0 0 2px var(--volt-surface);
 }
 .dkClipDragging {
   z-index: 2;
@@ -97,7 +97,7 @@
   width: 2px;
   margin-left: -1px;
   border-radius: 1px;
-  background: var(--volt);
+  background: var(--volt-surface);
   pointer-events: none;
 }
 .dtRoot .dkClipAdd {

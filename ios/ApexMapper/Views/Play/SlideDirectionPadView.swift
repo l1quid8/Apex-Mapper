@@ -67,7 +67,7 @@ struct SlideDirectionPadView: View {
             Spacer(minLength: 4)
             Text(statusLabel)
                 .font(ApexTheme.numberFont(13))
-                .foregroundStyle(isStopped ? ApexTheme.Palette.textSecondary : ApexTheme.Palette.action)
+                .foregroundStyle(isStopped ? ApexTheme.Palette.textSecondary : ApexTheme.Palette.accentOnSurface)
         }
     }
 

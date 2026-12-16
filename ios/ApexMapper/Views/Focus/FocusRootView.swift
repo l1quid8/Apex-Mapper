@@ -78,7 +78,6 @@ struct FocusRootView: View {
                 .background(FocusTheme.Palette.obsidian.ignoresSafeArea())
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .environment(\.thumbnailRevision, store.mediaRevision)
         .onAppear {
             if !hasSyncedInitialTab {
@@ -227,7 +226,7 @@ struct FocusRootView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "film.stack")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(FocusTheme.Palette.volt)
+                        .foregroundStyle(FocusTheme.Palette.voltSurface)
                     Text(sceneCount > 1 ? "\(activeName) · \(sceneCount) scenes" : activeName)
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(ApexTheme.Palette.ink)
@@ -321,7 +320,7 @@ struct FocusRootView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "film.stack")
                             .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(FocusTheme.Palette.volt)
+                            .foregroundStyle(FocusTheme.Palette.voltSurface)
                         Text("Editing timeline scene")
                             .font(.system(size: 12, weight: .medium))
                             .foregroundStyle(FocusTheme.Palette.textPrimary)
@@ -341,7 +340,7 @@ struct FocusRootView: View {
                     .background(FocusTheme.Palette.navPill, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .overlay(
                         RoundedRectangle(cornerRadius: 10, style: .continuous)
-                            .stroke(FocusTheme.Palette.volt.opacity(0.32), lineWidth: 1)
+                            .stroke(FocusTheme.Palette.voltSurface.opacity(0.32), lineWidth: 1)
                     )
                 }
 
@@ -588,7 +587,6 @@ private struct FocusProjectSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private func actionButton(_ title: String, systemImage: String, prominent: Bool, action: @escaping () -> Void) -> some View {

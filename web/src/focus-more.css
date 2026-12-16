@@ -133,7 +133,7 @@
   width: 20px;
   height: 20px;
   stroke-width: 1.7;
-  color: var(--cyan, var(--cyan));
+  color: var(--cyan-surface);
 }
 .focusMoreText {
   display: flex;

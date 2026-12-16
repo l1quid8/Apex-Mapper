@@ -26,7 +26,7 @@
 }
 .dkAudioBar svg {
   flex: none;
-  color: var(--cyan);
+  color: var(--cyan-surface);
 }
 .dkAudioBar span {
   overflow: hidden;
@@ -85,7 +85,7 @@
   font-size: 11px;
 }
 .dkAudioHeader .dkAudioReimport {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .dkAudioHeader .dkAudioReimport span {
   overflow: hidden;

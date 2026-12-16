@@ -12,7 +12,7 @@
 .slidePadHead output {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .slidePadHead output.stopped {
   color: var(--muted);

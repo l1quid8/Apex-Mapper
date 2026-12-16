@@ -23,7 +23,7 @@
   font-size: 11px;
 }
 .deckTools button:hover {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .deckTools button i {
   position: absolute;
@@ -65,7 +65,7 @@
   overflow: hidden;
 }
 .slots .active {
-  border: 2px solid var(--volt);
+  border: 2px solid var(--volt-surface);
 }
 .slot canvas {
   width: 100%;
@@ -162,7 +162,7 @@
   touch-action: none;
 }
 .signal .gate {
-  color: var(--cyan);
+  color: var(--cyan-surface);
   border: 1px dashed;
 }
 .signal .held {
@@ -323,7 +323,7 @@
   background: var(--fixed-stage);
 }
 .visualTile:hover canvas {
-  outline: 2px solid var(--volt);
+  outline: 2px solid var(--volt-surface);
   outline-offset: -2px;
 }
 .tileGrid {
@@ -431,7 +431,7 @@
 }
 .gateStudy figcaption {
   font-size: 12px;
-  color: var(--cyan);
+  color: var(--cyan-surface);
   margin-top: 4px;
 }
 .lens {
@@ -462,14 +462,14 @@
   min-height: 54px;
   padding: 0;
   border-radius: 20px;
-  border: 1px solid var(--fixed-stage-line);
-  background-color: var(--fixed-stage-rail-background);
+  border: 1px solid var(--line);
+  background-color: var(--ui-stage-rail-background);
   backdrop-filter: blur(18px);
 }
 .portrait .deckTools button:hover,
 .portrait .stageRail button:hover {
-  color: var(--volt);
-  border-color: color-mix(in srgb, var(--volt) 40%, transparent);
+  color: var(--volt-surface);
+  border-color: color-mix(in srgb, var(--volt-surface) 40%, transparent);
 }
 .portrait .deckTools button:nth-child(2),
 .portrait .deckTools button:nth-child(3) {
@@ -521,7 +521,7 @@
 .capsule .slot canvas {
   width: 50px;
   height: 50px;
-  outline: 1px solid var(--volt);
+  outline: 1px solid var(--volt-surface);
   outline-offset: 2px;
   margin: 3px;
   flex: none;
@@ -572,7 +572,7 @@
 .slotLabel small {
   position: static;
   background: none;
-  color: var(--cyan);
+  color: var(--cyan-surface);
   padding: 0;
   letter-spacing: 0.06em;
 }
@@ -620,7 +620,7 @@
   color: var(--fixed-overlay-ink);
 }
 .slotFan .on {
-  box-shadow: inset 0 0 0 1px var(--volt);
+  box-shadow: inset 0 0 0 1px var(--volt-surface);
 }
 .slotFan canvas {
   width: 52px;

@@ -12,11 +12,11 @@ export function FocusHeader({ app }: Props) {
         <svg viewBox="0 0 32 30" fill="none" aria-hidden="true">
           <path
             d="M2 26 16 3l14 23h-7L16 14 9 26Z"
-            stroke="var(--volt)"
+            stroke="var(--volt-surface)"
             strokeWidth="2.5"
             strokeLinejoin="round"
           />
-          <path d="m12 27 4-7 4 7" stroke="var(--cyan)" strokeWidth="2.5" />
+          <path d="m12 27 4-7 4 7" stroke="var(--cyan-surface)" strokeWidth="2.5" />
         </svg>
       </button>
       <div role="group" aria-label="Workspace">

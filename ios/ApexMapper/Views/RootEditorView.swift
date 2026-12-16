@@ -52,7 +52,6 @@ struct RootEditorView: View {
         // In its own window, so it shows even when raised from inside another sheet.
         .onAppear { PaywallPresenter.shared.sync(with: store) }
         .onChange(of: store.paywallReason) { _, _ in PaywallPresenter.shared.sync(with: store) }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .environment(\.thumbnailRevision, store.mediaRevision)
         .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
                   initial: true) { _, keepAwake in
@@ -248,9 +247,9 @@ struct RootEditorView: View {
                     .font(.system(size: 13, weight: .bold))
             }
             .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(ApexTheme.Palette.darkInk)
+            .foregroundStyle(ApexTheme.Palette.onInverse)
             .frame(width: 74, height: 34)
-            .background(ApexTheme.Palette.stageInk, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background(ApexTheme.Palette.inverseFill, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .frame(height: 44)
         }
         .buttonStyle(ApexPressStyle())

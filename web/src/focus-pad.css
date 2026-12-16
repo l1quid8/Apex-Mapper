@@ -18,7 +18,7 @@
   border-radius: 14px;
 }
 .focus .axisChoices button[aria-pressed="true"] {
-  color: var(--volt);
+  color: var(--volt-surface);
   background: color-mix(in srgb, var(--volt) 6%, transparent);
 }
 .focus .axisReadout {

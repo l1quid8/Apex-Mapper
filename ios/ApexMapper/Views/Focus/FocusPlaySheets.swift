@@ -80,7 +80,7 @@ struct FocusMoreSheetView: View {
                             HStack(spacing: 12) {
                                 Image(systemName: row.systemImage)
                                     .font(.system(size: 17, weight: .semibold))
-                                    .foregroundStyle(FocusTheme.Palette.volt)
+                                    .foregroundStyle(FocusTheme.Palette.voltSurface)
                                     .frame(width: 34, height: 34)
                                     .background(FocusTheme.Palette.volt.opacity(0.10), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                                 VStack(alignment: .leading, spacing: 2) {
@@ -132,7 +132,6 @@ struct FocusMoreSheetView: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -171,7 +170,6 @@ struct FocusPlayToolSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private var title: String {
@@ -300,7 +298,7 @@ struct FocusPlayToolSheet: View {
                         )
                         .overlay(
                             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                .stroke(isOn ? FocusTheme.Palette.volt : FocusTheme.Palette.hairline, lineWidth: isOn ? 1.8 : 1)
+                                .stroke(isOn ? FocusTheme.Palette.voltSurface : FocusTheme.Palette.hairline, lineWidth: isOn ? 1.8 : 1)
                         )
                     }
                     .buttonStyle(.plain)
@@ -340,7 +338,7 @@ struct FocusPlayToolSheet: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 9, style: .continuous)
-                                        .stroke(isActive ? FocusTheme.Palette.volt : FocusTheme.Palette.hairline, lineWidth: isActive ? 2 : 1)
+                                        .stroke(isActive ? FocusTheme.Palette.voltSurface : FocusTheme.Palette.hairline, lineWidth: isActive ? 2 : 1)
                                 )
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(PlayStyle.sourceTitle(for: slot.input))
@@ -422,7 +420,7 @@ struct FocusPlayToolSheet: View {
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(isActive ? FocusTheme.Palette.volt.opacity(0.65) : FocusTheme.Palette.hairline, lineWidth: 1)
+                        .stroke(isActive ? FocusTheme.Palette.voltSurface.opacity(0.65) : FocusTheme.Palette.hairline, lineWidth: 1)
                 )
             }
         }

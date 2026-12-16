@@ -698,7 +698,7 @@ main.dtRoot {
   height: 28px;
   min-height: 28px;
   padding: 0;
-  color: var(--cyan);
+  color: var(--cyan-surface);
 }
 /* ── status ──────────────────────────────────────────────────────────── */
 .dtStatus {

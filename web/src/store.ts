@@ -1,4 +1,9 @@
-import { applyAccent, normalizeHex } from "./accent";
+import {
+  applyAccent,
+  applyAppearance,
+  normalizeAppearance,
+  normalizeHex,
+} from "./accent";
 import {
   syncBank,
   parse,
@@ -227,7 +232,11 @@ export class Studio {
       this.status = "Preferences reset";
     }
     this.preferences.accentHex = normalizeHex(this.preferences.accentHex);
+    this.preferences.appearance = normalizeAppearance(
+      this.preferences.appearance,
+    );
     applyAccent(this.preferences.accentHex);
+    applyAppearance(this.preferences.appearance);
     try {
       const saved = localStorage.getItem(recovery);
       if (saved) {
@@ -400,6 +409,7 @@ export class Studio {
   };
   savePrefs = () => {
     applyAccent(this.preferences.accentHex);
+    applyAppearance(this.preferences.appearance);
     try {
       localStorage.setItem(settings, JSON.stringify(this.preferences));
     } catch {

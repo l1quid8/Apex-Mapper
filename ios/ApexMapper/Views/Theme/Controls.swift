@@ -67,7 +67,7 @@ struct ApexButton: View {
         case .primary: return ApexTheme.Palette.onAction
         case .destructive: return ApexTheme.Palette.stageInk
         case .quiet: return ApexTheme.Palette.textPrimary
-        case .inverse: return ApexTheme.Palette.darkInk
+        case .inverse: return ApexTheme.Palette.onInverse
         }
     }
 
@@ -76,7 +76,7 @@ struct ApexButton: View {
         case .primary: return ApexTheme.Palette.action
         case .quiet: return ApexTheme.Palette.raised
         case .destructive: return ApexTheme.Palette.destructive
-        case .inverse: return ApexTheme.Palette.stageInk
+        case .inverse: return ApexTheme.Palette.inverseFill
         }
     }
 }

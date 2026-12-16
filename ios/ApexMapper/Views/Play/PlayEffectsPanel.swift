@@ -73,7 +73,7 @@ struct PlayEffectsPanel: View {
             } label: {
                 Text("About Effects")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(ApexTheme.Palette.activeTab)
+                    .foregroundStyle(ApexTheme.Palette.activeTabOnSurface)
                     .lineLimit(1)
                     .frame(minHeight: 40)
             }
@@ -446,7 +446,6 @@ private struct AboutEffectsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private func explainerBlock(title: String, body: String, isPostCrop: Bool) -> some View {

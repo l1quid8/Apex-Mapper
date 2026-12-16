@@ -230,7 +230,7 @@ struct ShowTimelineView: View {
                 "repeat",
                 label: "Loop",
                 enabled: true,
-                tint: state.transport.isLooping ? ApexTheme.Palette.activeTab : ApexTheme.Palette.ink
+                tint: state.transport.isLooping ? ApexTheme.Palette.activeTabOnSurface : ApexTheme.Palette.ink
             ) {
                 actions.setLooping(!state.transport.isLooping)
             }
@@ -390,9 +390,9 @@ struct ShowTimelineView: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
                 .background(ApexTheme.Palette.panel, in: Capsule())
-                .overlay(Capsule().stroke(ApexTheme.Palette.action, lineWidth: 1.5))
+                .overlay(Capsule().stroke(ApexTheme.Palette.accentOnSurface, lineWidth: 1.5))
             Rectangle()
-                .fill(ApexTheme.Palette.action)
+                .fill(ApexTheme.Palette.accentOnSurface)
                 .frame(width: 2, height: max(height - 24, 160))
         }
         .frame(width: pillWidth, alignment: .top)
@@ -684,11 +684,11 @@ struct ShowTimelineView: View {
             .font(.system(size: 11, weight: .semibold))
             .lineLimit(1)
             .fixedSize()
-            .foregroundStyle(ApexTheme.Palette.activeTab)
+            .foregroundStyle(ApexTheme.Palette.activeTabOnSurface)
             .padding(.horizontal, iconOnly ? 8 : 10)
             .padding(.vertical, 6)
             .background(ApexTheme.Palette.panel, in: Capsule())
-            .overlay(Capsule().stroke(ApexTheme.Palette.activeTab.opacity(0.4), lineWidth: 1))
+            .overlay(Capsule().stroke(ApexTheme.Palette.activeTabOnSurface.opacity(0.4), lineWidth: 1))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityTitle ?? title)
@@ -1323,7 +1323,7 @@ private struct AddToTimelineSheet: View {
                         Spacer(minLength: 0)
                         Image(systemName: "plus.circle")
                             .font(.system(size: 20))
-                            .foregroundStyle(ApexTheme.Palette.activeTab)
+                            .foregroundStyle(ApexTheme.Palette.activeTabOnSurface)
                     }
                     .padding(12)
                     .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -1354,7 +1354,7 @@ private struct AddToTimelineSheet: View {
                             Spacer(minLength: 0)
                             Image(systemName: "plus.circle")
                                 .font(.system(size: 20))
-                                .foregroundStyle(ApexTheme.Palette.activeTab)
+                                .foregroundStyle(ApexTheme.Palette.activeTabOnSurface)
                         }
                         .padding(12)
                         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -1366,7 +1366,6 @@ private struct AddToTimelineSheet: View {
             .padding(.bottom, 24)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1429,7 +1428,6 @@ private struct ClipDurationPickerSheet: View {
             .padding(.bottom, 16)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1469,7 +1467,6 @@ private struct ClipColorPickerSheet: View {
             Spacer(minLength: 0)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1490,7 +1487,6 @@ private struct AddParamLaneSheet: View {
             .navigationTitle("Animate Parameter")
             .navigationBarTitleDisplayMode(.inline)
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1519,7 +1515,6 @@ private struct AddEffectLaneSheet: View {
             .navigationTitle("Animate Effect")
             .navigationBarTitleDisplayMode(.inline)
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 

@@ -3,8 +3,12 @@
 :root {
   --volt: #d8ff3e;
   --volt-ink: #111609;
-  --mono: "JetBrains Mono", monospace;
+  --volt-surface: var(--volt);
+  --volt-surface-hover: var(--volt);
+  --volt-surface-active: var(--volt);
+  --volt-onlight: #5B6B1A;
   color-scheme: dark;
+  --mono: "JetBrains Mono", monospace;
   color: var(--ui-text);
   background: var(--ui-app-background);
   font:
@@ -82,11 +86,15 @@ button:disabled {
 @media (hover: hover) {
   button:not(:disabled):hover,
   .file:hover {
+    --volt-surface: var(--volt-surface-hover);
+    --cyan-surface: var(--cyan-surface-hover);
     background-color: var(--ui-veil-7-1);
     color: var(--ui-emphasis-text);
   }
 }
 button:not(:disabled):active {
+  --volt-surface: var(--volt-surface-active);
+  --cyan-surface: var(--cyan-surface-active);
   background-color: var(--ui-veil-14-5);
 }
 :focus-visible {
@@ -95,7 +103,7 @@ button:not(:disabled):active {
 }
 button.on,
 .on {
-  color: var(--volt);
+  color: var(--volt-surface);
   background-color: color-mix(in srgb, var(--volt) 7%, transparent);
 }
 button.danger,
@@ -382,7 +390,7 @@ main.clean .workspace > .area {
   right: auto;
 }
 .orbAnchor small {
-  color: var(--volt);
+  color: var(--volt-surface);
   letter-spacing: 0.2em;
 }
 .orb {
@@ -462,7 +470,7 @@ main.clean .workspace > .area {
   top: 128px;
 }
 .ringArcs button.selected {
-  color: var(--volt);
+  color: var(--volt-surface);
   background: color-mix(in srgb, var(--volt) 9%, transparent);
 }
 .ringInner {
@@ -519,7 +527,7 @@ main.clean .workspace > .area {
 }
 .settings .projectName {
   font-size: 18px;
-  color: var(--volt);
+  color: var(--volt-surface);
   max-width: 100%;
   overflow: auto;
 }
@@ -545,7 +553,7 @@ main.clean .workspace > .area {
   position: absolute;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px dashed color-mix(in srgb, var(--volt) 44%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--volt-surface) 44%, transparent);
   background: var(--ui-tool-wheel-background);
   backdrop-filter: blur(10px);
   z-index: 9;
@@ -565,7 +573,7 @@ main.clean .workspace > .area {
 .halo .hub {
   left: 50%;
   top: 50%;
-  color: var(--volt);
+  color: var(--volt-surface);
   background: color-mix(in srgb, var(--volt) 6%, transparent);
 }
 .pod.precision {
@@ -588,7 +596,7 @@ main.clean .workspace > .area {
   pointer-events: none;
   max-width: 92%;
   font: 12px var(--mono);
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .toast,
 .missing {
@@ -690,7 +698,7 @@ aside textarea {
 .event {
   display: block;
   margin: 14px 0 6px;
-  color: var(--cyan);
+  color: var(--cyan-surface);
   overflow-wrap: anywhere;
 }
 .coach {
@@ -705,7 +713,7 @@ aside textarea {
   justify-content: start;
 }
 .coach b {
-  color: var(--volt);
+  color: var(--volt-surface);
   font-size: 17px;
 }
 aside footer {
@@ -858,7 +866,7 @@ aside footer {
   border: 1px solid var(--line);
 }
 .accentRow .swatch.on {
-  outline: 2px solid var(--fixed-accent-selection-ring);
+  outline: 2px solid var(--ui-text);
   outline-offset: 3px;
 }
 .accentRow input[type="color"] {
@@ -867,4 +875,26 @@ aside footer {
   padding: 0;
   border: 0;
   background: none;
+}
+
+.appearanceRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.appearanceRow button {
+  flex: 1 1 0;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  background: var(--ui-field-background);
+  color: var(--ui-secondary-text);
+  font-weight: 600;
+}
+.appearanceRow button.on,
+.appearanceRow button.on:not(:disabled):hover,
+.appearanceRow button.on:not(:disabled):active {
+  border-color: transparent;
+  background-color: var(--volt);
+  color: var(--volt-ink);
 }

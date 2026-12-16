@@ -99,7 +99,7 @@ final class MainSceneDelegate: UIResponder, UIWindowSceneDelegate {
         let rootView = RootEditorView(store: ProjectStore.shared)
         let window = UIWindow(windowScene: windowScene)
         window.rootViewController = MainEditorHostingController(rootView: rootView)
-        window.overrideUserInterfaceStyle = .dark
+        window.overrideUserInterfaceStyle = ApexTheme.userInterfaceStyle
         window.makeKeyAndVisible()
         self.window = window
     }

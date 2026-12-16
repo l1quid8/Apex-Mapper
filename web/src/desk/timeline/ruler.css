@@ -58,7 +58,7 @@
   top: 0;
   border-left: 5.5px solid transparent;
   border-right: 5.5px solid transparent;
-  border-top: 8px solid var(--volt);
+  border-top: 8px solid var(--volt-surface);
 }
 .dkRulerHead::after {
   content: "";
@@ -67,14 +67,14 @@
   top: 0;
   bottom: 0;
   width: 1px;
-  background: var(--volt);
+  background: var(--volt-surface);
 }
 .dkPlayhead {
   position: absolute;
   top: 0;
   left: 0;
   width: 1px;
-  background: var(--volt);
+  background: var(--volt-surface);
   pointer-events: none;
   z-index: 3;
 }

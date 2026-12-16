@@ -33,10 +33,10 @@ struct ThumbnailView: View {
             } else if failed {
                 Image(systemName: "eye.slash")
                     .font(.system(size: 18, weight: .medium))
-                    .foregroundStyle(ApexTheme.Palette.textTertiary)
+                    .foregroundStyle(ApexTheme.Palette.stageWash(0.45))
             } else {
                 ProgressView()
-                    .tint(ApexTheme.Palette.textSecondary)
+                    .tint(ApexTheme.Palette.stageWash(0.65))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

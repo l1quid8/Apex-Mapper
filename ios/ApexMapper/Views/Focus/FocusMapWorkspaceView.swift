@@ -450,10 +450,10 @@ struct FocusMapWorkspaceView: View {
                 } label: {
                     Text(item.rawValue)
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(isSelected ? FocusTheme.Palette.volt : FocusTheme.Palette.textSecondary)
+                        .foregroundStyle(isSelected ? FocusTheme.Palette.voltSurface : FocusTheme.Palette.textSecondary)
                         .frame(maxWidth: .infinity, minHeight: 38)
                         .background(
-                            isSelected ? FocusTheme.Palette.volt.opacity(0.10) : Color.clear,
+                            isSelected ? FocusTheme.Palette.voltSurface.opacity(0.10) : Color.clear,
                             in: RoundedRectangle(cornerRadius: FocusTheme.Radius.chip, style: .continuous)
                         )
                         .contentShape(Rectangle())
@@ -471,10 +471,10 @@ struct FocusMapWorkspaceView: View {
             } label: {
                 Image(systemName: "ellipsis")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(isAddingPointOnCanvas ? FocusTheme.Palette.volt : FocusTheme.Palette.textSecondary)
+                    .foregroundStyle(isAddingPointOnCanvas ? FocusTheme.Palette.voltSurface : FocusTheme.Palette.textSecondary)
                     .frame(width: 40, height: 38)
                     .background(
-                        isAddingPointOnCanvas ? FocusTheme.Palette.volt.opacity(0.12) : Color.clear,
+                        isAddingPointOnCanvas ? FocusTheme.Palette.voltSurface.opacity(0.12) : Color.clear,
                         in: RoundedRectangle(cornerRadius: FocusTheme.Radius.chip, style: .continuous)
                     )
                     .contentShape(Rectangle())
@@ -705,10 +705,10 @@ struct FocusMapWorkspaceView: View {
             if !active {
                 Text(hintText)
                     .font(.system(size: 12, weight: .medium))
-                    .foregroundStyle(FocusTheme.Palette.textMuted)
+                    .foregroundStyle(ApexTheme.Palette.stageWash(0.65))
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
-                    .background(FocusTheme.Palette.obsidian.opacity(0.72), in: Capsule())
+                    .background(ApexTheme.Palette.shade(0.72), in: Capsule())
                     .offset(y: min(size.height * 0.28, 34))
                     .allowsHitTesting(false)
             }
@@ -863,11 +863,11 @@ struct FocusMapWorkspaceView: View {
                     Text("Snap")
                         .font(.system(size: 13, weight: .semibold))
                 }
-                .foregroundStyle(store.isSnappingEnabled ? FocusTheme.Palette.volt : FocusTheme.Palette.textSecondary)
+                .foregroundStyle(store.isSnappingEnabled ? FocusTheme.Palette.voltSurface : FocusTheme.Palette.textSecondary)
                 .padding(.horizontal, 12)
                 .frame(height: 36)
                 .background(
-                    store.isSnappingEnabled ? FocusTheme.Palette.volt.opacity(0.12) : FocusTheme.Palette.chip,
+                    store.isSnappingEnabled ? FocusTheme.Palette.voltSurface.opacity(0.12) : FocusTheme.Palette.chip,
                     in: Capsule()
                 )
             }
@@ -888,7 +888,7 @@ struct FocusMapWorkspaceView: View {
                         Text("Curve")
                             .font(.system(size: 13, weight: .semibold))
                     }
-                    .foregroundStyle(FocusTheme.Palette.cyan)
+                    .foregroundStyle(FocusTheme.Palette.cyanSurface)
                     .padding(.horizontal, 12)
                     .frame(height: 36)
                     .background(FocusTheme.Palette.cyan.opacity(0.14), in: Capsule())
@@ -1016,7 +1016,7 @@ struct FocusMapWorkspaceView: View {
                             .font(.system(size: 12, weight: .semibold))
                             .lineLimit(1)
                     }
-                    .foregroundStyle(hasReferenceWall ? FocusTheme.Palette.cyan : ApexTheme.Palette.ink)
+                    .foregroundStyle(hasReferenceWall ? FocusTheme.Palette.cyanSurface : ApexTheme.Palette.ink)
                     .frame(maxWidth: .infinity, minHeight: 54)
                     .background(FocusTheme.Palette.chip, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }

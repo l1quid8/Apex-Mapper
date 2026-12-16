@@ -14,7 +14,7 @@
   white-space: nowrap;
 }
 .dkLmDot {
-  color: var(--cyan);
+  color: var(--cyan-surface);
   font-weight: 700;
 }
 .dkLmMenu {
@@ -62,7 +62,7 @@
 }
 .dkLmRadio .dkLmCheck {
   flex: none;
-  color: var(--cyan);
+  color: var(--cyan-surface);
   visibility: hidden;
 }
 .dkLmRadio[aria-checked="true"] .dkLmCheck {

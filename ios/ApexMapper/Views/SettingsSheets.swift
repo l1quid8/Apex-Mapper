@@ -165,15 +165,14 @@ struct MappingDesignSheet: View {
                     } label: {
                         Image(systemName: "checkmark")
                             .font(.system(size: 15, weight: .bold))
-                            .foregroundStyle(ApexTheme.Palette.darkInk)
+                            .foregroundStyle(ApexTheme.Palette.onInverse)
                             .frame(width: 34, height: 34)
-                            .background(ApexTheme.Palette.stageInk, in: Circle())
+                            .background(ApexTheme.Palette.inverseFill, in: Circle())
                     }
                     .accessibilityLabel("Done")
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private var previewCard: some View {
@@ -407,7 +406,7 @@ struct GeneralSettingsSheet: View {
                             .foregroundStyle(ApexTheme.Palette.textSecondary)
                         Text("Switch between the new Focus interface and Classic v1.0 anytime without losing your project.")
                             .font(.caption)
-                            .foregroundStyle(ApexTheme.Palette.textTertiary)
+                            .foregroundStyle(ApexTheme.Palette.textSecondary)
                         HStack(spacing: 4) {
                             ForEach(InterfaceStyle.allCases) { style in
                                 let isOn = store.preferences.interfaceStyle == style
@@ -431,6 +430,8 @@ struct GeneralSettingsSheet: View {
                         .padding(4)
                         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
+
+                    appearanceSection
 
                     accentSection
 
@@ -514,7 +515,7 @@ struct GeneralSettingsSheet: View {
                             .foregroundStyle(ApexTheme.Palette.textSecondary)
                         Text("Lower values reduce render load and can prevent drops.")
                             .font(.caption)
-                            .foregroundStyle(ApexTheme.Palette.textTertiary)
+                            .foregroundStyle(ApexTheme.Palette.textSecondary)
 
                         VStack(alignment: .leading, spacing: 14) {
                             Text("FPS")
@@ -587,12 +588,46 @@ struct GeneralSettingsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .onDisappear {
             if openPaywallOnClose {
                 openPaywallOnClose = false
                 store.paywallReason = .manual
             }
+        }
+    }
+
+    // MARK: Appearance
+
+    private var appearanceSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("APPEARANCE")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
+            Text("Light or Dark for the editing screens. The stage, canvas and projector output stay dark.")
+                .font(.caption)
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
+            HStack(spacing: 4) {
+                ForEach(Appearance.allCases) { option in
+                    let isOn = store.preferences.appearance == option
+                    Button {
+                        store.preferences.appearance = option
+                    } label: {
+                        Text(option.rawValue)
+                            .font(.system(size: 14, weight: .semibold))
+                            .foregroundStyle(isOn ? ApexTheme.Palette.onAction : ApexTheme.Palette.textSecondary)
+                            .frame(maxWidth: .infinity, minHeight: 42)
+                            .background(
+                                isOn ? ApexTheme.Palette.action : Color.clear,
+                                in: RoundedRectangle(cornerRadius: 10, style: .continuous)
+                            )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("\(option.rawValue) appearance")
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
+                }
+            }
+            .padding(4)
+            .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
     }
 
@@ -615,7 +650,7 @@ struct GeneralSettingsSheet: View {
             }
             Text("Buttons, selection and edit handles across the app.")
                 .font(.caption)
-                .foregroundStyle(ApexTheme.Palette.textTertiary)
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
             HStack(spacing: 10) {
                 ForEach(AccentColor.presets, id: \.self) { hex in
                     let isOn = current == hex
@@ -661,7 +696,7 @@ struct GeneralSettingsSheet: View {
                         Spacer(minLength: 8)
                         Image(systemName: "checkmark")
                             .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(ApexTheme.Palette.action)
+                            .foregroundStyle(ApexTheme.Palette.accentOnSurface)
                     }
                     .padding(16)
                     .accessibilityElement(children: .combine)

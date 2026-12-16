@@ -21,6 +21,7 @@ struct ProjectorSettingsSheet: View {
     private let surfaceBase = ApexTheme.Palette.base
     private let surfaceRaised = ApexTheme.Palette.raised
     private let accentBeam = ApexTheme.Palette.activeTab
+    private let accentBeamOnSurface = ApexTheme.Palette.activeTabOnSurface
     private let liveRed = ApexTheme.Palette.live
     private let textSecondary = ApexTheme.Palette.textSecondary
 
@@ -44,11 +45,10 @@ struct ProjectorSettingsSheet: View {
                         dismiss()
                     }
                     .fontWeight(.semibold)
-                    .foregroundStyle(accentBeam)
+                    .foregroundStyle(accentBeamOnSurface)
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
     }
@@ -100,7 +100,7 @@ struct ProjectorSettingsSheet: View {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "cable.connector")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(accentBeam)
+                        .foregroundStyle(accentBeamOnSurface)
                         .frame(width: 22)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("USB-C / HDMI (Recommended)")
@@ -161,7 +161,7 @@ struct ProjectorSettingsSheet: View {
                 HStack(spacing: 12) {
                     Image(systemName: "grid")
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(store.showsTestPattern ? ApexTheme.Palette.darkInk : accentBeam)
+                        .foregroundStyle(store.showsTestPattern ? ApexTheme.Palette.darkInk : accentBeamOnSurface)
                         .frame(width: 32)
 
                     VStack(alignment: .leading, spacing: 2) {

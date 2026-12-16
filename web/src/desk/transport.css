@@ -15,14 +15,14 @@
 }
 .dkTransport button.on {
   background: var(--ui-veil-9);
-  color: var(--cyan);
+  color: var(--cyan-surface);
 }
 .dkTransport button:disabled {
   opacity: 0.4;
   cursor: default;
 }
 .dkTransport .dkTransportPlay:not(:disabled) {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .dkTimecode {
   padding: 0 8px;

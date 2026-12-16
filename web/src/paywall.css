@@ -9,7 +9,7 @@
   border-radius: 20px;
   padding: 0 14px;
   font: 12px var(--mono);
-  color: var(--volt);
+  color: var(--volt-surface);
   white-space: normal;
 }
 .focus .paywallBanner {
@@ -42,7 +42,7 @@
 .paywallSheet > svg {
   width: 30px;
   height: 30px;
-  color: var(--volt);
+  color: var(--volt-surface);
   align-self: center;
 }
 .paywallSheet h3 {
@@ -72,7 +72,7 @@
   width: 17px;
   height: 17px;
   flex: none;
-  color: var(--cyan);
+  color: var(--cyan-surface);
 }
 .paywallSheet small {
   margin: 0 0 6px;
