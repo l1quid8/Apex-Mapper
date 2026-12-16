@@ -60,7 +60,6 @@
   --ui-opacity-label: #d1d6df;
   --ui-opacity-slider-thumb: #e8edf1;
   --ui-output-idle-dot: #475569;
-  --ui-output-placeholder-text: #64748b;
   --ui-panel-background: #101318;
   --ui-panel-label: #9fb0c4;
   --ui-paywall-background: rgba(12, 16, 23, 0.96);
@@ -138,6 +137,7 @@
   --fixed-mask-pad-background: #20292b;
   --fixed-mask-pad-highlight: #ffffff05;
   --fixed-media-art-background: #0e131b;
+  --fixed-media-art-ink: #98a6b7;
   --fixed-media-scrim-73-3: #000b;
   --fixed-media-scrim-80: #000c;
   --fixed-overlay-ink: #fff;
@@ -166,6 +166,7 @@
   --fixed-stage-line: rgba(255, 255, 255, 0.12);
   --fixed-stage-matte: #0b0e13;
   --fixed-stage-outline: #ffffff1f;
+  --fixed-stage-placeholder-text: #64748b;
   --fixed-stage-rail-background: rgba(12, 16, 23, 0.82);
   --fixed-stage-shadow-26-7: #0004;
   --fixed-stage-shadow-40: #0006;

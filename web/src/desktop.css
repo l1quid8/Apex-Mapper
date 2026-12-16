@@ -394,7 +394,7 @@ main.dtRoot {
   overflow: hidden;
   background: var(--fixed-media-art-background);
   border: 1px solid var(--fixed-stage-line);
-  color: var(--muted);
+  color: var(--fixed-media-art-ink);
 }
 .dtTileArt canvas,
 .dtTileArt img {
@@ -608,7 +608,7 @@ main.dtRoot {
   padding: 12px;
   text-align: center;
   font-size: 12px;
-  color: var(--ui-output-placeholder-text);
+  color: var(--fixed-stage-placeholder-text);
 }
 .dtOutputMount {
   display: flex;
