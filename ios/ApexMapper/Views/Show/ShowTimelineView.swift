@@ -230,7 +230,7 @@ struct ShowTimelineView: View {
                 "repeat",
                 label: "Loop",
                 enabled: true,
-                tint: state.transport.isLooping ? ApexTheme.Palette.activeTab : ApexTheme.Palette.ink
+                tint: state.transport.isLooping ? ApexTheme.Palette.activeTabOnSurface : ApexTheme.Palette.ink
             ) {
                 actions.setLooping(!state.transport.isLooping)
             }
@@ -1354,7 +1354,7 @@ private struct AddToTimelineSheet: View {
                             Spacer(minLength: 0)
                             Image(systemName: "plus.circle")
                                 .font(.system(size: 20))
-                                .foregroundStyle(ApexTheme.Palette.activeTab)
+                                .foregroundStyle(ApexTheme.Palette.activeTabOnSurface)
                         }
                         .padding(12)
                         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 12, style: .continuous))

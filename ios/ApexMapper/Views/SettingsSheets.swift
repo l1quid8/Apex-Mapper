@@ -406,7 +406,7 @@ struct GeneralSettingsSheet: View {
                             .foregroundStyle(ApexTheme.Palette.textSecondary)
                         Text("Switch between the new Focus interface and Classic v1.0 anytime without losing your project.")
                             .font(.caption)
-                            .foregroundStyle(ApexTheme.Palette.textTertiary)
+                            .foregroundStyle(ApexTheme.Palette.textSecondary)
                         HStack(spacing: 4) {
                             ForEach(InterfaceStyle.allCases) { style in
                                 let isOn = store.preferences.interfaceStyle == style
@@ -515,7 +515,7 @@ struct GeneralSettingsSheet: View {
                             .foregroundStyle(ApexTheme.Palette.textSecondary)
                         Text("Lower values reduce render load and can prevent drops.")
                             .font(.caption)
-                            .foregroundStyle(ApexTheme.Palette.textTertiary)
+                            .foregroundStyle(ApexTheme.Palette.textSecondary)
 
                         VStack(alignment: .leading, spacing: 14) {
                             Text("FPS")
@@ -605,7 +605,7 @@ struct GeneralSettingsSheet: View {
                 .foregroundStyle(ApexTheme.Palette.textSecondary)
             Text("Light or Dark for the editing screens. The stage, canvas and projector output stay dark.")
                 .font(.caption)
-                .foregroundStyle(ApexTheme.Palette.textTertiary)
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
             HStack(spacing: 4) {
                 ForEach(Appearance.allCases) { option in
                     let isOn = store.preferences.appearance == option
@@ -650,7 +650,7 @@ struct GeneralSettingsSheet: View {
             }
             Text("Buttons, selection and edit handles across the app.")
                 .font(.caption)
-                .foregroundStyle(ApexTheme.Palette.textTertiary)
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
             HStack(spacing: 10) {
                 ForEach(AccentColor.presets, id: \.self) { hex in
                     let isOn = current == hex
