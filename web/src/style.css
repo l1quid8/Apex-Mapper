@@ -4,6 +4,8 @@
   --volt: #d8ff3e;
   --volt-ink: #111609;
   --volt-surface: var(--volt);
+  --volt-surface-hover: var(--volt);
+  --volt-surface-active: var(--volt);
   --volt-onlight: #5B6B1A;
   color-scheme: dark;
   --mono: "JetBrains Mono", monospace;
@@ -84,11 +86,15 @@ button:disabled {
 @media (hover: hover) {
   button:not(:disabled):hover,
   .file:hover {
+    --volt-surface: var(--volt-surface-hover);
+    --cyan-surface: var(--cyan-surface-hover);
     background-color: var(--ui-veil-7-1);
     color: var(--ui-emphasis-text);
   }
 }
 button:not(:disabled):active {
+  --volt-surface: var(--volt-surface-active);
+  --cyan-surface: var(--cyan-surface-active);
   background-color: var(--ui-veil-14-5);
 }
 :focus-visible {

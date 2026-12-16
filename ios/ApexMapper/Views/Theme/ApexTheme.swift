@@ -191,9 +191,9 @@ enum ApexTheme {
         static func wash(_ opacity: CGFloat) -> SwiftUI.Color {
             adaptive(dark: UIColor.white.withAlphaComponent(opacity), light: UIColor.black.withAlphaComponent(opacity))
         }
-        static let textPrimary = ink(0.92)
-        static let textSecondary = ink(0.56)
-        static let textTertiary = ink(0.32)
+        static let textPrimary = adaptive(dark: UIColor.white.withAlphaComponent(0.92), light: ui(17, 19, 24))
+        static let textSecondary = adaptive(dark: UIColor.white.withAlphaComponent(0.56), light: ui(63, 71, 83))
+        static let textTertiary = adaptive(dark: UIColor.white.withAlphaComponent(0.32), light: ui(91, 102, 115))
         /// High-contrast pill fill on interface chrome: white in Dark mode, near-black in Light mode.
         static let inverseFill = ink
         /// Ink drawn on `inverseFill`: black in Dark mode, white in Light mode.

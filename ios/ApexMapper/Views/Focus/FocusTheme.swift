@@ -27,7 +27,7 @@ enum FocusTheme {
 
         static let textPrimary = ApexTheme.Palette.ink
         static let textSecondary = tone(dark: (173, 181, 191), light: (78, 86, 98))  // #ADB5BF
-        static let textMuted = tone(dark: (140, 152, 170), light: (104, 114, 130))   // #8C98AA
+        static let textMuted = tone(dark: (140, 152, 170), light: (87, 97, 110))    // #8C98AA
 
         private static func tone(dark: (CGFloat, CGFloat, CGFloat), light: (CGFloat, CGFloat, CGFloat)) -> Color {
             ApexTheme.adaptive(dark: UIColor(red: dark.0 / 255, green: dark.1 / 255, blue: dark.2 / 255, alpha: 1),

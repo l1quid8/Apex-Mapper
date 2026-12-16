@@ -4,6 +4,8 @@
   /* Shared interface accents, muted ink and divider. */
   --cyan: #22d3ee;
   --cyan-surface: var(--cyan);
+  --cyan-surface-hover: var(--cyan);
+  --cyan-surface-active: var(--cyan);
   --line: rgba(255, 255, 255, 0.12);
   --muted: #98a6b7;
   --red: #ff3355;
@@ -212,7 +214,11 @@
 :root[data-theme="light"] {
   color-scheme: light;
   --volt-surface: var(--volt-onlight);
+  --volt-surface-hover: color-mix(in srgb, var(--volt-onlight) 75%, #000);
+  --volt-surface-active: color-mix(in srgb, var(--volt-onlight) 68%, #000);
   --cyan-surface: #0c6c86;
+  --cyan-surface-hover: #09566b;
+  --cyan-surface-active: #074759;
   --line: rgba(0, 0, 0, 0.12);
   --muted: #5b6673;
   --ui-app-background: #f2f3f5;
@@ -335,7 +341,11 @@
   :root:not([data-theme="dark"]) {
     color-scheme: light;
     --volt-surface: var(--volt-onlight);
+    --volt-surface-hover: color-mix(in srgb, var(--volt-onlight) 75%, #000);
+    --volt-surface-active: color-mix(in srgb, var(--volt-onlight) 68%, #000);
     --cyan-surface: #0c6c86;
+    --cyan-surface-hover: #09566b;
+    --cyan-surface-active: #074759;
     --line: rgba(0, 0, 0, 0.12);
     --muted: #5b6673;
     --ui-app-background: #f2f3f5;

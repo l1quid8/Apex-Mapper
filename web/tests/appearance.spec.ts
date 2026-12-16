@@ -135,7 +135,13 @@ function compositedContrast(el: Element): number {
   const parse = (raw: string): [number, number, number, number] => {
     const m = raw.match(/[\d.]+/g);
     if (!m || m.length < 3) return [0, 0, 0, 0];
-    return [Number(m[0]), Number(m[1]), Number(m[2]), m[3] ? Number(m[3]) : 1];
+    const scale = raw.startsWith("color(") ? 255 : 1;
+    return [
+      Number(m[0]) * scale,
+      Number(m[1]) * scale,
+      Number(m[2]) * scale,
+      m[3] !== undefined ? Number(m[3]) : 1,
+    ];
   };
   const layers: [number, number, number, number][] = [];
   for (let cur: Element | null = el; cur; cur = cur.parentElement) {
@@ -165,11 +171,12 @@ function compositedContrast(el: Element): number {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-test("Focus Map Snap label clears 4.5:1 contrast in Light mode in both portrait and landscape", async ({
+test("Focus Map Snap label clears 4.5:1 contrast in Light mode at rest, on hover, and while pressed", async ({
   page: p,
 }) => {
   for (const [width, height] of [
     [393, 852],
+    [852, 393],
     [1280, 720],
   ] as const) {
     await p.setViewportSize({ width, height });
@@ -180,8 +187,24 @@ test("Focus Map Snap label clears 4.5:1 contrast in Light mode in both portrait 
     await p.locator(".focusNav").getByText("Map", { exact: true }).click();
     const snap = p.locator('.stageRail button[title="Snap"].on');
     await expect(snap).toBeVisible();
+    await expect
+      .poll(() => snap.evaluate(compositedContrast))
+      .toBeGreaterThanOrEqual(4.5);
+
+    const box = (await snap.boundingBox())!;
+    await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await p.waitForTimeout(220);
     expect(await snap.evaluate(compositedContrast)).toBeGreaterThanOrEqual(4.5);
+
+    await p.mouse.down();
+    await p.waitForTimeout(220);
+    expect(await snap.evaluate(compositedContrast)).toBeGreaterThanOrEqual(4.5);
+    await p.mouse.move(0, 0);
+    await p.mouse.up();
+
     const idle = p.locator('.stageRail button[title="Layers"]');
-    expect(await idle.evaluate(compositedContrast)).toBeGreaterThanOrEqual(4.5);
+    await expect
+      .poll(() => idle.evaluate(compositedContrast))
+      .toBeGreaterThanOrEqual(4.5);
   }
 });
