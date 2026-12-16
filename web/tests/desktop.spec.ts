@@ -49,7 +49,7 @@ test("desktop shell lays out the docks, canvas and timeline", async ({
   // One transport and one scrubber for the whole window.
   await expect(page.getByRole("group", { name: "Transport" })).toHaveCount(1);
   await expect(page.getByRole("slider", { name: "Playhead" })).toHaveCount(1);
-  await expect(page.getByRole("tab", { name: "Stage" })).toHaveAttribute(
+  await expect(page.getByRole("tab", { name: "Map" })).toHaveAttribute(
     "aria-selected",
     "false",
   );
@@ -57,13 +57,17 @@ test("desktop shell lays out the docks, canvas and timeline", async ({
     "aria-selected",
     "true",
   );
+  // The mapping workspace reads "Map", as on the phone; no tab says "Stage".
+  await expect(
+    page.getByRole("tablist", { name: "Workspace" }).getByRole("tab"),
+  ).toHaveText(["Map", "Deck", "Show"]);
   await expect.poll(() => painted(page), { timeout: 10000 }).toBe(true);
 });
 
 test("workspaces switch the canvas without unmounting the shell", async ({
   page,
 }) => {
-  await page.getByRole("tab", { name: "Stage" }).click();
+  await page.getByRole("tab", { name: "Map" }).click();
   await expect(page.locator("main.dtRoot")).toHaveAttribute(
     "data-mode",
     "stage",

@@ -40,7 +40,7 @@ async function smoke() {
       ));
     }
     await page.setViewportSize(viewport);
-    await page.getByRole("tab", { name: "Stage", exact: true }).click();
+    await page.getByRole("tab", { name: "Map", exact: true }).click();
     await page.waitForFunction(
       () =>
         JSON.parse(localStorage.getItem("aperture.mapping.v1") || "null")

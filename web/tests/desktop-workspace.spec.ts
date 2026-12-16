@@ -57,7 +57,7 @@ function intersects(
 test("every workspace has one timeline, and it never covers the preview", async ({
   page,
 }) => {
-  for (const mode of ["Stage", "Deck", "Show"]) {
+  for (const mode of ["Map", "Deck", "Show"]) {
     await page
       .getByRole("tablist", { name: "Workspace" })
       .getByRole("tab", { name: mode })
@@ -249,7 +249,7 @@ test("a reload with Crop open comes back, and its box stays off Stage and a hidd
   await page.getByRole("button", { name: "Restore HUD" }).click();
   await expect(cropBox).toBeVisible();
   // Stage keeps its own handles; the Crop tab stays open beside them.
-  await workspace(page, "Stage").click();
+  await workspace(page, "Map").click();
   await expect(cropBox).toHaveCount(0);
   await expect(dock(page, "right").locator(".cropMenu")).toBeVisible();
   await page.reload();
@@ -260,7 +260,7 @@ test("a reload with Crop open comes back, and its box stays off Stage and a hidd
 test("opening a tool in Stage leaves the next press on the canvas alone", async ({
   page,
 }) => {
-  await workspace(page, "Stage").click();
+  await workspace(page, "Map").click();
   const tune = dock(page, "right").getByRole("tab", { name: "Tune" });
   await tune.click();
   await expect(page.locator(".tuner")).toBeVisible();
@@ -278,7 +278,7 @@ test("Open scene from Stage goes to Show on that clip", async ({ page }) => {
   await timeline(page)
     .getByRole("button", { name: /Add Scene 1/ })
     .click();
-  await workspace(page, "Stage").click();
+  await workspace(page, "Map").click();
   await timeline(page)
     .locator(".dkClip")
     .first()
@@ -317,7 +317,7 @@ test("a tool moved away from the Mixer still closes its own panel, including in 
     dock(page, "left").getByRole("tab", { selected: true }),
   ).not.toHaveAccessibleName("Crop");
   // In Stage, Close effects still returns its dock to the Mixer.
-  await workspace(page, "Stage").click();
+  await workspace(page, "Map").click();
   await dock(page, "right").getByRole("tab", { name: "FX" }).click();
   await expect(dock(page, "right").locator(".effects")).toBeVisible();
   await page.getByLabel("Close effects").click();

@@ -189,25 +189,27 @@ function History({ app }: { app: Studio }) {
   );
 }
 
-const workspaces: [string, Icon][] = [
-  ["Stage", Focus],
-  ["Deck", Layers3],
-  ["Show", Clapperboard],
+// The internal mode stays "Stage" (shared with iOS and saved projects); the
+// desktop tab reads "Map" to match the phone app.
+const workspaces: [string, string, Icon][] = [
+  ["Stage", "Map", Focus],
+  ["Deck", "Deck", Layers3],
+  ["Show", "Show", Clapperboard],
 ];
 
 function Workspaces({ app }: { app: Studio }) {
   return (
     <div className="dtSeg dtWorkspaces" role="tablist" aria-label="Workspace">
-      {workspaces.map(([name, Icon]) => (
+      {workspaces.map(([mode, label, Icon]) => (
         <button
-          key={name}
+          key={mode}
           role="tab"
-          aria-selected={app.mode === name}
-          className={app.mode === name ? "on" : ""}
-          onClick={() => app.switchMode(name)}
+          aria-selected={app.mode === mode}
+          className={app.mode === mode ? "on" : ""}
+          onClick={() => app.switchMode(mode)}
         >
           <Icon />
-          {name}
+          {label}
         </button>
       ))}
     </div>
