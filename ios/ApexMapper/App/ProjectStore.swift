@@ -78,14 +78,6 @@ final class ProjectStore: ObservableObject {
         }
     }
     @Published var customAdjustPresets: [SlotAdjustPreset] = []
-    /// The accent the editor behind the settings sheet was last drawn with. Theme colours are statics that
-    /// SwiftUI doesn't observe, so the root view rebuilds on this when settings close, not on every drag.
-    @Published private(set) var appliedAccentHex: String?
-
-    /// Redraws the editor in the current accent. Called when the settings sheet goes away.
-    func applyAccentToEditor() {
-        if appliedAccentHex != preferences.accentHex { appliedAccentHex = preferences.accentHex }
-    }
 
     // MARK: Paywall (ProjectStore+Paywall.swift, docs/paywall.md)
     /// Mirrors `EntitlementStore.shared.entitlement` in the app; tests set it directly.
@@ -198,7 +190,6 @@ final class ProjectStore: ObservableObject {
         self.statusMessage = initialStatusMessage
         ApexTheme.interfaceStyle = self.preferences.interfaceStyle
         ApexTheme.accentHex = self.preferences.accentHex
-        self.appliedAccentHex = self.preferences.accentHex
         if restoreRecovery && self.preferences.interfaceStyle == .focus {
             let isCalibration = initialDocument.name == PresetLoader.BuiltInPreset.calibrationQuad.rawValue
             self.editorMode = isCalibration ? .mapping : .play

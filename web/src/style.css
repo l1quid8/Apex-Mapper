@@ -402,8 +402,14 @@ main.clean .workspace > .area {
 }
 .orb:not(:disabled):hover,
 .orb:not(:disabled):active {
-  color: #000;
-  background: #ecff97;
+  /* Keep the accent fill and its ink, so the label keeps its contrast; brighten the halo instead.
+     The generic button hover/active rules would otherwise replace both. */
+  background-color: var(--volt);
+  color: var(--volt-ink);
+  box-shadow:
+    0 0 0 5px #000,
+    0 0 0 7px color-mix(in srgb, var(--volt) 60%, transparent),
+    0 0 48px color-mix(in srgb, var(--volt) 28%, transparent);
 }
 .orb svg {
   width: 34px;

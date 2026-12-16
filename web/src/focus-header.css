@@ -21,7 +21,7 @@
   font-weight: 600;
 }
 .focus .modeChoice > div button[aria-pressed="true"] {
-  color: #141718;
+  color: var(--volt-ink);
   z-index: 0;
 }
 .focus .modeChoice > div button[aria-pressed="true"]::before {

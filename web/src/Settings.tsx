@@ -325,33 +325,7 @@ function Panel({ app, openBench }: Props & { openBench?: () => void }) {
   return (
     <Pod app={app} title="Preferences" className="settings">
       <h4>Accent color</h4>
-      <div className="row accentRow" role="radiogroup" aria-label="Accent color">
-        {accentPresets.map((hex) => (
-          <button
-            key={hex}
-            role="radio"
-            aria-checked={(p.accentHex ?? defaultAccent) === hex}
-            aria-label={"Accent " + hex}
-            className={
-              "swatch" + ((p.accentHex ?? defaultAccent) === hex ? " on" : "")
-            }
-            style={{ background: hex }}
-            onClick={() => {
-              p.accentHex = hex === defaultAccent ? null : hex;
-              app.savePrefs();
-            }}
-          />
-        ))}
-        <input
-          type="color"
-          aria-label="Custom accent color"
-          value={(p.accentHex ?? defaultAccent).toLowerCase()}
-          onChange={(e) => {
-            p.accentHex = normalizeHex(e.target.value);
-            app.savePrefs();
-          }}
-        />
-      </div>
+      <AccentPicker app={app} />
       {(Object.keys(bools) as (keyof typeof bools)[]).map((k) => (
         <label key={k}>
           {bools[k]}
@@ -456,5 +430,38 @@ function Panel({ app, openBench }: Props & { openBench?: () => void }) {
         Restore design defaults
       </button>
     </Pod>
+  );
+}
+
+/** Preset swatches plus a free colour input. Shared by Preferences and the desktop Project panel. */
+export function AccentPicker({ app }: { app: Studio }) {
+  const p = app.preferences;
+  const current = p.accentHex ?? defaultAccent;
+  return (
+    <div className="row accentRow" role="radiogroup" aria-label="Accent color">
+      {accentPresets.map((hex) => (
+        <button
+          key={hex}
+          role="radio"
+          aria-checked={current === hex}
+          aria-label={"Accent " + hex}
+          className={"swatch" + (current === hex ? " on" : "")}
+          style={{ background: hex }}
+          onClick={() => {
+            p.accentHex = hex === defaultAccent ? null : hex;
+            app.savePrefs();
+          }}
+        />
+      ))}
+      <input
+        type="color"
+        aria-label="Custom accent color"
+        value={current.toLowerCase()}
+        onChange={(e) => {
+          p.accentHex = normalizeHex(e.target.value);
+          app.savePrefs();
+        }}
+      />
+    </div>
   );
 }

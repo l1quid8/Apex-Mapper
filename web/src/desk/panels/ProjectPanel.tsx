@@ -2,7 +2,7 @@
 // free-tier rows. The dock tab is its heading.
 import { Download } from "lucide-react";
 import type { Studio } from "../../store";
-import { Import, download } from "../../Settings";
+import { AccentPicker, Import, download } from "../../Settings";
 import { FreeTierBench, UnlockRows } from "../../PaywallSheet";
 import "../panels-a.css";
 
@@ -60,6 +60,10 @@ export function ProjectPanel({ app }: { app: Studio }) {
               ))}
             </div>
           </div>
+        </div>
+        <div className="dtField wide">
+          <span>Accent color</span>
+          <AccentPicker app={app} />
         </div>
         <div className="dtChecks dkProjectChecks">
           {bools.map(([key, label]) => (

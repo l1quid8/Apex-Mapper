@@ -31,10 +31,24 @@ function luminance(hex: string) {
   );
 }
 
-/** True when dark ink out-contrasts white on a solid fill of `hex`. */
-export function prefersDarkInk(hex: string) {
+const contrast = (a: number, b: number) =>
+  (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+/**
+ * Ink for text and icons on a solid fill of `hex`: the tinted dark ink when it
+ * clears 4.5:1, else white when that does, else pure black. One of white or
+ * black always clears 4.5:1. Mirrors AccentColor.inkHex on iOS.
+ */
+export function inkFor(hex: string) {
   const l = luminance(hex);
-  return (l + 0.05) / (0.0072 + 0.05) >= 1.05 / (l + 0.05);
+  if (contrast(l, luminance(darkInk)) >= 4.5) return darkInk;
+  if (contrast(l, 1) >= 4.5) return "#FFFFFF";
+  return "#000000";
+}
+
+/** True when the ink on `hex` is dark, so the accent itself is light. */
+export function prefersDarkInk(hex: string) {
+  return inkFor(hex) !== "#FFFFFF";
 }
 
 /** Points `--volt` and `--volt-ink` at the chosen accent, or back at Laser Volt for null. */
@@ -48,5 +62,5 @@ export function applyAccent(hex: string | null | undefined) {
     return;
   }
   root.setProperty("--volt", clean);
-  root.setProperty("--volt-ink", prefersDarkInk(clean) ? darkInk : "#FFFFFF");
+  root.setProperty("--volt-ink", inkFor(clean));
 }

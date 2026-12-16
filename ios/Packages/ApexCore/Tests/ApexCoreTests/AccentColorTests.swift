@@ -16,6 +16,17 @@ final class AccentColorTests: XCTestCase {
         XCTAssertFalse(AccentColor.prefersDarkInk("#000080"))
     }
 
+    func testMidtoneInkClearsAA() {
+        XCTAssertEqual(AccentColor.inkHex("#D8FF3E"), "#111609")
+        XCTAssertEqual(AccentColor.inkHex("#5A4DE0"), "#FFFFFF")
+        XCTAssertEqual(AccentColor.inkHex("#7A7A7A"), "#000000") // white is only 4.29:1 here
+        for v in stride(from: 0, through: 255, by: 3) {
+            let hex = String(format: "#%02X%02X%02X", v, v, v)
+            let ink = AccentColor.luminance(AccentColor.inkHex(hex))!
+            XCTAssertGreaterThanOrEqual(AccentColor.contrast(AccentColor.luminance(hex)!, ink), 4.5, hex)
+        }
+    }
+
     func testPresetsAreValid() {
         for hex in AccentColor.presets { XCTAssertEqual(AccentColor.normalizedHex(hex), hex) }
     }
