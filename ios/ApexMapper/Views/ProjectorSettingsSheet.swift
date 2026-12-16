@@ -48,7 +48,6 @@ struct ProjectorSettingsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
     }

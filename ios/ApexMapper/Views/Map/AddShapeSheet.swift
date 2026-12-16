@@ -103,7 +103,6 @@ struct AddShapeSheet: View {
         }
         .interactiveDismissDisabled(loadingPhoto)
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(ApexTheme.colorScheme)
         .fileImporter(
             isPresented: $showImageImporter,
             allowedContentTypes: [.image],

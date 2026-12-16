@@ -52,7 +52,6 @@ struct RootEditorView: View {
         // In its own window, so it shows even when raised from inside another sheet.
         .onAppear { PaywallPresenter.shared.sync(with: store) }
         .onChange(of: store.paywallReason) { _, _ in PaywallPresenter.shared.sync(with: store) }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .environment(\.thumbnailRevision, store.mediaRevision)
         .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
                   initial: true) { _, keepAwake in

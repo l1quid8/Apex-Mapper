@@ -173,7 +173,6 @@ struct MappingDesignSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private var previewCard: some View {
@@ -589,7 +588,6 @@ struct GeneralSettingsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .onDisappear {
             if openPaywallOnClose {
                 openPaywallOnClose = false

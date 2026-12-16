@@ -1064,4 +1064,30 @@ final class StudioIntegrationTests: XCTestCase {
         XCTAssertEqual(decodedSlide.resolvedParam1, 1.0, accuracy: 1e-6)
         XCTAssertEqual(decodedSlide.resolvedSlideSpeedY, -1.0, accuracy: 1e-6)
     }
+
+    @MainActor
+    func testAppearanceSyncClearsPresentedSheetStyleWhenSwitchingDarkToSystem() {
+        let original = ApexTheme.appearance
+        defer { ApexTheme.appearance = original }
+
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 393, height: 852))
+        let root = UIViewController()
+        window.rootViewController = root
+        window.makeKeyAndVisible()
+
+        let sheet = UIHostingController(rootView: GeneralSettingsSheet(store: ProjectStore.shared))
+        root.present(sheet, animated: false)
+
+        ApexTheme.appearance = .dark
+        ApexTheme.applyUserInterfaceStyle(ApexTheme.userInterfaceStyle, to: window)
+        XCTAssertEqual(window.overrideUserInterfaceStyle, .dark)
+        XCTAssertEqual(sheet.overrideUserInterfaceStyle, .dark)
+
+        // Switching Dark -> System while General Settings is open must clear the sheet's override immediately.
+        ApexTheme.appearance = .system
+        ApexTheme.applyUserInterfaceStyle(ApexTheme.userInterfaceStyle, to: window)
+        XCTAssertEqual(window.overrideUserInterfaceStyle, .unspecified)
+        XCTAssertEqual(root.overrideUserInterfaceStyle, .unspecified)
+        XCTAssertEqual(sheet.overrideUserInterfaceStyle, .unspecified)
+    }
 }

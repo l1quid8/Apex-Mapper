@@ -312,7 +312,6 @@ private struct ParameterDetailSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 

@@ -462,8 +462,8 @@
   min-height: 54px;
   padding: 0;
   border-radius: 20px;
-  border: 1px solid var(--fixed-stage-line);
-  background-color: var(--fixed-stage-rail-background);
+  border: 1px solid var(--line);
+  background-color: var(--ui-stage-rail-background);
   backdrop-filter: blur(18px);
 }
 .portrait .deckTools button:hover,

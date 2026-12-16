@@ -60,7 +60,6 @@ struct VisualBrowserView: View {
             }
         }
         .background(ApexTheme.Palette.panel.ignoresSafeArea())
-        .preferredColorScheme(ApexTheme.colorScheme)
         .disabled(loading)
         .interactiveDismissDisabled(loading)
         .overlay {
@@ -131,7 +130,6 @@ struct VisualBrowserView: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
             .presentationDetents([.medium])
-            .preferredColorScheme(ApexTheme.colorScheme)
         }
     }
 

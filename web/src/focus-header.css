@@ -50,5 +50,5 @@
   border-radius: 50%;
 }
 .focus .modeChoice i.connected {
-  background: var(--cyan);
+  background: var(--cyan-surface);
 }

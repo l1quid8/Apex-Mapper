@@ -78,6 +78,7 @@
   --ui-sidebar-text: #a9b5c4;
   --ui-signal-held-background: #153a42;
   --ui-slot-active-background: #22d3ee19;
+  --ui-stage-rail-background: rgba(12, 16, 23, 0.82);
   --ui-status-background: #080b10;
   --ui-status-idle-dot: #778392;
   --ui-text: #f1f5fa;
@@ -239,7 +240,7 @@
   --ui-field-background: #ffffff;
   --ui-field-text: #14161b;
   --ui-fit-control-text: #262d36;
-  --ui-glass-background: rgba(250, 251, 252, 0.72);
+  --ui-glass-background: rgba(252, 252, 253, 0.94);
   --ui-help-text: #5b6673;
   --ui-inspector-background: rgba(252, 252, 253, 0.92);
   --ui-lane-selected-background: rgba(34, 211, 238, 0.1);
@@ -283,6 +284,7 @@
   --ui-sidebar-text: #39424e;
   --ui-signal-held-background: #d3edf2;
   --ui-slot-active-background: #22d3ee24;
+  --ui-stage-rail-background: rgba(252, 252, 253, 0.94);
   --ui-status-background: #eceef1;
   --ui-status-idle-dot: #8d97a5;
   --ui-text: #14161b;
@@ -361,7 +363,7 @@
     --ui-field-background: #ffffff;
     --ui-field-text: #14161b;
     --ui-fit-control-text: #262d36;
-    --ui-glass-background: rgba(250, 251, 252, 0.72);
+    --ui-glass-background: rgba(252, 252, 253, 0.94);
     --ui-help-text: #5b6673;
     --ui-inspector-background: rgba(252, 252, 253, 0.92);
     --ui-lane-selected-background: rgba(34, 211, 238, 0.1);
@@ -405,6 +407,7 @@
     --ui-sidebar-text: #39424e;
     --ui-signal-held-background: #d3edf2;
     --ui-slot-active-background: #22d3ee24;
+    --ui-stage-rail-background: rgba(252, 252, 253, 0.94);
     --ui-status-background: #eceef1;
     --ui-status-idle-dot: #8d97a5;
     --ui-text: #14161b;

@@ -446,7 +446,6 @@ private struct AboutEffectsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private func explainerBlock(title: String, body: String, isPostCrop: Bool) -> some View {

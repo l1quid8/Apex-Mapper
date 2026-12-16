@@ -53,7 +53,6 @@ struct LayersSheet: View {
         .background(ApexTheme.Palette.base.ignoresSafeArea())
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private func layerRow(index: Int, warp: WarpView) -> some View {

@@ -132,7 +132,6 @@ struct FocusMoreSheetView: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -171,7 +170,6 @@ struct FocusPlayToolSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private var title: String {

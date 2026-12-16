@@ -26,7 +26,7 @@
 }
 .dkAudioBar svg {
   flex: none;
-  color: var(--cyan);
+  color: var(--cyan-surface);
 }
 .dkAudioBar span {
   overflow: hidden;

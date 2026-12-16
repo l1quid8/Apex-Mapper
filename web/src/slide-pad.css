@@ -31,7 +31,7 @@
   outline: none;
 }
 .slidePadPlane:focus-visible {
-  box-shadow: inset 0 0 0 1.5px var(--volt-surface);
+  box-shadow: inset 0 0 0 1.5px var(--volt);
 }
 .slidePadPlane:before {
   content: "";
@@ -59,7 +59,7 @@
   vector-effect: non-scaling-stroke;
 }
 .slidePadVector .vec {
-  stroke: var(--volt-surface);
+  stroke: var(--volt);
   stroke-opacity: 0.55;
   stroke-width: 2;
   stroke-linecap: round;

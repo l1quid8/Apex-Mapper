@@ -118,7 +118,6 @@ struct ScenesSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .alert("Scenes & Timeline", isPresented: $showInfo) {
             Button("OK", role: .cancel) {}
         } message: {

@@ -22,7 +22,11 @@ enum ApexTheme {
         set {
             if accentStore.appearance != newValue {
                 accentStore.appearance = newValue
-                Task { @MainActor in syncWindows() }
+                if Thread.isMainThread {
+                    MainActor.assumeIsolated { syncWindows() }
+                } else {
+                    Task { @MainActor in syncWindows() }
+                }
             }
         }
     }
@@ -36,14 +40,31 @@ enum ApexTheme {
         }
     }
 
-    /// Syncs every editor window (never the external projector scene) to the chosen appearance.
+    /// Syncs every editor window and presented sheet (never the external projector scene) to the chosen appearance.
     @MainActor static func syncWindows() {
         let style = userInterfaceStyle
         for scene in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
         where scene.session.role == .windowApplication {
             for window in scene.windows {
-                window.overrideUserInterfaceStyle = style
+                applyUserInterfaceStyle(style, to: window)
             }
+        }
+    }
+
+    @MainActor static func applyUserInterfaceStyle(_ style: UIUserInterfaceStyle, to window: UIWindow) {
+        window.overrideUserInterfaceStyle = style
+        if let root = window.rootViewController {
+            applyUserInterfaceStyle(style, to: root)
+        }
+    }
+
+    @MainActor static func applyUserInterfaceStyle(_ style: UIUserInterfaceStyle, to viewController: UIViewController) {
+        viewController.overrideUserInterfaceStyle = style
+        for child in viewController.children {
+            applyUserInterfaceStyle(style, to: child)
+        }
+        if let presented = viewController.presentedViewController {
+            applyUserInterfaceStyle(style, to: presented)
         }
     }
 

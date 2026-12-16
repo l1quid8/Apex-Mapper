@@ -78,7 +78,6 @@ struct FocusRootView: View {
                 .background(FocusTheme.Palette.obsidian.ignoresSafeArea())
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
         .environment(\.thumbnailRevision, store.mediaRevision)
         .onAppear {
             if !hasSyncedInitialTab {
@@ -588,7 +587,6 @@ private struct FocusProjectSheet: View {
                 }
             }
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private func actionButton(_ title: String, systemImage: String, prominent: Bool, action: @escaping () -> Void) -> some View {

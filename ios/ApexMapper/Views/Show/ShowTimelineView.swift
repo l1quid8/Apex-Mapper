@@ -1366,7 +1366,6 @@ private struct AddToTimelineSheet: View {
             .padding(.bottom, 24)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1429,7 +1428,6 @@ private struct ClipDurationPickerSheet: View {
             .padding(.bottom, 16)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1469,7 +1467,6 @@ private struct ClipColorPickerSheet: View {
             Spacer(minLength: 0)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1490,7 +1487,6 @@ private struct AddParamLaneSheet: View {
             .navigationTitle("Animate Parameter")
             .navigationBarTitleDisplayMode(.inline)
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1519,7 +1515,6 @@ private struct AddEffectLaneSheet: View {
             .navigationTitle("Animate Effect")
             .navigationBarTitleDisplayMode(.inline)
         }
-        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 

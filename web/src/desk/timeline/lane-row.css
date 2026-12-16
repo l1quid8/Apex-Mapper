@@ -27,7 +27,7 @@
 }
 .dkLaneCurve {
   fill: none;
-  stroke: var(--cyan);
+  stroke: var(--cyan-surface);
   stroke-width: 2;
   vector-effect: non-scaling-stroke;
 }
@@ -46,19 +46,19 @@
 }
 .dtRoot .dkLaneKey:focus-visible {
   outline: none;
-  stroke: var(--cyan);
+  stroke: var(--cyan-surface);
   stroke-width: 3;
 }
 /* Bend handles: small hollow diamonds mid-segment, set apart from the keys. */
 .dkLaneBend {
   fill: var(--ui-app-background);
-  stroke: var(--cyan);
+  stroke: var(--cyan-surface);
   stroke-width: 1.5;
   cursor: ns-resize;
 }
 .dkLaneBend:hover,
 .dkLaneBendOn {
-  fill: var(--cyan);
+  fill: var(--cyan-surface);
   stroke: var(--ui-emphasis-text);
 }
 .dtRoot .dkLaneBend:focus-visible {
