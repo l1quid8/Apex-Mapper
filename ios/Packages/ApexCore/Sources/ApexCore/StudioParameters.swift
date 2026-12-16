@@ -388,7 +388,21 @@ public extension ShowClip {
         }
         set {
             encodeExtra(newValue.filter { $0.effect == nil }, key: Self.paramLanesKey)
-            encodeExtra(newValue.compactMap(EffectLaneRecord.init(lane:)), key: Self.fxLanesKey)
+            // Keep effect lanes this build cannot read (a newer build's effect or dial, or a
+            // malformed entry) so editing or re-saving another lane never drops them.
+            let existing: [JSONValue] = decodeExtra(Self.fxLanesKey) ?? []
+            let preserved = existing.filter { raw in
+                guard let data = try? JSONEncoder().encode(raw),
+                      let record = try? JSONDecoder().decode(EffectLaneRecord.self, from: data),
+                      record.lane != nil else { return true }
+                return false
+            }
+            let known: [JSONValue] = newValue.compactMap { lane in
+                guard let record = EffectLaneRecord(lane: lane),
+                      let data = try? JSONEncoder().encode(record) else { return nil }
+                return try? JSONDecoder().decode(JSONValue.self, from: data)
+            }
+            encodeRawExtra(known + preserved, key: Self.fxLanesKey)
         }
     }
 
@@ -404,6 +418,14 @@ public extension ShowClip {
         } else if let data = try? JSONEncoder().encode(value),
                   let json = try? JSONDecoder().decode(JSONValue.self, from: data) {
             extraFields[key] = json
+        }
+    }
+
+    private mutating func encodeRawExtra(_ values: [JSONValue], key: String) {
+        if values.isEmpty {
+            extraFields.removeValue(forKey: key)
+        } else {
+            extraFields[key] = .array(values)
         }
     }
 
