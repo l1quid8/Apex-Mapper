@@ -189,25 +189,35 @@ function History({ app }: { app: Studio }) {
   );
 }
 
-const workspaces: [string, Icon][] = [
-  ["Stage", Focus],
-  ["Deck", Layers3],
-  ["Show", Clapperboard],
+// The internal mode stays "Stage" (shared with iOS and saved projects); the
+// desktop tab reads "Map" to match the phone app.
+const workspaces: [string, string, Icon][] = [
+  ["Stage", "Map", Focus],
+  ["Deck", "Deck", Layers3],
+  ["Show", "Show", Clapperboard],
 ];
+
+// The store reports mode switches by internal name ("Stage") and a cleared
+// panel as "Stage clear"; show the desktop's own wording in the status bar.
+const statusWords: Record<string, string> = {
+  Stage: "Map",
+  "Stage clear": "Ready",
+};
+const statusText = (text: string) => statusWords[text] ?? text;
 
 function Workspaces({ app }: { app: Studio }) {
   return (
     <div className="dtSeg dtWorkspaces" role="tablist" aria-label="Workspace">
-      {workspaces.map(([name, Icon]) => (
+      {workspaces.map(([mode, label, Icon]) => (
         <button
-          key={name}
+          key={mode}
           role="tab"
-          aria-selected={app.mode === name}
-          className={app.mode === name ? "on" : ""}
-          onClick={() => app.switchMode(name)}
+          aria-selected={app.mode === mode}
+          className={app.mode === mode ? "on" : ""}
+          onClick={() => app.switchMode(mode)}
         >
           <Icon />
-          {name}
+          {label}
         </button>
       ))}
     </div>
@@ -820,8 +830,10 @@ export function Desktop({
       <Paywall app={app} />
       <DialogHost app={app} />
       <footer className="dtStatus" role="status">
-        <span>{app.event}</span>
-        {!!app.status && app.status !== app.event && <span>{app.status}</span>}
+        <span>{statusText(app.event)}</span>
+        {!!app.status && app.status !== app.event && (
+          <span>{statusText(app.status)}</span>
+        )}
         {!!missing && missing !== app.dismissed && (
           <>
             <span className="dtMissing">Missing media · {missing}</span>

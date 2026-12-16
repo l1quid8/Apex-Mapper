@@ -47,7 +47,7 @@ test("desktop opens with the logo building, then hands over to the editor", asyn
   await expect(splash(page)).toHaveCount(0, { timeout: 2000 });
   expect(Date.now() - opened).toBeGreaterThanOrEqual(2000);
   // Nothing is left blocking the editor.
-  await page.getByRole("tab", { name: "Stage", exact: true }).click();
+  await page.getByRole("tab", { name: "Map", exact: true }).click();
 });
 
 test("the Aperture web app opens with the splash too", async ({ page }) => {
