@@ -41,6 +41,7 @@ import { nudge } from "./controls";
 import { Desktop } from "./Desktop";
 import { Lab } from "./desk/lab";
 import { useStudioLoop } from "./loop";
+import { LaunchSplash, wantsSplash } from "./Splash";
 const desktopParam =
   typeof location !== "undefined" &&
   new URLSearchParams(location.search).has("desktop");
@@ -798,12 +799,27 @@ function DesktopRoot() {
 const labParam = import.meta.env.DEV
   ? new URLSearchParams(location.search).get("lab")
   : null;
-createRoot(document.getElementById("root")!).render(
-  desktopParam && labParam ? (
-    <Lab app={app} name={labParam} />
-  ) : desktopParam && !mockupParam ? (
-    <DesktopRoot />
-  ) : (
-    <Frame />
-  ),
-);
+const splashOnLoad =
+  !(desktopParam && labParam) &&
+  wantsSplash(app.mapPad, location.search, navigator.webdriver);
+function Root() {
+  const [splash, setSplash] = useState(splashOnLoad);
+  return (
+    <>
+      {desktopParam && labParam ? (
+        <Lab app={app} name={labParam} />
+      ) : desktopParam && !mockupParam ? (
+        <DesktopRoot />
+      ) : (
+        <Frame />
+      )}
+      {splash && (
+        <LaunchSplash
+          animate={!app.preferences.disableAppAnimations}
+          onFinished={() => setSplash(false)}
+        />
+      )}
+    </>
+  );
+}
+createRoot(document.getElementById("root")!).render(<Root />);

@@ -613,31 +613,96 @@ final class StudioIntegrationTests: XCTestCase {
             XCTAssertNotNil(UIImage(named: name, in: bundle, compatibleWith: nil), "Missing brand image \(name)")
         }
 
+        // iOS cannot animate a launch screen, so the storyboard is only the launch background
+        // and the in-app splash draws the logo on top of the same colour.
         let storyboard = UIStoryboard(name: "LaunchScreen", bundle: bundle)
         let vc = try XCTUnwrap(storyboard.instantiateInitialViewController())
         vc.loadViewIfNeeded()
-        let imageViews = vc.view.subviews.compactMap { $0 as? UIImageView }
-        XCTAssertEqual(imageViews.count, 1)
-        XCTAssertNotNil(imageViews.first?.image)
-        XCTAssertEqual(imageViews.first?.contentMode, .scaleAspectFit)
+        XCTAssertTrue(vc.view.subviews.isEmpty)
+        let traits = UITraitCollection(userInterfaceStyle: .dark)
+        let launchBackground = try XCTUnwrap(UIColor(named: "LaunchBackground", in: bundle, compatibleWith: traits))
+        let storyboardBackground = try XCTUnwrap(vc.view.backgroundColor).resolvedColor(with: traits)
+        XCTAssertEqual(storyboardBackground.cgColor.components, launchBackground.cgColor.components)
     }
 
-    /// The in-app splash repeats the launch storyboard, so its logo must match the storyboard's
-    /// size exactly or the hand-off from the system launch screen visibly jumps.
-    func testLaunchSplashMatchesLaunchStoryboardLogo() throws {
-        let storyboard = UIStoryboard(name: "LaunchScreen", bundle: Bundle.main)
-        let vc = try XCTUnwrap(storyboard.instantiateInitialViewController())
-        vc.loadViewIfNeeded()
-        let logoView = try XCTUnwrap(vc.view.subviews.compactMap { $0 as? UIImageView }.first)
-        let width = try XCTUnwrap(logoView.constraints.first { $0.firstAttribute == .width }).constant
-        let height = try XCTUnwrap(logoView.constraints.first { $0.firstAttribute == .height }).constant
-        XCTAssertEqual(width, LaunchSplashMetrics.logoWidth, accuracy: 0.5)
-        XCTAssertEqual(height, LaunchSplashMetrics.logoHeight, accuracy: 0.5)
-
-        // Long enough to read: the storyboard alone shows only until the first frame draws.
-        XCTAssertGreaterThanOrEqual(SplashTiming.hold, 1.2)
+    /// The splash has to leave the finished logo up long enough to read, and its masks have to
+    /// line up with the logo image they reveal.
+    func testLaunchSplashTimingAndGeometry() throws {
+        XCTAssertGreaterThanOrEqual(SplashTiming.readable, 0.7)
         XCTAssertGreaterThanOrEqual(SplashTiming.fade, 0.2)
-        XCTAssertLessThan(LaunchSplashMetrics.revealDuration, SplashTiming.hold)
+        XCTAssertLessThanOrEqual(SplashTiming.total, 3)
+
+        // The logo image fills the brand canvas the masks are measured on, at the splash's shape.
+        let logo = try XCTUnwrap(UIImage(named: SplashLogoArtwork.imageName, in: Bundle.main, compatibleWith: nil))
+        let canvasAspect = SplashLogoArtwork.canvasSize.width / SplashLogoArtwork.canvasSize.height
+        XCTAssertEqual(logo.size.width / logo.size.height, canvasAspect, accuracy: 0.01)
+        XCTAssertEqual(LaunchSplashMetrics.logoWidth / LaunchSplashMetrics.logoHeight, canvasAspect, accuracy: 0.01)
+
+        // Every part of the build ends by buildDuration, when the image is drawn whole.
+        let end = SplashLogoArtwork.buildDuration
+        XCTAssertTrue(SplashLogoArtwork.isComplete(at: end))
+        XCTAssertFalse(SplashLogoArtwork.isComplete(at: end - 0.01))
+        XCTAssertEqual(SplashLogoArtwork.edgeProgress(at: end), 1)
+        XCTAssertEqual(SplashLogoArtwork.gridProgress(at: end), 1)
+        XCTAssertEqual(SplashLogoArtwork.sparkOpacity(edgeProgress: SplashLogoArtwork.edgeProgress(at: end)), 0)
+        let letters = SplashLogoArtwork.letterSpans
+        XCTAssertEqual(letters.count, "APEXMAPPER".count)
+        XCTAssertEqual(SplashLogoArtwork.letterProgress(letters.count - 1, at: end), 1, accuracy: 0.0001)
+        XCTAssertEqual(SplashLogoArtwork.edgeProgress(at: 0), 0)
+        XCTAssertEqual(SplashLogoArtwork.letterProgress(0, at: SplashLogoArtwork.wordmarkStart), 0)
+
+        // Letter cells sit side by side inside the wordmark strip without overlapping.
+        let cells = letters.map(SplashLogoArtwork.letterCell)
+        for (left, right) in zip(cells, cells.dropFirst()) {
+            XCTAssertLessThanOrEqual(left.maxX, right.minX)
+        }
+        let canvas = CGRect(origin: .zero, size: SplashLogoArtwork.canvasSize)
+        XCTAssertTrue(cells.allSatisfy { canvas.contains($0) })
+
+        // The sweep starts at the top apex and travels clockwise along the middle of the edges.
+        let top = SplashLogoArtwork.sweepFront(progress: 0)
+        XCTAssertEqual(top.x, SplashLogoArtwork.centre.x, accuracy: 0.001)
+        XCTAssertEqual(top.y, SplashLogoArtwork.centre.y - SplashLogoArtwork.edgeMidRadius, accuracy: 0.001)
+        let right = SplashLogoArtwork.sweepFront(progress: 0.25)
+        XCTAssertEqual(right.x, SplashLogoArtwork.centre.x + SplashLogoArtwork.edgeMidRadius, accuracy: 0.001)
+        XCTAssertEqual(right.y, SplashLogoArtwork.centre.y, accuracy: 0.001)
+    }
+
+    /// The finished splash frame must be the brand logo itself, pixel for pixel.
+    func testSplashFinishedFrameIsTheBrandLogo() throws {
+        let logo = try XCTUnwrap(UIImage(named: SplashLogoArtwork.imageName, in: Bundle.main, compatibleWith: nil))
+        // Compared at the image's own pixel size, so neither side is resampled.
+        let size = CGSize(width: logo.size.width * logo.scale, height: logo.size.height * logo.scale)
+
+        func pixels(_ content: some View) throws -> [UInt8] {
+            let renderer = ImageRenderer(content: content.frame(width: size.width, height: size.height))
+            renderer.scale = 1
+            let image = try XCTUnwrap(renderer.cgImage)
+            let width = Int(size.width), height = Int(size.height)
+            var bytes = [UInt8](repeating: 0, count: width * height * 4)
+            let context = try XCTUnwrap(CGContext(
+                data: &bytes, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+            ))
+            context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            return bytes
+        }
+
+        let reference = try pixels(Image(uiImage: logo).resizable().interpolation(.high))
+        let finished = try pixels(SplashLogoFrame(time: SplashLogoArtwork.buildDuration, image: Image(uiImage: logo)))
+        let blank = try pixels(SplashLogoFrame(time: 0, image: Image(uiImage: logo)))
+        let halfway = try pixels(SplashLogoFrame(time: SplashLogoArtwork.buildDuration / 2, image: Image(uiImage: logo)))
+
+        XCTAssertGreaterThan(reference.reduce(0) { $0 + Int($1) }, 0)
+        let worst = zip(reference, finished).map { abs(Int($0) - Int($1)) }.max() ?? 0
+        XCTAssertLessThanOrEqual(worst, 2, "The finished splash frame differs from the logo image")
+
+        // The build really is a build: nothing at the start, part of the logo halfway.
+        let lit: ([UInt8]) -> Int = { $0.reduce(0) { $0 + Int($1) } }
+        XCTAssertEqual(lit(blank), 0)
+        XCTAssertGreaterThan(lit(halfway), 0)
+        XCTAssertLessThan(lit(halfway), lit(finished))
     }
 
     func testBrandFooterVersionText() {
