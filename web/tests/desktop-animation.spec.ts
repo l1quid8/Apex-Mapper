@@ -548,20 +548,26 @@ async function savedDoc(page: Page): Promise<any> {
 /**
  * Rewrites the stored project and reloads into it. The live page flushes its
  * own copy on pagehide, so the seed is written by an init script in the next
- * document, after that flush and before the app reads the project back.
+ * document, after that flush and before the app reads the project back. An
+ * optional `scale` sets the timeline zoom for a show that would not fit.
  */
-async function reseed(page: Page, edit: (doc: any) => void) {
+async function reseed(page: Page, edit: (doc: any) => void, scale?: number) {
   await expect.poll(async () => (await savedDoc(page)) !== null).toBe(true);
   const doc = await savedDoc(page);
   edit(doc);
-  await page.addInitScript((seed: string) => {
-    if (localStorage.getItem("test.seeded")) return;
-    localStorage.setItem("test.seeded", "1");
-    const key =
-      Object.keys(localStorage).find((k) => k.endsWith(".mapping.v1")) ??
-      "aperture.mapping.v1";
-    localStorage.setItem(key, seed);
-  }, JSON.stringify(doc));
+  await page.addInitScript(
+    ({ seed, pps }: { seed: string; pps: number | null }) => {
+      if (localStorage.getItem("test.seeded")) return;
+      localStorage.setItem("test.seeded", "1");
+      const key =
+        Object.keys(localStorage).find((k) => k.endsWith(".mapping.v1")) ??
+        "aperture.mapping.v1";
+      localStorage.setItem(key, seed);
+      if (pps !== null)
+        localStorage.setItem("mapper.timeline.scale", String(pps));
+    },
+    { seed: JSON.stringify(doc), pps: scale ?? null },
+  );
   await page.reload();
   await expect(page.locator("main.dtRoot")).toBeVisible();
 }
@@ -719,4 +725,162 @@ test("the end key of a very short piece can be dragged on its own", async ({
     .poll(async () => (await opacityKeys(page, 1))[1]?.value)
     .toBeLessThan(0.9);
   expect((await opacityKeys(page, 1))[0].value).toBe(1);
+});
+
+test("two slots sharing a name get numbered rows that Remove keeps apart", async ({
+  page,
+}) => {
+  await addClip(page);
+  await mixerDiamond(page).click();
+  await expect(keys(page)).toHaveCount(2);
+
+  // Both slots of the scene are called "Layer". Clip 1 animates slot 1's
+  // opacity, clip 2 slot 2's. Two rows only told apart by the slot show the
+  // second as "· 2"; sharing one row let Remove delete the other slot's curve.
+  await reseed(page, (doc) => {
+    const scene = doc.play.show.scenes[0];
+    const first = scene.slots[0];
+    first.name = "Layer";
+    const second = structuredClone(first);
+    second.slotID = "slot-second-layer";
+    second.name = "Layer";
+    scene.slots.push(second);
+
+    const [one] = doc.play.show.clips;
+    const two = structuredClone(one);
+    two.id = "clip-second-layer";
+    two.apexParamLanes = two.apexParamLanes.map((lane: any) => ({
+      ...lane,
+      id: "lane-second-layer",
+      slotID: second.slotID,
+      keyframes: lane.keyframes.map((k: any, j: number) => ({
+        ...k,
+        id: "key-second-" + j,
+      })),
+    }));
+    doc.play.show.clips = [one, two];
+  });
+  await expect(clips(page)).toHaveCount(2);
+  await expect(rows(page)).toHaveCount(2);
+  const firstRow = header(page, "Layer Opacity");
+  const secondRow = header(page, "Layer Opacity · 2");
+  await expect(firstRow).toBeVisible();
+  await expect(secondRow).toBeVisible();
+
+  // Select the first slot's curve, move the playhead over the second clip,
+  // then Remove from the selected row: it deletes its own slot's curve only.
+  await seek(page, CLIP / 2);
+  const firstName = firstRow.getByRole("button", {
+    name: "Layer Opacity",
+    exact: true,
+  });
+  await firstName.click();
+  await expect(firstName).toHaveAttribute("aria-pressed", "true");
+  await seek(page, CLIP + CLIP / 2);
+  await firstRow
+    .getByRole("button", { name: "Remove Layer Opacity animation" })
+    .click();
+  await expect(rows(page)).toHaveCount(1);
+  // The surviving row is the second slot's, now unnumbered since it is alone.
+  await expect(header(page, "Layer Opacity")).toBeVisible();
+  await expect
+    .poll(async () =>
+      (await savedClips(page)).map((c) => c.apexParamLanes.length),
+    )
+    .toEqual([0, 1]);
+  expect((await savedClips(page))[1].apexParamLanes[0].slotID).toBe(
+    "slot-second-layer",
+  );
+});
+
+test("dragging a keyframe grabs it even with another key just below", async ({
+  page,
+}) => {
+  await addClip(page);
+  await mixerDiamond(page).click();
+  await expect(keys(page)).toHaveCount(2);
+
+  // Two keys clamp to the piece's left inset (5.75 px in) and sit 8 px apart
+  // vertically. A time-based split between the two piled x's would give the
+  // pointer to the later key even at the first key's centre.
+  await reseed(page, (doc) => {
+    doc.play.show.clips[0].apexParamLanes[0].keyframes = [
+      { id: "key-top", time: 0, value: 0.5 },
+      { id: "key-under", time: 0.02, value: 0.42 },
+      { id: "key-end", time: 1, value: 0.5 },
+    ];
+  });
+  await header(page, "Opacity")
+    .getByRole("button", { name: /^Expand / })
+    .click();
+  await expect(rows(page).first()).toHaveAttribute("data-expanded", "true");
+
+  const piece = (await pieces(page).first().boundingBox())!;
+  expect(piece.width).toBeGreaterThan(200);
+  // Drawn at 5.75 px in; expanded plot top inset 8 px, plot height 104 px.
+  const x = piece.x + 5.75;
+  const y = piece.y + 8 + (1 - 0.5) * 104;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 20, { steps: 4 });
+  await page.mouse.up();
+
+  // The top key moved down by 20/104; the key below it is untouched.
+  await expect
+    .poll(async () => (await opacityKeys(page))[0]?.value)
+    .toBeLessThan(0.4);
+  const after = await opacityKeys(page);
+  expect(after[1].value).toBe(0.42);
+  expect(after[2].value).toBe(0.5);
+});
+
+test("stepping back across a short gap after a long clip stops on its end key", async ({
+  page,
+}) => {
+  await addClip(page);
+  await mixerDiamond(page).click();
+  await seek(page, CLIP / 2);
+  await mixerSlider(page).fill("0.4");
+  await expect.poll(async () => (await opacityKeys(page)).length).toBe(3);
+
+  // A 30-second animated clip (18,000 ticks) keyed at 0 s, 15 s and 30 s, then
+  // a 0.1-second unanimated clip (60 ticks). At 16 px/s the show fits.
+  await reseed(
+    page,
+    (doc) => {
+      const [one] = doc.play.show.clips;
+      one.durationTicks = 18000;
+      one.apexParamLanes[0].keyframes = [
+        { id: "k0", time: 0, value: 1 },
+        { id: "k1", time: 0.5, value: 0.4 },
+        { id: "k2", time: 1, value: 1 },
+      ];
+      const gap = structuredClone(one);
+      gap.id = "clip-gap";
+      gap.durationTicks = 60;
+      gap.apexParamLanes = [];
+      doc.play.show.clips = [one, gap];
+    },
+    16,
+  );
+  await expect(clips(page)).toHaveCount(2);
+  await expect(rows(page)).toHaveCount(1);
+
+  // Stand at 30.1 s (18,060 ticks), in the 0.1 s clip that ends the show.
+  const ruler = (await timeline(page).locator(".dkRuler").boundingBox())!;
+  const clip = (await clips(page).first().boundingBox())!;
+  await page.mouse.click(
+    ruler.x + (18060 * clip.width) / 18000,
+    ruler.y + ruler.height / 2,
+  );
+  const playhead = page.getByRole("slider", { name: "Playhead" });
+  const at = Number(await playhead.getAttribute("aria-valuenow"));
+  expect(at).toBeGreaterThan(18000);
+
+  // Back lands on the 30 s key, not 15 s: the 60-tick gap is smaller than a
+  // tolerance scaled to the 18,000-tick clip would have been (72 ticks).
+  await header(page, "Opacity")
+    .getByRole("button", { name: "Previous Opacity keyframe" })
+    .click();
+  await expect(playhead).toHaveAttribute("aria-valuenow", "18000");
 });

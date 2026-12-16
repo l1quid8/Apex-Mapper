@@ -96,10 +96,11 @@ test("a second lane for one target inside a clip gets its own numbered row", () 
   );
 });
 
-test("two slots of one clip stay apart and pair with the same slot in the next clip", () => {
-  // Clip a animates opacity on both Foreground and Backdrop; clip b animates
-  // it on Backdrop only. Each slot keeps its own row — b joins Backdrop's,
-  // never Foreground's — so a row's name always matches the slot it edits.
+test("clips pair by slot identity; a same-named slot in another scene stays apart", () => {
+  // Clip a animates opacity on both Foreground and Backdrop of scene sa; clip
+  // b animates Backdrop on the same scene, so it joins that row by slot id.
+  // Clip c animates the slot called Backdrop in scene sb: a different slot, so
+  // a row of its own, numbered because its name reads the same.
   const scenes = [
     scene("sa", ["a_fg", "Foreground"], ["a_bg", "Backdrop"]),
     scene("sb", ["b_fg", "Foreground"], ["b_bg", "Backdrop"]),
@@ -111,7 +112,8 @@ test("two slots of one clip stay apart and pair with the same slot in the next c
         [lane("l1", "opacity", "a_fg"), lane("l2", "opacity", "a_bg")],
         "sa",
       ),
-      clip("b", [lane("l3", "opacity", "b_bg")], "sb"),
+      clip("b", [lane("l3", "opacity", "a_bg")], "sa"),
+      clip("c", [lane("l4", "opacity", "b_bg")], "sb"),
     ],
     scenes,
   );
@@ -123,8 +125,34 @@ test("two slots of one clip stay apart and pair with the same slot in the next c
     [
       ["Foreground Opacity", ["a/l1"]],
       ["Backdrop Opacity", ["a/l2", "b/l3"]],
+      ["Backdrop Opacity · 2", ["c/l4"]],
     ],
   );
+});
+
+test("two slots sharing a name get separate, numbered rows", () => {
+  // Two slots both called "Layer" in one scene, one per clip. Slot identity —
+  // not the name — keeps the rows apart, and the number distinguishes them.
+  const scenes = [scene("s", ["s1", "Layer"], ["s2", "Layer"])];
+  const first = clip("c1", [lane("l1", "opacity", "s1")], "s");
+  const second = clip("c2", [lane("l2", "opacity", "s2")], "s");
+  const rows = automationRowsFor([first, second], scenes);
+  assert.deepEqual(
+    rows.map((r) => [
+      r.label,
+      r.entries.map((e) => e.clip.id + "/" + e.lane.id),
+    ]),
+    [
+      ["Layer Opacity", ["c1/l1"]],
+      ["Layer Opacity · 2", ["c2/l2"]],
+    ],
+  );
+  // The row holding the selected curve acts on that curve wherever the
+  // playhead sits; it never reaches across to the other slot's lane.
+  const selected = rows[0],
+    shown = pieceAt(selected.entries, 700, 1200, "l1");
+  assert.equal(shown.clip.id, "c1");
+  assert.equal(shown.lane.id, "l1");
 });
 
 test("different slots never share a row, so Remove names the lane it edits", () => {
@@ -197,14 +225,15 @@ test("a param and an effect with the same key stay apart", () => {
     { ...clip("a", [lane("l1", "tile")]), apexFXLanes: [fx] },
   ]);
   assert.equal(rows.length, 2);
-  // Same label text, different targets: two rows, not one.
+  // Same label text, different targets: two rows, not one, and numbered so the
+  // header cannot show the same name for both.
   assert.deepEqual(
     rows.map((r) => r.label),
-    ["tile", "tile"],
+    ["tile", "tile · 2"],
   );
   assert.deepEqual(
     rows.map((r) => r.key),
-    ["param:tile|tile#0", "fx:tile:tiles|tile#0"],
+    ["param:tile@slot#0", "fx:tile:tiles@slot#0"],
   );
 });
 
@@ -227,7 +256,7 @@ test("splitting a clip keeps one row per target with both halves on it", () => {
   const before = rowsFor([a]);
   assert.deepEqual(
     before.map((r) => r.key),
-    ["param:hue|hue#0", "param:opacity|opacity#0"],
+    ["param:hue@slot#0", "param:opacity@slot#0"],
   );
 
   const right = split(a, 300)!;
@@ -451,4 +480,34 @@ test("stepping from before the first piece or past the last reaches its outer ke
   assert.equal(stepTarget(entries, 0, -1, -1), undefined);
   assert.equal(stepTarget(entries, 0, 1.5, -1), 1200);
   assert.equal(stepTarget(entries, 0, 1.5, 1), undefined);
+});
+
+test("a short gap after a long clip still stops on that clip's end key", () => {
+  // A 30-second clip (18,000 ticks at 600 per second) keyed at 0, 15 s and
+  // 30 s, followed by a 0.1-second unanimated clip (60 ticks). Stepping back
+  // from 30.1 s must land on 30 s: a tolerance scaled to the clip's length
+  // (72 ticks here) swallows the 60-tick gap and skips back to 15 s instead.
+  const long = (id: string, startTicks: number) =>
+    ({
+      clip: { ...clip(id, []), durationTicks: 18000 } as Clip,
+      lane: {
+        ...lane("l" + id, "hue"),
+        keyframes: [
+          { id: "k0", time: 0, value: 0 },
+          { id: "k1", time: 0.5, value: 1 },
+          { id: "k2", time: 1, value: 0 },
+        ],
+      },
+      startTicks,
+    }) as AutomationEntry;
+  const a = long("a", 0);
+  // After the show's last animated clip, at 30.1 s.
+  assert.equal(stepTarget([a], 0, 18060 / 18000, -1), 18000);
+  assert.equal(stepTarget([a], 0, 18060 / 18000, 1), undefined);
+  // Between two animated clips, standing in the 60-tick gap: back lands on
+  // the earlier clip's end key, forward on the later clip's first key.
+  const c = long("c", 18060);
+  const inGap = (18030 - 18060) / 18000;
+  assert.equal(stepTarget([a, c], 1, inGap, -1), 18000);
+  assert.equal(stepTarget([a, c], 1, inGap, 1), 18060);
 });

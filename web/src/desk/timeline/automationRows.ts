@@ -14,25 +14,26 @@ export type AutomationEntry = {
 
 export type AutomationRow = {
   key: string;
-  /** Header text: the lane's label, numbered only where two clips share it. */
+  /** Header text: the lane's label, numbered only where two rows share it. */
   label: string;
   entries: AutomationEntry[];
 };
 
 /**
- * What a lane animates, ignoring the clip and the slot that own it. The slot
- * is paired in through the lane's name instead (see `automationRows`): a
- * split's two halves keep both their slot and their name, so they still share
- * one row.
+ * What a lane animates on one slot, ignoring the clip that owns it: target
+ * *and* slot identity (`slotID`). A split's two halves keep their slot, so
+ * they still share one row. Two different slots never do — even two slots that
+ * carry the same name — so a row's label always names the curve its header
+ * edits, Remove included.
  */
 const targetOf = (lane: AnyLane) =>
-  isFX(lane) ? "fx:" + lane.effect + ":" + lane.key : "param:" + lane.param;
+  (isFX(lane) ? "fx:" + lane.effect + ":" + lane.key : "param:" + lane.param) +
+  "@" +
+  lane.slotID;
 
 /**
  * The name a row shows for one lane: its slot's name when the clip's scene has
- * more than one slot, then the parameter or effect label. Every lane on a row
- * shares this name, so the row's label always names the lane its header acts
- * on — the one Remove deletes included.
+ * more than one slot, then the parameter or effect label.
  */
 export function laneRowLabel(
   lane: AnyLane,
@@ -46,10 +47,10 @@ export function laneRowLabel(
 }
 
 /**
- * One row per animated target and name, in first-seen order, holding that
- * target's lane from every clip. Lanes on different slots of a scene carry
- * different names and so get their own rows; a second lane sharing both a
- * target and a name inside one clip is numbered from the second one on.
+ * One row per animated target and slot, in first-seen order, holding that
+ * slot's lane from every clip that animates it. Labels are made distinct at
+ * the end: two slots can carry the same name (or share a name across scenes),
+ * and two rows showing the same text could not say which curve they edit.
  */
 export function automationRows(
   clips: readonly Clip[],
@@ -58,31 +59,35 @@ export function automationRows(
 ): AutomationRow[] {
   const order: string[] = [];
   const rows = new Map<string, AutomationRow>();
+  const names = new Map<string, string>();
   clips.forEach((clip, i) => {
     const seen = new Map<string, number>();
     for (const lane of lanesOf(clip)) {
-      const name = label(lane, clip);
-      // Target *and* name: lanes that would show different labels (different
-      // slots, say Foreground and Backdrop opacity) never share a row, so a
-      // row's fixed label is always the lane its header and Remove edit.
-      const target = targetOf(lane) + "|" + name;
+      const target = targetOf(lane);
       const occurrence = seen.get(target) ?? 0;
       seen.set(target, occurrence + 1);
       const key = target + "#" + occurrence;
       let row = rows.get(key);
       if (!row) {
-        row = {
-          key,
-          label: name + (occurrence ? " · " + (occurrence + 1) : ""),
-          entries: [],
-        };
+        row = { key, label: "", entries: [] };
         rows.set(key, row);
+        names.set(key, label(lane, clip));
         order.push(key);
       }
       row.entries.push({ clip, lane, startTicks: starts[i] ?? 0 });
     }
   });
-  return order.map((key) => rows.get(key)!);
+  const used = new Set<string>();
+  return order.map((key) => {
+    const row = rows.get(key)!,
+      name = names.get(key)!;
+    let shown = name,
+      n = 2;
+    while (used.has(shown)) shown = name + " · " + n++;
+    used.add(shown);
+    row.label = shown;
+    return row;
+  });
 }
 
 /**
@@ -100,6 +105,15 @@ export function automationRowsFor(
 
 /** Keyframe tolerance, in clip time, matching `keyAt`/`neighbourKey`. */
 export const KEY_EPS = 0.004;
+
+/**
+ * How close, in ticks, a key must be to the playhead to count as standing on
+ * it. The playhead sits on whole ticks and keys round to whole ticks, so this
+ * only absorbs floating-point noise. It is measured in ticks, never scaled to
+ * a clip's length: a short gap after a long clip is still a gap, and the key
+ * at the far side of it is still the next key to step onto.
+ */
+const TICK_EPS = 0.5;
 
 /**
  * Where a header's previous (-1) or next (1) keyframe step lands, in ticks:
@@ -126,12 +140,10 @@ export function stepTarget(
   const now = here.startTicks + local * here.clip.durationTicks;
   for (let i = shown; i >= 0 && i < entries.length; i += dir) {
     const e = entries[i],
-      // A key counts as under the playhead within this piece's own tolerance.
-      slack = KEY_EPS * e.clip.durationTicks,
       key =
         dir > 0
-          ? e.lane.keyframes.find((k) => at(e, k.time) > now + slack)
-          : e.lane.keyframes.findLast((k) => at(e, k.time) < now - slack);
+          ? e.lane.keyframes.find((k) => at(e, k.time) > now + TICK_EPS)
+          : e.lane.keyframes.findLast((k) => at(e, k.time) < now - TICK_EPS);
     if (key) return at(e, key.time);
   }
 }

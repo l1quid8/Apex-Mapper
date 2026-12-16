@@ -221,9 +221,10 @@ export function Timeline({
   const selected = clips.find((c) => c.id === selection.clipID);
   const sceneOf = (c: Clip) => show.scenes.find((s) => s.id === c.sceneID);
 
-  // One row per animated target and slot name across all clips, so a split
-  // shows the two halves side by side on one row instead of stacking a second
-  // row below, while two different slots never share a label.
+  // One row per animated target and slot across all clips, so a split shows
+  // the two halves side by side on one row instead of stacking a second row
+  // below, while two different slots never share a row — even two slots with
+  // the same name, which the row numbers apart.
   const rows = automationRowsFor(clips, show.scenes);
   const laneIDs = (row: AutomationRow) => row.entries.map((e) => e.lane.id);
   // Expansion is keyed by the row, not by lane ids, so it survives a split,

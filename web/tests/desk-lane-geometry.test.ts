@@ -278,6 +278,28 @@ test("two marks clamped onto the same x split the space at their midpoint", () =
   assert.equal(hitKey({ x: mid + 0.5, y: 50 }, pair, narrow)?.id, "second");
 });
 
+test("keys piled on one x but standing apart vertically keep their own hit areas", () => {
+  // Two keys clamped to the same drawn x, 8px apart vertically. Dragging from
+  // the centre of either one grabs that key — the later one in time must not
+  // steal the click just because a time split would put the pointer on its side.
+  const piece = { width: 20, height: 100 };
+  const pair = [
+    { id: "upper", time: 0.05, value: 0.5 },
+    { id: "lower", time: 0.2, value: 0.42 },
+  ];
+  const x = drawnX(0.05 * piece.width, piece.width, KEY_HALF);
+  assert.equal(x, drawnX(0.2 * piece.width, piece.width, KEY_HALF));
+  assert.equal(hitKey({ x, y: 50 }, pair, piece)?.id, "upper");
+  assert.equal(hitKey({ x, y: 58 }, pair, piece)?.id, "lower");
+  // Within a mark's drawn half-extent (5.75px here) they are still piled, so
+  // the time split holds and right of the pile picks the trailing key.
+  const close = [
+    { id: "upper", time: 0.05, value: 0.5 },
+    { id: "lower", time: 0.2, value: 0.48 },
+  ];
+  assert.equal(hitKey({ x, y: 50 }, close, piece)?.id, "lower");
+});
+
 test("two pieces either side of a seam keep their end marks apart", () => {
   // The left piece's last key and the right piece's first key sit at the seam
   // in time, but each is drawn inside its own piece, so the boxes cannot meet.
