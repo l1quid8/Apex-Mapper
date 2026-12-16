@@ -924,12 +924,72 @@ enum TimelineCurveBendUI {
         return percent > 0 ? "+\(percent)%" : "\(percent)%"
     }
 
+    /// Vertical allowance above/below the curve plot that stays inside the tile's own curve section
+    /// (covering half of the endpoint dot at `value = 1` and `value = 0` without leaking into the
+    /// tile header or the automation row beneath it).
+    static let hitVerticalTopOverflow: CGFloat = 4
+    static let hitVerticalBottomOverflow: CGFloat = 6
+
     /// Keeps endpoint keyframe squares inside their own tile without shifting the curve stroke
     /// away from the exact clip boundary.
     static func clampedNodeX(_ x: CGFloat, dotSize: CGFloat, width: CGFloat) -> CGFloat {
         guard width > 0 else { return 0 }
         let half = min(dotSize / 2, width / 2)
         return min(max(x, half), width - half)
+    }
+
+    /// Clamps a touch target centered at `point` strictly inside the tile horizontally (`0...size.width`)
+    /// and within the tile's curve band vertically so a node or bend handle can never steal touches
+    /// from an adjacent clip across a split cut or from a neighbouring row.
+    static func clampedHitRect(
+        centeredAt point: CGPoint,
+        hitSize: CGFloat,
+        in size: CGSize
+    ) -> CGRect {
+        guard size.width > 0, size.height > 0 else { return .zero }
+        let half = hitSize / 2
+        let minX = max(0, point.x - half)
+        let maxX = min(size.width, point.x + half)
+        let minY = max(-hitVerticalTopOverflow, point.y - half)
+        let maxY = min(size.height + hitVerticalBottomOverflow, point.y + half)
+        guard maxX > minX, maxY > minY else { return .zero }
+        return CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+    }
+
+    /// Computes non-leaking hit rects for keyframe points within one curve tile.
+    /// Each rect stays inside `[0, size.width]` horizontally (never crossing a split seam into
+    /// another clip) and splits horizontal space at the midpoint between neighbouring keyframes
+    /// whose hit rects overlap vertically (so a narrow tile's trailing keyframe never buries its
+    /// leading keyframe).
+    static func keyframeHitRects(
+        for points: [CGPoint],
+        hitSize: CGFloat,
+        in size: CGSize
+    ) -> [CGRect] {
+        guard size.width > 0, size.height > 0 else {
+            return Array(repeating: .zero, count: points.count)
+        }
+        let base = points.map { clampedHitRect(centeredAt: $0, hitSize: hitSize, in: size) }
+        return points.indices.map { i in
+            var minX = base[i].minX
+            var maxX = base[i].maxX
+            let minY = base[i].minY
+            let maxY = base[i].maxY
+            let pt = points[i]
+
+            for j in points.indices where j != i {
+                guard base[j].minY < maxY && base[j].maxY > minY else { continue }
+                let other = points[j]
+                if other.x < pt.x {
+                    minX = max(minX, (other.x + pt.x) / 2)
+                } else if other.x > pt.x {
+                    maxX = min(maxX, (pt.x + other.x) / 2)
+                }
+            }
+
+            guard maxX > minX else { return base[i] }
+            return CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+        }
     }
 
     /// The whole curve as a polyline in normalized `(time, value)`, following bends.
@@ -1052,6 +1112,17 @@ private struct TimelineParamCurveView: View {
                 }()
                 let curve = TimelineCurveBendUI.curvePoints(sortedLane).map { point(time: $0.time, value: $0.value, in: size) }
                 let handles = bendHandles(sorted)
+                let handleEntries = handles.map { handle -> (handle: BendHandle, point: CGPoint, hitRect: CGRect) in
+                    let pt = handlePoint(handle, in: size)
+                    let rect = TimelineCurveBendUI.clampedHitRect(centeredAt: pt, hitSize: Self.bendHitSize, in: size)
+                    return (handle, pt, rect)
+                }
+                let nodePoints = sorted.map { nodePoint($0, in: size) }
+                let nodeHitRects = TimelineCurveBendUI.keyframeHitRects(
+                    for: nodePoints,
+                    hitSize: Self.keyframeHitSize,
+                    in: size
+                )
                 ZStack(alignment: .topLeading) {
                     // Green filled gradient under automation curve (follows bends)
                     Path { p in
@@ -1079,14 +1150,22 @@ private struct TimelineParamCurveView: View {
 
                     // Hollow round bend handles at the middle of each non-flat segment (expanded only).
                     // Drawn before the keyframe nodes so a node wins where the two overlap on short segments.
-                    ForEach(handles) { handle in
-                        Circle()
-                            .fill(ApexTheme.Palette.panel)
-                            .overlay(Circle().stroke(ApexTheme.Palette.activeTab, lineWidth: 1.5))
-                            .frame(width: Self.bendHandleSize, height: Self.bendHandleSize)
-                            .frame(width: Self.bendHitSize, height: Self.bendHitSize)
+                    ForEach(handleEntries, id: \.handle.id) { entry in
+                        let handle = entry.handle
+                        let pt = entry.point
+                        let rect = entry.hitRect
+                        Color.clear
+                            .frame(width: rect.width, height: rect.height)
+                            .overlay {
+                                Circle()
+                                    .fill(ApexTheme.Palette.panel)
+                                    .overlay(Circle().stroke(ApexTheme.Palette.activeTab, lineWidth: 1.5))
+                                    .frame(width: Self.bendHandleSize, height: Self.bendHandleSize)
+                                    .offset(x: pt.x - rect.midX, y: pt.y - rect.midY)
+                                    .allowsHitTesting(false)
+                            }
                             .contentShape(Rectangle())
-                            .position(handlePoint(handle, in: size))
+                            .position(x: rect.midX, y: rect.midY)
                             // Double-tap straightens the segment; the single tap is swallowed so it never
                             // reaches the background tap that adds a point.
                             .onTapGesture(count: 2) {
@@ -1131,16 +1210,25 @@ private struct TimelineParamCurveView: View {
                             }
                     }
 
-                    // Draggable square keyframe nodes
-                    ForEach(sorted) { kf in
-                        let pt = nodePoint(kf, in: size)
-                        RoundedRectangle(cornerRadius: 2)
-                            .fill(ApexTheme.Palette.activeTab)
-                            .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.black.opacity(0.5), lineWidth: 1))
-                            .frame(width: keyframeDotSize, height: keyframeDotSize)
-                            .frame(width: Self.keyframeHitSize, height: Self.keyframeHitSize)
+                    // Draggable square keyframe nodes (hit rects stay strictly inside this tile)
+                    ForEach(Array(sorted.enumerated()), id: \.element.id) { index, kf in
+                        let pt = nodePoints[index]
+                        let rect = nodeHitRects[index]
+                        Color.clear
+                            .frame(width: rect.width, height: rect.height)
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 2)
+                                    .fill(ApexTheme.Palette.activeTab)
+                                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.black.opacity(0.5), lineWidth: 1))
+                                    .frame(width: keyframeDotSize, height: keyframeDotSize)
+                                    .offset(x: pt.x - rect.midX, y: pt.y - rect.midY)
+                                    .allowsHitTesting(false)
+                            }
                             .contentShape(Rectangle())
-                            .position(pt)
+                            .position(x: rect.midX, y: rect.midY)
+                            .onTapGesture {
+                                if !isExpanded { onSelect() }
+                            }
                             .gesture(
                                 DragGesture(minimumDistance: 1)
                                     .onChanged { val in
@@ -1172,11 +1260,8 @@ private struct TimelineParamCurveView: View {
                     }
                     // Belt and braces: a tap that lands on a handle or keyframe node never adds a point,
                     // even if gesture arbitration hands it to the background.
-                    func hits(_ target: CGPoint, _ hitSize: CGFloat) -> Bool {
-                        abs(loc.x - target.x) <= hitSize / 2 && abs(loc.y - target.y) <= hitSize / 2
-                    }
-                    if handles.contains(where: { hits(handlePoint($0, in: size), Self.bendHitSize) }) { return }
-                    if sorted.contains(where: { hits(nodePoint($0, in: size), Self.keyframeHitSize) }) { return }
+                    if handleEntries.contains(where: { $0.hitRect.contains(loc) }) { return }
+                    if nodeHitRects.contains(where: { $0.contains(loc) }) { return }
                     let nx = SlotAdjustParams.clamp(Double(loc.x / max(size.width, 1)), 0.02...0.98)
                     let ny = SlotAdjustParams.clamp(1.0 - Double(loc.y / max(size.height, 1)), 0.0...1.0)
                     var next = lane
