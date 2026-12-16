@@ -120,10 +120,14 @@ const covers = (
   entry: AutomationEntry,
   playheadTicks: number,
   endTicks: number,
-) =>
-  playheadTicks >= entry.startTicks &&
-  (playheadTicks < entry.startTicks + entry.clip.durationTicks ||
-    playheadTicks >= endTicks);
+) => {
+  const pieceEnd = entry.startTicks + entry.clip.durationTicks;
+  return (
+    playheadTicks >= entry.startTicks &&
+    (playheadTicks < pieceEnd ||
+      (playheadTicks >= endTicks && pieceEnd >= endTicks))
+  );
+};
 
 /**
  * The piece a row's header acts on. The playhead's own piece wins, with a

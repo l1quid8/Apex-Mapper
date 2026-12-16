@@ -194,6 +194,9 @@ test("the end of the show belongs to the last piece", () => {
   const entries = pieces();
   assert.equal(pieceAt(entries, END, END, null).lane.id, "lb");
   assert.equal(pieceAt(entries, END + 50, END, null).lane.id, "lb");
+  // Even with an earlier piece selected, the show's end stays on the last piece.
+  assert.equal(pieceAt(entries, END, END, "la").lane.id, "lb");
+  assert.equal(pieceAt(entries, END + 50, END, "la").lane.id, "lb");
 });
 
 test("a playhead before the first piece still picks the first piece", () => {
