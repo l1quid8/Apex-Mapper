@@ -1,14 +1,12 @@
+@import "./theme.css";
+
 :root {
   --volt: #d8ff3e;
   --volt-ink: #111609;
-  --cyan: #22d3ee;
-  --red: #ff3355;
-  --muted: #98a6b7;
-  --line: rgba(255, 255, 255, 0.12);
   --mono: "JetBrains Mono", monospace;
   color-scheme: dark;
-  color: #f1f5fa;
-  background: #080a0e;
+  color: var(--ui-text);
+  background: var(--ui-app-background);
   font:
     500 14px "Space Grotesk Variable",
     sans-serif;
@@ -17,7 +15,7 @@
 * {
   box-sizing: border-box;
   scrollbar-width: thin;
-  scrollbar-color: #ffffff2b transparent;
+  scrollbar-color: var(--ui-veil-16-9) transparent;
   -webkit-tap-highlight-color: transparent;
 }
 body {
@@ -84,12 +82,12 @@ button:disabled {
 @media (hover: hover) {
   button:not(:disabled):hover,
   .file:hover {
-    background-color: #ffffff12;
-    color: white;
+    background-color: var(--ui-veil-7-1);
+    color: var(--ui-emphasis-text);
   }
 }
 button:not(:disabled):active {
-  background-color: #ffffff25;
+  background-color: var(--ui-veil-14-5);
 }
 :focus-visible {
   outline: 2px solid var(--cyan);
@@ -108,7 +106,7 @@ button.danger,
 select,
 input:not([type="range"], [type="checkbox"]),
 textarea {
-  background: #151a23;
+  background: var(--ui-field-background);
   border: 1px solid var(--line);
   padding: 0 10px;
   border-radius: 12px;
@@ -204,9 +202,9 @@ nav strong svg {
   height: 30px;
 }
 nav .row {
-  background: #101318;
+  background: var(--ui-panel-background);
   padding: 3px;
-  border: 1px solid #ffffff0c;
+  border: 1px solid var(--ui-veil-4-7);
   border-radius: 19px;
 }
 nav button {
@@ -234,11 +232,11 @@ nav button {
   grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
   background:
-    radial-gradient(#ffffff15 0.8px, transparent 1px) center/18px 18px,
-    #0b0e13;
+    radial-gradient(var(--fixed-stage-grid) 0.8px, transparent 1px) center/18px 18px,
+    var(--fixed-stage-matte);
 }
 main.clean .workspace > .area {
-  background: #000;
+  background: var(--fixed-stage);
 }
 .frame {
   position: relative;
@@ -247,7 +245,7 @@ main.clean .workspace > .area {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #000;
+  background: var(--fixed-stage);
   user-select: none;
   -webkit-touch-callout: none;
   touch-action: manipulation;
@@ -255,9 +253,9 @@ main.clean .workspace > .area {
 .device {
   border-radius: 36px;
   box-shadow:
-    0 0 0 1px #536071,
-    0 0 0 7px #191f26,
-    0 32px 80px #000c;
+    0 0 0 1px var(--ui-device-outline),
+    0 0 0 7px var(--ui-device-bezel),
+    0 32px 80px var(--fixed-stage-shadow-80);
 }
 .stage,
 .drawing,
@@ -281,13 +279,13 @@ main.clean .workspace > .area {
   opacity: 0;
 }
 .glass {
-  background: rgba(10, 13, 19, 0.72);
+  background: var(--ui-glass-background);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--line);
   box-shadow:
-    inset 0 1px 0 #ffffff09,
-    0 10px 30px #0004;
+    inset 0 1px 0 var(--ui-veil-3-5),
+    0 10px 30px var(--ui-shadow-26-7);
 }
 .topLeft,
 .topRight,
@@ -328,17 +326,17 @@ main.clean .workspace > .area {
 .topRight i {
   width: 7px;
   height: 7px;
-  background: #697685;
+  background: var(--ui-projector-idle-dot);
   border-radius: 50%;
 }
 .topRight i.lit {
   background: var(--red);
-  box-shadow: 0 0 10px #ff3355a0;
+  box-shadow: 0 0 10px var(--ui-live-indicator-glow);
   animation: pulse 2.2s ease-in-out infinite;
 }
 @keyframes pulse {
   50% {
-    box-shadow: 0 0 0 5px #ff33551c;
+    box-shadow: 0 0 0 5px var(--ui-live-pulse-shadow);
   }
 }
 .corner {
@@ -367,7 +365,7 @@ main.clean .workspace > .area {
 }
 .corner > div {
   min-width: 0;
-  text-shadow: 0 2px 6px black;
+  text-shadow: 0 2px 6px var(--fixed-stage-control-shadow);
 }
 .orbAnchor {
   position: absolute;
@@ -395,7 +393,7 @@ main.clean .workspace > .area {
   color: var(--volt-ink);
   padding: 0;
   box-shadow:
-    0 0 0 5px #000,
+    0 0 0 5px var(--fixed-stage-control-shadow),
     0 0 0 6px color-mix(in srgb, var(--volt) 33%, transparent),
     0 0 38px color-mix(in srgb, var(--volt) 14%, transparent);
   touch-action: none;
@@ -407,7 +405,7 @@ main.clean .workspace > .area {
   background-color: var(--volt);
   color: var(--volt-ink);
   box-shadow:
-    0 0 0 5px #000,
+    0 0 0 5px var(--fixed-stage-control-shadow),
     0 0 0 7px color-mix(in srgb, var(--volt) 60%, transparent),
     0 0 48px color-mix(in srgb, var(--volt) 28%, transparent);
 }
@@ -432,14 +430,14 @@ main.clean .workspace > .area {
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    #0b1016e8 46%,
-    #1b222de6 46.5% 47%,
-    #0c1118ee 48%
+    var(--ui-mode-menu-background) 46%,
+    var(--ui-mode-menu-highlight) 46.5% 47%,
+    var(--ui-mode-menu-gradient) 48%
   );
   backdrop-filter: blur(18px);
   box-shadow:
-    0 0 0 1px #ffffff35,
-    0 24px 60px #0008;
+    0 0 0 1px var(--ui-veil-20-8),
+    0 24px 60px var(--fixed-stage-shadow-53-3);
 }
 .ringArcs button {
   position: absolute;
@@ -487,7 +485,7 @@ main.clean .workspace > .area {
   max-height: calc(100% - 24px);
   overflow: auto;
   overscroll-behavior: contain;
-  background: rgba(12, 16, 23, 0.92);
+  background: var(--ui-inspector-background);
 }
 .pod header {
   margin-bottom: 10px;
@@ -548,7 +546,7 @@ main.clean .workspace > .area {
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1px dashed color-mix(in srgb, var(--volt) 44%, transparent);
-  background: #06090dcc;
+  background: var(--ui-tool-wheel-background);
   backdrop-filter: blur(10px);
   z-index: 9;
 }
@@ -562,7 +560,7 @@ main.clean .workspace > .area {
   min-width: 70px;
   min-height: 58px;
   padding: 0 6px;
-  background: #10171ff2;
+  background: var(--ui-tool-wheel-button);
 }
 .halo .hub {
   left: 50%;
@@ -607,7 +605,7 @@ main.clean .workspace > .area {
   top: auto;
   bottom: 30px;
   background: var(--red);
-  color: #fff;
+  color: var(--fixed-overlay-ink);
   padding: 18px;
   border-radius: 50%;
 }
@@ -615,7 +613,7 @@ main.clean .workspace > .area {
   position: absolute;
   z-index: 60;
   inset: 12px;
-  background: #210e16;
+  background: var(--fixed-stage-error-background);
   padding: 14px;
   white-space: pre-wrap;
   overflow: auto;
@@ -624,7 +622,7 @@ aside {
   width: 330px;
   border-left: 1px solid var(--line);
   overflow: auto;
-  background: #0c0f14;
+  background: var(--ui-sidebar-background);
   flex: none;
   padding: 0 22px 26px;
 }
@@ -672,7 +670,7 @@ aside details[open] summary svg:last-child {
 aside p {
   font-size: 13px;
   line-height: 1.6;
-  color: #a9b5c4;
+  color: var(--ui-sidebar-text);
   margin: 6px 0 12px;
 }
 aside textarea {
@@ -685,8 +683,8 @@ aside textarea {
   display: block;
   width: 100%;
   margin: 6px 0 14px;
-  background: #000;
-  outline: 1px solid #ffffff18;
+  background: var(--fixed-stage);
+  outline: 1px solid var(--fixed-projector-outline);
   border-radius: 12px;
 }
 .event {
@@ -702,7 +700,7 @@ aside textarea {
   margin: 10px 0;
 }
 .coach button {
-  background: #ffffff06;
+  background: var(--ui-veil-2-4);
   border-radius: 12px;
   justify-content: start;
 }
@@ -736,7 +734,7 @@ aside footer {
     inset: 0 0 0 auto;
     z-index: 40;
     width: min(100%, 350px);
-    box-shadow: -20px 0 40px #0008;
+    box-shadow: -20px 0 40px var(--ui-shadow-53-3);
   }
   .workspace nav {
     height: 58px;
@@ -830,11 +828,11 @@ aside footer {
   width: min(360px, 90vw);
   border-radius: 18px;
   border: 1px solid var(--line);
-  background: #10151e;
+  background: var(--ui-dialog-background);
   padding: 20px;
 }
 .nameDialog::backdrop {
-  background: #0009;
+  background: var(--ui-scrim-60);
 }
 .nameDialog input {
   display: block;
@@ -860,7 +858,7 @@ aside footer {
   border: 1px solid var(--line);
 }
 .accentRow .swatch.on {
-  outline: 2px solid #f1f5fa;
+  outline: 2px solid var(--fixed-accent-selection-ring);
   outline-offset: 3px;
 }
 .accentRow input[type="color"] {

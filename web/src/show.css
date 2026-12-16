@@ -53,7 +53,7 @@
 .ruler {
   height: 44px;
   position: relative;
-  background: linear-gradient(to right, #ffffff60 1px, transparent 1px) left
+  background: linear-gradient(to right, var(--ui-veil-37-6) 1px, transparent 1px) left
     bottom repeat-x;
   cursor: crosshair;
   touch-action: none;
@@ -61,7 +61,7 @@
 .ruler code {
   position: absolute;
   top: 10px;
-  color: #b3c0ce;
+  color: var(--ui-ruler-text);
 }
 .clip {
   position: relative;
@@ -86,7 +86,7 @@
   top: 0;
   min-width: 22px;
   padding: 0;
-  background: #ffffff18;
+  background: var(--ui-veil-9-4);
   touch-action: none;
   cursor: ew-resize;
 }
@@ -109,7 +109,7 @@
 .automation > svg {
   touch-action: none;
   overflow: visible;
-  background: repeating-linear-gradient(#fff2 0 1px, transparent 1px 25%);
+  background: repeating-linear-gradient(var(--ui-veil-13-3) 0 1px, transparent 1px 25%);
   margin: 10px 0;
 }
 .automation select {
@@ -130,7 +130,7 @@
   width: 260px;
   flex: none;
   padding: 12px;
-  background: #ffffff08;
+  background: var(--ui-veil-3-1);
   scroll-snap-align: start;
 }
 .sceneCards canvas {

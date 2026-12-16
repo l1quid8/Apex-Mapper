@@ -5,8 +5,8 @@ main.dtRoot {
   flex-direction: column;
   height: 100dvh;
   min-width: 0;
-  background: #080a0e;
-  color: #f1f5fa;
+  background: var(--ui-app-background);
+  color: var(--ui-text);
   font-size: 13px;
   overflow: hidden;
 }
@@ -49,7 +49,7 @@ main.dtRoot {
   gap: 10px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(#0d1118, #0a0d13);
+  background: linear-gradient(var(--ui-popover-background), var(--ui-chrome-background));
   flex: none;
   min-width: 0;
 }
@@ -88,9 +88,9 @@ main.dtRoot {
   gap: 2px;
   padding: 8px;
   border-radius: 14px;
-  background: #0d1119;
+  background: var(--ui-menu-background);
   border: 1px solid var(--line);
-  box-shadow: 0 24px 60px #000a;
+  box-shadow: 0 24px 60px var(--ui-shadow-66-7);
 }
 .dtMenu button,
 .dtMenu .file {
@@ -110,7 +110,7 @@ main.dtRoot {
   gap: 2px;
   padding: 2px;
   border-radius: 12px;
-  background: #ffffff0a;
+  background: var(--ui-veil-3-9);
   border: 1px solid var(--line);
   flex: none;
 }
@@ -118,8 +118,8 @@ main.dtRoot {
   min-height: 28px;
 }
 .dtSeg button.on {
-  background: #ffffff17;
-  color: #fff;
+  background: var(--ui-veil-9);
+  color: var(--ui-emphasis-text);
 }
 .dtWorkspaces button {
   gap: 6px;
@@ -140,7 +140,7 @@ main.dtRoot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #475569;
+  background: var(--ui-output-idle-dot);
 }
 .dtChip i.live,
 .dtOutBar .dtChip.live i {
@@ -155,7 +155,7 @@ main.dtRoot {
 .dtOut {
   flex: none;
   border-bottom: 1px solid var(--line);
-  background: #0a0d13;
+  background: var(--ui-chrome-background);
 }
 .dtOutBar {
   display: flex;
@@ -195,8 +195,8 @@ main.dtRoot {
   padding: 0 8px;
   border-radius: 9px;
   border: 1px solid var(--line);
-  background: #ffffff08;
-  color: #e8eef7;
+  background: var(--ui-veil-3-1);
+  color: var(--ui-field-text);
   font-size: 12.5px;
 }
 .dtField.wide {
@@ -231,8 +231,8 @@ main.dtRoot {
   margin: 0 auto;
   max-width: 640px;
   border-radius: 12px;
-  border: 1px solid var(--line);
-  background: #000;
+  border: 1px solid var(--fixed-stage-line);
+  background: var(--fixed-stage);
   overflow: hidden;
 }
 .dtOutFoot {
@@ -277,7 +277,7 @@ main.dtRoot {
   font-size: 12px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #9fb0c4;
+  color: var(--ui-panel-label);
   margin: 0;
 }
 .dtCount {
@@ -291,7 +291,7 @@ main.dtRoot {
   gap: 8px;
   padding: 0 10px;
   border-radius: 10px;
-  background: #ffffff0a;
+  background: var(--ui-veil-3-9);
   border: 1px solid var(--line);
 }
 .dtSearch svg {
@@ -344,7 +344,7 @@ main.dtRoot {
   min-height: 30px;
   padding: 0 10px;
   border-radius: 10px;
-  border: 1px dashed #ffffff2b;
+  border: 1px dashed var(--ui-veil-16-9);
   cursor: pointer;
   font-size: 12px;
   overflow: hidden;
@@ -384,7 +384,7 @@ main.dtRoot {
   border-radius: 10px;
 }
 .dtTile:hover {
-  background: #ffffff0d;
+  background: var(--ui-veil-5-1);
 }
 .dtTileArt {
   display: grid;
@@ -392,8 +392,8 @@ main.dtRoot {
   aspect-ratio: 16/9;
   border-radius: 8px;
   overflow: hidden;
-  background: #0e131b;
-  border: 1px solid var(--line);
+  background: var(--fixed-media-art-background);
+  border: 1px solid var(--fixed-stage-line);
   color: var(--muted);
 }
 .dtTileArt canvas,
@@ -405,7 +405,7 @@ main.dtRoot {
 }
 .dtTileName {
   font-size: 11.5px;
-  color: #c9d5e4;
+  color: var(--ui-media-title);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -414,13 +414,13 @@ main.dtRoot {
 .dtHint {
   margin: 0;
   font-size: 11px;
-  color: #7f8da1;
+  color: var(--ui-help-text);
   line-height: 1.4;
 }
 .dtEmpty {
   margin: 0;
   font-size: 11.5px;
-  color: #7f8da1;
+  color: var(--ui-help-text);
 }
 .dtList {
   display: flex;
@@ -447,8 +447,8 @@ main.dtRoot {
 .dtScene.on,
 .dtSurface.on,
 .dtSlot.on {
-  border-color: #ffffff26;
-  background: #ffffff10;
+  border-color: var(--ui-veil-14-9);
+  background: var(--ui-veil-6-3);
 }
 .dtScene > i {
   width: 10px;
@@ -497,7 +497,7 @@ main.dtRoot {
   width: 48px;
   height: 27px;
   border-radius: 5px;
-  background: #000;
+  background: var(--fixed-stage);
   flex: none;
 }
 .dtActions,
@@ -508,7 +508,7 @@ main.dtRoot {
   flex-wrap: wrap;
 }
 .dtDanger {
-  color: #ff8497;
+  color: var(--ui-delete-text);
 }
 .dtChecks {
   display: grid;
@@ -520,7 +520,7 @@ main.dtRoot {
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: #cbd6e4;
+  color: var(--ui-checkbox-label);
 }
 .dtChecks input {
   accent-color: var(--volt);
@@ -533,8 +533,8 @@ main.dtRoot {
   flex-direction: column;
   min-height: 0;
   background:
-    radial-gradient(#ffffff12 0.8px, transparent 1px) center/18px 18px,
-    #0b0e13;
+    radial-gradient(var(--fixed-desktop-stage-grid) 0.8px, transparent 1px) center/18px 18px,
+    var(--fixed-stage-matte);
 }
 .dtCanvasBar {
   display: flex;
@@ -562,11 +562,11 @@ main.dtRoot {
   isolation: isolate;
   container-type: size;
   overflow: hidden;
-  background: #000;
+  background: var(--fixed-stage);
   border-radius: 8px;
   box-shadow:
-    0 0 0 1px #ffffff1f,
-    0 24px 70px #000b;
+    0 0 0 1px var(--fixed-stage-outline),
+    0 24px 70px var(--fixed-stage-shadow-73-3);
   user-select: none;
   touch-action: none;
 }
@@ -608,7 +608,7 @@ main.dtRoot {
   padding: 12px;
   text-align: center;
   font-size: 12px;
-  color: #64748b;
+  color: var(--ui-output-placeholder-text);
 }
 .dtOutputMount {
   display: flex;
@@ -640,8 +640,8 @@ main.dtRoot {
   border-radius: 9px;
 }
 .dtTabs button.on {
-  background: #ffffff12;
-  color: #fff;
+  background: var(--ui-veil-7-1);
+  color: var(--ui-emphasis-text);
 }
 .dtInspectorBody {
   flex: 1;
@@ -710,7 +710,7 @@ main.dtRoot {
   border-top: 1px solid var(--line);
   font-size: 11.5px;
   color: var(--muted);
-  background: #080b10;
+  background: var(--ui-status-background);
   min-height: 28px;
   overflow: hidden;
 }
@@ -718,7 +718,7 @@ main.dtRoot {
   margin-left: auto;
 }
 .dtMissing {
-  color: #ffc46b;
+  color: var(--ui-missing-status-text);
 }
 @media (max-width: 900px) {
   .dtTop {
@@ -741,9 +741,9 @@ main.dtRoot {
   margin: 0;
   padding: 12px;
   border-radius: 12px;
-  border: 1px solid #ff3355;
-  background: #1a0b10f2;
-  color: #ffd7de;
+  border: 1px solid var(--red);
+  background: var(--ui-failure-background);
+  color: var(--ui-failure-text);
   font-size: 12px;
   white-space: pre-wrap;
 }
@@ -776,10 +776,10 @@ main.dtRoot {
   font-weight: 600;
 }
 .dtOutputMount button.live {
-  background: #ff8181;
+  background: var(--fixed-stop-fill);
   /* Fixed dark ink: the live fill is always red, whatever the accent, so the
      accent's ink (white for dark accents) would be unreadable here. */
-  color: #111609;
+  color: var(--fixed-stop-ink);
 }
 /* Keep the fill and ink on hover and press; the generic button rules would swap them out. */
 .dtOutputMount button:not(:disabled):hover,
@@ -790,9 +790,9 @@ main.dtRoot {
 }
 .dtOutputMount button.live:not(:disabled):hover,
 .dtOutputMount button.live:not(:disabled):active {
-  background-color: #ff8181;
-  color: #111609;
-  box-shadow: 0 0 0 3px #ff818166;
+  background-color: var(--fixed-stop-fill);
+  color: var(--fixed-stop-ink);
+  box-shadow: 0 0 0 3px var(--fixed-stop-glow);
 }
 
 /* Free tier. The shared sheet and banner position against the phone frame;

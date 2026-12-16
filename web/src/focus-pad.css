@@ -13,7 +13,7 @@
   padding: 0;
   gap: 6px;
   font-size: 14px;
-  color: #a6afbf;
+  color: var(--ui-axis-label);
   font-weight: 600;
   border-radius: 14px;
 }
@@ -26,7 +26,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 2px 2px;
-  color: #c5cbd6;
+  color: var(--ui-control-label);
 }
 .focus .axisReadout span {
   display: flex;
@@ -38,10 +38,10 @@
 .focus .axisReadout svg {
   width: 16px;
   height: 16px;
-  color: #8c98aa;
+  color: var(--ui-axis-icon);
 }
 .focus .axisReadout output {
-  color: white;
+  color: var(--ui-emphasis-text);
 }
 .focus .xyPlane {
   position: relative;
@@ -50,39 +50,54 @@
   border-radius: 18px;
   isolation: isolate;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px #ffffff1f;
+  box-shadow: inset 0 0 0 1px var(--fixed-xy-pad-outline);
 }
 .focus .xyPlane:before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle, #fff6 0.75px, transparent 1px) center/16px
+  background: radial-gradient(circle, var(--fixed-xy-pad-grid) 0.75px, transparent 1px) center/16px
     16px;
 }
 .focus .xyPlane.Color {
   background:
-    linear-gradient(0deg, #96989b 0%, #91959990 36%, transparent 100%),
+    linear-gradient(
+      0deg,
+      var(--fixed-xy-color-neutral) 0%,
+      var(--fixed-xy-color-neutral-fade) 36%,
+      transparent 100%
+    ),
     linear-gradient(
       90deg,
-      #e74961,
-      #edbd42 16%,
-      #3bca76,
-      #1ac9cd,
-      #5254ee,
-      #cb48d5,
-      #e74961
+      var(--fixed-xy-color-red),
+      var(--fixed-xy-color-yellow) 16%,
+      var(--fixed-xy-color-green),
+      var(--fixed-xy-color-cyan),
+      var(--fixed-xy-color-blue),
+      var(--fixed-xy-color-magenta),
+      var(--fixed-xy-color-red)
     );
 }
 .focus .xyPlane.Motion {
-  background: linear-gradient(90deg, #302a55, #132436 50%, #0a4453);
+  background: linear-gradient(
+    90deg,
+    var(--fixed-xy-motion-left),
+    var(--fixed-xy-motion-mid) 50%,
+    var(--fixed-xy-motion-right)
+  );
 }
 .focus .xyPlane.Light {
   background:
-    radial-gradient(ellipse at 100% 0, #fff9e8, #e4b47666 40%, transparent 72%),
-    linear-gradient(90deg, #080b10, #71645b);
+    radial-gradient(
+      ellipse at 100% 0,
+      var(--fixed-xy-light-glow),
+      var(--fixed-xy-light-glow-fade) 40%,
+      transparent 72%
+    ),
+    linear-gradient(90deg, var(--fixed-xy-light-low), var(--fixed-xy-light-high));
 }
 .focus .motionScope {
-  stroke: #60dfff88;
+  stroke: var(--fixed-xy-pad-motion-trace);
   stroke-width: 1;
   fill: none;
   position: absolute;
@@ -102,8 +117,8 @@
   content: "";
   position: absolute;
   transform: translate(-50%, -50%);
-  background: #fffe;
-  box-shadow: 0 0 2px #0008;
+  background: var(--fixed-xy-pad-axis);
+  box-shadow: 0 0 2px var(--fixed-stage-shadow-53-3);
 }
 .focus .crossAxis:before {
   width: 1200px;
@@ -119,12 +134,12 @@
   width: 26px;
   height: 26px;
   transform: translate(-50%, -50%);
-  border: 3px solid white;
+  border: 3px solid var(--fixed-pad-mark);
   box-shadow:
-    0 0 0 1px #0006,
-    0 2px 10px #0008,
-    inset 0 0 0 1px #0004;
-  background: #17191fb8;
+    0 0 0 1px var(--fixed-stage-shadow-40),
+    0 2px 10px var(--fixed-stage-shadow-53-3),
+    inset 0 0 0 1px var(--fixed-stage-shadow-26-7);
+  background: var(--fixed-xy-pad-puck-fill);
   border-radius: 50%;
 }
 .focus .crossAxis span:before {
@@ -132,7 +147,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: white;
+  background: var(--fixed-pad-mark);
   position: absolute;
   inset: 0;
   margin: auto;

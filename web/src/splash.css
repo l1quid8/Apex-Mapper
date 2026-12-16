@@ -5,7 +5,7 @@
   z-index: 2147483000;
   display: grid;
   place-items: center;
-  background: #07080c;
+  background: var(--fixed-splash-background);
   opacity: 1;
   transition-property: opacity;
   transition-timing-function: ease-in-out;

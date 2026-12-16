@@ -4,14 +4,14 @@
   width: min(380px, calc(100vw - 32px));
   max-width: none;
   padding: 0;
-  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
+  border: 1px solid var(--line, var(--line));
   border-radius: 18px;
-  background: #10151e;
-  color: #f1f5fa;
-  box-shadow: 0 24px 60px #000a;
+  background: var(--ui-dialog-background);
+  color: var(--ui-text);
+  box-shadow: 0 24px 60px var(--ui-shadow-66-7);
 }
 .dkDialog::backdrop {
-  background: #0009;
+  background: var(--ui-scrim-60);
 }
 .dkDialogBody {
   display: grid;
@@ -25,7 +25,7 @@
 }
 .dkDialog p {
   margin: 0;
-  color: var(--muted, #98a6b7);
+  color: var(--muted, var(--muted));
   line-height: 1.45;
 }
 .dkDialog footer {
@@ -35,13 +35,13 @@
   margin-top: 8px;
 }
 .dkDialog button {
-  background-color: #ffffff12;
+  background-color: var(--ui-veil-7-1);
 }
 .dkDialog button.danger {
-  color: var(--red, #ff3355);
-  background-color: #ff335521;
+  color: var(--red, var(--red));
+  background-color: var(--ui-danger-hover);
 }
 .dkDialog button:focus-visible {
-  outline: 2px solid var(--cyan, #22d3ee);
+  outline: 2px solid var(--cyan, var(--cyan));
   outline-offset: 2px;
 }

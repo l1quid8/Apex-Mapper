@@ -24,11 +24,11 @@
 .maskRow button,
 .mapRead button {
   padding: 0 8px;
-  color: #bcc6d5;
+  color: var(--ui-map-tool-text);
 }
 .mapFaces button {
   flex: 1 0 auto;
-  background: #1a2028;
+  background: var(--ui-map-tool-background);
   border-radius: 14px;
 }
 .mapFaces button[aria-pressed="true"] {
@@ -52,25 +52,25 @@
 }
 .mapRead output {
   font: 11px var(--mono);
-  color: #c1cad5;
+  color: var(--ui-map-readout-text);
 }
 .mapRead button {
   padding-left: 2px;
-  color: white;
+  color: var(--ui-emphasis-text);
 }
 .mapRead svg {
   width: 15px;
   color: var(--cyan);
 }
 .mapRead svg:last-child {
-  color: #abb2c1;
+  color: var(--ui-map-readout-icon);
 }
 .maskRow span {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
   font-size: 12px;
-  color: #c3ccd9;
+  color: var(--ui-mask-label);
 }
 .mapSwitches button[aria-pressed="true"],
 .maskRow button[aria-pressed="true"],
@@ -82,7 +82,7 @@
   border-radius: 50%;
   width: 6px;
   height: 6px;
-  background: #586070;
+  background: var(--ui-toggle-handle);
 }
 .mapSwitches button[aria-pressed="true"]:after {
   background: var(--volt);
@@ -93,23 +93,27 @@
 .focus .mapPlane {
   background: radial-gradient(
     ellipse at center,
-    #214451 0%,
-    #162b38 55%,
-    #101d2b
+    var(--fixed-map-pad-edge) 0%,
+    var(--fixed-map-pad-center) 55%,
+    var(--fixed-map-pad-background)
   );
   outline-offset: -3px;
 }
 .focus .mapPlane.Warp {
-  background: radial-gradient(ellipse at center, #363858, #1e2035);
+  background: radial-gradient(
+    ellipse at center,
+    var(--fixed-warp-pad-center),
+    var(--fixed-warp-pad-background)
+  );
 }
 .focus .mapPlane.Mask {
   background:
-    repeating-linear-gradient(135deg, #ffffff05 0 6px, transparent 6px 12px),
-    #20292b;
+    repeating-linear-gradient(135deg, var(--fixed-mask-pad-highlight) 0 6px, transparent 6px 12px),
+    var(--fixed-mask-pad-background);
 }
 .focus .mapPlane .crossAxis:before,
 .focus .mapPlane .crossAxis:after {
-  background: #97ebff66;
+  background: var(--fixed-map-pad-axis);
   box-shadow: none;
 }
 .focus .mapPlane .crossAxis span {
@@ -125,8 +129,8 @@
   transform: translateX(-50%);
   font-size: 12px;
   white-space: nowrap;
-  color: #d2e4ef;
-  background: #101822cb;
+  color: var(--fixed-map-pad-hint-ink);
+  background: var(--fixed-map-pad-hint-background);
   padding: 3px 10px;
   border-radius: 10px;
 }
@@ -148,7 +152,7 @@
 }
 .mapItems button,
 .mapTargets button {
-  background: #202631;
+  background: var(--ui-map-control-background);
   padding: 0 3px;
   font-size: 12px;
 }
@@ -237,7 +241,7 @@
   flex: 1;
 }
 .mapDetail button {
-  background: #202631;
+  background: var(--ui-map-control-background);
   padding-inline: 4px;
   flex: 1;
   font-size: 12px;
@@ -249,7 +253,7 @@
   color: var(--red);
 }
 .mapSwitches button:not([aria-pressed]) {
-  background: #202631;
+  background: var(--ui-map-control-background);
   padding-inline: 9px;
 }
 @container (width < 370px) or (height < 480px) {

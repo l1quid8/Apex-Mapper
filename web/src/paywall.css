@@ -25,7 +25,7 @@
   display: grid;
   place-items: end center;
   padding: 12px;
-  background: #000a;
+  background: var(--ui-scrim-66-7);
 }
 .paywallSheet {
   display: flex;
@@ -37,7 +37,7 @@
   overflow: auto;
   padding: 22px 20px 16px;
   border-radius: 28px;
-  background: rgba(12, 16, 23, 0.96);
+  background: var(--ui-paywall-background);
 }
 .paywallSheet > svg {
   width: 30px;
@@ -53,7 +53,7 @@
 .paywallSheet p {
   margin: 4px 0 8px;
   line-height: 1.5;
-  color: #c4cfdc;
+  color: var(--ui-paywall-text);
   text-align: center;
 }
 .paywallSheet ul {

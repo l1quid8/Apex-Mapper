@@ -18,8 +18,8 @@
 }
 .dkLaneHeader[data-selected="true"] {
   border-left-color: var(--volt);
-  background: rgba(255, 255, 255, 0.05);
-  color: #f1f5fa;
+  background: var(--ui-veil-5);
+  color: var(--ui-text);
 }
 .dkLaneHeader .dkLaneBtn,
 .dkLaneHeader .dkLaneName {
@@ -45,8 +45,8 @@
 }
 .dkLaneHeader .dkLaneBtn:hover,
 .dkLaneHeader .dkLaneName:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #f1f5fa;
+  background: var(--ui-veil-8);
+  color: var(--ui-text);
 }
 .dkLaneHeader .dkLaneName {
   flex: 1;

@@ -7,7 +7,7 @@
   justify-content: center;
   padding: clamp(10px, 3cqw, 22px);
   padding-bottom: max(clamp(10px, 3cqw, 22px), env(safe-area-inset-bottom));
-  background: rgba(4, 6, 9, 0.62);
+  background: var(--ui-sheet-scrim);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   overflow: hidden;
@@ -21,13 +21,13 @@
   max-height: 100%;
   padding: 16px 14px 14px;
   border-radius: 24px;
-  border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
-  background: #101318;
+  border: 1px solid var(--line, var(--line));
+  background: var(--ui-panel-background);
   box-shadow:
-    inset 0 1px 0 #ffffff0d,
-    0 24px 60px #000a;
+    inset 0 1px 0 var(--ui-veil-5-1),
+    0 24px 60px var(--ui-shadow-66-7);
   overflow: hidden;
-  color: #f5f7f8;
+  color: var(--ui-sheet-text);
   animation: focusMoreIn 0.18s ease-out;
 }
 @keyframes focusMoreIn {
@@ -65,7 +65,7 @@
   margin: 3px 0 0;
   font-size: 12.5px;
   line-height: 1.4;
-  color: #98a6b7;
+  color: var(--muted);
 }
 .focusMoreClose {
   display: inline-flex;
@@ -79,8 +79,8 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #ffffff0a;
-  color: #b7bec9;
+  background: var(--ui-veil-3-9);
+  color: var(--ui-secondary-text);
   cursor: pointer;
 }
 .focusMoreClose svg {
@@ -89,12 +89,12 @@
   stroke-width: 1.7;
 }
 .focusMoreClose:hover {
-  background: #ffffff17;
-  color: #f5f7f8;
+  background: var(--ui-veil-9);
+  color: var(--ui-sheet-text);
 }
 .focusMoreClose:focus-visible,
 .focusMoreRow:focus-visible {
-  outline: 2px solid var(--cyan, #22d3ee);
+  outline: 2px solid var(--cyan, var(--cyan));
   outline-offset: 2px;
 }
 .focusMoreList {
@@ -116,24 +116,24 @@
   padding: 8px 10px;
   border: 0;
   border-radius: 16px;
-  background: #ffffff06;
+  background: var(--ui-veil-2-4);
   color: inherit;
   text-align: left;
   cursor: pointer;
   font: inherit;
 }
 .focusMoreRow:hover {
-  background: #ffffff11;
+  background: var(--ui-veil-6-7);
 }
 .focusMoreRow:active {
-  background: #ffffff1c;
+  background: var(--ui-veil-11);
 }
 .focusMoreRow > svg:first-child {
   flex: none;
   width: 20px;
   height: 20px;
   stroke-width: 1.7;
-  color: var(--cyan, #22d3ee);
+  color: var(--cyan, var(--cyan));
 }
 .focusMoreText {
   display: flex;
@@ -151,7 +151,7 @@
   font-family: inherit;
   font-size: 13px;
   line-height: 1.35;
-  color: #98a6b7;
+  color: var(--muted);
   text-transform: none;
   letter-spacing: 0;
 }
@@ -160,7 +160,7 @@
   width: 17px;
   height: 17px;
   stroke-width: 1.7;
-  color: #6c7887;
+  color: var(--ui-disclosure-icon);
 }
 @container (min-height: 620px) {
   .focusMore {

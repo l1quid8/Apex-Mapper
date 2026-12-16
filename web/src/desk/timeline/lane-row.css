@@ -4,7 +4,7 @@
   box-shadow: inset 0 -1px 0 var(--line);
 }
 .dkLaneRow[data-selected="true"] {
-  background: rgba(34, 211, 238, 0.06);
+  background: var(--ui-lane-selected-background);
 }
 .dkLaneClip {
   position: absolute;
@@ -12,7 +12,7 @@
   bottom: 0;
   touch-action: none;
   user-select: none;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--ui-veil-3);
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
   box-shadow: inset 0 -1px 0 var(--line);
@@ -33,13 +33,13 @@
 }
 .dkLaneKey {
   fill: var(--volt);
-  stroke: #080a0e;
+  stroke: var(--ui-app-background);
   stroke-width: 1.5;
   cursor: grab;
 }
 .dkLaneKey:hover,
 .dkLaneKeyOn {
-  fill: #fff;
+  fill: var(--ui-emphasis-text);
 }
 .dkLaneKeyOn {
   cursor: grabbing;
@@ -51,7 +51,7 @@
 }
 /* Bend handles: small hollow diamonds mid-segment, set apart from the keys. */
 .dkLaneBend {
-  fill: #080a0e;
+  fill: var(--ui-app-background);
   stroke: var(--cyan);
   stroke-width: 1.5;
   cursor: ns-resize;
@@ -59,11 +59,11 @@
 .dkLaneBend:hover,
 .dkLaneBendOn {
   fill: var(--cyan);
-  stroke: #fff;
+  stroke: var(--ui-emphasis-text);
 }
 .dtRoot .dkLaneBend:focus-visible {
   outline: none;
-  stroke: #fff;
+  stroke: var(--ui-emphasis-text);
   stroke-width: 2.5;
 }
 /* Alt over a curve segment: dragging it will bend that segment. */
@@ -76,8 +76,8 @@
   padding: 2px 6px;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #11151c;
-  color: #f1f5fa;
+  background: var(--ui-timeline-tooltip-background);
+  color: var(--ui-text);
   font-family: var(--mono);
   font-size: 11px;
   white-space: nowrap;

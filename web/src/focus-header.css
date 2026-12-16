@@ -11,13 +11,13 @@
 }
 .focus .modeChoice > div {
   display: flex;
-  background: #14171c;
+  background: var(--ui-workspace-switch-background);
   border-radius: 30px;
   padding: 0 3px;
 }
 .focus .modeChoice > div button {
   min-width: clamp(58px, 17cqw, 78px);
-  color: #adb5bf;
+  color: var(--ui-workspace-switch-text);
   font-weight: 600;
 }
 .focus .modeChoice > div button[aria-pressed="true"] {
@@ -43,7 +43,7 @@
 .focus .modeChoice i {
   width: 7px;
   height: 7px;
-  background: #778392;
+  background: var(--ui-status-idle-dot);
   position: absolute;
   top: 6px;
   right: 4px;
