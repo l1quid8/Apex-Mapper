@@ -82,7 +82,7 @@
 }
 .paywallSheet .paywallBuy {
   background: var(--volt);
-  color: #111807;
+  color: var(--volt-ink);
   font-weight: 650;
 }
 .paywallSheet .paywallBuy:not(:disabled):hover {

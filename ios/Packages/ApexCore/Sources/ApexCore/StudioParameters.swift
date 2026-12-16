@@ -552,6 +552,13 @@ public struct StudioPreferences: Equatable, Hashable, Sendable, Codable {
     public var outputResolution: OutputResolutionPreset = .p1080
     public var deviceMappingStyle: MappingSurfaceStyle = .deviceDefault
     public var externalMappingStyle: MappingSurfaceStyle = .externalDefault
+    /// The person's accent colour as `#RRGGBB`, or nil for the shell's own (Laser Volt in Focus, violet in Classic).
+    public var accentHex: String? = nil {
+        didSet {
+            let normalized = accentHex.flatMap(AccentColor.normalizedHex)
+            if normalized != accentHex { accentHex = normalized }
+        }
+    }
 
     public init() {}
 
@@ -570,6 +577,7 @@ public struct StudioPreferences: Equatable, Hashable, Sendable, Codable {
         case outputResolution
         case deviceMappingStyle
         case externalMappingStyle
+        case accentHex
     }
 
     public init(from decoder: Decoder) throws {
@@ -589,5 +597,39 @@ public struct StudioPreferences: Equatable, Hashable, Sendable, Codable {
         self.outputResolution = try c.decodeIfPresent(OutputResolutionPreset.self, forKey: .outputResolution) ?? defaults.outputResolution
         self.deviceMappingStyle = try c.decodeIfPresent(MappingSurfaceStyle.self, forKey: .deviceMappingStyle) ?? defaults.deviceMappingStyle
         self.externalMappingStyle = try c.decodeIfPresent(MappingSurfaceStyle.self, forKey: .externalMappingStyle) ?? defaults.externalMappingStyle
+        self.accentHex = (try? c.decodeIfPresent(String.self, forKey: .accentHex)).flatMap { $0 }.flatMap(AccentColor.normalizedHex)
+    }
+}
+
+/// Pure helpers for the person's accent colour, shared by both shells.
+public enum AccentColor {
+    /// Ready-made accents offered beside the free picker. The first is Focus's Laser Volt.
+    public static let presets: [String] = ["#D8FF3E", "#22D3EE", "#5A4DE0", "#FF3355", "#FF9F1C", "#3DDC84", "#FF5CC8", "#F5F5F7"]
+
+    /// `#RRGGBB` in upper case, or nil when `hex` is not six hex digits (with or without `#`).
+    public static func normalizedHex(_ hex: String) -> String? {
+        let digits = hex.trimmingCharacters(in: .whitespaces).trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        guard digits.count == 6, digits.allSatisfy(\.isHexDigit) else { return nil }
+        return "#" + digits.uppercased()
+    }
+
+    /// Red, green and blue in 0...1, or nil for an invalid hex.
+    public static func components(_ hex: String) -> (r: Double, g: Double, b: Double)? {
+        guard let clean = normalizedHex(hex), let v = UInt32(clean.dropFirst(), radix: 16) else { return nil }
+        return (Double((v >> 16) & 0xFF) / 255, Double((v >> 8) & 0xFF) / 255, Double(v & 0xFF) / 255)
+    }
+
+    /// WCAG relative luminance.
+    public static func luminance(_ hex: String) -> Double? {
+        guard let c = components(hex) else { return nil }
+        func lin(_ x: Double) -> Double { x <= 0.03928 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4) }
+        return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b)
+    }
+
+    /// True when dark ink reads better than white on a solid fill of `hex`: whichever has the higher contrast ratio.
+    public static func prefersDarkInk(_ hex: String) -> Bool {
+        guard let l = luminance(hex) else { return true }
+        let darkInk = 0.0072 // #111609
+        return (l + 0.05) / (darkInk + 0.05) >= 1.05 / (l + 0.05)
     }
 }

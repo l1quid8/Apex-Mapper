@@ -216,7 +216,7 @@
 .focus .focusStart .addScene {
   display: block;
   background: var(--volt);
-  color: #151716;
+  color: var(--volt-ink);
   border-radius: 14px;
   width: 100%;
   overflow: hidden;

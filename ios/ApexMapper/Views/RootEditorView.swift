@@ -34,6 +34,7 @@ struct RootEditorView: View {
                     classicBody
                 }
             }
+            .id(store.appliedAccentHex ?? "default")
             .accessibilityHidden(!splashFinished)
 
             if !splashFinished {

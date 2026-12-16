@@ -575,4 +575,6 @@ export const preferences = () => ({
   outputResolution: "1080p",
   deviceMappingStyle: style(),
   externalMappingStyle: style(true),
+  /** `#RRGGBB`, or null for Laser Volt. */
+  accentHex: null as string | null,
 });

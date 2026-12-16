@@ -469,7 +469,7 @@
 .portrait .deckTools button:hover,
 .portrait .stageRail button:hover {
   color: var(--volt);
-  border-color: #d8ff3e66;
+  border-color: color-mix(in srgb, var(--volt) 40%, transparent);
 }
 .portrait .deckTools button:nth-child(2),
 .portrait .deckTools button:nth-child(3) {
