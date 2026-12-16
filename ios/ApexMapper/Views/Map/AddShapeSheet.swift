@@ -49,7 +49,7 @@ struct AddShapeSheet: View {
                                 .frame(width: 44, height: 44)
                             Image(systemName: "photo.artframe")
                                 .font(.system(size: 20, weight: .medium))
-                                .foregroundStyle(ApexTheme.Palette.action)
+                                .foregroundStyle(ApexTheme.Palette.accentOnSurface)
                         }
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Mapping Background")

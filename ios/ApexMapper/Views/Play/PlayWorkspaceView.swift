@@ -340,13 +340,13 @@ struct PlayWorkspaceView: View {
                             .font(.system(size: 13, weight: .semibold))
                         if item == .effects && hasActiveFX {
                             Circle()
-                                .fill(ApexTheme.Palette.activeTab)
+                                .fill(ApexTheme.Palette.activeTabOnSurface)
                                 .frame(width: 6, height: 6)
                                 .offset(y: -4)
                         }
                     }
                     .frame(maxWidth: .infinity, minHeight: ApexTheme.minTarget)
-                    .foregroundStyle(selected ? ApexTheme.Palette.activeTab : ApexTheme.Palette.textSecondary)
+                    .foregroundStyle(selected ? ApexTheme.Palette.activeTabOnSurface : ApexTheme.Palette.textSecondary)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -378,7 +378,7 @@ struct PlayWorkspaceView: View {
                 Button {
                     onOpenBrowser(true)
                 } label: {
-                    PlayChipLabel(title: "Add Slot", systemImage: "plus", tint: ApexTheme.Palette.action)
+                    PlayChipLabel(title: "Add Slot", systemImage: "plus", tint: ApexTheme.Palette.accentOnSurface)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Add Visual Slot")

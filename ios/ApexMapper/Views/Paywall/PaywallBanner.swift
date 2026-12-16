@@ -91,7 +91,7 @@ struct PaywallBanner: View {
     }
 
     private static func label(_ kind: Kind) -> Text {
-        let unlock = Text("Unlock").foregroundColor(ApexTheme.Palette.action).fontWeight(.semibold)
+        let unlock = Text("Unlock").foregroundColor(ApexTheme.Palette.accentOnSurface).fontWeight(.semibold)
         switch kind {
         case .locked(let until):
             return Text("Watermark on until \(Text(until, style: .time)) · \(unlock)")

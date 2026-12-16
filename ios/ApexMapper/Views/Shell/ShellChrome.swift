@@ -91,7 +91,7 @@ struct StatusBanner: View {
         HStack(spacing: ApexTheme.Space.s) {
             Image(systemName: "info.circle.fill")
                 .font(.system(size: 12, weight: .semibold))
-                .foregroundStyle(ApexTheme.Palette.action)
+                .foregroundStyle(ApexTheme.Palette.accentOnSurface)
             Text(message)
                 .font(.system(size: 12, weight: .medium))
                 .foregroundStyle(ApexTheme.Palette.textPrimary)

@@ -75,7 +75,7 @@ struct PaywallSheetContent: View {
                         HStack(alignment: .firstTextBaseline, spacing: ApexTheme.Space.s + 2) {
                             Image(systemName: "checkmark")
                                 .font(.system(size: 13, weight: .bold))
-                                .foregroundStyle(ApexTheme.Palette.action)
+                                .foregroundStyle(ApexTheme.Palette.accentOnSurface)
                             Text(line)
                                 .font(.system(size: 15, weight: .medium))
                                 .foregroundStyle(ApexTheme.Palette.textPrimary)

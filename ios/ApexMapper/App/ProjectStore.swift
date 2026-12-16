@@ -74,6 +74,7 @@ final class ProjectStore: ObservableObject {
         didSet {
             ApexTheme.interfaceStyle = preferences.interfaceStyle
             ApexTheme.accentHex = preferences.accentHex
+            ApexTheme.appearance = preferences.appearance
             ProjectStore.savePreferences(preferences)
         }
     }
@@ -190,6 +191,7 @@ final class ProjectStore: ObservableObject {
         self.statusMessage = initialStatusMessage
         ApexTheme.interfaceStyle = self.preferences.interfaceStyle
         ApexTheme.accentHex = self.preferences.accentHex
+        ApexTheme.appearance = self.preferences.appearance
         if restoreRecovery && self.preferences.interfaceStyle == .focus {
             let isCalibration = initialDocument.name == PresetLoader.BuiltInPreset.calibrationQuad.rawValue
             self.editorMode = isCalibration ? .mapping : .play

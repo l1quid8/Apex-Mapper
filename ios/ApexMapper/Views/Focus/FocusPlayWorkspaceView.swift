@@ -193,7 +193,7 @@ struct FocusPlayWorkspaceView: View {
                     HStack(spacing: 5) {
                         Image(systemName: "film.stack")
                             .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(FocusTheme.Palette.volt)
+                            .foregroundStyle(FocusTheme.Palette.voltSurface)
                         Text(store.activeScene?.name ?? "Scene 1")
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(ApexTheme.Palette.ink)
@@ -312,7 +312,7 @@ struct FocusPlayWorkspaceView: View {
                             RoundedRectangle(cornerRadius: FocusTheme.Radius.thumb, style: .continuous)
                                 .fill(FocusTheme.Palette.chip)
                                 .frame(width: 38, height: 38)
-                                .overlay(Image(systemName: "plus").foregroundStyle(FocusTheme.Palette.volt))
+                                .overlay(Image(systemName: "plus").foregroundStyle(FocusTheme.Palette.voltSurface))
                         }
                     }
 
@@ -373,7 +373,7 @@ struct FocusPlayWorkspaceView: View {
                         Text("FX")
                             .font(.system(size: 12, weight: .semibold))
                     }
-                    .foregroundStyle(fxCount > 0 ? FocusTheme.Palette.volt : FocusTheme.Palette.textSecondary)
+                    .foregroundStyle(fxCount > 0 ? FocusTheme.Palette.voltSurface : FocusTheme.Palette.textSecondary)
                     .padding(.horizontal, 8)
                     .frame(minHeight: 40)
 

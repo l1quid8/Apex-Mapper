@@ -73,8 +73,8 @@ function Prism() {
       strokeWidth="3"
       strokeLinejoin="round"
     >
-      <path d="M3 28L18 3L33 28H25L18 16L11 28Z" stroke="var(--volt)" />
-      <path d="M13 29L18 21L23 29" stroke="var(--cyan)" />
+      <path d="M3 28L18 3L33 28H25L18 16L11 28Z" stroke="var(--volt-surface)" />
+      <path d="M13 29L18 21L23 29" stroke="var(--cyan-surface)" />
     </svg>
   );
 }

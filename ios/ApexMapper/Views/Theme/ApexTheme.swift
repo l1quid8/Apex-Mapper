@@ -8,12 +8,44 @@ enum ApexTheme {
     /// shared sheets, canvas and timeline wear the Focus palette in Focus and stay violet in Classic v1.0.
     static var interfaceStyle: InterfaceStyle = .classic
 
-    /// Observable home of the accent, so any view body that reads an accent token redraws when it
-    /// changes, with no identity reset and no lost editor state.
+    /// Observable home of the accent and the appearance, so any view body that reads an accent or
+    /// appearance token redraws when it changes, with no identity reset and no lost editor state.
     @Observable final class AccentStore {
         var hex: String?
+        var appearance: Appearance = .dark
     }
     static let accentStore = AccentStore()
+
+    /// Light, Dark or System. `ProjectStore` keeps this in step with the saved preference.
+    static var appearance: Appearance {
+        get { accentStore.appearance }
+        set {
+            if accentStore.appearance != newValue {
+                accentStore.appearance = newValue
+                Task { @MainActor in syncWindows() }
+            }
+        }
+    }
+
+    /// UIKit window override matching `appearance`. `.unspecified` lets System follow the iPhone live.
+    static var userInterfaceStyle: UIUserInterfaceStyle {
+        switch appearance {
+        case .system: .unspecified
+        case .light: .light
+        case .dark: .dark
+        }
+    }
+
+    /// Syncs every editor window (never the external projector scene) to the chosen appearance.
+    @MainActor static func syncWindows() {
+        let style = userInterfaceStyle
+        for scene in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene })
+        where scene.session.role == .windowApplication {
+            for window in scene.windows {
+                window.overrideUserInterfaceStyle = style
+            }
+        }
+    }
 
     /// The person's accent (`#RRGGBB`), or nil for the shell's own. `ProjectStore` keeps this in step with
     /// the saved preference.
@@ -54,9 +86,15 @@ enum ApexTheme {
         UIColor(red: r / 255, green: g / 255, blue: b / 255, alpha: a)
     }
 
-    /// The colour scheme every editing screen asks for. One place, so the appearance setting can
-    /// drive it later; the stage, canvas and external output stay dark whatever this returns.
-    static var colorScheme: ColorScheme? { .dark }
+    /// The colour scheme every editing screen asks for. `nil` follows the device for System. One place,
+    /// so every screen switches together; the stage, canvas and external output stay dark whatever this returns.
+    static var colorScheme: ColorScheme? {
+        switch appearance {
+        case .system: nil
+        case .light: .light
+        case .dark: .dark
+        }
+    }
 
     /// A colour that resolves per screen from the light/dark trait, so a scheme change needs no redraw.
     static func adaptive(dark: UIColor, light: UIColor) -> SwiftUI.Color {
@@ -93,10 +131,28 @@ enum ApexTheme {
         static var onAction: SwiftUI.Color { accentInk }
         /// Carets and selection in fields with a white background, where a light accent would vanish.
         static var onLightField: SwiftUI.Color { accentIsLight ? rgb(17, 22, 9) : action }
+        /// The accent used as text, outline or icon on the interface: darkened in Light traits (including System
+        /// when the device is in Light mode) until it clears 4.5:1 on a light panel. Fills keep the exact accent.
+        static var accentOnSurface: SwiftUI.Color {
+            let baseHex = accentHex ?? defaultAccentHex
+            guard let darkC = AccentColor.components(baseHex),
+                  let lightC = AccentColor.components(AccentColor.onLight(baseHex)) else { return action }
+            return adaptive(
+                dark: UIColor(red: darkC.r, green: darkC.g, blue: darkC.b, alpha: 1),
+                light: UIColor(red: lightC.r, green: lightC.g, blue: lightC.b, alpha: 1)
+            )
+        }
+        /// The shell's own accent, as the hex the accent tokens fall back to.
+        private static var defaultAccentHex: String { isFocus ? "#D8FF3E" : "#5A4DE0" }
         /// Backing for a mark on a scene-coloured fill, so the mark keeps its contrast on dark swatches.
         static var markBacking: SwiftUI.Color { isFocus ? action : .clear }
-        /// Secondary accent: Optic Cyan in Focus, mint in Classic. Always carries dark text.
+        /// Secondary accent: Optic Cyan in Focus, mint in Classic. Always carries dark text when used as a fill.
         static var activeTab: SwiftUI.Color { isFocus ? rgb(34, 211, 238) : SwiftUI.Color(red: 0.42, green: 1, blue: 0.65) }
+        /// Secondary accent used as text, icon or outline on an interface surface, darkened in Light mode for 4.5:1 contrast.
+        static var activeTabOnSurface: SwiftUI.Color {
+            isFocus ? adaptive(dark: ui(34, 211, 238), light: ui(12, 108, 134))
+                    : adaptive(dark: UIColor(red: 0.42, green: 1, blue: 0.65, alpha: 1), light: ui(4, 120, 87))
+        }
         static var destructive: SwiftUI.Color { isFocus ? rgb(255, 51, 85) : SwiftUI.Color(red: 1.0, green: 0.27, blue: 0.23) }
         /// On-air output.
         static var live: SwiftUI.Color { destructive }
@@ -117,6 +173,10 @@ enum ApexTheme {
         static let textPrimary = ink(0.92)
         static let textSecondary = ink(0.56)
         static let textTertiary = ink(0.32)
+        /// High-contrast pill fill on interface chrome: white in Dark mode, near-black in Light mode.
+        static let inverseFill = ink
+        /// Ink drawn on `inverseFill`: black in Dark mode, white in Light mode.
+        static let onInverse = adaptive(dark: .black, light: .white)
 
         // MARK: Fixed colours. The same in every appearance.
 

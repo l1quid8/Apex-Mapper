@@ -205,6 +205,10 @@ struct VisualBrowserView: View {
         .padding(.horizontal, 12)
         .frame(height: 42)
         .background(ApexTheme.Palette.stageInk, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(ApexTheme.Palette.hairline, lineWidth: 1)
+        )
         .padding(.horizontal, 16)
         .padding(.top, 12)
         .padding(.bottom, 6)
@@ -302,7 +306,7 @@ struct VisualBrowserView: View {
                 } label: {
                     Text("See all")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(ApexTheme.Palette.action)
+                        .foregroundStyle(ApexTheme.Palette.accentOnSurface)
                         .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
                 }
                 .accessibilityLabel("See all \(category.title)")
@@ -359,7 +363,7 @@ struct VisualBrowserView: View {
                         if isActive && !adding {
                             if shelf == nil {
                                 RoundedRectangle(cornerRadius: 8)
-                                    .strokeBorder(ApexTheme.Palette.action, lineWidth: 2)
+                                    .strokeBorder(ApexTheme.Palette.accentOnSurface, lineWidth: 2)
                             } else {
                                 Circle()
                                     .fill(ApexTheme.Palette.action)
@@ -431,10 +435,10 @@ struct VisualBrowserView: View {
                     RoundedRectangle(cornerRadius: ApexTheme.Radius.m)
                         .fill(ApexTheme.Palette.panel)
                     RoundedRectangle(cornerRadius: ApexTheme.Radius.m)
-                        .strokeBorder(ApexTheme.Palette.action.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
+                        .strokeBorder(ApexTheme.Palette.accentOnSurface.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4]))
                     Image(systemName: "plus")
                         .font(.system(size: 22, weight: .semibold))
-                        .foregroundStyle(ApexTheme.Palette.action)
+                        .foregroundStyle(ApexTheme.Palette.accentOnSurface)
                 }
                 .aspectRatio(16.0 / 9.0, contentMode: .fit)
                 VStack(alignment: .leading, spacing: 1) {

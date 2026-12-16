@@ -26,7 +26,7 @@ final class PaywallPresenter: NSObject, UIAdaptivePresentationControllerDelegate
         let overlay = UIWindow(windowScene: scene)
         overlay.windowLevel = .normal + 1
         overlay.backgroundColor = .clear
-        overlay.overrideUserInterfaceStyle = .dark
+        overlay.overrideUserInterfaceStyle = ApexTheme.userInterfaceStyle
         let root = UIViewController()
         root.view.backgroundColor = .clear
         overlay.rootViewController = root
@@ -34,7 +34,7 @@ final class PaywallPresenter: NSObject, UIAdaptivePresentationControllerDelegate
         window = overlay
 
         let host = UIHostingController(rootView: PaywallSheet(store: store, entitlements: .shared))
-        host.overrideUserInterfaceStyle = .dark
+        host.overrideUserInterfaceStyle = ApexTheme.userInterfaceStyle
         host.presentationController?.delegate = self
         root.present(host, animated: true)
     }

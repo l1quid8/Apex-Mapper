@@ -71,7 +71,7 @@
   flex: none;
 }
 .clip.chosen {
-  box-shadow: inset 0 0 0 1px var(--volt);
+  box-shadow: inset 0 0 0 1px var(--volt-surface);
 }
 .clip button:first-child {
   touch-action: none;
@@ -93,14 +93,14 @@
 .audioRow {
   width: 100%;
   justify-content: start;
-  color: var(--cyan);
+  color: var(--cyan-surface);
 }
 .head {
   position: absolute;
   top: 0;
   bottom: 0;
   width: 2px;
-  background: var(--volt);
+  background: var(--volt-surface);
   pointer-events: none;
 }
 .automation {
@@ -151,7 +151,7 @@
   border-radius: 50%;
 }
 .swatches button[aria-pressed="true"] {
-  outline: 1px solid var(--volt);
+  outline: 1px solid var(--volt-surface);
   outline-offset: -4px;
 }
 @container (width < 760px) {

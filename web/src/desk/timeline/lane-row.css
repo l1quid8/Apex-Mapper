@@ -32,7 +32,7 @@
   vector-effect: non-scaling-stroke;
 }
 .dkLaneKey {
-  fill: var(--volt);
+  fill: var(--volt-surface);
   stroke: var(--ui-app-background);
   stroke-width: 1.5;
   cursor: grab;

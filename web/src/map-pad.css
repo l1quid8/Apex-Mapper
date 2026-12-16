@@ -60,7 +60,7 @@
 }
 .mapRead svg {
   width: 15px;
-  color: var(--cyan);
+  color: var(--cyan-surface);
 }
 .mapRead svg:last-child {
   color: var(--ui-map-readout-icon);
@@ -75,7 +75,7 @@
 .mapSwitches button[aria-pressed="true"],
 .maskRow button[aria-pressed="true"],
 .mapTargets button[aria-pressed="true"] {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .mapSwitches button[aria-pressed]:after {
   content: "";
@@ -85,7 +85,7 @@
   background: var(--ui-toggle-handle);
 }
 .mapSwitches button[aria-pressed="true"]:after {
-  background: var(--volt);
+  background: var(--volt-surface);
 }
 .mapSwitches button {
   padding-inline: 3px;
@@ -162,7 +162,7 @@
   min-height: 60px;
 }
 .mapItems button svg {
-  color: var(--cyan);
+  color: var(--cyan-surface);
 }
 .mapItems button.danger svg {
   color: var(--red);
@@ -247,7 +247,7 @@
   font-size: 12px;
 }
 .mapDetail button.on {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .mapDetail button.danger {
   color: var(--red);
@@ -264,7 +264,7 @@
 }
 .mapControls .mapStatus {
   display: block;
-  color: var(--volt);
+  color: var(--volt-surface);
   font-size: 12px;
   white-space: nowrap;
   max-width: 100%;

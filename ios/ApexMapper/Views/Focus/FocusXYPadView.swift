@@ -140,7 +140,7 @@ struct FocusXYPadView: View {
                         Text(pair.rawValue)
                             .font(.system(size: 14, weight: .semibold))
                     }
-                    .foregroundStyle(isSelected ? FocusTheme.Palette.volt : FocusTheme.Palette.textSecondary)
+                    .foregroundStyle(isSelected ? FocusTheme.Palette.voltSurface : FocusTheme.Palette.textSecondary)
                     .frame(maxWidth: .infinity, minHeight: 40)
                     .background(
                         isSelected ? FocusTheme.Palette.volt.opacity(0.10) : Color.clear,

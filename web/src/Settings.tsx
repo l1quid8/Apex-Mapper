@@ -2,7 +2,7 @@ import { exportDoc } from "./exportDoc";
 import { requestName } from "./requestName";
 import { useState } from "react";
 import { Download, Upload, Settings2, Trash2 } from "lucide-react";
-import { parse, preset, presets, style } from "./document";
+import { parse, preset, presets, style, type Appearance } from "./document";
 import { accentPresets, defaultAccent, normalizeHex } from "./accent";
 import { Pod, Ticks, type Props } from "./controls";
 import { formatBytes } from "./media";
@@ -324,6 +324,8 @@ function Panel({ app, openBench }: Props & { openBench?: () => void }) {
   if (app.panel !== "Preferences") return null;
   return (
     <Pod app={app} title="Preferences" className="settings">
+      <h4>Appearance</h4>
+      <AppearancePicker app={app} />
       <h4>Accent color</h4>
       <AccentPicker app={app} />
       {(Object.keys(bools) as (keyof typeof bools)[]).map((k) => (
@@ -430,6 +432,39 @@ function Panel({ app, openBench }: Props & { openBench?: () => void }) {
         Restore design defaults
       </button>
     </Pod>
+  );
+}
+
+const appearanceOptions: { id: Appearance; label: string }[] = [
+  { id: "light", label: "Light" },
+  { id: "dark", label: "Dark" },
+  { id: "system", label: "System" },
+];
+
+/**
+ * Light, Dark or System for the editing interface. Shared by Preferences and the
+ * desktop Project panel, and sits directly above the accent picker in both.
+ */
+export function AppearancePicker({ app }: { app: Studio }) {
+  const p = app.preferences;
+  return (
+    <div className="row appearanceRow" role="radiogroup" aria-label="Appearance">
+      {appearanceOptions.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          role="radio"
+          aria-checked={p.appearance === option.id}
+          className={p.appearance === option.id ? "on" : ""}
+          onClick={() => {
+            p.appearance = option.id;
+            app.savePrefs();
+          }}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
   );
 }
 

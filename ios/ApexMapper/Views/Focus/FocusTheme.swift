@@ -15,9 +15,14 @@ enum FocusTheme {
 
         /// Primary accent: Laser Volt (#D8FF3E) unless the person picked their own in Settings.
         static var volt: Color { ApexTheme.accent }
+        /// The accent as text, outline or icon on the interface. Darkened in Light mode so a light accent
+        /// still reads; solid fills keep `volt`, because their labels pick their own ink.
+        static var voltSurface: Color { ApexTheme.Palette.accentOnSurface }
         /// Ink on a solid `volt` fill: #111609 on light accents, white on dark ones.
         static var voltInk: Color { ApexTheme.accentInk }
         static let cyan = Color(red: 34/255, green: 211/255, blue: 238/255)        // #22D3EE
+        /// Cyan text or icon on an interface surface, darkened in Light mode for >= 4.5:1 contrast.
+        static let cyanSurface = tone(dark: (34, 211, 238), light: (12, 108, 134))
         static let crimson = Color(red: 255/255, green: 51/255, blue: 85/255)      // #FF3355
 
         static let textPrimary = ApexTheme.Palette.ink

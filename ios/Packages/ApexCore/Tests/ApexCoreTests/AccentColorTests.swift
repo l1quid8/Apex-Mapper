@@ -45,3 +45,35 @@ final class AccentColorTests: XCTestCase {
         XCTAssertNil(old.accentHex)
     }
 }
+
+final class AppearanceTests: XCTestCase {
+    func testAppearanceDefaultsToDarkAndRoundTrips() throws {
+        XCTAssertEqual(StudioPreferences().appearance, .dark)
+        var p = StudioPreferences()
+        p.appearance = .light
+        let back = try JSONDecoder().decode(StudioPreferences.self, from: JSONEncoder().encode(p))
+        XCTAssertEqual(back.appearance, .light)
+        // An old file without the key stays on the default, and a bad value falls back too.
+        let old = try JSONDecoder().decode(StudioPreferences.self, from: Data(#"{"showBorder":true}"#.utf8))
+        XCTAssertEqual(old.appearance, .dark)
+        XCTAssertTrue(old.showBorder)
+        let bad = try JSONDecoder().decode(StudioPreferences.self, from: Data(#"{"appearance":"sepia"}"#.utf8))
+        XCTAssertEqual(bad.appearance, .dark)
+    }
+
+    func testAppearanceCoversEveryCase() {
+        XCTAssertEqual(Appearance.allCases, [.light, .dark, .system])
+    }
+
+    func testOnLightDarkensUntilItClearsContrast() {
+        let panel = AccentColor.luminance(AccentColor.lightPanelHex)!
+        for hex in AccentColor.presets {
+            let out = AccentColor.onLight(hex)
+            XCTAssertEqual(AccentColor.normalizedHex(out), out, hex)
+            XCTAssertGreaterThanOrEqual(AccentColor.contrast(AccentColor.luminance(out)!, panel), 4.5, hex)
+        }
+        // Already-dark colours come through untouched, and an invalid one is handed back.
+        XCTAssertEqual(AccentColor.onLight("#5A4DE0"), "#5A4DE0")
+        XCTAssertEqual(AccentColor.onLight("nope"), "nope")
+    }
+}

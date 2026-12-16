@@ -17,7 +17,7 @@
   user-select: none;
 }
 .dkLaneHeader[data-selected="true"] {
-  border-left-color: var(--volt);
+  border-left-color: var(--volt-surface);
   background: var(--ui-veil-5);
   color: var(--ui-text);
 }
@@ -59,7 +59,7 @@
   white-space: nowrap;
 }
 .dkLaneHeader .dkLaneKeyToggle[aria-pressed="true"] {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .dkLaneHeader .dkLaneKeyToggle[aria-pressed="true"] svg {
   fill: currentColor;

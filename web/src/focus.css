@@ -144,7 +144,7 @@
   content: attr(data-label);
 }
 .focus .frame .stageRail button.on {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 @container (width >= 620px) and (aspect-ratio > 1/1) {
   .focusLayout {

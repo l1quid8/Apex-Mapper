@@ -22,7 +22,7 @@
   cursor: default;
 }
 .dkTransport .dkTransportPlay:not(:disabled) {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .dkTimecode {
   padding: 0 8px;

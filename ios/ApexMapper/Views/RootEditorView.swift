@@ -248,9 +248,9 @@ struct RootEditorView: View {
                     .font(.system(size: 13, weight: .bold))
             }
             .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(ApexTheme.Palette.darkInk)
+            .foregroundStyle(ApexTheme.Palette.onInverse)
             .frame(width: 74, height: 34)
-            .background(ApexTheme.Palette.stageInk, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background(ApexTheme.Palette.inverseFill, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .frame(height: 44)
         }
         .buttonStyle(ApexPressStyle())

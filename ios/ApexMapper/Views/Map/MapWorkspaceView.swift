@@ -318,7 +318,7 @@ struct MapWorkspaceView: View {
                 Text(title)
                     .font(.system(size: 11, weight: .regular))
             }
-            .foregroundStyle(isActive ? ApexTheme.Palette.activeTab : ApexTheme.Palette.textPrimary)
+            .foregroundStyle(isActive ? ApexTheme.Palette.activeTabOnSurface : ApexTheme.Palette.textPrimary)
             .frame(minWidth: 56, minHeight: 50)
             .contentShape(Rectangle())
         }

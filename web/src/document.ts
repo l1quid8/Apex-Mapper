@@ -53,6 +53,8 @@ export function createSlot(
     apexExplicitSelection: false,
   };
 }
+/** Light, Dark or follow the system. Only the editing interface follows this. */
+export type Appearance = "system" | "light" | "dark";
 export type Slot = ReturnType<typeof createSlot>;
 export type Scene = {
   id: string;
@@ -591,4 +593,6 @@ export const preferences = () => ({
   externalMappingStyle: style(true),
   /** `#RRGGBB`, or null for Laser Volt. */
   accentHex: null as string | null,
+  /** Light, Dark or System for the editing interface. Dark by default, so nothing changes until chosen. */
+  appearance: "dark" as Appearance,
 });

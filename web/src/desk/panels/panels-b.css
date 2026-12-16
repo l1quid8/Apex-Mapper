@@ -116,7 +116,7 @@
   flex: none;
 }
 .dkScenes .dkScenesRecall[aria-pressed="true"] {
-  color: var(--volt);
+  color: var(--volt-surface);
 }
 .dkScenesTools {
   display: flex;

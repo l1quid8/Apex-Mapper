@@ -565,9 +565,21 @@ public enum InterfaceStyle: String, CaseIterable, Identifiable, Equatable, Hasha
     public var id: String { rawValue }
 }
 
+/// Light, Dark or follow the device. Only the editing interface follows this;
+/// the stage, canvas, projector output and media previews stay dark in every appearance.
+public enum Appearance: String, CaseIterable, Identifiable, Equatable, Hashable, Sendable, Codable {
+    case light = "Light"
+    case dark = "Dark"
+    case system = "System"
+
+    public var id: String { rawValue }
+}
+
 /// Studio-wide UI and output preferences matching Lazy Lighting's Project + General Settings.
 public struct StudioPreferences: Equatable, Hashable, Sendable, Codable {
     public var interfaceStyle: InterfaceStyle = .focus
+    /// Light, Dark or System. Dark by default, so nobody's app changes until they choose.
+    public var appearance: Appearance = .dark
     public var showBorder: Bool = false
     public var miniMapThumbnails: Bool = true
     public var disableAppAnimations: Bool = false
@@ -593,6 +605,7 @@ public struct StudioPreferences: Equatable, Hashable, Sendable, Codable {
 
     private enum CodingKeys: String, CodingKey {
         case interfaceStyle
+        case appearance
         case showBorder
         case miniMapThumbnails
         case disableAppAnimations
@@ -613,6 +626,7 @@ public struct StudioPreferences: Equatable, Hashable, Sendable, Codable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let defaults = StudioPreferences()
         self.interfaceStyle = try c.decodeIfPresent(InterfaceStyle.self, forKey: .interfaceStyle) ?? defaults.interfaceStyle
+        self.appearance = (try? c.decodeIfPresent(Appearance.self, forKey: .appearance)) ?? defaults.appearance
         self.showBorder = try c.decodeIfPresent(Bool.self, forKey: .showBorder) ?? defaults.showBorder
         self.miniMapThumbnails = try c.decodeIfPresent(Bool.self, forKey: .miniMapThumbnails) ?? defaults.miniMapThumbnails
         self.disableAppAnimations = try c.decodeIfPresent(Bool.self, forKey: .disableAppAnimations) ?? defaults.disableAppAnimations
@@ -672,4 +686,24 @@ public enum AccentColor {
 
     /// True when the ink on `hex` is dark, so the accent itself is light.
     public static func prefersDarkInk(_ hex: String) -> Bool { inkHex(hex) != "#FFFFFF" }
+
+    /// The darkest light-mode interface surface. Clearing contrast against it clears on every lighter one.
+    public static let lightPanelHex = "#E5E7EB"
+
+    /// `hex` darkened until it clears `target` contrast against a light panel, so accent-coloured text,
+    /// outlines and icons still read on a light background. Returns `hex` unchanged when it already does.
+    /// Dark mode keeps the exact colour. Mirrors accentOnLight in web/src/accent.ts.
+    public static func onLight(_ hex: String, target: Double = 4.5) -> String {
+        guard let c = components(hex), let panel = luminance(lightPanelHex) else { return hex }
+        var scale = 1.0
+        for _ in 0..<64 {
+            let candidate = String(format: "#%02X%02X%02X",
+                                   Int((c.r * scale * 255).rounded()),
+                                   Int((c.g * scale * 255).rounded()),
+                                   Int((c.b * scale * 255).rounded()))
+            if let l = luminance(candidate), contrast(l, panel) >= target { return candidate }
+            scale *= 0.94
+        }
+        return "#000000"
+    }
 }
