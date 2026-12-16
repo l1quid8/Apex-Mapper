@@ -17,7 +17,12 @@ export type AutomationRow = {
   entries: AutomationEntry[];
 };
 
-/** What a lane animates, ignoring the clip and slot that own it. */
+/**
+ * What a lane animates, ignoring the clip and the slot that own it. The slot
+ * is left out on purpose so the two halves of a split (which keep their slot)
+ * pair up on one row; the iOS timeline keys its rows the same way, so the two
+ * apps group identically.
+ */
 const targetOf = (lane: AnyLane) =>
   isFX(lane) ? "fx:" + lane.effect + ":" + lane.key : "param:" + lane.param;
 
@@ -105,16 +110,28 @@ export function stepTarget(
   }
 }
 
-/** True when the playhead lies on the piece, counting its very end. */
-const covers = (entry: AutomationEntry, playheadTicks: number) =>
+/**
+ * True when the playhead lies on the piece, half-open `[start, end)` like
+ * `resolve`, so the cut itself belongs to the piece on its right. Only the
+ * last piece takes its own end, because there the playhead has nowhere else
+ * to be.
+ */
+const covers = (
+  entry: AutomationEntry,
+  playheadTicks: number,
+  endTicks: number,
+) =>
   playheadTicks >= entry.startTicks &&
-  playheadTicks <= entry.startTicks + entry.clip.durationTicks;
+  (playheadTicks < entry.startTicks + entry.clip.durationTicks ||
+    playheadTicks >= endTicks);
 
 /**
  * The piece a row's header acts on. The playhead's own piece wins, with a
  * half-open [start, end) span so a cut belongs to the right-hand piece, the
  * same as `resolve`; at or past the end of the show the last piece wins. A
- * piece the person picked by hand wins while the playhead sits inside it.
+ * piece the person picked by hand wins while the playhead sits inside it,
+ * which stops at the cut so the header and the Inspector agree on the half
+ * a key or a slider lands on.
  */
 export function pieceAt(
   entries: readonly AutomationEntry[],
@@ -123,7 +140,7 @@ export function pieceAt(
   selectedLaneID: string | null,
 ): AutomationEntry {
   const chosen = entries.find((e) => e.lane.id === selectedLaneID);
-  if (chosen && covers(chosen, playheadTicks)) return chosen;
+  if (chosen && covers(chosen, playheadTicks, endTicks)) return chosen;
   if (playheadTicks >= endTicks) return entries[entries.length - 1];
   const under = entries.find(
     (e) => playheadTicks < e.startTicks + e.clip.durationTicks,

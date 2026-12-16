@@ -213,6 +213,15 @@ test("a piece picked by hand wins while the playhead sits inside it", () => {
   assert.equal(pieceAt(entries, 100, END, "nope").lane.id, "la");
 });
 
+test("the cut itself beats a hand-picked left piece, matching resolve", () => {
+  // Half-open: the piece on the right owns the cut, so the header and the
+  // Inspector slider agree on which half a key or a value edit lands on.
+  const entries = pieces();
+  assert.equal(pieceAt(entries, 600, END, "la").lane.id, "lb");
+  // One tick earlier the left piece is still the playhead's piece.
+  assert.equal(pieceAt(entries, 599, END, "la").lane.id, "la");
+});
+
 test("a selected lane on another row falls back to the playhead's piece", () => {
   const entries = pieces();
   assert.equal(pieceAt(entries, 100, END, "other").lane.id, "la");
@@ -275,6 +284,20 @@ test("stepping past a piece's edge skips the keys standing on the boundary", () 
   // At the very ends there is nowhere further to go.
   assert.equal(stepTarget(entries, 1, 1, 1), undefined);
   assert.equal(stepTarget(entries, 0, 0, -1), undefined);
+});
+
+test("right after a real split the header acts on the right half", () => {
+  // A split leaves the playhead on the cut and the left lane still selected.
+  // The header must follow the playhead (and `resolve`), not the stale pick.
+  const a = clip("a", [lane("hue", "hue")]);
+  const right = split(a, 300)!;
+  const rowNow = rowsFor([a, right])[0];
+  const leftLane = rowNow.entries[0].lane.id;
+  const shown = pieceAt(rowNow.entries, 300, 600, leftLane);
+  assert.equal(rowNow.entries.indexOf(shown), 1);
+  assert.equal(shown.clip.id, right.id);
+  // Stepping and keying therefore land on the right half, never the left.
+  assert.equal(stepTarget(rowNow.entries, 1, 0, 1), 600);
 });
 
 test("stepping works across a real split at the cut", () => {

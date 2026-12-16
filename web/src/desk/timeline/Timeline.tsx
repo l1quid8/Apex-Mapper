@@ -120,12 +120,10 @@ export function selectionAfterSplit(
 
 /** Adds a keyframe under the playhead, or removes the interior one there. */
 export function toggleLaneKey(app: Studio, ref: LaneRef) {
-  // When a split piece on a shared row is selected and the playhead has moved
-  // onto another piece on the same row, act on the piece under the playhead.
-  const active =
-    inside(app, ref) !== null
-      ? ref
-      : (rowForLane(app, ref.lane.id)?.entry ?? ref);
+  // On a shared row the piece under the playhead wins, so a key lands on the
+  // half the playhead is really over: after a split the playhead sits on the
+  // cut, where the selected left half has only its end key left.
+  const active = rowForLane(app, ref.lane.id)?.entry ?? ref;
   const time = inside(app, active),
     name = laneLabel(active.lane);
   if (time === null) {
@@ -402,7 +400,8 @@ export function Timeline({
                       if (ticks !== undefined) app.seek(ticks);
                     }}
                     onRemove={() => {
-                      // Clear the selection only if it pointed at this lane.
+                      // Clear the selection only if it pointed at this piece,
+                      // so removing one half of a split leaves no stale lane.
                       if (selection.laneID === ref.lane.id) select(ref.clip.id);
                       removeLane(app, ref);
                     }}
