@@ -19,7 +19,7 @@
   min-height: 58px;
   width: 52px;
   font-weight: 500;
-  color: #bac8d5;
+  color: var(--ui-deck-tool-text);
   font-size: 11px;
 }
 .deckTools button:hover {
@@ -60,8 +60,8 @@
   height: 56px;
   padding: 4px;
   margin: 6px 0;
-  border: 1px solid #fff3;
-  background: #10141a;
+  border: 1px solid var(--fixed-slot-thumbnail-border);
+  background: var(--fixed-slot-thumbnail-background);
   overflow: hidden;
 }
 .slots .active {
@@ -76,7 +76,7 @@
 .slot small,
 .slot svg {
   position: absolute;
-  background: #000b;
+  background: var(--fixed-media-scrim-73-3);
   bottom: 2px;
   padding: 2px;
   border-radius: 5px;
@@ -158,7 +158,7 @@
 }
 .signal button {
   border-radius: 50px;
-  background: #ffffff10;
+  background: var(--ui-veil-6-3);
   touch-action: none;
 }
 .signal .gate {
@@ -167,7 +167,7 @@
 }
 .signal .held {
   z-index: 1;
-  background: #153a42;
+  background: var(--ui-signal-held-background);
 }
 .signal .bypass {
   text-decoration: line-through;
@@ -187,7 +187,7 @@
   transform: translateY(-50%);
   width: 346px;
   max-width: calc(100% - 18px);
-  background: #0a0d13dd;
+  background: var(--ui-tuner-background);
 }
 .tuner button[title="Move tuner"] {
   touch-action: none;
@@ -213,16 +213,16 @@
   position: absolute;
   inset: 9px;
   border-radius: 50%;
-  background: #0f151e;
+  background: var(--fixed-play-pad-grid-background);
 }
 .pad > div {
   position: absolute;
   inset: 21%;
   background:
-    linear-gradient(90deg, #22d3ee2e, transparent),
-    repeating-linear-gradient(90deg, #fff2 0 1px, transparent 1px 12.5%),
-    repeating-linear-gradient(#fff2 0 1px, transparent 1px 12.5%);
-  border: 1px solid #fff4;
+    linear-gradient(90deg, var(--fixed-play-pad-color-plane), transparent),
+    repeating-linear-gradient(90deg, var(--fixed-play-pad-grid) 0 1px, transparent 1px 12.5%),
+    repeating-linear-gradient(var(--fixed-play-pad-grid) 0 1px, transparent 1px 12.5%);
+  border: 1px solid var(--fixed-play-pad-border);
 }
 .pad i {
   position: absolute;
@@ -231,7 +231,7 @@
   transform: translate(-50%, -50%);
   border: 2px solid var(--cyan);
   border-radius: 50%;
-  box-shadow: 0 0 16px #22d3ee88;
+  box-shadow: 0 0 16px var(--fixed-play-pad-puck-glow);
 }
 .param {
   display: flex;
@@ -240,7 +240,7 @@
 }
 .presets button {
   border-radius: 50px;
-  border: 1px solid #ffffff26;
+  border: 1px solid var(--ui-veil-14-9);
 }
 .mixer {
   display: grid;
@@ -267,7 +267,7 @@
   background: linear-gradient(
     90deg,
     transparent calc(50% - 1px),
-    white 50%,
+    var(--fixed-pad-mark) 50%,
     transparent calc(50% + 1px)
   );
 }
@@ -277,7 +277,7 @@
   z-index: 15;
   overflow: auto;
   overscroll-behavior: contain;
-  background: rgba(8, 10, 14, 0.9);
+  background: var(--ui-media-vault-background);
   backdrop-filter: blur(22px);
   padding: 20px 5% 80px;
 }
@@ -291,13 +291,13 @@
 .vault p,
 .effects p {
   font-size: 13px;
-  color: #b5bfce;
+  color: var(--ui-media-help-text);
   max-width: 55ch;
 }
 .search {
   border-radius: 30px;
   padding: 0 16px;
-  background: #ffffff0c;
+  background: var(--ui-veil-4-7);
   margin: 12px 0;
 }
 .search input {
@@ -320,7 +320,7 @@
   width: 100%;
   aspect-ratio: 16/9;
   border-radius: 16px;
-  background: #000;
+  background: var(--fixed-stage);
 }
 .visualTile:hover canvas {
   outline: 2px solid var(--volt);
@@ -350,13 +350,13 @@
   text-align: left;
 }
 .mediaTile.missing > button {
-  outline: 1px solid var(--amber, #f59e0b);
+  outline: 1px solid var(--amber, var(--ui-missing-media-ink));
   outline-offset: -1px;
 }
 .mediaTile p {
   margin: 0;
   font-size: 12px;
-  color: var(--amber, #f59e0b);
+  color: var(--amber, var(--ui-missing-media-ink));
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -368,7 +368,7 @@
   right: -6px;
   padding: 4px;
   border-radius: 50%;
-  background: #000c;
+  background: var(--fixed-media-scrim-80);
   line-height: 0;
 }
 .mediaTile .forget svg {
@@ -462,8 +462,8 @@
   min-height: 54px;
   padding: 0;
   border-radius: 20px;
-  border: 1px solid var(--line);
-  background-color: rgba(12, 16, 23, 0.82);
+  border: 1px solid var(--fixed-stage-line);
+  background-color: var(--fixed-stage-rail-background);
   backdrop-filter: blur(18px);
 }
 .portrait .deckTools button:hover,
@@ -535,7 +535,7 @@
   min-width: 0;
 }
 .capsule .slot:active {
-  background: #22d3ee19;
+  background: var(--ui-slot-active-background);
 }
 .capsule .slot:active canvas {
   outline-color: var(--cyan);
@@ -616,8 +616,8 @@
   right: 8px;
   padding: 3px;
   border-radius: 50%;
-  background: #000c;
-  color: white;
+  background: var(--fixed-media-scrim-80);
+  color: var(--fixed-overlay-ink);
 }
 .slotFan .on {
   box-shadow: inset 0 0 0 1px var(--volt);

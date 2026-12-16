@@ -35,13 +35,13 @@
   border: 1px solid color-mix(in srgb, var(--dk-scene) 55%, transparent);
   border-top: 3px solid var(--dk-scene);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--dk-scene) 22%, #0d1016);
-  color: #f1f5fa;
+  background: color-mix(in srgb, var(--dk-scene) 22%, var(--ui-clip-background));
+  color: var(--ui-text);
   text-align: left;
   cursor: grab;
 }
 .dtRoot .dkClipBody:hover {
-  background: color-mix(in srgb, var(--dk-scene) 30%, #0d1016);
+  background: color-mix(in srgb, var(--dk-scene) 30%, var(--ui-clip-background));
 }
 .dkClipSelected .dkClipBody {
   box-shadow: inset 0 0 0 2px var(--volt);
@@ -52,7 +52,7 @@
 }
 .dkClipDragging .dkClipBody {
   cursor: grabbing;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 18px var(--ui-shadow-50);
 }
 .dkClipName,
 .dkClipTime {
@@ -111,6 +111,6 @@
   white-space: nowrap;
 }
 .dtRoot .dkClipAdd:hover {
-  color: #f1f5fa;
+  color: var(--ui-text);
   border-color: var(--muted);
 }

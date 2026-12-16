@@ -28,9 +28,9 @@
   gap: 2px;
   padding: 8px;
   border-radius: 14px;
-  background: #0d1119;
+  background: var(--ui-menu-background);
   border: 1px solid var(--line);
-  box-shadow: 0 24px 60px #000a;
+  box-shadow: 0 24px 60px var(--ui-shadow-66-7);
 }
 .dkLmMenu:focus {
   outline: none;
@@ -43,7 +43,7 @@
 }
 .dkLmMenu button:hover,
 .dkLmMenu button:focus-visible {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--ui-veil-6);
 }
 .dkLmRow {
   display: flex;
@@ -99,7 +99,7 @@
   padding: 0 10px;
   border-radius: 10px;
   border: 1px solid var(--line);
-  background: #080a0e;
+  background: var(--ui-app-background);
   font-size: 12.5px;
 }
 .dkLmEdit input[aria-invalid="true"] {

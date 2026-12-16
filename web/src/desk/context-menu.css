@@ -10,9 +10,9 @@
   padding: 4px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #0f1520;
-  box-shadow: 0 12px 32px #000a;
-  color: #f1f5fa;
+  background: var(--ui-context-menu-background);
+  box-shadow: 0 12px 32px var(--ui-shadow-66-7);
+  color: var(--ui-text);
   font-size: 12.5px;
   outline: none;
   user-select: none;
@@ -34,7 +34,7 @@
 }
 .dkMenu .dkMenuItem:focus {
   outline: none;
-  background: #ffffff14;
+  background: var(--ui-veil-7-8);
 }
 .dkMenu .dkMenuItem:focus-visible {
   outline: 2px solid var(--cyan);

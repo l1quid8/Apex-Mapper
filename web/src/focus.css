@@ -1,5 +1,5 @@
 .focus .workspace > .area {
-  background: #0d0f13;
+  background: var(--fixed-focus-stage-matte);
 }
 .focus .frame {
   --edge: clamp(12px, 4cqw, 22px);
@@ -49,7 +49,7 @@
   max-width: 564px;
   margin-inline: auto;
   min-height: 0;
-  background: #101318;
+  background: var(--ui-panel-background);
   border-radius: 26px 26px 0 0;
 }
 .focusField,
@@ -61,7 +61,7 @@
 .focusTools {
   display: flex;
   align-items: center;
-  color: #b7bec9;
+  color: var(--ui-secondary-text);
 }
 .focusActions {
   padding: 0 var(--edge);
@@ -78,7 +78,7 @@
   padding-inline: 12px;
   font-weight: 550;
   font-size: 13px;
-  color: #e2e8ee;
+  color: var(--ui-fit-control-text);
 }
 .focusActions .focusFit svg {
   color: var(--cyan);
@@ -88,7 +88,7 @@
   gap: 12px;
   align-items: center;
   font-size: 13px;
-  color: #d1d6df;
+  color: var(--ui-opacity-label);
 }
 .focusOpacity output {
   width: 4ch;
@@ -97,7 +97,7 @@
 }
 .focusOpacity input {
   margin: 0;
-  accent-color: #e8edf1;
+  accent-color: var(--ui-opacity-slider-thumb);
 }
 .focusName,
 .focusTools {
@@ -193,7 +193,7 @@
   .focus.clean .workspace {
     padding: env(safe-area-inset-top) env(safe-area-inset-right)
       env(safe-area-inset-bottom) env(safe-area-inset-left);
-    background: black;
+    background: var(--fixed-stage);
   }
 }
 .focus .sequence {
@@ -202,7 +202,7 @@
 .focus .sequence.focusStart {
   width: min(400px, calc(100% - 28px));
   padding: 18px;
-  background: #101318;
+  background: var(--ui-panel-background);
   max-height: calc(100% - 80px);
 }
 .focusStart h2 {
@@ -210,7 +210,7 @@
   letter-spacing: -0.04em;
 }
 .focusStart p {
-  color: #b7bec9;
+  color: var(--ui-secondary-text);
   margin: 5px 0 16px;
 }
 .focus .focusStart .addScene {
@@ -240,15 +240,15 @@
 }
 .focus .palette button {
   padding: 0 3px;
-  background: #ffffff0c;
+  background: var(--ui-veil-4-7);
   border-radius: 12px;
   font-size: 12px;
 }
 .focus .palette button:hover {
-  background: #ffffff1f;
+  background: var(--ui-veil-12-2);
 }
 .focus .moreRouting {
-  color: #b4bfcb;
+  color: var(--ui-routing-text);
   width: 100%;
   margin-top: 8px;
 }
@@ -295,11 +295,11 @@
 }
 .focus .frame .focusTools.Stage {
   max-width: none;
-  background: #0c1017bf;
-  border: 1px solid var(--line);
+  background: var(--fixed-stage-toolbar-background);
+  border: 1px solid var(--fixed-stage-line);
 }
 .focus .frame .focusTools.Stage button {
-  color: #e6edf8;
+  color: var(--fixed-stage-toolbar-text);
 }
 .focus .frame .focusTools.Stage button:disabled {
   opacity: 0.52;

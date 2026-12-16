@@ -37,7 +37,7 @@
 .focus .pickVisual svg:nth-child(2) {
   position: absolute;
   left: 9px;
-  background: black;
+  background: var(--fixed-visual-icon-backing);
   border-radius: 50%;
 }
 .focus .playingSource i {

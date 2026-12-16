@@ -15,8 +15,8 @@
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--cyan) 16%, #0a0d13);
-  color: #f1f5fa;
+  background: color-mix(in srgb, var(--cyan) 16%, var(--ui-chrome-background));
+  color: var(--ui-text);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -41,7 +41,7 @@
   pointer-events: none;
   background: repeating-linear-gradient(
     135deg,
-    #ffffff1f 0 4px,
+    var(--ui-veil-12-2) 0 4px,
     transparent 4px 8px
   );
   border-left: 1px solid var(--muted);

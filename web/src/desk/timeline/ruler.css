@@ -1,11 +1,11 @@
 /* Timeline ruler and the playhead line laid across every row. */
 .dkRuler {
-  --dkRulerMajor: rgba(255, 255, 255, 0.28);
+  --dkRulerMajor: var(--ui-veil-28);
   --dkRulerMinor: var(--line);
   position: relative;
   flex: none;
   box-sizing: border-box;
-  background-color: #111925;
+  background-color: var(--ui-ruler-background);
   background-repeat: repeat-x;
   background-position:
     0 0,
@@ -40,7 +40,7 @@
   top: 0;
   bottom: 0;
   right: 0;
-  background: rgba(0, 0, 0, 0.28);
+  background: var(--ui-ruler-end);
   pointer-events: none;
 }
 .dkRulerHead {

@@ -10,7 +10,7 @@
 .dkOutSummary {
   font-family: var(--mono);
   font-size: 11px;
-  color: #e8eef7;
+  color: var(--ui-field-text);
   white-space: nowrap;
 }
 .dkOutFps {
@@ -26,9 +26,9 @@
   min-height: 26px;
   padding: 0 10px;
   border-radius: 20px;
-  border: 1px solid #ffb02e66;
-  background: #ffb02e14;
-  color: #ffd38a;
+  border: 1px solid var(--ui-notice-border);
+  background: var(--ui-notice-background);
+  color: var(--ui-notice-text);
   font-size: 11.5px;
   white-space: nowrap;
 }
@@ -43,8 +43,8 @@
   padding: 12px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: #0d1118;
-  box-shadow: 0 12px 32px #000a;
+  background: var(--ui-popover-background);
+  box-shadow: 0 12px 32px var(--ui-shadow-66-7);
 }
 .dkOutPopover .dtField {
   display: grid;
@@ -65,9 +65,9 @@
   gap: 8px;
   padding: 8px 10px;
   border-radius: 10px;
-  border: 1px solid #ffb02e66;
-  background: #ffb02e14;
-  color: #ffd38a;
+  border: 1px solid var(--ui-notice-border);
+  background: var(--ui-notice-background);
+  color: var(--ui-notice-text);
   font-size: 12px;
 }
 .dkOutNotice span {

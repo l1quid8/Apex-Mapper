@@ -5,7 +5,7 @@
   gap: 2px;
   padding: 2px;
   border-radius: 12px;
-  background: #ffffff0a;
+  background: var(--ui-veil-3-9);
   border: 1px solid var(--line);
   flex: none;
 }
@@ -14,7 +14,7 @@
   padding: 0 8px;
 }
 .dkTransport button.on {
-  background: #ffffff17;
+  background: var(--ui-veil-9);
   color: var(--cyan);
 }
 .dkTransport button:disabled {
@@ -43,7 +43,7 @@
   padding: 0 6px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #ffffff0a;
+  background: var(--ui-veil-3-9);
   color: inherit;
   font-family: var(--mono);
   font-size: 11px;
@@ -51,7 +51,7 @@
   text-align: right;
 }
 .dkDuration input:focus-visible {
-  color: #fff;
+  color: var(--ui-emphasis-text);
 }
 .dkDuration input[aria-invalid="true"] {
   border-color: var(--red);

@@ -8,7 +8,7 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: #0a0d13;
+  background: var(--ui-chrome-background);
   flex: none;
 }
 .dkDock[data-dock="left"] {
@@ -54,7 +54,7 @@
   border-radius: 8px;
 }
 .dkTabWrap[data-on="true"] {
-  background: #ffffff14;
+  background: var(--ui-veil-7-8);
 }
 .dkDock .dkTab {
   min-height: 28px;
@@ -67,10 +67,10 @@
   white-space: nowrap;
 }
 .dkDock .dkTab[aria-selected="true"] {
-  color: #fff;
+  color: var(--ui-emphasis-text);
 }
 .dkDock .dkTab:hover {
-  color: #fff;
+  color: var(--ui-emphasis-text);
 }
 .dkDock .dkTab svg {
   width: 14px;
@@ -90,8 +90,8 @@
 }
 .dkDock .dkMoveButton:hover,
 .dkDock .dkCollapse:hover {
-  color: #fff;
-  background: #ffffff12;
+  color: var(--ui-emphasis-text);
+  background: var(--ui-veil-7-1);
 }
 .dkDock .dkMoveButton svg {
   width: 14px;
@@ -177,9 +177,9 @@
   min-width: 160px;
   padding: 6px;
   border-radius: 12px;
-  background: #0d1119;
+  background: var(--ui-menu-background);
   border: 1px solid var(--line);
-  box-shadow: 0 24px 60px #000a;
+  box-shadow: 0 24px 60px var(--ui-shadow-66-7);
 }
 .dkMoveMenu button {
   justify-content: flex-start;
@@ -190,5 +190,5 @@
 }
 .dkMoveMenu button:hover,
 .dkMoveMenu button:focus-visible {
-  background: #ffffff12;
+  background: var(--ui-veil-7-1);
 }

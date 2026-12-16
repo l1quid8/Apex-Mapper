@@ -13,11 +13,11 @@ body.dkTabDragging * {
   padding: 4px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(16, 20, 27, 0.92);
-  color: #f1f5fa;
+  background: var(--ui-drag-preview-background);
+  color: var(--ui-text);
   font-size: 12px;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 18px var(--ui-shadow-45);
 }
 
 [data-dock][data-drop="ok"],
@@ -34,10 +34,10 @@ body.dkTabDragging * {
   position: fixed;
   z-index: 999;
   pointer-events: none;
-  background: rgba(34, 211, 238, 0.12);
+  background: var(--ui-drop-target-background);
 }
 .dkDropZone[data-drop="no"] {
-  background: rgba(255, 51, 85, 0.12);
+  background: var(--ui-drop-rejected-background);
 }
 
 .dkDropMarker {
