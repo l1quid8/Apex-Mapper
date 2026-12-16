@@ -583,7 +583,13 @@ struct ShowTimelineView: View {
             .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(isExpanded ? ApexTheme.Palette.activeTab : ApexTheme.Palette.wash(0.15), lineWidth: 1)
+                    .stroke(
+                        isExpanded
+                            ? ApexTheme.Palette.activeTab
+                            // Over a thumbnail the border sits on the image, so it stays fixed white in every appearance.
+                            : (sceneModel?.thumbnail != nil ? ApexTheme.Palette.stageWash(0.15) : ApexTheme.Palette.wash(0.15)),
+                        lineWidth: 1
+                    )
             )
         }
         .buttonStyle(.plain)
