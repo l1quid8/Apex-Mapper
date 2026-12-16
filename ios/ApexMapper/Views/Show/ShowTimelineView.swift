@@ -515,7 +515,10 @@ struct ShowTimelineView: View {
     // MARK: - Visual Sub-Track & Parameter Automation Curves
 
     private func visualAndAutomationTracks(width: CGFloat) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+        let rows = ShowTimelineMath.automationRows(for: state.clips)
+        let expandedClips = state.clips.filter { expandedVisualClipIDs.contains($0.id) }
+
+        return VStack(alignment: .leading, spacing: 6) {
             // Visual clip filmstrip row aligned directly under each Scene clip
             ZStack(alignment: .topLeading) {
                 ForEach(state.clips) { clip in
@@ -524,10 +527,16 @@ struct ShowTimelineView: View {
             }
             .frame(width: width, height: visualRowHeight, alignment: .topLeading)
 
-            // Expanded parameter automation lanes for any expanded clip
-            ForEach(state.clips) { clip in
-                if expandedVisualClipIDs.contains(clip.id) || !clip.paramLanes.isEmpty {
-                    clipAutomationSection(clip, totalWidth: width)
+            // Shared horizontal automation tracks: split clips sit side-by-side on the same row
+            // and meet at the playhead instead of duplicating rows vertically.
+            ForEach(rows) { row in
+                automationTrackRow(row, totalWidth: width)
+            }
+
+            // Add-curve buttons for any clip whose visual sub-track is currently expanded
+            ForEach(expandedClips) { clip in
+                if let slotID = scene(for: clip)?.slots.first?.slotID {
+                    addCurveButtonsRow(for: clip, slotID: slotID, totalWidth: width)
                 }
             }
         }
@@ -592,17 +601,18 @@ struct ShowTimelineView: View {
         .offset(x: x)
     }
 
-    @ViewBuilder
-    private func clipAutomationSection(_ clip: TimelineClipModel, totalWidth: CGFloat) -> some View {
-        let width = max(80, ShowTimelineMath.width(forTicks: clip.durationTicks, pointsPerSecond: pps))
-        let x = ShowTimelineMath.x(forTicks: clip.startTicks, pointsPerSecond: pps, leadingInset: leadingInset)
-        let firstSlotID = scene(for: clip)?.slots.first?.slotID
-
-        VStack(alignment: .leading, spacing: 6) {
-            ForEach(clip.paramLanes) { lane in
+    private func automationTrackRow(_ row: AutomationTrackRow, totalWidth: CGFloat) -> some View {
+        ZStack(alignment: .topLeading) {
+            ForEach(row.entries) { entry in
+                let clip = entry.clip
+                let lane = entry.lane
+                let tileWidth = ShowTimelineMath.automationTileWidth(forTicks: clip.durationTicks, pointsPerSecond: pps)
+                let x = ShowTimelineMath.x(forTicks: clip.startTicks, pointsPerSecond: pps, leadingInset: leadingInset)
                 let isEditing = editingLane == EditingLaneRef(clipID: clip.id, laneID: lane.id)
+
                 TimelineParamCurveView(
                     lane: lane,
+                    tileWidth: tileWidth,
                     isExpanded: isEditing,
                     onSelect: {
                         selectedClipID = nil
@@ -612,35 +622,40 @@ struct ShowTimelineView: View {
                         actions.updateParamLane(clip.id, updatedLane, recordUndo)
                     }
                 )
-                .frame(width: width)
+                .frame(width: tileWidth)
                 .floatingButtonObstacle(in: Self.rootSpace, when: isEditing)
                 .offset(x: x)
-            }
-
-            if expandedVisualClipIDs.contains(clip.id), let slotID = firstSlotID {
-                let addParam = { addParamTarget = AddParamTarget(clipID: clip.id, slotID: slotID) }
-                let addEffect = { addEffectTarget = AddParamTarget(clipID: clip.id, slotID: slotID) }
-                // Stay inside this clip's column so the buttons never spill over
-                // the next scene: full labels, then short labels, then icons only.
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) {
-                        addCurveButton("Add Parameter Curve", systemImage: "plus", action: addParam)
-                        addCurveButton("Add Effect Curve", systemImage: "sparkles", action: addEffect)
-                    }
-                    HStack(spacing: 6) {
-                        addCurveButton("Param", systemImage: "plus", accessibilityTitle: "Add Parameter Curve", action: addParam)
-                        addCurveButton("Effect", systemImage: "sparkles", accessibilityTitle: "Add Effect Curve", action: addEffect)
-                    }
-                    HStack(spacing: 6) {
-                        addCurveButton("Add Parameter Curve", systemImage: "plus", iconOnly: true, action: addParam)
-                        addCurveButton("Add Effect Curve", systemImage: "sparkles", iconOnly: true, action: addEffect)
-                    }
-                }
-                .floatingButtonObstacle(in: Self.rootSpace)
-                .frame(width: width, alignment: .leading)
-                .offset(x: x)
+                .zIndex(isEditing ? 1 : 0)
             }
         }
+        .frame(width: totalWidth, alignment: .leading)
+    }
+
+    private func addCurveButtonsRow(for clip: TimelineClipModel, slotID: String, totalWidth: CGFloat) -> some View {
+        let width = max(64, ShowTimelineMath.width(forTicks: clip.durationTicks, pointsPerSecond: pps))
+        let x = ShowTimelineMath.x(forTicks: clip.startTicks, pointsPerSecond: pps, leadingInset: leadingInset)
+        let addParam = { addParamTarget = AddParamTarget(clipID: clip.id, slotID: slotID) }
+        let addEffect = { addEffectTarget = AddParamTarget(clipID: clip.id, slotID: slotID) }
+
+        // Stay inside this clip's column so the buttons never spill over
+        // the next scene: full labels, then short labels, then icons only.
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                addCurveButton("Add Parameter Curve", systemImage: "plus", action: addParam)
+                addCurveButton("Add Effect Curve", systemImage: "sparkles", action: addEffect)
+            }
+            HStack(spacing: 6) {
+                addCurveButton("Param", systemImage: "plus", accessibilityTitle: "Add Parameter Curve", action: addParam)
+                addCurveButton("Effect", systemImage: "sparkles", accessibilityTitle: "Add Effect Curve", action: addEffect)
+            }
+            HStack(spacing: 6) {
+                addCurveButton("Add Parameter Curve", systemImage: "plus", iconOnly: true, action: addParam)
+                addCurveButton("Add Effect Curve", systemImage: "sparkles", iconOnly: true, action: addEffect)
+            }
+        }
+        .floatingButtonObstacle(in: Self.rootSpace)
+        .frame(width: width, alignment: .leading)
+        .offset(x: x)
         .frame(width: totalWidth, alignment: .leading)
     }
 
@@ -909,6 +924,14 @@ enum TimelineCurveBendUI {
         return percent > 0 ? "+\(percent)%" : "\(percent)%"
     }
 
+    /// Keeps endpoint keyframe squares inside their own tile without shifting the curve stroke
+    /// away from the exact clip boundary.
+    static func clampedNodeX(_ x: CGFloat, dotSize: CGFloat, width: CGFloat) -> CGFloat {
+        guard width > 0 else { return 0 }
+        let half = min(dotSize / 2, width / 2)
+        return min(max(x, half), width - half)
+    }
+
     /// The whole curve as a polyline in normalized `(time, value)`, following bends.
     /// `lane.keyframes` must already be sorted by time so segment indices line up.
     static func curvePoints(_ lane: ClipParamLane) -> [(time: Double, value: Double)] {
@@ -930,6 +953,7 @@ enum TimelineCurveBendUI {
 
 private struct TimelineParamCurveView: View {
     let lane: ClipParamLane
+    let tileWidth: CGFloat
     let isExpanded: Bool
     let onSelect: () -> Void
     let onUpdate: (ClipParamLane, Bool) -> Void
@@ -941,6 +965,7 @@ private struct TimelineParamCurveView: View {
     @State private var bendGrabOffset: Double = 0
 
     private var curveHeight: CGFloat { isExpanded ? 74 : 26 }
+    private var keyframeDotSize: CGFloat { isExpanded ? 12 : 8 }
 
     private static let keyframeHitSize: CGFloat = 34
     private static let bendHandleSize: CGFloat = 9
@@ -971,6 +996,14 @@ private struct TimelineParamCurveView: View {
         CGPoint(x: time * size.width, y: (1 - value) * size.height)
     }
 
+    private func nodePoint(_ keyframe: ParamKeyframe, in size: CGSize) -> CGPoint {
+        let raw = point(time: keyframe.time, value: keyframe.value, in: size)
+        return CGPoint(
+            x: TimelineCurveBendUI.clampedNodeX(raw.x, dotSize: keyframeDotSize, width: size.width),
+            y: raw.y
+        )
+    }
+
     private func handlePoint(_ handle: BendHandle, in size: CGSize) -> CGPoint {
         let mid = TimelineCurveBendUI.handlePoint(handle.a, handle.b)
         return point(time: mid.time, value: mid.value, in: size)
@@ -984,17 +1017,28 @@ private struct TimelineParamCurveView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack {
-                Text(lane.displayName)
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(.white)
-                Spacer(minLength: 4)
-                Image(systemName: lane.symbolName)
-                    .font(.system(size: 11))
-                    .foregroundStyle(.white.opacity(0.75))
+            HStack(spacing: 4) {
+                if tileWidth >= 28 {
+                    Text(lane.displayName)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
+                        .truncationMode(.tail)
+                }
+                if tileWidth >= 56 {
+                    Spacer(minLength: 4)
+                }
+                if tileWidth >= 56 || tileWidth < 28 {
+                    Image(systemName: lane.symbolName)
+                        .font(.system(size: 11))
+                        .foregroundStyle(.white.opacity(0.75))
+                }
             }
-            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, alignment: tileWidth < 28 ? .center : .leading)
+            .frame(height: 16)
+            .padding(.horizontal, tileWidth >= 56 ? 8 : (tileWidth >= 28 ? 4 : 2))
             .padding(.top, 5)
+            .clipped()
             .contentShape(Rectangle())
             .onTapGesture(perform: onSelect)
 
@@ -1089,11 +1133,11 @@ private struct TimelineParamCurveView: View {
 
                     // Draggable square keyframe nodes
                     ForEach(sorted) { kf in
-                        let pt = point(time: kf.time, value: kf.value, in: size)
+                        let pt = nodePoint(kf, in: size)
                         RoundedRectangle(cornerRadius: 2)
                             .fill(ApexTheme.Palette.activeTab)
                             .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.black.opacity(0.5), lineWidth: 1))
-                            .frame(width: isExpanded ? 12 : 8, height: isExpanded ? 12 : 8)
+                            .frame(width: keyframeDotSize, height: keyframeDotSize)
                             .frame(width: Self.keyframeHitSize, height: Self.keyframeHitSize)
                             .contentShape(Rectangle())
                             .position(pt)
@@ -1132,7 +1176,7 @@ private struct TimelineParamCurveView: View {
                         abs(loc.x - target.x) <= hitSize / 2 && abs(loc.y - target.y) <= hitSize / 2
                     }
                     if handles.contains(where: { hits(handlePoint($0, in: size), Self.bendHitSize) }) { return }
-                    if sorted.contains(where: { hits(point(time: $0.time, value: $0.value, in: size), Self.keyframeHitSize) }) { return }
+                    if sorted.contains(where: { hits(nodePoint($0, in: size), Self.keyframeHitSize) }) { return }
                     let nx = SlotAdjustParams.clamp(Double(loc.x / max(size.width, 1)), 0.02...0.98)
                     let ny = SlotAdjustParams.clamp(1.0 - Double(loc.y / max(size.height, 1)), 0.0...1.0)
                     var next = lane
@@ -1142,7 +1186,6 @@ private struct TimelineParamCurveView: View {
                 }
             }
             .frame(height: curveHeight)
-            .padding(.horizontal, 6)
             .padding(.bottom, 6)
         }
         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 8, style: .continuous))

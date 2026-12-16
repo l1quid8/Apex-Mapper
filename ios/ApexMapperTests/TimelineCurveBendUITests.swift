@@ -80,4 +80,92 @@ final class TimelineCurveBendUITests: XCTestCase {
         ])
         XCTAssertEqual(TimelineCurveBendUI.curvePoints(straight).count, 2)
     }
+
+    func testSplitClipsShareHorizontalAutomationRowsWithoutDuplication() throws {
+        let opacity = ClipParamLane(id: "l-op", slotID: "s1", param: .opacity, keyframes: [
+            ParamKeyframe(id: "a", time: 0, value: 0, bend: 0.6),
+            ParamKeyframe(id: "b", time: 1, value: 1)
+        ])
+        let kaleido = ClipParamLane(
+            id: "l-fx",
+            slotID: "s1",
+            param: .opacity,
+            effect: EffectCurveTarget(kind: .kaleido, key: "slices"),
+            keyframes: [
+                ParamKeyframe(id: "c", time: 0, value: 0, bend: -0.4),
+                ParamKeyframe(id: "d", time: 0.5, value: 1, bend: 0.4),
+                ParamKeyframe(id: "e", time: 1, value: 0)
+            ]
+        )
+        var clip = ShowClip(id: "clip-1", sceneID: "scene-1", durationTicks: 1_800)
+        clip.paramLanes = [opacity, kaleido]
+        var show = ShowSection(
+            activeSceneID: "scene-1",
+            scenes: [ShowScene(id: "scene-1", name: "Scene 1")],
+            clips: [clip]
+        )
+
+        // Split at 0.7 s (420 ticks), shorter than the old 80pt minimum tile width at pps = 56.
+        let (left, right) = try ShowTimelineEngine.splitClip(at: 420, rightClipID: "clip-2", in: &show)
+        let models = ShowTimelineEngine.clipIntervals(for: show.clips).map { interval in
+            TimelineClipModel(
+                id: interval.clip.id,
+                sceneID: interval.clip.sceneID,
+                startTicks: interval.startTicks,
+                durationTicks: interval.clip.durationTicks,
+                sourceStartTicks: interval.clip.sourceStartTicks,
+                paramLanes: interval.clip.paramLanes
+            )
+        }
+
+        let rows = ShowTimelineMath.automationRows(for: models)
+        XCTAssertEqual(rows.count, 2, "Splitting must keep each curve on one shared row instead of duplicating rows")
+        XCTAssertEqual(rows[0].entries.map(\.clip.id), [left.id, right.id])
+        XCTAssertEqual(rows[1].entries.map(\.clip.id), [left.id, right.id])
+
+        // Exact geometry: left tile ends right at the playhead and right tile starts there.
+        let pps: CGFloat = 56
+        let inset: CGFloat = 36
+        let cutX = ShowTimelineMath.x(forTicks: 420, pointsPerSecond: pps, leadingInset: inset)
+        let leftX = ShowTimelineMath.x(forTicks: models[0].startTicks, pointsPerSecond: pps, leadingInset: inset)
+        let leftW = ShowTimelineMath.automationTileWidth(forTicks: models[0].durationTicks, pointsPerSecond: pps)
+        let rightX = ShowTimelineMath.x(forTicks: models[1].startTicks, pointsPerSecond: pps, leadingInset: inset)
+        let rightW = ShowTimelineMath.automationTileWidth(forTicks: models[1].durationTicks, pointsPerSecond: pps)
+        XCTAssertEqual(leftX + leftW, cutX, accuracy: 1e-6)
+        XCTAssertEqual(rightX, cutX, accuracy: 1e-6)
+        XCTAssertEqual(leftW + rightW, ShowTimelineMath.width(forTicks: 1_800, pointsPerSecond: pps), accuracy: 1e-6)
+
+        // Both halves meet at the exact same curve value across the cut.
+        XCTAssertEqual(rows[0].entries[0].lane.evaluate(at: 1), rows[0].entries[1].lane.evaluate(at: 0), accuracy: 1e-12)
+        XCTAssertEqual(rows[1].entries[0].lane.evaluate(at: 1), rows[1].entries[1].lane.evaluate(at: 0), accuracy: 1e-12)
+    }
+
+    func testSameParamOnTwoSlotsInOneClipGetsSeparateRows() {
+        let clip = TimelineClipModel(
+            id: "c1",
+            sceneID: "s1",
+            startTicks: 0,
+            durationTicks: 1_800,
+            sourceStartTicks: 0,
+            paramLanes: [
+                ClipParamLane(id: "l1", slotID: "slot-a", param: .opacity, keyframes: [
+                    ParamKeyframe(time: 0, value: 0), ParamKeyframe(time: 1, value: 1)
+                ]),
+                ClipParamLane(id: "l2", slotID: "slot-b", param: .opacity, keyframes: [
+                    ParamKeyframe(time: 0, value: 1), ParamKeyframe(time: 1, value: 0)
+                ])
+            ]
+        )
+        let rows = ShowTimelineMath.automationRows(for: [clip])
+        XCTAssertEqual(rows.count, 2)
+        XCTAssertEqual(rows[0].entries.map(\.lane.id), ["l1"])
+        XCTAssertEqual(rows[1].entries.map(\.lane.id), ["l2"])
+    }
+
+    func testClampedNodeXKeepsEndpointSquaresInsideTile() {
+        XCTAssertEqual(TimelineCurveBendUI.clampedNodeX(0, dotSize: 8, width: 40), 4, accuracy: 1e-6)
+        XCTAssertEqual(TimelineCurveBendUI.clampedNodeX(40, dotSize: 8, width: 40), 36, accuracy: 1e-6)
+        XCTAssertEqual(TimelineCurveBendUI.clampedNodeX(20, dotSize: 8, width: 40), 20, accuracy: 1e-6)
+        XCTAssertEqual(TimelineCurveBendUI.clampedNodeX(0, dotSize: 12, width: 6), 3, accuracy: 1e-6)
+    }
 }

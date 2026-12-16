@@ -1,6 +1,30 @@
 import SwiftUI
 import ApexCore
 
+/// Identifies one horizontal parameter or effect automation track shared across clips.
+struct AutomationTrackKey: Hashable {
+    enum Target: Hashable {
+        case param(TimelineParamKind)
+        case effect(EffectCurveTarget)
+    }
+
+    let target: Target
+    /// Disambiguates multiple lanes targeting the same param or effect on different slots of one clip.
+    let occurrence: Int
+}
+
+struct AutomationRowEntry: Identifiable, Equatable {
+    let clip: TimelineClipModel
+    let lane: ClipParamLane
+    var id: String { "\(clip.id)::\(lane.id)" }
+}
+
+struct AutomationTrackRow: Identifiable, Equatable {
+    let key: AutomationTrackKey
+    let entries: [AutomationRowEntry]
+    var id: AutomationTrackKey { key }
+}
+
 /// Pure, view-independent timeline geometry and validation helpers.
 /// Everything here is deterministic so it can be unit tested without SwiftUI.
 enum ShowTimelineMath {
@@ -36,6 +60,39 @@ enum ShowTimelineMath {
     /// Width in points for a clip or span of `ticks`.
     static func width(forTicks ticks: Int64, pointsPerSecond: CGFloat) -> CGFloat {
         CGFloat(ShowTime.seconds(max(0, ticks))) * pointsPerSecond
+    }
+
+    /// Exact width in points for a clip's automation curve tile. Never inflates short clips past
+    /// their duration so split clips meet cleanly at the playhead without overhanging.
+    static func automationTileWidth(forTicks ticks: Int64, pointsPerSecond: CGFloat) -> CGFloat {
+        max(1, width(forTicks: ticks, pointsPerSecond: pointsPerSecond))
+    }
+
+    /// Groups clip automation lanes into shared horizontal rows in first-seen order so splitting a
+    /// clip cuts each curve in place across the playhead instead of duplicating rows vertically.
+    static func automationRows(for clips: [TimelineClipModel]) -> [AutomationTrackRow] {
+        var order: [AutomationTrackKey] = []
+        var buckets: [AutomationTrackKey: [AutomationRowEntry]] = [:]
+
+        for clip in clips {
+            var seenInClip: [AutomationTrackKey.Target: Int] = [:]
+            for lane in clip.paramLanes {
+                let target: AutomationTrackKey.Target = lane.effect.map(AutomationTrackKey.Target.effect) ?? .param(lane.param)
+                let occurrence = seenInClip[target, default: 0]
+                seenInClip[target] = occurrence + 1
+                let key = AutomationTrackKey(target: target, occurrence: occurrence)
+                if buckets[key] == nil {
+                    order.append(key)
+                    buckets[key] = []
+                }
+                buckets[key]?.append(AutomationRowEntry(clip: clip, lane: lane))
+            }
+        }
+
+        return order.compactMap { key in
+            guard let entries = buckets[key], !entries.isEmpty else { return nil }
+            return AutomationTrackRow(key: key, entries: entries)
+        }
     }
 
     static func clampedZoom(_ pointsPerSecond: CGFloat) -> CGFloat {
