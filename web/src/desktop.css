@@ -778,6 +778,18 @@ main.dtRoot {
 .dtOutputMount button.live {
   background: #ff8181;
 }
+/* Keep the fill and ink on hover and press; the generic button rules would swap them out. */
+.dtOutputMount button:not(:disabled):hover,
+.dtOutputMount button:not(:disabled):active {
+  background-color: var(--volt);
+  color: var(--volt-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--volt) 40%, transparent);
+}
+.dtOutputMount button.live:not(:disabled):hover,
+.dtOutputMount button.live:not(:disabled):active {
+  background-color: #ff8181;
+  box-shadow: 0 0 0 3px #ff818166;
+}
 
 /* Free tier. The shared sheet and banner position against the phone frame;
    here they sit over the whole window. */
