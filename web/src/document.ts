@@ -210,10 +210,14 @@ function unique(items: any[], field: string) {
     "Invalid or duplicate " + field,
   );
 }
-/** A bad bend never rejects a curve: non-numbers and 0 go, the rest clamp to -1…1. */
+/** A bad bend never rejects a curve: non-numbers and anything under 1e-6 (as on iOS) go, the rest clamp to -1…1. */
 function sanitizeBend(k: Lane["keyframes"][number]) {
   if (!("bend" in k)) return;
-  if (typeof k.bend !== "number" || !Number.isFinite(k.bend) || k.bend === 0)
+  if (
+    typeof k.bend !== "number" ||
+    !Number.isFinite(k.bend) ||
+    Math.abs(k.bend) < 1e-6
+  )
     delete k.bend;
   else k.bend = clamp(k.bend, -1, 1);
 }

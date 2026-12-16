@@ -536,7 +536,7 @@ test("parse keeps good bends, clamps big ones and drops bad ones", () => {
   ];
   const saved = JSON.parse(JSON.stringify(doc));
   const ks = saved.play.show.clips[0].apexParamLanes[0].keyframes;
-  [-0.3, 2, "x", null, 0].forEach((b, i) => (ks[i].bend = b));
+  [-0.3, 2, "x", null, 0, 1e-7].forEach((b, i) => (ks[i].bend = b));
   saved.play.show.clips[0].apexFXLanes[0].keyframes[0].bend = -9;
   saved.play.show.clips[0].apexFXLanes[0].keyframes[1].bend = {};
   const loaded = parse(JSON.stringify(saved)).play.show.clips[0];

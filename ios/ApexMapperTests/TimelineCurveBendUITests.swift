@@ -15,6 +15,27 @@ final class TimelineCurveBendUITests: XCTestCase {
         }
     }
 
+    func testGrabbingOffCentreDoesNotMoveTheCurve() {
+        for bend in [-0.6, 0.0, 0.35] {
+            let a = ParamKeyframe(id: "a", time: 0, value: 0.2, bend: bend)
+            let b = ParamKeyframe(id: "b", time: 1, value: 0.8)
+            // 10pt off-centre on the 74pt tile, above and below the handle.
+            for miss in [-10.0 / 74, 10.0 / 74] {
+                let start = TimelineCurveBendUI.handlePoint(a, b).value + miss
+                let grab = TimelineCurveBendUI.grabOffset(a, b, grabbedAt: start)
+                XCTAssertEqual(TimelineCurveBendUI.bend(a, b, draggedTo: start + grab), bend, accuracy: 1e-9)
+                // The handle then follows the finger by exactly the distance it moves.
+                let moved = TimelineCurveBendUI.bend(a, b, draggedTo: start + 0.05 + grab)
+                let after = ParamKeyframe(id: "a", time: 0, value: 0.2, bend: moved)
+                XCTAssertEqual(
+                    TimelineCurveBendUI.handlePoint(after, b).value,
+                    TimelineCurveBendUI.handlePoint(a, b).value + 0.05,
+                    accuracy: 1e-9
+                )
+            }
+        }
+    }
+
     func testDragPastTheEndsClamps() {
         let a = ParamKeyframe(id: "a", time: 0, value: 0.2)
         let b = ParamKeyframe(id: "b", time: 1, value: 0.8)

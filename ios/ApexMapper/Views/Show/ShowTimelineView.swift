@@ -886,7 +886,14 @@ enum TimelineCurveBendUI {
         ((a.time + b.time) / 2, a.value + (b.value - a.value) * CurveBend.shape(0.5, bend: a.bend))
     }
 
-    /// Bend that puts the segment's midpoint at `value` (the finger's height), clamped to `[-1, 1]`.
+    /// How far the handle sits above the point where the finger grabbed it, in value units.
+    /// Added to the finger's value on every drag update, so the handle stays under the finger
+    /// where it was grabbed instead of jumping to the finger.
+    static func grabOffset(_ a: ParamKeyframe, _ b: ParamKeyframe, grabbedAt value: Double) -> Double {
+        handlePoint(a, b).value - value
+    }
+
+    /// Bend that puts the segment's midpoint at `value` (the finger's height plus the grab offset), clamped to `[-1, 1]`.
     static func bend(_ a: ParamKeyframe, _ b: ParamKeyframe, draggedTo value: Double) -> Double {
         CurveBend.clamped(CurveBend.bend(from: a.value, to: b.value, through: value))
     }
@@ -930,12 +937,17 @@ private struct TimelineParamCurveView: View {
     @State private var draggedKeyframeID: String?
     /// ID of the keyframe whose outgoing segment is being bent, so one drag is one undo step.
     @State private var draggedBendID: String?
+    /// Handle value minus finger value when the bend drag began; see `TimelineCurveBendUI.grabOffset`.
+    @State private var bendGrabOffset: Double = 0
 
     private var curveHeight: CGFloat { isExpanded ? 74 : 26 }
 
     private static let keyframeHitSize: CGFloat = 34
     private static let bendHandleSize: CGFloat = 9
     private static let bendHitSize: CGFloat = 30
+    /// A finger wobbles a few points during a tap; below this a touch on a handle stays a tap,
+    /// so a double-tap straightens instead of starting a bend.
+    private static let bendDragMinimumDistance: CGFloat = 6
 
     /// One bend handle: the segment leaving keyframe `a` toward `b`, numbered from 1 for VoiceOver.
     private struct BendHandle: Identifiable {
@@ -1039,17 +1051,24 @@ private struct TimelineParamCurveView: View {
                             }
                             .onTapGesture(count: 1) {}
                             .gesture(
-                                DragGesture(minimumDistance: 1)
+                                DragGesture(minimumDistance: Self.bendDragMinimumDistance)
                                     .onChanged { val in
+                                        let height = Double(max(size.height, 1))
                                         let isFirst = draggedBendID != handle.id
+                                        var grab = bendGrabOffset
                                         if isFirst {
+                                            // Keep the handle under the finger where it was grabbed: the
+                                            // touch area is far larger than the drawn handle.
+                                            grab = TimelineCurveBendUI.grabOffset(
+                                                handle.a, handle.b,
+                                                grabbedAt: 1.0 - Double(val.startLocation.y) / height
+                                            )
+                                            bendGrabOffset = grab
                                             draggedBendID = handle.id
                                             onSelect()
                                         }
-                                        // Absolute, not relative: the finger's height is the value the
-                                        // segment's midpoint should pass through.
-                                        let fingerValue = 1.0 - Double(val.location.y / max(size.height, 1))
-                                        let bend = TimelineCurveBendUI.bend(handle.a, handle.b, draggedTo: fingerValue)
+                                        let fingerValue = 1.0 - Double(val.location.y) / height
+                                        let bend = TimelineCurveBendUI.bend(handle.a, handle.b, draggedTo: fingerValue + grab)
                                         setBend(bend, for: handle, isFirst: isFirst)
                                     }
                                     .onEnded { _ in draggedBendID = nil }
