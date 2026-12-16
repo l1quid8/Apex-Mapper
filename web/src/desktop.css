@@ -777,6 +777,9 @@ main.dtRoot {
 }
 .dtOutputMount button.live {
   background: #ff8181;
+  /* Fixed dark ink: the live fill is always red, whatever the accent, so the
+     accent's ink (white for dark accents) would be unreadable here. */
+  color: #111609;
 }
 /* Keep the fill and ink on hover and press; the generic button rules would swap them out. */
 .dtOutputMount button:not(:disabled):hover,
@@ -788,6 +791,7 @@ main.dtRoot {
 .dtOutputMount button.live:not(:disabled):hover,
 .dtOutputMount button.live:not(:disabled):active {
   background-color: #ff8181;
+  color: #111609;
   box-shadow: 0 0 0 3px #ff818166;
 }
 
