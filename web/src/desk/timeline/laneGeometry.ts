@@ -50,8 +50,11 @@ export const keyHalf = (expanded: boolean) =>
  * The mark nearest to `point` by 2-D distance within `radius`, else null.
  * Marks are measured where they are drawn, pulled `half` px inside the piece,
  * and two marks close together split the space between them at their midpoint
- * so a trailing mark can never bury the leading one. `keys` must be in time
- * order. Neighbours that clamp onto the same x do not split anything.
+ * so a trailing mark can never bury the leading one. When marks pile onto the
+ * same drawn x (a piece too narrow to hold them apart) the space is split by
+ * where they sit in time instead, so the trailing one stays reachable: right
+ * of the pile belongs to it, left of the pile to the leading one. `keys` must
+ * be in time order.
  */
 export function hitKey<K extends CurvePoint>(
   point: Point,
@@ -64,14 +67,18 @@ export function hitKey<K extends CurvePoint>(
     nearD = Infinity,
     any: K | null = null,
     anyD = Infinity;
-  const xs = keys.map((k) => drawnX(k.time * size.width, size.width, half));
+  const raw = keys.map((k) => k.time * size.width);
+  const xs = raw.map((x) => drawnX(x, size.width, half));
   const ys = keys.map((k) => keyPoint(k, size).y);
   // Two marks only crowd each other when they are close in height as well.
   const crowds = (i: number, j: number) =>
-    j >= 0 &&
-    j < keys.length &&
-    xs[j] !== xs[i] &&
-    Math.abs(ys[j] - ys[i]) < radius * 2;
+    j >= 0 && j < keys.length && Math.abs(ys[j] - ys[i]) < radius * 2;
+  // Where the space between two crowding marks is split: the midpoint of the
+  // x they are drawn at, or of their unclamped x when they share one — piling
+  // onto one spot no longer costs a mark its share, so the trailing key stays
+  // reachable.
+  const split = (i: number, j: number) =>
+    xs[j] !== xs[i] ? (xs[i] + xs[j]) / 2 : (raw[i] + raw[j]) / 2;
   keys.forEach((k, i) => {
     const x = xs[i],
       y = ys[i];
@@ -81,11 +88,9 @@ export function hitKey<K extends CurvePoint>(
       any = k;
       anyD = d;
     }
-    // Its own share of the width: up to the midpoint of each crowding neighbour.
-    if (point.x > x && crowds(i, i + 1) && point.x > (x + xs[i + 1]) / 2)
-      return;
-    if (point.x < x && crowds(i, i - 1) && point.x < (x + xs[i - 1]) / 2)
-      return;
+    // Its own share of the width: up to the split with each crowding neighbour.
+    if (crowds(i, i + 1) && point.x > split(i, i + 1)) return;
+    if (crowds(i, i - 1) && point.x < split(i, i - 1)) return;
     if (d < nearD) {
       near = k;
       nearD = d;

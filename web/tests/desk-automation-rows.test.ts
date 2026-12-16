@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { Clip } from "../src/document";
+import type { Clip, Scene } from "../src/document";
 import { split } from "../src/timeline";
 import {
   automationRows,
+  automationRowsFor,
+  laneRowLabel,
   pieceAt,
   stepTarget,
   type AutomationEntry,
@@ -19,13 +21,26 @@ const lane = (id: string, param: string, slotID = "slot") => ({
     { id: id + "b", time: 1, value: 1 },
   ],
 });
-const clip = (id: string, lanes: ReturnType<typeof lane>[]): Clip => ({
+const clip = (
+  id: string,
+  lanes: ReturnType<typeof lane>[],
+  sceneID = "scene",
+): Clip => ({
   id,
-  sceneID: "scene",
+  sceneID,
   durationTicks: 600,
   sourceStartTicks: 0,
   apexParamLanes: lanes,
 });
+/** A scene with named slots; only the parts `laneRowLabel` reads are real. */
+const scene = (id: string, ...slots: [slotID: string, name: string][]) =>
+  ({
+    id,
+    name: id,
+    color: "#000",
+    activeSlotIndex: 0,
+    slots: slots.map(([slotID, name]) => ({ slotID, name })),
+  }) as unknown as Scene;
 const label = (l: { param?: string; effect?: string }) => l.param ?? l.effect!;
 
 /** Rows for `clips`, laid out from tick 0 the way the Timeline lays them out. */
@@ -81,16 +96,92 @@ test("a second lane for one target inside a clip gets its own numbered row", () 
   );
 });
 
-test("the same target on two slots of one clip pairs up with the next clip's slots", () => {
-  // Clip a animates opacity on both of its slots; clip b animates it on one.
-  // The first slot of b joins row 1 and row 2 stays as it was.
-  const rows = rowsFor([
-    clip("a", [lane("l1", "opacity", "s1"), lane("l2", "opacity", "s2")]),
-    clip("b", [lane("l3", "opacity", "s2")]),
-  ]);
+test("two slots of one clip stay apart and pair with the same slot in the next clip", () => {
+  // Clip a animates opacity on both Foreground and Backdrop; clip b animates
+  // it on Backdrop only. Each slot keeps its own row — b joins Backdrop's,
+  // never Foreground's — so a row's name always matches the slot it edits.
+  const scenes = [
+    scene("sa", ["a_fg", "Foreground"], ["a_bg", "Backdrop"]),
+    scene("sb", ["b_fg", "Foreground"], ["b_bg", "Backdrop"]),
+  ];
+  const rows = automationRowsFor(
+    [
+      clip(
+        "a",
+        [lane("l1", "opacity", "a_fg"), lane("l2", "opacity", "a_bg")],
+        "sa",
+      ),
+      clip("b", [lane("l3", "opacity", "b_bg")], "sb"),
+    ],
+    scenes,
+  );
   assert.deepEqual(
-    rows.map((r) => r.entries.map((e) => e.clip.id + "/" + e.lane.id)),
-    [["a/l1", "b/l3"], ["a/l2"]],
+    rows.map((r) => [
+      r.label,
+      r.entries.map((e) => e.clip.id + "/" + e.lane.id),
+    ]),
+    [
+      ["Foreground Opacity", ["a/l1"]],
+      ["Backdrop Opacity", ["a/l2", "b/l3"]],
+    ],
+  );
+});
+
+test("different slots never share a row, so Remove names the lane it edits", () => {
+  // Clip 1 animates Foreground opacity only, clip 2 Backdrop opacity only.
+  // Grouping them on one row (as occurrence counting did) labelled the row
+  // Foreground while the header acted on clip 2's Backdrop curve.
+  const scenes = [
+    scene("sa", ["fgA", "Foreground"], ["bgA", "Backdrop"]),
+    scene("sb", ["fgB", "Foreground"], ["bgB", "Backdrop"]),
+  ];
+  const first = clip("c1", [lane("l1", "opacity", "fgA")], "sa");
+  const second = clip("c2", [lane("l2", "opacity", "bgB")], "sb");
+  const rows = automationRowsFor([first, second], scenes);
+  assert.deepEqual(
+    rows.map((r) => [r.label, r.entries.map((e) => e.lane.id)]),
+    [
+      ["Foreground Opacity", ["l1"]],
+      ["Backdrop Opacity", ["l2"]],
+    ],
+  );
+  // Over clip 2 the Backdrop row acts on Backdrop's lane, and says so.
+  const backdrop = rows.find((r) => r.label === "Backdrop Opacity")!;
+  const shown = pieceAt(backdrop.entries, 700, 1200, null);
+  assert.equal(shown.lane.id, "l2");
+  assert.equal(shown.clip.id, "c2");
+});
+
+test("laneRowLabel names the slot only when the scene has more than one", () => {
+  const two = scene("two", ["fg", "Foreground"], ["bg", "Backdrop"]);
+  const one = scene("one", ["only", "Layer 1"]);
+  const fg = lane("f", "opacity", "fg"),
+    bg = lane("b", "opacity", "bg"),
+    solo = lane("s", "opacity", "only");
+  assert.equal(
+    laneRowLabel(fg, clip("a", [fg], "two"), [two, one]),
+    "Foreground Opacity",
+  );
+  assert.equal(
+    laneRowLabel(bg, clip("a", [bg], "two"), [two, one]),
+    "Backdrop Opacity",
+  );
+  assert.equal(
+    laneRowLabel(solo, clip("c", [solo], "one"), [two, one]),
+    "Opacity",
+  );
+});
+
+test("the two halves of a split keep their slot and share one row", () => {
+  const scenes = [scene("s", ["fg", "Foreground"], ["bg", "Backdrop"])];
+  const a = clip("a", [lane("hue", "hue", "bg")], "s");
+  const right = split(a, 300)!;
+  const rows = automationRowsFor([a, right], scenes);
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].label, "Backdrop Hue");
+  assert.deepEqual(
+    rows[0].entries.map((e) => e.clip.id),
+    ["a", right.id],
   );
 });
 
@@ -113,7 +204,7 @@ test("a param and an effect with the same key stay apart", () => {
   );
   assert.deepEqual(
     rows.map((r) => r.key),
-    ["param:tile#0", "fx:tile:tiles#0"],
+    ["param:tile|tile#0", "fx:tile:tiles|tile#0"],
   );
 });
 
@@ -136,7 +227,7 @@ test("splitting a clip keeps one row per target with both halves on it", () => {
   const before = rowsFor([a]);
   assert.deepEqual(
     before.map((r) => r.key),
-    ["param:hue#0", "param:opacity#0"],
+    ["param:hue|hue#0", "param:opacity|opacity#0"],
   );
 
   const right = split(a, 300)!;
@@ -338,6 +429,20 @@ test("stepping across a gap lands on the next piece's first keyframe", () => {
   const entries = [keyed("a", "la", 0, [0, 1]), keyed("c", "lc", 1200, [0, 1])];
   assert.equal(stepTarget(entries, 0, 1, 1), 1200);
   assert.equal(stepTarget(entries, 1, 0, -1), 600);
+});
+
+test("stepping back over an unanimated clip keeps walking through the gap", () => {
+  // Clip a is 0…600, clip c is 1200…1800, and the playhead sits in the
+  // unanimated clip between them. pieceAt picks c with a negative local time;
+  // a step back lands on a's end key and the next one must leave it for a's
+  // start rather than bouncing on the same tick.
+  const entries = [keyed("a", "la", 0, [0, 1]), keyed("c", "lc", 1200, [0, 1])];
+  const at = (ticks: number) => (ticks - 1200) / 600;
+  assert.equal(stepTarget(entries, 1, at(900), -1), 600);
+  assert.equal(stepTarget(entries, 1, at(600), -1), 0);
+  assert.equal(stepTarget(entries, 1, at(900), 1), 1200);
+  // From a's end key, the next step forward crosses the whole gap.
+  assert.equal(stepTarget(entries, 0, 1, 1), 1200);
 });
 
 test("stepping from before the first piece or past the last reaches its outer key", () => {

@@ -60,6 +60,7 @@ const tuneOpacityAnimate = (page: Page) =>
 
 type SavedLane = {
   param?: string;
+  slotID?: string;
   keyframes: { time: number; value: number }[];
 };
 type SavedClip = { apexParamLanes: SavedLane[]; apexFXLanes?: SavedLane[] };
@@ -501,4 +502,221 @@ test("shortcuts step across a split seam and split the right half cleanly", asyn
   await expect(clips(page)).toHaveCount(3);
   await expect(rows(page)).toHaveCount(1);
   await expect(pieces(page)).toHaveCount(3);
+});
+
+/* ── review regressions: menu split, gaps, slots, tiny pieces ─────────── */
+
+test("splitting from the clip menu keeps the curve selected on the right half", async ({
+  page,
+}) => {
+  await animatedBent(page);
+  const head = header(page, "Opacity");
+  const name = head.getByRole("button", { name: "Opacity", exact: true });
+  await name.click();
+  await expect(name).toHaveAttribute("aria-pressed", "true");
+
+  // Right-click the clip and take Split from the menu, not the S shortcut.
+  await clips(page).first().click({ button: "right" });
+  const menu = page.getByRole("menu", { name: "Clip actions" });
+  const split = menu.getByRole("menuitem", { name: /Split at playhead/ });
+  await expect(split).toBeVisible();
+  await split.click();
+  await expect(clips(page)).toHaveCount(2);
+
+  // The row is still selected, and J steps back off the cut to the left
+  // half's middle key instead of doing nothing.
+  await expect(name).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".dtStatus").click();
+  const playhead = page.getByRole("slider", { name: "Playhead" });
+  expect(Number(await playhead.getAttribute("aria-valuenow"))).toBe(
+    CLIP * 0.75,
+  );
+  await page.keyboard.press("j");
+  await expect(playhead).toHaveAttribute("aria-valuenow", String(CLIP / 2));
+});
+
+/** The whole stored project, the way `savedClips` reads just the clips. */
+async function savedDoc(page: Page): Promise<any> {
+  return page.evaluate(() => {
+    const key = Object.keys(localStorage).find((k) =>
+      k.endsWith(".mapping.v1"),
+    );
+    return key ? JSON.parse(localStorage.getItem(key)!) : null;
+  });
+}
+
+/**
+ * Rewrites the stored project and reloads into it. The live page flushes its
+ * own copy on pagehide, so the seed is written by an init script in the next
+ * document, after that flush and before the app reads the project back.
+ */
+async function reseed(page: Page, edit: (doc: any) => void) {
+  await expect.poll(async () => (await savedDoc(page)) !== null).toBe(true);
+  const doc = await savedDoc(page);
+  edit(doc);
+  await page.addInitScript((seed: string) => {
+    if (localStorage.getItem("test.seeded")) return;
+    localStorage.setItem("test.seeded", "1");
+    const key =
+      Object.keys(localStorage).find((k) => k.endsWith(".mapping.v1")) ??
+      "aperture.mapping.v1";
+    localStorage.setItem(key, seed);
+  }, JSON.stringify(doc));
+  await page.reload();
+  await expect(page.locator("main.dtRoot")).toBeVisible();
+}
+
+test("stepping back over an unanimated clip keeps walking through the gap", async ({
+  page,
+}) => {
+  await addClip(page);
+  await mixerDiamond(page).click();
+  await seek(page, CLIP / 2);
+  await mixerSlider(page).fill("0.4");
+  await expect.poll(async () => (await opacityKeys(page)).length).toBe(3);
+
+  // Three 3-second clips on one scene: the middle one shows no curve at all,
+  // so the Opacity row has a gap between clips 1 and 3.
+  await reseed(page, (doc) => {
+    const [one] = doc.play.show.clips;
+    const plain = structuredClone(one);
+    plain.id = "clip-plain";
+    plain.apexParamLanes = [];
+    const third = structuredClone(one);
+    third.id = "clip-third";
+    third.apexParamLanes = third.apexParamLanes.map((lane: any, i: number) => ({
+      ...lane,
+      id: "lane-third-" + i,
+      keyframes: lane.keyframes.map((k: any, j: number) => ({
+        ...k,
+        id: "key-third-" + i + "-" + j,
+      })),
+    }));
+    doc.play.show.clips = [one, plain, third];
+  });
+  await expect(clips(page)).toHaveCount(3);
+  await expect(rows(page)).toHaveCount(1);
+
+  const playhead = page.getByRole("slider", { name: "Playhead" });
+  const prev = header(page, "Opacity").getByRole("button", {
+    name: "Previous Opacity keyframe",
+  });
+  await seek(page, CLIP + CLIP / 2);
+  expect(Number(await playhead.getAttribute("aria-valuenow"))).toBe(
+    CLIP + CLIP / 2,
+  );
+  // Back once lands on clip 1's end key; back again must move on to its middle
+  // key rather than returning to the same tick.
+  await prev.click();
+  await expect(playhead).toHaveAttribute("aria-valuenow", String(CLIP));
+  await prev.click();
+  await expect(playhead).toHaveAttribute("aria-valuenow", String(CLIP / 2));
+  await prev.click();
+  await expect(playhead).toHaveAttribute("aria-valuenow", "0");
+
+  // The J shortcut takes the same path from the gap.
+  await seek(page, CLIP + CLIP / 2);
+  await header(page, "Opacity")
+    .getByRole("button", { name: "Opacity", exact: true })
+    .click();
+  await page.locator(".dtStatus").click();
+  await page.keyboard.press("j");
+  await expect(playhead).toHaveAttribute("aria-valuenow", String(CLIP));
+  await page.keyboard.press("j");
+  await expect(playhead).toHaveAttribute("aria-valuenow", String(CLIP / 2));
+});
+
+test("lanes on different slots get their own rows and their own Remove", async ({
+  page,
+}) => {
+  await addClip(page);
+  await mixerDiamond(page).click();
+  await expect(keys(page)).toHaveCount(2);
+
+  // Give the scene a named Foreground and Backdrop slot: clip 1 animates
+  // Foreground opacity, clip 2 Backdrop opacity. Sharing one row made the
+  // header say Foreground while its Remove deleted Backdrop's curve.
+  await reseed(page, (doc) => {
+    const scene = doc.play.show.scenes[0];
+    const foreground = scene.slots[0];
+    foreground.name = "Foreground";
+    const backdrop = structuredClone(foreground);
+    backdrop.slotID = "slot-backdrop";
+    backdrop.name = "Backdrop";
+    scene.slots.push(backdrop);
+
+    const [one] = doc.play.show.clips;
+    const two = structuredClone(one);
+    two.id = "clip-backdrop";
+    two.apexParamLanes = two.apexParamLanes.map((lane: any) => ({
+      ...lane,
+      id: "lane-backdrop",
+      slotID: backdrop.slotID,
+      keyframes: lane.keyframes.map((k: any, j: number) => ({
+        ...k,
+        id: "key-backdrop-" + j,
+      })),
+    }));
+    doc.play.show.clips = [one, two];
+  });
+  await expect(clips(page)).toHaveCount(2);
+  await expect(rows(page)).toHaveCount(2);
+  const foregroundRow = header(page, "Foreground Opacity");
+  const backdropRow = header(page, "Backdrop Opacity");
+  await expect(foregroundRow).toBeVisible();
+  await expect(backdropRow).toBeVisible();
+
+  // Over clip 2, Backdrop's Remove deletes clip 2's curve and leaves clip 1's.
+  await seek(page, CLIP + CLIP / 2);
+  await backdropRow
+    .getByRole("button", { name: "Remove Backdrop Opacity animation" })
+    .click();
+  await expect(rows(page)).toHaveCount(1);
+  await expect
+    .poll(async () =>
+      (await savedClips(page)).map((c) => c.apexParamLanes.length),
+    )
+    .toEqual([1, 0]);
+  expect((await savedClips(page))[0].apexParamLanes[0].slotID).not.toBe(
+    "slot-backdrop",
+  );
+});
+
+test("the end key of a very short piece can be dragged on its own", async ({
+  page,
+}) => {
+  await addClip(page);
+  await mixerDiamond(page).click();
+  await expect(keys(page)).toHaveCount(2);
+  await header(page, "Opacity")
+    .getByRole("button", { name: /^Expand / })
+    .click();
+  await expect(rows(page).first()).toHaveAttribute("data-expanded", "true");
+
+  // Split 0.15 s (90 ticks) from the end: at the default zoom the right piece
+  // is under 12 px wide, too narrow to draw its two end keys apart, so both
+  // sit at its centre. Grabbing right of centre must reach the end key.
+  await seek(page, CLIP - 90);
+  await page.locator(".dtStatus").click();
+  await page.keyboard.press("s");
+  await expect(clips(page)).toHaveCount(2);
+  await expect(pieces(page)).toHaveCount(2);
+  await expect.poll(async () => (await savedClips(page)).length).toBe(2);
+  const before = await opacityKeys(page, 1);
+  expect(before.map((k) => k.value)).toEqual([1, 1]);
+
+  const piece = (await pieces(page).nth(1).boundingBox())!;
+  expect(piece.width).toBeLessThan(12);
+  const x = piece.x + piece.width / 2 + 1.5;
+  const y = piece.y + 8; // the expanded plot's top inset, where value 1 sits
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 26, { steps: 4 });
+  await page.mouse.up();
+
+  // The end key moved; the start key, drawn at the same spot, did not.
+  await expect
+    .poll(async () => (await opacityKeys(page, 1))[1]?.value)
+    .toBeLessThan(0.9);
+  expect((await opacityKeys(page, 1))[0].value).toBe(1);
 });

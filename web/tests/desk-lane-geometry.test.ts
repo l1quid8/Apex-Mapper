@@ -239,6 +239,29 @@ test("two marks clamped onto the same x split the space at their midpoint", () =
     { id: "r", time: 1, value: 0.5 },
   ];
   assert.equal(hitKey({ x: 3, y: 50 }, two, tiny), two[0]);
+  // A 9 px piece, as a short split leaves at default zoom: both endpoints draw
+  // at its centre. Right of the pile reaches the trailing key, left the leading
+  // one, so the end key can still be grabbed and dragged.
+  const short = { width: 9, height: 100 };
+  const ends = [
+    { id: "k0", time: 0, value: 0.5 },
+    { id: "k1", time: 1, value: 0.5 },
+  ];
+  assert.deepEqual(
+    [0.5, 3, 4.5, 6, 8.5].map((x) => hitKey({ x, y: 50 }, ends, short)?.id),
+    ["k0", "k0", "k0", "k1", "k1"],
+  );
+  // Three keys piled at that centre each keep a stretch of the piece, split by
+  // where they sit in time: left of the pile, the middle, then the right.
+  const three = [
+    { id: "a", time: 0, value: 0.5 },
+    { id: "b", time: 0.5, value: 0.5 },
+    { id: "c", time: 1, value: 0.5 },
+  ];
+  assert.deepEqual(
+    [1, 5, 8].map((x) => hitKey({ x, y: 50 }, three, short)?.id),
+    ["a", "b", "c"],
+  );
   // Neighbours that clamp onto different x split at their midpoint: a pointer
   // left of the split reaches only the leading mark, right of it only the next.
   const narrow = { width: 16, height: 100 };
