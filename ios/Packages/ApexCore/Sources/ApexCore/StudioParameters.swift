@@ -380,29 +380,25 @@ public extension ShowClip {
     /// All automation lanes attached to this clip: slot parameter lanes from `extraFields["apexParamLanes"]`
     /// followed by effect lanes from `extraFields["apexFXLanes"]`. Setting splits them back by `effect`,
     /// so builds without effect curves never see an effect lane.
+    ///
+    /// Lanes this build cannot read — a newer web version's effect kind, dial key or slot parameter — are
+    /// invisible here but kept in `extraFields` verbatim, so re-saving a clip (a curve edit, a split) never
+    /// drops them. A lane is only removed once this build reads it and it is absent from `newValue`.
     var paramLanes: [ClipParamLane] {
         get {
-            let plain: [ClipParamLane] = decodeExtra(Self.paramLanesKey) ?? []
+            let plain: [LossyElement<ClipParamLane>] = decodeExtra(Self.paramLanesKey) ?? []
             let fx: [LossyElement<EffectLaneRecord>] = decodeExtra(Self.fxLanesKey) ?? []
-            return plain.filter { $0.effect == nil } + fx.compactMap { $0.value?.lane }
+            return plain.compactMap { $0.value }.filter { $0.effect == nil } + fx.compactMap { $0.value?.lane }
         }
         set {
-            encodeExtra(newValue.filter { $0.effect == nil }, key: Self.paramLanesKey)
-            // Keep effect lanes this build cannot read (a newer build's effect or dial, or a
-            // malformed entry) so editing or re-saving another lane never drops them.
-            let existing: [JSONValue] = decodeExtra(Self.fxLanesKey) ?? []
-            let preserved = existing.filter { raw in
-                guard let data = try? JSONEncoder().encode(raw),
-                      let record = try? JSONDecoder().decode(EffectLaneRecord.self, from: data),
-                      record.lane != nil else { return true }
-                return false
+            let plain = merged(Self.paramLanesKey, incoming: newValue.filter { $0.effect == nil }) {
+                !isReadable($0, as: ClipParamLane.self)
             }
-            let known: [JSONValue] = newValue.compactMap { lane in
-                guard let record = EffectLaneRecord(lane: lane),
-                      let data = try? JSONEncoder().encode(record) else { return nil }
-                return try? JSONDecoder().decode(JSONValue.self, from: data)
+            let fx = merged(Self.fxLanesKey, incoming: newValue.compactMap(EffectLaneRecord.init(lane:))) {
+                !isReadableEffectLane($0)
             }
-            encodeRawExtra(known + preserved, key: Self.fxLanesKey)
+            encodeRawExtra(plain, key: Self.paramLanesKey)
+            encodeRawExtra(fx, key: Self.fxLanesKey)
         }
     }
 
@@ -412,13 +408,62 @@ public extension ShowClip {
         return try? JSONDecoder().decode(T.self, from: data)
     }
 
-    private mutating func encodeExtra<T: Encodable>(_ value: [T], key: String) {
-        if value.isEmpty {
-            extraFields.removeValue(forKey: key)
-        } else if let data = try? JSONEncoder().encode(value),
-                  let json = try? JSONDecoder().decode(JSONValue.self, from: data) {
-            extraFields[key] = json
+    /// Rebuilds the stored lane array at `key`: a lane in `incoming` replaces the stored one with the
+    /// same id in place, a stored lane `keep` accepts is kept where it sits, any other stored lane was
+    /// read and then removed so it goes, and genuinely new lanes go at the end. Keeps row order stable.
+    private func merged<T: Encodable>(
+        _ key: String,
+        incoming: [T],
+        keep: (JSONValue) -> Bool
+    ) -> [JSONValue] {
+        var byID: [String: JSONValue] = [:]
+        var fresh: [String] = []
+        for lane in incoming {
+            guard let json = jsonValue(lane), let id = laneID(json) else { continue }
+            if byID.updateValue(json, forKey: id) == nil { fresh.append(id) }
         }
+        var out: [JSONValue] = []
+        for raw in rawLanes(key) {
+            guard let id = laneID(raw) else {
+                out.append(raw)
+                continue
+            }
+            if let replacement = byID.removeValue(forKey: id) {
+                out.append(replacement)
+            } else if keep(raw) {
+                out.append(raw)
+            }
+        }
+        return out + fresh.compactMap { byID[$0] }
+    }
+
+    /// The stored lane array at `key`, entry by entry, without dropping any of them.
+    private func rawLanes(_ key: String) -> [JSONValue] {
+        guard case .array(let items)? = extraFields[key] else { return [] }
+        return items
+    }
+
+    private func laneID(_ raw: JSONValue) -> String? {
+        guard case .object(let fields) = raw, case .string(let id)? = fields["id"] else { return nil }
+        return id
+    }
+
+    /// True when this build can decode `raw` as `T`, i.e. it would show it to the user.
+    private func isReadable<T: Decodable>(_ raw: JSONValue, as type: T.Type) -> Bool {
+        guard let data = try? JSONEncoder().encode(raw) else { return false }
+        return (try? JSONDecoder().decode(type, from: data)) != nil
+    }
+
+    /// True when `raw` is an effect lane this build can read: a known effect and dial with keyframes.
+    private func isReadableEffectLane(_ raw: JSONValue) -> Bool {
+        guard let data = try? JSONEncoder().encode(raw),
+              let record = try? JSONDecoder().decode(EffectLaneRecord.self, from: data) else { return false }
+        return record.lane != nil
+    }
+
+    private func jsonValue<T: Encodable>(_ value: T) -> JSONValue? {
+        guard let data = try? JSONEncoder().encode(value) else { return nil }
+        return try? JSONDecoder().decode(JSONValue.self, from: data)
     }
 
     private mutating func encodeRawExtra(_ values: [JSONValue], key: String) {
