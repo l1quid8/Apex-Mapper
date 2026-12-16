@@ -32,7 +32,7 @@ import {
 } from "../keys";
 import { laneFormat, laneLabel } from "../laneFormat";
 import {
-  automationRows,
+  automationRowsFor,
   pieceAt as rowPieceAt,
   stepTarget,
   type AutomationRow,
@@ -85,10 +85,9 @@ function inside(app: Studio, ref: LaneRef) {
 }
 
 function rowForLane(app: Studio, laneID: string) {
-  const clips = app.doc.play.show.clips,
-    at = starts(clips),
-    end = total(clips);
-  const row = automationRows(clips, at, () => "").find((r) =>
+  const show = app.doc.play.show,
+    end = total(show.clips);
+  const row = automationRowsFor(show.clips, show.scenes).find((r) =>
     r.entries.some((e) => e.lane.id === laneID),
   );
   if (!row) return;
@@ -222,14 +221,11 @@ export function Timeline({
   const selected = clips.find((c) => c.id === selection.clipID);
   const sceneOf = (c: Clip) => show.scenes.find((s) => s.id === c.sceneID);
 
-  // One row per animated target across all clips, so a split shows the two
-  // halves side by side on one row instead of stacking a second row below.
-  const rows = automationRows(clips, at, (lane, clip) => {
-    const scene = sceneOf(clip),
-      many = (scene?.slots.length ?? 0) > 1;
-    const slot = scene?.slots.find((s) => s.slotID === lane.slotID);
-    return (many && slot ? slot.name + " " : "") + laneLabel(lane);
-  });
+  // One row per animated target and slot across all clips, so a split shows
+  // the two halves side by side on one row instead of stacking a second row
+  // below, while two different slots never share a row — even two slots with
+  // the same name, which the row numbers apart.
+  const rows = automationRowsFor(clips, show.scenes);
   const laneIDs = (row: AutomationRow) => row.entries.map((e) => e.lane.id);
   // Expansion is keyed by the row, not by lane ids, so it survives a split,
   // an undo or deleting one half: the target keeps its row.
@@ -437,7 +433,13 @@ export function Timeline({
                 selectedID={selection.clipID}
                 onSelect={(id) => select(id)}
                 onMenu={(clipID, x, y) => {
-                  select(clipID);
+                  // Keep a curve of the right-clicked clip selected, so Split
+                  // from the menu carries that lane to the right half just as
+                  // the S shortcut does; another clip's curve is cleared.
+                  select(
+                    clipID,
+                    selection.clipID === clipID ? selection.laneID : null,
+                  );
                   setMenu({ clipID, x, y });
                 }}
               />
