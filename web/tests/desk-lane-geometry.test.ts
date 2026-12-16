@@ -1,14 +1,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  BEND_HALF,
   FLAT,
+  KEY_HALF,
+  KEY_HALF_COLLAPSED,
   bendHandles,
   bendText,
   dragBend,
   dragKey,
+  drawnX,
   hitBend,
   hitKey,
   hitSegment,
+  keyHalf,
   nudgeBend,
   keyPoint,
   nudgeKey,
@@ -189,6 +194,103 @@ test("nudgeBend moves the handle the way the arrow points", () => {
   for (let i = 0; i < 3; i++)
     h = { ...h, bend: nudgeBend(h, "ArrowUp", false)! };
   assert.equal(h.bend, 0.15);
+});
+
+test("drawnX keeps a mark inside its piece and centres it on a tiny one", () => {
+  // A mark wants to sit at the piece's very edge; it is pulled half inside.
+  assert.equal(drawnX(0, 400, KEY_HALF), KEY_HALF);
+  assert.equal(drawnX(400, 400, KEY_HALF), 400 - KEY_HALF);
+  assert.equal(drawnX(200, 400, KEY_HALF), 200);
+  // Collapsed diamonds reach further, so they are pulled further in.
+  assert.ok(KEY_HALF_COLLAPSED > KEY_HALF);
+  assert.equal(drawnX(0, 400, KEY_HALF_COLLAPSED), KEY_HALF_COLLAPSED);
+  assert.equal(drawnX(0, 400, BEND_HALF), BEND_HALF);
+  // A piece too narrow for both halves centres the mark instead of going negative.
+  assert.equal(drawnX(0, 6, KEY_HALF), 3);
+  assert.equal(drawnX(6, 6, KEY_HALF), 3);
+  // Once a piece is wide enough for both halves, no mark ever leaves it.
+  for (const w of [13, 40, 400]) {
+    for (const x of [-5, 0, w / 2, w, w + 5]) {
+      const d = drawnX(x, w, KEY_HALF_COLLAPSED);
+      assert.ok(
+        d - KEY_HALF_COLLAPSED >= -1e-9 && d + KEY_HALF_COLLAPSED <= w + 1e-9,
+      );
+    }
+  }
+});
+
+test("hitKey measures marks where they are drawn, not where the curve is", () => {
+  // The end keys sit at the piece's edges on the curve but are drawn 5.75px in.
+  // A pointer on the drawn dot hits it; a pointer out past the edge does not.
+  assert.equal(hitKey({ x: KEY_HALF, y: 80 }, keys, size)?.id, "a");
+  assert.equal(
+    hitKey({ x: size.width - KEY_HALF, y: 80 }, keys, size)?.id,
+    "d",
+  );
+  assert.equal(hitKey({ x: -20, y: 80 }, keys, size), null);
+  assert.equal(hitKey({ x: size.width + 20, y: 80 }, keys, size), null);
+});
+
+test("two marks clamped onto the same x split the space at their midpoint", () => {
+  // A 6px piece: both keys clamp to x = 3, so the midpoint is 3 too.
+  const tiny = { width: 6, height: 100 };
+  const two = [
+    { id: "l", time: 0, value: 0.5 },
+    { id: "r", time: 1, value: 0.5 },
+  ];
+  assert.equal(hitKey({ x: 3, y: 50 }, two, tiny), two[0]);
+  // Neighbours that clamp onto different x split at their midpoint: a pointer
+  // left of the split reaches only the leading mark, right of it only the next.
+  const narrow = { width: 16, height: 100 };
+  const pair = [
+    { id: "first", time: 0, value: 0.5 },
+    { id: "second", time: 1, value: 0.5 },
+  ];
+  const lx = drawnX(0, narrow.width, KEY_HALF),
+    rx = drawnX(narrow.width, narrow.width, KEY_HALF);
+  assert.equal(hitKey({ x: lx, y: 50 }, pair, narrow)?.id, "first");
+  assert.equal(hitKey({ x: rx, y: 50 }, pair, narrow)?.id, "second");
+  const mid = (lx + rx) / 2;
+  assert.equal(hitKey({ x: mid - 0.5, y: 50 }, pair, narrow)?.id, "first");
+  assert.equal(hitKey({ x: mid + 0.5, y: 50 }, pair, narrow)?.id, "second");
+});
+
+test("two pieces either side of a seam keep their end marks apart", () => {
+  // The left piece's last key and the right piece's first key sit at the seam
+  // in time, but each is drawn inside its own piece, so the boxes cannot meet.
+  const left = { width: 100, height: 100 },
+    right = { width: 100, height: 100 };
+  const l = drawnX(left.width, left.width, KEY_HALF);
+  const r = drawnX(0, right.width, KEY_HALF);
+  assert.ok(l + KEY_HALF <= left.width);
+  assert.ok(r - KEY_HALF >= 0);
+  // A pointer just inside the left piece reaches the left end key, not the
+  // right one, and the other way round.
+  const lk = [{ id: "lk", time: 1, value: 0.5 }];
+  const rk = [{ id: "rk", time: 0, value: 0.5 }];
+  assert.equal(hitKey({ x: left.width - 0.5, y: 50 }, lk, left)?.id, "lk");
+  assert.equal(hitKey({ x: 0.5, y: 50 }, rk, right)?.id, "rk");
+});
+
+test("bend handles are contained the same way as keyframes", () => {
+  const rising = [
+    { id: "a", time: 0, value: 0.2 },
+    { id: "b", time: 1, value: 0.9 },
+  ];
+  const h = bendHandles(rising)[0];
+  // A roomy piece leaves the handle at mid-time, where the curve is.
+  const roomy = { width: 400, height: 100 };
+  assert.equal(drawnX(h.time * roomy.width, roomy.width, BEND_HALF), 200);
+  // A piece too narrow for the diamond centres the handle, still inside.
+  const tiny = { width: 8, height: 100 };
+  const x = drawnX(h.time * tiny.width, tiny.width, BEND_HALF);
+  assert.equal(x, 4);
+  const y = (1 - h.value) * tiny.height;
+  assert.equal(hitBend({ x, y }, [h], tiny)?.id, "a");
+  // A piece just wide enough keeps the diamond's edges inside its own bounds.
+  const narrow = { width: 13, height: 100 };
+  const nx = drawnX(h.time * narrow.width, narrow.width, BEND_HALF);
+  assert.ok(nx - BEND_HALF >= 0 && nx + BEND_HALF <= narrow.width);
 });
 
 test("bendText reads Straight or a signed percent", () => {

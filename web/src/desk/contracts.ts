@@ -153,28 +153,37 @@ export type ClipTrackProps = {
   onMenu: (clipID: string, x: number, y: number) => void;
 };
 
+/**
+ * One automation row: every clip that animates the same target, in order.
+ * The pieces sit side by side on the shared axis so a split cuts the curve at
+ * the playhead instead of stacking a second row underneath.
+ */
 export type LaneRowProps = {
-  clip: Clip;
-  lane: AnyLane;
-  /** Px from the start of the timeline to the start of this clip. */
-  clipStartPx: number;
+  entries: { clip: Clip; lane: AnyLane; startTicks: number }[];
+  /** The row's header text, shared by every piece. */
+  label: string;
   scale: TimeScale;
   expanded: boolean;
   selected: boolean;
   /** Formats a normalized 0…1 curve value in the parameter's own units. */
   format: (value: number) => string;
-  /** `time` is 0…1 of the clip; `value` is 0…1. */
-  onAddKey: (time: number, value: number) => void;
-  onMoveKey: (keyID: string, time: number, value: number) => void;
-  onDeleteKey: (keyID: string) => void;
+  /** `time` is 0…1 of the lane's clip; `value` is 0…1. */
+  onAddKey: (lane: AnyLane, time: number, value: number) => void;
+  onMoveKey: (
+    lane: AnyLane,
+    keyID: string,
+    time: number,
+    value: number,
+  ) => void;
+  onDeleteKey: (lane: AnyLane, keyID: string) => void;
   /**
    * Sets the bend (-1…1, 0 = straight) of the segment that starts at
    * `keyID`. A handle drag reports many of these inside one gesture.
    */
-  onBendKey: (keyID: string, bend: number) => void;
+  onBendKey: (lane: AnyLane, keyID: string, bend: number) => void;
   /** Called on pointer down and up so a drag is one undo step. */
   onGesture: (phase: "begin" | "end") => void;
-  onSelect: () => void;
+  onSelect: (lane: AnyLane) => void;
 };
 
 export type LaneHeaderProps = {

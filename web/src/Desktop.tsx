@@ -66,6 +66,7 @@ import {
 } from "./desk/timeline/clipActions";
 import {
   findLaneRef,
+  selectionAfterSplit,
   stepLaneKey,
   Timeline,
   toggleLaneKey,
@@ -692,9 +693,18 @@ export function Desktop({
     {
       playPause: app.togglePlay,
       split: () => {
-        const id =
-          selection.clipID ?? resolve(clips, app.playheadTicks)?.clip.id;
-        if (id && !splitAtPlayhead(app, id))
+        const atPlayhead = resolve(clips, app.playheadTicks)?.clip.id;
+        const id = selection.clipID ?? atPlayhead;
+        const right =
+          (id && splitAtPlayhead(app, id)) ||
+          (atPlayhead && atPlayhead !== id
+            ? splitAtPlayhead(app, atPlayhead)
+            : null);
+        if (right) {
+          setSelection(selectionAfterSplit(app, selection, right));
+          return;
+        }
+        if (id || atPlayhead)
           app.toast("Move the playhead inside the clip to split it");
       },
       delete: () => {
