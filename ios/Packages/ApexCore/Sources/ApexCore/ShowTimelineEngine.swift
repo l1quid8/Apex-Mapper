@@ -842,6 +842,28 @@ public enum ShowTimelineEngine {
         right.sourceStartTicks = rightSourceStart
         right.durationTicks = rightDuration
 
+        // Cut each automation lane at the split, as web `split` does, so each half keeps
+        // only its own part of the curve instead of replaying the whole curve.
+        let lanes = target.clip.paramLanes
+        if !lanes.isEmpty {
+            let ratio = Double(leftDuration) / Double(target.clip.durationTicks)
+            var leftLanes: [ClipParamLane] = []
+            var rightLanes: [ClipParamLane] = []
+            for lane in lanes {
+                if let cut = lane.splitting(at: ratio) {
+                    leftLanes.append(cut.left)
+                    rightLanes.append(cut.right)
+                } else {
+                    var copy = lane
+                    copy.id = UUID().uuidString
+                    leftLanes.append(lane)
+                    rightLanes.append(copy)
+                }
+            }
+            left.paramLanes = leftLanes
+            right.paramLanes = rightLanes
+        }
+
         show.clips[target.index] = left
         show.clips.insert(right, at: target.index + 1)
         return (left, right)
