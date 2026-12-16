@@ -1,0 +1,16 @@
+/* The launch splash covers the editor until it has faded; it matches iOS's LaunchBackground. */
+.launchSplash {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  background: #07080c;
+  opacity: 1;
+  transition-property: opacity;
+  transition-timing-function: ease-in-out;
+}
+.launchSplash.fading {
+  opacity: 0;
+  pointer-events: none;
+}
