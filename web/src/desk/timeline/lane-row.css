@@ -13,13 +13,22 @@
   touch-action: none;
   user-select: none;
   background: var(--ui-veil-3);
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
-  box-shadow: inset 0 -1px 0 var(--line);
+  /* Edges are drawn inside, not as borders, so the piece's full width is plot
+     area: two halves of a split then meet at the seam with nothing between. */
+  box-shadow:
+    inset 1px 0 0 var(--line),
+    inset -1px 0 0 var(--line),
+    inset 0 -1px 0 var(--line);
 }
 .dkLaneSvg {
+  /* Covers the border box, so geometry x runs 0…width edge to edge and the
+     curve of one piece meets the next at the seam with no gap and no overlap.
+     Clipped so narrow pieces cannot paint or steal pointer events across a cut. */
+  position: absolute;
+  left: 0;
+  top: 0;
   display: block;
-  overflow: visible;
+  overflow: hidden;
 }
 .dkLaneBase {
   stroke: var(--line);

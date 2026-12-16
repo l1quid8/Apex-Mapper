@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
+// Split pieces on one shared row: the seam stays put, both halves keep their
+// own curve and bends, and only the piece under the finger moves.
+
 // Animation in the dockable workspace: the diamond beside a slider keys the
 // playhead, and every animated parameter is a row under its clip on the
 // timeline's one time axis.
@@ -318,4 +321,184 @@ test("animating targets the playhead occurrence of a repeated scene", async ({
     "aria-pressed",
     "true",
   );
+});
+
+// Splitting an animated clip on the timeline. The playhead is put on a key so
+// the row has two non-flat segments, the second one is bent, then the playhead
+// moves off the key so the cut lands inside the bent segment.
+async function animatedBent(page: Page) {
+  await addClip(page);
+  await mixerDiamond(page).click();
+  await expect(keys(page)).toHaveCount(2);
+  await seek(page, CLIP / 2);
+  await mixerSlider(page).fill("0.4");
+  await expect(keys(page)).toHaveCount(3);
+  await header(page, "Opacity")
+    .getByRole("button", { name: /^Expand / })
+    .click();
+  const handle = rows(page)
+    .first()
+    .getByRole("slider", { name: "Bend, segment 2 of 2" });
+  await handle.focus();
+  await page.keyboard.press("Shift+ArrowUp");
+  await page.keyboard.press("Shift+ArrowUp");
+  await expect(handle).toHaveAttribute("aria-valuetext", "+50%");
+  await seek(page, CLIP * 0.75);
+}
+const laneKeys = (clip: SavedClip) =>
+  clip.apexParamLanes[0]?.keyframes.map((k) => ({ ...k })) ?? [];
+
+/** The two pieces on the row, left first. */
+const pieces = (page: Page) => rows(page).first().locator(".dkLaneClip");
+
+async function splitAtPlayhead(page: Page) {
+  await page.locator(".dtStatus").click();
+  await page.keyboard.press("s");
+  await expect(clips(page)).toHaveCount(2);
+}
+
+test("splitting an animated clip keeps one row, aligned to both pieces", async ({
+  page,
+}) => {
+  await animatedBent(page);
+  await splitAtPlayhead(page);
+
+  // One row, still expanded, holding both pieces. Before the shared rows a
+  // split stacked a second copy of the row underneath.
+  await expect(rows(page)).toHaveCount(1);
+  await expect(rows(page).first()).toHaveAttribute("data-expanded", "true");
+  await expect(pieces(page)).toHaveCount(2);
+
+  // Each piece sits exactly over its clip, edge to edge at the cut.
+  const lb = (await pieces(page).nth(0).boundingBox())!;
+  const rb = (await pieces(page).nth(1).boundingBox())!;
+  const lc = (await clips(page).nth(0).boundingBox())!;
+  const rc = (await clips(page).nth(1).boundingBox())!;
+  expect(Math.abs(lb.x - lc.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(lb.width - lc.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(rb.x - rc.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(rb.width - rc.width)).toBeLessThanOrEqual(1);
+  expect(lb.x + lb.width).toBeCloseTo(rb.x, 1);
+
+  // The bent segment was refitted on both sides of the cut: the left piece's
+  // two segments and the right piece's one both carry a bend, and the cut lands
+  // on the same value either side.
+  await expect(pieces(page).nth(0).locator(".dkLaneBend")).toHaveCount(2);
+  await expect(pieces(page).nth(1).locator(".dkLaneBend")).toHaveCount(1);
+  const seam = async (piece: number, end: "start" | "end") => {
+    const text = (await pieces(page)
+      .nth(piece)
+      .locator("polyline")
+      .getAttribute("points"))!;
+    const list = text.trim().split(/\s+/);
+    // The line runs edge to edge, so its last point is the seam itself.
+    const pair = end === "end" ? list[list.length - 1] : list[0];
+    return Number(pair.split(",")[1]);
+  };
+  expect(await seam(0, "end")).toBeCloseTo(await seam(1, "start"), 1);
+  // The saved halves agree on the cut's value too.
+  await expect.poll(async () => (await savedClips(page)).length).toBe(2);
+  const saved = await savedClips(page);
+  expect(laneKeys(saved[0]).at(-1)!.value).toBeCloseTo(
+    laneKeys(saved[1])[0].value,
+    4,
+  );
+});
+
+test("the keyframe at the cut drags only its own piece", async ({ page }) => {
+  await animatedBent(page);
+  await splitAtPlayhead(page);
+  await expect.poll(async () => (await savedClips(page)).length).toBe(2);
+  const before = await savedClips(page);
+  const rightBefore = laneKeys(before[1]);
+
+  // The left piece's last key sits against the cut; dragging it down must not
+  // move the right piece's first key, which starts at the same place.
+  const last = pieces(page)
+    .nth(0)
+    .getByRole("slider", { name: /^Keyframe 3 of 3/ });
+  const box = (await last.boundingBox())!;
+  const x = box.x + box.width / 2,
+    y = box.y + box.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 26, { steps: 4 });
+  await page.mouse.up();
+
+  await expect
+    .poll(
+      async () =>
+        (await savedClips(page))[0].apexParamLanes[0].keyframes[2].value,
+    )
+    .toBeLessThan(before[0].apexParamLanes[0].keyframes[2].value - 0.2);
+  expect(laneKeys((await savedClips(page))[1])).toEqual(rightBefore);
+  await expect(clips(page)).toHaveCount(2);
+});
+
+test("two curves stay two rows through a split, and Undo restores the clip", async ({
+  page,
+}) => {
+  await addClip(page);
+  await mixerDiamond(page).click();
+  await seek(page, CLIP / 2);
+  await mixerSlider(page).fill("0.4");
+  await inspector(page).getByRole("tab", { name: "FX" }).click();
+  await inspector(page).getByTitle("Add pre-crop effect").click();
+  await inspector(page).locator(".effects .palette button").first().click();
+  await inspector(page).locator(".effects .params .dtAnimate").first().click();
+  await expect(rows(page)).toHaveCount(2);
+  await expect
+    .poll(async () => (await savedClips(page))[0]?.apexFXLanes?.length ?? 0)
+    .toBe(1);
+
+  await splitAtPlayhead(page);
+  // Two curves on two rows, not four.
+  await expect(rows(page)).toHaveCount(2);
+  for (let i = 0; i < 2; i++)
+    await expect(rows(page).nth(i).locator(".dkLaneClip")).toHaveCount(2);
+
+  await page.getByRole("button", { name: "Undo", exact: true }).click();
+  await expect(clips(page)).toHaveCount(1);
+  await expect(rows(page)).toHaveCount(2);
+  for (let i = 0; i < 2; i++)
+    await expect(rows(page).nth(i).locator(".dkLaneClip")).toHaveCount(1);
+  const saved = await savedClips(page);
+  expect(saved).toHaveLength(1);
+  expect(saved[0].apexParamLanes[0].keyframes).toHaveLength(3);
+  // The FX dial was keyed at the playhead too, so it keeps its three keys.
+  expect(saved[0].apexFXLanes![0].keyframes).toHaveLength(3);
+});
+
+test("shortcuts step across a split seam and split the right half cleanly", async ({
+  page,
+}) => {
+  await animatedBent(page);
+  // Select the Opacity row before splitting at 75% (tick 1350).
+  await header(page, "Opacity")
+    .getByRole("button", { name: "Opacity", exact: true })
+    .click();
+  await splitAtPlayhead(page);
+
+  // Right after splitting, the row stays selected and J/L step across the cut.
+  const playhead = page.getByRole("slider", { name: "Playhead" });
+  await page.keyboard.press("l");
+  await expect(playhead).toHaveAttribute("aria-valuenow", String(CLIP));
+  await page.keyboard.press("j");
+  const cut = Number(await playhead.getAttribute("aria-valuenow"));
+  expect(cut).toBeGreaterThan(CLIP / 2);
+  expect(cut).toBeLessThan(CLIP);
+  // One more J skips the coincident cut key and reaches the left half's mid key.
+  await page.keyboard.press("j");
+  expect(Number(await playhead.getAttribute("aria-valuenow"))).toBeLessThan(
+    cut - 100,
+  );
+
+  // Seeking into the right half and pressing S splits the right half instead of
+  // refusing because of a stale left-clip selection.
+  await seek(page, Math.round((cut + CLIP) / 2));
+  await page.locator(".dtStatus").click();
+  await page.keyboard.press("s");
+  await expect(clips(page)).toHaveCount(3);
+  await expect(rows(page)).toHaveCount(1);
+  await expect(pieces(page)).toHaveCount(3);
 });

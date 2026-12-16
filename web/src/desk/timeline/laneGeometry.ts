@@ -19,29 +19,80 @@ const roundBend = (v: number) => Math.round(clampBend(v) * 1e6) / 1e6 || 0;
 /** A segment whose ends differ by less than this cannot visibly bend. */
 export const FLAT = 0.01;
 
+/** Drawn half-extent of an expanded keyframe dot: r 5 plus half its 1.5 stroke. */
+export const KEY_HALF = 5.75;
+/**
+ * Drawn half-extent of a collapsed keyframe diamond: an 8 px square turned 45°
+ * reaches 4·√2 across, plus half its 1.5 stroke.
+ */
+export const KEY_HALF_COLLAPSED = 4 * Math.SQRT2 + 0.75;
+/** Drawn half-extent of a bend handle diamond: a 7 px square, likewise. */
+export const BEND_HALF = 3.5 * Math.SQRT2 + 0.75;
+
 export const keyPoint = (k: CurvePoint, size: Size): Point => ({
   x: k.time * size.width,
   y: (1 - k.value) * size.height,
 });
 
-/** The keyframe nearest to `point` by 2-D distance within `radius`, else null. */
+/**
+ * The x a mark is actually drawn at: `x` pulled `half` px inside a `width`
+ * piece so it never overhangs a neighbouring piece across a split seam. A
+ * piece too narrow to hold both halves centres the mark instead.
+ */
+export const drawnX = (x: number, width: number, half: number) =>
+  width <= half * 2 ? width / 2 : Math.min(width - half, Math.max(half, x));
+
+/** Drawn half-extent for a row: expanded dots, or collapsed diamonds. */
+export const keyHalf = (expanded: boolean) =>
+  expanded ? KEY_HALF : KEY_HALF_COLLAPSED;
+
+/**
+ * The mark nearest to `point` by 2-D distance within `radius`, else null.
+ * Marks are measured where they are drawn, pulled `half` px inside the piece,
+ * and two marks close together split the space between them at their midpoint
+ * so a trailing mark can never bury the leading one. `keys` must be in time
+ * order. Neighbours that clamp onto the same x do not split anything.
+ */
 export function hitKey<K extends CurvePoint>(
   point: Point,
   keys: readonly K[],
   size: Size,
   radius = 9,
+  half = KEY_HALF,
 ): K | null {
-  let best: K | null = null,
-    bestD = radius;
-  for (const k of keys) {
-    const p = keyPoint(k, size),
-      d = Math.hypot(p.x - point.x, p.y - point.y);
-    if (d <= bestD) {
-      best = k;
-      bestD = d;
+  let near: K | null = null,
+    nearD = Infinity,
+    any: K | null = null,
+    anyD = Infinity;
+  const xs = keys.map((k) => drawnX(k.time * size.width, size.width, half));
+  const ys = keys.map((k) => keyPoint(k, size).y);
+  // Two marks only crowd each other when they are close in height as well.
+  const crowds = (i: number, j: number) =>
+    j >= 0 &&
+    j < keys.length &&
+    xs[j] !== xs[i] &&
+    Math.abs(ys[j] - ys[i]) < radius * 2;
+  keys.forEach((k, i) => {
+    const x = xs[i],
+      y = ys[i];
+    const d = Math.hypot(x - point.x, y - point.y);
+    if (d > radius) return;
+    if (d < anyD) {
+      any = k;
+      anyD = d;
     }
-  }
-  return best;
+    // Its own share of the width: up to the midpoint of each crowding neighbour.
+    if (point.x > x && crowds(i, i + 1) && point.x > (x + xs[i + 1]) / 2)
+      return;
+    if (point.x < x && crowds(i, i - 1) && point.x < (x + xs[i - 1]) / 2)
+      return;
+    if (d < nearD) {
+      near = k;
+      nearD = d;
+    }
+  });
+  // A mark outside its share only wins when nothing inside it is in reach.
+  return near ?? any;
 }
 
 /** Time and value under `point`, clamped to 0…1. Value is 0 with no height. */
@@ -142,7 +193,7 @@ export function hitBend(
   size: Size,
   radius = 8,
 ): BendHandle | null {
-  return hitKey(point, handles, size, radius);
+  return hitKey(point, handles, size, radius, BEND_HALF);
 }
 
 /**

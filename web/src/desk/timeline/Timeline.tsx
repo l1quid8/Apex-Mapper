@@ -31,9 +31,15 @@ import {
   writeKey,
 } from "../keys";
 import { laneFormat, laneLabel } from "../laneFormat";
+import {
+  automationRows,
+  pieceAt as rowPieceAt,
+  stepTarget,
+  type AutomationRow,
+} from "./automationRows";
 import { AudioHeader, AudioRow } from "./AudioRow";
 import { ClipTrack } from "./ClipTrack";
-import { clipActions } from "./clipActions";
+import { clipActions, splitAtPlayhead } from "./clipActions";
 import { starts } from "./clipMath";
 import { DurationField } from "./DurationField";
 import { LaneHeader } from "./LaneHeader";
@@ -78,37 +84,88 @@ function inside(app: Studio, ref: LaneRef) {
     : null;
 }
 
+function rowForLane(app: Studio, laneID: string) {
+  const clips = app.doc.play.show.clips,
+    at = starts(clips),
+    end = total(clips);
+  const row = automationRows(clips, at, () => "").find((r) =>
+    r.entries.some((e) => e.lane.id === laneID),
+  );
+  if (!row) return;
+  const entry = rowPieceAt(row.entries, app.playheadTicks, end, laneID);
+  return {
+    row,
+    entry,
+    index: row.entries.indexOf(entry),
+    rawLocal: (app.playheadTicks - entry.startTicks) / entry.clip.durationTicks,
+  };
+}
+
+/**
+ * Selection after splitting a clip: moves to the new right half (where the
+ * playhead now sits) and keeps the selected automation row on that right half.
+ */
+export function selectionAfterSplit(
+  app: Studio,
+  selection: Selection,
+  rightClipID: string,
+): Selection {
+  if (!selection.laneID) return { clipID: rightClipID, laneID: null };
+  const found = rowForLane(app, selection.laneID);
+  const rightLane = found?.row.entries.find(
+    (e) => e.clip.id === rightClipID,
+  )?.lane;
+  return { clipID: rightClipID, laneID: rightLane?.id ?? null };
+}
+
 /** Adds a keyframe under the playhead, or removes the interior one there. */
 export function toggleLaneKey(app: Studio, ref: LaneRef) {
-  const time = inside(app, ref),
-    name = laneLabel(ref.lane);
+  // When a split piece on a shared row is selected and the playhead has moved
+  // onto another piece on the same row, act on the piece under the playhead.
+  const active =
+    inside(app, ref) !== null
+      ? ref
+      : (rowForLane(app, ref.lane.id)?.entry ?? ref);
+  const time = inside(app, active),
+    name = laneLabel(active.lane);
   if (time === null) {
     app.toast("Move the playhead over this clip to add a keyframe");
     return;
   }
-  const key = keyAt(ref.lane, time);
+  const key = keyAt(active.lane, time);
   if (!key) {
     app.edit(
       "Add keyframe · " + name,
-      () => writeKey(ref.lane, time, evaluate(ref.lane, time)),
+      () => writeKey(active.lane, time, evaluate(active.lane, time)),
       true,
     );
     return;
   }
-  const i = ref.lane.keyframes.indexOf(key);
-  if (i === 0 || i === ref.lane.keyframes.length - 1) {
+  const i = active.lane.keyframes.indexOf(key);
+  if (i === 0 || i === active.lane.keyframes.length - 1) {
     app.toast("The first and last keyframes stay");
     return;
   }
   app.edit(
     "Remove keyframe · " + name,
-    () => deleteKey(ref.lane, key.id),
+    () => deleteKey(active.lane, key.id),
     true,
   );
 }
 
-/** Moves the playhead to the lane's previous (-1) or next (1) keyframe. */
+/** Moves the playhead to the row's previous (-1) or next (1) keyframe. */
 export function stepLaneKey(app: Studio, ref: LaneRef, dir: -1 | 1) {
+  const found = rowForLane(app, ref.lane.id);
+  if (found) {
+    const ticks = stepTarget(
+      found.row.entries,
+      found.index,
+      found.rawLocal,
+      dir,
+    );
+    if (ticks !== undefined) app.seek(ticks);
+    return;
+  }
   const local = (app.playheadTicks - ref.startTicks) / ref.clip.durationTicks;
   const key = neighbourKey(ref.lane, local, dir);
   if (key)
@@ -167,29 +224,44 @@ export function Timeline({
   const selected = clips.find((c) => c.id === selection.clipID);
   const sceneOf = (c: Clip) => show.scenes.find((s) => s.id === c.sceneID);
 
-  const named = clips.flatMap((clip, i) => {
+  // One row per animated target across all clips, so a split shows the two
+  // halves side by side on one row instead of stacking a second row below.
+  const rows = automationRows(clips, at, (lane, clip) => {
     const scene = sceneOf(clip),
       many = (scene?.slots.length ?? 0) > 1;
-    return lanesOf(clip).map((lane) => {
-      const slot = scene?.slots.find((s) => s.slotID === lane.slotID);
-      return {
-        ref: { clip, lane, startTicks: at[i] } as LaneRef,
-        name: (many && slot ? slot.name + " " : "") + laneLabel(lane),
-        index: i,
-        open: expanded.has(lane.id),
-      };
-    });
+    const slot = scene?.slots.find((s) => s.slotID === lane.slotID);
+    return (many && slot ? slot.name + " " : "") + laneLabel(lane);
   });
-  // The clip number is added only where two clips animate the same thing.
-  const rows = named.map((row) => ({
-    ...row,
-    label: named.some((r) => r.name === row.name && r.index !== row.index)
-      ? row.name + " · " + (row.index + 1)
-      : row.name,
-  }));
+  const laneIDs = (row: AutomationRow) => row.entries.map((e) => e.lane.id);
+  // Expansion is keyed by the row, not by lane ids, so it survives a split,
+  // an undo or deleting one half: the target keeps its row.
+  const isOpen = (row: AutomationRow) => expanded.has(row.key);
+  const isRowSelected = (row: AutomationRow) =>
+    laneIDs(row).some((id) => id === selection.laneID);
+  /** The piece a header action acts on, and the playhead as 0…1 inside it. */
+  const pieceAt = (row: AutomationRow) => {
+    const entry = rowPieceAt(
+      row.entries,
+      app.playheadTicks,
+      end,
+      selection.laneID,
+    );
+    const rawLocal =
+      (app.playheadTicks - entry.startTicks) / entry.clip.durationTicks;
+    return {
+      ref: {
+        clip: entry.clip,
+        lane: entry.lane,
+        startTicks: entry.startTicks,
+      } as LaneRef,
+      index: row.entries.indexOf(entry),
+      local: clamp(rawLocal),
+      rawLocal,
+    };
+  };
   const rowsHeight =
     metrics.clip +
-    rows.reduce((h, r) => h + (r.open ? metrics.curve : metrics.lane), 0) +
+    rows.reduce((h, r) => h + (isOpen(r) ? metrics.curve : metrics.lane), 0) +
     metrics.audio;
   const track = show.apexAudioTrack;
   const width = Math.max(
@@ -199,33 +271,47 @@ export function Timeline({
 
   const select = (clipID: string | null, laneID: string | null = null) =>
     onSelection({ clipID, laneID });
-  const toggle = (id: string) =>
+  // Expanding a row opens every piece on it, so both halves of a split stay
+  // visible and the row keeps one height.
+  const toggle = (key: string) =>
     setExpanded((set) => {
       const next = new Set(set);
-      if (!next.delete(id)) next.add(id);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
       return next;
     });
+  const laneClip = (row: AutomationRow, lane: AnyLane) =>
+    row.entries.find((e) => e.lane === lane)?.clip.id ?? selection.clipID;
 
   // On the desktop a scene is edited where it plays: "Open scene" brings the
   // playhead onto the clip, which recalls its scene into the Inspector.
   const items = (clipID: string): MenuItem[] =>
-    clipActions(app, clipID).map((item) =>
-      item.id === "open" && !("separator" in item)
-        ? {
-            ...item,
-            run: () => {
-              const i = clips.findIndex((c) => c.id === clipID);
-              if (i < 0) return;
-              // Stage neither previews the timeline nor follows the playhead.
-              if (app.mode === "Stage") app.switchMode("Show");
-              const local = app.playheadTicks - at[i];
-              if (local < 0 || local >= clips[i].durationTicks) app.seek(at[i]);
-              else app.seek(app.playheadTicks);
-              select(clipID);
-            },
-          }
-        : item,
-    );
+    clipActions(app, clipID).map((item) => {
+      if ("separator" in item) return item;
+      if (item.id === "split")
+        return {
+          ...item,
+          run: () => {
+            const right = splitAtPlayhead(app, clipID);
+            if (right) onSelection(selectionAfterSplit(app, selection, right));
+          },
+        };
+      if (item.id === "open")
+        return {
+          ...item,
+          run: () => {
+            const i = clips.findIndex((c) => c.id === clipID);
+            if (i < 0) return;
+            // Stage neither previews the timeline nor follows the playhead.
+            if (app.mode === "Stage") app.switchMode("Show");
+            const local = app.playheadTicks - at[i];
+            if (local < 0 || local >= clips[i].durationTicks) app.seek(at[i]);
+            else app.seek(app.playheadTicks);
+            select(clipID);
+          },
+        };
+      return item;
+    });
 
   return (
     <section className="dkTimeline" aria-label="Timeline">
@@ -284,31 +370,40 @@ export function Timeline({
             <div className="dkTlHead" style={{ height: metrics.clip }}>
               Clips <code>{clips.length}</code>
             </div>
-            {rows.map(({ ref, label, open }) => {
-              const time = inside(app, ref),
-                format = laneFormat(ref.lane);
-              const local = clamp(
-                (app.playheadTicks - ref.startTicks) / ref.clip.durationTicks,
-              );
+            {rows.map((row) => {
+              const { ref, index, local, rawLocal } = pieceAt(row);
+              const open = isOpen(row),
+                time = inside(app, ref);
               return (
                 <div
-                  key={ref.lane.id}
+                  key={row.key}
                   className="dkTlHeadCell"
                   style={{ height: open ? metrics.curve : metrics.lane }}
                 >
                   <LaneHeader
-                    label={label}
-                    readout={format(evaluate(ref.lane, local))}
+                    label={row.label}
+                    readout={laneFormat(ref.lane)(evaluate(ref.lane, local))}
                     expanded={open}
-                    selected={selection.laneID === ref.lane.id}
+                    selected={isRowSelected(row)}
                     keyed={time !== null && !!keyAt(ref.lane, time)}
-                    onToggleExpand={() => toggle(ref.lane.id)}
+                    onToggleExpand={() => toggle(row.key)}
                     onToggleKey={() => toggleLaneKey(app, ref)}
-                    onPrevKey={() => stepLaneKey(app, ref, -1)}
-                    onNextKey={() => stepLaneKey(app, ref, 1)}
+                    onPrevKey={() => {
+                      const ticks = stepTarget(
+                        row.entries,
+                        index,
+                        rawLocal,
+                        -1,
+                      );
+                      if (ticks !== undefined) app.seek(ticks);
+                    }}
+                    onNextKey={() => {
+                      const ticks = stepTarget(row.entries, index, rawLocal, 1);
+                      if (ticks !== undefined) app.seek(ticks);
+                    }}
                     onRemove={() => {
-                      if (selection.laneID === ref.lane.id)
-                        select(selection.clipID);
+                      // Clear the selection only if it pointed at this lane.
+                      if (selection.laneID === ref.lane.id) select(ref.clip.id);
                       removeLane(app, ref);
                     }}
                     onSelect={() => select(ref.clip.id, ref.lane.id)}
@@ -347,53 +442,52 @@ export function Timeline({
                   setMenu({ clipID, x, y });
                 }}
               />
-              {rows.map(({ ref, open }) => (
+              {rows.map((row) => (
                 <LaneRow
-                  key={ref.lane.id}
-                  clip={ref.clip}
-                  lane={ref.lane}
-                  clipStartPx={ticksToPx(ref.startTicks, scale)}
+                  key={row.key}
+                  entries={row.entries}
+                  label={row.label}
                   scale={scale}
-                  expanded={open}
-                  selected={selection.laneID === ref.lane.id}
-                  format={laneFormat(ref.lane)}
-                  onAddKey={(time, value) =>
+                  expanded={isOpen(row)}
+                  selected={isRowSelected(row)}
+                  format={laneFormat(row.entries[0].lane)}
+                  onAddKey={(lane, time, value) =>
                     app.edit(
-                      "Add keyframe · " + laneLabel(ref.lane),
-                      () => writeKey(ref.lane, time, value),
+                      "Add keyframe · " + laneLabel(lane),
+                      () => writeKey(lane, time, value),
                       true,
                     )
                   }
-                  onMoveKey={(id, time, value) =>
+                  onMoveKey={(lane, id, time, value) =>
                     app.edit(
-                      "Move keyframe · " + laneLabel(ref.lane),
-                      () => moveKey(ref.lane, id, time, value),
+                      "Move keyframe · " + laneLabel(lane),
+                      () => moveKey(lane, id, time, value),
                       true,
                     )
                   }
-                  onDeleteKey={(id) => {
-                    const i = ref.lane.keyframes.findIndex((k) => k.id === id);
-                    if (i <= 0 || i === ref.lane.keyframes.length - 1) {
+                  onDeleteKey={(lane, id) => {
+                    const i = lane.keyframes.findIndex((k) => k.id === id);
+                    if (i <= 0 || i === lane.keyframes.length - 1) {
                       app.toast("The first and last keyframes stay");
                       return;
                     }
                     app.edit(
-                      "Remove keyframe · " + laneLabel(ref.lane),
-                      () => deleteKey(ref.lane, id),
+                      "Remove keyframe · " + laneLabel(lane),
+                      () => deleteKey(lane, id),
                       true,
                     );
                   }}
-                  onBendKey={(id, bend) =>
+                  onBendKey={(lane, id, bend) =>
                     app.edit(
-                      "Bend curve · " + laneLabel(ref.lane),
-                      () => bendKey(ref.lane, id, bend),
+                      "Bend curve · " + laneLabel(lane),
+                      () => bendKey(lane, id, bend),
                       true,
                     )
                   }
                   onGesture={(phase) =>
                     phase === "begin" ? app.begin() : app.end()
                   }
-                  onSelect={() => select(ref.clip.id, ref.lane.id)}
+                  onSelect={(lane) => select(laneClip(row, lane), lane.id)}
                 />
               ))}
               <AudioRow app={app} scale={scale} />

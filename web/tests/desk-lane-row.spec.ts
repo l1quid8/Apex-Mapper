@@ -3,7 +3,22 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 // The lab lays out a 2-second clip at 240 px/s (480 px wide), with a hue lane
 // of four keyframes: k1 (0, 0.2), k2 (0.25, 0.5), k3 (0.27, 1), k4 (1, 0.2).
 const WIDTH = 480;
+/** The plot's height; bend drags are measured against it. */
+const PLOT = 104;
+/** How far a bend of ±1 moves a segment's half-time value. */
+const BEND_RANGE = 0.45;
 
+// The same maths the row uses, so expected bends can be spelled out.
+function shape(f: number, bend: number) {
+  if (Math.abs(bend) < 1e-6) return f;
+  const p = Math.log2(1 / (0.5 - BEND_RANGE * Math.abs(bend)));
+  return bend > 0 ? 1 - (1 - f) ** p : f ** p;
+}
+const bendThrough = (a: number, b: number, mid: number) =>
+  ((mid - a) / (b - a) - 0.5) / BEND_RANGE;
+
+// Split mode cuts the 2-second clip at 0.4, so the left piece is 192px and the
+// right one 288px; each keeps only its own side of the curve.
 type Row = { id: string; time: number; value: number; bend?: number };
 async function dump(page: Page): Promise<Row[]> {
   const text = (await page.getByTestId("lane-dump").textContent()) ?? "";
@@ -24,6 +39,43 @@ async function centre(handle: Locator) {
   const box = (await handle.boundingBox())!;
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
 }
+
+/**
+ * Splits the lab's clip in two and returns the two pieces on the expanded row.
+ * Left holds l1…l4 and right r1…r3, each with a bend on every segment.
+ */
+async function splitPieces(page: Page) {
+  await page.getByRole("button", { name: "Split", exact: true }).click();
+  const expanded = page.getByRole("region", { name: "Expanded" });
+  await expect(expanded.locator(".dkLaneClip")).toHaveCount(2);
+  return expanded.locator(".dkLaneClip");
+}
+
+/** One piece's dump: `side` is "left" or "right" in the lab's split dump. */
+async function side(page: Page, name: "left" | "right"): Promise<Row[]> {
+  const text = (await page.getByTestId("split-dump").textContent()) ?? "";
+  return text
+    .trim()
+    .split("\n")
+    .filter((line) => line.startsWith(name + " "))
+    .map((line) => {
+      const [, id, time, value, bend] = line.trim().split(/\s+/);
+      const row: Row = { id, time: Number(time), value: Number(value) };
+      if (bend) row.bend = Number(bend);
+      return row;
+    });
+}
+
+/** Points of a piece's drawn curve, as numbers. */
+async function points(piece: Locator) {
+  const text = (await piece.locator("polyline").getAttribute("points"))!;
+  return text
+    .trim()
+    .split(/\s+/)
+    .map((pair) => pair.split(",").map(Number) as [number, number]);
+}
+
+const bendsOf = (rows: Row[]) => rows.map((r) => r.bend ?? 0);
 
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (error) => {
@@ -55,10 +107,19 @@ test("collapsed and expanded rows show every keyframe at the clip's scale", asyn
   const outer = (await expanded.locator(".dkLaneRow").boundingBox())!;
   expect(box.x - outer.x).toBe(120);
 
+  // End dots are inset from the piece's edges so they never spill onto a
+  // neighbour, while the drawn line still runs the piece's full width.
   const keyframes = expanded.getByRole("slider", { name: /^Keyframe/ });
-  const first = await centre(keyframes.first());
-  const last = await centre(keyframes.last());
-  expect(Math.round(last.x - first.x)).toBe(WIDTH);
+  const inset = (cx: string | null) => Number(cx);
+  const firstCx = inset(await keyframes.first().getAttribute("cx"));
+  const lastCx = inset(await keyframes.last().getAttribute("cx"));
+  expect(firstCx).toBeGreaterThanOrEqual(4);
+  expect(lastCx).toBeLessThanOrEqual(WIDTH - 4);
+  const line = (await expanded.locator("polyline").getAttribute("points"))!;
+  expect(line.startsWith("0,")).toBe(true);
+  expect(line.endsWith(WIDTH + ",") || line.includes(" " + WIDTH + ",")).toBe(
+    true,
+  );
   await expect(expanded.locator("polyline")).toHaveCount(1);
 });
 
@@ -237,11 +298,8 @@ test("every non-flat segment gets a bend handle on the expanded row only", async
   await expect(third).toHaveAttribute("aria-valuemax", "1");
   // Mid-time of k3 (0.27) and k4 (1), halfway between their values.
   const c = await centre(third);
-  const plot = (await expanded.locator(".dkLaneClip").boundingBox())!;
-  const k1 = await centre(
-    expanded.getByRole("slider", { name: /^Keyframe 1 of 4/ }),
-  );
-  expect(c.x - k1.x).toBeCloseTo(0.635 * WIDTH, 0);
+  const plot = (await expanded.locator(".dkLaneSvg").boundingBox())!;
+  expect(c.x - plot.x).toBeCloseTo(0.635 * WIDTH, 0);
   expect(c.y - plot.y).toBeCloseTo(8 + 0.4 * 104, 0);
 
   // Flattening segment 3 (k4 up to 1) removes its handle.
@@ -377,4 +435,215 @@ test("alt-dragging a segment's curve bends it", async ({ page }) => {
   expect(await bendOf(page, "k3")).toBeCloseTo(0.25 / 0.45, 2);
   await expect(page.getByTestId("lane-gestures")).toHaveText("begin 1 end 1");
   expect(await dump(page)).toHaveLength(4);
+});
+
+// ── Split pieces ───────────────────────────────────────────────────────────
+// After a split the row holds two pieces side by side. The left one is 192px
+// (0.4 of the clip) and the right one 288px; both carry bends, so handles sit
+// on either side of the cut.
+
+/** The bend a `dy` px downward drag would leave, clamped like the row does. */
+const bendAfter = (from: number, to: number, bend: number, dy: number) =>
+  Math.min(
+    1,
+    Math.max(
+      -1,
+      bendThrough(from, to, from + (to - from) * shape(0.5, bend) - dy / PLOT),
+    ),
+  );
+
+test("split pieces share one row and meet exactly at the cut", async ({
+  page,
+}) => {
+  const pieces = await splitPieces(page);
+  const left = pieces.nth(0),
+    right = pieces.nth(1);
+  const lb = (await left.boundingBox())!,
+    rb = (await right.boundingBox())!;
+  // Side by side, no gap and no overlap: the left piece's right edge is the
+  // right piece's left edge.
+  expect(lb.width).toBe(192);
+  expect(rb.width).toBe(288);
+  expect(lb.x + lb.width).toBeCloseTo(rb.x, 1);
+  expect(lb.y).toBeCloseTo(rb.y, 0);
+  await expect(pieces).toHaveCount(2);
+  await expect(
+    page.getByRole("region", { name: "Expanded" }).locator(".dkLaneRow"),
+  ).toHaveCount(1);
+
+  // The drawn lines run edge to edge and meet: the left line ends at its own
+  // width, the right line starts at 0, and both seam points sit at the same
+  // height, so no gap and no step shows at the cut. Neither line ever runs
+  // backwards.
+  const l = await points(left),
+    r = await points(right);
+  expect(l[l.length - 1][0]).toBeCloseTo(192, 1);
+  expect(r[0][0]).toBeCloseTo(0, 1);
+  expect(l[l.length - 1][1]).toBeCloseTo(r[0][1], 1);
+  expect(l[0][0]).toBeCloseTo(0, 1);
+  expect(r[r.length - 1][0]).toBeCloseTo(288, 1);
+  for (const line of [l, r]) {
+    line.forEach(
+      ([x], i) => i && expect(x).toBeGreaterThanOrEqual(line[i - 1][0]),
+    );
+  }
+  // Each piece is drawn on its own, so neither curve covers the other.
+  await expect(left.locator("polyline")).toHaveCount(1);
+  await expect(right.locator("polyline")).toHaveCount(1);
+
+  // End dots are inset from their own piece's edges, so the cut is reachable on
+  // both sides without a neighbour's dot taking the touch.
+  for (const [piece, width] of [
+    [left, lb.width],
+    [right, rb.width],
+  ] as const) {
+    const dots = piece.getByRole("slider", { name: /^Keyframe/ });
+    const n = await dots.count();
+    const firstCx = Number(await dots.first().getAttribute("cx"));
+    const lastCx = Number(await dots.nth(n - 1).getAttribute("cx"));
+    expect(firstCx).toBeGreaterThanOrEqual(4);
+    expect(lastCx).toBeLessThanOrEqual(width - 4);
+  }
+
+  // Collapsed pieces line up with the expanded ones.
+  const collapsed = page.getByRole("region", { name: "Collapsed" });
+  const boxes = await collapsed
+    .locator(".dkLaneClip")
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().x));
+  expect(boxes[0]).toBeCloseTo(lb.x, 1);
+  expect(boxes[1]).toBeCloseTo(rb.x, 1);
+});
+
+test("each piece's end keyframe drags on its own side of the cut", async ({
+  page,
+}) => {
+  const pieces = await splitPieces(page);
+  const left = pieces.nth(0),
+    right = pieces.nth(1);
+  const before = {
+    left: await side(page, "left"),
+    right: await side(page, "right"),
+  };
+
+  // The left piece's last keyframe sits 4px inside the cut. Dragging it must
+  // move only the left piece, never the right one's first keyframe.
+  const l4 = await centre(
+    left.getByRole("slider", { name: /^Keyframe 4 of 4/ }),
+  );
+  await page.mouse.move(l4.x, l4.y);
+  await page.mouse.down();
+  await page.mouse.move(l4.x, l4.y - 26, { steps: 3 });
+  await page.mouse.up();
+  const afterLeft = await side(page, "left");
+  expect(afterLeft[3].value).toBeCloseTo(before.left[3].value + 0.25, 2);
+  expect(afterLeft[3].time).toBe(1);
+  expect(await side(page, "right")).toEqual(before.right);
+  await expect(left.locator(".dkLaneTip")).toHaveCount(0);
+
+  // And the right piece's first keyframe moves only the right piece.
+  const r1 = await centre(
+    right.getByRole("slider", { name: /^Keyframe 1 of 3/ }),
+  );
+  await page.mouse.move(r1.x, r1.y);
+  await page.mouse.down();
+  await page.mouse.move(r1.x, r1.y + 26, { steps: 3 });
+  await page.mouse.up();
+  const afterRight = await side(page, "right");
+  expect(afterRight[0].value).toBeCloseTo(before.right[0].value - 0.25, 2);
+  expect(afterRight[0].time).toBe(0);
+  expect(await side(page, "left")).toEqual(afterLeft);
+  await expect(page.getByTestId("lane-gestures")).toHaveText("begin 2 end 2");
+});
+
+test("bend handles on either side of the cut bend only their own piece", async ({
+  page,
+}) => {
+  const pieces = await splitPieces(page);
+  const left = pieces.nth(0),
+    right = pieces.nth(1);
+  const before = {
+    left: await side(page, "left"),
+    right: await side(page, "right"),
+  };
+  expect(bendsOf(before.left)).toEqual([0.3, -0.25, 0, 0]);
+  expect(bendsOf(before.right)).toEqual([0.2, -0.35, 0]);
+
+  // Left segment 1 (l1→l2, 0.2→0.5, bend 0.3). Grab 3px off centre and 2px
+  // above: the curve must not jump, and the handle follows only the finger.
+  const h = left.getByRole("slider", { name: "Bend, segment 1 of 3" });
+  const c = await centre(h);
+  await page.mouse.move(c.x + 3, c.y - 2);
+  await page.mouse.down();
+  expect((await side(page, "left"))[0].bend).toBeCloseTo(0.3, 6);
+  expect((await centre(h)).y).toBeCloseTo(c.y, 0);
+  await page.mouse.move(c.x + 3, c.y - 2 + 10.4, { steps: 2 });
+  await page.mouse.up();
+  expect((await side(page, "left"))[0].bend).toBeCloseTo(
+    bendAfter(0.2, 0.5, 0.3, 10.4),
+    3,
+  );
+  expect((await centre(h)).y).toBeCloseTo(c.y + 10.4, 0);
+  expect(await side(page, "right")).toEqual(before.right);
+
+  // Right segment 2 (r2→r3, 0.2→0.6, bend -0.35) drags back the other way and
+  // leaves the left piece alone.
+  const settled = await side(page, "left");
+  const g = right.getByRole("slider", { name: "Bend, segment 2 of 2" });
+  const gc = await centre(g);
+  await page.mouse.move(gc.x - 2, gc.y + 3);
+  await page.mouse.down();
+  expect((await side(page, "right"))[1].bend).toBeCloseTo(-0.35, 6);
+  await page.mouse.move(gc.x - 2, gc.y + 3 + 10.4, { steps: 2 });
+  await page.mouse.up();
+  expect((await side(page, "right"))[1].bend).toBeCloseTo(
+    bendAfter(0.2, 0.6, -0.35, 10.4),
+    3,
+  );
+  expect(await side(page, "left")).toEqual(settled);
+  await expect(page.getByTestId("lane-gestures")).toHaveText("begin 2 end 2");
+
+  // Neither drag added a keyframe.
+  expect(await side(page, "left")).toHaveLength(4);
+  expect(await side(page, "right")).toHaveLength(3);
+});
+
+test("double-clicking a bend at the cut straightens only that segment", async ({
+  page,
+}) => {
+  const pieces = await splitPieces(page);
+  const left = pieces.nth(0),
+    right = pieces.nth(1);
+  const before = await side(page, "right");
+
+  // The bend that touches the cut from the left (l3→l4) straightens on its own.
+  const cut = await centre(
+    left.getByRole("slider", { name: "Bend, segment 3 of 3" }),
+  );
+  await page.mouse.dblclick(cut.x, cut.y);
+  const leftRows = await side(page, "left");
+  expect(bendsOf(leftRows)).toEqual([0.3, -0.25, 0, 0]);
+  expect(leftRows).toHaveLength(4);
+  expect(await side(page, "right")).toEqual(before);
+
+  // The right piece's first bend straightens too, without touching the left.
+  const r1 = await centre(
+    right.getByRole("slider", { name: "Bend, segment 1 of 2" }),
+  );
+  await page.mouse.dblclick(r1.x, r1.y);
+  expect(bendsOf(await side(page, "right"))).toEqual([0, -0.35, 0]);
+  expect(await side(page, "left")).toEqual(leftRows);
+  await expect(
+    right.getByRole("slider", { name: "Bend, segment 1 of 2" }),
+  ).toHaveAttribute("aria-valuetext", "Straight");
+});
+
+test("joining the pieces again restores the single clip's curve", async ({
+  page,
+}) => {
+  await splitPieces(page);
+  await page.getByRole("button", { name: "Join", exact: true }).click();
+  const expanded = page.getByRole("region", { name: "Expanded" });
+  await expect(expanded.locator(".dkLaneClip")).toHaveCount(1);
+  expect((await dump(page)).map((k) => k.id)).toEqual(["k1", "k2", "k3", "k4"]);
+  expect(bendsOf(await dump(page))).toEqual([0, 0, 0, 0]);
 });
