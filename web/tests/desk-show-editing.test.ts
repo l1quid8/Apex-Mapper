@@ -1,7 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { preset, type Clip, type Scene } from "../src/document";
-import { fork, laneFor, presentation, setValue, tick } from "../src/timeline";
+import {
+  fork,
+  laneFor,
+  presentation,
+  setValue,
+  split,
+  tick,
+} from "../src/timeline";
+import { bendKey } from "../src/desk/keys";
 import { Studio } from "../src/store";
 
 const clip = (sceneID: string): Clip => ({
@@ -250,4 +258,39 @@ test("desktop Deck edits the recalled scene and ignores the playhead", () => {
   app.playheadTicks = 2700;
   assert.equal(app.slot.slotID, a().slots[0].slotID);
   assert.equal(app.doc.play.show.activeSceneID, a().id);
+});
+
+test("the Show preview follows a bent curve, also after splitting and undo", () => {
+  const { app } = studio();
+  const first = app.doc.play.show.clips[0];
+  app.edit(
+    "Animate opacity",
+    () => {
+      const lane = laneFor(app.slot, "opacity");
+      lane.keyframes[0].value = 0;
+      lane.keyframes[1].value = 1;
+      bendKey(lane, lane.keyframes[0].id, 0.5);
+      first.apexParamLanes.push(lane);
+    },
+    true,
+  );
+  app.seek(900);
+  const opacity = () => presentation(app).play.slots[0].opacity;
+  assert.ok(Math.abs(opacity() - 0.725) < 1e-9);
+  app.edit(
+    "Split",
+    () => {
+      const show = app.doc.play.show;
+      show.clips.splice(1, 0, split(show.clips[0], 600)!);
+    },
+    true,
+  );
+  assert.ok(Math.abs(opacity() - 0.725) < 1e-9);
+  app.undo();
+  assert.equal(app.doc.play.show.clips.length, 2);
+  assert.equal(
+    app.doc.play.show.clips[0].apexParamLanes[0].keyframes[0].bend,
+    0.5,
+  );
+  assert.ok(Math.abs(opacity() - 0.725) < 1e-9);
 });

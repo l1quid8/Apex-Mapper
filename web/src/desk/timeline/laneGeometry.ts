@@ -3,13 +3,21 @@
 // top-left of the plot area. A plot with zero height is the collapsed row,
 // where every keyframe sits on the centre line (y = 0).
 import type { Lane } from "../../document";
+import { bendThrough, shape } from "../../timeline";
 
 export type Key = Lane["keyframes"][number];
 export type Point = { x: number; y: number };
 export type Size = { width: number; height: number };
 export type CurvePoint = { time: number; value: number };
+export type BendKey = CurvePoint & { id: string; bend?: number };
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const clampBend = (v: number) => Math.min(1, Math.max(-1, v));
+/** Bends are kept to 1e-6 so repeated nudges do not drift. */
+const roundBend = (v: number) => Math.round(clampBend(v) * 1e6) / 1e6 || 0;
+
+/** A segment whose ends differ by less than this cannot visibly bend. */
+export const FLAT = 0.01;
 
 export const keyPoint = (k: CurvePoint, size: Size): Point => ({
   x: k.time * size.width,
@@ -90,4 +98,105 @@ export function nudgeKey(
     time: m[0] ? clamp01(k.time + m[0]) : k.time,
     value: m[1] ? clamp01(k.value + m[1]) : k.value,
   };
+}
+
+/**
+ * The bend handle of one segment: it sits at the segment's mid-time, on the
+ * curve, and is keyed by the segment's starting keyframe. `index` is the
+ * segment's position among all segments (flat ones included).
+ */
+export type BendHandle = CurvePoint & {
+  id: string;
+  index: number;
+  bend: number;
+  /** Value at each end of the segment. */
+  from: number;
+  to: number;
+};
+
+/** One handle per segment that is not flat, in order. */
+export function bendHandles(keys: readonly BendKey[]): BendHandle[] {
+  const out: BendHandle[] = [];
+  for (let i = 0; i + 1 < keys.length; i++) {
+    const a = keys[i],
+      b = keys[i + 1];
+    if (Math.abs(b.value - a.value) < FLAT) continue;
+    const bend = clampBend(a.bend ?? 0);
+    out.push({
+      id: a.id,
+      index: i,
+      bend,
+      from: a.value,
+      to: b.value,
+      time: (a.time + b.time) / 2,
+      value: a.value + (b.value - a.value) * shape(0.5, bend),
+    });
+  }
+  return out;
+}
+
+/** The handle nearest to `point` by 2-D distance within `radius`, else null. */
+export function hitBend(
+  point: Point,
+  handles: readonly BendHandle[],
+  size: Size,
+  radius = 8,
+): BendHandle | null {
+  return hitKey(point, handles, size, radius);
+}
+
+/**
+ * The handle of the non-flat segment whose drawn curve passes within
+ * `tolerance` px vertically of `point` (the Alt-drag shortcut), else null.
+ */
+export function hitSegment(
+  point: Point,
+  keys: readonly BendKey[],
+  size: Size,
+  tolerance = 6,
+): BendHandle | null {
+  if (size.width <= 0 || size.height <= 0) return null;
+  const handles = bendHandles(keys);
+  const t = point.x / size.width;
+  for (const h of handles) {
+    const a = keys[h.index],
+      b = keys[h.index + 1];
+    if (t < a.time || t > b.time || b.time <= a.time) continue;
+    const f = (t - a.time) / (b.time - a.time);
+    const v = a.value + (b.value - a.value) * shape(f, h.bend);
+    if (Math.abs((1 - v) * size.height - point.y) <= tolerance) return h;
+  }
+  return null;
+}
+
+/**
+ * The bend after dragging a handle `dy` px down from where it was grabbed:
+ * the handle follows the pointer's movement, never jumping to the cursor.
+ */
+export function dragBend(start: BendHandle, dy: number, size: Size): number {
+  if (size.height <= 0) return start.bend;
+  const mid = start.value - dy / size.height;
+  return roundBend(bendThrough(start.from, start.to, mid));
+}
+
+/**
+ * Arrow-key nudge of a bend: ArrowUp moves the handle up on screen, so on a
+ * descending segment it lowers the bend. 0.05 a step, 0.25 with Shift; null
+ * for other keys.
+ */
+export function nudgeBend(
+  h: BendHandle,
+  key: string,
+  big: boolean,
+): number | null {
+  const dir = key === "ArrowUp" ? 1 : key === "ArrowDown" ? -1 : 0;
+  if (!dir) return null;
+  const step = (big ? 0.25 : 0.05) * dir * Math.sign(h.to - h.from);
+  return roundBend(h.bend + step);
+}
+
+/** Screen-reader text for a bend: "Straight" or a signed percent. */
+export function bendText(bend: number): string {
+  const pct = Math.round(clampBend(bend) * 100);
+  return pct === 0 ? "Straight" : (pct > 0 ? "+" : "-") + Math.abs(pct) + "%";
 }

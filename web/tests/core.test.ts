@@ -31,6 +31,10 @@ import {
   fxLaneFor,
   fxValue,
   laneName,
+  BEND_RANGE,
+  shape,
+  bendThrough,
+  sampleSegment,
 } from "../src/timeline";
 import { Studio } from "../src/store";
 import {
@@ -408,4 +412,146 @@ test("effect curves drive intensity and dials, survive split and load, and skip 
   assert.ok(
     loaded.play.show.clips[0].apexParamLanes.every((l) => !("effect" in l)),
   );
+});
+
+const bent = (bend: number, from = 0, to = 1) => ({
+  id: "l",
+  slotID: "s",
+  param: "opacity",
+  keyframes: [
+    { id: "a", time: 0, value: from, bend },
+    { id: "b", time: 1, value: to },
+  ],
+});
+test("bends follow the shared reference vectors", () => {
+  const close = (a: number, b: number) =>
+    assert.ok(Math.abs(a - b) <= 1e-4, a + " differs from " + b);
+  assert.equal(BEND_RANGE, 0.45);
+  near(evaluate(bent(0.5), 0.5), 0.725);
+  close(evaluate(bent(0.5), 0.25), 0.41481);
+  near(evaluate(bent(-1), 0.5), 0.05);
+  near(evaluate(bent(1), 0.5), 0.95);
+  near(evaluate(bent(0.5, 1, 0), 0.5), 0.275);
+  for (const t of [0, 0.1, 0.25, 0.5, 0.9, 1])
+    assert.equal(evaluate(bent(0), t), t);
+  assert.equal(shape(0.3), 0.3);
+  assert.equal(shape(0.3, NaN), 0.3);
+  near(shape(0.5, 5), 0.95);
+  for (const b of [-1, -0.4, 0.3, 1]) {
+    assert.equal(shape(0, b), 0);
+    assert.equal(shape(1, b), 1);
+  }
+  // Before the first and after the last keyframe the curve holds.
+  const l = bent(0.5);
+  l.keyframes = l.keyframes.map((k) => ({ ...k, time: 0.2 + k.time * 0.6 }));
+  assert.equal(evaluate(l, 0), 0);
+  assert.equal(evaluate(l, 1), 1);
+});
+test("bendThrough inverts the half-time value", () => {
+  for (const b of [-1, -0.5, 0, 0.25, 1]) {
+    near(bendThrough(0, 1, evaluate(bent(b), 0.5)), b);
+    near(bendThrough(0.8, 0.2, evaluate(bent(b, 0.8, 0.2), 0.5)), b);
+  }
+  assert.equal(bendThrough(0.4, 0.4, 0.9), 0);
+  assert.equal(bendThrough(0, 1, 2), 1);
+  assert.equal(bendThrough(0, 1, -2), -1);
+});
+test("sampleSegment walks one segment end to end", () => {
+  const l = bent(0.5);
+  const pts = sampleSegment(l, 0, 5);
+  assert.equal(pts.length, 5);
+  assert.deepEqual(pts[0], { time: 0, value: 0 });
+  assert.deepEqual(pts[4], { time: 1, value: 1 });
+  near(pts[2].value, 0.725);
+  pts.forEach((p) => near(p.value, evaluate(l, p.time)));
+  assert.equal(sampleSegment(l, 0, 1).length, 2);
+  assert.deepEqual(sampleSegment(l, 1, 5), []);
+  assert.deepEqual(sampleSegment(l, -1, 5), []);
+});
+test("split refits a bent segment and keeps straight curves straight", () => {
+  const doc = preset(),
+    slot = doc.play.show.scenes[0].slots[0];
+  const lane = laneFor(slot, "opacity");
+  lane.keyframes = [
+    { id: "a", time: 0, value: 0, bend: 0.5 },
+    { id: "m", time: 0.6, value: 1, bend: -0.7 },
+    { id: "z", time: 1, value: 0.2 },
+  ];
+  const straight = laneFor(slot, "hue");
+  straight.keyframes[1].value = 1 - straight.keyframes[0].value;
+  const original = structuredClone(lane);
+  const clip = {
+    id: "c",
+    sceneID: doc.play.show.scenes[0].id,
+    durationTicks: 1800,
+    sourceStartTicks: 0,
+    apexParamLanes: [lane, straight],
+  };
+  const right = split(clip, 540)!;
+  const [l, r] = [lane, right.apexParamLanes[0]];
+  // Left 0…0.3, right 0.3…1 of the original.
+  near(l.keyframes[1].value, evaluate(original, 0.3));
+  near(r.keyframes[0].value, evaluate(original, 0.3));
+  near(evaluate(l, 0.5), evaluate(original, 0.15));
+  const rt = (t: number) => (t - 0.3) / 0.7;
+  near(evaluate(r, rt(0.45)), evaluate(original, 0.45));
+  // The untouched key keeps its bend.
+  assert.equal(r.keyframes[1].bend, -0.7);
+  assert.ok(!("bend" in r.keyframes[2]));
+  assert.ok(!("bend" in l.keyframes[1]));
+  assert.ok(right.apexParamLanes[1].keyframes.every((k) => !("bend" in k)));
+  assert.ok(straight.keyframes.every((k) => !("bend" in k)));
+  // A cut exactly on a key hands its bend to the right half.
+  lane.keyframes = [
+    { id: "a", time: 0, value: 0, bend: 0.2 },
+    { id: "m", time: 0.5, value: 1, bend: 0.4 },
+    { id: "z", time: 1, value: 0 },
+  ];
+  clip.durationTicks = 1800;
+  const half = split(clip, 900)!.apexParamLanes[0];
+  assert.equal(half.keyframes[0].bend, 0.4);
+  assert.equal(lane.keyframes[0].bend, 0.2);
+  assert.ok(!("bend" in lane.keyframes[1]));
+});
+test("parse keeps good bends, clamps big ones and drops bad ones", () => {
+  const doc = preset(),
+    scene = doc.play.show.scenes[0],
+    slot = scene.slots[0];
+  const lane = laneFor(slot, "opacity");
+  lane.keyframes = [0, 0.2, 0.4, 0.6, 0.8, 1].map((time) => ({
+    id: String(time),
+    time,
+    value: time,
+  }));
+  const fx = fxLaneFor(slot, effects[0], dials(effects[0])[0]);
+  doc.play.show.clips = [
+    {
+      id: "c",
+      sceneID: scene.id,
+      durationTicks: 1800,
+      sourceStartTicks: 0,
+      apexParamLanes: [lane, laneFor(slot, "hue")],
+      apexFXLanes: [fx],
+    },
+  ];
+  const saved = JSON.parse(JSON.stringify(doc));
+  const ks = saved.play.show.clips[0].apexParamLanes[0].keyframes;
+  [-0.3, 2, "x", null, 0].forEach((b, i) => (ks[i].bend = b));
+  saved.play.show.clips[0].apexFXLanes[0].keyframes[0].bend = -9;
+  saved.play.show.clips[0].apexFXLanes[0].keyframes[1].bend = {};
+  const loaded = parse(JSON.stringify(saved)).play.show.clips[0];
+  assert.deepEqual(
+    loaded.apexParamLanes[0].keyframes.map((k) => k.bend),
+    [-0.3, 1, undefined, undefined, undefined, undefined],
+  );
+  assert.ok(
+    loaded.apexParamLanes[0].keyframes.slice(2).every((k) => !("bend" in k)),
+  );
+  assert.deepEqual(
+    loaded.apexFXLanes![0].keyframes.map((k) => k.bend),
+    [-1, undefined],
+  );
+  assert.ok(!("bend" in loaded.apexFXLanes![0].keyframes[1]));
+  // Straight curves save exactly as before.
+  assert.ok(!JSON.stringify(loaded.apexParamLanes[1]).includes("bend"));
 });

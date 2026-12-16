@@ -4,15 +4,17 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 // of four keyframes: k1 (0, 0.2), k2 (0.25, 0.5), k3 (0.27, 1), k4 (1, 0.2).
 const WIDTH = 480;
 
-type Row = { id: string; time: number; value: number };
+type Row = { id: string; time: number; value: number; bend?: number };
 async function dump(page: Page): Promise<Row[]> {
   const text = (await page.getByTestId("lane-dump").textContent()) ?? "";
   return text
     .trim()
     .split("\n")
     .map((line) => {
-      const [id, time, value] = line.trim().split(/\s+/);
-      return { id, time: Number(time), value: Number(value) };
+      const [id, time, value, bend] = line.trim().split(/\s+/);
+      const row: Row = { id, time: Number(time), value: Number(value) };
+      if (bend) row.bend = Number(bend);
+      return row;
     });
 }
 const key = async (page: Page, id: string) =>
@@ -37,7 +39,9 @@ test("collapsed and expanded rows show every keyframe at the clip's scale", asyn
   const collapsed = page.getByRole("region", { name: "Collapsed" });
   const expanded = page.getByRole("region", { name: "Expanded" });
   await expect(collapsed.getByRole("slider")).toHaveCount(4);
-  await expect(expanded.getByRole("slider")).toHaveCount(4);
+  await expect(expanded.getByRole("slider", { name: /^Keyframe/ })).toHaveCount(
+    4,
+  );
   await expect(
     expanded.getByRole("slider", { name: "Keyframe 2 of 4, 0.50 s, 180°" }),
   ).toBeVisible();
@@ -51,8 +55,9 @@ test("collapsed and expanded rows show every keyframe at the clip's scale", asyn
   const outer = (await expanded.locator(".dkLaneRow").boundingBox())!;
   expect(box.x - outer.x).toBe(120);
 
-  const first = await centre(expanded.getByRole("slider").first());
-  const last = await centre(expanded.getByRole("slider").last());
+  const keyframes = expanded.getByRole("slider", { name: /^Keyframe/ });
+  const first = await centre(keyframes.first());
+  const last = await centre(keyframes.last());
   expect(Math.round(last.x - first.x)).toBe(WIDTH);
   await expect(expanded.locator("polyline")).toHaveCount(1);
 });
@@ -167,7 +172,9 @@ test("double-click adds a keyframe on the curve or on the row", async ({
   const onRow = keys.find((k) => Math.abs(k.time - 0.8) < 0.005)!;
   // Between (0.6, 0.25) and (1, 0.2): halfway.
   expect(onRow.value).toBeCloseTo(0.225, 2);
-  await expect(expanded.getByRole("slider")).toHaveCount(6);
+  await expect(expanded.getByRole("slider", { name: /^Keyframe/ })).toHaveCount(
+    6,
+  );
 });
 
 test("handles are keyboard operable", async ({ page }) => {
@@ -207,4 +214,167 @@ test("clicking a row selects it", async ({ page }) => {
   await expect(
     page.getByRole("region", { name: "Expanded" }).locator(".dkLaneRow"),
   ).toHaveAttribute("data-selected", "false");
+});
+
+// Bend handles. Segment 1 (k1→k2) rises 0.2→0.5, segment 2 (k2→k3) rises
+// 0.5→1 and segment 3 (k3→k4) falls 1→0.2. The plot is 104px tall.
+const bendOf = async (page: Page, id: string) =>
+  (await key(page, id))?.bend ?? 0;
+
+test("every non-flat segment gets a bend handle on the expanded row only", async ({
+  page,
+}) => {
+  const collapsed = page.getByRole("region", { name: "Collapsed" });
+  const expanded = page.getByRole("region", { name: "Expanded" });
+  await expect(collapsed.locator(".dkLaneBend")).toHaveCount(0);
+  const bends = expanded.getByRole("slider", { name: /^Bend/ });
+  await expect(bends).toHaveCount(3);
+  const third = expanded.getByRole("slider", { name: "Bend, segment 3 of 3" });
+  await expect(third).toHaveAttribute("data-bend", "k3");
+  await expect(third).toHaveAttribute("aria-valuetext", "Straight");
+  await expect(third).toHaveAttribute("aria-valuenow", "0");
+  await expect(third).toHaveAttribute("aria-valuemin", "-1");
+  await expect(third).toHaveAttribute("aria-valuemax", "1");
+  // Mid-time of k3 (0.27) and k4 (1), halfway between their values.
+  const c = await centre(third);
+  const plot = (await expanded.locator(".dkLaneClip").boundingBox())!;
+  const k1 = await centre(
+    expanded.getByRole("slider", { name: /^Keyframe 1 of 4/ }),
+  );
+  expect(c.x - k1.x).toBeCloseTo(0.635 * WIDTH, 0);
+  expect(c.y - plot.y).toBeCloseTo(8 + 0.4 * 104, 0);
+
+  // Flattening segment 3 (k4 up to 1) removes its handle.
+  const k4 = expanded.getByRole("slider", { name: /^Keyframe 4 of 4/ });
+  await k4.focus();
+  for (let i = 0; i < 8; i++) await page.keyboard.press("Shift+ArrowUp");
+  expect((await key(page, "k4"))!.value).toBeCloseTo(1, 3);
+  await expect(bends).toHaveCount(2);
+});
+
+test("dragging a bend handle bends the segment from where it was grabbed", async ({
+  page,
+}) => {
+  const expanded = page.getByRole("region", { name: "Expanded" });
+  const handle = expanded.getByRole("slider", { name: "Bend, segment 3 of 3" });
+  const c = await centre(handle);
+  const points = async () =>
+    ((await expanded.locator("polyline").getAttribute("points")) ?? "")
+      .trim()
+      .split(/\s+/).length;
+  const straight = await points();
+
+  // Grab 3px off centre, then move 20.8px down (0.2 of the plot): the handle
+  // goes from 0.6 to 0.4, i.e. 0.75 of the way from 1 to 0.2.
+  await page.mouse.move(c.x + 3, c.y - 2);
+  await page.mouse.down();
+  await page.mouse.move(c.x + 3, c.y - 2 + 10, { steps: 2 });
+  await expect(page.getByRole("tooltip")).toContainText("Bend +");
+  await page.mouse.move(c.x + 3, c.y - 2 + 20.8, { steps: 2 });
+  await page.mouse.up();
+  await expect(page.getByRole("tooltip")).toHaveCount(0);
+
+  expect(await bendOf(page, "k3")).toBeCloseTo(0.25 / 0.45, 2);
+  await expect(handle).toHaveAttribute("aria-valuetext", "+56%");
+  await expect(handle).toBeFocused();
+  const after = await centre(handle);
+  expect(after.x).toBeCloseTo(c.x, 0);
+  expect(after.y).toBeCloseTo(c.y + 20.8, 0);
+  // Keyframes are untouched and the drag was one gesture.
+  expect(await key(page, "k3")).toMatchObject({ time: 0.27, value: 1 });
+  expect(await key(page, "k4")).toMatchObject({ time: 1, value: 0.2 });
+  await expect(page.getByTestId("lane-gestures")).toHaveText("begin 1 end 1");
+  // The bent segment is drawn from samples.
+  expect((await points()) - straight).toBeGreaterThanOrEqual(20);
+});
+
+test("a keyframe wins over a bend handle under the same pointer", async ({
+  page,
+}) => {
+  const expanded = page.getByRole("region", { name: "Expanded" });
+  // Bring k3 down to 0.6 so segment 2's handle sits ~7px from k2.
+  await expanded.getByRole("slider", { name: /^Keyframe 3 of 4/ }).focus();
+  for (let i = 0; i < 4; i++) await page.keyboard.press("Shift+ArrowDown");
+  const k2 = await centre(
+    expanded.getByRole("slider", { name: /^Keyframe 2 of 4/ }),
+  );
+  await page.mouse.move(k2.x + 2, k2.y - 1);
+  await page.mouse.down();
+  await page.mouse.move(k2.x + 2, k2.y - 1 + 26, { steps: 3 });
+  await page.mouse.up();
+  expect((await key(page, "k2"))!.value).toBeCloseTo(0.25, 2);
+  expect(await bendOf(page, "k2")).toBe(0);
+});
+
+test("double-click straightens a bend without adding a keyframe", async ({
+  page,
+}) => {
+  const expanded = page.getByRole("region", { name: "Expanded" });
+  const handle = expanded.getByRole("slider", { name: "Bend, segment 1 of 3" });
+  await handle.focus();
+  await page.keyboard.press("Shift+ArrowUp");
+  expect(await bendOf(page, "k1")).toBeCloseTo(0.25, 3);
+  const c = await centre(handle);
+  await page.mouse.dblclick(c.x, c.y);
+  expect(await bendOf(page, "k1")).toBe(0);
+  expect(await dump(page)).toHaveLength(4);
+  await expect(handle).toHaveAttribute("aria-valuetext", "Straight");
+});
+
+test("bend handles are keyboard operable in the direction they move", async ({
+  page,
+}) => {
+  const expanded = page.getByRole("region", { name: "Expanded" });
+  const rising = expanded.getByRole("slider", { name: "Bend, segment 1 of 3" });
+  await rising.focus();
+  const y0 = (await centre(rising)).y;
+  await page.keyboard.press("ArrowUp");
+  expect(await bendOf(page, "k1")).toBeCloseTo(0.05, 3);
+  await page.keyboard.press("Shift+ArrowUp");
+  expect(await bendOf(page, "k1")).toBeCloseTo(0.3, 3);
+  await expect(rising).toHaveAttribute("aria-valuetext", "+30%");
+  await expect(rising).toBeFocused();
+  expect((await centre(rising)).y).toBeLessThan(y0);
+  await page.keyboard.press("Delete");
+  expect(await bendOf(page, "k1")).toBe(0);
+
+  // On the falling segment ArrowUp still moves the handle up: bend goes down.
+  const falling = expanded.getByRole("slider", {
+    name: "Bend, segment 3 of 3",
+  });
+  await falling.focus();
+  const y1 = (await centre(falling)).y;
+  await page.keyboard.press("ArrowUp");
+  expect(await bendOf(page, "k3")).toBeCloseTo(-0.05, 3);
+  expect((await centre(falling)).y).toBeLessThan(y1);
+  await page.keyboard.press("Backspace");
+  expect(await bendOf(page, "k3")).toBe(0);
+  // Keyframes were not touched.
+  expect((await dump(page)).map((k) => k.id)).toEqual(["k1", "k2", "k3", "k4"]);
+});
+
+test("alt-dragging a segment's curve bends it", async ({ page }) => {
+  const expanded = page.getByRole("region", { name: "Expanded" });
+  const plot = (await expanded.locator(".dkLaneClip").boundingBox())!;
+  // Segment 3 at t = 0.5 is 0.252 below the top: (1 - 0.8 × 0.23/0.73).
+  const x = plot.x + 0.5 * WIDTH;
+  const y = plot.y + 8 + 104 * ((0.8 * 0.23) / 0.73) + 3;
+
+  // Without Alt the curve line is not a handle.
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 20.8, { steps: 2 });
+  await page.mouse.up();
+  expect(await bendOf(page, "k3")).toBe(0);
+  await expect(page.getByTestId("lane-gestures")).toHaveText("begin 0 end 0");
+
+  await page.keyboard.down("Alt");
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 20.8, { steps: 3 });
+  await page.mouse.up();
+  await page.keyboard.up("Alt");
+  expect(await bendOf(page, "k3")).toBeCloseTo(0.25 / 0.45, 2);
+  await expect(page.getByTestId("lane-gestures")).toHaveText("begin 1 end 1");
+  expect(await dump(page)).toHaveLength(4);
 });

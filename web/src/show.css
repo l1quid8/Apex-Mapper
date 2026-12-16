@@ -106,7 +106,7 @@
 .automation {
   padding: 8px 10px;
 }
-.automation svg {
+.automation > svg {
   touch-action: none;
   overflow: visible;
   background: repeating-linear-gradient(#fff2 0 1px, transparent 1px 25%);

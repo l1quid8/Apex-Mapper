@@ -178,10 +178,10 @@ test("timeline, split, unique scene, exact return and recovery", async ({
   await p.locator(".addScene").click();
   await button(p.locator(".clipActions"), "Curves").click();
   // Opening a clip's curves adds nothing on its own.
-  await expect(p.locator(".automation svg")).toHaveCount(0);
+  await expect(p.locator(".automation > svg")).toHaveCount(0);
   expect((await doc(p)).play.show.clips[0].apexParamLanes).toHaveLength(0);
   await p.getByLabel("Add parameter curve").selectOption("hue");
-  await p.locator(".automation svg").click({ position: { x: 48, y: 64 } });
+  await p.locator(".automation > svg").click({ position: { x: 48, y: 64 } });
   expect(
     (await doc(p)).play.show.clips[0].apexParamLanes[0].keyframes,
   ).toHaveLength(3);
@@ -192,11 +192,9 @@ test("timeline, split, unique scene, exact return and recovery", async ({
   await p
     .getByLabel("Add effect curve")
     .selectOption({ label: "Kaleidoscope Slices" });
-  await p.locator(".automation svg").click({ position: { x: 48, y: 8 } });
+  await p.locator(".automation > svg").click({ position: { x: 48, y: 8 } });
   const added = (await doc(p)).play.show;
-  expect(added.scenes[0].slots[0].fxStack.map((f) => f.kind)).toEqual(
-    fxBefore,
-  );
+  expect(added.scenes[0].slots[0].fxStack.map((f) => f.kind)).toEqual(fxBefore);
   expect(added.clips[0].apexFXLanes![0]).toMatchObject({
     effect: "fx_kaleido",
     key: "slices",
@@ -222,6 +220,48 @@ test("timeline, split, unique scene, exact return and recovery", async ({
   await p.getByTitle("Fluid").click();
   await p.getByTitle("Workbench", { exact: true }).click();
   expect((await doc(p)).play.show.clips).toHaveLength(2);
+});
+test("curve bends: handle drag is one undo step, double-tap resets, inserts keep bends, flatten clears", async ({
+  page: p,
+}) => {
+  await mode(p, "Show");
+  await p.locator(".addScene").click();
+  await button(p.locator(".clipActions"), "Curves").click();
+  await p.getByLabel("Add parameter curve").selectOption("hue");
+  const svg = p.locator(".automation > svg"),
+    keys = async () =>
+      (await doc(p)).play.show.clips[0].apexParamLanes[0].keyframes;
+  // A flat curve has nothing to bend.
+  await expect(svg.locator("[data-bend]")).toHaveCount(0);
+  await svg.click({ position: { x: 48, y: 4 } });
+  await expect(svg.locator("[data-bend]")).toHaveCount(2);
+  const handle = svg.locator(`[data-bend="${(await keys())[1].id}"]`);
+  const before = (await handle.boundingBox())!;
+  expect(before.width).toBeCloseTo(before.height, 0);
+  await drag(p, handle, 0, -30);
+  const bent = (await keys())[1].bend!;
+  expect(Math.abs(bent)).toBeGreaterThan(0.1);
+  expect(await keys()).toHaveLength(3);
+  expect((await handle.boundingBox())!.y).toBeLessThan(before.y - 20);
+  // The whole drag is one undo step.
+  await p.keyboard.press("Control+z");
+  expect((await keys())[1].bend).toBeUndefined();
+  await drag(p, handle, 0, -30);
+  expect((await keys())[1].bend).toBeCloseTo(bent, 1);
+  // Tapping empty space adds a key and leaves the bent segment alone.
+  const r = (await svg.boundingBox())!;
+  await svg.click({ position: { x: r.width * 0.9, y: r.height - 4 } });
+  expect(await keys()).toHaveLength(4);
+  expect((await keys())[1].bend).toBeCloseTo(bent, 1);
+  // Double-tap resets the bend as its own step and inserts nothing.
+  await handle.dblclick();
+  expect(await keys()).toHaveLength(4);
+  expect((await keys())[1].bend).toBeUndefined();
+  await p.keyboard.press("Control+z");
+  expect((await keys())[1].bend).toBeCloseTo(bent, 1);
+  await button(p, "Flatten").click();
+  expect((await keys()).every((k) => k.bend === undefined)).toBe(true);
+  await expect(svg.locator("[data-bend]")).toHaveCount(0);
 });
 test("stencil, explicit none, live JSON validation, external grid and device frames", async ({
   page: p,
