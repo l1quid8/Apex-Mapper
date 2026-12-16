@@ -285,7 +285,7 @@ struct ShowPreviewStage: View {
             .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.black)
+        .background(ApexTheme.Palette.stage)
         .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)

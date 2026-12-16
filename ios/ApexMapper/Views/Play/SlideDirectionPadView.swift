@@ -44,7 +44,7 @@ struct SlideDirectionPadView: View {
             padSurface
         }
         .padding(12)
-        .background(Color.white.opacity(0.03), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .background(ApexTheme.Palette.wash(0.03), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .stroke(ApexTheme.Palette.hairline, lineWidth: 1)
@@ -133,7 +133,7 @@ struct SlideDirectionPadView: View {
                 while y < size.height {
                     ctx.fill(
                         Path(ellipseIn: CGRect(x: x - 0.75, y: y - 0.75, width: 1.5, height: 1.5)),
-                        with: .color(Color.white.opacity(0.18))
+                        with: .color(ApexTheme.Palette.wash(0.18))
                     )
                     y += step
                 }

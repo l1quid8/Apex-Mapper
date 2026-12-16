@@ -86,7 +86,7 @@ struct FocusMoreSheetView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text(row.title)
                                         .font(.system(size: 15, weight: .semibold))
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(ApexTheme.Palette.ink)
                                     Text(row.subtitle)
                                         .font(.system(size: 12))
                                         .foregroundStyle(FocusTheme.Palette.textSecondary)
@@ -114,7 +114,7 @@ struct FocusMoreSheetView: View {
                     VStack(spacing: 1) {
                         Text("More Tools")
                             .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                         Text(slotName)
                             .font(.system(size: 11))
                             .foregroundStyle(FocusTheme.Palette.textSecondary)
@@ -124,7 +124,7 @@ struct FocusMoreSheetView: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(width: 32, height: 32)
                             .background(FocusTheme.Palette.chip, in: Circle())
                     }
@@ -132,7 +132,7 @@ struct FocusMoreSheetView: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -163,7 +163,7 @@ struct FocusPlayToolSheet: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(width: 32, height: 32)
                             .background(FocusTheme.Palette.chip, in: Circle())
                     }
@@ -171,7 +171,7 @@ struct FocusPlayToolSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private var title: String {
@@ -250,7 +250,7 @@ struct FocusPlayToolSheet: View {
                 } label: {
                     Label("Background Fill", systemImage: "rectangle.inset.filled")
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(bgFill ? FocusTheme.Palette.voltInk : .white)
+                        .foregroundStyle(bgFill ? FocusTheme.Palette.voltInk : ApexTheme.Palette.ink)
                         .frame(maxWidth: .infinity, minHeight: 44)
                         .background(
                             bgFill ? FocusTheme.Palette.volt : FocusTheme.Palette.chip,
@@ -264,7 +264,7 @@ struct FocusPlayToolSheet: View {
                 } label: {
                     Text(allSelected ? "Clear All" : "Select All")
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .padding(.horizontal, 16)
                         .frame(minHeight: 44)
                         .background(FocusTheme.Palette.chip, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
@@ -286,11 +286,11 @@ struct FocusPlayToolSheet: View {
                     } label: {
                         VStack(spacing: 8) {
                             ShapeGlyph(warp: warp, canvasAspect: store.effectiveCanvasAspectRatio)
-                                .fill(isOn ? FocusTheme.Palette.volt : Color.white.opacity(0.45))
+                                .fill(isOn ? FocusTheme.Palette.volt : ApexTheme.Palette.ink(0.45))
                                 .frame(width: 34, height: 34)
                             Text(label)
                                 .font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(isOn ? .white : FocusTheme.Palette.textSecondary)
+                                .foregroundStyle(isOn ? ApexTheme.Palette.ink : FocusTheme.Palette.textSecondary)
                                 .lineLimit(1)
                         }
                         .frame(maxWidth: .infinity, minHeight: 82)
@@ -345,7 +345,7 @@ struct FocusPlayToolSheet: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(PlayStyle.sourceTitle(for: slot.input))
                                     .font(.system(size: 14, weight: .semibold))
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(ApexTheme.Palette.ink)
                                     .lineLimit(1)
                                 Text("Layer \(idx + 1) · \(Int((slot.opacity * 100).rounded()))%")
                                     .font(.system(size: 12))
@@ -362,7 +362,7 @@ struct FocusPlayToolSheet: View {
                     } label: {
                         Image(systemName: slot.isVisible ? "eye" : "eye.slash")
                             .font(.system(size: 15, weight: .medium))
-                            .foregroundStyle(slot.isVisible ? .white : FocusTheme.Palette.textMuted)
+                            .foregroundStyle(slot.isVisible ? ApexTheme.Palette.ink : FocusTheme.Palette.textMuted)
                             .frame(width: 36, height: 36)
                     }
                     .buttonStyle(.plain)

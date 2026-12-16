@@ -44,7 +44,7 @@ struct ExternalProjectionView: View {
                 .rotationEffect(rotationAngle(for: orientation))
                 .position(x: geo.size.width / 2, y: geo.size.height / 2)
         }
-        .background(Color.black)
+        .background(ApexTheme.Palette.stage)
         .ignoresSafeArea()
         .statusBarHidden(true)
     }
@@ -66,7 +66,7 @@ struct ExternalProjectionView: View {
                 externalMappingOverlay(in: size)
             }
         }
-        .background(Color.black)
+        .background(ApexTheme.Palette.stage)
     }
 
     private func externalMappingOverlay(in size: CGSize) -> some View {
@@ -189,7 +189,7 @@ struct ExternalProjectionView: View {
             if showFrameBorder {
                 ctx.stroke(
                     Path(fitted.insetBy(dx: 1.5, dy: 1.5)),
-                    with: .color(Color.white),
+                    with: .color(ApexTheme.Palette.stageInk),
                     lineWidth: 3.0
                 )
             }

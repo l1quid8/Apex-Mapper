@@ -186,7 +186,7 @@ struct FocusMapWorkspaceView: View {
                     }
                 }
             }
-            .background(Color.black)
+            .background(ApexTheme.Palette.stage)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             actionBar
@@ -221,7 +221,7 @@ struct FocusMapWorkspaceView: View {
                 Button(action: store.undo) {
                     Image(systemName: "arrow.uturn.backward")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(store.canUndo ? .white : FocusTheme.Palette.textMuted.opacity(0.45))
+                        .foregroundStyle(store.canUndo ? ApexTheme.Palette.ink : FocusTheme.Palette.textMuted.opacity(0.45))
                         .frame(width: 40, height: 40)
                         .contentShape(Rectangle())
                 }
@@ -232,7 +232,7 @@ struct FocusMapWorkspaceView: View {
                 Button(action: store.redo) {
                     Image(systemName: "arrow.uturn.forward")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(store.canRedo ? .white : FocusTheme.Palette.textMuted.opacity(0.45))
+                        .foregroundStyle(store.canRedo ? ApexTheme.Palette.ink : FocusTheme.Palette.textMuted.opacity(0.45))
                         .frame(width: 40, height: 40)
                         .contentShape(Rectangle())
                 }
@@ -320,7 +320,7 @@ struct FocusMapWorkspaceView: View {
                     VStack(spacing: 6) {
                         Text("No surface selected")
                             .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                         Text("Tap a surface chip above or a shape on the canvas to edit.")
                             .font(.system(size: 13))
                             .foregroundStyle(FocusTheme.Palette.textSecondary)
@@ -375,7 +375,7 @@ struct FocusMapWorkspaceView: View {
                                 HStack(spacing: 6) {
                                     if warp.isVisible {
                                         ShapeGlyph(warp: warp, canvasAspect: store.effectiveCanvasAspectRatio)
-                                            .fill(isSelected ? FocusTheme.Palette.voltInk : Color.white.opacity(0.75))
+                                            .fill(isSelected ? FocusTheme.Palette.voltInk : ApexTheme.Palette.ink(0.75))
                                             .frame(width: 16, height: 16)
                                     } else {
                                         Image(systemName: "eye.slash")
@@ -415,7 +415,7 @@ struct FocusMapWorkspaceView: View {
             } label: {
                 Image(systemName: "plus")
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                     .frame(width: 38, height: 38)
                     .background(FocusTheme.Palette.chip, in: RoundedRectangle(cornerRadius: FocusTheme.Radius.chip, style: .continuous))
             }
@@ -533,7 +533,7 @@ struct FocusMapWorkspaceView: View {
                     HStack(spacing: 5) {
                         Text(targetTitle)
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                         Image(systemName: showingTargetPicker ? "chevron.up" : "chevron.down")
                             .font(.system(size: 11, weight: .bold))
                             .foregroundStyle(FocusTheme.Palette.textMuted)
@@ -593,7 +593,7 @@ struct FocusMapWorkspaceView: View {
                 } label: {
                     Text(label)
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(isSelected ? FocusTheme.Palette.voltInk : .white)
+                        .foregroundStyle(isSelected ? FocusTheme.Palette.voltInk : ApexTheme.Palette.ink)
                         .frame(maxWidth: .infinity, minHeight: 42)
                         .background(
                             isSelected ? FocusTheme.Palette.volt : FocusTheme.Palette.chip,
@@ -714,7 +714,7 @@ struct FocusMapWorkspaceView: View {
             }
         }
         .clipShape(shape)
-        .overlay(shape.stroke(Color.white.opacity(active ? 0.28 : 0.13), lineWidth: 1))
+        .overlay(shape.stroke(ApexTheme.Palette.stageWash(active ? 0.28 : 0.13), lineWidth: 1))
     }
 
     private var trackpadDotGrid: some View {
@@ -726,7 +726,7 @@ struct FocusMapWorkspaceView: View {
                 while y < size.height {
                     ctx.fill(
                         Path(ellipseIn: CGRect(x: x - 0.75, y: y - 0.75, width: 1.5, height: 1.5)),
-                        with: .color(Color.white.opacity(0.20))
+                        with: .color(ApexTheme.Palette.stageWash(0.20))
                     )
                     y += step
                 }
@@ -929,7 +929,7 @@ struct FocusMapWorkspaceView: View {
             HStack {
                 Text(inlinePanelTitle)
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                 Spacer()
                 Button {
                     inlinePanel = .none
@@ -937,7 +937,7 @@ struct FocusMapWorkspaceView: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .frame(width: 34, height: 34)
                         .background(FocusTheme.Palette.chip, in: Circle())
                 }
@@ -1016,7 +1016,7 @@ struct FocusMapWorkspaceView: View {
                             .font(.system(size: 12, weight: .semibold))
                             .lineLimit(1)
                     }
-                    .foregroundStyle(hasReferenceWall ? FocusTheme.Palette.cyan : .white)
+                    .foregroundStyle(hasReferenceWall ? FocusTheme.Palette.cyan : ApexTheme.Palette.ink)
                     .frame(maxWidth: .infinity, minHeight: 54)
                     .background(FocusTheme.Palette.chip, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
@@ -1061,7 +1061,7 @@ struct FocusMapWorkspaceView: View {
             }
             .foregroundStyle(
                 destructive ? FocusTheme.Palette.crimson
-                    : (active ? FocusTheme.Palette.voltInk : .white)
+                    : (active ? FocusTheme.Palette.voltInk : ApexTheme.Palette.ink)
             )
             .frame(maxWidth: .infinity, minHeight: 54)
             .background(
@@ -1101,7 +1101,7 @@ struct FocusMapWorkspaceView: View {
                         Spacer()
                         Text("\(Int((warp.cornerRadius * 200).rounded()))%")
                             .font(ApexTheme.numberFont(13))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                     }
                     Slider(value: radiusBinding, in: 0.0...0.5) { editing in
                         if editing {
@@ -1160,7 +1160,7 @@ struct FocusMapWorkspaceView: View {
                     Spacer()
                     Text("\(Int(((activePoint?.curve ?? 0) * 100).rounded()))%")
                         .font(ApexTheme.numberFont(13))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                 }
                 Slider(value: curveBinding, in: 0.0...1.0) { editing in
                     if editing, activePoint != nil {

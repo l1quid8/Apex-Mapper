@@ -13,13 +13,13 @@ struct OutputPill: View {
         Button(action: action) {
             ZStack {
                 Circle()
-                    .fill(.white.opacity(0.08))
+                    .fill(ApexTheme.Palette.wash(0.08))
                     .frame(width: 34, height: 34)
                 Circle()
-                    .stroke(.white.opacity(live ? 0.35 : 0.16), lineWidth: 1)
+                    .stroke(ApexTheme.Palette.wash(live ? 0.35 : 0.16), lineWidth: 1)
                     .frame(width: 24, height: 24)
                 Circle()
-                    .fill(live ? ApexTheme.Palette.live : Color.white)
+                    .fill(live ? ApexTheme.Palette.live : ApexTheme.Palette.ink)
                     .frame(width: 12, height: 12)
             }
             .frame(width: 44, height: 44)
@@ -138,6 +138,6 @@ struct StageHistory: View {
         .font(.system(size: 16))
         .buttonStyle(.plain)
         .background(ApexTheme.Palette.raised.opacity(0.92), in: Capsule())
-        .shadow(color: .black.opacity(0.45), radius: 3, y: 2)
+        .shadow(color: ApexTheme.Palette.shade(0.45), radius: 3, y: 2)
     }
 }

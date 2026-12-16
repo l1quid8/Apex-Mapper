@@ -145,12 +145,12 @@ struct PlayEffectsPanel: View {
 
                 Image(systemName: symbolName(for: kind))
                     .font(.system(size: 16, weight: .medium))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                     .frame(width: 22)
 
                 Text(title)
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
 
                 Spacer(minLength: 0)
 
@@ -178,7 +178,7 @@ struct PlayEffectsPanel: View {
         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                .stroke(ApexTheme.Palette.wash(0.08), lineWidth: 1)
         )
     }
 
@@ -340,10 +340,10 @@ struct PlayEffectsPanel: View {
         }
         .padding(.horizontal, 12)
         .frame(minHeight: 46)
-        .background(Color.white.opacity(0.03), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+        .background(ApexTheme.Palette.wash(0.03), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .stroke(Color.white.opacity(0.10), lineWidth: 1)
+                .stroke(ApexTheme.Palette.wash(0.10), lineWidth: 1)
         )
     }
 
@@ -438,7 +438,7 @@ private struct AboutEffectsSheet: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(width: 32, height: 32)
                             .background(ApexTheme.Palette.raised, in: Circle())
                     }
@@ -446,20 +446,20 @@ private struct AboutEffectsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private func explainerBlock(title: String, body: String, isPostCrop: Bool) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
             Text(body)
                 .font(.system(size: 14))
                 .foregroundStyle(ApexTheme.Palette.textSecondary)
             ZStack {
                 RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Color.black)
+                    .fill(ApexTheme.Palette.stage)
                     .frame(height: 100)
                 let spread: CGFloat = isPostCrop ? 18 : 42
                 ZStack {
@@ -471,7 +471,7 @@ private struct AboutEffectsSheet: View {
                             .offset(x: pair.0 * spread, y: pair.1 * 20)
                     }
                     Rectangle()
-                        .stroke(Color.white, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                        .stroke(ApexTheme.Palette.stageInk, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
                         .frame(width: 78, height: 78)
                 }
             }

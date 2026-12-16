@@ -50,16 +50,42 @@ enum ApexTheme {
         SwiftUI.Color(red: r / 255, green: g / 255, blue: b / 255)
     }
 
+    private static func ui(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ a: CGFloat = 1) -> UIColor {
+        UIColor(red: r / 255, green: g / 255, blue: b / 255, alpha: a)
+    }
+
+    /// The colour scheme every editing screen asks for. One place, so the appearance setting can
+    /// drive it later; the stage, canvas and external output stay dark whatever this returns.
+    static var colorScheme: ColorScheme? { .dark }
+
+    /// A colour that resolves per screen from the light/dark trait, so a scheme change needs no redraw.
+    static func adaptive(dark: UIColor, light: UIColor) -> SwiftUI.Color {
+        SwiftUI.Color(uiColor: UIColor { $0.userInterfaceStyle == .light ? light : dark })
+    }
+
     enum Palette {
+        /// The projection stage and canvas backdrop. Dark in every appearance.
         static let stage = SwiftUI.Color.black
         /// App background.
-        static var base: SwiftUI.Color { isFocus ? rgb(13, 15, 19) : rgb(19, 18, 26) }
+        static var base: SwiftUI.Color {
+            isFocus ? adaptive(dark: ui(13, 15, 19), light: ui(242, 243, 245))
+                    : adaptive(dark: ui(19, 18, 26), light: ui(243, 242, 248))
+        }
         /// Panels and cards.
-        static var panel: SwiftUI.Color { isFocus ? rgb(20, 23, 28) : rgb(30, 29, 36) }
+        static var panel: SwiftUI.Color {
+            isFocus ? adaptive(dark: ui(20, 23, 28), light: ui(252, 252, 253))
+                    : adaptive(dark: ui(30, 29, 36), light: ui(252, 252, 254))
+        }
         /// Lighter square controls.
-        static var raised: SwiftUI.Color { isFocus ? rgb(34, 40, 49) : rgb(44, 45, 55) }
-        static var chrome: SwiftUI.Color { isFocus ? rgb(26, 32, 40) : rgb(44, 43, 51) }
-        static let hairline = SwiftUI.Color.white.opacity(0.10)
+        static var raised: SwiftUI.Color {
+            isFocus ? adaptive(dark: ui(34, 40, 49), light: ui(229, 231, 235))
+                    : adaptive(dark: ui(44, 45, 55), light: ui(230, 229, 238))
+        }
+        static var chrome: SwiftUI.Color {
+            isFocus ? adaptive(dark: ui(26, 32, 40), light: ui(236, 238, 241))
+                    : adaptive(dark: ui(44, 43, 51), light: ui(236, 235, 242))
+        }
+        static var hairline: SwiftUI.Color { wash(0.10) }
         /// Primary actions and selection: Laser Volt in Focus, violet in Classic.
         /// Follows the person's accent colour when they picked one.
         static var action: SwiftUI.Color { accent }
@@ -75,9 +101,33 @@ enum ApexTheme {
         /// On-air output.
         static var live: SwiftUI.Color { destructive }
         static var snap: SwiftUI.Color { isFocus ? rgb(34, 211, 238) : SwiftUI.Color(red: 1.0, green: 0.31, blue: 0.85) }
-        static let textPrimary = SwiftUI.Color.white.opacity(0.92)
-        static let textSecondary = SwiftUI.Color.white.opacity(0.56)
-        static let textTertiary = SwiftUI.Color.white.opacity(0.32)
+
+        // MARK: Interface ink. Follows the appearance.
+
+        /// Full-strength text and icons on the interface background.
+        static let ink = adaptive(dark: .white, light: ui(17, 19, 24))
+        /// Interface ink at a given strength: white in dark, near-black in light.
+        static func ink(_ opacity: CGFloat) -> SwiftUI.Color {
+            adaptive(dark: UIColor.white.withAlphaComponent(opacity), light: ui(17, 19, 24, opacity))
+        }
+        /// A translucent fill, outline or divider on the interface: a white veil in dark, a dark one in light.
+        static func wash(_ opacity: CGFloat) -> SwiftUI.Color {
+            adaptive(dark: UIColor.white.withAlphaComponent(opacity), light: UIColor.black.withAlphaComponent(opacity))
+        }
+        static let textPrimary = ink(0.92)
+        static let textSecondary = ink(0.56)
+        static let textTertiary = ink(0.32)
+
+        // MARK: Fixed colours. The same in every appearance.
+
+        /// Ink drawn over the dark stage, a picture, or a saturated fill (red, scene colours). Always white.
+        static let stageInk = SwiftUI.Color.white
+        /// A white veil over the dark stage or a picture. Always white.
+        static func stageWash(_ opacity: CGFloat) -> SwiftUI.Color { SwiftUI.Color.white.opacity(opacity) }
+        /// Dark ink on a bright fixed fill such as cyan, mint or a white pill. Always black.
+        static let darkInk = SwiftUI.Color.black
+        /// Shadows, scrims and dimming over the stage or a picture. Always black.
+        static func shade(_ opacity: CGFloat) -> SwiftUI.Color { SwiftUI.Color.black.opacity(opacity) }
     }
 
     enum Space {

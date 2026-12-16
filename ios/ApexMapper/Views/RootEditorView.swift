@@ -52,7 +52,7 @@ struct RootEditorView: View {
         // In its own window, so it shows even when raised from inside another sheet.
         .onAppear { PaywallPresenter.shared.sync(with: store) }
         .onChange(of: store.paywallReason) { _, _ in PaywallPresenter.shared.sync(with: store) }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
         .environment(\.thumbnailRevision, store.mediaRevision)
         .onChange(of: scenePhase != .background && (store.isPlaying || store.isExternalDisplayConnected),
                   initial: true) { _, keepAwake in
@@ -91,7 +91,7 @@ struct RootEditorView: View {
             }
 
             if showSettingsPopover {
-                Color.black.opacity(0.32)
+                ApexTheme.Palette.shade(0.32)
                     .ignoresSafeArea()
                     .onTapGesture { showSettingsPopover = false }
 
@@ -189,10 +189,10 @@ struct RootEditorView: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .frame(width: 36, height: 36)
                         .background(ApexTheme.Palette.panel, in: Circle())
-                        .overlay(Circle().stroke(Color.white.opacity(0.14), lineWidth: 1))
+                        .overlay(Circle().stroke(ApexTheme.Palette.wash(0.14), lineWidth: 1))
                         .frame(width: 44, height: 44)
                 }
                 .buttonStyle(ApexPressStyle())
@@ -204,7 +204,7 @@ struct RootEditorView: View {
 
             Text("Timeline")
                 .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 2)
@@ -217,7 +217,7 @@ struct RootEditorView: View {
         } label: {
             Image(systemName: "house.fill")
                 .font(.system(size: 19, weight: .medium))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .frame(width: 40, height: 44)
                 .contentShape(Rectangle())
         }
@@ -231,7 +231,7 @@ struct RootEditorView: View {
         } label: {
             Image(systemName: "gearshape.fill")
                 .font(.system(size: 19, weight: .medium))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .frame(width: 40, height: 44)
                 .contentShape(Rectangle())
         }
@@ -248,9 +248,9 @@ struct RootEditorView: View {
                     .font(.system(size: 13, weight: .bold))
             }
             .font(.system(size: 15, weight: .semibold))
-            .foregroundStyle(.black)
+            .foregroundStyle(ApexTheme.Palette.darkInk)
             .frame(width: 74, height: 34)
-            .background(.white, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .background(ApexTheme.Palette.stageInk, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .frame(height: 44)
         }
         .buttonStyle(ApexPressStyle())

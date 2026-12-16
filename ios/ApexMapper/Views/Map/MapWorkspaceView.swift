@@ -128,10 +128,10 @@ struct MapWorkspaceView: View {
         } label: {
             Image(systemName: isZoomed ? "minus.magnifyingglass" : "plus.magnifyingglass")
                 .font(.system(size: 16))
-                .foregroundStyle(Color.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .frame(width: 44, height: 44)
                 .background(ApexTheme.Palette.raised, in: Circle())
-                .shadow(color: .black.opacity(0.45), radius: 3, y: 2)
+                .shadow(color: ApexTheme.Palette.shade(0.45), radius: 3, y: 2)
         }
         .buttonStyle(ApexPressStyle())
         .accessibilityLabel("Stage zoom")
@@ -228,10 +228,10 @@ struct MapWorkspaceView: View {
             store.toggleSelectedWarpRoundedCorner(index: index)
         } label: {
             RoundedRectangle(cornerRadius: 4, style: .continuous)
-                .fill(isOn ? ApexTheme.Palette.action.opacity(0.45) : Color.white.opacity(0.06))
+                .fill(isOn ? ApexTheme.Palette.action.opacity(0.45) : ApexTheme.Palette.wash(0.06))
                 .overlay {
                     RoundedRectangle(cornerRadius: 4, style: .continuous)
-                        .stroke(isOn ? ApexTheme.Palette.action : Color.white.opacity(0.28), lineWidth: 1.5)
+                        .stroke(isOn ? ApexTheme.Palette.action : ApexTheme.Palette.wash(0.28), lineWidth: 1.5)
                 }
                 .frame(width: 22, height: 22)
         }
@@ -349,7 +349,7 @@ struct MapWorkspaceView: View {
                     store.deleteSelectedQuad()
                 }
                 Rectangle()
-                    .fill(Color.white.opacity(0.16))
+                    .fill(ApexTheme.Palette.wash(0.16))
                     .frame(width: 1, height: 28)
                     .padding(.horizontal, 2)
                 toolButton(

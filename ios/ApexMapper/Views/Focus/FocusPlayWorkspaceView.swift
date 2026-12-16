@@ -102,7 +102,7 @@ struct FocusPlayWorkspaceView: View {
                 : .identity
 
             ZStack {
-                Color.black
+                ApexTheme.Palette.stage
                 switch monitor {
                 case .projector:
                     ApexMetalView(
@@ -166,7 +166,7 @@ struct FocusPlayWorkspaceView: View {
                 Button(action: store.undo) {
                     Image(systemName: "arrow.uturn.backward")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(store.canUndo ? .white : FocusTheme.Palette.textMuted.opacity(0.45))
+                        .foregroundStyle(store.canUndo ? ApexTheme.Palette.ink : FocusTheme.Palette.textMuted.opacity(0.45))
                         .frame(width: 40, height: 40)
                         .contentShape(Rectangle())
                 }
@@ -177,7 +177,7 @@ struct FocusPlayWorkspaceView: View {
                 Button(action: store.redo) {
                     Image(systemName: "arrow.uturn.forward")
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(store.canRedo ? .white : FocusTheme.Palette.textMuted.opacity(0.45))
+                        .foregroundStyle(store.canRedo ? ApexTheme.Palette.ink : FocusTheme.Palette.textMuted.opacity(0.45))
                         .frame(width: 40, height: 40)
                         .contentShape(Rectangle())
                 }
@@ -196,7 +196,7 @@ struct FocusPlayWorkspaceView: View {
                             .foregroundStyle(FocusTheme.Palette.volt)
                         Text(store.activeScene?.name ?? "Scene 1")
                             .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .lineLimit(1)
                             .minimumScaleFactor(0.85)
                     }
@@ -303,9 +303,9 @@ struct FocusPlayWorkspaceView: View {
                                     } else if !slot.isVisible {
                                         Image(systemName: "eye.slash.fill")
                                             .font(.system(size: 13))
-                                            .foregroundStyle(.white)
+                                            .foregroundStyle(ApexTheme.Palette.stageInk)
                                             .padding(4)
-                                            .background(Color.black.opacity(0.75), in: Circle())
+                                            .background(ApexTheme.Palette.shade(0.75), in: Circle())
                                     }
                                 }
                         } else {
@@ -318,7 +318,7 @@ struct FocusPlayWorkspaceView: View {
 
                     Text(title)
                         .font(.system(size: 15, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .lineLimit(1)
 
                     Image(systemName: "chevron.down")
@@ -435,7 +435,7 @@ struct FocusPlayWorkspaceView: View {
             .accessibilityLabel("Opacity")
             Text("\(Int((opacityValue * 100).rounded()))%")
                 .font(ApexTheme.numberFont(12))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .frame(width: 38, alignment: .trailing)
         }
         .frame(height: 36)

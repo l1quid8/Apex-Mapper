@@ -48,7 +48,7 @@ struct ProjectorSettingsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
     }
@@ -57,7 +57,7 @@ struct ProjectorSettingsSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 10) {
                 Circle()
-                    .fill(store.isExternalDisplayConnected ? liveRed : Color.white.opacity(0.28))
+                    .fill(store.isExternalDisplayConnected ? liveRed : ApexTheme.Palette.wash(0.28))
                     .frame(width: 10, height: 10)
 
                 VStack(alignment: .leading, spacing: 2) {
@@ -69,7 +69,7 @@ struct ProjectorSettingsSheet: View {
                             if let resLabel = store.externalDisplayResolutionLabel {
                                 Text(resLabel)
                                     .font(.subheadline.weight(.semibold).monospacedDigit())
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(ApexTheme.Palette.ink)
                             }
                         }
                         if let letterboxed = store.letterboxedOutputResolutionLabel {
@@ -84,7 +84,7 @@ struct ProjectorSettingsSheet: View {
                     } else {
                         Text("No external display")
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                         Text("Connect USB-C to HDMI or start Screen Mirroring over AirPlay.")
                             .font(.caption)
                             .foregroundStyle(textSecondary)
@@ -105,7 +105,7 @@ struct ProjectorSettingsSheet: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("USB-C / HDMI (Recommended)")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                         Text("Plug in a USB-C to HDMI cable or adapter. The dedicated projector window opens automatically with minimal lag.")
                             .font(.caption2)
                             .foregroundStyle(textSecondary)
@@ -115,12 +115,12 @@ struct ProjectorSettingsSheet: View {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "airplayvideo")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.white.opacity(0.85))
+                        .foregroundStyle(ApexTheme.Palette.ink(0.85))
                         .frame(width: 22)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("AirPlay / Apple TV")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                         Text("Open Control Center → Screen Mirroring and choose your Apple TV or AirPlay display (~200 ms latency).")
                             .font(.caption2)
                             .foregroundStyle(textSecondary)
@@ -161,7 +161,7 @@ struct ProjectorSettingsSheet: View {
                 HStack(spacing: 12) {
                     Image(systemName: "grid")
                         .font(.title3.weight(.semibold))
-                        .foregroundStyle(store.showsTestPattern ? Color.black : accentBeam)
+                        .foregroundStyle(store.showsTestPattern ? ApexTheme.Palette.darkInk : accentBeam)
                         .frame(width: 32)
 
                     VStack(alignment: .leading, spacing: 2) {
@@ -180,7 +180,7 @@ struct ProjectorSettingsSheet: View {
                         .padding(.vertical, 5)
                         .background(
                             store.showsTestPattern
-                                ? Color.black.opacity(0.18)
+                                ? ApexTheme.Palette.shade(0.18)
                                 : ApexTheme.Palette.hairline,
                             in: Capsule()
                         )
@@ -191,7 +191,7 @@ struct ProjectorSettingsSheet: View {
                     store.showsTestPattern ? accentBeam : surfaceRaised,
                     in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                 )
-                .foregroundStyle(store.showsTestPattern ? Color.black : Color.white)
+                .foregroundStyle(store.showsTestPattern ? ApexTheme.Palette.darkInk : ApexTheme.Palette.ink)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Toggle calibration test pattern")
@@ -250,7 +250,7 @@ struct ProjectorSettingsSheet: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Shift entire scene")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                     Text("Moves every quad together and stops cleanly at the canvas boundary so nothing spills off the wall.")
                         .font(.caption)
                         .foregroundStyle(textSecondary)
