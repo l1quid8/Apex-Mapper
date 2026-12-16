@@ -325,7 +325,7 @@ main.dtRoot {
   color: var(--muted);
 }
 .dtChips button.on {
-  color: #08120f;
+  color: var(--volt-ink);
   background: var(--volt);
   border-color: transparent;
   font-weight: 600;
@@ -772,7 +772,7 @@ main.dtRoot {
 }
 .dtOutputMount button {
   background: var(--volt);
-  color: #08120f;
+  color: var(--volt-ink);
   font-weight: 600;
 }
 .dtOutputMount button.live {

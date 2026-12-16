@@ -13,8 +13,10 @@ enum FocusTheme {
         static let hairline = Color.white.opacity(0.10)
         static let border = Color.white.opacity(0.14)
 
-        static let volt = Color(red: 216/255, green: 255/255, blue: 62/255)        // #D8FF3E
-        static let voltInk = Color(red: 17/255, green: 22/255, blue: 9/255)        // #111609
+        /// Primary accent: Laser Volt (#D8FF3E) unless the person picked their own in Settings.
+        static var volt: Color { ApexTheme.accent }
+        /// Ink on a solid `volt` fill: #111609 on light accents, white on dark ones.
+        static var voltInk: Color { ApexTheme.accentInk }
         static let cyan = Color(red: 34/255, green: 211/255, blue: 238/255)        // #22D3EE
         static let crimson = Color(red: 255/255, green: 51/255, blue: 85/255)      // #FF3355
 

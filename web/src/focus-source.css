@@ -45,7 +45,7 @@
   right: 0;
   top: 0;
   background: var(--volt);
-  color: black;
+  color: var(--volt-ink);
   font-size: 10px;
   font-style: normal;
   border-radius: 10px;

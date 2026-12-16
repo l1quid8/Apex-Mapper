@@ -33,7 +33,7 @@
 }
 .mapFaces button[aria-pressed="true"] {
   background: var(--volt);
-  color: #111609;
+  color: var(--volt-ink);
   font-weight: 650;
 }
 .mapFaces svg {

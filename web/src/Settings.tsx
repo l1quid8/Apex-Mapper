@@ -3,6 +3,7 @@ import { requestName } from "./requestName";
 import { useState } from "react";
 import { Download, Upload, Settings2, Trash2 } from "lucide-react";
 import { parse, preset, presets, style } from "./document";
+import { accentPresets, defaultAccent, normalizeHex } from "./accent";
 import { Pod, Ticks, type Props } from "./controls";
 import { formatBytes } from "./media";
 import type { Studio } from "./store";
@@ -323,6 +324,34 @@ function Panel({ app, openBench }: Props & { openBench?: () => void }) {
   if (app.panel !== "Preferences") return null;
   return (
     <Pod app={app} title="Preferences" className="settings">
+      <h4>Accent color</h4>
+      <div className="row accentRow" role="radiogroup" aria-label="Accent color">
+        {accentPresets.map((hex) => (
+          <button
+            key={hex}
+            role="radio"
+            aria-checked={(p.accentHex ?? defaultAccent) === hex}
+            aria-label={"Accent " + hex}
+            className={
+              "swatch" + ((p.accentHex ?? defaultAccent) === hex ? " on" : "")
+            }
+            style={{ background: hex }}
+            onClick={() => {
+              p.accentHex = hex === defaultAccent ? null : hex;
+              app.savePrefs();
+            }}
+          />
+        ))}
+        <input
+          type="color"
+          aria-label="Custom accent color"
+          value={(p.accentHex ?? defaultAccent).toLowerCase()}
+          onChange={(e) => {
+            p.accentHex = normalizeHex(e.target.value);
+            app.savePrefs();
+          }}
+        />
+      </div>
       {(Object.keys(bools) as (keyof typeof bools)[]).map((k) => (
         <label key={k}>
           {bools[k]}

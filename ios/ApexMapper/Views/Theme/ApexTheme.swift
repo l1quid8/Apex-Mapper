@@ -8,7 +8,32 @@ enum ApexTheme {
     /// shared sheets, canvas and timeline wear the Focus palette in Focus and stay violet in Classic v1.0.
     static var interfaceStyle: InterfaceStyle = .classic
 
+    /// The person's accent (`#RRGGBB`), or nil for the shell's own. `ProjectStore` keeps this in step with
+    /// the saved preference; `RootEditorView` rebuilds the tree when it changes, since statics aren't observed.
+    static var accentHex: String?
+
     private static var isFocus: Bool { interfaceStyle == .focus }
+
+    /// Custom accent colour and its ink, when one is set and valid.
+    private static var customAccent: (fill: SwiftUI.Color, darkInk: Bool)? {
+        guard let hex = accentHex, let c = AccentColor.components(hex) else { return nil }
+        return (SwiftUI.Color(red: c.r, green: c.g, blue: c.b), AccentColor.prefersDarkInk(hex))
+    }
+
+    /// The accent fill: the custom colour, else Laser Volt in Focus and violet in Classic.
+    static var accent: SwiftUI.Color { customAccent?.fill ?? (isFocus ? rgb(216, 255, 62) : rgb(90, 77, 224)) }
+
+    /// Text and icons drawn on a solid accent fill.
+    static var accentInk: SwiftUI.Color {
+        if let custom = customAccent { return custom.darkInk ? rgb(17, 22, 9) : .white }
+        return isFocus ? rgb(17, 22, 9) : .white
+    }
+
+    /// Whether the accent is light enough that it would vanish on a white field.
+    private static var accentIsLight: Bool {
+        if let hex = accentHex, AccentColor.components(hex) != nil { return AccentColor.prefersDarkInk(hex) }
+        return isFocus
+    }
 
     private static func rgb(_ r: Double, _ g: Double, _ b: Double) -> SwiftUI.Color {
         SwiftUI.Color(red: r / 255, green: g / 255, blue: b / 255)
@@ -25,11 +50,12 @@ enum ApexTheme {
         static var chrome: SwiftUI.Color { isFocus ? rgb(26, 32, 40) : rgb(44, 43, 51) }
         static let hairline = SwiftUI.Color.white.opacity(0.10)
         /// Primary actions and selection: Laser Volt in Focus, violet in Classic.
-        static var action: SwiftUI.Color { isFocus ? rgb(216, 255, 62) : rgb(90, 77, 224) }
+        /// Follows the person's accent colour when they picked one.
+        static var action: SwiftUI.Color { accent }
         /// Text and icons drawn on a solid `action` fill.
-        static var onAction: SwiftUI.Color { isFocus ? rgb(17, 22, 9) : .white }
-        /// Carets and selection in fields with a white background, where volt would vanish.
-        static var onLightField: SwiftUI.Color { isFocus ? rgb(17, 22, 9) : action }
+        static var onAction: SwiftUI.Color { accentInk }
+        /// Carets and selection in fields with a white background, where a light accent would vanish.
+        static var onLightField: SwiftUI.Color { accentIsLight ? rgb(17, 22, 9) : action }
         /// Backing for a mark on a scene-coloured fill, so the mark keeps its contrast on dark swatches.
         static var markBacking: SwiftUI.Color { isFocus ? action : .clear }
         /// Secondary accent: Optic Cyan in Focus, mint in Classic. Always carries dark text.

@@ -432,6 +432,8 @@ struct GeneralSettingsSheet: View {
                         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                     }
 
+                    accentSection
+
                     VStack(spacing: 0) {
                         settingToggle(
                             "Disable App Animations",
@@ -587,10 +589,60 @@ struct GeneralSettingsSheet: View {
         }
         .preferredColorScheme(.dark)
         .onDisappear {
+            store.applyAccentToEditor()
             if openPaywallOnClose {
                 openPaywallOnClose = false
                 store.paywallReason = .manual
             }
+        }
+    }
+
+    // MARK: Accent
+
+    private var accentSection: some View {
+        let current = store.preferences.accentHex
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("ACCENT COLOR")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+                Spacer()
+                if current != nil {
+                    Button("Reset") { store.preferences.accentHex = nil }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(ApexTheme.Palette.textSecondary)
+                        .accessibilityLabel("Reset accent color to default")
+                }
+            }
+            Text("Buttons, selection and edit handles across the app.")
+                .font(.caption)
+                .foregroundStyle(ApexTheme.Palette.textTertiary)
+            HStack(spacing: 10) {
+                ForEach(AccentColor.presets, id: \.self) { hex in
+                    let isOn = current == hex
+                    Button {
+                        store.preferences.accentHex = hex
+                    } label: {
+                        Circle()
+                            .fill(Color(studioHex: hex))
+                            .frame(width: 28, height: 28)
+                            .overlay(Circle().stroke(Color.white.opacity(isOn ? 0.95 : 0.12), lineWidth: isOn ? 2.5 : 1).padding(isOn ? -4 : 0))
+                            .frame(maxWidth: .infinity, minHeight: ApexTheme.minTarget)
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Accent \(hex)")
+                    .accessibilityAddTraits(isOn ? .isSelected : [])
+                }
+                ColorPicker("Custom accent color", selection: Binding(
+                    get: { ApexTheme.accent },
+                    set: { store.preferences.accentHex = $0.studioHexString }
+                ), supportsOpacity: false)
+                .labelsHidden()
+                .frame(minWidth: ApexTheme.minTarget, minHeight: ApexTheme.minTarget)
+            }
+            .padding(.horizontal, 8)
+            .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
     }
 

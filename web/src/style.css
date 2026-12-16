@@ -1,5 +1,6 @@
 :root {
   --volt: #d8ff3e;
+  --volt-ink: #111609;
   --cyan: #22d3ee;
   --red: #ff3355;
   --muted: #98a6b7;
@@ -97,7 +98,7 @@ button:not(:disabled):active {
 button.on,
 .on {
   color: var(--volt);
-  background-color: #d8ff3e12;
+  background-color: color-mix(in srgb, var(--volt) 7%, transparent);
 }
 button.danger,
 .danger,
@@ -391,12 +392,12 @@ main.clean .workspace > .area {
   height: 66px;
   border-radius: 50%;
   background: var(--volt);
-  color: #111807;
+  color: var(--volt-ink);
   padding: 0;
   box-shadow:
     0 0 0 5px #000,
-    0 0 0 6px #d8ff3e55,
-    0 0 38px #d8ff3e24;
+    0 0 0 6px color-mix(in srgb, var(--volt) 33%, transparent),
+    0 0 38px color-mix(in srgb, var(--volt) 14%, transparent);
   touch-action: none;
 }
 .orb:not(:disabled):hover,
@@ -458,7 +459,7 @@ main.clean .workspace > .area {
 }
 .ringArcs button.selected {
   color: var(--volt);
-  background: #d8ff3e16;
+  background: color-mix(in srgb, var(--volt) 9%, transparent);
 }
 .ringInner {
   position: absolute;
@@ -540,7 +541,7 @@ main.clean .workspace > .area {
   position: absolute;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px dashed #d8ff3e70;
+  border: 1px dashed color-mix(in srgb, var(--volt) 44%, transparent);
   background: #06090dcc;
   backdrop-filter: blur(10px);
   z-index: 9;
@@ -561,7 +562,7 @@ main.clean .workspace > .area {
   left: 50%;
   top: 50%;
   color: var(--volt);
-  background: #d8ff3e10;
+  background: color-mix(in srgb, var(--volt) 6%, transparent);
 }
 .pod.precision {
   top: 12px;
@@ -838,4 +839,28 @@ aside footer {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+.accentRow {
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.accentRow .swatch {
+  width: 28px;
+  height: 28px;
+  min-width: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.accentRow .swatch.on {
+  outline: 2px solid #f1f5fa;
+  outline-offset: 3px;
+}
+.accentRow input[type="color"] {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
 }
