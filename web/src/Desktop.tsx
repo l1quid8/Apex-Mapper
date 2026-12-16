@@ -197,6 +197,14 @@ const workspaces: [string, string, Icon][] = [
   ["Show", "Show", Clapperboard],
 ];
 
+// The store reports mode switches by internal name ("Stage") and a cleared
+// panel as "Stage clear"; show the desktop's own wording in the status bar.
+const statusWords: Record<string, string> = {
+  Stage: "Map",
+  "Stage clear": "Ready",
+};
+const statusText = (text: string) => statusWords[text] ?? text;
+
 function Workspaces({ app }: { app: Studio }) {
   return (
     <div className="dtSeg dtWorkspaces" role="tablist" aria-label="Workspace">
@@ -822,8 +830,10 @@ export function Desktop({
       <Paywall app={app} />
       <DialogHost app={app} />
       <footer className="dtStatus" role="status">
-        <span>{app.event}</span>
-        {!!app.status && app.status !== app.event && <span>{app.status}</span>}
+        <span>{statusText(app.event)}</span>
+        {!!app.status && app.status !== app.event && (
+          <span>{statusText(app.status)}</span>
+        )}
         {!!missing && missing !== app.dismissed && (
           <>
             <span className="dtMissing">Missing media · {missing}</span>

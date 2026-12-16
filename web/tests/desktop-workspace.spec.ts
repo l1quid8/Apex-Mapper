@@ -312,6 +312,9 @@ test("a tool moved away from the Mixer still closes its own panel, including in 
   // Closing Crop on the left leaves the left dock on a non-tool tab.
   await page.getByLabel("Close crop").click();
   await expect(page.locator(".cropMenu")).toHaveCount(0);
+  // A cleared panel reads "Ready" in the status bar, not "Stage clear".
+  await expect(page.locator(".dtStatus")).toContainText("Ready");
+  await expect(page.locator(".dtStatus")).not.toContainText("Stage");
   await expect(page.locator(".dtFrame .cropBox")).toHaveCount(0);
   await expect(
     dock(page, "left").getByRole("tab", { selected: true }),

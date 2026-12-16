@@ -72,6 +72,9 @@ test("workspaces switch the canvas without unmounting the shell", async ({
     "data-mode",
     "stage",
   );
+  // The status bar uses the tab's wording, not the internal mode name.
+  await expect(page.locator(".dtStatus")).toContainText("Map");
+  await expect(page.locator(".dtStatus")).not.toContainText("Stage");
   await expect(page.locator(".drawing").first()).toBeVisible();
   await page.getByRole("tab", { name: "Show" }).click();
   await expect(page.locator("main.dtRoot")).toHaveAttribute(

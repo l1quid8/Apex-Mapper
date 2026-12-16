@@ -64,7 +64,7 @@ export function useStudioLoop(
                         return;
                     }
                     v.dataset.blocked = "true";
-                    app.toast("Click the stage to resume video");
+                    app.toast("Click the canvas to resume video");
                   });
               } else if (v.duration && Number.isFinite(v.duration)) {
                 v.pause();
