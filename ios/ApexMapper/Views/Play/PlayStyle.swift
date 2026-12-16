@@ -61,7 +61,7 @@ struct PlayChipLabel: View {
         }
         .padding(.horizontal, ApexTheme.Space.m)
         .frame(minHeight: PlayStyle.chipHeight)
-        .foregroundStyle(isActive ? Color.black : tint)
+        .foregroundStyle(isActive ? ApexTheme.Palette.darkInk : tint)
         .background(
             isActive ? ApexTheme.Palette.activeTab : ApexTheme.Palette.raised,
             in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)

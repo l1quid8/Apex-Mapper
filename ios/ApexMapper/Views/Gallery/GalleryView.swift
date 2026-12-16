@@ -35,7 +35,7 @@ struct GalleryView: View {
             }
         }
         .background(ApexTheme.Palette.base.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
         .confirmationDialog(
             "Load \(pendingPreset?.rawValue ?? "preset")?",
             isPresented: Binding(get: { pendingPreset != nil }, set: { if !$0 { pendingPreset = nil } }),

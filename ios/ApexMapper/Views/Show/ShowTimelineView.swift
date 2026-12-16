@@ -188,7 +188,7 @@ struct ShowTimelineView: View {
                 .foregroundStyle(ApexTheme.Palette.onAction)
                 .frame(width: addButtonSize, height: addButtonSize)
                 .background(ApexTheme.Palette.action, in: Circle())
-                .shadow(color: .black.opacity(0.55), radius: 8, y: 4)
+                .shadow(color: ApexTheme.Palette.shade(0.55), radius: 8, y: 4)
         }
         .buttonStyle(ApexPressStyle())
         .accessibilityLabel("Add to Timeline")
@@ -206,7 +206,7 @@ struct ShowTimelineView: View {
             VStack(spacing: 1) {
                 Text(ShowTime.shortTimecode(state.transport.playheadTicks))
                     .font(.system(size: 14, weight: .semibold, design: .monospaced))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                 Text(ShowTime.shortTimecode(totalTicks))
                     .font(.system(size: 12, weight: .medium, design: .monospaced))
                     .foregroundStyle(ApexTheme.Palette.textSecondary)
@@ -221,7 +221,7 @@ struct ShowTimelineView: View {
                 state.transport.isPlaying ? "pause.fill" : "play.fill",
                 label: state.transport.isPlaying ? "Pause" : "Play",
                 enabled: !state.clips.isEmpty,
-                tint: .white
+                tint: ApexTheme.Palette.ink
             ) {
                 state.transport.isPlaying ? actions.pause() : actions.play()
             }
@@ -230,7 +230,7 @@ struct ShowTimelineView: View {
                 "repeat",
                 label: "Loop",
                 enabled: true,
-                tint: state.transport.isLooping ? ApexTheme.Palette.activeTab : .white
+                tint: state.transport.isLooping ? ApexTheme.Palette.activeTab : ApexTheme.Palette.ink
             ) {
                 actions.setLooping(!state.transport.isLooping)
             }
@@ -245,7 +245,7 @@ struct ShowTimelineView: View {
         _ icon: String,
         label: String,
         enabled: Bool,
-        tint: Color = .white,
+        tint: Color = ApexTheme.Palette.ink,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
@@ -256,7 +256,7 @@ struct ShowTimelineView: View {
                 .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                        .stroke(ApexTheme.Palette.wash(0.08), lineWidth: 1)
                 )
         }
         .buttonStyle(DimWhenDisabledStyle())
@@ -367,7 +367,7 @@ struct ShowTimelineView: View {
                 var line = Path()
                 line.move(to: CGPoint(x: x, y: size.height - tickHeight))
                 line.addLine(to: CGPoint(x: x, y: size.height))
-                context.stroke(line, with: .color(.white.opacity(isMajor ? 0.55 : 0.25)), lineWidth: 1)
+                context.stroke(line, with: .color(ApexTheme.Palette.ink(isMajor ? 0.55 : 0.25)), lineWidth: 1)
                 if isMajor {
                     let label = Text(ShowTimelineMath.rulerLabel(seconds: seconds))
                         .font(.system(size: 11, weight: .medium, design: .monospaced))
@@ -386,7 +386,7 @@ struct ShowTimelineView: View {
         return VStack(spacing: 0) {
             Text(ShowTime.shortTimecode(state.transport.playheadTicks))
                 .font(.system(size: 11, weight: .bold, design: .monospaced))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .padding(.horizontal, 8)
                 .padding(.vertical, 3)
                 .background(ApexTheme.Palette.panel, in: Capsule())
@@ -458,16 +458,16 @@ struct ShowTimelineView: View {
                     )
                 )
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(isSelected ? Color.white : Color.black.opacity(0.35), lineWidth: isSelected ? 2.5 : 1)
+                .strokeBorder(isSelected ? ApexTheme.Palette.stageInk : ApexTheme.Palette.shade(0.35), lineWidth: isSelected ? 2.5 : 1)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(sceneModel?.name ?? "Scene")
                     .font(.system(size: 13, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.stageInk)
                     .lineLimit(1)
                 Text("\(secondsText) · \(visCount) visual\(visCount == 1 ? "" : "s")")
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.82))
+                    .foregroundStyle(ApexTheme.Palette.stageWash(0.82))
                     .lineLimit(1)
             }
             .padding(.horizontal, isSelected ? 16 : 10)
@@ -478,14 +478,14 @@ struct ShowTimelineView: View {
                 // Left decorative grip bar + Right interactive drag-trim handle
                 HStack(spacing: 0) {
                     Capsule()
-                        .fill(Color.white)
+                        .fill(ApexTheme.Palette.stageInk)
                         .frame(width: 3, height: 26)
                         .padding(.leading, 6)
                     Spacer(minLength: 0)
                     ZStack {
                         Color.clear
                         Capsule()
-                            .fill(Color.white)
+                            .fill(ApexTheme.Palette.stageInk)
                             .frame(width: 4, height: 28)
                     }
                     .frame(width: 24, height: sceneTrackHeight)
@@ -570,10 +570,10 @@ struct ShowTimelineView: View {
                 HStack(spacing: 4) {
                     Text(laneCount > 0 ? "\(laneCount) param" : "+ param")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.stageInk)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 3)
-                        .background(Color.black.opacity(0.65), in: Capsule())
+                        .background(ApexTheme.Palette.shade(0.65), in: Capsule())
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 6)
@@ -583,7 +583,13 @@ struct ShowTimelineView: View {
             .contentShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .stroke(isExpanded ? ApexTheme.Palette.activeTab : Color.white.opacity(0.15), lineWidth: 1)
+                    .stroke(
+                        isExpanded
+                            ? ApexTheme.Palette.activeTab
+                            // Over a thumbnail the border sits on the image, so it stays fixed white in every appearance.
+                            : (sceneModel?.thumbnail != nil ? ApexTheme.Palette.stageWash(0.15) : ApexTheme.Palette.wash(0.15)),
+                        lineWidth: 1
+                    )
             )
         }
         .buttonStyle(.plain)
@@ -749,7 +755,7 @@ struct ShowTimelineView: View {
                         selectedClipID = nil
                     }
                     Rectangle()
-                        .fill(Color.white.opacity(0.15))
+                        .fill(ApexTheme.Palette.wash(0.15))
                         .frame(width: 1, height: 28)
                     contextBarButton("Open Scene", icon: "slider.horizontal.3") {
                         actions.openClipScene(clip.id)
@@ -785,7 +791,7 @@ struct ShowTimelineView: View {
                     .font(.system(size: 11, weight: .medium))
                     .lineLimit(1)
             }
-            .foregroundStyle(destructive ? ApexTheme.Palette.destructive : .white)
+            .foregroundStyle(destructive ? ApexTheme.Palette.destructive : ApexTheme.Palette.ink)
             .frame(minWidth: 58, minHeight: 54)
             .contentShape(Rectangle())
         }
@@ -987,11 +993,11 @@ private struct TimelineParamCurveView: View {
             HStack {
                 Text(lane.displayName)
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                 Spacer(minLength: 4)
                 Image(systemName: lane.symbolName)
                     .font(.system(size: 11))
-                    .foregroundStyle(.white.opacity(0.75))
+                    .foregroundStyle(ApexTheme.Palette.ink(0.75))
             }
             .padding(.horizontal, 8)
             .padding(.top, 5)
@@ -1092,7 +1098,7 @@ private struct TimelineParamCurveView: View {
                         let pt = point(time: kf.time, value: kf.value, in: size)
                         RoundedRectangle(cornerRadius: 2)
                             .fill(ApexTheme.Palette.activeTab)
-                            .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.black.opacity(0.5), lineWidth: 1))
+                            .overlay(RoundedRectangle(cornerRadius: 2).stroke(ApexTheme.Palette.shade(0.5), lineWidth: 1))
                             .frame(width: isExpanded ? 12 : 8, height: isExpanded ? 12 : 8)
                             .frame(width: Self.keyframeHitSize, height: Self.keyframeHitSize)
                             .contentShape(Rectangle())
@@ -1148,7 +1154,7 @@ private struct TimelineParamCurveView: View {
         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .stroke(isExpanded ? ApexTheme.Palette.activeTab : Color.white.opacity(0.12), lineWidth: 1)
+                .stroke(isExpanded ? ApexTheme.Palette.activeTab : ApexTheme.Palette.wash(0.12), lineWidth: 1)
         )
     }
 }
@@ -1165,7 +1171,7 @@ private struct AddToTimelineSheet: View {
             VStack(alignment: .leading, spacing: 14) {
                 Text("Add to Timeline")
                     .font(.system(size: 18, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                     .padding(.top, 14)
 
                 Button(action: onImportMusic) {
@@ -1181,7 +1187,7 @@ private struct AddToTimelineSheet: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Music")
                                 .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(ApexTheme.Palette.ink)
                             Text("Import an audio file")
                                 .font(.system(size: 12))
                                 .foregroundStyle(ApexTheme.Palette.textSecondary)
@@ -1212,7 +1218,7 @@ private struct AddToTimelineSheet: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(scene.name)
                                     .font(.system(size: 15, weight: .semibold))
-                                    .foregroundStyle(.white)
+                                    .foregroundStyle(ApexTheme.Palette.ink)
                                 Text("\(scene.visualCount) visual\(scene.visualCount == 1 ? "" : "s")")
                                     .font(.system(size: 12))
                                     .foregroundStyle(ApexTheme.Palette.textSecondary)
@@ -1232,7 +1238,7 @@ private struct AddToTimelineSheet: View {
             .padding(.bottom, 24)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1260,7 +1266,7 @@ private struct ClipDurationPickerSheet: View {
         VStack(spacing: 14) {
             Text("Duration")
                 .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .padding(.top, 16)
 
             HStack(spacing: 0) {
@@ -1295,7 +1301,7 @@ private struct ClipDurationPickerSheet: View {
             .padding(.bottom, 16)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1311,7 +1317,7 @@ private struct ClipColorPickerSheet: View {
         VStack(spacing: 16) {
             Text("Scene Color")
                 .font(.system(size: 17, weight: .bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .padding(.top, 16)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 4), spacing: 12) {
                 ForEach(0..<ShowSceneColor.count, id: \.self) { idx in
@@ -1323,7 +1329,7 @@ private struct ClipColorPickerSheet: View {
                                 if ShowSceneColor.wrapped(selectedIndex) == idx {
                                     Image(systemName: "checkmark")
                                         .font(.system(size: 16, weight: .bold))
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(ApexTheme.Palette.stageInk)
                                 }
                             }
                     }
@@ -1335,7 +1341,7 @@ private struct ClipColorPickerSheet: View {
             Spacer(minLength: 0)
         }
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1347,7 +1353,7 @@ private struct AddParamLaneSheet: View {
             List(TimelineParamKind.allCases) { param in
                 Button { onPick(param) } label: {
                     Label(param.displayName, systemImage: param.symbolName)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                 }
                 .listRowBackground(ApexTheme.Palette.panel)
             }
@@ -1356,7 +1362,7 @@ private struct AddParamLaneSheet: View {
             .navigationTitle("Animate Parameter")
             .navigationBarTitleDisplayMode(.inline)
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 
@@ -1370,7 +1376,7 @@ private struct AddEffectLaneSheet: View {
                     Section {
                         ForEach(kind.curveDials) { dial in
                             Button { onPick(EffectCurveTarget(kind: kind, key: dial.key)) } label: {
-                                Text(dial.label).foregroundStyle(.white)
+                                Text(dial.label).foregroundStyle(ApexTheme.Palette.ink)
                             }
                             .accessibilityLabel("\(kind.displayName) \(dial.label)")
                             .listRowBackground(ApexTheme.Palette.panel)
@@ -1385,7 +1391,7 @@ private struct AddEffectLaneSheet: View {
             .navigationTitle("Animate Effect")
             .navigationBarTitleDisplayMode(.inline)
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 }
 

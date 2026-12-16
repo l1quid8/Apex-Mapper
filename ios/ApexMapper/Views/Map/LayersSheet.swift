@@ -53,7 +53,7 @@ struct LayersSheet: View {
         .background(ApexTheme.Palette.base.ignoresSafeArea())
         .presentationDetents([.medium, .large])
         .presentationDragIndicator(.visible)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private func layerRow(index: Int, warp: WarpView) -> some View {
@@ -110,7 +110,7 @@ struct LayersSheet: View {
         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: ApexTheme.Radius.m, style: .continuous)
-                .stroke(isSelected ? Color.white : ApexTheme.Palette.hairline, lineWidth: isSelected ? 2 : 1)
+                .stroke(isSelected ? ApexTheme.Palette.ink : ApexTheme.Palette.hairline, lineWidth: isSelected ? 2 : 1)
         )
     }
 }

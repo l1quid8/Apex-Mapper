@@ -132,7 +132,7 @@ enum SplashLogoArtwork {
             glow.fill(
                 Path(ellipseIn: box),
                 with: .radialGradient(
-                    Gradient(colors: [.white, .white.opacity(0.35), .white.opacity(0)]),
+                    Gradient(colors: [ApexTheme.Palette.stageInk, ApexTheme.Palette.stageWash(0.35), ApexTheme.Palette.stageWash(0)]),
                     center: point,
                     startRadius: 0,
                     endRadius: sparkRadius

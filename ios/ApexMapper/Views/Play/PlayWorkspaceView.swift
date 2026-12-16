@@ -179,14 +179,14 @@ struct PlayWorkspaceView: View {
             }
             .background(ApexTheme.Palette.raised.opacity(0.92), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
-        .shadow(color: .black.opacity(0.45), radius: 3, y: 2)
+        .shadow(color: ApexTheme.Palette.shade(0.45), radius: 3, y: 2)
     }
 
     private func modeIconButton(_ icon: String, label: String, active: Bool, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(active ? ApexTheme.Palette.onAction : .white)
+                .foregroundStyle(active ? ApexTheme.Palette.onAction : ApexTheme.Palette.ink)
                 .frame(width: 32, height: 32)
                 .background(active ? ApexTheme.Palette.action : Color.clear, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         }
@@ -242,7 +242,7 @@ struct PlayWorkspaceView: View {
                     } label: {
                         Image(systemName: "rectangle.inset.filled")
                             .font(.system(size: 18, weight: .regular))
-                            .foregroundStyle(bgFillOn ? .white : Color.white.opacity(0.75))
+                            .foregroundStyle(bgFillOn ? ApexTheme.Palette.ink : ApexTheme.Palette.ink(0.75))
                             .frame(width: 56, height: 40)
                             .background(
                                 bgFillOn ? ApexTheme.Palette.action.opacity(0.35) : ApexTheme.Palette.raised,
@@ -263,7 +263,7 @@ struct PlayWorkspaceView: View {
                             store.toggleWarpAssignmentInActiveSlot(warp.warpID)
                         } label: {
                             ShapeGlyph(warp: warp, canvasAspect: store.effectiveCanvasAspectRatio)
-                                .fill(.white.opacity(isOn ? 1 : 0.45))
+                                .fill(ApexTheme.Palette.ink(isOn ? 1 : 0.45))
                                 .frame(width: 28, height: 28)
                                 .frame(width: 40, height: 40)
                                 .background(
@@ -317,7 +317,7 @@ struct PlayWorkspaceView: View {
                 store.setAssignedShapes(allSelected ? [] : Set(warps.map(\.warpID)))
             }
             .font(.system(size: 14, weight: .medium))
-            .foregroundStyle(.white)
+            .foregroundStyle(ApexTheme.Palette.ink)
             .frame(width: 62, height: 40)
             .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8))
         }
@@ -409,7 +409,7 @@ struct PlayShapesPanel: View {
                         store.moveSlot(from: index, to: index - 1)
                     }
                     Rectangle()
-                        .fill(Color.white.opacity(0.14))
+                        .fill(ApexTheme.Palette.wash(0.14))
                         .frame(width: 1, height: 22)
                     segmentedCommand("square.2.layers.3d.top.filled", "Bring forward", enabled: index + 1 < count) {
                         store.moveSlot(from: index, to: index + 1)
@@ -437,7 +437,7 @@ struct PlayShapesPanel: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 18))
-                .foregroundStyle(Color.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .opacity(enabled ? 1 : 0.28)
                 .frame(width: controlSide, height: controlSide)
                 .contentShape(Rectangle())
@@ -452,7 +452,7 @@ struct PlayShapesPanel: View {
         Button(action: action) {
             Image(systemName: icon)
                 .font(.system(size: 18))
-                .foregroundStyle(destructive ? ApexTheme.Palette.destructive : Color.white)
+                .foregroundStyle(destructive ? ApexTheme.Palette.destructive : ApexTheme.Palette.ink)
                 .opacity(enabled ? 1 : 0.28)
                 .frame(width: controlSide, height: controlSide)
                 .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 8))
@@ -584,12 +584,12 @@ struct PlaySlotRail: View {
             .frame(width: 56, height: 40)
             .clipShape(RoundedRectangle(cornerRadius: 7))
             .overlay {
-                RoundedRectangle(cornerRadius: 7).stroke(isActive ? Color.white : Color.clear, lineWidth: 2)
+                RoundedRectangle(cornerRadius: 7).stroke(isActive ? ApexTheme.Palette.stageInk : Color.clear, lineWidth: 2)
                 if store.isMissingMedia(slot.input) {
                     // The file behind this slot was deleted; it renders black, so say why.
                     Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.yellow)
                 } else if !slot.isVisible {
-                    Image(systemName: "eye.slash").foregroundStyle(.white)
+                    Image(systemName: "eye.slash").foregroundStyle(ApexTheme.Palette.stageInk)
                 }
             }
             .frame(height: 44)

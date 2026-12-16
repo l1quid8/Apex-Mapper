@@ -166,7 +166,7 @@ struct FocusXYPadView: View {
                     .foregroundStyle(FocusTheme.Palette.textSecondary)
                 Text(selectedPair.formattedX(from: params))
                     .font(ApexTheme.numberFont(13))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
             }
             Spacer()
             HStack(spacing: 5) {
@@ -178,7 +178,7 @@ struct FocusXYPadView: View {
                     .foregroundStyle(FocusTheme.Palette.textSecondary)
                 Text(selectedPair.formattedY(from: params))
                     .font(ApexTheme.numberFont(13))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
             }
         }
         .padding(.horizontal, 2)
@@ -205,7 +205,7 @@ struct FocusXYPadView: View {
                         while y < size.height {
                             ctx.fill(
                                 Path(ellipseIn: CGRect(x: x - 0.75, y: y - 0.75, width: 1.5, height: 1.5)),
-                                with: .color(Color.white.opacity(0.24))
+                                with: .color(ApexTheme.Palette.stageWash(0.24))
                             )
                             y += step
                         }
@@ -242,7 +242,7 @@ struct FocusXYPadView: View {
             .clipShape(RoundedRectangle(cornerRadius: FocusTheme.Radius.pad, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: FocusTheme.Radius.pad, style: .continuous)
-                    .stroke(Color.white.opacity(isDragging ? 0.28 : 0.13), lineWidth: 1)
+                    .stroke(ApexTheme.Palette.stageWash(isDragging ? 0.28 : 0.13), lineWidth: 1)
             )
             .contentShape(Rectangle())
             .gesture(
@@ -315,7 +315,7 @@ struct FocusXYPadView: View {
                     endPoint: .trailing
                 )
                 LinearGradient(
-                    colors: [Color.black.opacity(0.18), Color(white: 0.14).opacity(0.88)],
+                    colors: [ApexTheme.Palette.shade(0.18), Color(white: 0.14).opacity(0.88)],
                     startPoint: .top,
                     endPoint: .bottom
                 )

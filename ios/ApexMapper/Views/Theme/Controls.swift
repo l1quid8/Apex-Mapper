@@ -65,9 +65,9 @@ struct ApexButton: View {
     private var foreground: Color {
         switch style {
         case .primary: return ApexTheme.Palette.onAction
-        case .destructive: return .white
+        case .destructive: return ApexTheme.Palette.stageInk
         case .quiet: return ApexTheme.Palette.textPrimary
-        case .inverse: return .black
+        case .inverse: return ApexTheme.Palette.darkInk
         }
     }
 
@@ -76,7 +76,7 @@ struct ApexButton: View {
         case .primary: return ApexTheme.Palette.action
         case .quiet: return ApexTheme.Palette.raised
         case .destructive: return ApexTheme.Palette.destructive
-        case .inverse: return .white
+        case .inverse: return ApexTheme.Palette.stageInk
         }
     }
 }
@@ -119,7 +119,7 @@ struct ApexIconButton: View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(isActive ? Color.black : (tint ?? ApexTheme.Palette.textPrimary))
+                .foregroundStyle(isActive ? ApexTheme.Palette.darkInk : (tint ?? ApexTheme.Palette.textPrimary))
                 .frame(width: size, height: size)
                 .background(
                     isActive ? ApexTheme.Palette.activeTab : (fill ?? ApexTheme.Palette.raised),
@@ -176,7 +176,7 @@ struct ApexChip: View {
             }
             .padding(.horizontal, ApexTheme.Space.m)
             .frame(height: 32)
-            .foregroundStyle(isSelected ? Color.black : ApexTheme.Palette.textPrimary)
+            .foregroundStyle(isSelected ? ApexTheme.Palette.darkInk : ApexTheme.Palette.textPrimary)
             .background(isSelected ? tint : ApexTheme.Palette.raised, in: Capsule())
             .overlay(Capsule().stroke(isSelected ? .clear : ApexTheme.Palette.hairline, lineWidth: 1))
             .frame(minHeight: ApexTheme.minTarget)
@@ -220,7 +220,7 @@ struct ApexSegmented<Value: Hashable>: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                         .frame(maxWidth: .infinity, minHeight: ApexTheme.minTarget - 4)
-                        .foregroundStyle(isSelected ? Color.black : ApexTheme.Palette.textSecondary)
+                        .foregroundStyle(isSelected ? ApexTheme.Palette.darkInk : ApexTheme.Palette.textSecondary)
                         .background(
                             isSelected ? ApexTheme.Palette.activeTab : .clear,
                             in: RoundedRectangle(cornerRadius: ApexTheme.Radius.s, style: .continuous)
@@ -308,9 +308,9 @@ struct ApexSlider: View {
                         .fill(ApexTheme.Palette.action)
                         .frame(width: max(6, width * fraction), height: 6)
                     Circle()
-                        .fill(Color.white)
+                        .fill(ApexTheme.Palette.stageInk)
                         .frame(width: isDragging ? 24 : 20, height: isDragging ? 24 : 20)
-                        .shadow(color: .black.opacity(0.4), radius: 3, y: 1)
+                        .shadow(color: ApexTheme.Palette.shade(0.4), radius: 3, y: 1)
                         .offset(x: min(max(0, width * fraction - 10), width - 20))
                 }
                 .frame(maxHeight: .infinity)

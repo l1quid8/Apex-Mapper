@@ -5,13 +5,13 @@ import ApexCore
 enum FocusTheme {
     enum Palette {
         static let stage = Color.black
-        static let obsidian = Color(red: 13/255, green: 15/255, blue: 19/255)      // #0D0F13
-        static let deckCard = Color(red: 16/255, green: 19/255, blue: 24/255)      // #101318
-        static let navPill = Color(red: 20/255, green: 23/255, blue: 28/255)       // #14171C
-        static let chip = Color(red: 26/255, green: 32/255, blue: 40/255)          // #1A2028
-        static let elevated = Color(red: 34/255, green: 40/255, blue: 49/255)
-        static let hairline = Color.white.opacity(0.10)
-        static let border = Color.white.opacity(0.14)
+        static let obsidian = tone(dark: (13, 15, 19), light: (242, 243, 245))    // #0D0F13
+        static let deckCard = tone(dark: (16, 19, 24), light: (250, 250, 251))    // #101318
+        static let navPill = tone(dark: (20, 23, 28), light: (252, 252, 253))     // #14171C
+        static let chip = tone(dark: (26, 32, 40), light: (233, 235, 239))       // #1A2028
+        static let elevated = tone(dark: (34, 40, 49), light: (224, 227, 232))
+        static let hairline = ApexTheme.Palette.wash(0.10)
+        static let border = ApexTheme.Palette.wash(0.14)
 
         /// Primary accent: Laser Volt (#D8FF3E) unless the person picked their own in Settings.
         static var volt: Color { ApexTheme.accent }
@@ -20,9 +20,14 @@ enum FocusTheme {
         static let cyan = Color(red: 34/255, green: 211/255, blue: 238/255)        // #22D3EE
         static let crimson = Color(red: 255/255, green: 51/255, blue: 85/255)      // #FF3355
 
-        static let textPrimary = Color.white
-        static let textSecondary = Color(red: 173/255, green: 181/255, blue: 191/255) // #ADB5BF
-        static let textMuted = Color(red: 140/255, green: 152/255, blue: 170/255)     // #8C98AA
+        static let textPrimary = ApexTheme.Palette.ink
+        static let textSecondary = tone(dark: (173, 181, 191), light: (78, 86, 98))  // #ADB5BF
+        static let textMuted = tone(dark: (140, 152, 170), light: (104, 114, 130))   // #8C98AA
+
+        private static func tone(dark: (CGFloat, CGFloat, CGFloat), light: (CGFloat, CGFloat, CGFloat)) -> Color {
+            ApexTheme.adaptive(dark: UIColor(red: dark.0 / 255, green: dark.1 / 255, blue: dark.2 / 255, alpha: 1),
+                               light: UIColor(red: light.0 / 255, green: light.1 / 255, blue: light.2 / 255, alpha: 1))
+        }
     }
 
     enum Radius {

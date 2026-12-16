@@ -60,7 +60,7 @@ struct PlayFitPanel: View {
                     p.addRect(CGRect(origin: .zero, size: size))
                     p.addRect(r)
                 }
-                .fill(Color.black.opacity(0.55), style: FillStyle(eoFill: true))
+                .fill(ApexTheme.Palette.shade(0.55), style: FillStyle(eoFill: true))
                 .allowsHitTesting(false)
 
                 // Optional shape outline overlay inside crop. Planar cutouts (sharp Add Point
@@ -74,7 +74,7 @@ struct PlayFitPanel: View {
                         canvasAspect: store.effectiveCanvasAspectRatio,
                         stretchesToFill: WarpMeshBuilder.usesPlanarCutout(outlineWarp)
                     )
-                        .stroke(Color.white.opacity(0.45), style: StrokeStyle(lineWidth: 1.2, dash: [4, 3]))
+                        .stroke(ApexTheme.Palette.stageWash(0.45), style: StrokeStyle(lineWidth: 1.2, dash: [4, 3]))
                         .frame(width: r.width, height: r.height)
                         .offset(x: r.minX, y: r.minY)
                         .allowsHitTesting(false)
@@ -82,8 +82,8 @@ struct PlayFitPanel: View {
 
                 // Crop rectangle body (pan crop)
                 Rectangle()
-                    .fill(Color.white.opacity(0.001))
-                    .overlay(Rectangle().stroke(Color.white, lineWidth: 2))
+                    .fill(ApexTheme.Palette.stageWash(0.001))
+                    .overlay(Rectangle().stroke(ApexTheme.Palette.stageInk, lineWidth: 2))
                     .frame(width: r.width, height: r.height)
                     .offset(x: r.minX, y: r.minY)
                     .gesture(dragGesture(handle: .body, crop: crop, mode: mode, size: size))
@@ -111,10 +111,10 @@ struct PlayFitPanel: View {
         size: CGSize
     ) -> some View {
         Circle()
-            .stroke(Color.white, lineWidth: 2.2)
-            .background(Circle().fill(Color.black.opacity(0.15)))
+            .stroke(ApexTheme.Palette.stageInk, lineWidth: 2.2)
+            .background(Circle().fill(ApexTheme.Palette.shade(0.15)))
             .frame(width: 30, height: 30)
-            .shadow(color: .black.opacity(0.75), radius: 2)
+            .shadow(color: ApexTheme.Palette.shade(0.75), radius: 2)
             .frame(width: 44, height: 44)
             .contentShape(Circle())
             .position(point)
@@ -197,7 +197,7 @@ struct PlayFitPanel: View {
                     Text("Fit")
                         .font(.system(size: 13, weight: .semibold))
                 }
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
                 .padding(.horizontal, 14)
                 .frame(height: 44)
                 .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
@@ -260,7 +260,7 @@ struct PlayFitPanel: View {
                             store.toggleMaskWarpInActiveSlot(warp.warpID)
                         } label: {
                             ShapeGlyph(warp: warp, canvasAspect: store.effectiveCanvasAspectRatio)
-                                .fill(isMasked ? ApexTheme.Palette.activeTab : Color.white.opacity(0.45))
+                                .fill(isMasked ? ApexTheme.Palette.activeTab : ApexTheme.Palette.ink(0.45))
                                 .frame(width: 24, height: 24)
                                 .frame(width: 42, height: 42)
                                 .background(

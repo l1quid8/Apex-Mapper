@@ -85,7 +85,7 @@ struct MappingCanvasView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(Color.white.opacity(0.14), lineWidth: 1)
+                        .stroke(ApexTheme.Palette.stageWash(0.14), lineWidth: 1)
                 )
         } else {
             canvas
@@ -152,13 +152,13 @@ struct MappingCanvasView: View {
                                     lines.move(to: CGPoint(x: 0, y: y))
                                     lines.addLine(to: CGPoint(x: size.width, y: y))
                                 }
-                                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white.opacity(0.06)))
-                                context.stroke(lines, with: .color(.white.opacity(0.10)), lineWidth: 0.6)
+                                context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(ApexTheme.Palette.stageWash(0.06)))
+                                context.stroke(lines, with: .color(ApexTheme.Palette.stageWash(0.10)), lineWidth: 0.6)
                             }
                         }
                         Rectangle()
                             .stroke(
-                                store.preferences.showBorder ? Color.white : Color.white.opacity(0.16),
+                                store.preferences.showBorder ? ApexTheme.Palette.stageInk : ApexTheme.Palette.stageWash(0.16),
                                 lineWidth: (store.preferences.showBorder ? 2.0 : 1.0) / max(vp.zoom, 1)
                             )
                     }
@@ -553,9 +553,9 @@ struct MappingCanvasView: View {
         return ZStack {
             Circle()
                 .stroke(isHighlighted ? ApexTheme.Palette.activeTab : borderColor, lineWidth: isHighlighted ? 3.0 : 2.0)
-                .background(Circle().fill(.black.opacity(0.08)))
+                .background(Circle().fill(ApexTheme.Palette.shade(0.08)))
                 .frame(width: pinDiameter, height: pinDiameter)
-                .shadow(color: .black.opacity(0.7), radius: 2)
+                .shadow(color: ApexTheme.Palette.shade(0.7), radius: 2)
             if isSnappedToPeer {
                 Circle()
                     .fill(ApexTheme.Palette.action)
@@ -614,9 +614,9 @@ struct MappingCanvasView: View {
 
         return Circle()
             .stroke(isHighlighted ? ApexTheme.Palette.activeTab : borderColor, lineWidth: isHighlighted ? 3.0 : 2.0)
-            .background(Circle().fill(.black.opacity(0.08)))
+            .background(Circle().fill(ApexTheme.Palette.shade(0.08)))
             .frame(width: pinDiameter, height: pinDiameter)
-            .shadow(color: .black.opacity(0.7), radius: 2)
+            .shadow(color: ApexTheme.Palette.shade(0.7), radius: 2)
             .frame(width: max(44, pinDiameter + 8), height: max(44, pinDiameter + 8))
             .contentShape(Circle())
             .position(map.screen(mid))
@@ -677,7 +677,7 @@ struct MappingCanvasView: View {
                         )
                         .overlay {
                             RoundedRectangle(cornerRadius: 7, style: .continuous)
-                                .stroke(Color.white.opacity(0.72), lineWidth: 1.4)
+                                .stroke(ApexTheme.Palette.stageWash(0.72), lineWidth: 1.4)
                         }
                         .frame(width: 44, height: 44)
                         .contentShape(Rectangle())
@@ -747,8 +747,8 @@ struct MappingCanvasView: View {
                         .foregroundStyle(ApexTheme.Palette.destructive)
                         .frame(width: 32, height: 32)
                         .background(Color(white: 0.16).opacity(0.94), in: Circle())
-                        .overlay(Circle().stroke(Color.white.opacity(0.14), lineWidth: 1))
-                        .shadow(color: .black.opacity(0.55), radius: 3, y: 2)
+                        .overlay(Circle().stroke(ApexTheme.Palette.stageWash(0.14), lineWidth: 1))
+                        .shadow(color: ApexTheme.Palette.shade(0.55), radius: 3, y: 2)
                         .frame(width: 44, height: 44)
                         .contentShape(Circle())
                 }
@@ -759,13 +759,13 @@ struct MappingCanvasView: View {
 
             // 3. Rounded-square control point itself (white ring when idle, indigo filled with white border when selected)
             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(isSelected ? ApexTheme.Palette.action : Color.black.opacity(0.12))
+                .fill(isSelected ? ApexTheme.Palette.action : ApexTheme.Palette.shade(0.12))
                 .overlay {
                     RoundedRectangle(cornerRadius: 8, style: .continuous)
-                        .stroke(Color.white, lineWidth: 2.0)
+                        .stroke(ApexTheme.Palette.stageInk, lineWidth: 2.0)
                 }
                 .frame(width: pinSide, height: pinSide)
-                .shadow(color: .black.opacity(0.65), radius: 2)
+                .shadow(color: ApexTheme.Palette.shade(0.65), radius: 2)
                 .frame(width: max(44, pinSide + 8), height: max(44, pinSide + 8))
                 .contentShape(Rectangle())
                 .position(pos)
@@ -811,10 +811,10 @@ struct MappingCanvasView: View {
         map: StageMapping
     ) -> some View {
         Circle()
-            .fill(Color.white)
+            .fill(ApexTheme.Palette.stageInk)
             .overlay(Circle().stroke(ApexTheme.Palette.action, lineWidth: 2.5))
             .frame(width: 28, height: 28)
-            .shadow(color: .black.opacity(0.55), radius: 2)
+            .shadow(color: ApexTheme.Palette.shade(0.55), radius: 2)
             .frame(width: 44, height: 44)
             .contentShape(Circle())
             .position(screenPos)
@@ -899,7 +899,7 @@ struct MappingCanvasView: View {
             Circle()
                 .fill(ApexTheme.Palette.action)
                 .frame(width: 33, height: 33)
-                .shadow(color: .black.opacity(0.6), radius: 2)
+                .shadow(color: ApexTheme.Palette.shade(0.6), radius: 2)
             Image(systemName: systemImage)
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(ApexTheme.Palette.onAction)

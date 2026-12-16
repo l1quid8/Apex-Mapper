@@ -101,7 +101,7 @@ struct PaywallSheetContent: View {
         .background(ApexTheme.Palette.base.ignoresSafeArea())
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     @ViewBuilder
