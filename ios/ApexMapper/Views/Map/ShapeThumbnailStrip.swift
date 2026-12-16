@@ -13,7 +13,7 @@ struct QuadThumbnail: View {
             let box = fitted(in: geo.size)
             ZStack(alignment: .topLeading) {
                 Rectangle()
-                    .fill(Color.black)
+                    .fill(ApexTheme.Palette.stage)
                     .frame(width: box.width, height: box.height)
                     .offset(x: box.minX, y: box.minY)
                 Path { path in
@@ -113,17 +113,17 @@ struct ShapeThumbnailStrip: View {
                         .frame(width: Self.miniSize, height: Self.miniSize)
                 } else {
                     ShapeGlyph(warp: warp, canvasAspect: store.effectiveCanvasAspectRatio)
-                        .fill(.white.opacity(warp.isVisible ? (isSelected ? 1 : 0.65) : 0.15))
+                        .fill(ApexTheme.Palette.ink(warp.isVisible ? (isSelected ? 1 : 0.65) : 0.15))
                         .frame(width: 34, height: 34)
                 }
             }
             .frame(width: 48, height: 48)
             .background(
-                isSelected ? ApexTheme.Palette.action.opacity(0.32) : Color.white.opacity(0.08),
+                isSelected ? ApexTheme.Palette.action.opacity(0.32) : ApexTheme.Palette.wash(0.08),
                 in: RoundedRectangle(cornerRadius: 8, style: .continuous)
             )
             .overlay {
-                if !warp.isVisible { Image(systemName: "eye.slash").foregroundStyle(.white) }
+                if !warp.isVisible { Image(systemName: "eye.slash").foregroundStyle(ApexTheme.Palette.ink) }
                 RoundedRectangle(cornerRadius: 8, style: .continuous)
                     .stroke(isSelected ? ApexTheme.Palette.action : Color.clear, lineWidth: 2)
             }
@@ -151,10 +151,10 @@ struct ShapeThumbnailStrip: View {
         return Canvas { ctx, _ in
             for (item, path) in zip(allWarps, paths) {
                 if item.warpID == warp.warpID {
-                    ctx.fill(path, with: .color(.white.opacity(item.isVisible ? (isSelected ? 0.95 : 0.72) : 0.18)))
-                    ctx.stroke(path, with: .color(.white.opacity(0.95)), lineWidth: 1.0)
+                    ctx.fill(path, with: .color(ApexTheme.Palette.ink(item.isVisible ? (isSelected ? 0.95 : 0.72) : 0.18)))
+                    ctx.stroke(path, with: .color(ApexTheme.Palette.ink(0.95)), lineWidth: 1.0)
                 } else {
-                    ctx.stroke(path, with: .color(.white.opacity(0.24)), lineWidth: 0.75)
+                    ctx.stroke(path, with: .color(ApexTheme.Palette.ink(0.24)), lineWidth: 0.75)
                 }
             }
         }

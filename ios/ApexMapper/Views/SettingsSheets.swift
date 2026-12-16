@@ -27,19 +27,19 @@ struct ProjectSettingsPopover: View {
                     Spacer(minLength: 6)
                     ZStack {
                         Circle()
-                            .stroke(Color.white.opacity(0.28), lineWidth: 1.5)
+                            .stroke(ApexTheme.Palette.wash(0.28), lineWidth: 1.5)
                             .frame(width: 22, height: 22)
                         Circle()
-                            .fill(store.isExternalDisplayConnected ? ApexTheme.Palette.live : Color.white)
+                            .fill(store.isExternalDisplayConnected ? ApexTheme.Palette.live : ApexTheme.Palette.ink)
                             .frame(width: 11, height: 11)
                     }
                 }
                 .padding(.horizontal, 12)
                 .padding(.vertical, 10)
-                .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background(ApexTheme.Palette.wash(0.06), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(Color.white.opacity(0.14), lineWidth: 1)
+                        .stroke(ApexTheme.Palette.wash(0.14), lineWidth: 1)
                 )
             }
             .buttonStyle(.plain)
@@ -66,9 +66,9 @@ struct ProjectSettingsPopover: View {
         .background(ApexTheme.Palette.raised, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                .stroke(ApexTheme.Palette.wash(0.12), lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.55), radius: 18, y: 10)
+        .shadow(color: ApexTheme.Palette.shade(0.55), radius: 18, y: 10)
     }
 
     private func toggleRow(_ title: String, isOn: Binding<Bool>) -> some View {
@@ -89,10 +89,10 @@ struct ProjectSettingsPopover: View {
                 Text(title)
                     .font(.system(size: 15, weight: .semibold))
             }
-            .foregroundStyle(prominent ? ApexTheme.Palette.onAction : .white)
+            .foregroundStyle(prominent ? ApexTheme.Palette.onAction : ApexTheme.Palette.ink)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(
-                prominent ? ApexTheme.Palette.action : Color.white.opacity(0.10),
+                prominent ? ApexTheme.Palette.action : ApexTheme.Palette.wash(0.10),
                 in: RoundedRectangle(cornerRadius: 12, style: .continuous)
             )
         }
@@ -147,7 +147,7 @@ struct MappingDesignSheet: View {
                     } label: {
                         Text("Restore to Defaults")
                             .font(.system(size: 15, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(maxWidth: .infinity, minHeight: 48)
                             .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                     }
@@ -165,15 +165,15 @@ struct MappingDesignSheet: View {
                     } label: {
                         Image(systemName: "checkmark")
                             .font(.system(size: 15, weight: .bold))
-                            .foregroundStyle(.black)
+                            .foregroundStyle(ApexTheme.Palette.darkInk)
                             .frame(width: 34, height: 34)
-                            .background(Color.white, in: Circle())
+                            .background(ApexTheme.Palette.stageInk, in: Circle())
                     }
                     .accessibilityLabel("Done")
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private var previewCard: some View {
@@ -579,7 +579,7 @@ struct GeneralSettingsSheet: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(width: 34, height: 34)
                             .background(ApexTheme.Palette.raised, in: Circle())
                     }
@@ -587,7 +587,7 @@ struct GeneralSettingsSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
         .onDisappear {
             if openPaywallOnClose {
                 openPaywallOnClose = false
@@ -625,7 +625,7 @@ struct GeneralSettingsSheet: View {
                         Circle()
                             .fill(Color(studioHex: hex))
                             .frame(width: 28, height: 28)
-                            .overlay(Circle().stroke(Color.white.opacity(isOn ? 0.95 : 0.12), lineWidth: isOn ? 2.5 : 1).padding(isOn ? -4 : 0))
+                            .overlay(Circle().stroke(ApexTheme.Palette.wash(isOn ? 0.95 : 0.12), lineWidth: isOn ? 2.5 : 1).padding(isOn ? -4 : 0))
                             .frame(maxWidth: .infinity, minHeight: ApexTheme.minTarget)
                             .contentShape(Rectangle())
                     }

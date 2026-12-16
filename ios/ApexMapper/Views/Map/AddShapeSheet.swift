@@ -21,7 +21,7 @@ struct AddShapeSheet: View {
             VStack(spacing: 16) {
                 Text("Add Shape")
                     .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                     .padding(.top, 12)
 
                 LazyVGrid(columns: columns, spacing: 10) {
@@ -54,7 +54,7 @@ struct AddShapeSheet: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("Mapping Background")
                                 .font(.system(size: 16, weight: .semibold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(ApexTheme.Palette.ink)
                             Text("Load a reference photo for aligning your projection.")
                                 .font(.system(size: 13))
                                 .foregroundStyle(ApexTheme.Palette.textSecondary)
@@ -95,15 +95,15 @@ struct AddShapeSheet: View {
         .overlay {
             if loadingPhoto {
                 ProgressView("Loading photo…")
-                    .tint(.white)
-                    .foregroundStyle(.white)
+                    .tint(ApexTheme.Palette.stageInk)
+                    .foregroundStyle(ApexTheme.Palette.stageInk)
                     .padding(20)
-                    .background(.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 12))
+                    .background(ApexTheme.Palette.shade(0.7), in: RoundedRectangle(cornerRadius: 12))
             }
         }
         .interactiveDismissDisabled(loadingPhoto)
         .background(ApexTheme.Palette.raised.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
         .fileImporter(
             isPresented: $showImageImporter,
             allowedContentTypes: [.image],
@@ -143,13 +143,13 @@ struct AddShapeSheet: View {
             VStack(spacing: 8) {
                 Image(systemName: icon)
                     .font(.system(size: 24, weight: .regular))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                 Text(template.rawValue)
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(ApexTheme.Palette.textPrimary)
             }
             .frame(maxWidth: .infinity, minHeight: 72)
-            .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .background(ApexTheme.Palette.wash(0.08), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(ApexPressStyle())
         .accessibilityLabel("Add \(template.rawValue)")

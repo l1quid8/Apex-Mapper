@@ -55,7 +55,7 @@ struct PrecisionPad: View {
         return Button { target = value } label: {
             Text(title)
                 .font(.system(size: 12, weight: .bold, design: .monospaced))
-                .foregroundStyle(isOn ? Color.black : ApexTheme.Palette.textPrimary)
+                .foregroundStyle(isOn ? ApexTheme.Palette.darkInk : ApexTheme.Palette.textPrimary)
                 .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
                 .background(
                     isOn ? ApexTheme.Palette.activeTab : ApexTheme.Palette.raised,
@@ -169,7 +169,7 @@ struct RepeatPressButton: View {
     var body: some View {
         Image(systemName: systemImage)
             .font(.system(size: 16, weight: .bold))
-            .foregroundStyle(isPressed ? Color.black : ApexTheme.Palette.textPrimary)
+            .foregroundStyle(isPressed ? ApexTheme.Palette.darkInk : ApexTheme.Palette.textPrimary)
             .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
             .background(
                 isPressed ? ApexTheme.Palette.activeTab : ApexTheme.Palette.raised,

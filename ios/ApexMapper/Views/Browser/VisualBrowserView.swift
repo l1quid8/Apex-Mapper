@@ -60,7 +60,7 @@ struct VisualBrowserView: View {
             }
         }
         .background(ApexTheme.Palette.panel.ignoresSafeArea())
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
         .disabled(loading)
         .interactiveDismissDisabled(loading)
         .overlay {
@@ -131,7 +131,7 @@ struct VisualBrowserView: View {
                 .navigationBarTitleDisplayMode(.inline)
             }
             .presentationDetents([.medium])
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(ApexTheme.colorScheme)
         }
     }
 
@@ -142,7 +142,7 @@ struct VisualBrowserView: View {
             Button { dismiss() } label: {
                 Image(systemName: "xmark")
                     .font(.system(size: 15, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                     .frame(width: 36, height: 36)
                     .background(ApexTheme.Palette.raised, in: Circle())
                     .frame(width: 44, height: 44)
@@ -167,7 +167,7 @@ struct VisualBrowserView: View {
             } label: {
                 Image(systemName: "plus")
                     .font(.system(size: 20, weight: .medium))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel("Import visual")
@@ -191,7 +191,7 @@ struct VisualBrowserView: View {
                 prompt: Text("Search visuals").foregroundStyle(Color(white: 0.45))
             )
                 .font(.system(size: 15))
-                .foregroundStyle(.black)
+                .foregroundStyle(ApexTheme.Palette.darkInk)
                 .tint(ApexTheme.Palette.onLightField)
                 .autocorrectionDisabled()
             if !searchText.isEmpty {
@@ -204,7 +204,7 @@ struct VisualBrowserView: View {
         }
         .padding(.horizontal, 12)
         .frame(height: 42)
-        .background(Color.white, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(ApexTheme.Palette.stageInk, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .padding(.horizontal, 16)
         .padding(.top, 12)
         .padding(.bottom, 6)
@@ -363,7 +363,7 @@ struct VisualBrowserView: View {
                             } else {
                                 Circle()
                                     .fill(ApexTheme.Palette.action)
-                                    .overlay(Circle().stroke(Color.black.opacity(0.6), lineWidth: 1))
+                                    .overlay(Circle().stroke(ApexTheme.Palette.shade(0.6), lineWidth: 1))
                                     .frame(width: 8, height: 8)
                                     .padding(6)
                             }
@@ -405,10 +405,10 @@ struct VisualBrowserView: View {
                 } label: {
                     Image(systemName: "ellipsis")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .frame(width: 28, height: 28)
                         .background(ApexTheme.Palette.raised.opacity(0.92), in: Circle())
-                        .overlay(Circle().strokeBorder(Color.white.opacity(0.35), lineWidth: 1))
+                        .overlay(Circle().strokeBorder(ApexTheme.Palette.wash(0.35), lineWidth: 1))
                         .frame(width: ApexTheme.minTarget, height: ApexTheme.minTarget)
                         .contentShape(Rectangle())
                 }

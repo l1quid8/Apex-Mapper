@@ -20,7 +20,7 @@ struct SceneChip: View {
                 .padding(.horizontal, 16)
                 .frame(height: 32)
                 .background(ApexTheme.Palette.panel, in: Capsule())
-                .overlay(Capsule().strokeBorder(Color.white.opacity(0.22), lineWidth: 1))
+                .overlay(Capsule().strokeBorder(ApexTheme.Palette.wash(0.22), lineWidth: 1))
                 .frame(height: 44)
                 .contentShape(Rectangle())
         }
@@ -62,12 +62,12 @@ struct ScenesSheet: View {
                                 Text("Add Scene")
                                     .font(.system(size: 14, weight: .semibold))
                             }
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(width: 160, height: 64)
                             .background(ApexTheme.Palette.panel.opacity(0.6), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                             .overlay(
                                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .stroke(Color.white.opacity(0.22), lineWidth: 1)
+                                    .stroke(ApexTheme.Palette.wash(0.22), lineWidth: 1)
                             )
                         }
                         .buttonStyle(ApexPressStyle())
@@ -100,7 +100,7 @@ struct ScenesSheet: View {
                     Button { showInfo = true } label: {
                         Image(systemName: "info")
                             .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(width: 34, height: 34)
                             .background(ApexTheme.Palette.raised, in: Circle())
                     }
@@ -110,7 +110,7 @@ struct ScenesSheet: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 14, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(width: 34, height: 34)
                             .background(ApexTheme.Palette.raised, in: Circle())
                     }
@@ -118,7 +118,7 @@ struct ScenesSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
         .alert("Scenes & Timeline", isPresented: $showInfo) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -155,11 +155,11 @@ struct ScenesSheet: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(scene.name)
                             .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(isActive ? ApexTheme.Palette.onAction : .white)
+                            .foregroundStyle(isActive ? ApexTheme.Palette.onAction : ApexTheme.Palette.ink)
                             .lineLimit(1)
                         Text(visualNoun)
                             .font(.system(size: 12, weight: .medium))
-                            .foregroundStyle(isActive ? ApexTheme.Palette.onAction.opacity(0.85) : .white.opacity(0.6))
+                            .foregroundStyle(isActive ? ApexTheme.Palette.onAction.opacity(0.85) : ApexTheme.Palette.ink(0.6))
                     }
                     Spacer(minLength: 4)
                     if isActive {
@@ -189,7 +189,7 @@ struct ScenesSheet: View {
                             .fill(ApexTheme.Palette.panel)
                             .overlay(
                                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                                    .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                                    .stroke(ApexTheme.Palette.wash(0.12), lineWidth: 1)
                             )
                     }
                 }
@@ -219,7 +219,7 @@ struct ScenesSheet: View {
 
                     Text(shapeNoun)
                         .font(.system(size: 11, weight: .bold))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(ApexTheme.Palette.darkInk)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 3)
                         .background(ApexTheme.Palette.activeTab, in: Capsule())
@@ -227,7 +227,7 @@ struct ScenesSheet: View {
                 }
                 .overlay(
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .stroke(isActive ? Color.white.opacity(0.28) : Color.white.opacity(0.08), lineWidth: 1)
+                        .stroke(isActive ? ApexTheme.Palette.wash(0.28) : ApexTheme.Palette.wash(0.08), lineWidth: 1)
                 )
             }
             .buttonStyle(.plain)
@@ -240,7 +240,7 @@ struct ScenesSheet: View {
                 } label: {
                     Label(scene.useCount > 0 ? "Add (×\(scene.useCount))" : "Add clip", systemImage: "film")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .frame(maxWidth: .infinity, minHeight: 36)
                         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                 }
@@ -250,7 +250,7 @@ struct ScenesSheet: View {
                 Menu { menu(for: scene) } label: {
                     Image(systemName: "ellipsis")
                         .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .frame(width: 36, height: 36)
                         .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                 }
@@ -274,7 +274,7 @@ struct ScenesSheet: View {
                 }
                 Text(title)
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(ApexTheme.Palette.ink)
                 Spacer(minLength: 0)
             }
             .padding(.horizontal, 14)
@@ -282,7 +282,7 @@ struct ScenesSheet: View {
             .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .stroke(Color.white.opacity(0.08), lineWidth: 1)
+                    .stroke(ApexTheme.Palette.wash(0.08), lineWidth: 1)
             )
         }
         .buttonStyle(ApexPressStyle())

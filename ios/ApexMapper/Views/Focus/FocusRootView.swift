@@ -78,7 +78,7 @@ struct FocusRootView: View {
                 .background(FocusTheme.Palette.obsidian.ignoresSafeArea())
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
         .environment(\.thumbnailRevision, store.mediaRevision)
         .onAppear {
             if !hasSyncedInitialTab {
@@ -230,7 +230,7 @@ struct FocusRootView: View {
                         .foregroundStyle(FocusTheme.Palette.volt)
                     Text(sceneCount > 1 ? "\(activeName) · \(sceneCount) scenes" : activeName)
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .lineLimit(1)
                     Image(systemName: "chevron.down")
                         .font(.system(size: 10, weight: .bold))
@@ -273,7 +273,7 @@ struct FocusRootView: View {
 
     private var hiddenHUDStage: some View {
         ZStack(alignment: .top) {
-            Color.black.ignoresSafeArea()
+            ApexTheme.Palette.stage.ignoresSafeArea()
             ApexMetalView(
                 document: store.presentationDocument,
                 selectedWarpID: nil,
@@ -290,11 +290,11 @@ struct FocusRootView: View {
 
             Text("Tap anywhere to restore controls")
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(Color.white.opacity(0.65))
+                .foregroundStyle(ApexTheme.Palette.stageWash(0.65))
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
-                .background(Color.black.opacity(0.65), in: Capsule())
-                .overlay(Capsule().stroke(Color.white.opacity(0.14), lineWidth: 1))
+                .background(ApexTheme.Palette.shade(0.65), in: Capsule())
+                .overlay(Capsule().stroke(ApexTheme.Palette.stageWash(0.14), lineWidth: 1))
                 .padding(.top, 12)
                 .allowsHitTesting(false)
         }
@@ -504,7 +504,7 @@ private struct FocusProjectSheet: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(store.document.name)
                                 .font(.system(size: 17, weight: .semibold))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(ApexTheme.Palette.ink)
                                 .lineLimit(1)
                             let surfaceCount = store.document.mapping.warpViews.count
                             let layerCount = store.document.play.slots.count
@@ -515,7 +515,7 @@ private struct FocusProjectSheet: View {
                         Spacer()
                         Button("Rename", action: onRename)
                             .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .padding(.horizontal, 12)
                             .frame(height: 36)
                             .background(FocusTheme.Palette.chip, in: Capsule())
@@ -562,7 +562,7 @@ private struct FocusProjectSheet: View {
                             }
                             Spacer()
                         }
-                        .foregroundStyle(.white)
+                        .foregroundStyle(ApexTheme.Palette.ink)
                         .padding(14)
                         .background(FocusTheme.Palette.chip, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                     }
@@ -580,7 +580,7 @@ private struct FocusProjectSheet: View {
                     Button { dismiss() } label: {
                         Image(systemName: "xmark")
                             .font(.system(size: 13, weight: .bold))
-                            .foregroundStyle(.white)
+                            .foregroundStyle(ApexTheme.Palette.ink)
                             .frame(width: 32, height: 32)
                             .background(FocusTheme.Palette.chip, in: Circle())
                     }
@@ -588,7 +588,7 @@ private struct FocusProjectSheet: View {
                 }
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(ApexTheme.colorScheme)
     }
 
     private func actionButton(_ title: String, systemImage: String, prominent: Bool, action: @escaping () -> Void) -> some View {
@@ -603,7 +603,7 @@ private struct FocusProjectSheet: View {
                     .font(.system(size: 13, weight: .semibold))
                     .opacity(0.65)
             }
-            .foregroundStyle(prominent ? FocusTheme.Palette.voltInk : .white)
+            .foregroundStyle(prominent ? FocusTheme.Palette.voltInk : ApexTheme.Palette.ink)
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity, minHeight: 48)
             .background(
@@ -618,7 +618,7 @@ private struct FocusProjectSheet: View {
         Toggle(isOn: isOn) {
             Text(title)
                 .font(.system(size: 15, weight: .medium))
-                .foregroundStyle(.white)
+                .foregroundStyle(ApexTheme.Palette.ink)
         }
         .tint(FocusTheme.Palette.volt)
         .padding(.horizontal, 14)
