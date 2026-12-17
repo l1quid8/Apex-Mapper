@@ -24,6 +24,10 @@ enum FocusTheme {
         /// Cyan text or icon on an interface surface, darkened in Light mode for >= 4.5:1 contrast.
         static let cyanSurface = tone(dark: (34, 211, 238), light: (12, 108, 134))
         static let crimson = Color(red: 255/255, green: 51/255, blue: 85/255)      // #FF3355
+        /// Warning / dropped link. Never used for live, which is always crimson.
+        static let amber = Color(red: 255/255, green: 184/255, blue: 100/255)      // #FFB864
+        /// Material the navigation pill and its moulded chevron lobe are poured from.
+        static let lobe = navPill
 
         static let textPrimary = ApexTheme.Palette.ink
         static let textSecondary = tone(dark: (173, 181, 191), light: (78, 86, 98))  // #ADB5BF

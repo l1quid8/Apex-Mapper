@@ -29,6 +29,8 @@ struct FocusRootView: View {
     @State private var hasSyncedInitialTab = false
     @State private var showScenes = false
     @State private var sceneThumbnails = SceneThumbnailCache()
+    @State private var showSwitcher = false
+    @ObservedObject private var remote = RemoteSession.shared
 
     var body: some View {
         ZStack {
@@ -41,39 +43,52 @@ struct FocusRootView: View {
                         activeTab: activeTab,
                         onSelectTab: selectTab,
                         onOpenProject: { showProjectSheet = true },
-                        onOpenProjector: { showProjectorSettings = true }
+                        onOpenProjector: { showProjectorSettings = true },
+                        onOpenTargets: { showSwitcher = true }
                     )
                     .zIndex(2)
 
-                    banners
+                    if !remote.isRemote { banners }
 
                     Group {
-                        switch activeTab {
-                        case .map:
-                            FocusMapWorkspaceView(
-                                store: store,
-                                onHideHUD: { isHUDHidden = true }
-                            )
-                        case .play:
-                            FocusPlayWorkspaceView(
-                                store: store,
-                                onOpenBrowser: { adding in
-                                    addingVisual = adding
-                                    showBrowser = true
-                                },
-                                onOpenScenes: openScenes,
-                                onHideHUD: { isHUDHidden = true }
-                            )
-                        case .show:
-                            VStack(spacing: 0) {
-                                showScenesStrip
-                                ShowHost(store: store) {
-                                    selectTab(.play)
+                        // Remote wins over the local store, but only where the person actually is.
+                        if remote.isRemote {
+                            RemoteWorkspaceView(tab: activeTab)
+                        } else {
+                            switch activeTab {
+                            case .map:
+                                FocusMapWorkspaceView(
+                                    store: store,
+                                    onHideHUD: { isHUDHidden = true }
+                                )
+                            case .play:
+                                FocusPlayWorkspaceView(
+                                    store: store,
+                                    onOpenBrowser: { adding in
+                                        addingVisual = adding
+                                        showBrowser = true
+                                    },
+                                    onOpenScenes: openScenes,
+                                    onHideHUD: { isHUDHidden = true }
+                                )
+                            case .show:
+                                VStack(spacing: 0) {
+                                    showScenesStrip
+                                    ShowHost(store: store) {
+                                        selectTab(.play)
+                                    }
                                 }
                             }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .overlay {
+                        if remote.isRemote, remote.isFrozen {
+                            frozenOverlay
+                        }
+                    }
+
+                    FocusRemoteStatusLine(remote: remote, resolution: remote.isRemote ? remote.outputLabel : store.preferences.outputResolution.rawValue)
                 }
                 .background(FocusTheme.Palette.obsidian.ignoresSafeArea())
             }
@@ -86,12 +101,12 @@ struct FocusRootView: View {
             }
         }
         .onChange(of: store.editorMode) { _, _ in
-            if activeTab != .show {
+            if !remote.isRemote && activeTab != .show {
                 syncTabFromStore()
             }
         }
         .onChange(of: store.isTimelinePreviewActive) { _, isTimeline in
-            if isTimeline && activeTab != .show {
+            if !remote.isRemote && isTimeline && activeTab != .show {
                 activeTab = .show
             }
         }
@@ -143,6 +158,16 @@ struct FocusRootView: View {
         .sheet(isPresented: $showGeneralSettings) {
             GeneralSettingsSheet(store: store)
         }
+        .sheet(isPresented: $showSwitcher) {
+            FocusTargetSwitcher(remote: remote) {
+                showSwitcher = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { showGeneralSettings = true }
+            }
+            .presentationDetents([.medium, .large])
+        }
+        .onChange(of: remote.selectedID) { _, id in
+            if id == nil { syncTabFromStore() }
+        }
         .fullScreenCover(isPresented: $showGallery) {
             GalleryView(store: store)
                 .onDisappear {
@@ -190,6 +215,7 @@ struct FocusRootView: View {
 
     private func selectTab(_ tab: FocusTab) {
         guard activeTab != tab else { return }
+        if remote.isRemote { activeTab = tab; return }
         switch tab {
         case .map:
             store.exitTimelinePreview()
@@ -209,6 +235,77 @@ struct FocusRootView: View {
             }
             activeTab = .show
         }
+    }
+
+    /// Dimmed controls stay dimmed; the explanation stays at full contrast so it reads on a lit stage.
+    private var frozenOverlay: some View {
+        let symbol = remote.state == "watching" ? "eye" : "wifi.exclamationmark"
+        let tint = remote.state == "watching" ? FocusTheme.Palette.cyanSurface : FocusTheme.Palette.amber
+        let title = remote.selectedMachine.map { machine -> String in
+            switch remote.state {
+            case "offline": return "\(machine.name) is offline"
+            case "revoked": return "Access revoked"
+            case "watching": return "View only"
+            case "connecting": return "Reconnecting"
+            case "syncing": return "Syncing"
+            default: return remote.message.isEmpty ? "Connection problem" : remote.message
+            }
+        } ?? "Connection problem"
+        let detail = remote.state == "watching"
+            ? "Another device is driving. Ask the desk for control, or switch back to this iPhone."
+            : "Editing is paused. Switch targets or reconnect before editing."
+
+        return VStack(spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: symbol)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(tint)
+                Text(title)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(FocusTheme.Palette.textPrimary)
+            }
+            Text(detail)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(FocusTheme.Palette.textPrimary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                if remote.state == "watching" {
+                    Button("Request control") { remote.requestControl() }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(FocusTheme.Palette.voltInk)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 36)
+                        .background(FocusTheme.Palette.volt, in: Capsule())
+                        .buttonStyle(.plain)
+                } else if remote.state != "revoked" && remote.state != "syncing" && remote.state != "connecting" {
+                    Button("Reconnect") { remote.reconnect() }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(FocusTheme.Palette.voltInk)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 36)
+                        .background(FocusTheme.Palette.volt, in: Capsule())
+                        .buttonStyle(.plain)
+                }
+                Button("This iPhone") { remote.select(nil) }
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(FocusTheme.Palette.textPrimary)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 36)
+                    .background(FocusTheme.Palette.navPill, in: Capsule())
+                    .overlay(Capsule().stroke(FocusTheme.Palette.hairline, lineWidth: 1))
+                    .buttonStyle(.plain)
+            }
+            .padding(.top, 2)
+        }
+        .padding(16)
+        .background(FocusTheme.Palette.deckCard.opacity(0.97), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(tint.opacity(0.42), lineWidth: 1)
+        )
+        .padding(.horizontal, 24)
+        .accessibilityElement(children: .contain)
     }
 
     private func openScenes() {
@@ -410,10 +507,21 @@ struct FocusRootView: View {
 
 struct FocusHeaderView: View {
     @ObservedObject var store: ProjectStore
+    @ObservedObject private var remote = RemoteSession.shared
     let activeTab: FocusTab
     let onSelectTab: (FocusTab) -> Void
     let onOpenProject: () -> Void
     let onOpenProjector: () -> Void
+    let onOpenTargets: () -> Void
+
+    /// Body is the native 44; the extra 10 is the moulded lobe under Play.
+    private let lobeDrop: CGFloat = 10
+    private let pillWidth: CGFloat = 210
+
+    private var lobeTint: Color {
+        if remote.isFrozen && remote.state != "watching" { return FocusTheme.Palette.amber }
+        return remote.isRemote ? FocusTheme.Palette.cyan : FocusTheme.Palette.textMuted
+    }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -428,30 +536,55 @@ struct FocusHeaderView: View {
 
             Spacer(minLength: 4)
 
-            HStack(spacing: 2) {
-                ForEach(FocusTab.allCases) { tab in
-                    let isSelected = tab == activeTab
-                    Button {
-                        onSelectTab(tab)
-                    } label: {
-                        Text(tab.rawValue)
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(isSelected ? FocusTheme.Palette.voltInk : FocusTheme.Palette.textSecondary)
-                            .frame(minWidth: 66, minHeight: 36)
-                            .background(
-                                isSelected ? FocusTheme.Palette.volt : Color.clear,
-                                in: Capsule()
-                            )
-                            .contentShape(Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(tab.rawValue)
-                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+            ZStack(alignment: .top) {
+                FocusNavShell(drop: lobeDrop)
+                    .fill(FocusTheme.Palette.lobe)
+                FocusNavShell(drop: lobeDrop)
+                    .stroke(FocusTheme.Palette.hairline, lineWidth: 1)
+                if remote.isRemote {
+                    FocusNavShell(drop: lobeDrop)
+                        .stroke(lobeTint, lineWidth: 1.5)
+                        .mask(Rectangle().frame(width: 68, height: 14).offset(y: 22))
+                        .shadow(color: lobeTint.opacity(0.55), radius: 4)
+                        .allowsHitTesting(false)
                 }
+
+                HStack(spacing: 2) {
+                    ForEach(FocusTab.allCases) { tab in
+                        let isSelected = tab == activeTab
+                        Button {
+                            onSelectTab(tab)
+                        } label: {
+                            Text(tab.rawValue)
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(isSelected ? FocusTheme.Palette.voltInk : FocusTheme.Palette.textSecondary)
+                                .frame(minWidth: 66, minHeight: 36)
+                                .background(
+                                    isSelected ? FocusTheme.Palette.volt : Color.clear,
+                                    in: Capsule()
+                                )
+                                .contentShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(tab.rawValue)
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    }
+                }
+                .padding(4)
+
+                // Starts exactly where the tab row ends (44), so it can never steal a Play tap.
+                Button(action: onOpenTargets) {
+                    FocusLobeChevron(tint: lobeTint, glow: remote.isRemote)
+                        .frame(width: 68, height: 20, alignment: .top)
+                        .padding(.top, 2)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .offset(y: 44)
+                .accessibilityLabel(targetLabel)
+                .accessibilityHint("Switch between this iPhone and a paired machine")
             }
-            .padding(4)
-            .background(FocusTheme.Palette.navPill, in: Capsule())
-            .overlay(Capsule().stroke(FocusTheme.Palette.hairline, lineWidth: 1))
+            .frame(width: pillWidth, height: 44 + lobeDrop)
 
             Spacer(minLength: 4)
 
@@ -476,9 +609,21 @@ struct FocusHeaderView: View {
             )
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 4)
-        .frame(height: 52)
+        .padding(.top, 4)
+        .frame(height: 58, alignment: .top)
         .background(FocusTheme.Palette.obsidian.ignoresSafeArea(edges: .top))
+    }
+
+    private var targetLabel: String {
+        if let machine = remote.selectedMachine {
+            switch remote.state {
+            case "offline": return "Control target, \(machine.name) offline"
+            case "revoked": return "Control target, access revoked"
+            case "watching": return "Control target, \(machine.name), view only"
+            default: return "Control target, \(machine.name)"
+            }
+        }
+        return "Control target, this iPhone"
     }
 }
 

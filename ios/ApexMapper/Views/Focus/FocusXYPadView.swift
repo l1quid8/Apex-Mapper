@@ -104,14 +104,36 @@ enum FocusXYPair: String, CaseIterable, Identifiable {
 
 /// Centerpiece 2D XY instrument for Focus Play (`Color`, `Motion`, `Light`).
 struct FocusXYPadView: View {
-    @ObservedObject var store: ProjectStore
     @Binding var selectedPair: FocusXYPair
+    let params: SlotAdjustParams
+    let begin: () -> Void
+    let update: (SlotAdjustParams, Bool) -> Void
+    let end: () -> Void
 
-    @State private var isDragging = false
-
-    private var params: SlotAdjustParams {
-        store.activeSlot?.adjustParams ?? .default
+    init(store: ProjectStore, selectedPair: Binding<FocusXYPair>) {
+        _selectedPair = selectedPair
+        params = store.activeSlot?.adjustParams ?? .default
+        begin = { store.beginUndoGroup() }
+        update = { next, discrete in
+            store.updateActiveSlotAdjust(recordUndo: discrete) { $0 = next }
+        }
+        end = { store.endUndoGroup() }
     }
+
+    init(selectedPair: Binding<FocusXYPair>, params: SlotAdjustParams,
+         update: @escaping (SlotAdjustParams, Bool) -> Void, end: @escaping () -> Void) {
+        _selectedPair = selectedPair
+        self.params = params
+        self.update = update
+        self.end = end
+        begin = {}
+    }
+
+    /// Live gesture state. `@GestureState` resets on its own when a parent scroll view
+    /// steals the pan and SwiftUI cancels the gesture without calling `onEnded`.
+    @GestureState private var isDragging = false
+    @State private var hasActiveGesture = false
+
 
     var body: some View {
         let pt = selectedPair.normalizedPoint(from: params)
@@ -245,29 +267,30 @@ struct FocusXYPadView: View {
                     .stroke(ApexTheme.Palette.stageWash(isDragging ? 0.28 : 0.13), lineWidth: 1)
             )
             .contentShape(Rectangle())
-            .gesture(
+            // High priority so the enclosing deck scroll view can never steal the pan and
+            // cancel the drag half way through a value change.
+            .highPriorityGesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($isDragging) { _, active, _ in active = true }
                     .onChanged { value in
-                        guard store.activeSlot != nil else { return }
-                        if !isDragging {
-                            isDragging = true
-                            store.beginUndoGroup()
+                        if !hasActiveGesture {
+                            hasActiveGesture = true
+                            begin()
                         }
                         let nx = Double((value.location.x - inset) / usableW)
                         let ny = Double(1.0 - (value.location.y - inset) / usableH)
-                        store.updateActiveSlotAdjust(recordUndo: false) { p in
-                            selectedPair.apply(x: nx, y: ny, to: &p)
-                        }
+                        var next = params
+                        selectedPair.apply(x: nx, y: ny, to: &next)
+                        update(next, false)
                     }
-                    .onEnded { _ in
-                        if isDragging {
-                            isDragging = false
-                            store.endUndoGroup()
-                        }
-                    }
+                    .onEnded { _ in releaseGesture() }
             )
         }
         .frame(minHeight: 120)
+        // A cancelled gesture resets `isDragging` without ever calling `onEnded`.
+        .onChange(of: isDragging) { _, active in
+            if !active { releaseGesture() }
+        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(selectedPair.rawValue) XY pad")
         .accessibilityValue("\(selectedPair.horizontalTitle) \(selectedPair.formattedX(from: params)), \(selectedPair.verticalTitle) \(selectedPair.formattedY(from: params))")
@@ -282,18 +305,21 @@ struct FocusXYPadView: View {
             adjustFromAccessibility(dx: 0, dy: -0.05)
         }
         .accessibilityAction(named: "Reset \(selectedPair.rawValue)") {
-            guard store.activeSlot != nil else { return }
-            store.updateActiveSlotAdjust(recordUndo: true) { p in
-                selectedPair.reset(in: &p)
-            }
+            var next = params
+            selectedPair.reset(in: &next)
+            update(next, true)
         }
     }
 
+    /// Ends the gesture exactly once, whether it ended normally or was cancelled mid-drag.
+    private func releaseGesture() {
+        guard hasActiveGesture else { return }
+        hasActiveGesture = false
+        end()
+    }
+
     private func adjustFromAccessibility(dx: Double, dy: Double) {
-        guard store.activeSlot != nil else { return }
-        store.updateActiveSlotAdjust(recordUndo: true) { p in
-            p = selectedPair.stepped(dx: dx, dy: dy, from: p)
-        }
+        update(selectedPair.stepped(dx: dx, dy: dy, from: params), true)
     }
 
     @ViewBuilder

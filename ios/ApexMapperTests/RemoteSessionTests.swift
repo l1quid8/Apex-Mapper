@@ -1,0 +1,889 @@
+import XCTest
+import CryptoKit
+import Network
+import Security
+@testable import ApexMapper
+
+// MARK: - Deterministic Mock Transport
+
+private final class MockSocketConnection: RemoteSocketConnection, @unchecked Sendable {
+    private let lock = NSLock()
+    var sentPayloads: [[String: Any]] = []
+    var sentCoalesceKeys: [String?] = []
+    var isClosed = false
+    var onEvent: (@MainActor (RemoteSocketEvent) -> Void)?
+
+    init(onEvent: @escaping @MainActor (RemoteSocketEvent) -> Void) {
+        self.onEvent = onEvent
+    }
+
+    func sendJSONData(_ data: Data, coalesceGestureKey: String?) {
+        lock.lock()
+        defer { lock.unlock() }
+        guard !isClosed else { return }
+        if let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
+            sentPayloads.append(obj)
+            sentCoalesceKeys.append(coalesceGestureKey)
+        }
+    }
+
+    func close() {
+        lock.lock()
+        isClosed = true
+        onEvent = nil
+        lock.unlock()
+    }
+
+    @MainActor
+    func deliverOpen(verifiedFingerprint: String) {
+        lock.lock()
+        let closed = isClosed
+        let cb = onEvent
+        lock.unlock()
+        guard !closed else { return }
+        cb?(.opened(verifiedFingerprint: verifiedFingerprint))
+    }
+
+    @MainActor
+    func deliverServerJSON(_ object: [String: Any]) {
+        lock.lock()
+        let closed = isClosed
+        let cb = onEvent
+        lock.unlock()
+        guard !closed, let data = try? JSONSerialization.data(withJSONObject: object) else { return }
+        cb?(.message(data))
+    }
+
+    @MainActor
+    func deliverClose(_ error: RemoteTransportError? = nil) {
+        lock.lock()
+        guard !isClosed else {
+            lock.unlock()
+            return
+        }
+        isClosed = true
+        let cb = onEvent
+        onEvent = nil
+        lock.unlock()
+        cb?(.closed(error))
+    }
+}
+
+@MainActor
+private final class MockRemoteTransport: RemoteTransport {
+    nonisolated init() {}
+    var probeResult: Result<(fingerprint: String, commonName: String?), Error> = .failure(RemoteTransportError.unreachable("unconfigured"))
+    var serverPresentedFingerprintOverride: String?
+    var autoFailPinMismatch = false
+
+    private(set) var probeCalls: [RemoteAddress] = []
+    private(set) var connectCalls: [(address: RemoteAddress, expectedFingerprint: String)] = []
+    private(set) var sockets: [MockSocketConnection] = []
+
+    var latestSocket: MockSocketConnection? { sockets.last }
+
+    func probeCertificate(
+        address: RemoteAddress,
+        timeout: TimeInterval
+    ) async throws -> (fingerprint: String, commonName: String?) {
+        probeCalls.append(address)
+        return try probeResult.get()
+    }
+
+    func connectPinned(
+        address: RemoteAddress,
+        expectedFingerprint: String,
+        timeout: TimeInterval,
+        onEvent: @escaping @MainActor (RemoteSocketEvent) -> Void
+    ) -> RemoteSocketConnection {
+        connectCalls.append((address, expectedFingerprint))
+        let socket = MockSocketConnection(onEvent: onEvent)
+        sockets.append(socket)
+
+        if autoFailPinMismatch {
+            let actual = serverPresentedFingerprintOverride
+            Task { @MainActor in
+                socket.deliverClose(.pinMismatch(expected: expectedFingerprint, actual: actual))
+            }
+        }
+        return socket
+    }
+}
+
+// MARK: - Test Fixtures
+
+private enum RemoteTestCerts {
+    static let certASHA256 = "b19fa79710d16b93d3e2125ca9e4b9dd18e5a6386e01b018181eca156a1f6ed0"
+    static let certADERBase64 =
+        "MIIBbTCCARSgAwIBAgIUdD5bsF/Ykgzufa5+DCBkteaysa8wCgYIKoZIzj0EAwIwHTEbMBkGA1UEAwwSU3R1ZGlvIE1hY0Jvb2sgUHJvMB4XDTI2MTIxNzA2Mzg0NloXDTM2MTIxNDA2Mzg0NlowHTEbMBkGA1UEAwwSU3R1ZGlvIE1hY0Jvb2sgUHJvMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEarw8O6T5+ypJxBrcqucxgf0mXapUJx515GrcvLoN9NqIBP3SXQV6jT7a/GoLVzI9fzpnBARmhoK35NSEeRPpRaMyMDAwHQYDVR0OBBYEFP8ReY8wCtamfe2qABKGzYY16m00MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDRwAwRAIgBqCGWGRrRUty6JrFEMY2lzsJmr6R0mw/qWWjsSB90IwCIGneJqqVb0+1fl0L/1CSUWnRH6bE5eb8HRzzVXIbHGIq"
+    static let certAP12Base64 =
+        "MIIDegIBAzCCAzgGCSqGSIb3DQEHAaCCAykEggMlMIIDITCCAhcGCSqGSIb3DQEHBqCCAggwggIEAgEAMIIB/QYJKoZIhvcNAQcBMBwGCiqGSIb3DQEMAQYwDgQI63YJCNt21ugCAggAgIIB0PIaGil06E6NkCVplBUXJcMVZ1Gc7c7qaHHeO3v2w7SJNVV/ab3AoiresGQ73hHLZR9K9vvA7brZBAqjPhea/nrCUZd2v5/5acqCPC2YS2gsLC9Cp/Y/LQu4zvPpxzmn1n9UsMb0hyh4RMc3XApM2nX1v/Jzn833pO39pGVtfsPM2+uZEeJ3ATFdF4hApibYjUoDBNoLqJRP8KCOi4lUlUwUv/aW75QeVJB/QUBBmRW7hdids/oxnZZb2kEujsRwnamhBoGgt+aaHxpHSXQhmtbQa/kDlfz5tvdcZ/i+HUdTv4LeHy7gXVADSwc9zn/vJIY+EbLmylbrmDEnatSySZP8nYbhChTBh7gnJ6PrPWLSoEC93hSA4lPmdOJe4crZBD138bYmXD79AbeP8DYmHC+ydiTW/6CvUlZf/BhKNnO/y0cxUlemnQQGOSfar+RWXlrnwt5bvBjzIHvIIouoAf+a/ODKc07lwVuUA+tYCz8vMiYnefmq+5cvmj3yrUG5a/yMzaQVwAQwXx/zLLNr1YVCkHhlC4yprcZtoTj8FINfpg+3cA9kSZoY9Vpysb/VZ6M+CIRAfJqfeMMDRXZvuhgWaWrmHW8fpTZ/jiYtbhPTMIIBAgYJKoZIhvcNAQcBoIH0BIHxMIHuMIHrBgsqhkiG9w0BDAoBAqCBtDCBsTAcBgoqhkiG9w0BDAEDMA4ECCYu0uoy922LAgIIAASBkKx26F11dV6GXM8f8V/Bnaq7vxo2qKNy0Djcnb+KRuefMO4pXRpirf1nVFIsJ9cBszwITdVSwqBxdlPr3HCo9TN1Dg8iQpwLSq42IJ2oI1mkqh0JL4d8QraZaX23WhST3rQ+w6oKnXMRUDwnOa9RD2o5NE3MLIW46McEhuiq1Y3+UB9w7pmgUlzsdiRphqhKPTElMCMGCSqGSIb3DQEJFTEWBBRIoYA4gxr0in28gEY8Ea0fCnP8aDA5MCEwCQYFKw4DAhoFAAQUu8PrK8Lfc62YWTJbowocaTg99TYEEPjLuvtgThcdP/8iQoYH56ICAggA"
+    static let certAP12Password = "testpass"
+
+    static let certBSHA256 = "e8ae97cd6318aa922c2479af0fbd8eb2477383a7744b5da43e2ba73e8b14ea48"
+    static let certBDERBase64 =
+        "MIIBYzCCAQigAwIBAgIUWi05SzVVG+5wcjauI8JkSHWwEqwwCgYIKoZIzj0EAwIwFzEVMBMGA1UEAwwMUm9ndWUgTGFwdG9wMB4XDTI2MTIxNzA2Mzg0NloXDTM2MTIxNDA2Mzg0NlowFzEVMBMGA1UEAwwMUm9ndWUgTGFwdG9wMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE0Pa+rOFvq2ZE2YIfX1RIHMSN97bET+w7bp7XvvwGuVHoeYYoUqMn0RryOGJ1pobD/IAhju9FRYLBbBDWqgYK0qMyMDAwHQYDVR0OBBYEFPCOtfEeV3l4BYoL+C8678VupP+KMA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSQAwRgIhALZX9nj86ERtEZNGRXX9gPVFWMpmebOsWhmKyy/AsUffAiEAlct9oOq5QsKc5JcUuYmScSRUx0nltB58RCuka8xUh08="
+
+    static func makeTrust(derBase64: String) throws -> SecTrust {
+        guard let der = Data(base64Encoded: derBase64),
+              let cert = SecCertificateCreateWithData(nil, der as CFData) else {
+            throw NSError(domain: "RemoteTestCerts", code: 1)
+        }
+        var trust: SecTrust?
+        let status = SecTrustCreateWithCertificates(cert, SecPolicyCreateSSL(true, nil), &trust)
+        guard status == errSecSuccess, let trust else {
+            throw NSError(domain: "RemoteTestCerts", code: Int(status))
+        }
+        return trust
+    }
+}
+
+// MARK: - Unit & Integration Tests
+
+@MainActor
+final class RemoteSessionTests: XCTestCase {
+    private let pinA = RemoteTestCerts.certASHA256
+    private let pinB = RemoteTestCerts.certBSHA256
+
+    private func makeSession(
+        store: RemoteCredentialPersisting = InMemoryRemoteCredentialStore(),
+        transport: MockRemoteTransport = MockRemoteTransport(),
+        connectTimeout: TimeInterval = 5.0,
+        heartbeatInterval: TimeInterval = 30.0,
+        heartbeatTimeout: TimeInterval = 90.0,
+        uptime: @escaping () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }
+    ) -> RemoteSession {
+        RemoteSession(
+            credentialStore: store,
+            transport: transport,
+            deviceName: { "My iPhone" },
+            connectTimeout: connectTimeout,
+            heartbeatInterval: heartbeatInterval,
+            heartbeatTimeout: heartbeatTimeout,
+            observeAppLifecycle: false,
+            uptimeNanoseconds: uptime
+        )
+    }
+
+    // MARK: - Address, Fingerprint & QR Validation
+
+    func testAddressParsingAndNoOriginRequest() {
+        let ipv4 = RemoteAddress.parse(" 192.168.1.25:8443 ")
+        XCTAssertEqual(ipv4?.normalized, "192.168.1.25:8443")
+        XCTAssertEqual(ipv4?.webSocketURL.absoluteString, "wss://192.168.1.25:8443/remote")
+        XCTAssertTrue(ipv4?.isLikelyLocalNetwork == true)
+
+        let mdns = RemoteAddress.parse("MacBook-Pro.local:9001")
+        XCTAssertEqual(mdns?.normalized, "macbook-pro.local:9001")
+        XCTAssertEqual(mdns?.webSocketURL.absoluteString, "wss://macbook-pro.local:9001/remote")
+        XCTAssertTrue(mdns?.isLikelyLocalNetwork == true)
+
+        let ipv6 = RemoteAddress.parse("[::1]:8443")
+        XCTAssertEqual(ipv6?.normalized, "[::1]:8443")
+        XCTAssertEqual(ipv6?.hostDisplay, "::1")
+        XCTAssertEqual(ipv6?.webSocketURL.absoluteString, "wss://[::1]:8443/remote")
+
+        XCTAssertNil(RemoteAddress.parse("192.168.1.25"))
+        XCTAssertNil(RemoteAddress.parse("wss://192.168.1.25:8443/remote"))
+        XCTAssertNil(RemoteAddress.parse("192.168.1.25:0"))
+        XCTAssertNil(RemoteAddress.parse("192.168.1.25:70000"))
+        XCTAssertNil(RemoteAddress.parse("user@192.168.1.25:8443"))
+
+        if let ipv4 {
+            let request = URLSessionRemoteTransport.makeWebSocketRequest(for: ipv4, timeout: 5)
+            XCTAssertNil(request.value(forHTTPHeaderField: "Origin"))
+            XCTAssertEqual(request.url?.absoluteString, "wss://192.168.1.25:8443/remote")
+        }
+    }
+
+    func testSecTrustLeafDERFingerprintVerification() throws {
+        let trustA = try RemoteTestCerts.makeTrust(derBase64: RemoteTestCerts.certADERBase64)
+        let extracted = RemoteFingerprint.extractLeaf(from: trustA)
+        XCTAssertEqual(extracted?.fingerprint, pinA)
+        XCTAssertEqual(extracted?.commonName, "Studio MacBook Pro")
+
+        // Matching pin (case/colon-insensitive input normalized to lowercase 64-hex) succeeds.
+        let upperWithColons = stride(from: 0, to: pinA.count, by: 2).map { idx -> String in
+            let start = pinA.index(pinA.startIndex, offsetBy: idx)
+            let end = pinA.index(start, offsetBy: 2)
+            return String(pinA[start..<end]).uppercased()
+        }.joined(separator: ":")
+        XCTAssertEqual(RemoteFingerprint.verify(serverTrust: trustA, expectedFingerprint: upperWithColons), .success(pinA))
+
+        // Different certificate DER pin fails closed.
+        XCTAssertEqual(
+            RemoteFingerprint.verify(serverTrust: trustA, expectedFingerprint: pinB),
+            .failure(.pinMismatch(expected: pinB, actual: pinA))
+        )
+        XCTAssertEqual(
+            RemoteFingerprint.verify(serverTrust: trustA, expectedFingerprint: "not-a-sha256"),
+            .failure(.pinMismatch(expected: "not-a-sha256", actual: nil))
+        )
+    }
+
+    func testQRPayloadValidation() {
+        // Also verify gesture coalescing classification preserves seq 0, final true, and discrete commands.
+        XCTAssertNil(RemoteSession.intermediateGestureCoalesceKey(for: ["action": "nudge", "dx": 1]))
+        XCTAssertNil(RemoteSession.intermediateGestureCoalesceKey(for: ["gesture": "g-1", "seq": 0, "final": false]))
+        XCTAssertEqual(RemoteSession.intermediateGestureCoalesceKey(for: ["gesture": "g-1", "seq": 1, "final": false]), "g-1")
+        XCTAssertEqual(RemoteSession.intermediateGestureCoalesceKey(for: ["gesture": "g-1", "seq": 2]), "g-1")
+        XCTAssertNil(RemoteSession.intermediateGestureCoalesceKey(for: ["gesture": "g-1", "seq": 3, "final": true]))
+
+        let validJSON = """
+        {"v":1,"address":"192.168.1.50:8443","fingerprint":"\(pinA.uppercased())","code":"482195","name":"MacBook Pro"}
+        """
+        let parsed = RemoteQRPayload.parse(validJSON)
+        XCTAssertEqual(parsed?.address.normalized, "192.168.1.50:8443")
+        XCTAssertEqual(parsed?.fingerprint, pinA)
+        XCTAssertEqual(parsed?.code, "482195")
+        XCTAssertEqual(parsed?.name, "MacBook Pro")
+
+        // Wrong schema version or missing/invalid fields fail.
+        XCTAssertNil(RemoteQRPayload.parse(#"{"v":2,"address":"192.168.1.50:8443","fingerprint":"\#(pinA)","code":"482195","name":"Mac"}"#))
+        XCTAssertNil(RemoteQRPayload.parse(#"{"v":1,"address":"bad","fingerprint":"\#(pinA)","code":"482195","name":"Mac"}"#))
+        XCTAssertNil(RemoteQRPayload.parse(#"{"v":1,"address":"192.168.1.50:8443","fingerprint":"1234","code":"482195","name":"Mac"}"#))
+        XCTAssertNil(RemoteQRPayload.parse(#"{"v":1,"address":"192.168.1.50:8443","fingerprint":"\#(pinA)","code":"","name":"Mac"}"#))
+    }
+
+    // MARK: - QR Pairing & Edit Arming Only After Role + Fresh Snapshot
+
+    func testQRPairingPersistsTokenWithoutShortLivedCodeAndArmsOnlyAfterSnapshot() {
+        let store = InMemoryRemoteCredentialStore()
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: store, transport: transport)
+
+        XCTAssertEqual(session.state, "local")
+        XCTAssertNil(session.selectedID)
+        XCTAssertFalse(session.canEdit)
+
+        let qr = #"{"v":1,"address":"192.168.1.10:8443","fingerprint":"\#(pinA)","code":"482195","name":"MacBook Pro"}"#
+        session.pair(qr: qr)
+
+        XCTAssertEqual(session.state, "connecting")
+        XCTAssertEqual(transport.connectCalls.count, 1)
+        XCTAssertEqual(transport.connectCalls.first?.expectedFingerprint, pinA)
+
+        guard let socket = transport.latestSocket else { return XCTFail("Expected socket") }
+        socket.deliverOpen(verifiedFingerprint: pinA)
+
+        XCTAssertEqual(socket.sentPayloads.count, 1)
+        XCTAssertEqual(socket.sentPayloads.first?["type"] as? String, "pair")
+        XCTAssertEqual(socket.sentPayloads.first?["code"] as? String, "482195")
+        XCTAssertEqual(socket.sentPayloads.first?["name"] as? String, "My iPhone")
+
+        socket.deliverServerJSON(["type": "pending"])
+        XCTAssertEqual(session.state, "pending")
+        XCTAssertFalse(session.canEdit)
+
+        socket.deliverServerJSON([
+            "type": "paired",
+            "id": "desk-1",
+            "token": "secret-resume-token-1",
+            "name": "MacBook Pro",
+        ])
+        XCTAssertEqual(session.selectedID, "desk-1")
+        XCTAssertEqual(session.state, "syncing")
+        XCTAssertFalse(session.canEdit)
+        XCTAssertEqual(session.machines, [RemoteMachine(id: "desk-1", name: "MacBook Pro", address: "192.168.1.10:8443", fingerprint: pinA)])
+
+        // Persisted credential holds long-lived token + pin, never the 6-digit pairing code.
+        let persisted = store.load()
+        XCTAssertEqual(persisted.count, 1)
+        XCTAssertEqual(persisted.first?.token, "secret-resume-token-1")
+        XCTAssertEqual(persisted.first?.fingerprint, pinA)
+        let serializedStore = String(data: (try? JSONEncoder().encode(persisted)) ?? Data(), encoding: .utf8) ?? ""
+        XCTAssertFalse(serializedStore.contains("482195"))
+
+        // Role arrives with controlling: true -> must STILL remain syncing & disarmed until fresh snapshot arrives!
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+        XCTAssertEqual(session.state, "syncing")
+        XCTAssertFalse(session.canEdit)
+
+        let countBeforeArmed = socket.sentPayloads.count
+        session.send(["action": "nudge", "dx": 1])
+        XCTAssertEqual(socket.sentPayloads.count, countBeforeArmed, "Must drop commands before fresh snapshot arrives")
+
+        // Fresh snapshot arms control!
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": ["project": "Folded Light", "surfaces": 3]])
+        XCTAssertEqual(session.state, "connected")
+        XCTAssertTrue(session.canEdit)
+        XCTAssertEqual(session.snapshot?["project"] as? String, "Folded Light")
+
+        session.send(["action": "nudge", "dx": 1])
+        guard let cmdFrame1 = socket.sentPayloads.last else { return XCTFail("Expected command frame 1") }
+        let discreteID1 = cmdFrame1["id"] as? String
+        XCTAssertEqual(cmdFrame1["type"] as? String, "command")
+        XCTAssertNotNil(UUID(uuidString: discreteID1 ?? ""))
+        XCTAssertEqual((cmdFrame1["command"] as? [String: Any])?["action"] as? String, "nudge")
+
+        session.send(["action": "nudge", "dx": 1])
+        let discreteID2 = socket.sentPayloads.last?["id"] as? String
+        XCTAssertNotEqual(discreteID1, discreteID2, "Discrete commands must each use a unique UUID")
+
+        // Sequenced drag commands keep one gesture UUID across seq 0 -> intermediate -> final: true.
+        session.send(["action": "moveCorner", "seq": 0, "x": 10, "final": false])
+        let dragID0 = socket.sentPayloads.last?["id"] as? String
+        XCTAssertNil(socket.sentCoalesceKeys.last ?? nil, "seq 0 must never be coalesced")
+
+        session.send(["action": "moveCorner", "seq": 1, "x": 20, "final": false])
+        let dragID1 = socket.sentPayloads.last?["id"] as? String
+        XCTAssertEqual(dragID0, dragID1)
+        XCTAssertEqual(socket.sentCoalesceKeys.last ?? nil, dragID0, "Intermediate seq > 0 is coalescable by gesture ID")
+
+        session.send(["action": "moveCorner", "seq": 2, "x": 30, "final": true])
+        let dragID2 = socket.sentPayloads.last?["id"] as? String
+        XCTAssertEqual(dragID0, dragID2)
+        XCTAssertNil(socket.sentCoalesceKeys.last ?? nil, "final: true must never be coalesced")
+    }
+
+    // MARK: - Manual Host + Code Fingerprint Confirmation Before Sending Code
+
+    func testManualPairingRequiresFingerprintConfirmationBeforeSendingCode() async {
+        let store = InMemoryRemoteCredentialStore()
+        let transport = MockRemoteTransport()
+        transport.probeResult = .success((fingerprint: pinA, commonName: "Studio MacBook Pro"))
+        let session = makeSession(store: store, transport: transport)
+
+        session.pair(address: "192.168.1.44:8443", code: "918273")
+        XCTAssertEqual(session.state, "connecting")
+        // Wait one turn for the async probe task to resolve on MainActor.
+        await Task.yield()
+        await Task.yield()
+
+        XCTAssertEqual(transport.probeCalls.count, 1)
+        XCTAssertEqual(transport.connectCalls.count, 0, "No WebSocket or code may be sent before user confirms fingerprint")
+        XCTAssertEqual(session.state, "confirm")
+        XCTAssertEqual(
+            session.confirmation,
+            RemoteConfirmation(name: "Studio MacBook Pro", address: "192.168.1.44:8443", fingerprint: pinA)
+        )
+
+        // Confirm opens a strictly pinned socket to that exact fingerprint and sends the code.
+        session.confirm()
+        XCTAssertNil(session.confirmation)
+        XCTAssertEqual(session.state, "connecting")
+        XCTAssertEqual(transport.connectCalls.count, 1)
+        XCTAssertEqual(transport.connectCalls.first?.expectedFingerprint, pinA)
+
+        transport.latestSocket?.deliverOpen(verifiedFingerprint: pinA)
+        XCTAssertEqual(transport.latestSocket?.sentPayloads.first?["type"] as? String, "pair")
+        XCTAssertEqual(transport.latestSocket?.sentPayloads.first?["code"] as? String, "918273")
+    }
+
+    func testManualPairingCancelAbortsWithoutTransmittingCode() async {
+        let transport = MockRemoteTransport()
+        transport.probeResult = .success((fingerprint: pinA, commonName: "Studio MacBook Pro"))
+        let session = makeSession(transport: transport)
+
+        session.pair(address: "192.168.1.44:8443", code: "918273")
+        await Task.yield()
+        await Task.yield()
+        XCTAssertEqual(session.state, "confirm")
+
+        session.cancel()
+        XCTAssertEqual(session.state, "local")
+        XCTAssertNil(session.confirmation)
+        XCTAssertEqual(transport.connectCalls.count, 0)
+    }
+
+    // MARK: - Pin Mismatch Never Transmits Saved Token
+
+    func testResumeNeverTransmitsSavedTokenOnPinMismatch() async {
+        let cred = StoredRemoteCredential(
+            id: "desk-1",
+            name: "MacBook Pro",
+            address: "192.168.1.10:8443",
+            fingerprint: pinA,
+            token: "top-secret-token"
+        )
+        let store = InMemoryRemoteCredentialStore(initial: [cred])
+        let transport = MockRemoteTransport()
+        transport.autoFailPinMismatch = true
+        transport.serverPresentedFingerprintOverride = pinB
+
+        let session = makeSession(store: store, transport: transport)
+        session.select("desk-1")
+        await Task.yield()
+        await Task.yield()
+
+        XCTAssertEqual(transport.latestSocket?.sentPayloads.count ?? 0, 0, "Saved token must NEVER be transmitted on pin mismatch")
+        XCTAssertEqual(session.state, "error")
+        XCTAssertEqual(session.selectedID, "desk-1", "Must not silently fallback to local mode")
+        XCTAssertFalse(session.canEdit)
+
+        // Even if a buggy transport opened with a mismatched fingerprint, session layer still blocks sending token.
+        transport.autoFailPinMismatch = false
+        session.reconnect()
+        transport.latestSocket?.deliverOpen(verifiedFingerprint: pinB)
+        XCTAssertEqual(transport.latestSocket?.sentPayloads.count ?? 0, 0, "Session layer must also refuse mismatched verifiedFingerprint")
+        XCTAssertEqual(session.state, "error")
+    }
+
+    // MARK: - Ownership, Watching, Control Transfer & Denial
+
+    func testWatchingControlRequestDenialAndTransferArming() {
+        let cred = StoredRemoteCredential(
+            id: "desk-1",
+            name: "MacBook Pro",
+            address: "192.168.1.10:8443",
+            fingerprint: pinA,
+            token: "token-1"
+        )
+        let store = InMemoryRemoteCredentialStore(initial: [cred])
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: store, transport: transport)
+
+        session.select("desk-1")
+        guard let socket = transport.latestSocket else { return XCTFail("Expected socket") }
+        socket.deliverOpen(verifiedFingerprint: pinA)
+
+        XCTAssertEqual(session.state, "syncing")
+        XCTAssertEqual(socket.sentPayloads.first?["type"] as? String, "resume")
+        XCTAssertEqual(socket.sentPayloads.first?["token"] as? String, "token-1")
+
+        // Join as view-only (another device controls Show).
+        socket.deliverServerJSON(["type": "role", "controlling": false])
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": ["scene": "Intro"]])
+        XCTAssertEqual(session.state, "watching")
+        XCTAssertFalse(session.canEdit)
+        XCTAssertEqual(session.snapshot?["scene"] as? String, "Intro")
+
+        // Commands sent while watching are ignored.
+        let beforeSendCount = socket.sentPayloads.count
+        session.send(["action": "play"])
+        XCTAssertEqual(socket.sentPayloads.count, beforeSendCount)
+
+        // Request control -> desktop denies -> stays watching without dropping connection!
+        session.requestControl()
+        XCTAssertTrue(session.isControlRequestPending)
+        XCTAssertEqual(socket.sentPayloads.last?["type"] as? String, "control")
+
+        socket.deliverServerJSON(["type": "error", "error": "denied"])
+        XCTAssertEqual(session.state, "watching")
+        XCTAssertFalse(session.isControlRequestPending)
+        XCTAssertFalse(session.canEdit)
+        XCTAssertFalse(socket.isClosed)
+
+        // Desktop later transfers control -> role(controlling: true) enters syncing until fresh snapshot!
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+        XCTAssertEqual(session.state, "syncing")
+        XCTAssertFalse(session.canEdit)
+
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": ["scene": "Drop"]])
+        XCTAssertEqual(session.state, "connected")
+        XCTAssertTrue(session.canEdit)
+        XCTAssertEqual(session.snapshot?["scene"] as? String, "Drop")
+
+        // Losing ownership mid-drag immediately disarms editing and increments gestureCancelGeneration.
+        let cancelGenBefore = session.gestureCancelGeneration
+        socket.deliverServerJSON(["type": "role", "controlling": false])
+        XCTAssertEqual(session.state, "watching")
+        XCTAssertFalse(session.canEdit)
+        XCTAssertGreaterThan(session.gestureCancelGeneration, cancelGenBefore)
+    }
+
+    // MARK: - Disconnect, Revocation, Lifecycle Lock/Resync & No Stale Command Replay
+
+    func testDisconnectAndLifecycleResyncNeverFallbackToLocalOrReplayStaleCommands() {
+        let cred = StoredRemoteCredential(
+            id: "desk-1",
+            name: "MacBook Pro",
+            address: "192.168.1.10:8443",
+            fingerprint: pinA,
+            token: "token-1"
+        )
+        let store = InMemoryRemoteCredentialStore(initial: [cred])
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: store, transport: transport)
+
+        session.select("desk-1")
+        guard let socket1 = transport.latestSocket else { return XCTFail("Expected socket1") }
+        socket1.deliverOpen(verifiedFingerprint: pinA)
+        socket1.deliverServerJSON(["type": "role", "controlling": true])
+        socket1.deliverServerJSON(["type": "snapshot", "snapshot": ["v": 1]])
+        XCTAssertEqual(session.state, "connected")
+        XCTAssertTrue(session.canEdit)
+
+        // Unacknowledged discrete command in flight when phone locks mid-drag:
+        session.send(["action": "dragCorner", "x": 120, "y": 80])
+        let socket1CommandCount = socket1.sentPayloads.filter { ($0["type"] as? String) == "command" }.count
+        XCTAssertEqual(socket1CommandCount, 1)
+
+        // Phone locks / enters background:
+        session.handleAppDidEnterBackground()
+        XCTAssertTrue(socket1.isClosed)
+        XCTAssertEqual(session.state, "offline")
+        XCTAssertEqual(session.selectedID, "desk-1", "Must preserve selectedID across lock/disconnect")
+        XCTAssertFalse(session.canEdit)
+
+        // Any edit attempted while offline is dropped and NOT queued.
+        session.send(["action": "staleWhileLocked"])
+
+        // Phone unlocks / enters foreground -> auto-reconnects & requires fresh snapshot before editing!
+        session.handleAppWillEnterForeground()
+        XCTAssertEqual(transport.sockets.count, 2)
+        guard let socket2 = transport.latestSocket else { return XCTFail("Expected socket2") }
+        socket2.deliverOpen(verifiedFingerprint: pinA)
+        XCTAssertEqual(session.state, "syncing")
+        XCTAssertFalse(session.canEdit)
+
+        // Verify zero stale commands replayed on socket2 (only resume + initial ping).
+        let replayedCommands = socket2.sentPayloads.filter { ($0["type"] as? String) == "command" }
+        XCTAssertTrue(replayedCommands.isEmpty, "Never replay commands across sockets")
+
+        socket2.deliverServerJSON(["type": "role", "controlling": true])
+        XCTAssertFalse(session.canEdit)
+        socket2.deliverServerJSON(["type": "snapshot", "snapshot": ["v": 2]])
+        XCTAssertEqual(session.state, "connected")
+        XCTAssertTrue(session.canEdit)
+
+        // Desktop revokes access mid-show -> freezes in "revoked", removes credential, keeps selectedID != nil!
+        socket2.deliverServerJSON(["type": "error", "error": "revoked"])
+        XCTAssertEqual(session.state, "revoked")
+        XCTAssertEqual(session.selectedID, "desk-1")
+        XCTAssertEqual(session.selectedMachine?.name, "MacBook Pro")
+        XCTAssertFalse(session.canEdit)
+        XCTAssertTrue(session.machines.isEmpty)
+        XCTAssertTrue(store.load().isEmpty)
+
+        // Only explicit select(nil) switches back to local mode.
+        session.select(nil)
+        XCTAssertNil(session.selectedID)
+        XCTAssertEqual(session.state, "local")
+    }
+
+    // MARK: - Heartbeat RTT & Timeout
+
+    func testHeartbeatMeasuresPingRTTAndTimesOutDeadConnection() async throws {
+        var fakeClockNs: UInt64 = 1_000_000_000
+        let cred = StoredRemoteCredential(
+            id: "desk-1",
+            name: "MacBook Pro",
+            address: "192.168.1.10:8443",
+            fingerprint: pinA,
+            token: "token-1"
+        )
+        let store = InMemoryRemoteCredentialStore(initial: [cred])
+        let transport = MockRemoteTransport()
+        let session = makeSession(
+            store: store,
+            transport: transport,
+            heartbeatInterval: 0.03,
+            heartbeatTimeout: 0.06,
+            uptime: { fakeClockNs }
+        )
+
+        session.select("desk-1")
+        guard let socket = transport.latestSocket else { return XCTFail("Expected socket") }
+        socket.deliverOpen(verifiedFingerprint: pinA)
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": ["ok": true]])
+
+        guard let pingMsg = socket.sentPayloads.first(where: { ($0["type"] as? String) == "ping" }),
+              let pingTime = pingMsg["time"] else {
+            return XCTFail("Expected initial ping message")
+        }
+
+        // Advance monotonic clock by 18 ms and deliver pong.
+        fakeClockNs += 18_000_000
+        socket.deliverServerJSON(["type": "pong", "time": pingTime])
+        XCTAssertEqual(session.ping, 18)
+
+        // Simulate silent Wi-Fi loss: wait until the next heartbeat ping is sent, then advance clock past heartbeatTimeout.
+        try await waitUntil(timeout: 2.0) {
+            socket.sentPayloads.filter { ($0["type"] as? String) == "ping" }.count >= 2
+        }
+        fakeClockNs += 100_000_000
+        try await waitUntil(timeout: 2.0) { session.state == "offline" }
+
+        XCTAssertEqual(session.state, "offline")
+        XCTAssertEqual(session.selectedID, "desk-1")
+        XCTAssertNil(session.ping)
+        XCTAssertFalse(session.canEdit)
+    }
+
+    // MARK: - Keychain Persistence Round-Trip
+
+    func testKeychainCredentialStoreRoundTripsAndRejectsUnpinnedTokens() {
+        let account = "test-remote-\(UUID().uuidString)"
+        let store = KeychainRemoteCredentialStore(account: account)
+        defer { store.removeAll() }
+
+        XCTAssertTrue(store.load().isEmpty)
+
+        let valid = StoredRemoteCredential(
+            id: "mac-studio",
+            name: "Studio Mac",
+            address: "192.168.1.99:8443",
+            fingerprint: pinA,
+            token: "persisted-token-abc"
+        )
+        let unpinned = StoredRemoteCredential(
+            id: "unpinned",
+            name: "Bad",
+            address: "192.168.1.99:8443",
+            fingerprint: "",
+            token: "should-never-save"
+        )
+        store.save([valid, unpinned])
+
+        let loaded = store.load()
+        XCTAssertEqual(loaded, [valid], "Must persist pinned credentials and strip any unpinned entry")
+
+        // Second session reading from the same store restores machines in local mode.
+        let reloadedSession = makeSession(store: store)
+        XCTAssertEqual(reloadedSession.machines, [valid.machine])
+        XCTAssertNil(reloadedSession.selectedID)
+        XCTAssertEqual(reloadedSession.state, "local")
+
+        reloadedSession.forget("mac-studio")
+        XCTAssertTrue(reloadedSession.machines.isEmpty)
+        XCTAssertTrue(store.load().isEmpty)
+    }
+
+    // MARK: - Live URLSession + NWListener TLS 1.3 Pinning Integration Test
+
+    func testLiveURLSessionTLSPinningAndManualProbeAgainstLocalWSSServer() async throws {
+        guard let p12Data = Data(base64Encoded: RemoteTestCerts.certAP12Base64) else {
+            return XCTFail("Invalid P12 fixture")
+        }
+        var importedItems: CFArray?
+        let importOptions: [String: Any] = [kSecImportExportPassphrase as String: RemoteTestCerts.certAP12Password]
+        let importStatus = SecPKCS12Import(p12Data as CFData, importOptions as CFDictionary, &importedItems)
+        if importStatus == errSecMissingEntitlement {
+            throw XCTSkip("SecPKCS12Import requires signed Keychain entitlement (errSecMissingEntitlement).")
+        }
+        XCTAssertEqual(importStatus, errSecSuccess)
+        guard let items = importedItems as? [[String: Any]],
+              let firstItem = items.first,
+              let secIdentityRef = firstItem[kSecImportItemIdentity as String],
+              CFGetTypeID(secIdentityRef as CFTypeRef) == SecIdentityGetTypeID() else {
+            return XCTFail("Failed to extract SecIdentity from P12")
+        }
+        let identity = secIdentityRef as! SecIdentity
+        guard let nwIdentity = sec_identity_create(identity) else {
+            return XCTFail("Failed to create sec_identity_t")
+        }
+
+        let server = try LocalTLSWebSocketTestServer(identity: nwIdentity)
+        try await server.start()
+        defer { server.stop() }
+
+        let addressString = "127.0.0.1:\(server.port)"
+        let store = InMemoryRemoteCredentialStore()
+        let session = RemoteSession(
+            credentialStore: store,
+            transport: URLSessionRemoteTransport(),
+            deviceName: { "Cabron iPhone" },
+            connectTimeout: 4.0,
+            heartbeatInterval: 10.0,
+            heartbeatTimeout: 30.0,
+            observeAppLifecycle: false
+        )
+
+        // 1. Manual pairing probes the live TLS server certificate WITHOUT sending any WebSocket messages!
+        session.pair(address: addressString, code: "654321")
+        try await waitUntil(timeout: 3.0) { session.state == "confirm" }
+        XCTAssertEqual(session.confirmation?.fingerprint, pinA)
+        XCTAssertEqual(session.confirmation?.address, addressString)
+        XCTAssertEqual(server.receivedMessagesCount, 0, "Probe must cancel during TLS handshake before sending WS payload")
+
+        // 2. Confirm connects pinned to pinA, upgrades to WSS, pairs, receives role + snapshot, and echoes ping + command!
+        session.confirm()
+        try await waitUntil(timeout: 3.0) { session.state == "connected" && session.canEdit }
+        XCTAssertEqual(session.selectedID, "live-desk-1")
+        XCTAssertEqual(session.snapshot?["live"] as? Bool, true)
+        try await waitUntil(timeout: 2.0) { session.ping != nil }
+
+        session.send(["op": "moveCorner", "x": 42])
+        try await waitUntil(timeout: 2.0) { server.lastCommandOp == "moveCorner" }
+
+        // 3. Mismatched pin against the SAME live TLS server blocks connection before transmitting saved resume token!
+        let countBeforeMITM = server.receivedMessagesCount
+        let mitmCred = StoredRemoteCredential(
+            id: "mitm-desk",
+            name: "MITM Desk",
+            address: addressString,
+            fingerprint: pinB, // Expects Cert B, but server presents Cert A!
+            token: "must-never-hit-wire"
+        )
+        let mitmSession = RemoteSession(
+            credentialStore: InMemoryRemoteCredentialStore(initial: [mitmCred]),
+            transport: URLSessionRemoteTransport(),
+            deviceName: { "Cabron iPhone" },
+            connectTimeout: 4.0,
+            heartbeatInterval: 10.0,
+            heartbeatTimeout: 30.0,
+            observeAppLifecycle: false
+        )
+        mitmSession.select("mitm-desk")
+        try await waitUntil(timeout: 3.0) { mitmSession.state == "error" }
+        XCTAssertFalse(mitmSession.canEdit)
+        XCTAssertEqual(server.receivedMessagesCount, countBeforeMITM, "Zero frames may reach server when leaf DER pin mismatches")
+        XCTAssertFalse(server.sawToken("must-never-hit-wire"))
+    }
+
+    private func waitUntil(
+        timeout: TimeInterval,
+        condition: @escaping @MainActor () -> Bool
+    ) async throws {
+        let deadline = Date().addingTimeInterval(timeout)
+        while !condition() {
+            if Date() >= deadline {
+                XCTFail("Timed out waiting for condition (state waited \(timeout)s)")
+                return
+            }
+            try await Task.sleep(nanoseconds: 15_000_000)
+        }
+    }
+}
+
+// MARK: - Minimal In-Process TLS + WebSocket Test Server (Network.framework)
+
+private final class LocalTLSWebSocketTestServer: @unchecked Sendable {
+    private let listener: NWListener
+    private let queue = DispatchQueue(label: "com.apexmapper.tests.tls-ws")
+    private let lock = NSLock()
+    private var connections: [NWConnection] = []
+    private var allMessages: [[String: Any]] = []
+    private var startContinuation: CheckedContinuation<Void, Error>?
+    private(set) var port: UInt16 = 0
+
+    var receivedMessagesCount: Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return allMessages.count
+    }
+
+    var lastCommandOp: String? {
+        lock.lock()
+        defer { lock.unlock() }
+        for msg in allMessages.reversed() where (msg["type"] as? String) == "command" {
+            if let cmd = msg["command"] as? [String: Any], let op = cmd["op"] as? String {
+                return op
+            }
+        }
+        return nil
+    }
+
+    func sawToken(_ token: String) -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return allMessages.contains { ($0["token"] as? String) == token }
+    }
+
+    init(identity: sec_identity_t) throws {
+        let tlsOptions = NWProtocolTLS.Options()
+        sec_protocol_options_set_local_identity(tlsOptions.securityProtocolOptions, identity)
+        sec_protocol_options_set_min_tls_protocol_version(tlsOptions.securityProtocolOptions, .TLSv12)
+
+        let wsOptions = NWProtocolWebSocket.Options()
+        wsOptions.autoReplyPing = true
+
+        let params = NWParameters(tls: tlsOptions, tcp: NWProtocolTCP.Options())
+        params.defaultProtocolStack.applicationProtocols.insert(wsOptions, at: 0)
+        params.requiredLocalEndpoint = .hostPort(host: .ipv4(.loopback), port: .any)
+
+        self.listener = try NWListener(using: params)
+    }
+
+    func start() async throws {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            lock.lock()
+            self.startContinuation = continuation
+            lock.unlock()
+
+            listener.stateUpdateHandler = { [weak self] state in
+                guard let self else { return }
+                switch state {
+                case .ready:
+                    guard let assigned = self.listener.port?.rawValue else { return }
+                    self.lock.lock()
+                    let cont = self.startContinuation
+                    self.startContinuation = nil
+                    self.port = assigned
+                    self.lock.unlock()
+                    cont?.resume()
+                case .failed(let err):
+                    self.lock.lock()
+                    let cont = self.startContinuation
+                    self.startContinuation = nil
+                    self.lock.unlock()
+                    cont?.resume(throwing: err)
+                default:
+                    break
+                }
+            }
+            listener.newConnectionHandler = { [weak self] conn in
+                self?.accept(conn)
+            }
+            listener.start(queue: queue)
+        }
+    }
+
+    func stop() {
+        listener.cancel()
+        lock.lock()
+        let active = connections
+        connections.removeAll()
+        lock.unlock()
+        for conn in active {
+            conn.cancel()
+        }
+    }
+
+    private func accept(_ connection: NWConnection) {
+        lock.lock()
+        connections.append(connection)
+        lock.unlock()
+
+        connection.start(queue: queue)
+        receiveLoop(on: connection)
+    }
+
+    private func receiveLoop(on connection: NWConnection) {
+        connection.receiveMessage { [weak self] data, context, _, error in
+            guard let self else { return }
+            if let data, !data.isEmpty,
+               let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+               let type = json["type"] as? String {
+                self.lock.lock()
+                self.allMessages.append(json)
+                self.lock.unlock()
+
+                switch type {
+                case "pair":
+                    self.send(["type": "pending"], on: connection)
+                    self.send([
+                        "type": "paired",
+                        "id": "live-desk-1",
+                        "token": "live-token-xyz",
+                        "name": "Studio MacBook Pro",
+                    ], on: connection)
+                    self.send(["type": "role", "controlling": true], on: connection)
+                    self.send(["type": "snapshot", "snapshot": ["live": true]], on: connection)
+                case "ping":
+                    if let time = json["time"] {
+                        self.send(["type": "pong", "time": time], on: connection)
+                    }
+                case "command":
+                    if let id = json["id"] as? String {
+                        self.send(["type": "ack", "id": id, "ok": true], on: connection)
+                    }
+                default:
+                    break
+                }
+            }
+            if error == nil {
+                self.receiveLoop(on: connection)
+            }
+        }
+    }
+
+    private func send(_ object: [String: Any], on connection: NWConnection) {
+        guard let data = try? JSONSerialization.data(withJSONObject: object) else { return }
+        let metadata = NWProtocolWebSocket.Metadata(opcode: .text)
+        let context = NWConnection.ContentContext(identifier: "ws-text", metadata: [metadata])
+        connection.send(content: data, contentContext: context, isComplete: true, completion: .idempotent)
+    }
+}
