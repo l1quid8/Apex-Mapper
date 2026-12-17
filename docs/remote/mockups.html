@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Apex Mapper — Mobile Remote mockups</title>
+<style>
+  :root{
+    --bg:#080a0e; --chrome:#0a0d13; --panel:#10151e; --panel-2:#151a23; --line:rgba(255,255,255,.12);
+    --text:#e8eef7; --muted:#98a6b7; --help:#7f8da1; --volt:#8b5cf6; --cyan:#22d3ee; --mint:#5eead4; --red:#ff3355;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#05070a;color:var(--text);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 28px 60px}
+  h1{font-size:18px;margin:0 0 4px}
+  .lede{color:var(--muted);margin:0 0 26px;max-width:70ch}
+  h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--help);margin:0 0 12px}
+  .sheet{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .note{max-width:34ch;color:var(--muted);font-size:12.5px;line-height:1.5}
+  .note b{color:var(--text);font-weight:600}
+  .note ul{margin:8px 0 0;padding-left:16px}
+  .note li{margin:0 0 6px}
+
+  /* ── desktop window ─────────────────────────────────────────── */
+  .win{width:760px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 30px 80px #000a}
+  .win-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--chrome);border-bottom:1px solid var(--line)}
+  .lights{display:flex;gap:6px}
+  .lights i{width:10px;height:10px;border-radius:50%;background:#2b3341;display:block}
+  .win-title{font-size:12px;color:var(--muted)}
+  .win-body{position:relative;height:430px;background:
+    radial-gradient(700px 300px at 60% 0%,#0d1622,transparent),var(--bg)}
+  .desk-chrome{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .desk-chrome span{padding:4px 9px;border:1px solid var(--line);border-radius:7px}
+  .desk-chrome span.on{color:#fff;border-color:var(--volt);background:#8b5cf61f}
+  .scrim{position:absolute;inset:0;background:#05070ab8;display:flex;align-items:center;justify-content:center}
+
+  .dlg{width:392px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 60px #000c;overflow:hidden}
+  .dlg-head{display:flex;align-items:flex-start;gap:10px;padding:16px 18px 0}
+  .dlg-head h3{margin:0;font-size:15px}
+  .dlg-head p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+  .pill{margin-left:auto;font-size:11px;color:var(--mint);border:1px solid #5eead440;background:#5eead414;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .qr-wrap{display:flex;gap:16px;padding:16px 18px}
+  .qr{width:148px;height:148px;border-radius:12px;background:#fff;padding:9px;flex:none;display:grid;grid-template:repeat(21,1fr)/repeat(21,1fr);gap:1px}
+  .qr i{background:#fff}
+  .qr i.b{background:#0b0e13}
+  .qr-side{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+  .code{font:600 22px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;color:#fff}
+  .qr-side .ttl{color:var(--text);font-weight:600;font-size:13px}
+  .rule{height:1px;background:var(--line)}
+  .dev{display:flex;align-items:center;gap:10px;padding:11px 18px}
+  .dev .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);flex:none;box-shadow:0 0 8px #5eead480}
+  .dev .who{flex:1;min-width:0}
+  .dev .who b{display:block;font-size:13px}
+  .dev .who small{color:var(--help);font-size:11.5px}
+  .dev .q{font:600 12px ui-monospace,Menlo,monospace;color:var(--mint)}
+  .dlg-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px 16px}
+  .btn{font:inherit;font-size:13px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--panel-2);color:var(--text)}
+  .btn.primary{background:var(--volt);border-color:var(--volt);color:#fff;font-weight:600}
+  .btn.ghost{background:transparent;color:var(--red);border-color:#ff335540}
+  .empty{padding:14px 18px;font-size:12.5px;color:var(--help)}
+
+  /* ── phone ──────────────────────────────────────────────────── */
+  .phone{width:296px;height:614px;border-radius:42px;padding:9px;background:#191f26;border:1px solid #536071;box-shadow:0 30px 80px #000b;flex:none}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+  .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:22px;border-radius:999px;background:#000;z-index:5}
+  .status{display:flex;justify-content:space-between;padding:14px 20px 4px;font-size:11px;color:var(--muted)}
+  .ph-head{display:flex;align-items:center;gap:8px;padding:6px 14px 10px;border-bottom:1px solid var(--line)}
+  .ph-head .nm{flex:1;font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ph-head .st{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px #5eead480;flex:none}
+  .ph-head .ms{font:600 11px ui-monospace,Menlo,monospace;color:var(--mint)}
+  .tabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .tabs b{flex:1;text-align:center;padding:9px 0;border-radius:9px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--text)}
+  .tabs b.on{background:var(--volt);border-color:var(--volt);color:#fff}
+  .pbody{flex:1;overflow:hidden;padding:11px;display:flex;flex-direction:column;gap:9px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px}
+  .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--help);margin:0 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chips b{font-size:11.5px;font-weight:500;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel)}
+  .chips b.on{background:var(--volt);border-color:var(--volt);color:#fff}
+  .pad{position:relative;aspect-ratio:16/9;border-radius:11px;background:#000;border:1px solid var(--line);overflow:hidden}
+  .pad .hint{position:absolute;left:8px;bottom:5px;font-size:10px;color:#8b95a6}
+  .pad .badge{position:absolute;right:7px;top:7px;font-size:10px;color:#cbd5e1;background:#000a;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+  .pin{fill:var(--volt);stroke:#fff;stroke-width:1.4}
+  .nudge{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:5px;width:126px;margin:0 auto}
+  .nudge b{height:34px;border-radius:8px;border:1px solid var(--line);background:#1a2029;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text)}
+  .nudge b.c{background:#0f141c;color:var(--help);font-size:10px}
+  .row{display:flex;gap:7px;align-items:center}
+  .row .g{flex:1}
+  .b44{min-height:42px;border-radius:10px;border:1px solid var(--line);background:#1a2029;color:var(--text);font:inherit;font-size:12.5px;display:flex;align-items:center;justify-content:center;padding:0 10px}
+  .b44.wide{flex:1;font-weight:600}
+  .b44.danger{color:#ff8497}
+  .slider{position:relative;height:26px;display:flex;align-items:center}
+  .slider .track{height:4px;border-radius:2px;background:#2a3341;width:100%}
+  .slider .fill{position:absolute;height:4px;border-radius:2px;background:var(--volt);left:0}
+  .slider .knob{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #000a}
+  .val{font:600 12px ui-monospace,Menlo,monospace;color:var(--text)}
+  .layer{display:flex;align-items:center;gap:8px;padding:8px 9px;border-radius:9px;border:1px solid var(--line);background:#0f141c;font-size:12px}
+  .layer.on{border-color:var(--volt);background:#8b5cf614}
+  .layer .sw{width:26px;height:16px;border-radius:4px;background:linear-gradient(135deg,#22d3ee,#8b5cf6);flex:none}
+  .layer .gr{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .layer .eye{color:var(--mint);font-size:11px}
+  .scenes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .scene{border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));background:#0f141c;padding:8px;font-size:12px}
+  .scene.on{border-color:var(--volt);box-shadow:inset 0 0 0 1px var(--volt)}
+  .scene small{display:block;color:var(--help);font-size:10px;margin-top:3px}
+  .transport{display:flex;gap:7px}
+  .transport .play{flex:1;min-height:52px;border-radius:12px;background:var(--volt);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .transport .sq{width:52px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:#1a2029;display:flex;align-items:center;justify-content:center;color:var(--text)}
+  .time{display:flex;justify-content:space-between;font:600 11px ui-monospace,Menlo,monospace;color:var(--help)}
+  .tc{font:600 15px ui-monospace,Menlo,monospace;color:#fff}
+
+  /* phone pairing / states */
+  .centre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;text-align:center}
+  .centre h4{margin:0;font-size:15px}
+  .centre p{margin:0;font-size:12.5px;color:var(--muted);max-width:24ch}
+  .big-code{font:700 30px/1 ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#fff}
+  .spin{width:26px;height:26px;border-radius:50%;border:2px solid #2a3341;border-top-color:var(--volt);animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .banner{display:flex;gap:8px;align-items:center;background:#ff33551a;border:1px solid #ff335540;color:#ffb4c0;border-radius:9px;padding:8px 10px;font-size:11.5px}
+  .sheetrow{display:flex;gap:26px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<h1>Issue 44 — Mobile remote, mockups first</h1>
+<p class="lede">Five frames: how the desk hands out a pairing code, what the phone shows while it waits, and the three control tabs. Same palette and 44 pt targets as the rest of the desk and the phone app. Nothing here is on the projector.</p>
+
+<h2>1 · Desktop — pairing (editor only)</h2>
+<div class="sheetrow">
+  <div class="win">
+    <div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><div class="win-title">Untitled — Apex Mapper</div></div>
+    <div class="desk-chrome"><span class="on">Map</span><span>Play</span><span>Show</span><span>Media</span><span class="g"></span><span>Connect mobile remote</span></div>
+    <div class="win-body">
+      <div class="scrim">
+        <div class="dlg">
+          <div class="dlg-head">
+            <div>
+              <h3>Connect mobile remote</h3>
+              <p>Scan with Apex Mapper Mobile. Single use, expires in 2:00.</p>
+            </div>
+            <span class="pill">Waiting</span>
+          </div>
+          <div class="qr-wrap">
+            <div class="qr" id="qr"></div>
+            <div class="qr-side">
+              <span class="ttl">Same Wi-Fi as this desk</span>
+              <span class="code">7Q4-K2M</span>
+              <span>Or open <b>apex.remote:5199</b> and type the code.</span>
+              <span style="color:#7f8da1">No internet needed. If the venue Wi-Fi blocks device-to-device traffic, use the desk hotspot.</span>
+            </div>
+          </div>
+          <div class="rule"></div>
+          <div class="dev">
+            <span class="dot"></span>
+            <div class="who"><b>Tyler's iPhone</b><small>Ask to approve · joined 4 s ago</small></div>
+            <button class="btn primary">Approve</button>
+            <button class="btn">Deny</button>
+          </div>
+          <div class="rule"></div>
+          <div class="dev">
+            <span class="dot"></span>
+            <div class="who"><b>Tyler's iPhone</b><small>Connected · 24 ms round trip</small></div>
+            <span class="q">●●●</span>
+            <button class="btn ghost">Revoke</button>
+          </div>
+          <div class="empty">Only approved phones can move the show. The projector stays clean.</div>
+          <div class="dlg-foot"><button class="btn">Copy link</button><button class="btn">Done</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <b>Why here</b>
+    <ul>
+      <li>Lives in the editor chrome next to Map / Play / Show, never on the projector output.</li>
+      <li>Code is single use and dies at 2:00. Scanning only <i>asks</i>; a human approves on the desk.</li>
+      <li>Approved list stays visible with round-trip quality and one-tap revoke.</li>
+      <li>Copy link gives a plain <span style="font-family:ui-monospace">http://&lt;desk-ip&gt;:5199</span> for a phone that can't scan.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>2 · Phone — pairing and reconnecting</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>Wi-Fi</span></div>
+    <div class="ph-head"><span class="st" style="background:#ff3355;box-shadow:none"></span><span class="nm">Apex Mapper</span></div>
+    <div class="centre">
+      <div class="spin"></div>
+      <h4>Ask the desk to approve this phone</h4>
+      <p>Your code</p>
+      <div class="big-code">7Q4-K2M</div>
+      <p style="color:#7f8da1">Tyler's MacBook · Studio</p>
+    </div>
+  </div></div>
+
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>Wi-Fi</span></div>
+    <div class="ph-head"><span class="st" style="background:#ff3355;box-shadow:none"></span><span class="nm">Apex Mapper</span></div>
+    <div class="centre">
+      <h4>The desk stopped answering</h4>
+      <p>Playback and projection keep running. Reconnecting — edits unlock after resync.</p>
+      <div class="banner" style="margin-top:6px">Gesture paused · last position held</div>
+    </div>
+  </div></div>
+
+  <div class="note">
+    <b>States the page must cover</b>
+    <ul>
+      <li>Scanning, waiting for approval, expired code, revoked phone.</li>
+      <li>Lost Wi-Fi mid-drag: keep the last position, stop sending, resync on return, drop stale moves.</li>
+      <li>Lock and unlock returns to the same tab and scene, not a fresh pairing.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3 · Phone — Map</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>Wi-Fi</span></div>
+    <div class="ph-head"><span class="st"></span><span class="nm">Tyler's MacBook</span><span class="ms">24 ms</span></div>
+    <div class="tabs"><b class="on">Map</b><b>Play</b><b>Show</b></div>
+    <div class="pbody">
+      <div><p class="lbl">Surface</p><div class="chips"><b class="on">Wall left</b><b>Wall right</b><b>Floor</b></div></div>
+      <div class="card">
+        <div class="pad">
+          <svg viewBox="0 0 100 56.25" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%">
+            <polygon points="14,12 86,9 90,45 11,47" fill="rgba(139,92,246,.14)" stroke="#8b5cf6" stroke-width=".4"/>
+            <circle class="pin" cx="14" cy="12" r="2.6"/>
+            <circle class="pin" cx="86" cy="9" r="2.6"/>
+            <circle class="pin" cx="90" cy="45" r="2.6"/>
+            <circle class="pin" cx="11" cy="47" r="2.6"/>
+            <circle cx="50" cy="28" r="2" fill="#5eead4"/>
+          </svg>
+          <span class="badge">Precision</span>
+          <span class="hint">Drag a ring. One undo per gesture.</span>
+        </div>
+      </div>
+      <div class="card"><div class="nudge"><b>↖</b><b>↑</b><b>↗</b><b>←</b><b class="c">1 px</b><b>→</b><b>↙</b><b>↓</b><b>↘</b></div></div>
+      <div class="row"><button class="b44 wide">Precision</button><button class="b44 wide">Undo</button><button class="b44">⋯</button></div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>Gesture rules</b>
+    <ul>
+      <li>Only the newest position of a drag is sent; stale ones are thrown away. Release always commits.</li>
+      <li>The pad mirrors the real surface aspect, so the corner under your thumb is the corner on the wall.</li>
+      <li>Nudge moves exactly one output pixel. Precision shrinks the step.</li>
+      <li>One gesture, one undo entry — on both ends.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>4 · Phone — Play</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>Wi-Fi</span></div>
+    <div class="ph-head"><span class="st"></span><span class="nm">Tyler's MacBook</span><span class="ms">24 ms</span></div>
+    <div class="tabs"><b>Map</b><b class="on">Play</b><b>Show</b></div>
+    <div class="pbody">
+      <div><p class="lbl">Layer</p>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div class="layer on"><span class="sw"></span><span class="gr">Ocean drift</span><span class="eye">Shown</span></div>
+          <div class="layer"><span class="sw"></span><span class="gr">Ripple</span><span class="eye" style="color:#8b95a6">Hidden</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row"><span class="lbl" style="margin:0">Opacity</span><span class="g"></span><span class="val">62%</span></div>
+        <div class="slider"><div class="track"></div><div class="fill" style="width:62%"></div><div class="knob" style="left:calc(62% - 10px)"></div></div>
+      </div>
+      <div class="card"><p class="lbl">Effects</p><div class="chips"><b class="on">Glow</b><b>Blur</b><b>Strobe</b><b class="on">Warp</b></div></div>
+      <div class="row"><button class="b44 wide">Replace source</button><button class="b44 danger">Hide</button></div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>What the phone gets</b>
+    <ul>
+      <li>Same slot bank as the desk, active slot marked, visibility as a word not a dot.</li>
+      <li>Opacity and effects are live sliders and toggles — no Apply button.</li>
+      <li>Source picking opens the desk's own browser list, so the phone never invents media.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>5 · Phone — Show</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="status"><span>9:41</span><span>Wi-Fi</span></div>
+    <div class="ph-head"><span class="st"></span><span class="nm">Tyler's MacBook</span><span class="ms">24 ms</span></div>
+    <div class="tabs"><b>Map</b><b>Play</b><b class="on">Show</b></div>
+    <div class="pbody">
+      <div><p class="lbl">Scenes</p>
+        <div class="scenes">
+          <div class="scene on" style="--c:#5eead4">Opening<small>Live · 2 uses</small></div>
+          <div class="scene" style="--c:#8b5cf6">Verse<small>1 use</small></div>
+          <div class="scene" style="--c:#22d3ee">Chorus<small>3 uses</small></div>
+          <div class="scene" style="--c:#f59e0b">Outro<small>1 use</small></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="transport"><div class="play">Pause</div><div class="sq">↺</div><div class="sq">↻</div></div>
+        <div style="margin-top:8px" class="slider"><div class="track"></div><div class="fill" style="width:34%"></div><div class="knob" style="left:calc(34% - 10px)"></div></div>
+        <div class="time"><span class="tc">0:41</span><span>2:00</span></div>
+      </div>
+      <div class="banner">Next cue <b style="color:#fff">Verse</b> in 0:12</div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>Show discipline</b>
+    <ul>
+      <li>Scenes are recalled with one tap and show their use count so you know what changes.</li>
+      <li>Transport is pause-first and scrubbable; the playhead mirrors the desk both ways.</li>
+      <li>Every discrete tap is acknowledged, so a retry can never fire a cue twice.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // deterministic pseudo QR so the mockup reads as a code, not a grid of noise
+  const qr = document.getElementById('qr');
+  let seed = 7;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    const i = document.createElement('i');
+    const finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+    const ring = finder && (x === 0 || y === 0 || x === 6 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4) || (x >= 16 && x <= 18 && y >= 2 && y <= 4) || (x >= 2 && x <= 4 && y >= 16 && y <= 18));
+    if (finder ? !ring : rnd() > 0.55) i.className = 'b';
+    qr.appendChild(i);
+  }
+</script>
+</body>
+</html>
