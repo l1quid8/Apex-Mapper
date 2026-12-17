@@ -5,6 +5,12 @@ directly into a second window's canvas, so both views share one timeline, media
 library and WebGL renderer. The display bridge lists connected displays and
 reports changes. Window placement stays in the main process.
 
+An opt-in LAN remote service (`remote.cjs`) runs a pinned self-signed HTTPS
+WebSocket endpoint (`wss://<host>:<port>/remote`) in the main process and
+exposes `window.mapperRemote` exclusively to the editor window. Pairing codes
+are single-use and expire after 120 seconds in memory; TLS identity and hashed
+device tokens persist under the Electron profile's `remote/` folder.
+
 ## Run from the repository root
 
 Use Node 24 and npm. The web build reads shader and catalog sources in `ios/`.

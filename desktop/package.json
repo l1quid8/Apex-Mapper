@@ -26,7 +26,9 @@
       "main.cjs",
       "studio.html",
       "preload.cjs",
-      "output.cjs"
+      "output.cjs",
+      "cert.cjs",
+      "remote.cjs"
     ],
     "mac": {
       "icon": "mac.icns",
@@ -46,5 +48,8 @@
   },
   "overrides": {
     "tar": "8.1.8"
+  },
+  "dependencies": {
+    "ws": "8.23.3"
   }
 }
