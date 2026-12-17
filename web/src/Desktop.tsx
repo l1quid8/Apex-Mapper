@@ -19,6 +19,7 @@ import {
   Minus,
   Plus,
   Redo2,
+  Smartphone,
   Sparkles,
   Trash2,
   Undo2,
@@ -42,6 +43,7 @@ import { Crop } from "./Crop";
 import { Effects } from "./Effects";
 import { MediaPanel } from "./desk/panels/MediaPanel";
 import { ProjectPanel } from "./desk/panels/ProjectPanel";
+import { PhonesPanel } from "./desk/panels/PhonesPanel";
 import "./desktop.css";
 import "./desktop-mixer-animate.css";
 import { AnimateButton } from "./AnimateButton";
@@ -51,7 +53,7 @@ import { animated, setAnimated } from "./desk/keys";
 import "./desktop-fx.css";
 import "./desktop-watermark.css";
 import "./desktop-fx-animate.css";
-import type { PanelId, Selection } from "./desk/contracts";
+import { dockIds, type PanelId, type Selection } from "./desk/contracts";
 import { ask, DialogHost } from "./desk/Dialog";
 import { LayoutMenu } from "./desk/LayoutMenu";
 import { isModified } from "./desk/layout";
@@ -263,12 +265,18 @@ function Scenes({ app }: { app: Studio }) {
 
 /* ── Project settings ─────────────────────────────────────────────────── */
 
-function Project({ app }: { app: Studio }) {
+function Project({ app, onPhones }: { app: Studio; onPhones: () => void }) {
   return (
     <div className="dtPanel dkHost">
-      <ProjectPanel app={app} />
+      <ProjectPanel app={app} onPhones={onPhones} />
     </div>
   );
+}
+
+/* ── Phones ───────────────────────────────────────────────────────────── */
+
+function Phones() {
+  return <PhonesPanel />;
 }
 
 /* ── Surfaces ─────────────────────────────────────────────────────────── */
@@ -685,6 +693,20 @@ export function Desktop({
       dock,
       collapsed: !store.current.docks[dock].collapsed,
     });
+  // Phones lives in a dock already, so the top-bar button only reveals its tab
+  // and opens the dock if it was folded away.
+  const showPhones = () => {
+    const dock = dockIds.find((id) =>
+      store.current.docks[id].tabs.includes("phones"),
+    );
+    if (!dock) return;
+    const state = store.current.docks[dock];
+    // `activate` folds an already-active tab away; the top-bar button should
+    // only ever reveal Phones, never hide it.
+    if (state.collapsed) dispatch({ type: "collapse", dock, collapsed: false });
+    if (state.active !== "phones")
+      dispatch({ type: "activate", dock, panel: "phones" });
+  };
   // Stepping the playhead previews the show; Stage keeps its handles instead.
   const go = (ticks: number) => {
     if (end && app.mode !== "Stage") app.seek(ticks);
@@ -763,13 +785,15 @@ export function Desktop({
       case "project":
         return (
           <>
-            <Project app={app} />
+            <Project app={app} onPhones={showPhones} />
             <footer className="dtBrandFooter">
               <img src={lockup} alt="Apex Mapper" height="40" />
               <code>Version {version}</code>
             </footer>
           </>
         );
+      case "phones":
+        return <Phones />;
       case "mixer":
         return (
           <div className="dtInspectorBody">
@@ -822,6 +846,14 @@ export function Desktop({
         <span className="dtGrow" />
         <Transport app={app} />
         <span className="dtGrow" />
+        <button
+          className="dtIcon dtPhones"
+          aria-label="Phones"
+          title="Phones"
+          onClick={showPhones}
+        >
+          <Smartphone />
+        </button>
         <LayoutMenu
           store={store}
           dispatch={dispatch}

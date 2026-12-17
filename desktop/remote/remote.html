@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content=","width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#080a0e" />
+    <title>Apex Mapper Remote</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #080a0e;
+        --panel: #12161d;
+        --line: #232a35;
+        --text: #f3f5f8;
+        --dim: #8b95a6;
+        --volt: #8b5cf6;
+        --mint: #5eead4;
+        --red: #f87171;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
+      body {
+        font: 15px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        display: flex; flex-direction: column;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        -webkit-user-select: none; user-select: none;
+        touch-action: manipulation;
+      }
+      header { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+      header .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+      .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); flex: none; }
+      .dot.on { background: var(--mint); }
+      .small { font-size: 12px; color: var(--dim); }
+      nav { display: flex; gap: 6px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+      nav button {
+        flex: 1; min-height: 44px; border-radius: 10px; border: 1px solid var(--line);
+        background: var(--panel); color: var(--text); font: inherit; font-weight: 600;
+      }
+      nav button[aria-selected="true"] { background: var(--volt); border-color: var(--volt); }
+      main { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+      section[hidden] { display: none; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+      .row { display: flex; align-items: center; gap: 8px; }
+      .row + .row { margin-top: 8px; }
+      .grow { flex: 1; min-width: 0; }
+      button.b { min-height: 44px; min-width: 44px; border-radius: 10px; border: 1px solid var(--line); background: #1a2029; color: var(--text); font: inherit; }
+      button.b:active { background: #2a3341; }
+      button.b.sel { border-color: var(--volt); box-shadow: inset 0 0 0 1px var(--volt); }
+      button.b.wide { flex: 1; font-weight: 600; }
+      button.b.danger { color: var(--red); }
+      .pad { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; touch-action: none; }
+      .pad svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .pin { fill: var(--volt); stroke: #fff; stroke-width: 1.5; }
+      .pad .hint { position: absolute; left: 8px; bottom: 6px; font-size: 11px; color: var(--dim); }
+      .slider { width: 100%; accent-color: var(--volt); height: 44px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chips button { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; }
+      .chips button.sel { background: var(--volt); border-color: var(--volt); }
+      .scenes button { border-left: 4px solid var(--c, var(--line)); text-align: left; padding-left: 10px; }
+      .big { min-height: 56px; font-size: 17px; font-weight: 700; }
+      .toast { position: fixed; left: 12px; right: 12px; bottom: 14px; padding: 10px 12px; border-radius: 10px; background: #2a1b1b; color: #fecaca; font-size: 13px; opacity: 0; transition: opacity .18s; pointer-events: none; }
+      .toast.on { opacity: 1; }
+      .centre { margin: auto; text-align: center; padding: 24px; display: grid; gap: 14px; }
+      .code { font: 700 34px/1.2 ui-monospace, monospace; letter-spacing: .12em; }
+      body main.watch .pad { opacity: .55; }
+      .spin { width: 26px; height: 26px; margin: 0 auto; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--volt); animation: spin 1s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="dot" id="dot"></span>
+      <span class="name" id="title">Apex Mapper Remote</span>
+      <span class="small" id="quality"></span>
+      <span class="small" id="role" hidden></span>
+    </header>
+
+    <div class="centre" id="gate">
+      <div class="spin" id="spinner"></div>
+      <div id="gateText">Connecting…</div>
+      <div class="small" id="gateHelp"></div>
+    </div>
+
+    <nav id="tabs" hidden>
+      <button data-tab="map" aria-selected="true">Map</button>
+      <button data-tab="play" aria-selected="false">Play</button>
+      <button data-tab="show" aria-selected="false">Show</button>
+    </nav>
+
+    <main id="body" hidden>
+      <section id="map">
+        <div class="card">
+          <div class="row"><span class="small grow">Surfaces</span></div>
+          <div class="chips" id="warps"></div>
+        </div>
+        <div class="pad" id="pad">
+          <svg viewBox="0 0 100 56.25" preserveAspectRatio="none" id="svg"></svg>
+          <span class="hint">Drag a pin. It moves the projected corner.</span>
+        </div>
+        <div class="card">
+          <div class="row"><span class="small grow">Nudge the selected corner</span></div>
+          <div class="row">
+            <button class="b" data-nudge="0 -1">↑</button>
+            <button class="b" data-nudge="-1 0">←</button>
+            <button class="b" data-nudge="1 0">→</button>
+            <button class="b" data-nudge="0 1">↓</button>
+            <button class="b wide" id="undo">Undo</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="play" hidden>
+        <div class="card">
+          <div class="row"><span class="small grow">Visual</span></div>
+          <div class="chips" id="slots"></div>
+        </div>
+        <div class="card">
+          <div class="row"><span class="small grow">Opacity</span><span class="small" id="opacityOut"></span></div>
+          <input class="slider" id="opacity" type="range" min="0" max="100" step="1" />
+          <div class="row"><button class="b wide" id="visible">Hide</button></div>
+        </div>
+      </section>
+
+      <section id="show" hidden>
+        <div class="card">
+          <div class="row"><span class="small grow">Scenes</span></div>
+          <div class="chips scenes" id="scenes"></div>
+        </div>
+        <div class="card">
+          <div class="row">
+            <button class="b wide big" id="transport">Play</button>
+          </div>
+          <input class="slider" id="scrub" type="range" min="0" max="1000" step="1" />
+          <div class="row small"><span id="time">0:00</span><span class="grow"></span><span id="end">0:00</span></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+    <script>
+      (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var params = new URLSearchParams(location.search);
+        var token = params.get("token") || "";
+        var socket = null, state = null, tab = "map", attempts = 0, retry = 0, driving = true;
+        var selectedWarp = null, selectedCorner = 0, dragging = null, lastSend = 0;
+        var pending = new Map(), qualityTimer = 0, quality = 0;
+        var uid = function (p) { return p + Math.random().toString(36).slice(2, 10); };
+
+        function toast(text) {
+          var t = $("toast");
+          t.textContent = text;
+          t.classList.add("on");
+          clearTimeout(t.hide);
+          t.hide = setTimeout(function () { t.classList.remove("on"); }, 2600);
+        }
+
+        function send(message) {
+          if (!socket || socket.readyState !== 1) return false;
+          socket.send(JSON.stringify(message));
+          return true;
+        }
+
+        /* Discrete actions are acknowledged by the desk; a retry reuses the id. */
+        function action(kind, extra) {
+          var aid = uid("a");
+          var message = Object.assign({ t: "action", aid: aid, kind: kind }, extra || {});
+          pending.set(aid, message);
+          if (!send(message)) return;
+          setTimeout(function () {
+            var again = pending.get(aid);
+            if (again && send(again)) setTimeout(function () { pending.delete(aid); }, 3000);
+          }, 1200);
+        }
+
+        function gesture(kind, extra, ending) {
+          if (!selectedWarp) return;
+          var now = performance.now();
+          var message = Object.assign({
+            t: "gesture", gid: dragging ? dragging.gid : uid("g"),
+            seq: dragging ? dragging.seq + 1 : 1,
+            kind: kind, warpID: selectedWarp, index: selectedCorner, ending: !!ending
+          }, extra);
+          if (dragging) dragging.seq = message.seq;
+          else dragging = { gid: message.gid, seq: 1 };
+          lastSend = now;
+          send(message);
+          if (ending) dragging = null;
+        }
+
+        function gate(text, help, spinner) {
+          $("gate").hidden = false;
+          $("body").hidden = true;
+          $("tabs").hidden = true;
+          $("gateText").textContent = text;
+          $("gateHelp").textContent = help || "";
+          $("spinner").style.display = spinner ? "block" : "none";
+        }
+
+        function connect() {
+          clearTimeout(retry);
+          gate(attempts ? "Reconnecting…" : "Connecting…", "", true);
+          var scheme = location.protocol === "https:" ? "wss" : "ws";
+          socket = new WebSocket(scheme + "://" + location.host + "/ws");
+          socket.onopen = function () { attempts = 0; send({ t: "hello", token: token }); };
+          socket.onclose = function () {
+            $("dot").classList.remove("on");
+            if (attempts > 40) return gate("Connection lost", "Check that the desk still shows Connect mobile remote, then reload this page.", false);
+            attempts++;
+            gate("Reconnecting…", "Desktop playback keeps running.", true);
+            retry = setTimeout(connect, Math.min(4000, 400 * attempts));
+          };
+          socket.onmessage = function (event) {
+            var message;
+            try { message = JSON.parse(event.data); } catch (e) { return; }
+            if (message.t === "waiting") {
+              gate("Ask the desk to approve this phone", "Code " + message.code, false);
+              $("title").textContent = message.name || "Apex Mapper";
+            } else if (message.t === "welcome") {
+              $("dot").classList.add("on");
+              $("gate").hidden = true;
+              $("body").hidden = false;
+              $("tabs").hidden = false;
+              $("title").textContent = message.name || "Apex Mapper";
+              attempts = 0;
+            } else if (message.t === "control") {
+              driving = !!message.driving;
+              $("role").hidden = false;
+              $("role").textContent = driving ? "driving" : "watching";
+              $("body").classList.toggle("watch", !driving);
+            } else if (message.t === "claimed") {
+              if (message.granted) return;
+              $("role").hidden = false;
+              $("role").textContent = message.pending ? "asked for control" : "watching";
+            } else if (message.t === "revoked") {
+              gate("This phone was removed", "Choose Connect mobile remote on the desk and scan a new code.", false);
+            } else if (message.t === "state") {
+              state = message.state;
+              selectedWarp = state.warps.some(function (w) { return w.id === selectedWarp; }) ? selectedWarp : (state.warps.find(function (w) { return w.selected; }) || state.warps[0] || {}).id || null;
+              if (state.mode && state.mode !== "Stage" && !dragging) selectedCorner = Math.min(selectedCorner, 3);
+              draw();
+            } else if (message.t === "applied") {
+              if (message.aid) pending.delete(message.aid);
+              clearTimeout(qualityTimer);
+              quality = Math.round(performance.now() - lastSend);
+              $("quality").textContent = quality ? quality + " ms" : "";
+              qualityTimer = setTimeout(function () { $("quality").textContent = ""; }, 4000);
+            } else if (message.t === "rejected") {
+              if (message.reason === "expired") gate("The code expired", "Choose Connect mobile remote on the desk for a new one.", false);
+              else if (message.reason === "not-controller") { driving = false; $("role").hidden = false; $("role").textContent = "watching"; $("body").classList.add("watch"); }
+              else toast("The desk refused that: " + message.reason);
+            }
+          };
+        }
+
+        function draw() {
+          if (!state) return;
+          $("dot").classList.toggle("on", socket && socket.readyState === 1);
+          if (document.activeElement !== $("opacity")) {
+            var slot = state.slots[state.activeSlot];
+            if (slot) {
+              $("opacity").value = Math.round(slot.opacity * 100);
+              $("opacityOut").textContent = Math.round(slot.opacity * 100) + "%";
+              $("visible").textContent = slot.visible ? "Hide" : "Show";
+            }
+          }
+          if (document.activeElement !== $("scrub")) $("scrub").value = state.end ? (state.playhead / state.end) * 1000 : 0;
+          $("transport").textContent = state.playing ? "Pause" : "Play";
+          $("time").textContent = time(state.playhead);
+          $("end").textContent = time(state.end);
+          render("warps", state.warps, function (w) {
+            return { key: w.id, label: w.name, sel: w.id === selectedWarp };
+          }, function (w) {
+            selectedWarp = w.id; selectedCorner = 0; action("select-warp", { id: w.id }); draw();
+          });
+          render("slots", state.slots, function (s, i) {
+            return { key: s.id, label: (i === state.activeSlot ? "● " : "") + s.name + (s.visible ? "" : " · hidden"), sel: i === state.activeSlot };
+          }, function (s) { action("slot-select", { id: s.id }); });
+          render("scenes", state.scenes, function (s) {
+            return { key: s.id, label: s.name, sel: s.id === state.activeScene, color: s.color };
+          }, function (s) { action("recall-scene", { id: s.id }); });
+          drawPad();
+        }
+
+        function render(id, list, shape, pick) {
+          var box = $(id);
+          box.textContent = "";
+          if (!list.length) { box.innerHTML = '<span class="small">Nothing here yet.</span>'; return; }
+          list.forEach(function (item, index) {
+            var bits = shape(item, index), b = document.createElement("button");
+            b.textContent = bits.label;
+            b.className = bits.sel ? "sel" : "";
+            if (bits.color) b.style.setProperty("--c", bits.color);
+            b.onclick = function () { pick(item); };
+            box.appendChild(b);
+          });
+        }
+
+        function drawPad() {
+          var svg = $("svg");
+          svg.textContent = "";
+          if (!state) return;
+          var warp = state.warps.find(function (w) { return w.id === selectedWarp; });
+          if (!warp) return;
+          var ns = "http://www.w3.org/2000/svg";
+          var shape = document.createElementNS(ns, "polygon");
+          shape.setAttribute("points", warp.corners.map(function (c) { return c.x * 100 + "," + c.y * 56.25; }).join(" "));
+          shape.setAttribute("fill", "rgba(139,92,246,.14)");
+          shape.setAttribute("stroke", "#8b5cf6");
+          shape.setAttribute("stroke-width", "0.4");
+          svg.appendChild(shape);
+          warp.corners.forEach(function (c, i) {
+            var pin = document.createElementNS(ns, "circle");
+            pin.setAttribute("cx", c.x * 100);
+            pin.setAttribute("cy", c.y * 56.25);
+            pin.setAttribute("r", i === selectedCorner ? 2.6 : 1.9);
+            pin.setAttribute("class", "pin");
+            svg.appendChild(pin);
+          });
+        }
+
+        function time(ticks) {
+          var s = Math.max(0, Math.round((ticks || 0) / 600)), m = Math.floor(s / 60);
+          return m + ":" + String(s % 60).padStart(2, "0");
+        }
+
+        /* ── Pad ──────────────────────────────────────────────────────────── */
+        var pad = $("pad");
+        function point(event) {
+          var r = pad.getBoundingClientRect();
+          return {
+            x: Math.min(1.6, Math.max(-0.6, (event.clientX - r.left) / r.width)),
+            y: Math.min(1.6, Math.max(-0.6, (event.clientY - r.top) / r.height)),
+          };
+        }
+        pad.addEventListener("pointerdown", function (event) {
+          if (!state) return;
+          var warp = state.warps.find(function (w) { return w.id === selectedWarp; });
+          if (!warp) return;
+          var p = point(event), best = 0, far = 9;
+          warp.corners.forEach(function (c, i) {
+            var d = Math.hypot(c.x - p.x, c.y - p.y);
+            if (d < far) { far = d; best = i; }
+          });
+          selectedCorner = best;
+          pad.setPointerCapture(event.pointerId);
+          gesture("corner", { x: p.x, y: p.y }, false);
+          drawPad();
+        });
+        pad.addEventListener("pointermove", function (event) {
+          if (!dragging || !pad.hasPointerCapture(event.pointerId)) return;
+          var p = point(event);
+          gesture("corner", { x: p.x, y: p.y }, false);
+          var warp = state && state.warps.find(function (w) { return w.id === selectedWarp; });
+          if (warp) warp.corners[selectedCorner] = p;
+          drawPad();
+        });
+        function release(event) {
+          if (!dragging) return;
+          var p = point(event);
+          gesture("corner", { x: p.x, y: p.y }, true);
+        }
+        pad.addEventListener("pointerup", release);
+        pad.addEventListener("pointercancel", release);
+
+        document.querySelectorAll("[data-nudge]").forEach(function (b) {
+          b.onclick = function () {
+            var d = b.dataset.nudge.split(" ").map(Number);
+            gesture("nudge", { dx: d[0], dy: d[1] }, true);
+          };
+        });
+        $("undo").onclick = function () { action("undo"); };
+
+        /* ── Play ─────────────────────────────────────────────────────────── */
+        $("opacity").oninput = function (e) {
+          $("opacityOut").textContent = e.target.value + "%";
+          clearTimeout($("opacity").hold);
+          $("opacity").hold = setTimeout(function () {
+            action("slot-opacity", { index: state.activeSlot, value: +e.target.value / 100 });
+          }, 40);
+        };
+        $("visible").onclick = function () {
+          var slot = state && state.slots[state.activeSlot];
+          if (slot) action("slot-visibility", { index: state.activeSlot, on: !slot.visible });
+        };
+
+        /* ── Show ─────────────────────────────────────────────────────────── */
+        $("transport").onclick = function () {
+          if (!state) return;
+          action("transport", { how: state.playing ? "pause" : "play" });
+        };
+        $("scrub").oninput = function (e) {
+          if (!state) return;
+          var ticks = Math.round((+e.target.value / 1000) * state.end);
+          $("time").textContent = time(ticks);
+          clearTimeout($("scrub").hold);
+          $("scrub").hold = setTimeout(function () {
+            action("transport", { how: "seek", ticks: ticks });
+          }, 40);
+        };
+
+        document.querySelectorAll("#tabs button").forEach(function (b) {
+          b.onclick = function () {
+            tab = b.dataset.tab;
+            document.querySelectorAll("#tabs button").forEach(function (o) {
+              o.setAttribute("aria-selected", String(o === b));
+            });
+            document.querySelectorAll("main > section").forEach(function (s) {
+              s.hidden = s.id !== tab;
+            });
+          };
+        });
+
+        connect();
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState !== "visible") return;
+          if (!socket || socket.readyState > 1) connect();
+        });
+      })();
+    </script>
+  </body>
+</html>

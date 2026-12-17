@@ -2,7 +2,12 @@
 // free-tier rows. The dock tab is its heading.
 import { Download } from "lucide-react";
 import type { Studio } from "../../store";
-import { AccentPicker, AppearancePicker, Import, download } from "../../Settings";
+import {
+  AccentPicker,
+  AppearancePicker,
+  Import,
+  download,
+} from "../../Settings";
 import { FreeTierBench, UnlockRows } from "../../PaywallSheet";
 import "../panels-a.css";
 
@@ -16,7 +21,14 @@ const bools = [
   ["disableAppAnimations", "Disable animations"],
 ] as const;
 
-export function ProjectPanel({ app }: { app: Studio }) {
+export function ProjectPanel({
+  app,
+  onPhones,
+}: {
+  app: Studio;
+  /** Reveals the Phones tab; omitted when the panel is used on its own. */
+  onPhones?: () => void;
+}) {
   const p = app.preferences;
   return (
     <section className="dkPanel dkProject" aria-label="Project settings">
@@ -69,6 +81,14 @@ export function ProjectPanel({ app }: { app: Studio }) {
           <span>Accent color</span>
           <AccentPicker app={app} />
         </div>
+        {onPhones && (
+          <div className="dtField wide">
+            <span>Phones</span>
+            <button className="dkProjectPhones" onClick={onPhones}>
+              Pair a phone or manage remotes
+            </button>
+          </div>
+        )}
         <div className="dtChecks dkProjectChecks">
           {bools.map(([key, label]) => (
             <label key={key}>
