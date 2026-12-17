@@ -33,6 +33,8 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Scan a pairing QR code from the Apex Mapper desktop editor.
+        NSLocalNetworkUsageDescription: Connect to your paired desktop to control its project on this network.
         UILaunchStoryboardName: LaunchScreen
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

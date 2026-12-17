@@ -272,16 +272,22 @@ struct ShowPreviewStage: View {
     var body: some View {
         ZStack {
             ApexTheme.Palette.stage
-            ApexMetalView(
-                document: store.renderedDocument,
-                selectedWarpID: nil,
-                mode: .externalOutput,
-                videoPool: store.videoPool,
-                showsTestPattern: store.showsTestPattern,
-                renderClock: store.renderClock,
-                syncVideoPool: false,
-                watermark: store.previewWatermark
-            )
+            Group {
+                if let remoteSession = store.remoteSession {
+                    RemoteStagePreviewView(remote: remoteSession, store: store)
+                } else {
+                    ApexMetalView(
+                        document: store.renderedDocument,
+                        selectedWarpID: nil,
+                        mode: .externalOutput,
+                        videoPool: store.videoPool,
+                        showsTestPattern: store.showsTestPattern,
+                        renderClock: store.renderClock,
+                        syncVideoPool: false,
+                        watermark: store.previewWatermark
+                    )
+                }
+            }
             .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

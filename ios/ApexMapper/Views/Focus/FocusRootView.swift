@@ -29,6 +29,14 @@ struct FocusRootView: View {
     @State private var hasSyncedInitialTab = false
     @State private var showScenes = false
     @State private var sceneThumbnails = SceneThumbnailCache()
+    @State private var showSwitcher = false
+    @ObservedObject private var remote = RemoteSession.shared
+    @StateObject private var remoteStore = ProjectStore.makeRemote()
+
+    /// Unified backing store: the target dropper swaps only the backing source, never the Focus UI.
+    private var activeStore: ProjectStore {
+        remote.isRemote ? remoteStore : store
+    }
 
     var body: some View {
         ZStack {
@@ -37,11 +45,12 @@ struct FocusRootView: View {
             } else {
                 VStack(spacing: 0) {
                     FocusHeaderView(
-                        store: store,
+                        store: activeStore,
                         activeTab: activeTab,
                         onSelectTab: selectTab,
                         onOpenProject: { showProjectSheet = true },
-                        onOpenProjector: { showProjectorSettings = true }
+                        onOpenProjector: { showProjectorSettings = true },
+                        onOpenTargets: { showSwitcher = true }
                     )
                     .zIndex(2)
 
@@ -51,12 +60,12 @@ struct FocusRootView: View {
                         switch activeTab {
                         case .map:
                             FocusMapWorkspaceView(
-                                store: store,
+                                store: activeStore,
                                 onHideHUD: { isHUDHidden = true }
                             )
                         case .play:
                             FocusPlayWorkspaceView(
-                                store: store,
+                                store: activeStore,
                                 onOpenBrowser: { adding in
                                     addingVisual = adding
                                     showBrowser = true
@@ -67,31 +76,51 @@ struct FocusRootView: View {
                         case .show:
                             VStack(spacing: 0) {
                                 showScenesStrip
-                                ShowHost(store: store) {
+                                ShowHost(store: activeStore) {
                                     selectTab(.play)
                                 }
                             }
                         }
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .disabled(remote.isRemote && remote.isFrozen)
+                    .allowsHitTesting(!(remote.isRemote && remote.isFrozen))
+                    .overlay {
+                        if remote.isRemote, remote.isFrozen {
+                            ZStack {
+                                Color.black.opacity(remote.state == "watching" ? 0.25 : 0.55)
+                                    .ignoresSafeArea()
+                                frozenOverlay
+                            }
+                        }
+                    }
+
+                    FocusRemoteStatusLine(remote: remote, resolution: remote.isRemote ? remote.outputLabel : store.preferences.outputResolution.rawValue)
                 }
                 .background(FocusTheme.Palette.obsidian.ignoresSafeArea())
             }
         }
-        .environment(\.thumbnailRevision, store.mediaRevision)
+        .environment(\.thumbnailRevision, activeStore.mediaRevision)
         .onAppear {
+            syncLocalDisplayPrefsToRemote()
             if !hasSyncedInitialTab {
                 hasSyncedInitialTab = true
                 syncTabFromStore()
             }
         }
+        .onChange(of: store.preferences.deviceMappingStyle) { _, _ in
+            syncLocalDisplayPrefsToRemote()
+        }
+        .onChange(of: store.preferences.disableAppAnimations) { _, _ in
+            syncLocalDisplayPrefsToRemote()
+        }
         .onChange(of: store.editorMode) { _, _ in
-            if activeTab != .show {
+            if !remote.isRemote && activeTab != .show {
                 syncTabFromStore()
             }
         }
         .onChange(of: store.isTimelinePreviewActive) { _, isTimeline in
-            if isTimeline && activeTab != .show {
+            if !remote.isRemote && isTimeline && activeTab != .show {
                 activeTab = .show
             }
         }
@@ -99,7 +128,7 @@ struct FocusRootView: View {
         .animation(store.preferences.disableAppAnimations ? nil : .easeInOut(duration: 0.18), value: isHUDHidden)
         .sheet(isPresented: $showProjectSheet) {
             FocusProjectSheet(
-                store: store,
+                store: activeStore,
                 onOpenGallery: {
                     showProjectSheet = false
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
@@ -126,7 +155,7 @@ struct FocusRootView: View {
                 },
                 onRename: {
                     showProjectSheet = false
-                    renameDraft = store.document.name
+                    renameDraft = activeStore.document.name
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
                         showRenameAlert = true
                     }
@@ -135,13 +164,25 @@ struct FocusRootView: View {
             .presentationDetents([.medium, .large])
         }
         .sheet(isPresented: $showProjectorSettings) {
-            ProjectorSettingsSheet(store: store)
+            ProjectorSettingsSheet(store: activeStore)
         }
         .sheet(isPresented: $showMappingDesign) {
             MappingDesignSheet(store: store)
         }
         .sheet(isPresented: $showGeneralSettings) {
             GeneralSettingsSheet(store: store)
+        }
+        .sheet(isPresented: $showSwitcher) {
+            FocusTargetSwitcher(remote: remote)
+                .presentationDetents([.medium, .large])
+        }
+        .onChange(of: remote.selectedID) { _, id in
+            if id == nil {
+                syncTabFromStore()
+            } else {
+                syncLocalDisplayPrefsToRemote()
+                remoteStore.editorMode = activeTab == .map ? .mapping : .play
+            }
         }
         .fullScreenCover(isPresented: $showGallery) {
             GalleryView(store: store)
@@ -152,19 +193,19 @@ struct FocusRootView: View {
                 }
         }
         .sheet(isPresented: $showBrowser) {
-            VisualBrowserView(store: store, adding: addingVisual)
+            VisualBrowserView(store: activeStore, adding: addingVisual)
                 .presentationDetents([.large])
         }
         .sheet(isPresented: $showScenes, onDismiss: {
-            if activeTab == .show && !store.isTimelinePreviewActive {
-                store.enterTimelinePreview()
+            if activeTab == .show && !activeStore.isTimelinePreviewActive {
+                activeStore.enterTimelinePreview()
             }
         }) {
-            ScenesSheetHost(store: store, thumbnails: sceneThumbnails) {
+            ScenesSheetHost(store: activeStore, thumbnails: sceneThumbnails) {
                 showScenes = false
                 if activeTab == .show {
-                    if !store.isTimelinePreviewActive {
-                        store.enterTimelinePreview()
+                    if !activeStore.isTimelinePreviewActive {
+                        activeStore.enterTimelinePreview()
                     }
                 } else {
                     selectTab(.show)
@@ -174,8 +215,15 @@ struct FocusRootView: View {
         .alert("Rename Project", isPresented: $showRenameAlert) {
             TextField("Project name", text: $renameDraft)
             Button("Cancel", role: .cancel) {}
-            Button("Save") { store.renameProject(renameDraft) }
+            Button("Save") { activeStore.renameProject(renameDraft) }
         }
+    }
+
+    private func syncLocalDisplayPrefsToRemote() {
+        remoteStore.isApplyingRemoteSnapshot = true
+        remoteStore.preferences.deviceMappingStyle = store.preferences.deviceMappingStyle
+        remoteStore.preferences.disableAppAnimations = store.preferences.disableAppAnimations
+        remoteStore.isApplyingRemoteSnapshot = false
     }
 
     // MARK: - Tab Synchronization
@@ -190,37 +238,109 @@ struct FocusRootView: View {
 
     private func selectTab(_ tab: FocusTab) {
         guard activeTab != tab else { return }
+        let target = activeStore
         switch tab {
         case .map:
-            store.exitTimelinePreview()
-            store.editorMode = .mapping
+            target.exitTimelinePreview()
+            target.editorMode = .mapping
             activeTab = .map
         case .play:
-            store.exitTimelinePreview()
-            store.editorMode = .play
+            target.exitTimelinePreview()
+            target.editorMode = .play
             activeTab = .play
         case .show:
-            store.lastOperationError = nil
-            store.editorMode = .play
-            if store.editingReturnTicks != nil {
-                store.returnToTimeline()
+            target.lastOperationError = nil
+            target.editorMode = .play
+            if target.editingReturnTicks != nil {
+                target.returnToTimeline()
             } else {
-                store.enterTimelinePreview()
+                target.enterTimelinePreview()
             }
             activeTab = .show
         }
     }
 
+    /// Dimmed controls stay dimmed; the explanation stays at full contrast so it reads on a lit stage.
+    private var frozenOverlay: some View {
+        let symbol = remote.state == "watching" ? "eye" : "wifi.exclamationmark"
+        let tint = remote.state == "watching" ? FocusTheme.Palette.cyanSurface : FocusTheme.Palette.amber
+        let title = remote.selectedMachine.map { machine -> String in
+            switch remote.state {
+            case "offline": return "\(machine.name) is offline"
+            case "revoked": return "Access revoked"
+            case "watching": return "View only"
+            case "connecting": return "Reconnecting"
+            case "syncing": return "Syncing"
+            default: return remote.message.isEmpty ? "Connection problem" : remote.message
+            }
+        } ?? "Connection problem"
+        let detail = remote.state == "watching"
+            ? "Another device is driving. Ask the desk for control, or switch back to this iPhone."
+            : "Editing is paused. Switch targets or reconnect before editing."
+
+        return VStack(spacing: 10) {
+            HStack(spacing: 8) {
+                Image(systemName: symbol)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(tint)
+                Text(title)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(FocusTheme.Palette.textPrimary)
+            }
+            Text(detail)
+                .font(.system(size: 13, weight: .medium))
+                .foregroundStyle(FocusTheme.Palette.textPrimary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 8) {
+                if remote.state == "watching" {
+                    Button("Request control") { remote.requestControl() }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(FocusTheme.Palette.voltInk)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 36)
+                        .background(FocusTheme.Palette.volt, in: Capsule())
+                        .buttonStyle(.plain)
+                } else if remote.state != "revoked" && remote.state != "syncing" && remote.state != "connecting" {
+                    Button("Reconnect") { remote.reconnect() }
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(FocusTheme.Palette.voltInk)
+                        .padding(.horizontal, 12)
+                        .frame(minHeight: 36)
+                        .background(FocusTheme.Palette.volt, in: Capsule())
+                        .buttonStyle(.plain)
+                }
+                Button("This iPhone") { remote.select(nil) }
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(FocusTheme.Palette.textPrimary)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 36)
+                    .background(FocusTheme.Palette.navPill, in: Capsule())
+                    .overlay(Capsule().stroke(FocusTheme.Palette.hairline, lineWidth: 1))
+                    .buttonStyle(.plain)
+            }
+            .padding(.top, 2)
+        }
+        .padding(16)
+        .background(FocusTheme.Palette.deckCard.opacity(0.97), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .stroke(tint.opacity(0.42), lineWidth: 1)
+        )
+        .padding(.horizontal, 24)
+        .accessibilityElement(children: .contain)
+    }
+
     private func openScenes() {
-        if store.isPlaying {
-            store.pause()
+        if activeStore.isPlaying {
+            activeStore.pause()
         }
         showScenes = true
     }
 
     private var showScenesStrip: some View {
-        let activeName = store.activeScene?.name ?? "Scene 1"
-        let sceneCount = store.scenes.count
+        let activeName = activeStore.activeScene?.name ?? "Scene 1"
+        let sceneCount = activeStore.scenes.count
         return HStack(spacing: 8) {
             Button(action: openScenes) {
                 HStack(spacing: 6) {
@@ -247,7 +367,7 @@ struct FocusRootView: View {
             Spacer(minLength: 4)
 
             Button {
-                _ = store.captureScene()
+                _ = activeStore.captureScene()
             } label: {
                 HStack(spacing: 5) {
                     Image(systemName: "plus")
@@ -273,17 +393,23 @@ struct FocusRootView: View {
     private var hiddenHUDStage: some View {
         ZStack(alignment: .top) {
             ApexTheme.Palette.stage.ignoresSafeArea()
-            ApexMetalView(
-                document: store.presentationDocument,
-                selectedWarpID: nil,
-                mode: .externalOutput,
-                videoPool: store.videoPool,
-                showsTestPattern: store.showsTestPattern,
-                renderClock: store.renderClock,
-                syncVideoPool: false,
-                watermark: store.previewWatermark
-            )
-            .aspectRatio(store.effectiveCanvasAspectRatio, contentMode: .fit)
+            Group {
+                if let remoteSession = activeStore.remoteSession {
+                    RemoteStagePreviewView(remote: remoteSession, store: activeStore)
+                } else {
+                    ApexMetalView(
+                        document: activeStore.presentationDocument,
+                        selectedWarpID: nil,
+                        mode: .externalOutput,
+                        videoPool: activeStore.videoPool,
+                        showsTestPattern: activeStore.showsTestPattern,
+                        renderClock: activeStore.renderClock,
+                        syncVideoPool: false,
+                        watermark: activeStore.previewWatermark
+                    )
+                }
+            }
+            .aspectRatio(activeStore.effectiveCanvasAspectRatio, contentMode: .fit)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .allowsHitTesting(false)
 
@@ -310,9 +436,10 @@ struct FocusRootView: View {
 
     @ViewBuilder
     private var banners: some View {
-        let hasMissingMedia = !store.missingMediaInputs.isEmpty && !store.missingMediaBannerDismissed
-        let showReturnToTimeline = store.editingReturnTicks != nil && activeTab != .show
-        let hasAny = store.isExternalDisplayConnected || store.statusMessage != nil || hasMissingMedia || showReturnToTimeline
+        let target = activeStore
+        let hasMissingMedia = !target.isRemote && !target.missingMediaInputs.isEmpty && !target.missingMediaBannerDismissed
+        let showReturnToTimeline = target.editingReturnTicks != nil && activeTab != .show
+        let hasAny = target.isExternalDisplayConnected || target.statusMessage != nil || hasMissingMedia || showReturnToTimeline
 
         if hasAny {
             VStack(spacing: ApexTheme.Space.xs) {
@@ -344,16 +471,16 @@ struct FocusRootView: View {
                     )
                 }
 
-                if store.isExternalDisplayConnected {
-                    OnAirBanner(store: store) { showProjectorSettings = true }
+                if target.isExternalDisplayConnected {
+                    OnAirBanner(store: target) { showProjectorSettings = true }
                 }
 
                 if hasMissingMedia {
                     missingMediaBanner
                 }
 
-                if let message = store.statusMessage {
-                    StatusBanner(message: message) { store.dismissStatusMessage() }
+                if let message = target.statusMessage {
+                    StatusBanner(message: message) { target.dismissStatusMessage() }
                 }
             }
             .padding(.horizontal, 12)
@@ -410,10 +537,21 @@ struct FocusRootView: View {
 
 struct FocusHeaderView: View {
     @ObservedObject var store: ProjectStore
+    @ObservedObject private var remote = RemoteSession.shared
     let activeTab: FocusTab
     let onSelectTab: (FocusTab) -> Void
     let onOpenProject: () -> Void
     let onOpenProjector: () -> Void
+    let onOpenTargets: () -> Void
+
+    /// Body is the native 44; the extra 10 is the moulded lobe under Play.
+    private let lobeDrop: CGFloat = 10
+    private let pillWidth: CGFloat = 210
+
+    private var lobeTint: Color {
+        if remote.isFrozen && remote.state != "watching" { return FocusTheme.Palette.amber }
+        return remote.isRemote ? FocusTheme.Palette.cyan : FocusTheme.Palette.textMuted
+    }
 
     var body: some View {
         HStack(spacing: 8) {
@@ -428,30 +566,55 @@ struct FocusHeaderView: View {
 
             Spacer(minLength: 4)
 
-            HStack(spacing: 2) {
-                ForEach(FocusTab.allCases) { tab in
-                    let isSelected = tab == activeTab
-                    Button {
-                        onSelectTab(tab)
-                    } label: {
-                        Text(tab.rawValue)
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundStyle(isSelected ? FocusTheme.Palette.voltInk : FocusTheme.Palette.textSecondary)
-                            .frame(minWidth: 66, minHeight: 36)
-                            .background(
-                                isSelected ? FocusTheme.Palette.volt : Color.clear,
-                                in: Capsule()
-                            )
-                            .contentShape(Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(tab.rawValue)
-                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+            ZStack(alignment: .top) {
+                FocusNavShell(drop: lobeDrop)
+                    .fill(FocusTheme.Palette.lobe)
+                FocusNavShell(drop: lobeDrop)
+                    .stroke(FocusTheme.Palette.hairline, lineWidth: 1)
+                if remote.isRemote {
+                    FocusNavShell(drop: lobeDrop)
+                        .stroke(lobeTint, lineWidth: 1.5)
+                        .mask(Rectangle().frame(width: 68, height: 14).offset(y: 22))
+                        .shadow(color: lobeTint.opacity(0.55), radius: 4)
+                        .allowsHitTesting(false)
                 }
+
+                HStack(spacing: 2) {
+                    ForEach(FocusTab.allCases) { tab in
+                        let isSelected = tab == activeTab
+                        Button {
+                            onSelectTab(tab)
+                        } label: {
+                            Text(tab.rawValue)
+                                .font(.system(size: 14, weight: .semibold))
+                                .foregroundStyle(isSelected ? FocusTheme.Palette.voltInk : FocusTheme.Palette.textSecondary)
+                                .frame(minWidth: 66, minHeight: 36)
+                                .background(
+                                    isSelected ? FocusTheme.Palette.volt : Color.clear,
+                                    in: Capsule()
+                                )
+                                .contentShape(Capsule())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(tab.rawValue)
+                        .accessibilityAddTraits(isSelected ? .isSelected : [])
+                    }
+                }
+                .padding(4)
+
+                // Sits entirely below the tab row (40), so it can never steal a Play tap.
+                Button(action: onOpenTargets) {
+                    FocusLobeChevron(tint: lobeTint, glow: remote.isRemote)
+                        .frame(width: 68, height: 18)
+                        .frame(width: 68, height: 24, alignment: .top)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .offset(y: 40)
+                .accessibilityLabel(targetLabel)
+                .accessibilityHint("Switch between this iPhone and a paired machine")
             }
-            .padding(4)
-            .background(FocusTheme.Palette.navPill, in: Capsule())
-            .overlay(Capsule().stroke(FocusTheme.Palette.hairline, lineWidth: 1))
+            .frame(width: pillWidth, height: 44 + lobeDrop)
 
             Spacer(minLength: 4)
 
@@ -476,9 +639,21 @@ struct FocusHeaderView: View {
             )
         }
         .padding(.horizontal, 10)
-        .padding(.vertical, 4)
-        .frame(height: 52)
+        .padding(.top, 4)
+        .frame(height: 64, alignment: .top)
         .background(FocusTheme.Palette.obsidian.ignoresSafeArea(edges: .top))
+    }
+
+    private var targetLabel: String {
+        if let machine = remote.selectedMachine {
+            switch remote.state {
+            case "offline": return "Control target, \(machine.name) offline"
+            case "revoked": return "Control target, access revoked"
+            case "watching": return "Control target, \(machine.name), view only"
+            default: return "Control target, \(machine.name)"
+            }
+        }
+        return "Control target, this iPhone"
     }
 }
 
@@ -525,11 +700,13 @@ private struct FocusProjectSheet: View {
 
                     // Primary navigation actions
                     VStack(spacing: 8) {
-                        actionButton("Projects & Presets Gallery", systemImage: "square.grid.2x2", prominent: true, action: onOpenGallery)
+                        if !store.isRemote {
+                            actionButton("Projects & Presets Gallery", systemImage: "square.grid.2x2", prominent: true, action: onOpenGallery)
+                        }
                         actionButton(
                             store.isExternalDisplayConnected ? "Projector Connected" : "Projector Output Settings",
                             systemImage: "videoprojector.fill",
-                            prominent: false,
+                            prominent: store.isRemote,
                             action: onOpenProjector
                         )
                         actionButton("Mapping Style", systemImage: "squareshape.controlhandles.on.squareshape.controlhandles", prominent: false, action: onOpenMappingDesign)
@@ -544,28 +721,30 @@ private struct FocusProjectSheet: View {
                     }
                     .background(FocusTheme.Palette.navPill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
 
-                    // Direct temporary Classic v1.0 fallback toggle
-                    Button {
-                        dismiss()
-                        store.setInterfaceStyle(.classic)
-                    } label: {
-                        HStack(spacing: 10) {
-                            Image(systemName: "arrow.uturn.backward.circle")
-                                .font(.system(size: 17, weight: .medium))
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Switch to Classic v1.0 UI")
-                                    .font(.system(size: 14, weight: .semibold))
-                                Text("Reverts immediately without losing your project.")
-                                    .font(.system(size: 12))
-                                    .foregroundStyle(FocusTheme.Palette.textSecondary)
+                    if !store.isRemote {
+                        // Direct temporary Classic v1.0 fallback toggle
+                        Button {
+                            dismiss()
+                            store.setInterfaceStyle(.classic)
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image(systemName: "arrow.uturn.backward.circle")
+                                    .font(.system(size: 17, weight: .medium))
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Switch to Classic v1.0 UI")
+                                        .font(.system(size: 14, weight: .semibold))
+                                    Text("Reverts immediately without losing your project.")
+                                        .font(.system(size: 12))
+                                        .foregroundStyle(FocusTheme.Palette.textSecondary)
+                                }
+                                Spacer()
                             }
-                            Spacer()
+                            .foregroundStyle(ApexTheme.Palette.ink)
+                            .padding(14)
+                            .background(FocusTheme.Palette.chip, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         }
-                        .foregroundStyle(ApexTheme.Palette.ink)
-                        .padding(14)
-                        .background(FocusTheme.Palette.chip, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        .buttonStyle(ApexPressStyle())
                     }
-                    .buttonStyle(ApexPressStyle())
 
                     BrandFooter()
                 }

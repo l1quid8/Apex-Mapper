@@ -150,11 +150,13 @@ struct VisualBrowserView: View {
             Text("Select Visual").font(.headline)
             Spacer()
             Menu {
-                Button { showPhotosPicker = true } label: {
-                    Label("Photo or Video from Photos", systemImage: "photo.on.rectangle")
-                }
-                Button { showVideoImporter = true } label: {
-                    Label("Photo or Video from Files", systemImage: "folder")
+                if !store.isRemote {
+                    Button { showPhotosPicker = true } label: {
+                        Label("Photo or Video from Photos", systemImage: "photo.on.rectangle")
+                    }
+                    Button { showVideoImporter = true } label: {
+                        Label("Photo or Video from Files", systemImage: "folder")
+                    }
                 }
                 Button { showSolidColorPicker = true } label: {
                     Label("Solid Color", systemImage: "paintpalette.fill")
@@ -317,7 +319,7 @@ struct VisualBrowserView: View {
                     ForEach(entries) { item in
                         tile(item, shelf: category).frame(width: 108)
                     }
-                    if category == .video {
+                    if category == .video && !store.isRemote {
                         importTile.frame(width: 108)
                     }
                 }
@@ -329,8 +331,12 @@ struct VisualBrowserView: View {
     private func grid(_ category: VisualBrowserCategory) -> some View {
         let entries = items(in: category)
         return VStack(alignment: .leading, spacing: ApexTheme.Space.m) {
-            if category == .video && localMedia.isEmpty {
+            if category == .video && !store.isRemote && localMedia.isEmpty {
                 Text("Photos and videos you import from Photos or Files appear here. Tap ⋯ on one to delete it.")
+                    .font(.footnote)
+                    .foregroundStyle(ApexTheme.Palette.textSecondary)
+            } else if category == .video && store.isRemote && store.remoteMediaSources.isEmpty {
+                Text("Media loaded on \(store.remoteTargetName) appears here. Import new files on the desktop.")
                     .font(.footnote)
                     .foregroundStyle(ApexTheme.Palette.textSecondary)
             }
@@ -342,7 +348,7 @@ struct VisualBrowserView: View {
                 ForEach(entries) { item in
                     tile(item)
                 }
-                if category == .video {
+                if category == .video && !store.isRemote {
                     importTile
                 }
             }
@@ -465,13 +471,24 @@ struct VisualBrowserView: View {
             return VisualBrowserCategory.shelves.flatMap { items(in: $0) }
         case .video:
             var result = [VisualBrowserItem(id: "demo", title: "Demo loop", subtitle: "Generated video", action: .demoLoop)]
-            result += localMedia.map { url in
-                VisualBrowserItem(
-                    id: "media:\(url.lastPathComponent)",
-                    title: url.deletingPathExtension().lastPathComponent,
-                    subtitle: "\(Self.isImage(url) ? "Image" : "Video") · \(url.pathExtension.uppercased())",
-                    action: .localFile(url)
-                )
+            if store.isRemote {
+                result += store.remoteMediaSources.map { source in
+                    VisualBrowserItem(
+                        id: "remote:\(source.id)",
+                        title: source.title,
+                        subtitle: source.kind == .image ? "Desktop Image" : "Desktop Video",
+                        action: .remoteSource(source)
+                    )
+                }
+            } else {
+                result += localMedia.map { url in
+                    VisualBrowserItem(
+                        id: "media:\(url.lastPathComponent)",
+                        title: url.deletingPathExtension().lastPathComponent,
+                        subtitle: "\(Self.isImage(url) ? "Image" : "Video") · \(url.pathExtension.uppercased())",
+                        action: .localFile(url)
+                    )
+                }
             }
             return result
         default:
@@ -493,7 +510,7 @@ struct VisualBrowserView: View {
         case .demoLoop: return demoURL.map(ThumbnailSubject.video)
         case .localFile(let url), .importFile(let url):
             return Self.isImage(url) ? .image(url) : .video(url)
-        case .importPhotos: return nil
+        case .remoteSource, .importPhotos: return nil
         }
     }
 
@@ -506,6 +523,8 @@ struct VisualBrowserView: View {
             return input.kind == .video && input.name == MediaAssetStore.demoLoopName
         case .localFile(let url), .importFile(let url):
             return Self.input(input, refersTo: url)
+        case .remoteSource(let source):
+            return input.kind == source.kind && input.name == source.name
         case .importPhotos:
             return false
         }
@@ -529,7 +548,13 @@ struct VisualBrowserView: View {
                 case .shader(let shader):
                     input = VisualInput(kind: .shader, name: shader.rawValue)
                 case .demoLoop:
-                    input = try await Task.detached { try media.ensureDemoLoopVideo() }.value
+                    if store.isRemote {
+                        input = VisualInput(kind: .video, name: MediaAssetStore.demoLoopName, ext: MediaAssetStore.demoLoopExt)
+                    } else {
+                        input = try await Task.detached { try media.ensureDemoLoopVideo() }.value
+                    }
+                case .remoteSource(let source):
+                    input = VisualInput(kind: source.kind, name: source.name, ext: source.ext)
                 case .localFile(let url), .importFile(let url):
                     let isImage = Self.isImage(url)
                     input = try await Task.detached {
@@ -710,6 +735,8 @@ struct VisualBrowserItem: Identifiable, Hashable {
         case localFile(URL)
         /// A video or image picked in the Files app.
         case importFile(URL)
+        /// A video or image already loaded on the paired desktop host.
+        case remoteSource(RemoteMediaSource)
         /// A video or photo picked in Photos.
         case importPhotos(PhotosPickerItem)
     }

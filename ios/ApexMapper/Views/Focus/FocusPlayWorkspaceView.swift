@@ -105,16 +105,22 @@ struct FocusPlayWorkspaceView: View {
                 ApexTheme.Palette.stage
                 switch monitor {
                 case .projector:
-                    ApexMetalView(
-                        document: store.presentationDocument,
-                        selectedWarpID: nil,
-                        mode: .externalOutput,
-                        videoPool: store.videoPool,
-                        showsTestPattern: store.showsTestPattern,
-                        renderClock: store.renderClock,
-                        syncVideoPool: false,
-                        watermark: store.previewWatermark
-                    )
+                    Group {
+                        if let remoteSession = store.remoteSession {
+                            RemoteStagePreviewView(remote: remoteSession, store: store)
+                        } else {
+                            ApexMetalView(
+                                document: store.presentationDocument,
+                                selectedWarpID: nil,
+                                mode: .externalOutput,
+                                videoPool: store.videoPool,
+                                showsTestPattern: store.showsTestPattern,
+                                renderClock: store.renderClock,
+                                syncVideoPool: false,
+                                watermark: store.previewWatermark
+                            )
+                        }
+                    }
                     .frame(width: fitted.width, height: fitted.height)
                     .scaleEffect(vp.zoom)
                     .position(x: fitted.midX + vp.offset.width, y: fitted.midY + vp.offset.height)
@@ -123,16 +129,22 @@ struct FocusPlayWorkspaceView: View {
                     sourcePreview
                 case .split:
                     HStack(spacing: 2) {
-                        ApexMetalView(
-                            document: store.presentationDocument,
-                            selectedWarpID: nil,
-                            mode: .externalOutput,
-                            videoPool: store.videoPool,
-                            showsTestPattern: store.showsTestPattern,
-                            renderClock: store.renderClock,
-                            syncVideoPool: false,
-                            watermark: store.previewWatermark
-                        )
+                        Group {
+                            if let remoteSession = store.remoteSession {
+                                RemoteStagePreviewView(remote: remoteSession, store: store)
+                            } else {
+                                ApexMetalView(
+                                    document: store.presentationDocument,
+                                    selectedWarpID: nil,
+                                    mode: .externalOutput,
+                                    videoPool: store.videoPool,
+                                    showsTestPattern: store.showsTestPattern,
+                                    renderClock: store.renderClock,
+                                    syncVideoPool: false,
+                                    watermark: store.previewWatermark
+                                )
+                            }
+                        }
                         .aspectRatio(aspect, contentMode: .fit)
                         .allowsHitTesting(false)
                         sourcePreview

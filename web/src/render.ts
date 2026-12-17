@@ -146,11 +146,21 @@ function prepareOutput(
   }
 }
 
+export type PreviewFrameSink = (
+  bytes: Uint8Array,
+  width: number,
+  height: number,
+) => void;
+
 export class Renderer {
   gpu: GPU | undefined;
   // The mark drifts on wall time, so pausing the show doesn't park it.
   started = performance.now();
   lastThumb = 0;
+  previewSink: PreviewFrameSink | undefined;
+  private previewCanvas: HTMLCanvasElement | undefined;
+  private lastPreviewAt = 0;
+  private previewEncoding = false;
   visible = new Set<HTMLCanvasElement>();
   observer = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -223,6 +233,7 @@ export class Renderer {
         ? prefs.externalMappingStyle
         : defaultProjectorStyle;
     let projecting = false;
+    let renderedImage: HTMLCanvasElement | undefined;
     if (mapping && (!app.mapPad || app.background)) {
       ctx.save();
       if (app.mapPad && app.previewClip) {
@@ -292,6 +303,7 @@ export class Renderer {
         ),
         w = Math.max(1, Math.round(h * app.aspect));
       const image = gpu.render(doc, w, h, time, app.media);
+      renderedImage = image;
       ctx.save();
       if (app.previewClip) {
         const box = app.previewClip;
@@ -352,6 +364,7 @@ export class Renderer {
       ctx.restore();
     }
     output?.restore();
+    this.capturePreviewFrame(app, doc, time, renderedImage);
     driveMeter(
       app,
       performance.now(),
@@ -390,5 +403,61 @@ export class Renderer {
         seen.set(key, tile);
       }
     }
+  }
+  private capturePreviewFrame(
+    app: Studio,
+    doc: Project,
+    time: number,
+    renderedImage?: HTMLCanvasElement,
+  ) {
+    const sink = this.previewSink;
+    if (!sink || this.previewEncoding) return;
+    const now = performance.now();
+    if (now - this.lastPreviewAt < 45) return;
+    this.lastPreviewAt = now;
+
+    const aspect = Math.max(0.25, Math.min(4, app.aspect || 16 / 9));
+    const maxLongEdge = 640;
+    let pw: number, ph: number;
+    if (aspect >= 1) {
+      pw = maxLongEdge;
+      ph = Math.max(64, Math.round(maxLongEdge / aspect / 2) * 2);
+    } else {
+      ph = maxLongEdge;
+      pw = Math.max(64, Math.round((maxLongEdge * aspect) / 2) * 2);
+    }
+    const canvas = (this.previewCanvas ??= document.createElement("canvas"));
+    const pctx = prepare(canvas, pw, ph, 1);
+    if (app.grid) {
+      pattern(pctx, { x: 0, y: 0, w: pw, h: ph });
+    } else {
+      const source =
+        renderedImage ??
+        (this.gpu ??= new GPU()).render(doc, pw, ph, time, app.media);
+      pctx.drawImage(source, 0, 0, pw, ph);
+    }
+
+    this.previewEncoding = true;
+    canvas.toBlob(
+      (blob) => {
+        if (!blob || this.previewSink !== sink) {
+          this.previewEncoding = false;
+          return;
+        }
+        blob
+          .arrayBuffer()
+          .then((buf) => {
+            if (this.previewSink === sink && buf.byteLength > 0) {
+              sink(new Uint8Array(buf), pw, ph);
+            }
+          })
+          .catch(() => {})
+          .finally(() => {
+            this.previewEncoding = false;
+          });
+      },
+      "image/jpeg",
+      0.68,
+    );
   }
 }

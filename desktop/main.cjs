@@ -10,6 +10,7 @@ const {
 } = require("electron");
 const path = require("node:path");
 const { target, choices } = require("./output.cjs");
+const { createRemoteHost } = require("./remote.cjs");
 
 const MAX_EXPORT_BYTES = 32 * 1024 * 1024;
 
@@ -55,17 +56,30 @@ app.whenReady().then(async () => {
   });
   const ui = editor.webContents;
   restrict(ui);
+  const isEditorMain = (event) =>
+    event.sender === ui && event.senderFrame === ui.mainFrame;
+  const remotePortEnv = process.env.MAPPER_REMOTE_PORT;
+  const remote = createRemoteHost({
+    storageDir: path.join(app.getPath("userData"), "remote"),
+    ...(remotePortEnv !== undefined && /^\d+$/.test(remotePortEnv)
+      ? { port: Number(remotePortEnv) }
+      : {}),
+  });
+  remote.onStatus((status) => {
+    if (!ui.isDestroyed()) ui.send("mapper:remote:status-changed", status);
+  });
+  remote.onCommand((payload) => {
+    if (!ui.isDestroyed()) ui.send("mapper:remote:command", payload);
+  });
   let output;
   function closeOutput() {
     if (output && !output.isDestroyed()) output.destroy();
   }
   ipcMain.handle("mapper:displays", (event) =>
-    event.sender === ui && event.senderFrame === ui.mainFrame
-      ? choices(screen.getAllDisplays())
-      : [],
+    isEditorMain(event) ? choices(screen.getAllDisplays()) : [],
   );
   ipcMain.handle("mapper:save", async (event, name, text) => {
-    if (event.sender !== ui || event.senderFrame !== ui.mainFrame)
+    if (!isEditorMain(event))
       throw new Error("Save refused");
     if (typeof name !== "string" || typeof text !== "string")
       throw new Error("Invalid export");
@@ -83,6 +97,30 @@ app.whenReady().then(async () => {
     if (canceled || !filePath) return { status: "cancelled" };
     await require("node:fs/promises").writeFile(filePath, text, "utf8");
     return { status: "saved", name: path.basename(filePath) };
+  });
+  ipcMain.handle("mapper:remote:status", (event) => {
+    if (!isEditorMain(event)) throw new Error("Remote refused");
+    return remote.status();
+  });
+  ipcMain.handle("mapper:remote:manage", (event, action, id) => {
+    if (!isEditorMain(event)) throw new Error("Remote refused");
+    return remote.manage(action, id);
+  });
+  ipcMain.on("mapper:remote:publish", (event, snapshot) => {
+    if (!isEditorMain(event)) return;
+    try {
+      remote.publish(snapshot);
+    } catch {}
+  });
+  ipcMain.on("mapper:remote:frame", (event, bytes, width, height) => {
+    if (!isEditorMain(event)) return;
+    try {
+      remote.publishFrame({ bytes, width, height });
+    } catch {}
+  });
+  ipcMain.on("mapper:remote:ack", (event, id, ok, error) => {
+    if (!isEditorMain(event) || typeof ok !== "boolean") return;
+    remote.ack(id, ok, error);
   });
   ui.setWindowOpenHandler(({ url, frameName }) => {
     const bounds = target(url, frameName, screen.getAllDisplays());
@@ -151,10 +189,21 @@ app.whenReady().then(async () => {
       if (!ui.isDestroyed()) ui.send("mapper:change");
     });
   }
-  editor.on("closed", () => app.quit());
-  ui.on("render-process-gone", closeOutput);
+  app.on("before-quit", () => {
+    remote.close();
+  });
+  editor.on("closed", () => {
+    remote.close().finally(() => app.quit());
+  });
+  ui.on("render-process-gone", () => {
+    closeOutput();
+    remote.resetRendererState();
+  });
   ui.on("did-start-navigation", (details) => {
-    if (details.isMainFrame && !details.isSameDocument) closeOutput();
+    if (details.isMainFrame && !details.isSameDocument) {
+      closeOutput();
+      remote.resetRendererState();
+    }
   });
   await editor.loadURL(studio);
 });
