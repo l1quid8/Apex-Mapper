@@ -9,6 +9,7 @@ import Security
 private final class MockSocketConnection: RemoteSocketConnection, @unchecked Sendable {
     private let lock = NSLock()
     var sentPayloads: [[String: Any]] = []
+    var sentCoalesceKeys: [String?] = []
     var isClosed = false
     var onEvent: (@MainActor (RemoteSocketEvent) -> Void)?
 
@@ -16,12 +17,13 @@ private final class MockSocketConnection: RemoteSocketConnection, @unchecked Sen
         self.onEvent = onEvent
     }
 
-    func sendJSONData(_ data: Data) {
+    func sendJSONData(_ data: Data, coalesceGestureKey: String?) {
         lock.lock()
         defer { lock.unlock() }
         guard !isClosed else { return }
         if let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] {
             sentPayloads.append(obj)
+            sentCoalesceKeys.append(coalesceGestureKey)
         }
     }
 
@@ -220,6 +222,13 @@ final class RemoteSessionTests: XCTestCase {
     }
 
     func testQRPayloadValidation() {
+        // Also verify gesture coalescing classification preserves seq 0, final true, and discrete commands.
+        XCTAssertNil(RemoteSession.intermediateGestureCoalesceKey(for: ["action": "nudge", "dx": 1]))
+        XCTAssertNil(RemoteSession.intermediateGestureCoalesceKey(for: ["gesture": "g-1", "seq": 0, "final": false]))
+        XCTAssertEqual(RemoteSession.intermediateGestureCoalesceKey(for: ["gesture": "g-1", "seq": 1, "final": false]), "g-1")
+        XCTAssertEqual(RemoteSession.intermediateGestureCoalesceKey(for: ["gesture": "g-1", "seq": 2]), "g-1")
+        XCTAssertNil(RemoteSession.intermediateGestureCoalesceKey(for: ["gesture": "g-1", "seq": 3, "final": true]))
+
         let validJSON = """
         {"v":1,"address":"192.168.1.50:8443","fingerprint":"\(pinA.uppercased())","code":"482195","name":"MacBook Pro"}
         """
@@ -301,10 +310,26 @@ final class RemoteSessionTests: XCTestCase {
         XCTAssertEqual(session.snapshot?["project"] as? String, "Folded Light")
 
         session.send(["action": "nudge", "dx": 1])
-        guard let cmdFrame = socket.sentPayloads.last else { return XCTFail("Expected command frame") }
-        XCTAssertEqual(cmdFrame["type"] as? String, "command")
-        XCTAssertNotNil(UUID(uuidString: (cmdFrame["id"] as? String) ?? ""))
-        XCTAssertEqual((cmdFrame["command"] as? [String: Any])?["action"] as? String, "nudge")
+        guard let cmdFrame1 = socket.sentPayloads.last else { return XCTFail("Expected command frame 1") }
+        let discreteID1 = cmdFrame1["id"] as? String
+        XCTAssertEqual(cmdFrame1["type"] as? String, "command")
+        XCTAssertNotNil(UUID(uuidString: discreteID1 ?? ""))
+        XCTAssertEqual((cmdFrame1["command"] as? [String: Any])?["action"] as? String, "nudge")
+
+        session.send(["action": "nudge", "dx": 1])
+        let discreteID2 = socket.sentPayloads.last?["id"] as? String
+        XCTAssertNotEqual(discreteID1, discreteID2, "Discrete commands must each use a unique UUID")
+
+        let gesture = UUID().uuidString
+        var deliveries = Set<String>()
+        for seq in 0...2 {
+            session.send(["type": "move", "gesture": gesture, "seq": seq, "x": 0.5, "final": seq == 2])
+            guard let delivery = socket.sentPayloads.last?["id"] as? String else {
+                return XCTFail("Missing delivery ID")
+            }
+            XCTAssertTrue(deliveries.insert(delivery).inserted)
+            XCTAssertEqual(socket.sentCoalesceKeys.last ?? nil, seq == 1 ? gesture : nil)
+        }
     }
 
     // MARK: - Manual Host + Code Fingerprint Confirmation Before Sending Code

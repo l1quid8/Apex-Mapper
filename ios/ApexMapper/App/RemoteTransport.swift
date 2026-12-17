@@ -301,8 +301,14 @@ enum RemoteSocketEvent: Sendable {
 }
 
 protocol RemoteSocketConnection: AnyObject {
-    @MainActor func sendJSONData(_ data: Data)
-    @MainActor func close()
+    func sendJSONData(_ data: Data, coalesceGestureKey: String?)
+    func close()
+}
+
+extension RemoteSocketConnection {
+    func sendJSONData(_ data: Data) {
+        sendJSONData(data, coalesceGestureKey: nil)
+    }
 }
 
 @MainActor
@@ -325,7 +331,8 @@ protocol RemoteTransport: AnyObject {
 /// Production `URLSession` HTTPS/WebSocket transport enforcing leaf DER SHA-256 pinning.
 @MainActor
 final class URLSessionRemoteTransport: RemoteTransport {
-    static func makeWebSocketRequest(for address: RemoteAddress, timeout: TimeInterval) -> URLRequest {
+    nonisolated init() {}
+    nonisolated static func makeWebSocketRequest(for address: RemoteAddress, timeout: TimeInterval) -> URLRequest {
         var request = URLRequest(url: address.webSocketURL, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: timeout)
         // Explicitly ensure no browser Origin header is ever attached.
         request.setValue(nil, forHTTPHeaderField: "Origin")
@@ -398,9 +405,8 @@ final class URLSessionRemoteTransport: RemoteTransport {
     }
 }
 
-@MainActor
 private final class RejectingSocketConnection: RemoteSocketConnection {
-    func sendJSONData(_ data: Data) {}
+    func sendJSONData(_ data: Data, coalesceGestureKey: String?) {}
     func close() {}
 }
 
@@ -491,6 +497,11 @@ private final class PinnedURLSessionSocketConnection: NSObject, RemoteSocketConn
     private let timeout: TimeInterval
     private let onEvent: @MainActor (RemoteSocketEvent) -> Void
 
+    private struct OutboundFrame {
+        let text: String
+        let coalesceGestureKey: String?
+    }
+
     private let lock = NSLock()
     private var session: URLSession?
     private var task: URLSessionWebSocketTask?
@@ -498,6 +509,8 @@ private final class PinnedURLSessionSocketConnection: NSObject, RemoteSocketConn
     private var pinError: RemoteTransportError?
     private var isOpened = false
     private var isClosed = false
+    private var isWriteInFlight = false
+    private var pendingOutbound: [OutboundFrame] = []
 
     init(
         address: RemoteAddress,
@@ -514,7 +527,6 @@ private final class PinnedURLSessionSocketConnection: NSObject, RemoteSocketConn
         super.init()
     }
 
-    @MainActor
     func start() {
         let urlSession = URLSession(configuration: configuration, delegate: self, delegateQueue: nil)
         let request = URLSessionRemoteTransport.makeWebSocketRequest(for: address, timeout: timeout)
@@ -528,32 +540,67 @@ private final class PinnedURLSessionSocketConnection: NSObject, RemoteSocketConn
         wsTask.resume()
     }
 
-    @MainActor
-    func sendJSONData(_ data: Data) {
+    func sendJSONData(_ data: Data, coalesceGestureKey: String?) {
+        let text = String(decoding: data, as: UTF8.self)
+
         lock.lock()
         let activeTask = task
         let opened = isOpened && !isClosed
         let verified = verifiedFingerprint
-        lock.unlock()
-
         // Hard pin invariant: never transmit a single frame unless the leaf DER pin matched.
         guard opened,
               let activeTask,
               let verified,
               RemoteFingerprint.constantTimeEquals(verified, expectedFingerprint) else {
+            lock.unlock()
             return
         }
 
-        let text = String(decoding: data, as: UTF8.self)
+        if isWriteInFlight {
+            // During write backpressure, supersede only an unsent intermediate drag move for the same gesture UUID.
+            // seq == 0, final == true, and discrete commands have coalesceGestureKey == nil and are never dropped.
+            if let key = coalesceGestureKey,
+               let lastIndex = pendingOutbound.indices.last,
+               pendingOutbound[lastIndex].coalesceGestureKey == key {
+                pendingOutbound[lastIndex] = OutboundFrame(text: text, coalesceGestureKey: key)
+            } else {
+                pendingOutbound.append(OutboundFrame(text: text, coalesceGestureKey: coalesceGestureKey))
+            }
+            lock.unlock()
+            return
+        }
+
+        isWriteInFlight = true
+        lock.unlock()
+
+        transmit(text: text, on: activeTask)
+    }
+
+    private func transmit(text: String, on activeTask: URLSessionWebSocketTask) {
         activeTask.send(.string(text)) { [weak self] error in
+            guard let self else { return }
             if let error {
                 remoteNetLog.debug("WebSocket send failed: \(error.localizedDescription, privacy: .public)")
-                self?.finishWithError(error)
+                self.finishWithError(error)
+                return
+            }
+
+            self.lock.lock()
+            if self.isClosed || !self.isOpened || self.task == nil || self.pendingOutbound.isEmpty {
+                self.isWriteInFlight = false
+                self.lock.unlock()
+                return
+            }
+            let next = self.pendingOutbound.removeFirst()
+            let currentTask = self.task
+            self.lock.unlock()
+
+            if let currentTask {
+                self.transmit(text: next.text, on: currentTask)
             }
         }
     }
 
-    @MainActor
     func close() {
         let (wsTask, urlSession) = markClosed()
         wsTask?.cancel(with: .normalClosure, reason: nil)
@@ -568,6 +615,8 @@ private final class PinnedURLSessionSocketConnection: NSObject, RemoteSocketConn
         }
         isClosed = true
         isOpened = false
+        isWriteInFlight = false
+        pendingOutbound.removeAll()
         let t = task
         let s = session
         task = nil

@@ -140,7 +140,9 @@ final class RemoteSession: ObservableObject {
     private var hasFreshSnapshotSinceRole = false
     private var hasReceivedAnySnapshotOnSocket = false
 
+    private static let maxTrackedInFlightCommands = 512
     private var inFlightCommandIDs = Set<String>()
+    private var inFlightCommandOrder: [String] = []
     private var inFlightPings: [Int64: UInt64] = [:]
     private var pingOrder: [Int64] = []
     private var lastPingSequenceMs: Int64 = 0
@@ -153,7 +155,7 @@ final class RemoteSession: ObservableObject {
 
     init(
         credentialStore: RemoteCredentialPersisting = KeychainRemoteCredentialStore(),
-        transport: RemoteTransport? = nil,
+        transport: RemoteTransport = URLSessionRemoteTransport(),
         deviceName: (() -> String)? = nil,
         connectTimeout: TimeInterval = 8.0,
         heartbeatInterval: TimeInterval = 2.0,
@@ -162,7 +164,7 @@ final class RemoteSession: ObservableObject {
         uptimeNanoseconds: @escaping () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }
     ) {
         self.credentialStore = credentialStore
-        self.transport = transport ?? URLSessionRemoteTransport()
+        self.transport = transport
         self.deviceNameProvider = deviceName ?? Self.defaultDeviceName
         self.connectTimeout = connectTimeout
         self.heartbeatInterval = heartbeatInterval
@@ -449,14 +451,16 @@ final class RemoteSession: ObservableObject {
             return
         }
 
-        let commandID = UUID().uuidString.lowercased()
+        // The envelope identifies one delivery. Only the nested gesture ID
+        // spans multiple moves, so a release cannot hit a cached move ack.
+        let deliveryID = UUID().uuidString.lowercased()
         let envelope: [String: Any] = [
             "type": "command",
-            "id": commandID,
+            "id": deliveryID,
             "command": command,
         ]
-        inFlightCommandIDs.insert(commandID)
-        sendWireObject(envelope)
+        trackInFlightCommand(deliveryID)
+        sendWireObject(envelope, coalesceGestureKey: Self.intermediateGestureCoalesceKey(for: command))
     }
 
     // MARK: - App Lifecycle (Background / Lock Disconnect & Foreground Resync)
@@ -792,6 +796,7 @@ final class RemoteSession: ObservableObject {
     private func handleAckMessage(_ json: [String: Any]) {
         guard let id = json["id"] as? String else { return }
         guard inFlightCommandIDs.remove(id) != nil else { return }
+        inFlightCommandOrder.removeAll { $0 == id }
         let ok = Self.extractStrictBool(json["ok"]) ?? false
         if ok {
             lastAckError = nil
@@ -824,12 +829,20 @@ final class RemoteSession: ObservableObject {
             return
         }
 
-        // Denying a control-transfer request while watching keeps the view-only session alive.
-        if errorCode == "denied", (state == "watching" || (isControlRequestPending && !isControllingRole && selectedID != nil)) {
+        // Control-transfer errors ("denied", "busy", "expired") on an active watching session keep view-only alive.
+        if (errorCode == "denied" || errorCode == "busy" || errorCode == "expired"),
+           (state == "watching" || (isControlRequestPending && !isControllingRole && selectedID != nil)) {
             isControlRequestPending = false
             canEdit = false
             state = "watching"
-            message = "Control transfer declined on \(targetName). View only."
+            switch errorCode {
+            case "denied":
+                message = "Control transfer declined on \(targetName). View only."
+            case "busy":
+                message = "\(targetName) already has a pending request. View only."
+            default:
+                message = "Control request timed out on \(targetName). View only."
+            }
             return
         }
 
@@ -949,13 +962,39 @@ final class RemoteSession: ObservableObject {
 
     // MARK: - Helpers
 
-    private func sendWireObject(_ object: [String: Any]) {
+    private func trackInFlightCommand(_ id: String) {
+        inFlightCommandIDs.insert(id)
+        inFlightCommandOrder.append(id)
+        while inFlightCommandOrder.count > Self.maxTrackedInFlightCommands {
+            let evicted = inFlightCommandOrder.removeFirst()
+            inFlightCommandIDs.remove(evicted)
+        }
+    }
+
+    /// Returns the gesture UUID strictly for intermediate drag updates (`seq > 0` and `final != true`).
+    /// Gesture starts (`seq == 0`), releases (`final == true`), and discrete commands return nil so they are never coalesced.
+    static func intermediateGestureCoalesceKey(for command: [String: Any]) -> String? {
+        let gesture = ((command["gesture"] as? String)
+            ?? (command["gestureId"] as? String)
+            ?? (command["gestureID"] as? String))?
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let gesture, !gesture.isEmpty else { return nil }
+        guard let seq = extractInt64(command["seq"]), seq > 0 else { return nil }
+        if let rawFinal = command["final"] {
+            guard let strictFinal = extractStrictBool(rawFinal), strictFinal == false else {
+                return nil
+            }
+        }
+        return gesture
+    }
+
+    private func sendWireObject(_ object: [String: Any], coalesceGestureKey: String? = nil) {
         guard let socket = activeSocket,
               JSONSerialization.isValidJSONObject(object),
               let data = try? JSONSerialization.data(withJSONObject: object, options: []) else {
             return
         }
-        socket.sendJSONData(data)
+        socket.sendJSONData(data, coalesceGestureKey: coalesceGestureKey)
     }
 
     private func disarmEditing() {
@@ -964,6 +1003,7 @@ final class RemoteSession: ObservableObject {
         }
         canEdit = false
         inFlightCommandIDs.removeAll()
+        inFlightCommandOrder.removeAll()
     }
 
     private func tearDownActiveTransport() {
