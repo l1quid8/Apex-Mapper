@@ -91,13 +91,20 @@ struct FocusLobeChevron: View {
 
     var body: some View {
         Path { path in
-            path.move(to: CGPoint(x: 0, y: 5))
-            path.addLine(to: CGPoint(x: 5, y: 0))
-            path.addLine(to: CGPoint(x: 10, y: 5))
+            // Drawn directly in both directions: a V pointing down when closed, an arrow
+            // pointing up while the panel is open (no rotation, so it can never render stale).
+            if facingUp {
+                path.move(to: CGPoint(x: 0, y: 5))
+                path.addLine(to: CGPoint(x: 5, y: 0))
+                path.addLine(to: CGPoint(x: 10, y: 5))
+            } else {
+                path.move(to: CGPoint(x: 0, y: 0))
+                path.addLine(to: CGPoint(x: 5, y: 5))
+                path.addLine(to: CGPoint(x: 10, y: 0))
+            }
         }
         .stroke(tint, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
         .frame(width: 10, height: 5)
-        .rotationEffect(.degrees(facingUp ? 180 : 0))
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: facingUp)
         .shadow(color: glow ? tint.opacity(0.75) : .clear, radius: glow ? 4 : 0)
         .allowsHitTesting(false)
@@ -166,13 +173,12 @@ struct FocusRemoteStatusLine: View {
 }
 
 /// Quick swap. Targets only: no settings, no About, no version.
-/// Opens as a top-anchored sheet that slides down over the workspace; the chevron
-/// turns to point up while it is open, then back down when it closes.
+/// Drops down from under the pill over the workspace; the chevron turns to point up
+/// while it is open, then back down when it closes.
 struct FocusTargetSwitcher: View {
     @ObservedObject var remote: RemoteSession
-    /// Called after a choice is made so the sheet can close.
+    /// Called after a choice is made so the panel can close.
     var onPicked: () -> Void = {}
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ScrollView {
@@ -180,7 +186,6 @@ struct FocusTargetSwitcher: View {
                 Button {
                     remote.select(nil)
                     onPicked()
-                    dismiss()
                 } label: {
                     row("This iPhone", detail: "", tint: FocusTheme.Palette.textPrimary, checked: !remote.isRemote)
                 }
@@ -196,7 +201,6 @@ struct FocusTargetSwitcher: View {
                         Button {
                             remote.select(machine.id)
                             onPicked()
-                            dismiss()
                         } label: {
                             row(
                                 machine.name,
@@ -219,11 +223,12 @@ struct FocusTargetSwitcher: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.top, 22)
+            .padding(.top, 12)
             .padding(.bottom, 12)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .frame(maxWidth: .infinity, alignment: .top)
         .background(FocusTheme.Palette.obsidian)
+        .accessibilityAddTraits(.isModal)
     }
 
     private func row(_ title: String, detail: String, tint: Color, checked: Bool) -> some View {
