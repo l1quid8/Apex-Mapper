@@ -1,20 +1,34 @@
-import SwiftUI
 import ApexCore
+import SwiftUI
 
 // A read-only control surface. Never import a desktop snapshot into ProjectStore,
 // write mobile recovery, or use mobile media as a fallback.
 struct RemoteSnapshot: Decodable {
     struct Point: Decodable { let x, y: Double }
-    struct Surface: Decodable, Identifiable { let id, name: String; let points: [Point] }
-    struct Entry: Decodable, Identifiable { let id, name: String; let visible: Bool? }
+    struct Surface: Decodable, Identifiable {
+        let id, name: String
+        let points: [Point]
+    }
+    struct Entry: Decodable, Identifiable {
+        let id, name: String
+        let visible: Bool?
+    }
     struct Source: Decodable { let kind, name, title: String }
-    struct Effect: Decodable { let kind, label: String; let enabled: Bool; let amount: Double }
-    struct Clip: Decodable, Identifiable { let id, sceneID: String; let durationTicks: Int }
+    struct Effect: Decodable {
+        let kind, label: String
+        let enabled: Bool
+        let amount: Double
+    }
+    struct Clip: Decodable, Identifiable {
+        let id, sceneID: String
+        let durationTicks: Int
+    }
     struct Parameters: Decodable {
         let hue, saturation, speed, density, brightness, glow: Double
         var value: SlotAdjustParams {
-            SlotAdjustParams(speed: speed, density: density, glow: glow, hue: hue,
-                             saturation: saturation, brightness: brightness)
+            SlotAdjustParams(
+                speed: speed, density: density, glow: glow, hue: hue,
+                saturation: saturation, brightness: brightness)
         }
     }
     let project, active: String
@@ -42,9 +56,10 @@ struct RemoteSnapshot: Decodable {
 
     static func decode(_ raw: [String: Any]?) -> Self? {
         guard let raw, JSONSerialization.isValidJSONObject(raw),
-              let data = try? JSONSerialization.data(withJSONObject: raw),
-              let value = try? JSONDecoder().decode(Self.self, from: data),
-              value.output.x > 0, value.output.y > 0 else { return nil }
+            let data = try? JSONSerialization.data(withJSONObject: raw),
+            let value = try? JSONDecoder().decode(Self.self, from: data),
+            value.output.x > 0, value.output.y > 0
+        else { return nil }
         return value
     }
 }
@@ -60,8 +75,9 @@ struct RemoteWorkspaceView: View {
                 .disabled(!remote.canEdit)
                 .opacity(remote.canEdit ? 1 : 0.52)
         } else {
-            ContentUnavailableView("Waiting for desktop", systemImage: "desktopcomputer",
-                                   description: Text(remote.message))
+            ContentUnavailableView(
+                "Waiting for desktop", systemImage: "desktopcomputer",
+                description: Text(remote.message))
         }
     }
 }
@@ -97,8 +113,10 @@ private struct RemoteControls: View {
     private func send(_ type: String, _ values: [String: Any] = [:], origin: RemoteSnapshot? = nil) {
         guard remote.canEdit else { return }
         let s = origin ?? state
-        var command: [String: Any] = ["type": type, "revision": s.revision, "corner": s.index,
-                                      "scene": s.active, "layer": s.layer ?? "", "surface": s.surface ?? ""]
+        var command: [String: Any] = [
+            "type": type, "revision": s.revision, "corner": s.index,
+            "scene": s.active, "layer": s.layer ?? "", "surface": s.surface ?? "",
+        ]
         command.merge(values) { _, new in new }
         remote.send(command)
     }
@@ -156,10 +174,11 @@ private struct RemoteControls: View {
                     path.addLines(vertices)
                     path.closeSubpath()
                     context.fill(path, with: .color(selected ? Palette.cyan.opacity(0.20) : .white.opacity(0.08)))
-                    context.stroke(path, with: .color(selected ? Palette.cyan : .white.opacity(0.6)), lineWidth: 1.5)
+                    context.stroke(
+                        path, with: .color(selected ? Palette.cyan : .white.opacity(0.6)), lineWidth: 1.5)
                     if selected {
                         for (i, p) in vertices.enumerated() {
-                            let dot = Path(ellipseIn: CGRect(x: p.x-5, y: p.y-5, width: 10, height: 10))
+                            let dot = Path(ellipseIn: CGRect(x: p.x - 5, y: p.y - 5, width: 10, height: 10))
                             context.fill(dot, with: .color(i == state.index ? Palette.volt : .white))
                         }
                     }
@@ -192,7 +211,7 @@ private struct RemoteControls: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(state.surfaces) { surface in
-                    Button(surface.name) { send("surface", ["surface":surface.id]) }
+                    Button(surface.name) { send("surface", ["surface": surface.id]) }
                         .tint(surface.id == state.surface ? Palette.voltSurface : Palette.textSecondary)
                 }
             }
@@ -211,7 +230,7 @@ private struct RemoteControls: View {
             HStack {
                 Menu(corners[state.index]) {
                     ForEach(corners.indices, id: \.self) { i in
-                        Button(corners[i]) { send("corner", ["corner":i]) }
+                        Button(corners[i]) { send("corner", ["corner": i]) }
                     }
                 }
                 Spacer()
@@ -226,25 +245,28 @@ private struct RemoteControls: View {
                         .font(.caption).foregroundStyle(Palette.textSecondary).offset(y: 38)
                 }
                 .contentShape(Rectangle())
-                .highPriorityGesture(DragGesture(minimumDistance: 0)
-                    .onChanged { move($0.translation, box.size, false) }
-                    .onEnded { move($0.translation, box.size, true) })
+                .highPriorityGesture(
+                    DragGesture(minimumDistance: 0)
+                        .onChanged { move($0.translation, box.size, false) }
+                        .onEnded { move($0.translation, box.size, true) })
             }.frame(height: height == .compact ? 124 : 155)
             HStack {
                 Button("Snap") { snap.toggle() }.tint(snap ? Palette.voltSurface : Palette.textSecondary)
                 if precision {
-                    ForEach(["left","up","down","right"], id: \.self) { direction in
+                    ForEach(["left", "up", "down", "right"], id: \.self) { direction in
                         Button("Nudge " + direction, systemImage: "arrow." + direction) {
                             let dx = direction == "left" ? -1 : direction == "right" ? 1 : 0
                             let dy = direction == "up" ? -1 : direction == "down" ? 1 : 0
-                            send("nudge", ["x":dx,"y":dy,"whole":mode == "Position"])
+                            send("nudge", ["x": dx, "y": dy, "whole": mode == "Position"])
                         }.labelStyle(.iconOnly).controlSize(.small)
                     }
                 }
                 Spacer(minLength: 0)
                 Button(precision ? "1 px" : "Precision") { precision.toggle() }
             }
-        } else { Text("Select a desktop surface") }
+        } else {
+            Text("Select a desktop surface")
+        }
     }
 
     private func move(_ delta: CGSize, _ size: CGSize, _ final: Bool) {
@@ -252,7 +274,7 @@ private struct RemoteControls: View {
         let gain = precision ? 0.08 : 1.0
         let x = origin.x + gain * delta.width / max(1, size.width)
         let y = origin.y + gain * delta.height / max(1, size.height)
-        sample("move", ["x":x, "y":y, "snap":snap && !precision, "whole":mode == "Position"], final:final)
+        sample("move", ["x": x, "y": y, "snap": snap && !precision, "whole": mode == "Position"], final: final)
     }
 
     @ViewBuilder private var play: some View {
@@ -261,7 +283,7 @@ private struct RemoteControls: View {
                 Menu {
                     ForEach(state.sources.indices, id: \.self) { index in
                         let source = state.sources[index]
-                        Button(source.title) { send("source", ["name":source.name, "kind":source.kind]) }
+                        Button(source.title) { send("source", ["name": source.name, "kind": source.kind]) }
                     }
                 } label: {
                     Label(layer.name, systemImage: "photo.on.rectangle").lineLimit(1)
@@ -270,7 +292,7 @@ private struct RemoteControls: View {
                 Menu {
                     ForEach(state.layers) { item in
                         Button(item.name, systemImage: item.id == layer.id ? "checkmark" : "square") {
-                            send("layer", ["layer":item.id])
+                            send("layer", ["layer": item.id])
                         }
                     }
                     Divider()
@@ -280,38 +302,51 @@ private struct RemoteControls: View {
                 }
                 Button("FX") { showFX = true }
             }
-            FocusXYPadView(selectedPair: $pair, params: liveParams ?? state.params?.value ?? .default,
-                           update: { params, discrete in
-                let point = pair.normalizedPoint(from: params)
-                let index = FocusXYPair.allCases.firstIndex(of: pair) ?? 0
-                liveParams = discrete ? nil : params
-                sample("xy", ["pair":index,"x":point.x,"y":point.y], final: discrete)
-            }, end: { finish("xy") })
+            FocusXYPadView(
+                selectedPair: $pair, params: liveParams ?? state.params?.value ?? .default,
+                update: { params, discrete in
+                    let point = pair.normalizedPoint(from: params)
+                    let index = FocusXYPair.allCases.firstIndex(of: pair) ?? 0
+                    liveParams = discrete ? nil : params
+                    sample("xy", ["pair": index, "x": point.x, "y": point.y], final: discrete)
+                }, end: { finish("xy") }
+            )
             .frame(height: 246)
             amountSlider("Opacity", type: "opacity", value: state.opacity ?? 1)
                 .sheet(isPresented: $showFX) {
                     NavigationStack {
                         List(state.effects, id: \.kind) { effect in
-                            Toggle(effect.label, isOn: Binding(get: { effect.enabled },
-                                set: { _ in send("fx", ["effect":effect.kind]) }))
+                            Toggle(
+                                effect.label,
+                                isOn: Binding(
+                                    get: { effect.enabled },
+                                    set: { _ in send("fx", ["effect": effect.kind]) }))
                             if effect.enabled {
-                                amountSlider("Intensity", type:"intensity", value:effect.amount, effect:effect.kind)
+                                amountSlider(
+                                    "Intensity", type: "intensity", value: effect.amount, effect: effect.kind)
                             }
                         }
                         .navigationTitle("Effects")
                         .toolbar { Button("Done") { showFX = false } }
                     }
                 }
-        } else { Text("Select a layer on the desktop") }
+        } else {
+            Text("Select a layer on the desktop")
+        }
     }
 
     private func amountSlider(_ label: String, type: String, value: Double, effect: String = "") -> some View {
-        let amount = drag?.latest["effect"] as? String == effect ? drag?.latest["amount"] as? Double ?? value : value
+        let amount =
+            drag?.latest["effect"] as? String == effect ? drag?.latest["amount"] as? Double ?? value : value
         return HStack {
             Text(label)
-            Slider(value: Binding(get: { amount }, set: {
-                sample(type, ["amount":$0, "effect":effect])
-            }), in: 0...1, onEditingChanged: { editing in if !editing { finish(type) } })
+            Slider(
+                value: Binding(
+                    get: { amount },
+                    set: {
+                        sample(type, ["amount": $0, "effect": effect])
+                    }), in: 0...1, onEditingChanged: { editing in if !editing { finish(type) } }
+            )
             .accessibilityLabel(label)
             Text(amount, format: .percent.precision(.fractionLength(0))).monospacedDigit()
         }
@@ -322,26 +357,28 @@ private struct RemoteControls: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack {
                     ForEach(state.scenes) { scene in
-                        Button(scene.name) { send("recall", ["id":scene.id, "transition":transition]) }
+                        Button(scene.name) { send("recall", ["id": scene.id, "transition": transition]) }
                             .tint(scene.id == state.active ? Palette.voltSurface : Palette.textSecondary)
                     }
                 }
             }
             HStack {
-                Button("Start", systemImage: "backward.end.fill") { send("seek", ["ticks":0]) }
+                Button("Start", systemImage: "backward.end.fill") { send("seek", ["ticks": 0]) }
                 Button(state.playing ? "Pause" : "Play", systemImage: state.playing ? "pause.fill" : "play.fill") {
-                    send("playing", ["on":!state.playing])
+                    send("playing", ["on": !state.playing])
                 }
-                Text(String(format:"%02d:%04.1f", state.ticks / 36000, Double(state.ticks % 36000)/600))
+                Text(String(format: "%02d:%04.1f", state.ticks / 36000, Double(state.ticks % 36000) / 600))
                     .font(.body.monospacedDigit())
-                Button("Loop", systemImage: "repeat") { send("loop", ["on":!state.loop]) }
+                Button("Loop", systemImage: "repeat") { send("loop", ["on": !state.loop]) }
                     .tint(state.loop ? Palette.voltSurface : Palette.textSecondary)
                 Spacer()
                 Menu {
                     ForEach(state.scenes) { scene in
-                        Button(scene.name) { send("append", ["id":scene.id]) }
+                        Button(scene.name) { send("append", ["id": scene.id]) }
                     }
-                } label: { Label("Add clip", systemImage:"plus") }
+                } label: {
+                    Label("Add clip", systemImage: "plus")
+                }
                 .disabled(state.scenes.isEmpty)
             }.labelStyle(.iconOnly)
             if state.duration > 0 {
@@ -353,36 +390,41 @@ private struct RemoteControls: View {
                             } label: {
                                 VStack(alignment: .leading) {
                                     Text(state.sceneName(clip.sceneID)).lineLimit(1)
-                                    Text(String(format:"%.1f s", Double(clip.durationTicks)/600)).font(.caption)
-                                }.frame(width: min(220, max(72, Double(clip.durationTicks)/90)))
+                                    Text(String(format: "%.1f s", Double(clip.durationTicks) / 600)).font(.caption)
+                                }.frame(width: min(220, max(72, Double(clip.durationTicks) / 90)))
                             }
                             .tint(clip.id == state.clip ? Palette.voltSurface : Palette.textSecondary)
                         }
                     }
                 }
                 if let audio = state.audio { Label(audio, systemImage: "waveform").lineLimit(1) }
-                Slider(value: Binding(get:{scrub ?? Double(state.ticks)}, set:{ value in
-                    scrub = value
-                    send("seek", ["ticks":value])
-                }), in:0...Double(state.duration), onEditingChanged:{ editing in
-                    if !editing { scrub = nil }
-                }).accessibilityLabel("Playhead")
+                Slider(
+                    value: Binding(
+                        get: { scrub ?? Double(state.ticks) },
+                        set: { value in
+                            scrub = value
+                            send("seek", ["ticks": value])
+                        }), in: 0...Double(state.duration),
+                    onEditingChanged: { editing in
+                        if !editing { scrub = nil }
+                    }
+                ).accessibilityLabel("Playhead")
             } else {
                 Text("Use + to add a scene to the timeline.").foregroundStyle(Palette.textSecondary)
             }
             Picker("Transition", selection: $transition) {
-                ForEach(["Cut","Fade","Dissolve"], id:\.self) { Text($0) }
+                ForEach(["Cut", "Fade", "Dissolve"], id: \.self) { Text($0) }
             }.pickerStyle(.segmented)
             if height != .compact {
                 HStack {
                     Text("Preview size")
-                    Slider(value:$preview, in:0.2...0.46).accessibilityLabel("Preview size")
+                    Slider(value: $preview, in: 0.2...0.46).accessibilityLabel("Preview size")
                 }
             }
         }
-        .sheet(item:$editing) { clip in
-            RemoteClipEditor(clip:clip, scenes:state.scenes) { id, ticks in
-                send("clip", ["id":clip.id,"sceneID":id,"ticks":ticks])
+        .sheet(item: $editing) { clip in
+            RemoteClipEditor(clip: clip, scenes: state.scenes) { id, ticks in
+                send("clip", ["id": clip.id, "sceneID": id, "ticks": ticks])
             }
         }
     }
@@ -399,18 +441,26 @@ private struct RemoteClipEditor: View {
     var body: some View {
         NavigationStack {
             Form {
-                Picker("Scene", selection:$sceneID) {
+                Picker("Scene", selection: $sceneID) {
                     ForEach(scenes) { scene in Text(scene.name).tag(scene.id) }
                 }
-                Stepper(String(format:"Duration %.1f s", Double(ticks)/600), value:$ticks, in:60...2_160_000, step:60)
+                Stepper(
+                    String(format: "Duration %.1f s", Double(ticks) / 600), value: $ticks, in: 60...2_160_000,
+                    step: 60)
             }.navigationTitle("Edit clip")
                 .toolbar {
-                    ToolbarItem(placement:.cancellationAction) { Button("Cancel") { dismiss() } }
-                    ToolbarItem(placement:.confirmationAction) {
-                        Button("Save") { save(sceneID,ticks); dismiss() }
+                    ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Save") {
+                            save(sceneID, ticks)
+                            dismiss()
+                        }
                     }
                 }
-                .onAppear { sceneID = clip.sceneID; ticks = clip.durationTicks }
+                .onAppear {
+                    sceneID = clip.sceneID
+                    ticks = clip.durationTicks
+                }
         }.presentationDetents([.medium])
     }
 }
