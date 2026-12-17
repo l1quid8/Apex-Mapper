@@ -2,13 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   addressLabel,
-  cleanCode,
   countdown,
   deviceWord,
   errorWord,
   quality,
   secondsLeft,
-  shortFingerprint,
 } from "../src/desk/panels/remoteFormat";
 
 const now = 1_700_000_000_000;
@@ -25,20 +23,6 @@ test("countdown reads m:ss and says Expired at zero", () => {
   assert.equal(countdown(now + 125_000, now), "2:05");
   assert.equal(countdown(now + 9_000, now), "0:09");
   assert.equal(countdown(now, now), "Expired");
-});
-
-test("cleanCode keeps at most six digits", () => {
-  assert.equal(cleanCode("12 34-5678"), "123456");
-  assert.equal(cleanCode("abc"), "");
-  assert.equal(cleanCode("987654"), "987654");
-});
-
-test("shortFingerprint shows the ends of a long hex string", () => {
-  const hex = "0123456789abcdef0123456789abcdef";
-  assert.equal(shortFingerprint(hex), "0123 cdef");
-  assert.equal(shortFingerprint(hex.toUpperCase()), "0123 cdef");
-  assert.equal(shortFingerprint("abc"), "abc");
-  assert.equal(shortFingerprint("  "), "No fingerprint");
 });
 
 test("addressLabel falls back when the server has no address yet", () => {

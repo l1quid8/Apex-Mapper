@@ -2,6 +2,10 @@ import XCTest
 import CryptoKit
 import Network
 import Security
+import ApexCore
+#if canImport(UIKit)
+import UIKit
+#endif
 @testable import ApexMapper
 
 // MARK: - Deterministic Mock Transport
@@ -51,6 +55,16 @@ private final class MockSocketConnection: RemoteSocketConnection, @unchecked Sen
         let cb = onEvent
         lock.unlock()
         guard !closed, let data = try? JSONSerialization.data(withJSONObject: object) else { return }
+        cb?(.message(data))
+    }
+
+    @MainActor
+    func deliverBinaryData(_ data: Data) {
+        lock.lock()
+        let closed = isClosed
+        let cb = onEvent
+        lock.unlock()
+        guard !closed else { return }
         cb?(.message(data))
     }
 
@@ -196,6 +210,13 @@ final class RemoteSessionTests: XCTestCase {
         }
     }
 
+    func testConnectTimeoutDoesNotLimitShowDuration() {
+        let config = URLSessionRemoteTransport.makeWebSocketConfiguration(timeout: 8)
+        XCTAssertEqual(config.timeoutIntervalForRequest, 8)
+        XCTAssertEqual(config.timeoutIntervalForResource, URLSessionConfiguration.ephemeral.timeoutIntervalForResource)
+        XCTAssertGreaterThan(config.timeoutIntervalForResource, 24 * 3600)
+    }
+
     func testSecTrustLeafDERFingerprintVerification() throws {
         let trustA = try RemoteTestCerts.makeTrust(derBase64: RemoteTestCerts.certADERBase64)
         let extracted = RemoteFingerprint.extractLeaf(from: trustA)
@@ -320,20 +341,419 @@ final class RemoteSessionTests: XCTestCase {
         let discreteID2 = socket.sentPayloads.last?["id"] as? String
         XCTAssertNotEqual(discreteID1, discreteID2, "Discrete commands must each use a unique UUID")
 
-        // Sequenced drag commands keep one gesture UUID across seq 0 -> intermediate -> final: true.
-        session.send(["action": "moveCorner", "seq": 0, "x": 10, "final": false])
-        let dragID0 = socket.sentPayloads.last?["id"] as? String
-        XCTAssertNil(socket.sentCoalesceKeys.last ?? nil, "seq 0 must never be coalesced")
+        let gesture = UUID().uuidString
+        var deliveries = Set<String>()
+        for seq in 0...2 {
+            session.send(["type": "move", "gesture": gesture, "seq": seq, "x": 0.5, "final": seq == 2])
+            guard let delivery = socket.sentPayloads.last?["id"] as? String else {
+                return XCTFail("Missing delivery ID")
+            }
+            XCTAssertTrue(deliveries.insert(delivery).inserted)
+            XCTAssertEqual(socket.sentCoalesceKeys.last ?? nil, seq == 1 ? gesture : nil)
+        }
+    }
 
-        session.send(["action": "moveCorner", "seq": 1, "x": 20, "final": false])
-        let dragID1 = socket.sentPayloads.last?["id"] as? String
-        XCTAssertEqual(dragID0, dragID1)
-        XCTAssertEqual(socket.sentCoalesceKeys.last ?? nil, dragID0, "Intermediate seq > 0 is coalescable by gesture ID")
+    func testPreviewFrameBinaryPacketParsingAndSessionDecode() async throws {
+        // Reject malformed headers, wrong magic, zero dimensions, and payloads over MAX_PREVIEW_FRAME_BYTES.
+        XCTAssertNil(RemotePreviewFrame.parsePacket(Data("BAD!000011".utf8)))
+        XCTAssertNil(RemotePreviewFrame.parsePacket(Data("APXF".utf8)))
+        var zeroDim = Data("APXF".utf8)
+        zeroDim.append(contentsOf: [0, 0, 1, 0, 0xFF, 0xD8])
+        XCTAssertNil(RemotePreviewFrame.parsePacket(zeroDim))
+        var oversized = Data("APXF".utf8)
+        oversized.append(contentsOf: [0x02, 0x80, 0x01, 0x68])
+        oversized.append(Data(repeating: 0xAA, count: RemotePreviewFrame.maxPayloadBytes + 1))
+        XCTAssertNil(RemotePreviewFrame.parsePacket(oversized))
 
-        session.send(["action": "moveCorner", "seq": 2, "x": 30, "final": true])
-        let dragID2 = socket.sentPayloads.last?["id"] as? String
-        XCTAssertEqual(dragID0, dragID2)
-        XCTAssertNil(socket.sentCoalesceKeys.last ?? nil, "final: true must never be coalesced")
+        // Build a valid 16x16 JPEG payload wrapped in APXF header.
+        #if canImport(UIKit)
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 16, height: 16))
+        let img = renderer.image { ctx in
+            UIColor.cyan.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 16, height: 16))
+        }
+        let jpeg = try XCTUnwrap(img.jpegData(compressionQuality: 0.7))
+        #else
+        let jpeg = Data([0xFF, 0xD8, 0xFF, 0xD9])
+        #endif
+
+        var packet = Data("APXF".utf8)
+        packet.append(contentsOf: [0x02, 0x80, 0x01, 0x68]) // 640 x 360 big-endian
+        packet.append(jpeg)
+
+        let parsed = try XCTUnwrap(RemotePreviewFrame.parsePacket(packet))
+        XCTAssertEqual(parsed.width, 640)
+        XCTAssertEqual(parsed.height, 360)
+        XCTAssertEqual(parsed.payload, jpeg)
+
+        // Live authenticated session decodes and publishes previewFrame; clears on local switch.
+        let cred = StoredRemoteCredential(
+            id: "desk-preview",
+            name: "Studio Mac",
+            address: "192.168.1.10:8443",
+            fingerprint: pinA,
+            token: "tok-preview"
+        )
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: InMemoryRemoteCredentialStore(initial: [cred]), transport: transport)
+        session.select("desk-preview")
+        let socket = try XCTUnwrap(transport.latestSocket)
+        socket.deliverOpen(verifiedFingerprint: pinA)
+        socket.deliverBinaryData(packet)
+
+        // Wait briefly for detached decode to publish on MainActor.
+        for _ in 0..<40 where session.previewFrame == nil {
+            try await Task.sleep(nanoseconds: 10_000_000)
+        }
+        XCTAssertEqual(session.previewFrame?.width, 640)
+        XCTAssertEqual(session.previewFrame?.height, 360)
+        XCTAssertEqual(session.previewFrame?.byteCount, jpeg.count)
+
+        session.select(nil)
+        XCTAssertNil(session.previewFrame)
+    }
+
+    func testPreviewDecodeStaleTaskCannotClobberReconnectOrRunConcurrently() async throws {
+        final class DecodeCoordinator: @unchecked Sendable {
+            let lock = NSLock()
+            let startedA = DispatchSemaphore(value: 0)
+            let releaseA = DispatchSemaphore(value: 0)
+            let startedB = DispatchSemaphore(value: 0)
+            let releaseB = DispatchSemaphore(value: 0)
+            var startedC = false
+            var activeConn2Count = 0
+            var maxConn2Concurrency = 0
+            #if canImport(UIKit)
+            let image: UIImage
+            init() {
+                let renderer = UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8))
+                self.image = renderer.image { ctx in
+                    UIColor.cyan.setFill()
+                    ctx.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
+                }
+            }
+            func decode(_ payload: Data) -> UIImage? {
+                let tag = payload.first ?? 0
+                if tag == 0x01 {
+                    startedA.signal()
+                    _ = releaseA.wait(timeout: .now() + 5)
+                    return image
+                }
+                lock.lock()
+                activeConn2Count += 1
+                maxConn2Concurrency = max(maxConn2Concurrency, activeConn2Count)
+                if tag == 0x03 { startedC = true }
+                lock.unlock()
+                if tag == 0x02 {
+                    startedB.signal()
+                    _ = releaseB.wait(timeout: .now() + 5)
+                }
+                lock.lock()
+                activeConn2Count -= 1
+                lock.unlock()
+                return image
+            }
+            #else
+            func decode(_ payload: Data) -> Bool {
+                let tag = payload.first ?? 0
+                if tag == 0x01 {
+                    startedA.signal()
+                    _ = releaseA.wait(timeout: .now() + 5)
+                    return true
+                }
+                lock.lock()
+                activeConn2Count += 1
+                maxConn2Concurrency = max(maxConn2Concurrency, activeConn2Count)
+                if tag == 0x03 { startedC = true }
+                lock.unlock()
+                if tag == 0x02 {
+                    startedB.signal()
+                    _ = releaseB.wait(timeout: .now() + 5)
+                }
+                lock.lock()
+                activeConn2Count -= 1
+                lock.unlock()
+                return true
+            }
+            #endif
+        }
+
+        func makePacket(width: Int, height: Int, tag: UInt8) -> Data {
+            var data = Data("APXF".utf8)
+            data.append(UInt8((width >> 8) & 0xFF))
+            data.append(UInt8(width & 0xFF))
+            data.append(UInt8((height >> 8) & 0xFF))
+            data.append(UInt8(height & 0xFF))
+            data.append(contentsOf: [tag, 0xD8, 0xFF, 0xD9])
+            return data
+        }
+
+        let coordinator = DecodeCoordinator()
+        let cred = StoredRemoteCredential(
+            id: "desk-race",
+            name: "Race Mac",
+            address: "192.168.1.30:8443",
+            fingerprint: pinA,
+            token: "tok-race"
+        )
+        let transport = MockRemoteTransport()
+        let session = RemoteSession(
+            credentialStore: InMemoryRemoteCredentialStore(initial: [cred]),
+            transport: transport,
+            deviceName: { "Test iPhone" },
+            connectTimeout: 5.0,
+            heartbeatInterval: 60.0,
+            heartbeatTimeout: 180.0,
+            observeAppLifecycle: false,
+            previewImageDecoder: { coordinator.decode($0) }
+        )
+
+        // Connection 1 starts decoding packet A (paused at gate A).
+        session.select("desk-race")
+        let socket1 = try XCTUnwrap(transport.latestSocket)
+        socket1.deliverOpen(verifiedFingerprint: pinA)
+        socket1.deliverBinaryData(makePacket(width: 320, height: 180, tag: 0x01))
+        XCTAssertEqual(coordinator.startedA.wait(timeout: .now() + 2), .success)
+
+        // Disconnect + reconnect tears down socket 1, clears preview, and opens socket 2.
+        socket1.deliverClose()
+        session.reconnect()
+        let socket2 = try XCTUnwrap(transport.latestSocket)
+        XCTAssertTrue(socket1 !== socket2)
+        socket2.deliverOpen(verifiedFingerprint: pinA)
+
+        // Connection 2 starts decoding packet B (paused at gate B).
+        socket2.deliverBinaryData(makePacket(width: 640, height: 360, tag: 0x02))
+        XCTAssertEqual(coordinator.startedB.wait(timeout: .now() + 2), .success)
+
+        // Stale task A finishes while task B is still in flight.
+        coordinator.releaseA.signal()
+        try await Task.sleep(nanoseconds: 50_000_000)
+
+        // Packet C arrives on connection 2 while B is still active: must queue behind B, never run concurrently.
+        socket2.deliverBinaryData(makePacket(width: 960, height: 540, tag: 0x03))
+        try await Task.sleep(nanoseconds: 50_000_000)
+        coordinator.lock.lock()
+        let startedCWhileBActive = coordinator.startedC
+        coordinator.lock.unlock()
+        XCTAssertFalse(startedCWhileBActive, "Stale task A must not clear active decode token while task B is in flight")
+        XCTAssertNil(session.previewFrame, "Stale task A must not publish frame after reconnect")
+
+        // Release task B -> B finishes, then C drains serially and becomes the final published frame.
+        coordinator.releaseB.signal()
+        for _ in 0..<60 where session.previewFrame?.width != 960 {
+            try await Task.sleep(nanoseconds: 10_000_000)
+        }
+        XCTAssertEqual(session.previewFrame?.width, 960)
+        XCTAssertEqual(session.previewFrame?.height, 540)
+        coordinator.lock.lock()
+        let peakConcurrency = coordinator.maxConn2Concurrency
+        coordinator.lock.unlock()
+        XCTAssertEqual(peakConcurrency, 1, "At most one preview decode may run at a time on the active connection")
+    }
+
+    func testRemoteProjectStoreUnifiesFullSuiteEditsAndProtectsLocalRecovery() throws {
+        let cred = StoredRemoteCredential(
+            id: "desk-unified",
+            name: "Stage Mac",
+            address: "192.168.1.20:8443",
+            fingerprint: pinA,
+            token: "tok-unified"
+        )
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: InMemoryRemoteCredentialStore(initial: [cred]), transport: transport)
+
+        let tempRecoveryDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("apex-remote-recovery-test-\(UUID().uuidString)", isDirectory: true)
+        let recoveryStore = ProjectRecoveryStore(directoryURL: tempRecoveryDir)
+        defer { try? FileManager.default.removeItem(at: tempRecoveryDir) }
+
+        let remoteStore = ProjectStore(
+            recoveryStore: recoveryStore,
+            restoreRecovery: false,
+            remoteSession: session
+        )
+        XCTAssertTrue(remoteStore.isRemote)
+
+        session.select("desk-unified")
+        let socket = try XCTUnwrap(transport.latestSocket)
+        socket.deliverOpen(verifiedFingerprint: pinA)
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+
+        var desktopDoc = PresetLoader.makeBuiltIn(.starterCube)
+        desktopDoc.name = "Desktop Show"
+        let docData = try JSONEncoder().encode(desktopDoc)
+        let docObj = try JSONSerialization.jsonObject(with: docData)
+        let firstWarpID = try XCTUnwrap(desktopDoc.mapping.warpViews.first?.warpID)
+
+        let snapPayload: [String: Any] = [
+            "revision": 7,
+            "project": "Desktop Show",
+            "output": ["x": 1920, "y": 1080],
+            "aspect": 16.0 / 9.0,
+            "connected": true,
+            "grid": false,
+            "showBorder": false,
+            "timelinePreview": false,
+            "surface": firstWarpID,
+            "corner": 0,
+            "undo": true,
+            "redo": false,
+            "undoTimeline": false,
+            "redoTimeline": false,
+            "playing": false,
+            "loop": false,
+            "ticks": 0,
+            "sources": [
+                ["name": "flowGradient", "title": "Flow Gradient", "kind": "shader"],
+                ["name": "stage-loop.mp4", "title": "stage-loop.mp4", "kind": "video"],
+            ],
+            "document": docObj,
+        ]
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": snapPayload])
+
+        XCTAssertTrue(session.canEdit)
+        XCTAssertEqual(remoteStore.document.name, "Desktop Show")
+        XCTAssertEqual(remoteStore.selectedWarpID, firstWarpID)
+        XCTAssertTrue(remoteStore.canUndo)
+        XCTAssertFalse(remoteStore.canRedo)
+        XCTAssertTrue(remoteStore.isExternalDisplayConnected)
+        XCTAssertEqual(remoteStore.remoteMediaSources.map(\.name), ["stage-loop.mp4"])
+
+        // 1. Continuous corner drag uses lightweight `warp` packets with seq 0..N and final:true,
+        //    and ignores same-revision 50ms snapshot echoes mid-drag.
+        let beforeDragCount = socket.sentPayloads.count
+        let movedPt = NormalizedPoint(x: 0.22, y: 0.21)
+        remoteStore.updateCorner(warpID: firstWarpID, cornerIndex: 0, rawPoint: movedPt, clampToCanvas: false)
+        // Deliver stale echo of same revision mid-drag -> local drag position must not snap back!
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": snapPayload])
+        XCTAssertEqual(remoteStore.selectedWarp?.points[0].x ?? 0, movedPt.x, accuracy: 0.03)
+        remoteStore.endInteractiveDrag()
+
+        let dragCommands = socket.sentPayloads.dropFirst(beforeDragCount).compactMap { $0["command"] as? [String: Any] }
+        XCTAssertEqual(dragCommands.count, 2)
+        XCTAssertEqual(dragCommands[0]["type"] as? String, "warp")
+        XCTAssertEqual(dragCommands[0]["seq"] as? Int, 0)
+        XCTAssertEqual(dragCommands[0]["final"] as? Bool, false)
+        XCTAssertEqual(dragCommands[1]["type"] as? String, "warp")
+        XCTAssertEqual(dragCommands[1]["seq"] as? Int, 1)
+        XCTAssertEqual(dragCommands[1]["final"] as? Bool, true)
+        XCTAssertEqual(dragCommands[0]["gesture"] as? String, dragCommands[1]["gesture"] as? String)
+
+        // Deliver another stale same-revision echo AFTER release before desktop finishes `final: true`:
+        // optimistic released geometry must still hold without snapping back!
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": snapPayload])
+        XCTAssertEqual(remoteStore.selectedWarp?.points[0].x ?? 0, movedPt.x, accuracy: 0.03)
+        XCTAssertEqual(remoteStore.remotePendingFinalRevision, 7)
+
+        // Once desktop processes `final: true` and publishes revision 8, authoritative state applies.
+        var committedDoc = desktopDoc
+        committedDoc.mapping.warpViews[0].points[0] = NormalizedPoint(x: 0.23, y: 0.215)
+        let committedDocObj = try JSONSerialization.jsonObject(with: try JSONEncoder().encode(committedDoc))
+        var snapRev8 = snapPayload
+        snapRev8["revision"] = 8
+        snapRev8["document"] = committedDocObj
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": snapRev8])
+        XCTAssertNil(remoteStore.remotePendingFinalRevision)
+        XCTAssertEqual(remoteStore.selectedWarp?.points[0].x ?? 0, 0.23, accuracy: 0.001)
+
+        // Failed ack also clears any pending final tombstone so a same-revision snapshot is never stuck.
+        let movedAgain = NormalizedPoint(x: 0.24, y: 0.22)
+        remoteStore.updateCorner(warpID: firstWarpID, cornerIndex: 0, rawPoint: movedAgain, clampToCanvas: false)
+        remoteStore.endInteractiveDrag()
+        XCTAssertEqual(remoteStore.remotePendingFinalRevision, 8)
+        let failedCmdID = try XCTUnwrap(socket.sentPayloads.last?["id"] as? String)
+        socket.deliverServerJSON(["type": "ack", "id": failedCmdID, "ok": false, "error": "Invalid surface geometry"])
+        XCTAssertNil(remoteStore.remotePendingFinalRevision)
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": snapRev8])
+        XCTAssertEqual(remoteStore.selectedWarp?.points[0].x ?? 0, 0.23, accuracy: 0.001)
+
+        // 2. Full-suite actions (Add Shape, Capture Scene, Test Pattern, Border, Undo) emit expected commands.
+        let beforeSuite = socket.sentPayloads.count
+        _ = remoteStore.addStudioShape(.square)
+        _ = remoteStore.captureScene(name: "Chorus")
+        remoteStore.toggleTestPattern()
+        remoteStore.preferences.showBorder = true
+        remoteStore.undo()
+
+        let suiteTypes = socket.sentPayloads.dropFirst(beforeSuite).compactMap {
+            ($0["command"] as? [String: Any])?["type"] as? String
+        }
+        XCTAssertEqual(suiteTypes, ["document", "document", "testPattern", "showBorder", "undo"])
+
+        // 3. Remote store must NEVER write to local iPhone recovery storage.
+        XCTAssertFalse(FileManager.default.fileExists(atPath: tempRecoveryDir.path))
+
+        // 4. Losing control freezes edits immediately with zero outbound commands.
+        socket.deliverServerJSON(["type": "role", "controlling": false])
+        XCTAssertFalse(session.canEdit)
+        let frozenCount = socket.sentPayloads.count
+        _ = remoteStore.addStudioShape(.circle)
+        remoteStore.undo()
+        XCTAssertEqual(socket.sentPayloads.count, frozenCount)
+    }
+
+    func testPairingFailureNamesNewMachineAndCannotRevokePreviousMachine() throws {
+        let cred = StoredRemoteCredential(id: "a", name: "Studio", address: "192.168.1.10:8443",
+                                          fingerprint: pinA, token: "saved")
+        let store = InMemoryRemoteCredentialStore(initial: [cred])
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: store, transport: transport)
+        session.select("a")
+        let qr = #"{"v":1,"address":"192.168.1.11:8443","fingerprint":"\#(pinB)","code":"482195","name":"Venue"}"#
+        for failure in ["closed", "denied", "revoked"] {
+            session.pair(qr: qr)
+            let socket = try XCTUnwrap(transport.latestSocket)
+            socket.deliverOpen(verifiedFingerprint: pinB)
+            socket.deliverServerJSON(["type": "role", "controlling": true])
+            socket.deliverServerJSON(["type": "snapshot", "snapshot": ["revision": 1]])
+            XCTAssertFalse(session.canEdit)
+            if failure == "closed" { socket.deliverClose() }
+            else { socket.deliverServerJSON(["type": "error", "error": failure]) }
+            XCTAssertEqual(session.state, "error")
+            XCTAssertTrue(session.message.contains("Venue"))
+            XCTAssertEqual(store.load().map(\.id), ["a"])
+            XCTAssertEqual(session.selectedID, "a")
+            session.select("a")
+            XCTAssertEqual(session.state, "connecting")
+            XCTAssertEqual(transport.connectCalls.last?.expectedFingerprint, pinA)
+        }
+    }
+
+    func testBurstBoundsOutstandingMovesAndNeverSendsPastReleaseOrTransfer() throws {
+        let cred = StoredRemoteCredential(id: "a", name: "Studio", address: "192.168.1.10:8443",
+                                          fingerprint: pinA, token: "saved")
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: InMemoryRemoteCredentialStore(initial: [cred]), transport: transport)
+        session.select("a")
+        let socket = try XCTUnwrap(transport.latestSocket)
+        socket.deliverOpen(verifiedFingerprint: pinA)
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": ["revision": 1]])
+        func send(_ seq: Int, final: Bool = false) {
+            session.send(["type": "seek", "gesture": "scrub", "seq": seq, "ticks": seq, "final": final])
+        }
+        func lastSequence() -> Int? { (socket.sentPayloads.last?["command"] as? [String: Any])?["seq"] as? Int }
+        let start = socket.sentPayloads.count
+        for seq in 0...500 { send(seq) }
+        XCTAssertLessThan(socket.sentPayloads.count - start, 20)
+        let ack = try XCTUnwrap(socket.sentPayloads.last?["id"] as? String)
+        socket.deliverServerJSON(["type": "ack", "id": ack, "ok": true])
+        XCTAssertEqual(lastSequence(), 500)
+        for seq in 501...1000 { send(seq) }
+        let late = try XCTUnwrap(socket.sentPayloads.last?["id"] as? String)
+        send(1001, final: true)
+        XCTAssertEqual(lastSequence(), 1001)
+        socket.deliverServerJSON(["type": "ack", "id": late, "ok": true])
+        XCTAssertEqual(lastSequence(), 1001)
+        for seq in 0...100 { send(seq) }
+        let old = try XCTUnwrap(socket.sentPayloads.last?["id"] as? String)
+        let total = socket.sentPayloads.count
+        socket.deliverServerJSON(["type": "role", "controlling": false])
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": ["revision": 2]])
+        socket.deliverServerJSON(["type": "ack", "id": old, "ok": true])
+        XCTAssertEqual(socket.sentPayloads.count, total)
     }
 
     // MARK: - Manual Host + Code Fingerprint Confirmation Before Sending Code

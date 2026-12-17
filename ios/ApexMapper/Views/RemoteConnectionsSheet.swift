@@ -7,6 +7,7 @@ struct RemoteConnectionsSheet: View {
     @State private var scanning = false
     @State private var manual = false
     @State private var unavailable = false
+    @State private var invalidQR = false
     @State private var address = ""
     @State private var code = ""
     @State private var scanned = ""
@@ -18,10 +19,14 @@ struct RemoteConnectionsSheet: View {
                 Section("Pair a machine") {
                     Button("Scan QR Code", systemImage: "qrcode.viewfinder") {
                         Task { @MainActor in
+                            invalidQR = false
                             let allowed = await AVCaptureDevice.requestAccess(for: .video)
                             unavailable = !allowed || AVCaptureDevice.default(for: .video) == nil
                             scanning = !unavailable
                         }
+                    }
+                    if invalidQR {
+                        Text("Unrecognized code. Scan the QR code in the desktop Phones panel.")
                     }
                     if unavailable {
                         Text("Camera unavailable. Check Camera access in Settings or enter the pairing code.")
@@ -31,6 +36,7 @@ struct RemoteConnectionsSheet: View {
                             .textInputAutocapitalization(.never).autocorrectionDisabled()
                         TextField("Six-digit code", text: $code).keyboardType(.numberPad)
                         Button("Check desktop identity") {
+                            scanned = ""
                             remote.pair(address: address, code: code)
                             code = ""
                         }.disabled(address.isEmpty || code.count != 6 || !code.allSatisfy(\.isNumber))
@@ -39,6 +45,9 @@ struct RemoteConnectionsSheet: View {
                         "On the desktop, open Project → Phones and choose Pair a phone. Both devices need the same local network."
                     )
                     .font(.footnote).foregroundStyle(.secondary)
+                }
+                if remote.state == "connected", let machine = remote.selectedMachine {
+                    Label("Connected to " + machine.name, systemImage: "checkmark.circle")
                 }
                 if let identity = remote.confirmation {
                     identitySection(identity.name, identity.address, identity.fingerprint)
@@ -79,7 +88,7 @@ struct RemoteConnectionsSheet: View {
                         onPayload: { payload in
                             scanning = false
                             if RemoteQRPayload.parse(payload) == nil {
-                                unavailable = true
+                                invalidQR = true
                             } else {
                                 if remote.confirmation != nil { remote.cancel() }
                                 scanned = payload

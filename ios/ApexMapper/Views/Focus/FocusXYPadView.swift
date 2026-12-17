@@ -129,11 +129,14 @@ struct FocusXYPadView: View {
         begin = {}
     }
 
-    /// Live gesture state. `@GestureState` resets on its own when a parent scroll view
-    /// steals the pan and SwiftUI cancels the gesture without calling `onEnded`.
-    @GestureState private var isDragging = false
-    @State private var hasActiveGesture = false
+    @State private var isDragging = false
+    @GestureState private var tracking = false
 
+    private func finishDrag() {
+        guard isDragging else { return }
+        isDragging = false
+        end()
+    }
 
     var body: some View {
         let pt = selectedPair.normalizedPoint(from: params)
@@ -267,14 +270,12 @@ struct FocusXYPadView: View {
                     .stroke(ApexTheme.Palette.stageWash(isDragging ? 0.28 : 0.13), lineWidth: 1)
             )
             .contentShape(Rectangle())
-            // High priority so the enclosing deck scroll view can never steal the pan and
-            // cancel the drag half way through a value change.
             .highPriorityGesture(
                 DragGesture(minimumDistance: 0)
-                    .updating($isDragging) { _, active, _ in active = true }
+                    .updating($tracking) { _, active, _ in active = true }
                     .onChanged { value in
-                        if !hasActiveGesture {
-                            hasActiveGesture = true
+                        if !isDragging {
+                            isDragging = true
                             begin()
                         }
                         let nx = Double((value.location.x - inset) / usableW)
@@ -283,14 +284,13 @@ struct FocusXYPadView: View {
                         selectedPair.apply(x: nx, y: ny, to: &next)
                         update(next, false)
                     }
-                    .onEnded { _ in releaseGesture() }
+                    .onEnded { _ in finishDrag() }
             )
+            // A cancelled recognizer resets GestureState without calling onEnded.
+            .onChange(of: tracking) { _, active in if !active { finishDrag() } }
+            .onDisappear { finishDrag() }
         }
         .frame(minHeight: 120)
-        // A cancelled gesture resets `isDragging` without ever calling `onEnded`.
-        .onChange(of: isDragging) { _, active in
-            if !active { releaseGesture() }
-        }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(selectedPair.rawValue) XY pad")
         .accessibilityValue("\(selectedPair.horizontalTitle) \(selectedPair.formattedX(from: params)), \(selectedPair.verticalTitle) \(selectedPair.formattedY(from: params))")
@@ -309,13 +309,6 @@ struct FocusXYPadView: View {
             selectedPair.reset(in: &next)
             update(next, true)
         }
-    }
-
-    /// Ends the gesture exactly once, whether it ended normally or was cancelled mid-drag.
-    private func releaseGesture() {
-        guard hasActiveGesture else { return }
-        hasActiveGesture = false
-        end()
     }
 
     private func adjustFromAccessibility(dx: Double, dy: Double) {

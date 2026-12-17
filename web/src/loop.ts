@@ -39,7 +39,7 @@ export function useStudioLoop(
             const playing =
               !app.interrupted &&
               !!active &&
-              (app.mode !== "Stage" || app.mapPad) &&
+              (app.mode !== "Stage" || app.mapPad || !!renderer.previewSink) &&
               (!app.isTimelinePreviewActive || app.isPlaying);
             if (document.hidden || !playing || active?.apexAdjust.speed === 0) {
               if (!v.paused) v.pause();

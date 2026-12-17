@@ -72,6 +72,12 @@ final class ProjectStore: ObservableObject {
     @Published private(set) var editingReturnTicks: Int64?
     @Published var preferences: StudioPreferences = ProjectStore.loadSavedPreferences() {
         didSet {
+            if isRemote {
+                if !isApplyingRemoteSnapshot, preferences.showBorder != oldValue.showBorder {
+                    sendRemoteCommand(["type": "showBorder", "on": preferences.showBorder])
+                }
+                return
+            }
             ApexTheme.interfaceStyle = preferences.interfaceStyle
             ApexTheme.accentHex = preferences.accentHex
             ApexTheme.appearance = preferences.appearance
@@ -95,6 +101,23 @@ final class ProjectStore: ObservableObject {
     @Published internal(set) var meterStatus: MeterStatus
     let outputMeter: OutputMeter
     internal var paywallCancellables: Set<AnyCancellable> = []
+
+    // MARK: Remote Backing (ProjectStore+Remote.swift)
+    internal let remoteSession: RemoteSession?
+    @Published internal(set) var remoteMediaSources: [RemoteMediaSource] = []
+    @Published internal(set) var remoteCanUndo: Bool = false
+    @Published internal(set) var remoteCanRedo: Bool = false
+    @Published internal(set) var remoteCanUndoTimeline: Bool = false
+    @Published internal(set) var remoteCanRedoTimeline: Bool = false
+    @Published internal(set) var remoteAspectRatio: Double? = nil
+    internal var isApplyingRemoteSnapshot: Bool = false
+    internal var remoteRevision: Int = 0
+    internal var remoteCancellables: Set<AnyCancellable> = []
+    internal var remoteGesture: RemoteGestureState? = nil
+    internal var remotePendingFinalRevision: Int? = nil
+    internal var remotePendingUndoIsTimeline: Bool = false
+    internal var remoteLastTimelinePreviewActive: Bool = false
+    internal var lastAppliedRemoteSnapshot: [String: Any]? = nil
     #if canImport(UIKit)
     @Published var mappingBackgroundImage: UIImage?
     #endif
@@ -146,32 +169,38 @@ final class ProjectStore: ObservableObject {
 
     private static let timestampFormatter = ISO8601DateFormatter()
 
-    var canUndo: Bool { !undoStack.isEmpty }
-    var canRedo: Bool { !redoStack.isEmpty }
-    var canUndoTimeline: Bool { undoStack.last?.isTimelineEdit == true }
-    var canRedoTimeline: Bool { redoStack.last?.isTimelineEdit == true }
+    var canUndo: Bool { isRemote ? remoteCanUndo : !undoStack.isEmpty }
+    var canRedo: Bool { isRemote ? remoteCanRedo : !redoStack.isEmpty }
+    var canUndoTimeline: Bool { isRemote ? remoteCanUndoTimeline : undoStack.last?.isTimelineEdit == true }
+    var canRedoTimeline: Bool { isRemote ? remoteCanRedoTimeline : redoStack.last?.isTimelineEdit == true }
 
     init(
         document: MappingDocument = PresetLoader.makeBuiltIn(.starterCube),
         mediaStore: MediaAssetStore = .shared,
         recoveryStore: ProjectRecoveryStore = .shared,
         restoreRecovery: Bool = false,
-        outputMeter: OutputMeter? = nil
+        outputMeter: OutputMeter? = nil,
+        remoteSession: RemoteSession? = nil
     ) {
+        self.remoteSession = remoteSession
         let meter = outputMeter ?? OutputMeter(persistence: InMemoryMeterPersistence(), clock: ManualClock())
         self.outputMeter = meter
         self.meterStatus = meter.status
         self.mediaStore = mediaStore
         self.recoveryStore = recoveryStore
         self.renderClock = SharedRenderClock()
-        self.videoPool = MTLCreateSystemDefaultDevice().map {
-            SlotVideoPlaybackPool(device: $0, mediaStore: mediaStore)
+        if remoteSession == nil {
+            self.videoPool = MTLCreateSystemDefaultDevice().map {
+                SlotVideoPlaybackPool(device: $0, mediaStore: mediaStore)
+            }
+        } else {
+            self.videoPool = nil
         }
 
         let initialDocument: MappingDocument
         var initialStatusMessage: String?
 
-        if restoreRecovery {
+        if restoreRecovery && remoteSession == nil {
             switch recoveryStore.loadLatest() {
             case .loaded(let recovered):
                 initialDocument = Self.normalizedDocument(recovered)
@@ -189,17 +218,21 @@ final class ProjectStore: ObservableObject {
         self.presentationDocument = initialDocument
         self.selectedWarpID = initialDocument.mapping.warpViews.first?.warpID
         self.statusMessage = initialStatusMessage
-        ApexTheme.interfaceStyle = self.preferences.interfaceStyle
-        ApexTheme.accentHex = self.preferences.accentHex
-        ApexTheme.appearance = self.preferences.appearance
-        if restoreRecovery && self.preferences.interfaceStyle == .focus {
-            let isCalibration = initialDocument.name == PresetLoader.BuiltInPreset.calibrationQuad.rawValue
-            self.editorMode = isCalibration ? .mapping : .play
-        }
+        if let remoteSession {
+            bindRemoteSession(remoteSession)
+        } else {
+            ApexTheme.interfaceStyle = self.preferences.interfaceStyle
+            ApexTheme.accentHex = self.preferences.accentHex
+            ApexTheme.appearance = self.preferences.appearance
+            if restoreRecovery && self.preferences.interfaceStyle == .focus {
+                let isCalibration = initialDocument.name == PresetLoader.BuiltInPreset.calibrationQuad.rawValue
+                self.editorMode = isCalibration ? .mapping : .play
+            }
 
-        refreshPresentationAndMedia(forceVideoSeek: false)
-        registerLifecycleObservers()
-        bindPaywall()
+            refreshPresentationAndMedia(forceVideoSeek: false)
+            registerLifecycleObservers()
+            bindPaywall()
+        }
     }
 
     deinit {
@@ -279,7 +312,23 @@ final class ProjectStore: ObservableObject {
 
     // MARK: - Undo / Redo & Single-Gesture Grouping
 
+    internal func resetUndoGroupDepthForRemote() {
+        undoGroupDepth = 0
+        hasRecordedSnapshotInCurrentUndoGroup = false
+        pendingGroupSnapshot = nil
+    }
+
     func beginUndoGroup(timeline: Bool = false) {
+        if isRemote {
+            guard canEditRemote else { return }
+            if undoGroupDepth == 0 {
+                startRemoteGesture(implicit: false, timeline: timeline)
+            } else if timeline {
+                remoteGesture?.timeline = true
+            }
+            undoGroupDepth += 1
+            return
+        }
         if undoGroupDepth == 0 {
             hasRecordedSnapshotInCurrentUndoGroup = false
             pendingGroupSnapshot = UndoSnapshot(
@@ -292,6 +341,14 @@ final class ProjectStore: ObservableObject {
     }
 
     func endUndoGroup() {
+        if isRemote {
+            guard undoGroupDepth > 0 else { return }
+            undoGroupDepth -= 1
+            if undoGroupDepth == 0 {
+                finishRemoteGesture()
+            }
+            return
+        }
         guard undoGroupDepth > 0 else { return }
         undoGroupDepth -= 1
         if undoGroupDepth == 0 {
@@ -305,6 +362,13 @@ final class ProjectStore: ObservableObject {
     }
 
     func pushUndoSnapshot(timeline: Bool = false) {
+        if isRemote {
+            if timeline {
+                remotePendingUndoIsTimeline = true
+                remoteGesture?.timeline = true
+            }
+            return
+        }
         if undoGroupDepth > 0 {
             if hasRecordedSnapshotInCurrentUndoGroup {
                 return
@@ -337,6 +401,12 @@ final class ProjectStore: ObservableObject {
     }
 
     func undo() {
+        if isRemote {
+            guard canEditRemote, canUndo else { return }
+            cancelLocalRemoteGesture()
+            sendRemoteCommand(["type": "undo"])
+            return
+        }
         guard let previous = undoStack.popLast() else { return }
         if isPlaying {
             pause()
@@ -383,6 +453,12 @@ final class ProjectStore: ObservableObject {
     }
 
     func redo() {
+        if isRemote {
+            guard canEditRemote, canRedo else { return }
+            cancelLocalRemoteGesture()
+            sendRemoteCommand(["type": "redo"])
+            return
+        }
         guard let next = redoStack.popLast() else { return }
         if isPlaying {
             pause()
@@ -433,8 +509,39 @@ final class ProjectStore: ObservableObject {
     internal func commitDocumentMutation(
         syncShowFromActiveBank: Bool = true,
         scheduleImmediateRecovery: Bool = false,
-        forceVideoSeek: Bool = false
+        forceVideoSeek: Bool = false,
+        remoteWarpID: String? = nil
     ) {
+        if isRemote {
+            guard !isApplyingRemoteSnapshot else { return }
+            guard canEditRemote else {
+                restoreFromLastRemoteSnapshot()
+                return
+            }
+            if syncShowFromActiveBank {
+                if isPlaying {
+                    setIsPlaying(false)
+                }
+                if isTimelinePreviewActive {
+                    setIsTimelinePreviewActive(false)
+                }
+            }
+            var updated = document
+            if syncShowFromActiveBank {
+                ShowTimelineEngine.synchronizeShowFromActiveBank(&updated.play)
+            } else {
+                ShowTimelineEngine.synchronizeActiveBankFromShow(&updated.play)
+            }
+            document = updated
+            clampTransportToTimeline()
+            refreshPresentationAndMedia(forceVideoSeek: false)
+            sendRemoteMutation(
+                syncShowFromActiveBank: syncShowFromActiveBank,
+                scheduleImmediateRecovery: scheduleImmediateRecovery,
+                warpID: remoteWarpID
+            )
+            return
+        }
         if undoGroupDepth > 0 && !hasRecordedSnapshotInCurrentUndoGroup,
            let snapshot = pendingGroupSnapshot {
             hasRecordedSnapshotInCurrentUndoGroup = true
@@ -481,6 +588,7 @@ final class ProjectStore: ObservableObject {
         let previousScenes = presentationDocument.play.show?.scenes
         let previousClips = presentationDocument.play.show?.clips
         presentationDocument = nextPresentation
+        if isRemote { return }
 
         // File checks are needed only when the set of referenced videos changes.
         // Scrubbing or dragging a handle should never probe every file in the show.
@@ -579,6 +687,7 @@ final class ProjectStore: ObservableObject {
     }
 
     internal func scheduleRecoverySave(immediate: Bool) {
+        guard !isRemote else { return }
         recoverySaveTask?.cancel()
         recoverySaveTask = nil
 
@@ -600,6 +709,7 @@ final class ProjectStore: ObservableObject {
     }
 
     func flushRecoverySave() {
+        guard !isRemote else { return }
         recoverySaveTask?.cancel()
         recoverySaveTask = nil
 
@@ -608,6 +718,7 @@ final class ProjectStore: ObservableObject {
     }
 
     func clearRecoveryData() {
+        guard !isRemote else { return }
         recoverySaveTask?.cancel()
         recoverySaveTask = nil
         try? recoveryStore.clear()
@@ -637,6 +748,7 @@ final class ProjectStore: ObservableObject {
     }
 
     func selectWarp(_ warpID: String?) {
+        if isRemote && !isApplyingRemoteSnapshot && !canEditRemote { return }
         if selectedWarpID != warpID {
             selectedCornerIndex = nil
         }
@@ -651,6 +763,9 @@ final class ProjectStore: ObservableObject {
         }
         if changed {
             refreshPresentationAndMedia(forceVideoSeek: false)
+        }
+        if isRemote, !isApplyingRemoteSnapshot, let warpID {
+            sendRemoteCommand(["type": "surface", "surface": warpID])
         }
     }
 
@@ -695,7 +810,7 @@ final class ProjectStore: ObservableObject {
         selectedCornerIndex = cornerIndex
         document.mapping.warpViews[warpIdx] = candidateWarp
         activeSnapTarget = snapResult.target
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false, remoteWarpID: warpID)
     }
 
     /// Rigidly translates a warp inside `bounds` (defaults to `canvasRect`) without distorting its shape,
@@ -731,11 +846,17 @@ final class ProjectStore: ObservableObject {
                 NormalizedPoint(x: $0.x + clamped.deltaX, y: $0.y + clamped.deltaY)
             }
         }
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false, remoteWarpID: warpID)
     }
 
     func endInteractiveDrag() {
         activeSnapTarget = nil
+        if isRemote {
+            if remoteGesture?.implicit == true {
+                finishRemoteGesture()
+            }
+            return
+        }
         scheduleRecoverySave(immediate: true)
     }
 

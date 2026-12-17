@@ -113,6 +113,7 @@ struct FocusRemoteStatusLine: View {
     }
 
     private var text: String {
+        if let error = remote.lastAckError, remote.canEdit { return error }
         if let machine = remote.selectedMachine {
             switch remote.state {
             case "offline": return "\(machine.name) · Offline"
@@ -157,7 +158,6 @@ struct FocusRemoteStatusLine: View {
 /// Quick swap. Targets only: no settings, no About, no version.
 struct FocusTargetSwitcher: View {
     @ObservedObject var remote: RemoteSession
-    let onPair: () -> Void
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -182,8 +182,6 @@ struct FocusTargetSwitcher: View {
                         .padding(.top, 2)
                     ForEach(remote.machines) { machine in
                         Button {
-                            // Always hand it to the session: it already guards live states and
-                            // reconnects anything offline, revoked or in error.
                             remote.select(machine.id)
                             dismiss()
                         } label: {
@@ -201,29 +199,9 @@ struct FocusTargetSwitcher: View {
                 }
 
                 if remote.machines.isEmpty {
-                    Text("No machines yet. Pair one in General Settings → Remote Connections.")
-                        .font(.system(size: 13))
+                    Text("Pair a machine in General Settings → Remote Connections.")
                         .foregroundStyle(FocusTheme.Palette.textSecondary)
                 }
-
-                Button {
-                    dismiss()
-                    onPair()
-                } label: {
-                    HStack(spacing: 8) {
-                        Image(systemName: "qrcode")
-                            .font(.system(size: 15, weight: .semibold))
-                        Text("Pair a machine")
-                            .font(.system(size: 15, weight: .semibold))
-                        Spacer()
-                    }
-                    .foregroundStyle(FocusTheme.Palette.voltInk)
-                    .padding(.horizontal, 14)
-                    .frame(minHeight: 48)
-                    .background(FocusTheme.Palette.volt, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                }
-                .buttonStyle(ApexPressStyle())
-                .padding(.top, 4)
             }
         }
         .padding(16)
