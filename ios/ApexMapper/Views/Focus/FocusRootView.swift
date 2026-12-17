@@ -258,6 +258,7 @@ struct FocusRootView: View {
                     .contentShape(Rectangle())
                     .onTapGesture(perform: dismissSwitcher)
                     .transition(.opacity)
+                    .zIndex(2)
 
                 FocusTargetSwitcher(remote: remote, onPicked: dismissSwitcher)
                     .frame(maxHeight: 320)
