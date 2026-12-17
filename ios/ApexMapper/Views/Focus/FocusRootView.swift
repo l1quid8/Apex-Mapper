@@ -39,68 +39,8 @@ struct FocusRootView: View {
     }
 
     var body: some View {
-        ZStack {
-            if isHUDHidden {
-                hiddenHUDStage
-            } else {
-                VStack(spacing: 0) {
-                    FocusHeaderView(
-                        store: activeStore,
-                        activeTab: activeTab,
-                        onSelectTab: selectTab,
-                        onOpenProject: { showProjectSheet = true },
-                        onOpenProjector: { showProjectorSettings = true },
-                        onOpenTargets: { showSwitcher = true }
-                    )
-                    .zIndex(2)
-
-                    banners
-
-                    Group {
-                        switch activeTab {
-                        case .map:
-                            FocusMapWorkspaceView(
-                                store: activeStore,
-                                onHideHUD: { isHUDHidden = true }
-                            )
-                        case .play:
-                            FocusPlayWorkspaceView(
-                                store: activeStore,
-                                onOpenBrowser: { adding in
-                                    addingVisual = adding
-                                    showBrowser = true
-                                },
-                                onOpenScenes: openScenes,
-                                onHideHUD: { isHUDHidden = true }
-                            )
-                        case .show:
-                            VStack(spacing: 0) {
-                                showScenesStrip
-                                ShowHost(store: activeStore) {
-                                    selectTab(.play)
-                                }
-                            }
-                        }
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .disabled(remote.isRemote && remote.isFrozen)
-                    .allowsHitTesting(!(remote.isRemote && remote.isFrozen))
-                    .overlay {
-                        if remote.isRemote, remote.isFrozen {
-                            ZStack {
-                                Color.black.opacity(remote.state == "watching" ? 0.25 : 0.55)
-                                    .ignoresSafeArea()
-                                frozenOverlay
-                            }
-                        }
-                    }
-
-                    FocusRemoteStatusLine(remote: remote, resolution: remote.isRemote ? remote.outputLabel : store.preferences.outputResolution.rawValue)
-                }
-                .background(FocusTheme.Palette.obsidian.ignoresSafeArea())
-            }
-        }
-        .environment(\.thumbnailRevision, activeStore.mediaRevision)
+        content
+            .environment(\.thumbnailRevision, activeStore.mediaRevision)
         .onAppear {
             syncLocalDisplayPrefsToRemote()
             if !hasSyncedInitialTab {
@@ -172,10 +112,6 @@ struct FocusRootView: View {
         .sheet(isPresented: $showGeneralSettings) {
             GeneralSettingsSheet(store: store)
         }
-        .sheet(isPresented: $showSwitcher) {
-            FocusTargetSwitcher(remote: remote)
-                .presentationDetents([.medium, .large])
-        }
         .onChange(of: remote.selectedID) { _, id in
             if id == nil {
                 syncTabFromStore()
@@ -225,6 +161,126 @@ struct FocusRootView: View {
         remoteStore.preferences.disableAppAnimations = store.preferences.disableAppAnimations
         remoteStore.isApplyingRemoteSnapshot = false
     }
+
+    private func toggleProjectSheet() { showProjectSheet = true }
+    private func toggleProjectorSheet() { showProjectorSettings = true }
+    private func toggleSwitcher() {
+        withAnimation(store.preferences.disableAppAnimations ? nil : .easeOut(duration: 0.2)) {
+            showSwitcher.toggle()
+        }
+    }
+
+    private func dismissSwitcher() {
+        withAnimation(store.preferences.disableAppAnimations ? nil : .easeOut(duration: 0.16)) {
+            showSwitcher = false
+        }
+    }
+
+    private var content: some View {
+        ZStack {
+            if isHUDHidden {
+                hiddenHUDStage
+            } else {
+                VStack(spacing: 0) {
+                    headerView
+                    banners
+                    workspace
+                    statusLine
+                }
+                .background(FocusTheme.Palette.obsidian.ignoresSafeArea())
+                .overlay(alignment: .top) { switcherOverlay }
+            }
+        }
+    }
+
+    private var headerView: some View {
+        FocusHeaderView(
+            store: activeStore,
+            activeTab: activeTab,
+            onSelectTab: selectTab,
+            onOpenProject: toggleProjectSheet,
+            onOpenProjector: toggleProjectorSheet,
+            onOpenTargets: toggleSwitcher,
+            isSwitcherOpen: showSwitcher
+        )
+        .zIndex(2)
+    }
+
+    private var workspace: some View {
+        Group {
+            switch activeTab {
+            case .map:
+                FocusMapWorkspaceView(
+                    store: activeStore,
+                    onHideHUD: { isHUDHidden = true }
+                )
+            case .play:
+                FocusPlayWorkspaceView(
+                    store: activeStore,
+                    onOpenBrowser: { adding in
+                        addingVisual = adding
+                        showBrowser = true
+                    },
+                    onOpenScenes: openScenes,
+                    onHideHUD: { isHUDHidden = true }
+                )
+            case .show:
+                VStack(spacing: 0) {
+                    showScenesStrip
+                    ShowHost(store: activeStore) {
+                        selectTab(.play)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .disabled(remote.isRemote && remote.isFrozen)
+        .allowsHitTesting(!(remote.isRemote && remote.isFrozen))
+        .overlay {
+            if remote.isRemote, remote.isFrozen {
+                ZStack {
+                    Color.black.opacity(remote.state == "watching" ? 0.25 : 0.55)
+                        .ignoresSafeArea()
+                    frozenOverlay
+                }
+            }
+        }
+    }
+
+    /// Drops down from under the pill and covers the workspace; tapping the dimmed
+    /// area or picking a target closes it and the chevron turns back down.
+    private var switcherOverlay: some View {
+        ZStack(alignment: .top) {
+            if showSwitcher {
+                Color.black.opacity(0.45)
+                    .padding(.top, 64)
+                    .ignoresSafeArea(edges: .bottom)
+                    .contentShape(Rectangle())
+                    .onTapGesture(perform: dismissSwitcher)
+                    .transition(.opacity)
+                    .zIndex(2)
+
+                FocusTargetSwitcher(remote: remote, onPicked: dismissSwitcher)
+                    .frame(maxHeight: 320)
+                    .background(FocusTheme.Palette.obsidian)
+                    .overlay(alignment: .bottom) { FocusTheme.Palette.hairline.frame(height: 1) }
+                    .clipShape(
+                        UnevenRoundedRectangle(bottomLeadingRadius: 18, bottomTrailingRadius: 18, style: .continuous)
+                    )
+                    .padding(.top, 74)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+                    .zIndex(1)
+            }
+        }
+        .animation(store.preferences.disableAppAnimations ? nil : .easeOut(duration: 0.2), value: showSwitcher)
+        .zIndex(3)
+    }
+
+    private var statusLine: some View {
+        FocusRemoteStatusLine(remote: remote, resolution: remote.isRemote ? remote.outputLabel : store.preferences.outputResolution.rawValue)
+    }
+
+    // MARK: - Target Switcher
 
     // MARK: - Tab Synchronization
 
@@ -543,6 +599,7 @@ struct FocusHeaderView: View {
     let onOpenProject: () -> Void
     let onOpenProjector: () -> Void
     let onOpenTargets: () -> Void
+    var isSwitcherOpen: Bool = false
 
     /// Body is the native 44; the extra 10 is the moulded lobe under Play.
     private let lobeDrop: CGFloat = 10
@@ -572,9 +629,8 @@ struct FocusHeaderView: View {
                 FocusNavShell(drop: lobeDrop)
                     .stroke(FocusTheme.Palette.hairline, lineWidth: 1)
                 if remote.isRemote {
-                    FocusNavShell(drop: lobeDrop)
-                        .stroke(lobeTint, lineWidth: 1.5)
-                        .mask(Rectangle().frame(width: 68, height: 14).offset(y: 22))
+                    FocusNavShell(drop: lobeDrop, lobeWidth: 64, radius: 22, outset: 3)
+                        .stroke(lobeTint, lineWidth: 1.75)
                         .shadow(color: lobeTint.opacity(0.55), radius: 4)
                         .allowsHitTesting(false)
                 }
@@ -604,7 +660,7 @@ struct FocusHeaderView: View {
 
                 // Sits entirely below the tab row (40), so it can never steal a Play tap.
                 Button(action: onOpenTargets) {
-                    FocusLobeChevron(tint: lobeTint, glow: remote.isRemote)
+                    FocusLobeChevron(tint: lobeTint, glow: remote.isRemote, facingUp: isSwitcherOpen)
                         .frame(width: 68, height: 18)
                         .frame(width: 68, height: 24, alignment: .top)
                         .contentShape(Rectangle())
