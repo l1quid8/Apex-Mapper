@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apex Mapper · phone remote · V5</title>
+<link rel="stylesheet" href="v5/base.css">
+</head>
+<body>
+<h1 style="flex-basis:100%;font:700 15px/1.3 inherit;color:#8C98AA;letter-spacing:.04em">V5 · native header, swap lobe molded under Play, brand menu for setup</h1>
+<!-- Agent A — native iOS screens (Map / Play / Show). Bare fragment; base.css injected by assembler. -->
+<!-- Header per screen: brand (project sheet) · tabs with the swap lobe molded under Play · projector. Machine name lives in the bottom status line. -->
+
+<!-- 1 ───────────────────────────────── Map · This iPhone ───────────────────────────────── -->
+<figure>
+  <figcaption>Map · <b>This iPhone</b></figcaption>
+  <div class="screen phone">
+
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings"><svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg><span class="tick"></span></button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="none">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px">
+        <div class="surf" style="left:26px;top:30px;width:92px;height:74px">
+          <span class="handle" style="left:-6px;top:-6px"></span>
+          <span class="handle" style="right:-6px;top:-6px"></span>
+          <span class="handle" style="right:-6px;bottom:-6px"></span>
+          <span class="handle" style="left:-6px;bottom:-6px"></span>
+        </div>
+        <div class="surf off" style="left:140px;top:44px;width:86px;height:58px"></div>
+      </div>
+    </div>
+
+    <div class="actionbar">
+      <button class="iconbtn" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2"/></svg></button>
+      <button class="iconbtn" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12h2"/></svg></button>
+      <span class="spacer"></span>
+      <button class="btn ghost" style="border-radius:99px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M4 9V6a2 2 0 0 1 2-2h3"/><path d="M20 9V6a2 2 0 0 0-2-2h-3"/><path d="M4 15v3a2 2 0 0 0 2 2h3"/><path d="M20 15v3a2 2 0 0 1-2 2h-3"/></svg>
+        Full frame
+      </button>
+      <span class="spacer"></span>
+      <button class="iconbtn" aria-label="Hide HUD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10 4 4m0 5V4h5"/><path d="M14 14l6 6m0-5v5h-5"/></svg></button>
+    </div>
+
+    <div class="card">
+      <div class="strip">
+        <button class="chip on"><svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Top</button>
+        <button class="chip"><svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Left</button>
+        <button class="chip"><svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Right</button>
+        <button class="chip" style="width:38px;padding:0;justify-content:center" aria-label="Add surface"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+
+      <div class="modes">
+        <button aria-pressed="true">Position</button>
+        <button aria-pressed="false">Warp</button>
+        <button aria-pressed="false">Mask</button>
+        <button aria-pressed="false" aria-label="More surface tools"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+      </div>
+
+      <div class="targetrow">
+        <button class="chip">Surface <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><path d="M6 9l6 6 6-6"/></svg></button>
+        <span class="num" style="color:var(--ink-2)">X 50%&nbsp;&nbsp;&nbsp;Y 50%</span>
+      </div>
+
+      <div class="trackpad">
+        <div class="cross"></div>
+        <div class="puck"></div>
+        <div class="hint">Drag to move surface</div>
+      </div>
+
+      <div class="switches">
+        <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="2.5"/></svg>Snap</button>
+        <span class="spacer"></span>
+        <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Precision</button>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">This iPhone</div>
+
+  </div>
+</figure>
+
+<!-- 2 ──────────────────────────── Map · driving Wall 1 ──────────────────────────── -->
+<figure>
+  <figcaption>Map · <b>driving Wall 1</b></figcaption>
+  <div class="screen phone">
+
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings"><svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg><span class="tick"></span></button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px">
+        <div class="surf" style="left:26px;top:30px;width:92px;height:74px">
+          <span class="handle" style="left:-6px;top:-6px"></span>
+          <span class="handle" style="right:-6px;top:-6px"></span>
+          <span class="handle" style="right:-6px;bottom:-6px"></span>
+          <span class="handle" style="left:-6px;bottom:-6px"></span>
+        </div>
+        <div class="surf off" style="left:140px;top:44px;width:86px;height:58px"></div>
+      </div>
+    </div>
+
+    <div class="actionbar">
+      <button class="iconbtn" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2"/></svg></button>
+      <button class="iconbtn" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12h2"/></svg></button>
+      <span class="spacer"></span>
+      <button class="btn ghost" style="border-radius:99px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M4 9V6a2 2 0 0 1 2-2h3"/><path d="M20 9V6a2 2 0 0 0-2-2h-3"/><path d="M4 15v3a2 2 0 0 0 2 2h3"/><path d="M20 15v3a2 2 0 0 1-2 2h-3"/></svg>
+        Full frame
+      </button>
+      <span class="spacer"></span>
+      <button class="iconbtn" aria-label="Hide HUD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10 4 4m0 5V4h5"/><path d="M14 14l6 6m0-5v5h-5"/></svg></button>
+    </div>
+
+    <div class="card">
+      <div class="strip">
+        <button class="chip on"><svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Top</button>
+        <button class="chip"><svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Left</button>
+        <button class="chip"><svg viewBox="0 0 24 24" fill="currentColor" style="width:13px;height:13px"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>Right</button>
+        <button class="chip" style="width:38px;padding:0;justify-content:center" aria-label="Add surface"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="width:16px;height:16px"><path d="M12 5v14M5 12h14"/></svg></button>
+      </div>
+
+      <div class="modes">
+        <button aria-pressed="true">Position</button>
+        <button aria-pressed="false">Warp</button>
+        <button aria-pressed="false">Mask</button>
+        <button aria-pressed="false" aria-label="More surface tools"><svg viewBox="0 0 24 24" fill="currentColor" style="width:18px;height:18px"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+      </div>
+
+      <div class="targetrow">
+        <button class="chip">Surface <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:12px;height:12px"><path d="M6 9l6 6 6-6"/></svg></button>
+        <span class="num" style="color:var(--ink-2)">X 50%&nbsp;&nbsp;&nbsp;Y 50%</span>
+      </div>
+
+      <div class="trackpad">
+        <div class="cross"></div>
+        <div class="puck"></div>
+        <div class="hint">Drag to move surface</div>
+      </div>
+
+      <div class="switches">
+        <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M4 9V5a1 1 0 0 1 1-1h4M20 9V5a1 1 0 0 0-1-1h-4M4 15v4a1 1 0 0 0 1 1h4M20 15v4a1 1 0 0 1-1 1h-4"/><circle cx="12" cy="12" r="2.5"/></svg>Snap</button>
+        <span class="spacer"></span>
+        <button class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Precision</button>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px"><span style="color:var(--cyan)">Wall 1 · 24 ms</span></div>
+
+  </div>
+</figure>
+
+<!-- 3 ──────────────────────────── Play · driving Wall 1 ──────────────────────────── -->
+<figure>
+  <figcaption>Play · <b>driving Wall 1</b></figcaption>
+  <div class="screen phone">
+
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings"><svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg><span class="tick"></span></button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="false">Map</button>
+        <button aria-selected="true">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:272px;height:132px">
+        <div class="surf" style="left:30px;top:26px;width:100px;height:80px;background:radial-gradient(circle at 50% 45%,rgba(34,211,238,.45),rgba(14,22,32,.1) 72%)"></div>
+        <div class="surf" style="left:150px;top:40px;width:94px;height:60px;background:radial-gradient(circle at 50% 50%,rgba(216,255,62,.28),rgba(14,22,32,.1) 72%)"></div>
+      </div>
+    </div>
+
+    <div class="actionbar">
+      <button class="iconbtn" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12h-2"/></svg></button>
+      <button class="iconbtn" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0 0 12h2"/></svg></button>
+      <span class="spacer"></span>
+      <button class="btn ghost" style="border-radius:99px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;color:var(--volt)"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16M16 4v16"/></svg>
+        Scene 1
+      </button>
+      <button class="btn ghost" style="border-radius:99px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M4 9V6a2 2 0 0 1 2-2h3"/><path d="M20 9V6a2 2 0 0 0-2-2h-3"/><path d="M4 15v3a2 2 0 0 0 2 2h3"/><path d="M20 15v3a2 2 0 0 1-2 2h-3"/></svg>
+        Full frame
+      </button>
+      <span class="spacer"></span>
+      <button class="iconbtn" aria-label="Hide HUD"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10 4 4m0 5V4h5"/><path d="M14 14l6 6m0-5v5h-5"/></svg></button>
+    </div>
+
+    <div class="card">
+      <div class="strip">
+        <button class="btn ghost" style="flex:1;justify-content:flex-start;height:46px;border:0;padding:0 4px">
+          <span style="width:38px;height:38px;flex:none;border-radius:var(--r-thumb);border:1px solid var(--hairline);background:radial-gradient(circle at 50% 42%,#22d3ee,#0e1620 70%)"></span>
+          <span style="color:var(--ink);font-size:15px;font-weight:600">Torus loop</span>
+          <span class="spacer"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="trackpad" style="background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 62%),linear-gradient(90deg,#22d3ee,#d8ff3e 46%,#ffb020 72%,#ff3355)">
+        <div class="puck" style="left:64%;top:40%"></div>
+        <div class="hint">Drag for colour</div>
+      </div>
+
+      <div class="modes">
+        <button aria-pressed="true">Colour</button>
+        <button aria-pressed="false">Motion</button>
+        <button aria-pressed="false">Light</button>
+      </div>
+
+      <div class="switches">
+        <span style="color:var(--ink-2);font-size:13px;font-weight:500">Opacity</span>
+        <div style="flex:1;height:4px;border-radius:99px;background:var(--chip);position:relative">
+          <div style="position:absolute;left:0;top:0;height:100%;width:78%;border-radius:99px;background:var(--volt)"></div>
+          <div style="position:absolute;left:78%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--volt);border:2px solid var(--obsidian)"></div>
+        </div>
+        <span class="num" style="color:var(--ink)">78%</span>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px"><span style="color:var(--cyan)">Wall 1 · 24 ms</span></div>
+
+  </div>
+</figure>
+
+<!-- 4 ──────────────────────────── Show · driving Wall 1 ──────────────────────────── -->
+<figure>
+  <figcaption>Show · <b>driving Wall 1</b></figcaption>
+  <div class="screen phone">
+
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings"><svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg><span class="tick"></span></button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="false">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="true">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:272px;height:132px">
+        <div class="surf" style="left:30px;top:24px;width:212px;height:84px;background:radial-gradient(circle at 42% 44%,rgba(216,255,62,.30),rgba(34,211,238,.14) 58%,rgba(14,22,32,.1) 80%)"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="strip">
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+          <div style="height:52px;border-radius:var(--r-thumb);border:1px solid var(--hairline);background:radial-gradient(circle at 50% 45%,rgba(140,152,170,.5),#0e1620 72%)"></div>
+          <span style="font-size:11px;font-weight:600;color:var(--ink-2)">Warmup</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+          <div style="position:relative;height:52px;border-radius:var(--r-thumb);border:2px solid var(--volt);background:radial-gradient(circle at 50% 45%,rgba(216,255,62,.4),#0e1620 72%)">
+            <span style="position:absolute;top:4px;left:4px;font:800 9px/1 inherit;letter-spacing:.08em;background:var(--volt);color:var(--volt-ink);padding:3px 5px;border-radius:99px">LIVE</span>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:var(--ink)">Reveal</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+          <div style="height:52px;border-radius:var(--r-thumb);border:1px solid var(--hairline);background:radial-gradient(circle at 50% 45%,rgba(34,211,238,.32),#0e1620 72%)"></div>
+          <span style="font-size:11px;font-weight:600;color:var(--ink-2)">Peak</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;gap:5px">
+          <div style="height:52px;border-radius:var(--r-thumb);border:1px solid var(--hairline);background:radial-gradient(circle at 50% 45%,rgba(255,51,85,.3),#0e1620 72%)"></div>
+          <span style="font-size:11px;font-weight:600;color:var(--ink-2)">Finale</span>
+        </div>
+      </div>
+
+      <div class="switches" style="justify-content:center;gap:22px">
+        <button class="iconbtn" aria-label="Previous scene"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14h2.2V5zM20 5l-9.4 7 9.4 7z"/></svg></button>
+        <button class="iconbtn" aria-label="Play" style="width:54px;height:54px;border-radius:50%;background:var(--volt);color:var(--volt-ink)"><svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path d="M7 5l12 7-12 7z"/></svg></button>
+        <button class="iconbtn" aria-label="Next scene"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 5v14h-2.2V5zM4 5l9.4 7L4 19z"/></svg></button>
+      </div>
+
+      <div class="switches">
+        <span class="num" style="color:var(--ink);font-size:12px">00:12:04</span>
+        <div style="flex:1;height:4px;border-radius:99px;background:var(--chip);position:relative">
+          <div style="position:absolute;left:0;top:0;height:100%;width:10%;border-radius:99px;background:var(--volt)"></div>
+          <div style="position:absolute;left:10%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--volt);border:2px solid var(--obsidian)"></div>
+        </div>
+        <span class="num" style="color:var(--ink-3);font-size:12px">02:00:00</span>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px"><span style="color:var(--cyan)">Wall 1 · 24 ms</span></div>
+
+  </div>
+</figure>
+
+<!-- Agent B — desktop side: Phones dock, QR dialog, approval popover. Fragment only; styles in base.css. -->
+
+<!-- ============================================================= -->
+<!-- 1. Desktop · Project dock, Phones row -->
+<!-- ============================================================= -->
+<figure>
+  <figcaption><b>Desktop</b> · Project dock, Phones row</figcaption>
+  <div class="screen desk">
+
+    <div class="dtop">
+      <div class="brand">A</div>
+      <div class="grp"><button>File</button><button>Edit</button><button>View</button></div>
+      <div class="grp">
+        <button aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+      </div>
+      <div class="grp"><button>Map</button><button>Play</button><button>Show</button></div>
+      <div class="dgrow"></div>
+      <div class="tp">
+        <button aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 6h2v12H7zm3 6 8 6V6z"/></svg></button>
+        <button class="on" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z"/></svg></button>
+        <button aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M15 6h2v12h-2zM6 6v12l8-6z"/></svg></button>
+        <button class="on" aria-label="Loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      </div>
+      <span class="tcode num">00:00:12:04 / 00:02:00:00</span>
+      <div class="dgrow"></div>
+      <button class="btn ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Layout</button>
+      <button class="btn ghost">Help</button>
+    </div>
+
+    <div class="obar">
+      <span class="num">1920 × 1080 · 60 fps</span>
+      <span class="spacer"></span>
+      <button class="chip"><span class="machine" style="border:0;background:none;min-height:0;padding:0;color:inherit"><span class="dot" style="background:var(--cyan)"></span></span>2 phones live</button>
+    </div>
+
+    <div class="dbody">
+
+      <!-- left dock: Project -->
+      <div class="dock">
+        <div class="dockhead">
+          <button>Media</button>
+          <button>Surfaces</button>
+          <button>Scenes</button>
+          <button aria-selected="true">Project</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Name
+            <input value="Warehouse Wall" />
+          </label>
+          <div class="field"><span>Target frame rate</span>
+            <div class="seg">
+              <button>30 fps</button>
+              <button class="on">60 fps</button>
+            </div>
+          </div>
+          <div class="field"><span>Appearance</span>
+            <div class="seg">
+              <button>System</button>
+              <button>Light</button>
+              <button class="on">Dark</button>
+            </div>
+          </div>
+          <div class="field"><span>Accent color</span>
+            <div style="display:flex;gap:6px">
+              <button class="sw" style="background:var(--volt);border-color:var(--volt)" aria-label="Volt"></button>
+              <button class="sw" style="background:var(--cyan)" aria-label="Cyan"></button>
+              <button class="sw" style="background:var(--crimson)" aria-label="Crimson"></button>
+              <button class="sw" style="background:var(--amber)" aria-label="Amber"></button>
+            </div>
+          </div>
+          <button class="phonerow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            Phones
+            <span class="n">2</span>
+          </button>
+          <div class="checks">
+            <label><input type="checkbox" checked />Outer border</label>
+            <label><input type="checkbox" />Mini map thumbnails</label>
+            <label><input type="checkbox" checked />Project name in HUD</label>
+            <label><input type="checkbox" />Crop outline</label>
+            <label><input type="checkbox" checked />Mute imported videos</label>
+            <label><input type="checkbox" />Invert layer order</label>
+            <label><input type="checkbox" />Disable animations</label>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>Import</button>
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- center: stage -->
+      <div class="center">
+        <div class="frame" style="width:320px;height:180px">
+          <div class="surf" style="left:34px;top:26px;width:150px;height:96px">
+            <span class="handle" style="left:-6px;top:-6px"></span>
+            <span class="handle" style="right:-6px;top:-6px"></span>
+            <span class="handle" style="left:-6px;bottom:-6px"></span>
+            <span class="handle" style="right:-6px;bottom:-6px"></span>
+          </div>
+          <div class="surf off" style="right:30px;bottom:24px;width:120px;height:74px"></div>
+        </div>
+      </div>
+
+      <!-- right dock: inspector -->
+      <div class="dock r">
+        <div class="dockhead">
+          <button aria-selected="true">Tune</button>
+          <button>Crop</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Opacity
+            <input value="100%" />
+          </label>
+          <div class="field"><span>Blend</span>
+            <div class="seg">
+              <button class="on">Normal</button>
+              <button>Add</button>
+              <button>Screen</button>
+            </div>
+          </div>
+          <label class="field">Feather
+            <input value="4 px" />
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- bottom dock: timeline -->
+    <div class="dock b">
+      <div class="dpanel" style="flex:1;overflow:hidden">
+        <div class="targetrow"><span class="sr">Timeline</span><span class="num sr">00:12:04</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="height:16px;border-radius:5px;background:rgba(216,255,62,.14)"></div>
+          <div style="height:16px;border-radius:5px;background:var(--chip)"></div>
+          <div style="height:16px;border-radius:5px;background:rgba(34,211,238,.12)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus">
+      <span>Ready</span>
+      <code>60 FPS</code>
+    </div>
+
+  </div>
+</figure>
+
+
+<!-- ============================================================= -->
+<!-- 2. Desktop · Remote connections -->
+<!-- ============================================================= -->
+<figure>
+  <figcaption><b>Desktop</b> · Remote connections</figcaption>
+  <div class="screen desk">
+
+    <div class="dtop">
+      <div class="brand">A</div>
+      <div class="grp"><button>File</button><button>Edit</button><button>View</button></div>
+      <div class="grp">
+        <button aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+      </div>
+      <div class="grp"><button>Map</button><button>Play</button><button>Show</button></div>
+      <div class="dgrow"></div>
+      <div class="tp">
+        <button aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 6h2v12H7zm3 6 8 6V6z"/></svg></button>
+        <button class="on" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z"/></svg></button>
+        <button aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M15 6h2v12h-2zM6 6v12l8-6z"/></svg></button>
+        <button class="on" aria-label="Loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      </div>
+      <span class="tcode num">00:00:12:04 / 00:02:00:00</span>
+      <div class="dgrow"></div>
+      <button class="btn ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Layout</button>
+      <button class="btn ghost">Help</button>
+    </div>
+
+    <div class="obar">
+      <span class="num">1920 × 1080 · 60 fps</span>
+      <span class="spacer"></span>
+      <button class="chip"><span class="machine" style="border:0;background:none;min-height:0;padding:0;color:inherit"><span class="dot" style="background:var(--cyan)"></span></span>2 phones live</button>
+    </div>
+
+    <div class="dbody">
+
+      <!-- left dock: Project, Phones row selected with panel below -->
+      <div class="dock">
+        <div class="dockhead">
+          <button>Media</button>
+          <button>Surfaces</button>
+          <button>Scenes</button>
+          <button aria-selected="true">Project</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Name
+            <input value="Warehouse Wall" />
+          </label>
+          <div class="field"><span>Target frame rate</span>
+            <div class="seg">
+              <button>30 fps</button>
+              <button class="on">60 fps</button>
+            </div>
+          </div>
+          <div class="field"><span>Appearance</span>
+            <div class="seg">
+              <button>System</button>
+              <button>Light</button>
+              <button class="on">Dark</button>
+            </div>
+          </div>
+          <div class="field"><span>Accent color</span>
+            <div style="display:flex;gap:6px">
+              <button class="sw" style="background:var(--volt);border-color:var(--volt)" aria-label="Volt"></button>
+              <button class="sw" style="background:var(--cyan)" aria-label="Cyan"></button>
+              <button class="sw" style="background:var(--crimson)" aria-label="Crimson"></button>
+              <button class="sw" style="background:var(--amber)" aria-label="Amber"></button>
+            </div>
+          </div>
+          <button class="phonerow" aria-pressed="true" style="border-color:var(--volt);background:rgba(216,255,62,.12);color:var(--volt)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            Phones
+            <span class="n">2</span>
+          </button>
+
+          <!-- Phones panel, below the Phones row -->
+          <button class="btn volt" style="justify-content:center">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            Connect mobile remote
+          </button>
+          <div class="list">
+            <div class="li">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="4" y="3" width="16" height="12" rx="2"/><path d="M8 21h8"/><path d="M12 15v6"/></svg>
+              <div>Studio iPad<small>Driving</small></div>
+              <button class="btn ghost" style="margin-left:auto;color:var(--crimson)">Revoke</button>
+            </div>
+            <div class="li">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+              <div>Tyler's iPhone<small>Idle</small></div>
+              <button class="btn ghost" style="margin-left:auto;color:var(--crimson)">Revoke</button>
+            </div>
+          </div>
+
+          <div class="checks">
+            <label><input type="checkbox" checked />Outer border</label>
+            <label><input type="checkbox" />Mini map thumbnails</label>
+            <label><input type="checkbox" checked />Project name in HUD</label>
+            <label><input type="checkbox" />Crop outline</label>
+            <label><input type="checkbox" checked />Mute imported videos</label>
+            <label><input type="checkbox" />Invert layer order</label>
+            <label><input type="checkbox" />Disable animations</label>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>Import</button>
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- center: stage -->
+      <div class="center">
+        <div class="frame" style="width:320px;height:180px">
+          <div class="surf" style="left:34px;top:26px;width:150px;height:96px">
+            <span class="handle" style="left:-6px;top:-6px"></span>
+            <span class="handle" style="right:-6px;top:-6px"></span>
+            <span class="handle" style="left:-6px;bottom:-6px"></span>
+            <span class="handle" style="right:-6px;bottom:-6px"></span>
+          </div>
+          <div class="surf off" style="right:30px;bottom:24px;width:120px;height:74px"></div>
+        </div>
+      </div>
+
+      <!-- right dock: inspector -->
+      <div class="dock r">
+        <div class="dockhead">
+          <button aria-selected="true">Tune</button>
+          <button>Crop</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Opacity
+            <input value="100%" />
+          </label>
+          <div class="field"><span>Blend</span>
+            <div class="seg">
+              <button class="on">Normal</button>
+              <button>Add</button>
+              <button>Screen</button>
+            </div>
+          </div>
+          <label class="field">Feather
+            <input value="4 px" />
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- bottom dock: timeline -->
+    <div class="dock b">
+      <div class="dpanel" style="flex:1;overflow:hidden">
+        <div class="targetrow"><span class="sr">Timeline</span><span class="num sr">00:12:04</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="height:16px;border-radius:5px;background:rgba(216,255,62,.14)"></div>
+          <div style="height:16px;border-radius:5px;background:var(--chip)"></div>
+          <div style="height:16px;border-radius:5px;background:rgba(34,211,238,.12)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus">
+      <span>Ready</span>
+      <code>60 FPS</code>
+    </div>
+
+  </div>
+</figure>
+
+
+<!-- ============================================================= -->
+<!-- 3. Desktop · pairing code -->
+<!-- ============================================================= -->
+<figure>
+  <figcaption><b>Desktop</b> · pairing code</figcaption>
+  <div class="screen desk">
+
+    <div class="dtop">
+      <div class="brand">A</div>
+      <div class="grp"><button>File</button><button>Edit</button><button>View</button></div>
+      <div class="grp">
+        <button aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+      </div>
+      <div class="grp"><button>Map</button><button>Play</button><button>Show</button></div>
+      <div class="dgrow"></div>
+      <div class="tp">
+        <button aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 6h2v12H7zm3 6 8 6V6z"/></svg></button>
+        <button class="on" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z"/></svg></button>
+        <button aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M15 6h2v12h-2zM6 6v12l8-6z"/></svg></button>
+        <button class="on" aria-label="Loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      </div>
+      <span class="tcode num">00:00:12:04 / 00:02:00:00</span>
+      <div class="dgrow"></div>
+      <button class="btn ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Layout</button>
+      <button class="btn ghost">Help</button>
+    </div>
+
+    <div class="obar">
+      <span class="num">1920 × 1080 · 60 fps</span>
+      <span class="spacer"></span>
+      <button class="chip"><span class="machine" style="border:0;background:none;min-height:0;padding:0;color:inherit"><span class="dot" style="background:var(--cyan)"></span></span>2 phones live</button>
+    </div>
+
+    <div class="dbody">
+
+      <!-- left dock: Project -->
+      <div class="dock">
+        <div class="dockhead">
+          <button>Media</button>
+          <button>Surfaces</button>
+          <button>Scenes</button>
+          <button aria-selected="true">Project</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Name
+            <input value="Warehouse Wall" />
+          </label>
+          <div class="field"><span>Target frame rate</span>
+            <div class="seg">
+              <button>30 fps</button>
+              <button class="on">60 fps</button>
+            </div>
+          </div>
+          <div class="field"><span>Appearance</span>
+            <div class="seg">
+              <button>System</button>
+              <button>Light</button>
+              <button class="on">Dark</button>
+            </div>
+          </div>
+          <div class="field"><span>Accent color</span>
+            <div style="display:flex;gap:6px">
+              <button class="sw" style="background:var(--volt);border-color:var(--volt)" aria-label="Volt"></button>
+              <button class="sw" style="background:var(--cyan)" aria-label="Cyan"></button>
+              <button class="sw" style="background:var(--crimson)" aria-label="Crimson"></button>
+              <button class="sw" style="background:var(--amber)" aria-label="Amber"></button>
+            </div>
+          </div>
+          <button class="phonerow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            Phones
+            <span class="n">2</span>
+          </button>
+          <div class="checks">
+            <label><input type="checkbox" checked />Outer border</label>
+            <label><input type="checkbox" />Mini map thumbnails</label>
+            <label><input type="checkbox" checked />Project name in HUD</label>
+            <label><input type="checkbox" />Crop outline</label>
+            <label><input type="checkbox" checked />Mute imported videos</label>
+            <label><input type="checkbox" />Invert layer order</label>
+            <label><input type="checkbox" />Disable animations</label>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>Import</button>
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- center: stage -->
+      <div class="center">
+        <div class="frame" style="width:320px;height:180px">
+          <div class="surf" style="left:34px;top:26px;width:150px;height:96px">
+            <span class="handle" style="left:-6px;top:-6px"></span>
+            <span class="handle" style="right:-6px;top:-6px"></span>
+            <span class="handle" style="left:-6px;bottom:-6px"></span>
+            <span class="handle" style="right:-6px;bottom:-6px"></span>
+          </div>
+          <div class="surf off" style="right:30px;bottom:24px;width:120px;height:74px"></div>
+        </div>
+      </div>
+
+      <!-- right dock: inspector -->
+      <div class="dock r">
+        <div class="dockhead">
+          <button aria-selected="true">Tune</button>
+          <button>Crop</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Opacity
+            <input value="100%" />
+          </label>
+          <div class="field"><span>Blend</span>
+            <div class="seg">
+              <button class="on">Normal</button>
+              <button>Add</button>
+              <button>Screen</button>
+            </div>
+          </div>
+          <label class="field">Feather
+            <input value="4 px" />
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- bottom dock: timeline -->
+    <div class="dock b">
+      <div class="dpanel" style="flex:1;overflow:hidden">
+        <div class="targetrow"><span class="sr">Timeline</span><span class="num sr">00:12:04</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="height:16px;border-radius:5px;background:rgba(216,255,62,.14)"></div>
+          <div style="height:16px;border-radius:5px;background:var(--chip)"></div>
+          <div style="height:16px;border-radius:5px;background:rgba(34,211,238,.12)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus">
+      <span>Ready</span>
+      <code>60 FPS</code>
+    </div>
+
+    <!-- pairing dialog -->
+    <div class="dlgwrap">
+      <div class="dlg" style="position:relative">
+        <button class="x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        <h2>Scan with Apex Mapper Mobile</h2>
+        <div class="qr"><div></div></div>
+        <div class="code">
+          <span>7</span><span>2</span><span>K</span><span>9</span><span>Q</span><span>4</span>
+        </div>
+        <p>Waiting for a phone</p>
+        <div style="display:flex;gap:8px">
+          <button class="btn ghost" style="flex:1">New code</button>
+          <button class="btn volt" style="flex:1">Done</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</figure>
+
+
+<!-- ============================================================= -->
+<!-- 4. Desktop · approval popover -->
+<!-- ============================================================= -->
+<figure>
+  <figcaption><b>Desktop</b> · approval popover</figcaption>
+  <div class="screen desk">
+
+    <div class="dtop">
+      <div class="brand">A</div>
+      <div class="grp"><button>File</button><button>Edit</button><button>View</button></div>
+      <div class="grp">
+        <button aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+      </div>
+      <div class="grp"><button>Map</button><button>Play</button><button>Show</button></div>
+      <div class="dgrow"></div>
+      <div class="tp">
+        <button aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 6h2v12H7zm3 6 8 6V6z"/></svg></button>
+        <button class="on" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z"/></svg></button>
+        <button aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M15 6h2v12h-2zM6 6v12l8-6z"/></svg></button>
+        <button class="on" aria-label="Loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      </div>
+      <span class="tcode num">00:00:12:04 / 00:02:00:00</span>
+      <div class="dgrow"></div>
+      <button class="btn ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Layout</button>
+      <button class="btn ghost">Help</button>
+    </div>
+
+    <div class="obar">
+      <span class="num">1920 × 1080 · 60 fps</span>
+      <span class="spacer"></span>
+      <button class="chip"><span class="machine" style="border:0;background:none;min-height:0;padding:0;color:inherit"><span class="dot" style="background:var(--cyan)"></span></span>2 phones live</button>
+    </div>
+
+    <div class="dbody">
+
+      <!-- left dock: Project -->
+      <div class="dock">
+        <div class="dockhead">
+          <button>Media</button>
+          <button>Surfaces</button>
+          <button>Scenes</button>
+          <button aria-selected="true">Project</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Name
+            <input value="Warehouse Wall" />
+          </label>
+          <div class="field"><span>Target frame rate</span>
+            <div class="seg">
+              <button>30 fps</button>
+              <button class="on">60 fps</button>
+            </div>
+          </div>
+          <div class="field"><span>Appearance</span>
+            <div class="seg">
+              <button>System</button>
+              <button>Light</button>
+              <button class="on">Dark</button>
+            </div>
+          </div>
+          <div class="field"><span>Accent color</span>
+            <div style="display:flex;gap:6px">
+              <button class="sw" style="background:var(--volt);border-color:var(--volt)" aria-label="Volt"></button>
+              <button class="sw" style="background:var(--cyan)" aria-label="Cyan"></button>
+              <button class="sw" style="background:var(--crimson)" aria-label="Crimson"></button>
+              <button class="sw" style="background:var(--amber)" aria-label="Amber"></button>
+            </div>
+          </div>
+          <button class="phonerow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            Phones
+            <span class="n">2</span>
+          </button>
+          <div class="checks">
+            <label><input type="checkbox" checked />Outer border</label>
+            <label><input type="checkbox" />Mini map thumbnails</label>
+            <label><input type="checkbox" checked />Project name in HUD</label>
+            <label><input type="checkbox" />Crop outline</label>
+            <label><input type="checkbox" checked />Mute imported videos</label>
+            <label><input type="checkbox" />Invert layer order</label>
+            <label><input type="checkbox" />Disable animations</label>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>Import</button>
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- center: stage -->
+      <div class="center">
+        <div class="frame" style="width:320px;height:180px">
+          <div class="surf" style="left:34px;top:26px;width:150px;height:96px">
+            <span class="handle" style="left:-6px;top:-6px"></span>
+            <span class="handle" style="right:-6px;top:-6px"></span>
+            <span class="handle" style="left:-6px;bottom:-6px"></span>
+            <span class="handle" style="right:-6px;bottom:-6px"></span>
+          </div>
+          <div class="surf off" style="right:30px;bottom:24px;width:120px;height:74px"></div>
+        </div>
+      </div>
+
+      <!-- right dock: inspector -->
+      <div class="dock r">
+        <div class="dockhead">
+          <button aria-selected="true">Tune</button>
+          <button>Crop</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Opacity
+            <input value="100%" />
+          </label>
+          <div class="field"><span>Blend</span>
+            <div class="seg">
+              <button class="on">Normal</button>
+              <button>Add</button>
+              <button>Screen</button>
+            </div>
+          </div>
+          <label class="field">Feather
+            <input value="4 px" />
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- bottom dock: timeline -->
+    <div class="dock b">
+      <div class="dpanel" style="flex:1;overflow:hidden">
+        <div class="targetrow"><span class="sr">Timeline</span><span class="num sr">00:12:04</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="height:16px;border-radius:5px;background:rgba(216,255,62,.14)"></div>
+          <div style="height:16px;border-radius:5px;background:var(--chip)"></div>
+          <div style="height:16px;border-radius:5px;background:rgba(34,211,238,.12)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus">
+      <span>Ready</span>
+      <code>60 FPS</code>
+    </div>
+
+    <!-- approval popover, anchored top-right -->
+    <div class="pop" style="top:80px;right:14px">
+      <h3>Tyler's iPhone wants control</h3>
+      <small class="sr">Studio iPad is driving</small>
+      <div style="display:flex;gap:8px">
+        <button class="btn volt" style="flex:1">Transfer control</button>
+        <button class="btn ghost" style="flex:1">Deny</button>
+      </div>
+      <span class="sr">Also in Project → Phones</span>
+    </div>
+
+  </div>
+</figure>
+
+<!-- Agent C — brand menu, remote settings, and the connection states -->
+
+<!-- 1 — Brand menu · setup -->
+<figure>
+  <figcaption>Brand menu · setup</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="none">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="bmenu" style="top:52px;left:8px">
+      <div class="h">Remote connections</div>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7M17 21v-4"/></svg>
+        <span>Show QR code</span>
+      </button>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>Open with camera</span>
+      </button>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Paired machines</span>
+        <span class="badge" style="margin-left:auto">2</span>
+      </button>
+      <div class="sep"></div>
+      <div class="h">App</div>
+      <button class="row set">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>General settings</span>
+      </button>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Rename project</span>
+      </button>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.6c0 1.7-2.4 2.1-2.4 3.4"/><path d="M12 17h.01"/></svg>
+        <span>Help</span>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px">
+          <span class="handle" style="left:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;bottom:-5px"></span>
+          <span class="handle" style="left:-5px;bottom:-5px"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--ink-3)"></span>
+      <span>This iPhone</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 2 — Quick swap · chevron menu -->
+<figure>
+  <figcaption>Quick swap · chevron menu</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="bmenu" style="top:96px;left:50%;transform:translateX(-50%)">
+      <button class="row" aria-checked="false">
+        <span style="width:8px;height:8px;border-radius:50%;background:#7A7A7A;flex:0 0 auto"></span>
+        <span>This iPhone</span>
+      </button>
+      <div class="sep"></div>
+      <div class="h">Paired</div>
+      <button class="row">
+        <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);flex:0 0 auto;transform:rotate(45deg)"></span>
+        <span>Wall 1</span>
+        <span class="rt">24 ms</span>
+      </button>
+      <button class="row">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:0 0 auto"></span>
+        <span>Studio iPad</span>
+        <span class="rt">Driving</span>
+      </button>
+      <div class="sep"></div>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--volt)"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v5h-5"/></svg>
+        <span>Reconnect to Wall 1</span>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;opacity:.4">
+      <div class="stage">
+        <div class="frame" style="width:250px;height:140px">
+          <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+          <div class="surf" style="left:138px;top:36px;width:84px;height:62px">
+            <span class="handle" style="left:-5px;top:-5px"></span>
+            <span class="handle" style="right:-5px;top:-5px"></span>
+            <span class="handle" style="right:-5px;bottom:-5px"></span>
+            <span class="handle" style="left:-5px;bottom:-5px"></span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="strip">
+          <button class="chip on">Top</button>
+          <button class="chip">Left</button>
+          <button class="chip">Right</button>
+        </div>
+        <div class="modes">
+          <button aria-pressed="true">Position</button>
+          <button>Warp</button>
+          <button>Mask</button>
+          <button>•••</button>
+        </div>
+        <div class="trackpad">
+          <div class="cross"></div>
+          <div class="puck"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)"></span>
+      <span style="color:var(--cyan)">Wall 1 · 24 ms</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 3 — General settings · Remote connections -->
+<figure>
+  <figcaption>General settings · Remote connections</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px">
+      <div class="sec" style="letter-spacing:.09em;color:var(--ink-3);font-size:11px;font-weight:700">REMOTE CONNECTIONS</div>
+      <div class="rset">
+        <div class="li">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7M17 21v-4"/></svg>
+          <span>Show QR code</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;color:var(--ink-3)"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+        <div class="li">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span>Open with camera</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;color:var(--ink-3)"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+        <div class="li">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Paired machines</span>
+          <span class="badge" style="margin-left:auto">2</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-3)"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+
+      <div class="list">
+        <div class="li">
+          <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg);flex:0 0 auto"></span>
+          <span>Studio iPad<small>Driving</small></span>
+          <button class="btn ghost" style="margin-left:auto;color:var(--crimson);border-color:rgba(255,51,85,.4)">Revoke</button>
+        </div>
+        <div class="li">
+          <span style="width:8px;height:8px;border-radius:50%;background:#7A7A7A;flex:0 0 auto"></span>
+          <span>Tyler's iPhone<small>Idle</small></span>
+          <button class="btn ghost" style="margin-left:auto;color:var(--crimson);border-color:rgba(255,51,85,.4)">Revoke</button>
+        </div>
+      </div>
+
+      <span class="spacer"></span>
+      <button class="btn ghost" style="justify-content:center">Disconnect all</button>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)"></span>
+      <span style="color:var(--cyan)">Wall 1 · 24 ms</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 4 — Scan a code -->
+<figure>
+  <figcaption>Scan a code</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px 20px">
+      <div style="position:relative;width:100%;height:280px;border-radius:18px;border:1px solid var(--hairline);background:radial-gradient(circle at 50% 42%,#15181d,#060708);overflow:hidden">
+        <span style="position:absolute;left:16px;top:16px;width:28px;height:28px;border:3px solid var(--volt);border-right:0;border-bottom:0;border-radius:5px 0 0 0"></span>
+        <span style="position:absolute;right:16px;top:16px;width:28px;height:28px;border:3px solid var(--volt);border-left:0;border-bottom:0;border-radius:0 5px 0 0"></span>
+        <span style="position:absolute;right:16px;bottom:16px;width:28px;height:28px;border:3px solid var(--volt);border-left:0;border-top:0;border-radius:0 0 5px 0"></span>
+        <span style="position:absolute;left:16px;bottom:16px;width:28px;height:28px;border:3px solid var(--volt);border-right:0;border-top:0;border-radius:0 0 0 5px"></span>
+      </div>
+      <div style="font-size:13px;color:var(--ink-2)">Point at the code on the desk</div>
+      <span class="spacer"></span>
+      <button class="btn ghost" style="justify-content:center;width:100%">Enter code instead</button>
+      <button class="btn ghost" style="justify-content:center;width:100%;border:0;color:var(--ink-3)">Cancel</button>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--ink-3)"></span>
+      <span>This iPhone</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 5 — Awaiting approval -->
+<figure>
+  <figcaption>Awaiting approval</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="none">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:grid;place-items:center;padding:22px">
+      <div style="width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+        <span style="width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:var(--volt);display:block"></span>
+        <h3 style="font-size:16px;font-weight:700;color:var(--ink)">Waiting for Wall 1</h3>
+        <p style="font-size:12px;line-height:1.45;color:var(--ink-2)">Approve this iPhone on the desk. The code dies in 1:42.</p>
+        <div class="code">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button class="btn ghost" style="justify-content:center;width:100%">Cancel</button>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--ink-3)"></span>
+      <span>This iPhone</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 6 — Disconnected mid-show -->
+<figure>
+  <figcaption>Disconnected mid-show</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="warn" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px">
+          <span class="handle" style="left:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;bottom:-5px"></span>
+          <span class="handle" style="left:-5px;bottom:-5px"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:2px solid var(--amber);opacity:.45">
+      <div class="strip">
+        <button class="chip on" disabled>Top</button>
+        <button class="chip" disabled>Left</button>
+        <button class="chip" disabled>Right</button>
+      </div>
+      <div class="modes">
+        <button aria-pressed="true" disabled>Position</button>
+        <button disabled>Warp</button>
+        <button disabled>Mask</button>
+        <button disabled>•••</button>
+      </div>
+      <div class="targetrow">
+        <button class="chip" style="min-height:36px;font-size:13px" disabled>Surface ⌄</button>
+        <span class="num">X 50%&nbsp;&nbsp; Y 50%</span>
+      </div>
+      <div class="trackpad">
+        <div class="cross"></div>
+        <div class="puck"></div>
+        <div class="hint" style="top:50%;bottom:auto;transform:translate(-50%,-50%)">Frozen — reconnecting</div>
+      </div>
+      <div class="switches">
+        <button class="btn" disabled>Snap</button>
+        <span class="spacer"></span>
+        <button class="btn" disabled>Precision</button>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--amber)"></span>
+      <span style="color:var(--amber)">Wall 1 · Offline</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 7 — Revoked -->
+<figure>
+  <figcaption>Revoked</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px;filter:blur(6px);opacity:.55">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px"></div>
+      </div>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;padding:22px">
+        <div style="width:100%;max-width:300px;background:var(--elevated);border:1px solid var(--border);border-radius:18px;box-shadow:0 26px 70px rgba(0,0,0,.65);padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center">
+          <h3 style="font-size:16px;font-weight:700;color:var(--ink)">The desk revoked this iPhone</h3>
+          <p style="font-size:12px;line-height:1.45;color:var(--ink-2)">Your work on the desk is safe. Pick a target to keep going.</p>
+          <button class="btn volt" style="justify-content:center">Pair again</button>
+          <button class="btn ghost" style="justify-content:center">Work on This iPhone</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--ink-3)"></span>
+      <span>This iPhone</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 8 — Controller transfer -->
+<figure>
+  <figcaption>Controller transfer</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="none">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px;opacity:.5">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px"></div>
+      </div>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;padding:22px">
+        <div style="width:100%;max-width:300px;background:var(--elevated);border:1px solid var(--border);border-radius:18px;box-shadow:0 26px 70px rgba(0,0,0,.65);padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center">
+          <h3 style="font-size:16px;font-weight:700;color:var(--ink)">Studio iPad has control</h3>
+          <p style="font-size:12px;line-height:1.45;color:var(--ink-2)">Ask the desk for control?</p>
+          <button class="btn volt" style="justify-content:center">Request control</button>
+          <button class="btn ghost" style="justify-content:center">Stay watching</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)"></span>
+      <span style="color:var(--cyan)">Wall 1 · 24 ms</span>
+    </div>
+  </div>
+</figure>
+
+</body>
+</html>
