@@ -1,0 +1,456 @@
+<!-- Agent C — brand menu, remote settings, and the connection states -->
+
+<!-- 1 — Brand menu · setup -->
+<figure>
+  <figcaption>Brand menu · setup</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="none">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="bmenu" style="top:52px;left:8px">
+      <div class="h">Remote connections</div>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7M17 21v-4"/></svg>
+        <span>Show QR code</span>
+      </button>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span>Open with camera</span>
+      </button>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Paired machines</span>
+        <span class="badge" style="margin-left:auto">2</span>
+      </button>
+      <div class="sep"></div>
+      <div class="h">App</div>
+      <button class="row set">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>General settings</span>
+      </button>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Rename project</span>
+      </button>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 4.9.6c0 1.7-2.4 2.1-2.4 3.4"/><path d="M12 17h.01"/></svg>
+        <span>Help</span>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px">
+          <span class="handle" style="left:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;bottom:-5px"></span>
+          <span class="handle" style="left:-5px;bottom:-5px"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--ink-3)"></span>
+      <span>This iPhone</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 2 — Quick swap · chevron menu -->
+<figure>
+  <figcaption>Quick swap · chevron menu</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="bmenu" style="top:96px;left:50%;transform:translateX(-50%)">
+      <button class="row" aria-checked="false">
+        <span style="width:8px;height:8px;border-radius:50%;background:#7A7A7A;flex:0 0 auto"></span>
+        <span>This iPhone</span>
+      </button>
+      <div class="sep"></div>
+      <div class="h">Paired</div>
+      <button class="row">
+        <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);flex:0 0 auto;transform:rotate(45deg)"></span>
+        <span>Wall 1</span>
+        <span class="rt">24 ms</span>
+      </button>
+      <button class="row">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:0 0 auto"></span>
+        <span>Studio iPad</span>
+        <span class="rt">Driving</span>
+      </button>
+      <div class="sep"></div>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--volt)"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v5h-5"/></svg>
+        <span>Reconnect to Wall 1</span>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;opacity:.4">
+      <div class="stage">
+        <div class="frame" style="width:250px;height:140px">
+          <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+          <div class="surf" style="left:138px;top:36px;width:84px;height:62px">
+            <span class="handle" style="left:-5px;top:-5px"></span>
+            <span class="handle" style="right:-5px;top:-5px"></span>
+            <span class="handle" style="right:-5px;bottom:-5px"></span>
+            <span class="handle" style="left:-5px;bottom:-5px"></span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="strip">
+          <button class="chip on">Top</button>
+          <button class="chip">Left</button>
+          <button class="chip">Right</button>
+        </div>
+        <div class="modes">
+          <button aria-pressed="true">Position</button>
+          <button>Warp</button>
+          <button>Mask</button>
+          <button>•••</button>
+        </div>
+        <div class="trackpad">
+          <div class="cross"></div>
+          <div class="puck"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)"></span>
+      <span style="color:var(--cyan)">Wall 1 · 24 ms</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 3 — General settings · Remote connections -->
+<figure>
+  <figcaption>General settings · Remote connections</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px">
+      <div class="sec" style="letter-spacing:.09em;color:var(--ink-3);font-size:11px;font-weight:700">REMOTE CONNECTIONS</div>
+      <div class="rset">
+        <div class="li">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7M17 21v-4"/></svg>
+          <span>Show QR code</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;color:var(--ink-3)"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+        <div class="li">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-2h6l2 2h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span>Open with camera</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:auto;color:var(--ink-3)"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+        <div class="li">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <span>Paired machines</span>
+          <span class="badge" style="margin-left:auto">2</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-3)"><path d="M9 6l6 6-6 6"/></svg>
+        </div>
+      </div>
+
+      <div class="list">
+        <div class="li">
+          <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg);flex:0 0 auto"></span>
+          <span>Studio iPad<small>Driving</small></span>
+          <button class="btn ghost" style="margin-left:auto;color:var(--crimson);border-color:rgba(255,51,85,.4)">Revoke</button>
+        </div>
+        <div class="li">
+          <span style="width:8px;height:8px;border-radius:50%;background:#7A7A7A;flex:0 0 auto"></span>
+          <span>Tyler's iPhone<small>Idle</small></span>
+          <button class="btn ghost" style="margin-left:auto;color:var(--crimson);border-color:rgba(255,51,85,.4)">Revoke</button>
+        </div>
+      </div>
+
+      <span class="spacer"></span>
+      <button class="btn ghost" style="justify-content:center">Disconnect all</button>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)"></span>
+      <span style="color:var(--cyan)">Wall 1 · 24 ms</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 4 — Scan a code -->
+<figure>
+  <figcaption>Scan a code</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px 20px">
+      <div style="position:relative;width:100%;height:280px;border-radius:18px;border:1px solid var(--hairline);background:radial-gradient(circle at 50% 42%,#15181d,#060708);overflow:hidden">
+        <span style="position:absolute;left:16px;top:16px;width:28px;height:28px;border:3px solid var(--volt);border-right:0;border-bottom:0;border-radius:5px 0 0 0"></span>
+        <span style="position:absolute;right:16px;top:16px;width:28px;height:28px;border:3px solid var(--volt);border-left:0;border-bottom:0;border-radius:0 5px 0 0"></span>
+        <span style="position:absolute;right:16px;bottom:16px;width:28px;height:28px;border:3px solid var(--volt);border-left:0;border-top:0;border-radius:0 0 5px 0"></span>
+        <span style="position:absolute;left:16px;bottom:16px;width:28px;height:28px;border:3px solid var(--volt);border-right:0;border-top:0;border-radius:0 0 0 5px"></span>
+      </div>
+      <div style="font-size:13px;color:var(--ink-2)">Point at the code on the desk</div>
+      <span class="spacer"></span>
+      <button class="btn ghost" style="justify-content:center;width:100%">Enter code instead</button>
+      <button class="btn ghost" style="justify-content:center;width:100%;border:0;color:var(--ink-3)">Cancel</button>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--ink-3)"></span>
+      <span>This iPhone</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 5 — Awaiting approval -->
+<figure>
+  <figcaption>Awaiting approval</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="none">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:grid;place-items:center;padding:22px">
+      <div style="width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+        <span style="width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:var(--volt);display:block"></span>
+        <h3 style="font-size:16px;font-weight:700;color:var(--ink)">Waiting for Wall 1</h3>
+        <p style="font-size:12px;line-height:1.45;color:var(--ink-2)">Approve this iPhone on the desk. The code dies in 1:42.</p>
+        <div class="code">
+          <span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <button class="btn ghost" style="justify-content:center;width:100%">Cancel</button>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--ink-3)"></span>
+      <span>This iPhone</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 6 — Disconnected mid-show -->
+<figure>
+  <figcaption>Disconnected mid-show</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="warn" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px">
+          <span class="handle" style="left:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;bottom:-5px"></span>
+          <span class="handle" style="left:-5px;bottom:-5px"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:2px solid var(--amber);opacity:.45">
+      <div class="strip">
+        <button class="chip on" disabled>Top</button>
+        <button class="chip" disabled>Left</button>
+        <button class="chip" disabled>Right</button>
+      </div>
+      <div class="modes">
+        <button aria-pressed="true" disabled>Position</button>
+        <button disabled>Warp</button>
+        <button disabled>Mask</button>
+        <button disabled>•••</button>
+      </div>
+      <div class="targetrow">
+        <button class="chip" style="min-height:36px;font-size:13px" disabled>Surface ⌄</button>
+        <span class="num">X 50%&nbsp;&nbsp; Y 50%</span>
+      </div>
+      <div class="trackpad">
+        <div class="cross"></div>
+        <div class="puck"></div>
+        <div class="hint" style="top:50%;bottom:auto;transform:translate(-50%,-50%)">Frozen — reconnecting</div>
+      </div>
+      <div class="switches">
+        <button class="btn" disabled>Snap</button>
+        <span class="spacer"></span>
+        <button class="btn" disabled>Precision</button>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--amber)"></span>
+      <span style="color:var(--amber)">Wall 1 · Offline</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 7 — Revoked -->
+<figure>
+  <figcaption>Revoked</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="none" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="on">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px;filter:blur(6px);opacity:.55">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px"></div>
+      </div>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;padding:22px">
+        <div style="width:100%;max-width:300px;background:var(--elevated);border:1px solid var(--border);border-radius:18px;box-shadow:0 26px 70px rgba(0,0,0,.65);padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center">
+          <h3 style="font-size:16px;font-weight:700;color:var(--ink)">The desk revoked this iPhone</h3>
+          <p style="font-size:12px;line-height:1.45;color:var(--ink-2)">Your work on the desk is safe. Pick a target to keep going.</p>
+          <button class="btn volt" style="justify-content:center">Pair again</button>
+          <button class="btn ghost" style="justify-content:center">Work on This iPhone</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--ink-3)"></span>
+      <span>This iPhone</span>
+    </div>
+  </div>
+</figure>
+
+<!-- 8 — Controller transfer -->
+<figure>
+  <figcaption>Controller transfer</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs" data-link="none">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" filter="url(#ng)"/><path class="glowline" d="M112 44C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H112C105 44 101 47 98 51C96 54 93 55 89 55H85C81 55 78 54 76 51C73 47 69 44 62 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><svg class="sil" viewBox="0 0 174 61" aria-hidden="true"><defs><clipPath id="nc"><path d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></clipPath><filter id="ng" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><path class="face" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/><path class="glow" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" filter="url(#ng)" clip-path="url(#nc)"/><path class="glowline" d="M120 44C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44" clip-path="url(#nc)"/><path class="edge" d="M22 0H152A22 22 0 0 1 174 22A22 22 0 0 1 152 44H120C112 44 108 47 105 51C102 55 99 59 87 59C75 59 72 55 69 51C66 47 62 44 54 44H22A22 22 0 0 1 0 22A22 22 0 0 1 22 0Z"/></svg><button class="chev" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 4 5-4"/></svg></button></div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px;opacity:.5">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px"></div>
+      </div>
+      <div style="position:absolute;inset:0;display:grid;place-items:center;padding:22px">
+        <div style="width:100%;max-width:300px;background:var(--elevated);border:1px solid var(--border);border-radius:18px;box-shadow:0 26px 70px rgba(0,0,0,.65);padding:18px;display:flex;flex-direction:column;gap:12px;text-align:center">
+          <h3 style="font-size:16px;font-weight:700;color:var(--ink)">Studio iPad has control</h3>
+          <p style="font-size:12px;line-height:1.45;color:var(--ink-2)">Ask the desk for control?</p>
+          <button class="btn volt" style="justify-content:center">Request control</button>
+          <button class="btn ghost" style="justify-content:center">Stay watching</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)"></span>
+      <span style="color:var(--cyan)">Wall 1 · 24 ms</span>
+    </div>
+  </div>
+</figure>

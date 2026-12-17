@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset=utf-8><link rel=stylesheet href="base.css"></head><body style="padding:12px"><figure>
+  <figcaption><b>Desktop</b> · approval popover</figcaption>
+  <div class="screen desk">
+
+    <div class="dtop">
+      <div class="brand">A</div>
+      <div class="grp"><button>File</button><button>Edit</button><button>View</button></div>
+      <div class="grp">
+        <button aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+      </div>
+      <div class="grp"><button>Map</button><button>Play</button><button>Show</button></div>
+      <div class="dgrow"></div>
+      <div class="tp">
+        <button aria-label="Previous"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M7 6h2v12H7zm3 6 8 6V6z"/></svg></button>
+        <button class="on" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M8 5v14l11-7z"/></svg></button>
+        <button aria-label="Next"><svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13"><path d="M15 6h2v12h-2zM6 6v12l8-6z"/></svg></button>
+        <button class="on" aria-label="Loop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
+      </div>
+      <span class="tcode num">00:00:12:04 / 00:02:00:00</span>
+      <div class="dgrow"></div>
+      <button class="btn ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Layout</button>
+      <button class="btn ghost">Help</button>
+    </div>
+
+    <div class="obar">
+      <span class="num">1920 × 1080 · 60 fps</span>
+      <span class="spacer"></span>
+      <button class="chip"><span class="machine" style="border:0;background:none;min-height:0;padding:0;color:inherit"><span class="dot" style="background:var(--cyan)"></span></span>2 phones live</button>
+    </div>
+
+    <div class="dbody">
+
+      <!-- left dock: Project -->
+      <div class="dock">
+        <div class="dockhead">
+          <button>Media</button>
+          <button>Surfaces</button>
+          <button>Scenes</button>
+          <button aria-selected="true">Project</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Name
+            <input value="Warehouse Wall" />
+          </label>
+          <div class="field"><span>Target frame rate</span>
+            <div class="seg">
+              <button>30 fps</button>
+              <button class="on">60 fps</button>
+            </div>
+          </div>
+          <div class="field"><span>Appearance</span>
+            <div class="seg">
+              <button>System</button>
+              <button>Light</button>
+              <button class="on">Dark</button>
+            </div>
+          </div>
+          <div class="field"><span>Accent color</span>
+            <div style="display:flex;gap:6px">
+              <button class="sw" style="background:var(--volt);border-color:var(--volt)" aria-label="Volt"></button>
+              <button class="sw" style="background:var(--cyan)" aria-label="Cyan"></button>
+              <button class="sw" style="background:var(--crimson)" aria-label="Crimson"></button>
+              <button class="sw" style="background:var(--amber)" aria-label="Amber"></button>
+            </div>
+          </div>
+          <button class="phonerow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+            Phones
+            <span class="n">2</span>
+          </button>
+          <div class="checks">
+            <label><input type="checkbox" checked />Outer border</label>
+            <label><input type="checkbox" />Mini map thumbnails</label>
+            <label><input type="checkbox" checked />Project name in HUD</label>
+            <label><input type="checkbox" />Crop outline</label>
+            <label><input type="checkbox" checked />Mute imported videos</label>
+            <label><input type="checkbox" />Invert layer order</label>
+            <label><input type="checkbox" />Disable animations</label>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>Import</button>
+            <button class="btn ghost" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Export</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- center: stage -->
+      <div class="center">
+        <div class="frame" style="width:320px;height:180px">
+          <div class="surf" style="left:34px;top:26px;width:150px;height:96px">
+            <span class="handle" style="left:-6px;top:-6px"></span>
+            <span class="handle" style="right:-6px;top:-6px"></span>
+            <span class="handle" style="left:-6px;bottom:-6px"></span>
+            <span class="handle" style="right:-6px;bottom:-6px"></span>
+          </div>
+          <div class="surf off" style="right:30px;bottom:24px;width:120px;height:74px"></div>
+        </div>
+      </div>
+
+      <!-- right dock: inspector -->
+      <div class="dock r">
+        <div class="dockhead">
+          <button aria-selected="true">Tune</button>
+          <button>Crop</button>
+          <button>FX</button>
+        </div>
+        <div class="dpanel">
+          <label class="field">Opacity
+            <input value="100%" />
+          </label>
+          <div class="field"><span>Blend</span>
+            <div class="seg">
+              <button class="on">Normal</button>
+              <button>Add</button>
+              <button>Screen</button>
+            </div>
+          </div>
+          <label class="field">Feather
+            <input value="4 px" />
+          </label>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- bottom dock: timeline -->
+    <div class="dock b">
+      <div class="dpanel" style="flex:1;overflow:hidden">
+        <div class="targetrow"><span class="sr">Timeline</span><span class="num sr">00:12:04</span></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div style="height:16px;border-radius:5px;background:rgba(216,255,62,.14)"></div>
+          <div style="height:16px;border-radius:5px;background:var(--chip)"></div>
+          <div style="height:16px;border-radius:5px;background:rgba(34,211,238,.12)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus">
+      <span>Ready</span>
+      <code>60 FPS</code>
+    </div>
+
+    <!-- approval popover, anchored top-right -->
+    <div class="pop" style="top:80px;right:14px">
+      <h3>Tyler's iPhone wants control</h3>
+      <small class="sr">Studio iPad is driving</small>
+      <div style="display:flex;gap:8px">
+        <button class="btn volt" style="flex:1">Transfer control</button>
+        <button class="btn ghost" style="flex:1">Deny</button>
+      </div>
+      <span class="sr">Also in Project → Phones</span>
+    </div>
+
+  </div>
+</figure></body></html>

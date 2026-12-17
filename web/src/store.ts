@@ -193,7 +193,27 @@ export class Studio {
   status = "";
   missingTest = false;
   dismissed = "";
-  refresh = () => {};
+  /** Bumped by every change the remote has to acknowledge. */
+  rev = 0;
+  // The shell owns what a repaint means; hooks let the remote follow every one.
+  private notify: () => void = () => {};
+  private hooks = new Set<() => void>();
+  get refresh() {
+    return this.dispatch;
+  }
+  set refresh(fn: () => void) {
+    this.notify = fn;
+  }
+  private dispatch = () => {
+    this.notify();
+    for (const hook of this.hooks) hook();
+  };
+  subscribe = (hook: () => void) => {
+    this.hooks.add(hook);
+    return () => {
+      this.hooks.delete(hook);
+    };
+  };
   recoveryCleared = false;
   timer = 0;
   toastTimer = 0;
@@ -706,6 +726,7 @@ export class Studio {
       this.redoStack = [];
     }
     this.event = label;
+    this.rev++;
     this.doc.updatedAt = new Date().toISOString();
     this.layout();
     this.schedule();
@@ -738,6 +759,7 @@ export class Studio {
     this.end();
     if (!this.desktop) this.panel = "";
     this.doc = snap.doc;
+    this.rev++;
     this.doc.lastMode = this.mode === "Stage" ? "mapping" : "play";
     this.isPlaying = false;
     this.audition = null;

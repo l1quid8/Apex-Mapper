@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset=utf-8><link rel=stylesheet href="base.css"></head><body style="padding:12px"><figure>
+  <figcaption>Quick swap · chevron menu</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="on" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button>
+      </div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="true" aria-label="Projector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+    <div class="subbar"><button class="chev" data-link="on" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+
+    <div class="bmenu" style="top:96px;left:50%;transform:translateX(-50%)">
+      <button class="row" aria-checked="false">
+        <span style="width:8px;height:8px;border-radius:50%;background:#7A7A7A;flex:0 0 auto"></span>
+        <span>This iPhone</span>
+      </button>
+      <div class="sep"></div>
+      <div class="h">Paired</div>
+      <button class="row">
+        <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);flex:0 0 auto;transform:rotate(45deg)"></span>
+        <span>Wall 1</span>
+        <span class="rt">24 ms</span>
+      </button>
+      <button class="row">
+        <span style="width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:0 0 auto"></span>
+        <span>Studio iPad</span>
+        <span class="rt">Driving</span>
+      </button>
+      <div class="sep"></div>
+      <button class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--volt)"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v5h-5"/></svg>
+        <span>Reconnect to Wall 1</span>
+      </button>
+    </div>
+
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;opacity:.4">
+      <div class="stage">
+        <div class="frame" style="width:250px;height:140px">
+          <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+          <div class="surf" style="left:138px;top:36px;width:84px;height:62px">
+            <span class="handle" style="left:-5px;top:-5px"></span>
+            <span class="handle" style="right:-5px;top:-5px"></span>
+            <span class="handle" style="right:-5px;bottom:-5px"></span>
+            <span class="handle" style="left:-5px;bottom:-5px"></span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="strip">
+          <button class="chip on">Top</button>
+          <button class="chip">Left</button>
+          <button class="chip">Right</button>
+        </div>
+        <div class="modes">
+          <button aria-pressed="true">Position</button>
+          <button>Warp</button>
+          <button>Mask</button>
+          <button>•••</button>
+        </div>
+        <div class="trackpad">
+          <div class="cross"></div>
+          <div class="puck"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg)"></span>
+      <span style="color:var(--cyan)">Wall 1 · 24 ms</span>
+    </div>
+  </div>
+</figure></body></html>

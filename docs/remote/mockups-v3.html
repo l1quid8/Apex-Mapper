@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Apex Mapper — One control set, machine picker (V3)</title>
+<style>
+  /* Colours are the real tokens from web/src/style.css and ApexTheme.Palette.
+     Volt = action, cyan = tether/remote, red = live/on-air. */
+  :root{
+    --volt:#D8FF3E; --volt-ink:#111609;
+    --cyan:#22d3ee; --red:#ff3355;
+    --line:rgba(255,255,255,.12); --muted:#98a6b7;
+    --ui-app-background:#080a0e; --ui-chrome-background:#0a0d13;
+    --ui-popover-background:#0d1118; --ui-dialog-background:#10151e;
+    --ui-field-background:#151a23; --ui-panel-background:#101318;
+    --ui-veil-3-9:#ffffff0a; --ui-veil-9:#ffffff17;
+    --ui-emphasis-text:#fff; --ui-text:#f1f5fa; --ui-help-text:#7f8da1;
+    --ui-secondary-text:#b7bec9;
+    --ui-device-bezel:#191f26; --ui-device-outline:#536071;
+    --ui-scrim-60:#0009; --ui-shadow-66-7:#000a;
+    --ui-slot-active-background:#22d3ee19;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#05070a;color:var(--ui-text);
+    font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 28px 60px}
+  h1{font-size:18px;margin:0 0 4px}
+  .lede{color:var(--muted);margin:0 0 26px;max-width:78ch}
+  h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ui-help-text);margin:0 0 12px}
+  .sheet{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .note{max-width:36ch;color:var(--muted);font-size:12.5px;line-height:1.5}
+  .note b{color:var(--ui-text);font-weight:600}
+  .note ul{margin:8px 0 0;padding-left:16px}
+  .note li{margin:0 0 6px}
+  .note code{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--ui-secondary-text)}
+
+  /* ── phone shell ──────────────────────────────────────────────────── */
+  .phone{width:340px;height:700px;border-radius:42px;padding:9px;flex:none;
+    background:var(--ui-device-bezel);border:1px solid var(--ui-device-outline);box-shadow:0 30px 80px #000b;
+    position:relative}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;
+    background:var(--ui-app-background);display:flex;flex-direction:column}
+  .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:98px;height:22px;
+    border-radius:999px;background:#000;z-index:5}
+
+  /* the real phone top bar: glass pill left (vault, then name/target), glass pill right (output) */
+  .ph{display:flex;align-items:center;gap:6px;padding:34px 12px 8px;min-height:52px}
+  .tleft{display:flex;align-items:center;gap:2px;min-width:0;flex:1;padding:2px;
+    border-radius:32px;background:var(--ui-glass-background, #12161dcc);border:1px solid var(--line)}
+  .ib{width:30px;height:30px;flex:none;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:14px}
+  .tright{display:flex;align-items:center;gap:6px;flex:none;min-height:34px;padding:0 12px;border-radius:32px;
+    font:400 11.5px ui-monospace,Menlo,monospace;color:var(--ui-secondary-text);
+    background:var(--ui-glass-background, #12161dcc);border:1px solid var(--line)}
+  .tright i{width:7px;height:7px;border-radius:50%;background:#697685}
+  .ph .grow{flex:1}
+  .target{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 8px;border-radius:999px;min-width:0;flex:1 1 auto;
+    border:1px solid var(--line);background:var(--ui-field-background);font-size:12.5px;font-weight:600}
+  .target .nm{display:flex;flex-direction:column;justify-content:center;min-width:0;flex:1 1 auto;line-height:1.15}
+  .target .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600}
+  .target .caret{font-size:8px;color:var(--ui-help-text);flex:none}
+  .target.remote{border-color:#22d3ee88;background:#22d3ee14;color:#a5f3fc}
+  .target .ms{font:600 9.5px ui-monospace,Menlo,monospace;color:#67e8f9;flex:none}
+  .pill{display:flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;
+    background:var(--volt);color:var(--volt-ink);font-size:12.5px;font-weight:700}
+
+  /* no tether strip — the chip itself is the whole remote signal */
+
+  .phnav{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .phnav b{flex:1;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center;
+    border-radius:10px;border:1px solid var(--line);background:var(--ui-field-background);font-size:13px;font-weight:600}
+  .phnav b.on{background:var(--volt);border-color:var(--volt);color:var(--volt-ink)}
+  .subtabs{display:flex;gap:4px;padding:8px 12px 0}
+  .subtabs b{flex:1;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+    font-size:12px;font-weight:600;color:var(--ui-secondary-text);border:1px solid transparent}
+  .subtabs b.on{color:var(--volt);border-color:var(--line);background:var(--ui-field-background)}
+  .pbody{flex:1;overflow:hidden;padding:10px 12px 12px;display:flex;flex-direction:column;gap:9px}
+  .pbody.tight{gap:6px;padding:8px 12px 10px}
+  .card{border:1px solid var(--line);border-radius:12px;background:var(--ui-panel-background);padding:9px}
+  .tight .card{padding:8px}
+  .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-help-text);margin:0 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chips b{font-size:11.5px;font-weight:500;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--ui-field-background)}
+  .chips b.on{border-color:var(--cyan);background:#22d3ee14}
+  .pad{position:relative;aspect-ratio:16/9;border-radius:11px;background:#000;border:1px solid var(--line);overflow:hidden}
+  .tight .pad{max-height:104px}
+  .pad svg{position:absolute;inset:0;width:100%;height:100%}
+  .pad .hint{position:absolute;left:8px;bottom:5px;font-size:10px;color:#8b95a6}
+  .pad .badge{position:absolute;right:7px;top:7px;font-size:10px;color:#cbd5e1;background:#000a;
+    border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+  .corners{display:flex;gap:5px}
+  .corners b{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+    border:1px solid var(--line);background:var(--ui-field-background);font:600 11.5px ui-monospace,Menlo,monospace}
+  .tight .corners b{min-height:38px}
+  .corners b.on{background:var(--volt);border-color:var(--volt);color:var(--volt-ink)}
+  .read{font:600 12px ui-monospace,Menlo,monospace;color:var(--ui-secondary-text)}
+  .tight .read{font-size:11px}
+  .nudge{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px}
+  .nudge b{min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+    border:1px solid var(--line);background:var(--ui-field-background);font-size:13px}
+  .nudge b.c{background:#0f141c;color:var(--ui-help-text);font-size:10px}
+  .row{display:flex;gap:7px;align-items:center}
+  .b44{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--ui-field-background);
+    color:var(--ui-text);font:inherit;font-size:12.5px;display:flex;align-items:center;justify-content:center;padding:0 10px}
+  .b44.wide{flex:1;font-weight:600}
+  .b44.danger{color:#ff8497}
+  .slot{display:flex;align-items:center;gap:8px;padding:5px 7px;border-radius:9px;border:1px solid var(--line);background:#0f141c}
+  .slot.on{border-color:var(--cyan);background:var(--ui-slot-active-background)}
+  .slot .th{width:34px;height:22px;border-radius:4px;flex:none;background:linear-gradient(135deg,#22d3ee,#D8FF3E)}
+  .slot .nm{flex:1;min-width:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .slot .nm small{display:block;color:var(--ui-help-text);font-size:10px}
+  .slot .n{font:600 10px ui-monospace,Menlo,monospace;color:var(--ui-help-text)}
+  .slider{position:relative;height:30px;display:flex;align-items:center}
+  .slider .track{height:4px;border-radius:2px;background:#2a3341;width:100%}
+  .slider .fill{position:absolute;height:4px;border-radius:2px;background:var(--volt);left:0}
+  .slider .knob{position:absolute;width:20px;height:20px;border-radius:50%;background:#e8edf1}
+  .val{font:600 12px ui-monospace,Menlo,monospace}
+  .scenes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .scene{border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--c);background:#0f141c;padding:8px;font-size:12px}
+  .scene.on{border-color:var(--volt)}
+  .scene small{display:block;color:var(--ui-help-text);font-size:10px;margin-top:3px}
+  .transport{display:flex;gap:7px}
+  .transport .play{flex:1;min-height:52px;border-radius:12px;background:var(--volt);color:var(--volt-ink);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .transport .sq{width:52px;min-height:52px;border-radius:12px;border:1px solid var(--line);
+    background:var(--ui-field-background);display:flex;align-items:center;justify-content:center}
+  .time{display:flex;justify-content:space-between;font:600 11px ui-monospace,Menlo,monospace;color:var(--ui-help-text)}
+  .tc{font:600 15px ui-monospace,Menlo,monospace;color:#fff}
+
+  /* machine sheet, over the dimmed app */
+  .veil{position:absolute;inset:0;background:var(--ui-scrim-60);display:flex;align-items:flex-end;z-index:6}
+  .msheet{width:100%;background:var(--ui-dialog-background);border-top:1px solid var(--line);
+    border-radius:20px 20px 0 0;padding:14px 14px 18px;display:flex;flex-direction:column;gap:9px}
+  .grab{width:38px;height:4px;border-radius:2px;background:#39424f;margin:0 auto 4px}
+  .msheet h4{margin:0;font-size:15px}
+  .msheet p{margin:0 0 3px;font-size:12px;color:var(--ui-help-text)}
+  .mrow{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 11px;border-radius:12px;
+    border:1px solid var(--line);background:var(--ui-field-background)}
+  .mrow.on{border-color:var(--volt);background:#d8ff3e14}
+  .mrow .ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    font-size:14px;background:var(--ui-veil-9)}
+  .mrow .nm{flex:1;min-width:0}
+  .mrow .nm b{display:block;font-size:13.5px}
+  .mrow .nm small{display:block;font-size:11px;color:var(--ui-help-text)}
+  .mrow .ck{color:var(--volt);font-size:15px;font-weight:700}
+  .mrow.add{border-style:dashed;background:transparent;color:var(--ui-secondary-text);font-size:13px;font-weight:600}
+  .fine{font-size:11px;color:var(--ui-help-text)}
+
+  /* pair-a-machine + desk approval */
+  .code{display:flex;gap:7px;justify-content:center}
+  .code b{width:44px;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--ui-field-background);
+    display:flex;align-items:center;justify-content:center;font:700 22px ui-monospace,Menlo,monospace}
+  .banner{display:flex;gap:8px;align-items:center;background:#22d3ee14;border:1px solid #22d3ee40;color:#a5f3fc;
+    border-radius:9px;padding:8px 10px;font-size:11.5px}
+
+  /* the real pod: 320 wide, radius 26, header strong + close X, 44 pt rows */
+  .pod{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;
+    width:min(272px,calc(100% - 16px));padding:12px 16px 16px;border-radius:26px;
+    background:var(--ui-inspector-background);border:1px solid var(--line);
+    box-shadow:0 24px 60px var(--ui-shadow-66-7);display:flex;flex-direction:column}
+  .pod header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:16px}
+  .pod header strong{font-weight:700}
+  .pod header span{width:26px;height:26px;flex:none;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;font-size:12px;border:1px solid var(--line);background:var(--ui-veil-3-9)}
+  .pod .prow{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    min-height:40px;padding:0 2px;border-top:1px solid var(--line);font-size:12px;
+    background:none;border-left:0;border-right:0;border-bottom:0;border-radius:0;color:var(--ui-text);text-align:left}
+  .pod .prow b{font-weight:600}
+  .pod .prow.on{border-top-color:var(--volt);color:var(--volt)}
+  .pod .prow .chev{color:var(--ui-help-text);font-size:11px}
+  .pod .pname{font-size:15px;color:var(--volt);justify-content:flex-start;min-height:36px}
+  .pod .fine{font-size:10.5px;color:var(--ui-help-text);line-height:1.45;margin:4px 0 0}
+  .pod .prowbtn{justify-content:center;min-height:40px;border:1px solid var(--line);border-radius:10px;
+    background:var(--ui-field-background);font-weight:600;margin-top:8px}
+  .pod .pairrow{display:flex;align-items:center;gap:8px;min-height:44px;border-top:1px solid var(--line);font-size:12px}
+  .pod .pairrow .dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);flex:none}
+  .pod .pairrow .dot.ask{background:var(--volt)}
+  .pod .pairrow .who{flex:1;min-width:0}
+  .pod .pairrow .who small{display:block;color:var(--ui-help-text);font-size:10px}
+  .qr{position:relative;width:136px;height:136px;margin:6px auto 4px;border-radius:10px;background:#fff;padding:7px;flex:none}
+  .qr .cells{position:absolute;inset:7px;background-image:conic-gradient(#0b0e13 25%,#fff 0 50%,#0b0e13 0 75%,#fff 0);
+    background-size:8px 8px}
+  .qr .eye{position:absolute;width:26px;height:26px;border:5px solid #0b0e13;border-radius:3px;background:#fff;box-sizing:border-box}
+  .qr .eye::after{content:'';position:absolute;inset:2px;background:#0b0e13;border-radius:1px}
+  .qr .e1{top:7px;left:7px}.qr .e2{top:7px;right:7px}.qr .e3{bottom:7px;left:7px}
+  .qrcode{display:flex;gap:6px;justify-content:center;font:700 13px ui-monospace,Menlo,monospace;color:var(--ui-secondary-text)}
+
+  /* desk Project dock: the same Phones row, as a dtField wide */
+  .phoneRow{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--muted)}
+  .phoneRow .dtSeg{flex:none;align-self:flex-start}
+  .phoneRow .qr{width:120px;height:120px;margin:0}
+
+  /* ── desk ── */
+  .win{width:1000px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:var(--ui-app-background);box-shadow:0 30px 80px #000a}
+  .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);
+    background:linear-gradient(var(--ui-popover-background),var(--ui-chrome-background))}
+  .brand{font-weight:800;font-size:13px;color:var(--volt)}
+  .btn{font:inherit;font-size:12.5px;min-height:28px;padding:0 10px;border-radius:9px;
+    border:1px solid var(--line);background:var(--ui-veil-3-9);color:var(--ui-text);
+    display:inline-flex;align-items:center;gap:6px}
+  .btn.icon{width:30px;padding:0;justify-content:center}
+  .btn.remote{border-color:#22d3ee66;background:#22d3ee14;color:#a5f3fc}
+  .seg{display:flex;align-items:center;gap:2px;padding:2px;border-radius:12px;
+    background:var(--ui-veil-3-9);border:1px solid var(--line)}
+  .seg .btn{border:0;background:transparent;border-radius:9px}
+  .seg .btn.on{background:var(--ui-veil-9);color:var(--ui-emphasis-text)}
+  .grow{flex:1}
+  .outbar{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);
+    background:var(--ui-panel-background);font-size:12px;color:var(--ui-secondary-text)}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:0 9px;min-height:26px;border-radius:999px;border:1px solid var(--line)}
+  .chip i{width:7px;height:7px;border-radius:50%;background:#697685}
+  .chip.live i{background:var(--volt);box-shadow:0 0 8px #d8ff3e88}
+  .outbar code{margin-left:auto;font:600 11.5px ui-monospace,Menlo,monospace;color:var(--muted)}
+  .body{position:relative;height:560px;display:flex;
+    background:radial-gradient(700px 300px at 60% 0%,#0d1622,transparent),var(--ui-app-background)}
+  .dock{width:196px;flex:none;border-right:1px solid var(--line);background:#0c0f14;padding:10px;
+    display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted)}
+  .dock h3{margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ui-help-text)}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap}
+  .tabs b{font-weight:600;font-size:11.5px;padding:4px 7px;border-radius:7px;border:1px solid var(--line);color:var(--ui-secondary-text)}
+  .tabs b.on{background:var(--ui-veil-9);color:#fff}
+  .surf{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:#0f141c}
+  .surf.on{border-color:var(--cyan);background:#22d3ee14}
+  .surf svg{flex:none}
+  .surf span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .centre{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
+  .stage{width:80%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000;
+    position:relative;overflow:hidden}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  .status{display:flex;align-items:center;gap:12px;padding:5px 12px;border-top:1px solid var(--line);
+    background:#080b10;font-size:11.5px;color:var(--muted);min-height:28px}
+  .status code{margin-left:auto}
+
+  /* desk machines popover */
+  .pop{position:absolute;top:12px;right:12px;width:330px;border:1px solid var(--line);border-radius:16px;
+    background:var(--ui-dialog-background);box-shadow:0 24px 60px var(--ui-shadow-66-7);overflow:hidden;z-index:4}
+  .pop header{padding:14px 16px 8px}
+  .pop h4{margin:0;font-size:14px}
+  .pop p{margin:3px 0 0;font-size:11.5px;color:var(--ui-help-text)}
+  .pop .rule{height:1px;background:var(--line)}
+  .dev{display:flex;align-items:center;gap:9px;padding:10px 16px}
+  .dev .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);flex:none;box-shadow:0 0 8px #22d3ee88}
+  .dev .dot.ask{background:var(--volt);box-shadow:0 0 8px #d8ff3e88}
+  .dev .who{flex:1;min-width:0}
+  .dev .who b{display:block;font-size:12.5px}
+  .dev .who small{color:var(--ui-help-text);font-size:11px}
+  .dev .rt{font:600 11px ui-monospace,Menlo,monospace;color:#67e8f9}
+  .pop footer{display:flex;gap:8px;padding:10px 16px 14px}
+  .pop .primary{background:var(--volt);border-color:var(--volt);color:var(--volt-ink);font-weight:700}
+  .pop .danger{color:var(--red);background:#ff33551f}
+  .pop .fine{padding:0 16px 12px;font-size:11px;color:var(--ui-help-text)}
+</style>
+</head>
+<body>
+<h1>Issue 44 — One control set, one machine picker (V3)</h1>
+<p class="lede">V3 keeps every control you already approved in V2 and stops forking the app: the iPhone app is the remote, and a dropdown in the top bar decides whether those controls hit this phone's own project or a paired desk. Same tabs, same pads, same 44 pt targets — only the target changes. Local is silent; remote turns the chip cyan and puts the machine name and its round trip in it, so the top bar is the whole notification layer. Pairing and the QR live in Settings → Project vault → Phones, next to Preferences.</p>
+
+<h2>1 · Phone — the machine picker in the real top bar</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph">
+      <div class="tleft">
+        <span class="ib">▽</span>
+        <span class="target"><span class="t">Untitled</span><span class="caret">▼</span></span>
+      </div>
+      <span class="tright"><i></i>Offline</span>
+    </div>
+    <div class="phnav"><b class="on">Map</b><b>Play</b><b>Show</b></div>
+    <div class="pbody tight">
+      <div><p class="lbl">Surface</p><div class="chips"><b class="on">Wall 1</b><b>Box 2</b></div></div>
+      <div class="card" style="padding:0;background:#000">
+        <div class="pad" style="border:0;border-radius:12px">
+          <svg viewBox="0 0 100 56.25" preserveAspectRatio="none">
+            <polygon points="16,10 84,8 88,46 12,48" fill="#22d3ee1f" stroke="#22d3ee" stroke-width=".5"/>
+            <circle cx="16" cy="10" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="84" cy="8" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="88" cy="46" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="12" cy="48" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="row"><span class="read">1284.0, 96.0 px</span></div>
+    </div>
+    <div class="veil">
+      <div class="msheet">
+        <span class="grab"></span>
+        <h4>Work on</h4>
+        <p>Same controls either way. Only the machine changes.</p>
+        <div class="mrow on"><span class="ic">▣</span><span class="nm"><b>This iPhone</b><small>Local · Untitled</small></span><span class="ck">✓</span></div>
+        <div class="mrow"><span class="ic">▤</span><span class="nm"><b>Tyler's MacBook</b><small>Remote · 24 ms · Wall 1 selected</small></span></div>
+        <div class="mrow"><span class="ic">▤</span><span class="nm"><b>Studio iMac</b><small>Remote · asleep · last seen 2 h ago</small></span></div>
+        <div class="mrow add">+ Pair a machine</div>
+        <p class="fine">Remote edits go to that desk's open project. This phone's project is left alone.</p>
+      </div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>One app, one picker</b>
+    <ul>
+      <li>The chip sits where the project name sits today: after the gear, before the output pill.</li>
+      <li>Local shows no extra chrome at all. Remote turns the chip cyan and puts the desk and its ping inside it — no second bar.</li>
+      <li>Paired desks stay in the list with round-trip time, so a re-pick is one tap, not a re-pair.</li>
+      <li>Switching never throws away the screen you are on — same tab, same surface, same scroll.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>2 · Phone — same Map screen, now driving a desk</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph">
+      <div class="tleft">
+        <span class="ib">▽</span>
+        <span class="target remote">▤<span class="nm"><span class="t">Tyler's MacBook</span><span class="ms">24 ms · Wall 1</span></span><span class="caret">▼</span></span>
+      </div>
+      <span class="tright"><i></i>Offline</span>
+    </div>
+    <div class="phnav"><b class="on">Map</b><b>Play</b><b>Show</b></div>
+    <div class="pbody tight">
+      <div><p class="lbl">Surface</p><div class="chips"><b class="on">Wall 1</b><b>Box 2</b><b>Floor 3</b></div></div>
+      <div class="card" style="padding:0;background:#000">
+        <div class="pad" style="border:0;border-radius:12px">
+          <svg viewBox="0 0 100 56.25" preserveAspectRatio="none">
+            <polygon points="16,10 84,8 88,46 12,48" fill="#22d3ee1f" stroke="#22d3ee" stroke-width=".5"/>
+            <circle cx="16" cy="10" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="84" cy="8" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="88" cy="46" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="12" cy="48" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="84" cy="8" r="5" fill="none" stroke="#22d3ee" stroke-width="1.6"/>
+          </svg>
+          <span class="badge">Precision</span>
+          <span class="hint">Drag a corner. One undo per gesture.</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><p class="lbl" style="margin:0">Corner</p><span class="read">1284.0, 96.0 px · 1920×1080</span></div>
+        <div class="corners" style="margin-bottom:7px"><b>TL</b><b class="on">TR</b><b>BR</b><b>BL</b><b>All</b></div>
+        <div class="nudge"><b>↖</b><b>↑</b><b>↗</b><b>←</b><b class="c">1 px</b><b>→</b><b>↙</b><b>↓</b><b>↘</b></div>
+      </div>
+      <div class="row"><button class="b44 wide">Precision</button><button class="b44 wide">Undo</button><button class="b44">⋯</button></div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>Identical controls, different target</b>
+    <ul>
+      <li>The chip names the desk and shows the live round trip, right where the project name sits today.</li>
+      <li>Everything below it is the V2 Map screen, pixel for pixel — no remote-only pad to relearn.</li>
+      <li>Output pixel counts are the desk's, so nudge is one real projector pixel, not one phone point.</li>
+      <li>Dropping the link greys the strip to amber and holds the last position; nothing is replayed blind.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3 · Phone — Play and Show, unchanged, still remote</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph">
+      <div class="tleft">
+        <span class="ib">▽</span>
+        <span class="target remote">▤<span class="nm"><span class="t">Tyler's MacBook</span><span class="ms">24 ms · Wall 1</span></span><span class="caret">▼</span></span>
+      </div>
+      <span class="tright"><i></i>1920×1080</span>
+    </div>
+    <div class="phnav"><b>Map</b><b class="on">Play</b><b>Show</b></div>
+    <div class="subtabs"><b class="on">Shapes</b><b>Adjust</b><b>Fit</b><b>Effects</b></div>
+    <div class="pbody tight">
+      <div>
+        <div class="slot on"><span class="th"></span><span class="nm">Ocean drift<small>Slot 01 of 03 · shader</small></span><span class="n">01</span></div>
+        <div style="height:5px"></div>
+        <div class="slot"><span class="th" style="background:linear-gradient(135deg,#f59e0b,#ff3355)"></span><span class="nm">Ripple<small>Slot 02 of 03 · hidden</small></span><span class="n">02</span></div>
+      </div>
+      <div class="card">
+        <div class="row"><p class="lbl" style="margin:0">Opacity</p><span class="grow"></span><span class="val">62%</span></div>
+        <div class="slider"><div class="track"></div><div class="fill" style="width:62%"></div><div class="knob" style="left:calc(62% - 10px)"></div></div>
+      </div>
+      <div class="row"><button class="b44 wide">Replace source</button><button class="b44 danger">Hide</button></div>
+    </div>
+  </div></div>
+
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph">
+      <div class="tleft">
+        <span class="ib">▽</span>
+        <span class="target remote">▤<span class="nm"><span class="t">Tyler's MacBook</span><span class="ms">24 ms · Wall 1</span></span><span class="caret">▼</span></span>
+      </div>
+      <span class="tright"><i></i>1920×1080</span>
+    </div>
+    <div class="phnav"><b>Map</b><b>Play</b><b class="on">Show</b></div>
+    <div class="pbody">
+      <div><p class="lbl">Scene cues</p>
+        <div class="scenes">
+          <div class="scene on" style="--c:#5eead4">Opening<small>3 visuals · ×2</small></div>
+          <div class="scene" style="--c:#D8FF3E">Verse<small>2 visuals · ×1</small></div>
+          <div class="scene" style="--c:#22d3ee">Chorus<small>4 visuals · ×3</small></div>
+          <div class="scene" style="--c:#f59e0b">Outro<small>1 visual · not on timeline</small></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="transport"><div class="play">Pause</div><div class="sq">↺</div><div class="sq">↻</div></div>
+        <div class="slider" style="margin-top:6px"><div class="track"></div><div class="fill" style="width:34%"></div><div class="knob" style="left:calc(34% - 10px)"></div></div>
+        <div class="time"><span class="tc">0:41</span><span>2:00</span></div>
+      </div>
+      <div class="banner">Next cue <b style="color:#fff">Verse</b> in 0:12</div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>No mode-specific controls</b>
+    <ul>
+      <li>Play sub-tabs, slot rail, cue cards and transport are the same in both targets.</li>
+      <li>Only the cyan chip says “remote”. That is the whole difference on screen.</li>
+      <li>Picking <b>This iPhone</b> mid-show keeps you on Show, on the same cue, editing the local copy.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>4 · Phone — pairing a machine from inside the same picker</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph"><span class="ib">‹</span><span class="grow"></span><b style="font-size:13px">Pair a machine</b><span class="grow"></span></div>
+    <div class="pbody" style="gap:12px">
+      <p class="lbl" style="margin:6px 0 0">Code on the desk</p>
+      <div class="code"><b>7</b><b>Q</b><b>4</b><b>–</b><b>K</b><b>2</b><b>M</b></div>
+      <div class="banner">Asking <b style="color:#fff">Tyler's MacBook</b> to approve this phone</div>
+      <div class="card">
+        <p class="lbl">Nearby desks</p>
+        <div class="chips"><b class="on">Tyler's MacBook</b><b>Studio iMac</b></div>
+      </div>
+      <p class="fine">Code dies after two minutes and works once. No internet needed — same Wi-Fi, or the desk hotspot if the venue blocks it.</p>
+      <div class="row" style="margin-top:auto"><button class="b44 wide">Cancel</button><button class="b44 wide" style="background:var(--volt);color:var(--volt-ink);border-color:var(--volt);font-weight:700">Approve on desk</button></div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>Pairing lives in the picker</b>
+    <ul>
+      <li>“+ Pair a machine” in the dropdown opens this, so there is no second pairing app.</li>
+      <li>Nearby desks come from the same discovery that fills the dropdown; the code is the fallback.</li>
+      <li>Approval always happens on the desk. A scan only asks.</li>
+      <li>Once approved the sheet closes straight into Map on that desk, chip already cyan.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>5 · Where the QR lives — Settings → Project vault → Phones</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph">
+      <div class="tleft">
+        <span class="ib">▽</span>
+        <span class="target"><span class="t">Untitled</span><span class="caret">▼</span></span>
+      </div>
+      <span class="tright"><i></i>Offline</span>
+    </div>
+    <div class="phnav"><b class="on">Map</b><b>Play</b><b>Show</b></div>
+    <div class="pbody" style="opacity:.35"></div>
+    <div class="pod">
+      <header><strong>Project vault</strong><span>×</span></header>
+      <button class="prow pname">Untitled ↗</button>
+      <div class="prow"><b>Import</b><b>Export</b></div>
+      <button class="prow"><b>Preferences</b><span class="chev">›</span></button>
+      <button class="prow on"><b>Phones</b><span class="chev">1 paired ›</span></button>
+      <button class="prow"><b>Workbench</b><span class="chev">›</span></button>
+      <p class="fine">Same pod as today. Phones sits right under Preferences.</p>
+    </div>
+  </div></div>
+
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph">
+      <div class="tleft">
+        <span class="ib">▽</span>
+        <span class="target"><span class="t">Untitled</span><span class="caret">▼</span></span>
+      </div>
+      <span class="tright"><i></i>Offline</span>
+    </div>
+    <div class="phnav"><b class="on">Map</b><b>Play</b><b>Show</b></div>
+    <div class="pbody" style="opacity:.35"></div>
+    <div class="pod">
+      <header><strong>Phones</strong><span>×</span></header>
+      <div class="qr"><span class="cells"></span><span class="eye e1"></span><span class="eye e2"></span><span class="eye e3"></span></div>
+      <div class="qrcode"><span>7</span><span>Q</span><span>4</span><span>–</span><span>K</span><span>2</span><span>M</span></div>
+      <p class="fine" style="text-align:center">Scan with a phone's camera, or type the code. Dies in 2:00.</p>
+      <div class="pairrow"><span class="dot"></span><div class="who"><b>Tyler's iPad</b><small>Paired · 24 ms</small></div><button class="prow" style="min-height:28px;border:0;font-size:11px">Revoke</button></div>
+      <div class="pairrow"><span class="dot ask"></span><div class="who"><b>Tyler's iPhone</b><small>Asking · approve on desk</small></div></div>
+      <button class="prowbtn prow">Approve iPhone</button>
+      <button class="prowbtn prow">New code</button>
+    </div>
+  </div></div>
+
+  <div class="win" style="width:300px;flex:none">
+    <div class="dock" style="width:100%;border-right:0;height:620px">
+      <h3>Docks</h3>
+      <div class="tabs"><b>Media</b><b>Surfaces</b><b>Scenes</b><b class="on">Project</b></div>
+      <div class="phoneRow">
+        <span>Phones</span>
+        <div class="dtSeg"><b style="padding:0 8px;min-height:28px;display:flex;align-items:center;border-radius:9px;background:#ffffff17;color:#fff">2 paired</b></div>
+        <div class="qr" style="align-self:flex-start"><span class="cells"></span><span class="eye e1"></span><span class="eye e2"></span><span class="eye e3"></span></div>
+        <div class="qrcode" style="justify-content:flex-start">7 Q 4 – K 2 M</div>
+        <div class="surf"><span>Tyler's iPad · 24 ms</span><button class="btn" style="min-height:28px;font-size:11px">Revoke</button></div>
+        <div class="surf" style="border-color:#d8ff3e66"><span>Tyler's iPhone · asking</span><button class="btn" style="min-height:28px;font-size:11px;background:#d8ff3e;color:#111609;border-color:#d8ff3e;font-weight:700">Approve</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">
+    <b>The QR is a setting, not a dialog</b>
+    <ul>
+      <li>Phone: Prism in the top-left pill → Project vault → <b>Phones</b>, directly under Preferences. No new entry point.</li>
+      <li>Desk: the same thing as a <b>Phones</b> field in the Project dock, beside Name and Appearance.</li>
+      <li>Both show the code, the QR and the paired list in one place, so pairing is a setup task, not a popup that steals the stage.</li>
+      <li>The dropdown popover only reports: who is asking, who is driving, and a link back here.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>6 · Desk — machines popover, alert layer only</h2>
+<div class="sheet">
+  <div class="win">
+    <div class="bar">
+      <span class="brand">Apex Mapper</span>
+      <button class="btn">Untitled</button>
+      <div class="seg"><button class="btn icon">↶</button><button class="btn icon">↷</button></div>
+      <div class="seg">
+        <button class="btn on">◇ Map</button>
+        <button class="btn">▤ Deck</button>
+        <button class="btn">▷ Show</button>
+      </div>
+      <span class="grow"></span>
+      <div class="seg"><button class="btn icon">⏮</button><button class="btn icon">▶</button></div>
+      <span class="grow"></span>
+      <button class="btn remote">▤ 2 phones</button>
+      <button class="btn">Layout</button>
+      <button class="btn">Help</button>
+    </div>
+    <div class="outbar">
+      <button class="btn">▸ Projector output</button>
+      <span class="chip live"><i></i>Connected</span>
+      <button class="btn">Disconnect</button>
+      <button class="btn">Grid</button>
+      <button class="btn">Watermark on</button>
+      <code>1920×1080 · 16:9 · 0°</code>
+      <code>60 fps</code>
+      <button class="btn">⚙ Output settings</button>
+    </div>
+    <div class="body">
+      <div class="dock">
+        <h3>Docks</h3>
+        <div class="tabs"><b>Media</b><b class="on">Surfaces</b><b>Scenes</b><b>Project</b><b>Mixer</b><b>Tune</b><b>Crop</b><b>FX</b></div>
+        <h3>Surfaces</h3>
+        <div class="surf on"><svg width="30" height="20" viewBox="0 0 30 20"><polygon points="3,3 27,2 28,17 2,18" fill="#22d3ee33" stroke="#22d3ee"/></svg><span>Wall 1</span></div>
+        <div class="surf"><svg width="30" height="20" viewBox="0 0 30 20"><polygon points="4,4 26,4 26,16 4,16" fill="#7897" stroke="#789"/></svg><span>Box 2</span></div>
+      </div>
+      <div class="centre">
+        <div class="stage">
+          <svg viewBox="0 0 100 56.25" preserveAspectRatio="none">
+            <polygon points="16,10 84,8 88,46 12,48" fill="#22d3ee1f" stroke="#22d3ee" stroke-width=".4"/>
+            <circle cx="16" cy="10" r="2.4" fill="#D8FF3E" stroke="#06080c" stroke-width="1.2"/>
+            <circle cx="84" cy="8" r="2.4" fill="#D8FF3E" stroke="#06080c" stroke-width="1.2"/>
+            <circle cx="88" cy="46" r="2.4" fill="#D8FF3E" stroke="#06080c" stroke-width="1.2"/>
+            <circle cx="12" cy="48" r="2.4" fill="#D8FF3E" stroke="#06080c" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="pop">
+          <header>
+            <h4>Phones</h4>
+            <p>Approved phones drive this project. The projector stays clean.</p>
+          </header>
+          <div class="rule"></div>
+          <div class="dev">
+            <span class="dot ask"></span>
+            <div class="who"><b>Tyler's iPhone</b><small>Ask to approve · code 7Q4-K2M</small></div>
+            <button class="btn primary">Approve</button>
+            <button class="btn">Deny</button>
+          </div>
+          <div class="rule"></div>
+          <div class="dev">
+            <span class="dot"></span>
+            <div class="who"><b>Tyler's iPad</b><small>Controlling · Show</small></div>
+            <span class="rt">24 ms</span>
+            <button class="btn danger">Revoke</button>
+          </div>
+          <footer>
+            <button class="btn">Open Phones settings</button>
+            <span class="grow"></span>
+            <button class="btn">Done</button>
+          </footer>
+          <p class="fine">Revoking drops that phone to its own project on the next tap. Open Phones settings jumps to the QR.</p>
+        </div>
+      </div>
+    </div>
+    <div class="status"><span>Ready</span><span>2 phones · 1 asking</span><code>– FPS</code></div>
+  </div>
+  <div class="note">
+    <b>Desk half, no dialog in the way</b>
+    <ul>
+      <li>The popover is the alert layer only. The QR and the paired list live in Settings → Project vault → Phones; approval happens inline here.</li>
+      <li>The top bar carries a live count, so an asking phone is visible without opening anything.</li>
+      <li>Same list, same words, as the phone's dropdown — both ends show the same machines.</li>
+      <li>Revoke is immediate and one-way: the phone never keeps a stale grant.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>7 · The rule behind it</h2>
+<div class="sheet"><div class="note" style="max-width:70ch">
+  <b>One control set, two targets.</b>
+  <ul>
+    <li>Every control calls one action. The action routes to the local store when the target is this phone, or to the desk when a machine is picked. Views never branch on remote.</li>
+    <li>Local is the default and adds no chrome. Remote recolours the chip and puts the desk and ping in it, and nothing else.</li>
+    <li>The target is remembered per project and survives relaunch, lock and Wi-Fi loss; a dead desk falls back to the picker, never to a half-applied edit.</li>
+    <li>Remote edits are acknowledged by the desk before the phone draws them, so a retry can never apply twice.</li>
+  </ul>
+</div></div>
+</body>
+</html>
