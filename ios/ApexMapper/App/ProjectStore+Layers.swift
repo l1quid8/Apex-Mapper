@@ -17,6 +17,9 @@ extension ProjectStore {
         } else {
             selectedCornerIndex = (0..<4).contains(index) ? index : nil
         }
+        if isRemote, !isApplyingRemoteSnapshot, let corner = selectedCornerIndex, let warpID = selectedWarpID {
+            sendRemoteCommand(["type": "corner", "surface": warpID, "corner": corner])
+        }
     }
 
     func nudgeSelectedCorner(deltaX: Double, deltaY: Double, recordUndo: Bool = true) {
@@ -45,7 +48,7 @@ extension ProjectStore {
         }
         document.mapping.warpViews[warpIdx].points = candidatePoints
         activeSnapTarget = nil
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo, remoteWarpID: warpID)
     }
 
     // MARK: - Layer Reordering & Visibility
@@ -248,6 +251,6 @@ extension ProjectStore {
         }
 
         document.mapping.warpViews[warpIdx].points = finalPoints
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false, remoteWarpID: warpID)
     }
 }

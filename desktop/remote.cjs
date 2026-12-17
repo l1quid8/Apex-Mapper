@@ -17,8 +17,11 @@ const DEFAULT_HEARTBEAT_INTERVAL_MS = 5_000;
 const DEFAULT_LEASE_TIMEOUT_MS = 15_000;
 const DEFAULT_RATE_LIMIT_MAX_FAILURES = 5;
 const DEFAULT_RATE_LIMIT_WINDOW_MS = 60_000;
-const MAX_CLIENT_PAYLOAD_BYTES = 256 * 1024;
+const MAX_CLIENT_PAYLOAD_BYTES = 2 * 1024 * 1024;
 const MAX_SNAPSHOT_BYTES = 8 * 1024 * 1024;
+const MAX_PREVIEW_FRAME_BYTES = 512 * 1024;
+const MAX_PREVIEW_BUFFERED_BYTES = 64 * 1024;
+const PREVIEW_FRAME_MAGIC = Buffer.from("APXF", "ascii");
 const MAX_SEEN_COMMANDS = 10_000;
 const MAX_SESSION_ACKS = 512;
 
@@ -158,9 +161,7 @@ function loadPersistedDevices(storageDir) {
     if (!fs.existsSync(filePath)) return { port: undefined, devices: [] };
     const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"));
     const port =
-      Number.isInteger(parsed?.port) &&
-      parsed.port > 0 &&
-      parsed.port <= 65535
+      Number.isInteger(parsed?.port) && parsed.port > 0 && parsed.port <= 65535
         ? parsed.port
         : undefined;
     const devices = [];
@@ -216,7 +217,8 @@ function createRemoteHost(options = {}) {
     throw new Error("storageDir is required");
   }
   const storageDir = options.storageDir;
-  const now = typeof options.now === "function" ? options.now : () => Date.now();
+  const now =
+    typeof options.now === "function" ? options.now : () => Date.now();
   const hostName = sanitizeDeviceName(options.name) || defaultMachineName();
   const bindHost = options.bindHost || "0.0.0.0";
   const pairingTtlMs = options.pairingTtlMs ?? DEFAULT_PAIRING_TTL_MS;
@@ -240,7 +242,7 @@ function createRemoteHost(options = {}) {
   let preferredPort =
     options.port !== undefined
       ? options.port
-      : persisted.port ?? DEFAULT_PORT;
+      : (persisted.port ?? DEFAULT_PORT);
   const persistAssignedPort = options.port === undefined;
 
   const pairedDevices = new Map();
@@ -263,13 +265,13 @@ function createRemoteHost(options = {}) {
   const sessions = new Map();
   const unauthenticatedSockets = new Set();
   let controllingId = null;
-  let latestSnapshot = null;
+
   let heartbeatTimer = null;
 
   // Map<commandId, { deviceId, session }>
   const inFlightCommands = new Map();
-  // Bounded insertion-ordered Map<commandId, session> of command IDs accepted across sockets
-  const seenCommandSessions = new Map();
+  // Bounded insertion-ordered Set of command IDs ever accepted across all sockets
+  const seenCommandIds = new Set();
 
   // Map<ipKey, number[]> timestamps of recent auth failures
   const failuresByIp = new Map();
@@ -279,10 +281,7 @@ function createRemoteHost(options = {}) {
 
   function resolveAdvertisedAddress() {
     if (!enabled || !boundPort) return "";
-    const ip =
-      options.host ||
-      detectLanAddresses()[0] ||
-      "127.0.0.1";
+    const ip = options.host || detectLanAddresses()[0] || "127.0.0.1";
     return `${ip}:${boundPort}`;
   }
 
@@ -373,31 +372,11 @@ function createRemoteHost(options = {}) {
     }
   }
 
-  function rememberCommandSession(cmdId, session) {
-    if (!seenCommandSessions.has(cmdId)) {
-      seenCommandSessions.set(cmdId, session);
-      if (seenCommandSessions.size > MAX_SEEN_COMMANDS) {
-        const oldest = seenCommandSessions.keys().next().value;
-        if (oldest !== undefined) seenCommandSessions.delete(oldest);
-      }
-    }
-  }
-
-  function rememberGestureStep(session, cmdId, seq, isFinal) {
-    session.sequencedGestures.set(cmdId, {
-      lastSeq: seq,
-      finalSeen: Boolean(isFinal),
-    });
-    if (session.sequencedGestures.size > MAX_SESSION_ACKS) {
-      const oldest = session.sequencedGestures.keys().next().value;
-      if (oldest !== undefined) session.sequencedGestures.delete(oldest);
-    }
-  }
-
-  function cancelOpenGestures(session) {
-    if (!session) return;
-    for (const gesture of session.sequencedGestures.values()) {
-      gesture.finalSeen = true;
+  function rememberCommandId(cmdId) {
+    seenCommandIds.add(cmdId);
+    if (seenCommandIds.size > MAX_SEEN_COMMANDS) {
+      const oldest = seenCommandIds.values().next().value;
+      if (oldest !== undefined) seenCommandIds.delete(oldest);
     }
   }
 
@@ -470,15 +449,8 @@ function createRemoteHost(options = {}) {
     session.controlArmed = false;
     session.roleSent = true;
     safeSend(session.ws, { type: "role", controlling });
-    if (latestSnapshot !== null) {
-      const sent = safeSend(session.ws, {
-        type: "snapshot",
-        snapshot: latestSnapshot,
-      });
-      if (controlling && sent) {
-        session.controlArmed = true;
-      }
-    }
+    // Only an editor publication after this role change may arm the owner.
+    // The last controller may have left an unfinished drag in the editor.
   }
 
   function attachAuthenticatedSession(deviceId, ws, ip) {
@@ -506,7 +478,6 @@ function createRemoteHost(options = {}) {
       replaced: false,
       revoked: false,
       completedAcks: new Map(),
-      sequencedGestures: new Map(),
     };
     sessions.set(deviceId, session);
 
@@ -549,7 +520,7 @@ function createRemoteHost(options = {}) {
     if (!nextSession || !pairedDevices.has(targetDeviceId)) return false;
 
     if (controllingId === targetDeviceId) {
-      if (!nextSession.controlArmed && latestSnapshot !== null) {
+      if (!nextSession.controlArmed) {
         sendRoleAndArmSnapshot(nextSession, true);
       }
       return true;
@@ -564,7 +535,6 @@ function createRemoteHost(options = {}) {
       const prevSession = sessions.get(prevOwnerId);
       if (prevSession) {
         prevSession.controlArmed = false;
-        cancelOpenGestures(prevSession);
         safeSend(prevSession.ws, { type: "role", controlling: false });
       }
     }
@@ -750,6 +720,7 @@ function createRemoteHost(options = {}) {
     if (msg.type === "control") {
       if (controllingId === session.deviceId) {
         sendRoleAndArmSnapshot(session, true);
+        emitStatus();
         return;
       }
       if (activePending) {
@@ -793,74 +764,7 @@ function createRemoteHost(options = {}) {
         return;
       }
 
-      // Cross-socket replay rejection: never replay command IDs across sockets!
-      const originSession = seenCommandSessions.get(cmdId);
-      if (originSession && originSession !== session) {
-        safeSend(ws, {
-          type: "ack",
-          id: cmdId,
-          ok: false,
-          error: "expired",
-        });
-        return;
-      }
-
-      const hasSeq =
-        typeof msg.command.seq === "number" &&
-        Number.isInteger(msg.command.seq) &&
-        msg.command.seq >= 0;
-
-      if (hasSeq) {
-        const gesture = session.sequencedGestures.get(cmdId);
-        if (gesture) {
-          if (gesture.finalSeen) {
-            const cached = session.completedAcks.get(cmdId);
-            if (cached && msg.command.seq === gesture.lastSeq) {
-              safeSend(ws, cached);
-            }
-            return;
-          }
-          if (msg.command.seq < gesture.lastSeq) {
-            // Discard stale out-of-order intermediate gesture move.
-            return;
-          }
-          if (msg.command.seq === gesture.lastSeq) {
-            const cached = session.completedAcks.get(cmdId);
-            if (cached) safeSend(ws, cached);
-            return;
-          }
-        }
-
-        if (controllingId !== session.deviceId || !session.controlArmed) {
-          safeSend(ws, {
-            type: "ack",
-            id: cmdId,
-            ok: false,
-            error: "busy",
-          });
-          return;
-        }
-
-        rememberGestureStep(
-          session,
-          cmdId,
-          msg.command.seq,
-          msg.command.final === true,
-        );
-        session.completedAcks.delete(cmdId);
-        rememberCommandSession(cmdId, session);
-        inFlightCommands.set(cmdId, {
-          deviceId: session.deviceId,
-          session,
-        });
-        emitCommand({
-          id: cmdId,
-          command: msg.command,
-        });
-        return;
-      }
-
-      // Discrete non-sequenced command: deduplicate by UUID on active socket.
+      // Same-socket duplicate check first (idempotent retry on identical active socket).
       const cachedAck = session.completedAcks.get(cmdId);
       if (cachedAck) {
         safeSend(ws, cachedAck);
@@ -868,6 +772,18 @@ function createRemoteHost(options = {}) {
       }
       const existingFlight = inFlightCommands.get(cmdId);
       if (existingFlight && existingFlight.session === session) {
+        // Already delivered to editor on this socket; wait for editor ack.
+        return;
+      }
+
+      // Cross-socket replay rejection: never replay command IDs across sockets!
+      if (seenCommandIds.has(cmdId)) {
+        safeSend(ws, {
+          type: "ack",
+          id: cmdId,
+          ok: false,
+          error: "expired",
+        });
         return;
       }
 
@@ -882,7 +798,11 @@ function createRemoteHost(options = {}) {
         return;
       }
 
-      rememberCommandSession(cmdId, session);
+      if (inFlightCommands.size >= 256) {
+        safeSend(ws, { type: "ack", id: cmdId, ok: false, error: "busy" });
+        return;
+      }
+      rememberCommandId(cmdId);
       inFlightCommands.set(cmdId, {
         deviceId: session.deviceId,
         session,
@@ -1365,8 +1285,12 @@ function createRemoteHost(options = {}) {
     if (Buffer.byteLength(serialized, "utf8") > MAX_SNAPSHOT_BYTES) {
       throw new Error("Snapshot too large");
     }
-    latestSnapshot = JSON.parse(serialized);
+    const latestSnapshot = JSON.parse(serialized);
     for (const sess of sessions.values()) {
+      if (sess.ws.bufferedAmount > MAX_SNAPSHOT_BYTES) {
+        sess.ws.terminate();
+        continue;
+      }
       const sent = safeSend(sess.ws, {
         type: "snapshot",
         snapshot: latestSnapshot,
@@ -1379,6 +1303,50 @@ function createRemoteHost(options = {}) {
       ) {
         sess.controlArmed = true;
       }
+    }
+  }
+
+  function publishFrame(frame) {
+    if (!frame || typeof frame !== "object" || sessions.size === 0) return;
+    const raw = frame.bytes;
+    const width = Number(frame.width);
+    const height = Number(frame.height);
+    if (
+      !Number.isInteger(width) ||
+      !Number.isInteger(height) ||
+      width < 1 ||
+      width > 4096 ||
+      height < 1 ||
+      height > 4096
+    ) {
+      return;
+    }
+    let body;
+    if (Buffer.isBuffer(raw)) {
+      body = raw;
+    } else if (raw instanceof Uint8Array) {
+      body = Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength);
+    } else if (raw instanceof ArrayBuffer) {
+      body = Buffer.from(raw);
+    } else {
+      return;
+    }
+    if (body.length === 0 || body.length > MAX_PREVIEW_FRAME_BYTES) return;
+
+    const header = Buffer.allocUnsafe(8);
+    PREVIEW_FRAME_MAGIC.copy(header, 0);
+    header.writeUInt16BE(width, 4);
+    header.writeUInt16BE(height, 6);
+    const packet = Buffer.concat([header, body]);
+
+    for (const sess of sessions.values()) {
+      if (sess.revoked || sess.replaced) continue;
+      if (!sess.ws || sess.ws.readyState !== WebSocket.OPEN) continue;
+      // Preview frames are best-effort latest-wins: never queue behind or stall control traffic.
+      if (sess.ws.bufferedAmount > MAX_PREVIEW_BUFFERED_BYTES) continue;
+      try {
+        sess.ws.send(packet, { binary: true });
+      } catch {}
     }
   }
 
@@ -1403,7 +1371,6 @@ function createRemoteHost(options = {}) {
   }
 
   function resetRendererState() {
-    latestSnapshot = null;
     for (const [cmdId, entry] of inFlightCommands.entries()) {
       inFlightCommands.delete(cmdId);
       const sess = sessions.get(entry.deviceId);
@@ -1418,7 +1385,6 @@ function createRemoteHost(options = {}) {
     }
     for (const sess of sessions.values()) {
       sess.controlArmed = false;
-      cancelOpenGestures(sess);
     }
   }
 
@@ -1426,6 +1392,7 @@ function createRemoteHost(options = {}) {
     status: () => Promise.resolve(buildStatus()),
     manage,
     publish,
+    publishFrame,
     ack,
     resetRendererState,
     close: stopServer,

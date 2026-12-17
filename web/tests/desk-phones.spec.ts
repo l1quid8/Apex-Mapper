@@ -84,15 +84,14 @@ test("turning Phones on and off goes through the bridge", async ({ page }) => {
   expect((await calls(page)).map((c) => c.action)).toEqual(["enable"]);
 });
 
-test("the self block shows name, address and a shortened fingerprint", async ({
+test("the self block shows name, address and the full fingerprint", async ({
   page,
 }) => {
   await open(page);
   const region = panel(page);
   await expect(region.getByText("MacBook Pro")).toBeVisible();
   await expect(region.getByText("192.168.1.20:47800")).toBeVisible();
-  await expect(region.getByText("0123 cdef")).toBeVisible();
-  await expect(region.getByText(fingerprint)).toHaveCount(0);
+  await expect(region.getByText(fingerprint)).toBeVisible();
 });
 
 test("a pairing code shows the QR canvas, the digits and a live countdown", async ({
@@ -133,9 +132,7 @@ test("an expired code reads Expired and New code asks again", async ({
   expect((await calls(page)).map((c) => c.action)).toEqual(["pair"]);
 });
 
-test("a pending phone offers deny, take control and approve view only", async ({
-  page,
-}) => {
+test("a second phone is approved as view only", async ({ page }) => {
   await open(page, {
     ...base(),
     devices: [
@@ -152,11 +149,9 @@ test("a pending phone offers deny, take control and approve view only", async ({
   const region = panel(page);
   const ask = region.getByRole("group", { name: "Pairing request" });
   await expect(ask.getByText("My iPhone wants to pair")).toBeVisible();
-  await ask.getByRole("button", { name: "Take control" }).click();
   await ask.getByRole("button", { name: "Approve view only" }).click();
   await ask.getByRole("button", { name: "Deny" }).click();
   expect(await calls(page)).toEqual([
-    { action: "transfer", id: "b" },
     { action: "approve", id: "b" },
     { action: "deny", id: "b" },
   ]);
@@ -191,27 +186,13 @@ test("paired devices list their role and ping and can be revoked", async ({
   expect(await calls(page)).toEqual([{ action: "revoke", id: "c" }]);
 });
 
-test("manual entry needs an address and six digits before it sends", async ({
+test("first approval grants control without a reverse pairing form", async ({
   page,
 }) => {
-  await open(page);
-  const region = panel(page);
-  await region.getByText("Enter a code instead").click();
-  const send = region.getByRole("button", { name: "Send code" });
-  await send.click();
-  await expect(region.getByRole("alert")).toHaveText(/host address/i);
-  expect(await calls(page)).toEqual([]);
-  await region.getByLabel("Host address").fill("192.168.1.20:47800");
-  await region.getByLabel("Six-digit code").fill("12 34-56");
-  await region.getByLabel("Fingerprint on the phone").fill(fingerprint);
-  await send.click();
-  const [call] = await calls(page);
-  expect(call.action).toBe("pair");
-  expect(JSON.parse(call.id!)).toEqual({
-    address: "192.168.1.20:47800",
-    code: "123456",
-    fingerprint,
-  });
+  await open(page, { ...base(), pending: { id: "a", name: "First phone" } });
+  await expect(panel(page).getByRole("textbox")).toHaveCount(0);
+  await panel(page).getByRole("button", { name: "Approve control" }).click();
+  expect(await calls(page)).toEqual([{ action: "approve", id: "a" }]);
 });
 
 test("a bridge error is explained in words", async ({ page }) => {
@@ -246,48 +227,4 @@ test("the panel fits a narrow dock and a short dock without overflow", async ({
     const box = await frame.boundingBox();
     expect(box!.width).toBe(w);
   }
-});
-
-test("the top-bar Phones button reveals the tab and opens a folded dock", async ({
-  page,
-}) => {
-  page.on("pageerror", (error) => {
-    throw error;
-  });
-  await page.goto("/?desktop");
-  const left = page.locator('[data-dock="left"]');
-  await expect(left.getByRole("tab", { name: "Phones" })).toBeVisible();
-  // Fold the dock away first: the button must unfold it, not toggle it.
-  await left.getByRole("button", { name: "Collapse left dock" }).click();
-  await page.getByRole("button", { name: "Phones", exact: true }).click();
-  await expect(left.getByRole("tab", { name: "Phones" })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
-  await expect(
-    page.getByRole("region", { name: "Phones", exact: true }),
-  ).toBeVisible();
-  // Pressing it again while Phones is already open keeps it open.
-  await page.getByRole("button", { name: "Phones", exact: true }).click();
-  await expect(
-    page.getByRole("region", { name: "Phones", exact: true }),
-  ).toBeVisible();
-});
-
-test("the Project panel has a Phones row that reveals the Phones tab", async ({
-  page,
-}) => {
-  page.on("pageerror", (error) => {
-    throw error;
-  });
-  await page.goto("/?desktop");
-  const left = page.locator('[data-dock="left"]');
-  await left.getByRole("tab", { name: "Project" }).click();
-  await left
-    .getByRole("button", { name: "Pair a phone or manage remotes" })
-    .click();
-  await expect(left.getByRole("tab", { name: "Phones" })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
 });

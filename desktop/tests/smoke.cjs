@@ -37,14 +37,19 @@ async function smoke() {
       await page.setViewportSize({ ...viewport, width });
       await page.waitForFunction((compact) => {
         const logo = document.querySelector(".dtBrand img");
-        return logo.naturalWidth > 0 &&
-          (compact ? logo.naturalWidth === logo.naturalHeight
-                   : logo.naturalWidth > logo.naturalHeight);
+        return (
+          logo.naturalWidth > 0 &&
+          (compact
+            ? logo.naturalWidth === logo.naturalHeight
+            : logo.naturalWidth > logo.naturalHeight)
+        );
       }, width === 1024);
       assert.ok(await brand.isVisible());
-      assert.ok(await page.locator(".dtTop").evaluate(
-        (bar) => bar.scrollWidth <= bar.clientWidth,
-      ));
+      assert.ok(
+        await page
+          .locator(".dtTop")
+          .evaluate((bar) => bar.scrollWidth <= bar.clientWidth),
+      );
     }
     await page.setViewportSize(viewport);
     await page.getByRole("tab", { name: "Map", exact: true }).click();
@@ -54,7 +59,10 @@ async function smoke() {
           ?.lastMode === "mapping",
     );
     await page.reload();
-    await page.locator('main.dtRoot[data-mode="stage"] .drawing').first().waitFor();
+    await page
+      .locator('main.dtRoot[data-mode="stage"] .drawing')
+      .first()
+      .waitFor();
     console.log("Restored Stage after reload.");
     for (const name of ["Show", "Deck"])
       await page.getByRole("tab", { name, exact: true }).click();
@@ -95,9 +103,10 @@ async function smoke() {
         return { canceled: false, filePath };
       };
     }, exportPath);
-    const save = () => page.evaluate(() =>
-      window.mapperDisplays.save("smoke.mapping.json", "{}"),
-    );
+    const save = () =>
+      page.evaluate(() =>
+        window.mapperDisplays.save("smoke.mapping.json", "{}"),
+      );
     assert.equal((await save()).status, "cancelled");
     assert.ok(!fs.existsSync(exportPath));
     assert.equal((await save()).status, "saved");
@@ -143,15 +152,9 @@ async function smoke() {
     );
     assert.equal(initialRemote.enabled, false);
     assert.match(initialRemote.fingerprint, /^[0-9a-f]{64}$/);
-    const pairRemote = await page.evaluate(async () => {
-      window.__smokeRemoteCmds = [];
-      window.__smokeUnsubCmd = window.mapperRemote.onCommand((evt) => {
-        window.__smokeRemoteCmds.push(evt);
-        window.mapperRemote.ack(evt.id, true);
-      });
-      window.mapperRemote.publish({ project: "Smoke", rev: 1 });
-      return window.mapperRemote.manage("pair");
-    });
+    const pairRemote = await page.evaluate(() =>
+      window.mapperRemote.manage("pair"),
+    );
     assert.equal(pairRemote.enabled, true);
     assert.match(pairRemote.address, /^[^:]+:\d+$/);
     assert.match(pairRemote.pairing?.code || "", /^\d{6}$/);
@@ -162,7 +165,13 @@ async function smoke() {
       const client = new WebSocket(`wss://127.0.0.1:${remotePort}/remote`, {
         agent,
       });
-      const msgs = [];
+      const timeout = setTimeout(() => {
+        client.terminate();
+        reject(new Error("Remote nudge timed out"));
+      }, 10000);
+      let original;
+      let acknowledged = false;
+      let moved = false;
       client.on("upgrade", (res) => {
         const cert = res.socket.getPeerCertificate();
         const fp = crypto.createHash("sha256").update(cert.raw).digest("hex");
@@ -184,19 +193,36 @@ async function smoke() {
       client.on("message", async (raw) => {
         try {
           const msg = JSON.parse(raw.toString("utf8"));
-          msgs.push(msg);
+
           if (msg.type === "pending") {
             await page.evaluate(() => window.mapperRemote.manage("approve"));
           } else if (msg.type === "snapshot") {
-            client.send(
-              JSON.stringify({
-                type: "command",
-                id: "smoke-cmd-1",
-                command: { type: "nudge", dx: 1, dy: 0 },
-              }),
-            );
+            const { revision, surface, surfaces, output } = msg.snapshot;
+            const corner = surfaces.find((w) => w.id === surface).points[0];
+            if (original === undefined) {
+              original = corner.x;
+              client.send(
+                JSON.stringify({
+                  type: "command",
+                  id: "smoke-cmd-1",
+                  command: {
+                    type: "nudge",
+                    revision,
+                    surface,
+                    corner: 0,
+                    x: 1,
+                    y: 0,
+                  },
+                }),
+              );
+            } else if (Math.abs(corner.x - original - 1 / output.x) < 1e-8)
+              moved = true;
           } else if (msg.type === "ack" && msg.id === "smoke-cmd-1") {
-            assert.equal(msg.ok, true);
+            assert.equal(msg.ok, true, msg.error);
+            acknowledged = true;
+          }
+          if (acknowledged && moved) {
+            clearTimeout(timeout);
             client.close();
             resolve();
           }
@@ -205,14 +231,7 @@ async function smoke() {
         }
       });
     });
-    const receivedCmds = await page.evaluate(async () => {
-      window.__smokeUnsubCmd();
-      await window.mapperRemote.manage("disable");
-      return window.__smokeRemoteCmds;
-    });
-    assert.deepEqual(receivedCmds, [
-      { id: "smoke-cmd-1", command: { type: "nudge", dx: 1, dy: 0 } },
-    ]);
+    await page.evaluate(() => window.mapperRemote.manage("disable"));
     assert.equal(await output.locator("button").count(), 0);
     console.log("Editor-only TLS remote bridge passed.");
     // Change the source while live. A static snapshot cannot pass this check.

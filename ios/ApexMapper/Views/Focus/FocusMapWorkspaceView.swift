@@ -147,6 +147,14 @@ struct FocusMapWorkspaceView: View {
             hasAutoFitted = false
             fitSurfaces(animated: false)
         }
+        .onChange(of: store.isRemote) { _, _ in
+            handleTrackpadDragEnded()
+            hasAutoFitted = false
+            fitSurfaces(animated: false)
+        }
+        .onDisappear {
+            handleTrackpadDragEnded()
+        }
         .onChange(of: selectedEdgePointID) { _, newID in
             if let newID,
                let warp = selectedWarp,

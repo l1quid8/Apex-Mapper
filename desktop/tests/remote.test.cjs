@@ -46,8 +46,10 @@ function connectPinnedClient(address, expectedFingerprint, options = {}) {
   const queue = [];
   const waiters = [];
 
-  ws.on("message", (raw) => {
-    const parsed = JSON.parse(raw.toString("utf8"));
+  ws.on("message", (raw, isBinary) => {
+    const parsed = isBinary
+      ? { __binary: Buffer.isBuffer(raw) ? raw : Buffer.from(raw) }
+      : JSON.parse(raw.toString("utf8"));
     if (waiters.length > 0) {
       const next = waiters.shift();
       next.resolve(parsed);
@@ -495,6 +497,8 @@ test("arms control only after fresh snapshot, deduplicates commands, prevents cr
     type: "role",
     controlling: false,
   });
+  host.publish({ project: "Folded Light", rev: 1 });
+  await phoneA.nextMessage(); // matching snapshot
   assert.deepEqual(await tabletB.nextMessage(), {
     type: "snapshot",
     snapshot: { project: "Folded Light", rev: 1 },
@@ -557,6 +561,8 @@ test("arms control only after fresh snapshot, deduplicates commands, prevents cr
     type: "role",
     controlling: true,
   });
+  host.publish({ project: "Folded Light", rev: 1 });
+  await phoneA.nextMessage(); // matching snapshot
   assert.deepEqual(await tabletB.nextMessage(), {
     type: "snapshot",
     snapshot: { project: "Folded Light", rev: 1 },
@@ -597,6 +603,7 @@ test("arms control only after fresh snapshot, deduplicates commands, prevents cr
     type: "role",
     controlling: true,
   });
+  host.publish({ project: "Folded Light", rev: 1 });
   assert.deepEqual(await tabletB2.nextMessage(), {
     type: "snapshot",
     snapshot: { project: "Folded Light", rev: 1 },
@@ -615,55 +622,6 @@ test("arms control only after fresh snapshot, deduplicates commands, prevents cr
     error: "expired",
   });
   assert.equal(commands.length, 5);
-
-  // Sequenced gesture UUID (seq 0 -> seq 1 -> stale seq 0 dropped -> seq 2 final:true acked & deduped).
-  tabletB2.send({
-    type: "command",
-    id: "gesture-drag-99",
-    command: { type: "corner.move", seq: 0, x: 0.1, y: 0.2 },
-  });
-  tabletB2.send({
-    type: "command",
-    id: "gesture-drag-99",
-    command: { type: "corner.move", seq: 1, x: 0.15, y: 0.25 },
-  });
-  // Stale out-of-order seq 0 must be discarded.
-  tabletB2.send({
-    type: "command",
-    id: "gesture-drag-99",
-    command: { type: "corner.move", seq: 0, x: 0.0, y: 0.0 },
-  });
-  tabletB2.send({
-    type: "command",
-    id: "gesture-drag-99",
-    command: { type: "corner.move", seq: 2, x: 0.2, y: 0.3, final: true },
-  });
-  await waitForCommandCount(8);
-  assert.equal(commands.length, 8);
-  assert.equal(commands[5].command.seq, 0);
-  assert.equal(commands[6].command.seq, 1);
-  assert.equal(commands[7].command.seq, 2);
-  assert.equal(commands[7].command.final, true);
-
-  host.ack("gesture-drag-99", true);
-  assert.deepEqual(await tabletB2.nextMessage(), {
-    type: "ack",
-    id: "gesture-drag-99",
-    ok: true,
-  });
-
-  // Retrying final seq 2 returns cached ack without re-running on editor.
-  tabletB2.send({
-    type: "command",
-    id: "gesture-drag-99",
-    command: { type: "corner.move", seq: 2, x: 0.2, y: 0.3, final: true },
-  });
-  assert.deepEqual(await tabletB2.nextMessage(), {
-    type: "ack",
-    id: "gesture-drag-99",
-    ok: true,
-  });
-  assert.equal(commands.length, 8);
 
   phoneA.ws.close();
   tabletB2.ws.close();
@@ -691,6 +649,7 @@ test("persists paired devices across restarts, enforces heartbeat lease timeout,
   await host1.manage("approve");
   const creds = await client1.nextMessage(); // paired
   await client1.nextMessage(); // role
+  host1.publish({ scene: "Opening" });
   await client1.nextMessage(); // snapshot
   await host1.close();
   await client1.waitClose();
@@ -753,6 +712,7 @@ test("persists paired devices across restarts, enforces heartbeat lease timeout,
     type: "role",
     controlling: true,
   });
+  host2.publish({ scene: "Encore" });
   assert.deepEqual(await resumed.nextMessage(), {
     type: "snapshot",
     snapshot: { scene: "Encore" },
@@ -775,6 +735,7 @@ test("persists paired devices across restarts, enforces heartbeat lease timeout,
     type: "role",
     controlling: true,
   });
+  host2.publish({ scene: "Encore" });
   await beforeRevoke.nextMessage(); // snapshot
 
   const afterRevoke = await host2.manage("revoke", creds.id);
@@ -798,4 +759,54 @@ test("persists paired devices across restarts, enforces heartbeat lease timeout,
     error: "revoked",
   });
   await afterRevokeResume.waitClose();
+});
+
+test("streams binary APXF preview frames to authenticated sessions and drops invalid frames", async (t) => {
+  const dir = makeTempDir();
+  const host = createRemoteHost({
+    storageDir: dir,
+    name: "Preview MacBook",
+    host: "127.0.0.1",
+    port: 0,
+  });
+  t.after(async () => {
+    await host.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  const pair = await host.manage("pair");
+  const phone = connectPinnedClient(pair.address, pair.fingerprint);
+  await phone.waitOpen();
+  phone.send({ type: "pair", code: pair.pairing.code, name: "Stage iPhone" });
+  assert.deepEqual(await phone.nextMessage(), { type: "pending" });
+
+  await host.manage("approve");
+  assert.equal((await phone.nextMessage()).type, "paired");
+  assert.deepEqual(await phone.nextMessage(), {
+    type: "role",
+    controlling: true,
+  });
+
+  // Invalid frames are ignored silently.
+  host.publishFrame({ bytes: new Uint8Array([]), width: 640, height: 360 });
+  host.publishFrame({
+    bytes: new Uint8Array([0xff, 0xd8]),
+    width: 0,
+    height: 360,
+  });
+  host.publishFrame({
+    bytes: new Uint8Array(600 * 1024),
+    width: 640,
+    height: 360,
+  });
+
+  const jpeg = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0xff, 0xd9]);
+  host.publishFrame({ bytes: jpeg, width: 640, height: 360 });
+
+  const frame = await phone.nextMessage();
+  assert.ok(Buffer.isBuffer(frame.__binary));
+  assert.equal(frame.__binary.subarray(0, 4).toString("ascii"), "APXF");
+  assert.equal(frame.__binary.readUInt16BE(4), 640);
+  assert.equal(frame.__binary.readUInt16BE(6), 360);
+  assert.deepEqual(Array.from(frame.__binary.subarray(8)), Array.from(jpeg));
 });

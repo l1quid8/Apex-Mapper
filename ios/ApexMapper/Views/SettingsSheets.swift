@@ -395,6 +395,7 @@ struct GeneralSettingsSheet: View {
     @Environment(\.dismiss) private var dismiss
     /// The paywall sheet lives on the root view, so this sheet closes first and asks for it on the way out.
     @State private var openPaywallOnClose = false
+    @State private var showRemoteConnections = false
 
     var body: some View {
         NavigationStack {
@@ -434,6 +435,8 @@ struct GeneralSettingsSheet: View {
                     appearanceSection
 
                     accentSection
+
+                    remoteSection
 
                     VStack(spacing: 0) {
                         settingToggle(
@@ -588,12 +591,60 @@ struct GeneralSettingsSheet: View {
                 }
             }
         }
+        .sheet(isPresented: $showRemoteConnections) {
+            RemoteConnectionsSheet()
+        }
         .onDisappear {
             if openPaywallOnClose {
                 openPaywallOnClose = false
                 store.paywallReason = .manual
             }
         }
+    }
+
+    // MARK: Remote connections
+
+    /// Nested under General Settings, never on the brand mark's top level. Pairing and machine
+    /// management live here; the chevron under Play is only the quick swap.
+    private var remoteSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("REMOTE CONNECTIONS")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
+            Text("Control a desktop project over the local network. Your iPhone project stays separate.")
+                .font(.caption)
+                .foregroundStyle(ApexTheme.Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            Button { showRemoteConnections = true } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "radio")
+                        .font(.system(size: 16, weight: .semibold))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Remote Connections")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(ApexTheme.Palette.textPrimary)
+                        Text(remoteSummary)
+                            .font(.system(size: 13))
+                            .foregroundStyle(ApexTheme.Palette.textSecondary)
+                    }
+                    Spacer(minLength: 8)
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(ApexTheme.Palette.textSecondary)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(ApexTheme.Palette.panel, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint("Scan a QR code or enter a pairing code")
+        }
+    }
+
+    private var remoteSummary: String {
+        let count = RemoteSession.shared.machines.count
+        if count == 0 { return "Scan a QR code to pair" }
+        return count == 1 ? "1 paired machine" : "\(count) paired machines"
     }
 
     // MARK: Appearance

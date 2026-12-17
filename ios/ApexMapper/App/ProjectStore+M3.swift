@@ -12,6 +12,9 @@ extension ProjectStore {
         if let fixed = projectionSettings.aspect.ratio {
             return fixed
         }
+        if let remoteAspectRatio, remoteAspectRatio.isFinite, remoteAspectRatio > 0 {
+            return remoteAspectRatio
+        }
         if let resolution = externalDisplayResolution,
            resolution.width > 0, resolution.height > 0 {
             return Double(resolution.width / resolution.height)
@@ -64,11 +67,17 @@ extension ProjectStore {
 
     func setShowsTestPattern(_ enabled: Bool) {
         guard showsTestPattern != enabled else { return }
+        if isRemote {
+            guard canEditRemote else { return }
+            showsTestPattern = enabled
+            sendRemoteCommand(["type": "testPattern", "on": enabled])
+            return
+        }
         showsTestPattern = enabled
     }
 
     func toggleTestPattern() {
-        showsTestPattern.toggle()
+        setShowsTestPattern(!showsTestPattern)
     }
 
     /// Translates every warp in the document as one rigid group, clamped inside `canvasRect`.

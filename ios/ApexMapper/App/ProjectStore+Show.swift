@@ -494,15 +494,35 @@ extension ProjectStore {
             return nil
         }
         let savedTicks = playheadTicks
+        setEditingReturnTicks(savedTicks)
         guard recallScene(id: clip.sceneID) else {
+            setEditingReturnTicks(nil)
             return nil
         }
-        setEditingReturnTicks(savedTicks)
         return activeScene
     }
 
     func returnToTimeline(atTicks ticks: Int64? = nil) {
         let targetTicks = ticks ?? editingReturnTicks ?? playheadTicks
+        if isRemote {
+            guard canEditRemote else { return }
+            setEditingReturnTicks(nil)
+            if clips.isEmpty {
+                setPlayheadTicks(0)
+                setIsTimelinePreviewActive(false)
+                remoteLastTimelinePreviewActive = false
+                refreshPresentationAndMedia(forceVideoSeek: false)
+                sendRemoteCommand(["type": "timelinePreview", "active": false])
+                return
+            }
+            let clamped = min(max(Int64(0), targetTicks), totalTimelineTicks)
+            setPlayheadTicks(clamped)
+            setIsTimelinePreviewActive(true)
+            remoteLastTimelinePreviewActive = true
+            refreshPresentationAndMedia(forceVideoSeek: false)
+            sendRemoteCommand(["type": "seek", "ticks": Int(clamped), "clearReturnTicks": true])
+            return
+        }
         setEditingReturnTicks(nil)
         if clips.isEmpty {
             setPlayheadTicks(0)
@@ -519,6 +539,18 @@ extension ProjectStore {
         guard !clips.isEmpty else { return }
         let total = totalTimelineTicks
         guard total > 0 else { return }
+        if isRemote {
+            guard canEditRemote else { return }
+            if playheadTicks >= total {
+                setPlayheadTicks(0)
+            }
+            setIsTimelinePreviewActive(true)
+            remoteLastTimelinePreviewActive = true
+            setIsPlaying(true)
+            refreshPresentationAndMedia(forceVideoSeek: false)
+            sendRemoteCommand(["type": "playing", "on": true])
+            return
+        }
 
         if playheadTicks >= total {
             setPlayheadTicks(0)
@@ -534,6 +566,14 @@ extension ProjectStore {
     }
 
     func pause() {
+        if isRemote {
+            guard canEditRemote else { return }
+            if isPlaying {
+                setIsPlaying(false)
+                sendRemoteCommand(["type": "playing", "on": false])
+            }
+            return
+        }
         stopPlaybackTimer()
         let wasPlaying = isPlaying
         setIsPlaying(false)
@@ -566,6 +606,12 @@ extension ProjectStore {
     }
 
     func setLooping(_ looping: Bool) {
+        if isRemote {
+            guard canEditRemote else { return }
+            setIsLooping(looping)
+            sendRemoteCommand(["type": "loop", "on": looping])
+            return
+        }
         setIsLooping(looping)
         if isTimelinePreviewActive, let resolved = activeTimelinePosition {
             preloadUpcomingTimelineClip(after: resolved)
@@ -577,6 +623,23 @@ extension ProjectStore {
     }
 
     func enterTimelinePreview() {
+        if isRemote {
+            guard canEditRemote else { return }
+            guard !clips.isEmpty else {
+                setIsTimelinePreviewActive(false)
+                remoteLastTimelinePreviewActive = false
+                refreshPresentationAndMedia(forceVideoSeek: false)
+                sendRemoteCommand(["type": "timelinePreview", "active": false])
+                return
+            }
+            let clamped = min(max(Int64(0), playheadTicks), totalTimelineTicks)
+            setPlayheadTicks(clamped)
+            setIsTimelinePreviewActive(true)
+            remoteLastTimelinePreviewActive = true
+            refreshPresentationAndMedia(forceVideoSeek: false)
+            sendRemoteCommand(["type": "timelinePreview", "active": true])
+            return
+        }
         guard !clips.isEmpty else {
             setIsTimelinePreviewActive(false)
             refreshPresentationAndMedia(forceVideoSeek: false)
@@ -589,6 +652,15 @@ extension ProjectStore {
     }
 
     func exitTimelinePreview() {
+        if isRemote {
+            guard canEditRemote else { return }
+            setIsPlaying(false)
+            setIsTimelinePreviewActive(false)
+            remoteLastTimelinePreviewActive = false
+            refreshPresentationAndMedia(forceVideoSeek: false)
+            sendRemoteCommand(["type": "timelinePreview", "active": false])
+            return
+        }
         if isPlaying {
             pause()
         }
@@ -599,6 +671,25 @@ extension ProjectStore {
 
     func seek(toTicks ticks: Int64) {
         let total = totalTimelineTicks
+        if isRemote {
+            guard canEditRemote else { return }
+            guard !clips.isEmpty, total > 0 else {
+                setIsPlaying(false)
+                setPlayheadTicks(0)
+                setIsTimelinePreviewActive(false)
+                remoteLastTimelinePreviewActive = false
+                refreshPresentationAndMedia(forceVideoSeek: false)
+                sendRemoteCommand(["type": "timelinePreview", "active": false])
+                return
+            }
+            let clamped = min(max(Int64(0), ticks), total)
+            setPlayheadTicks(clamped)
+            setIsTimelinePreviewActive(true)
+            remoteLastTimelinePreviewActive = true
+            refreshPresentationAndMedia(forceVideoSeek: false)
+            sendRemoteCommand(["type": "seek", "ticks": Int(clamped)])
+            return
+        }
         guard !clips.isEmpty, total > 0 else {
             if isPlaying {
                 pause()

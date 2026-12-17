@@ -13,24 +13,19 @@ import {
 } from "./remoteBridge";
 import {
   addressLabel,
-  cleanCode,
   countdown,
   deviceWord,
   errorWord,
   quality,
-  shortFingerprint,
 } from "./remoteFormat";
 import "../panels-a.css";
 
-const QR_SIZE = 168;
+const QR_SIZE = 228;
 
 export function PhonesPanel() {
   const bridge = remoteBridge();
   const [status, setStatus] = useState<RemoteStatus | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const [address, setAddress] = useState("");
-  const [code, setCode] = useState("");
-  const [fingerprint, setFingerprint] = useState("");
   const [note, setNote] = useState("");
   const canvas = useRef<HTMLCanvasElement>(null);
   const busy = useRef(false);
@@ -43,7 +38,11 @@ export function PhonesPanel() {
       if (live && next) setStatus(next);
     };
     bridge.status().then(apply, () => apply(undefined));
-    return bridge.onStatus(apply);
+    const stop = bridge.onStatus(apply);
+    return () => {
+      live = false;
+      stop();
+    };
   }, [bridge]);
 
   const pairing = status?.pairing;
@@ -60,7 +59,7 @@ export function PhonesPanel() {
     if (!node || !pairing?.qr) return;
     QRCode.toCanvas(node, pairing.qr, {
       width: QR_SIZE,
-      margin: 2,
+      margin: 4,
       color: { dark: "#101418", light: "#ffffff" },
     }).catch(() => setNote("The QR code could not be drawn."));
   }, [pairing?.qr]);
@@ -79,25 +78,6 @@ export function PhonesPanel() {
     }
   }
 
-  function sendManual() {
-    const host = address.trim(),
-      digits = cleanCode(code);
-    if (!host || digits.length !== 6) {
-      setNote("Enter the host address and the six-digit code from the phone.");
-      return;
-    }
-    // The bridge takes the manual pair as one argument: address, code and the
-    // fingerprint the person read out, so it can pin before sending anything.
-    void run(
-      "pair",
-      JSON.stringify({
-        address: host,
-        code: digits,
-        fingerprint: fingerprint.trim(),
-      }),
-    );
-  }
-
   if (!bridge)
     return (
       <section className="dkPanel dkPhones" aria-label="Phones">
@@ -110,6 +90,7 @@ export function PhonesPanel() {
 
   const devices = status?.devices ?? [];
   const pending = status?.pending;
+  const transferring = devices.some((d) => d.id === pending?.id);
   const controlling = devices.find((device) => device.controlling);
   return (
     <section className="dkPanel dkPhones" aria-label="Phones">
@@ -143,8 +124,8 @@ export function PhonesPanel() {
         {!status?.enabled ? (
           <p className="dkPhonesHelp">
             Turn Phones on to let your iPhone drive this project over the local
-            network. Nothing leaves the machine and the projector stays free of
-            prompts.
+            network. Only approved devices receive project controls. Pairing
+            stays on this display.
           </p>
         ) : (
           <>
@@ -153,7 +134,7 @@ export function PhonesPanel() {
               <b>{status.name || "Unnamed editor"}</b>
               <code>{addressLabel(status.address)}</code>
               <span className="dkPhonesFingerprint">
-                Fingerprint <code>{shortFingerprint(status.fingerprint)}</code>
+                Fingerprint <code>{status.fingerprint}</code>
               </span>
             </div>
 
@@ -163,21 +144,28 @@ export function PhonesPanel() {
                 role="group"
                 aria-label="Pairing request"
               >
-                <b>{pending.name} wants to pair</b>
+                <b>
+                  {pending.name}{" "}
+                  {transferring ? "requests control" : "wants to pair"}
+                </b>
                 <p>
-                  Match the code shown on the phone before approving. Only one
-                  phone can control at a time; the rest watch.
+                  {transferring
+                    ? "The current controller will become view only."
+                    : controlling
+                      ? "The new phone can watch. Give it control from the paired devices list."
+                      : "Approval lets this phone edit the desktop project."}
                 </p>
                 <div className="dkPhonesRow">
                   <button onClick={() => run("deny", pending.id)}>Deny</button>
-                  <button onClick={() => run("transfer", pending.id)}>
-                    {controlling ? "Take control" : "Approve with control"}
-                  </button>
                   <button
                     className="on"
                     onClick={() => run("approve", pending.id)}
                   >
-                    Approve view only
+                    {transferring
+                      ? "Transfer control"
+                      : controlling
+                        ? "Approve view only"
+                        : "Approve control"}
                   </button>
                 </div>
               </div>
@@ -216,41 +204,6 @@ export function PhonesPanel() {
                 <Smartphone /> Pair a phone
               </button>
             )}
-
-            <details className="dkPhonesManual">
-              <summary>Enter a code instead</summary>
-              <label>
-                Host address
-                <input
-                  value={address}
-                  placeholder="192.168.1.20:47800"
-                  autoComplete="off"
-                  onChange={(e) => setAddress(e.currentTarget.value)}
-                />
-              </label>
-              <label>
-                Six-digit code
-                <input
-                  value={code}
-                  inputMode="numeric"
-                  placeholder="000000"
-                  autoComplete="off"
-                  onChange={(e) => setCode(cleanCode(e.currentTarget.value))}
-                />
-              </label>
-              <label>
-                Fingerprint on the phone
-                <input
-                  value={fingerprint}
-                  placeholder="Verify before sending"
-                  autoComplete="off"
-                  onChange={(e) => setFingerprint(e.currentTarget.value)}
-                />
-              </label>
-              <button className="dkPhonesWide" onClick={sendManual}>
-                Send code
-              </button>
-            </details>
 
             <div className="dkPhonesList">
               <p className="dkPhonesCount">

@@ -3,9 +3,71 @@ import Combine
 import OSLog
 #if canImport(UIKit)
 import UIKit
+import ImageIO
 #endif
 
 private let remoteSessionLog = Logger(subsystem: "com.apexmapper.ios", category: "RemoteSession")
+
+/// Decoded live low-latency preview frame streamed from the desktop host (`"APXF"` binary packet).
+struct RemotePreviewFrame: Equatable {
+    /// Matches desktop host `MAX_PREVIEW_FRAME_BYTES` (512 KB).
+    static let maxPayloadBytes = 512 * 1024
+    static let maxDimension = 4096
+
+    let sequence: UInt64
+    let width: Int
+    let height: Int
+    #if canImport(UIKit)
+    let image: UIImage
+    #endif
+    let byteCount: Int
+
+    static func == (lhs: RemotePreviewFrame, rhs: RemotePreviewFrame) -> Bool {
+        lhs.sequence == rhs.sequence &&
+            lhs.width == rhs.width &&
+            lhs.height == rhs.height &&
+            lhs.byteCount == rhs.byteCount
+    }
+
+    static func parsePacket(_ data: Data) -> (width: Int, height: Int, payload: Data)? {
+        guard data.count > 8, data.count <= 8 + maxPayloadBytes else { return nil }
+        let b0 = data[data.startIndex]
+        let b1 = data[data.startIndex + 1]
+        let b2 = data[data.startIndex + 2]
+        let b3 = data[data.startIndex + 3]
+        // "APXF"
+        guard b0 == 0x41, b1 == 0x50, b2 == 0x58, b3 == 0x46 else { return nil }
+        let width = (Int(data[data.startIndex + 4]) << 8) | Int(data[data.startIndex + 5])
+        let height = (Int(data[data.startIndex + 6]) << 8) | Int(data[data.startIndex + 7])
+        guard (1...maxDimension).contains(width), (1...maxDimension).contains(height) else { return nil }
+        let payload = data.subdata(in: (data.startIndex + 8)..<data.endIndex)
+        guard !payload.isEmpty, payload.count <= maxPayloadBytes else { return nil }
+        return (width, height, payload)
+    }
+
+    #if canImport(UIKit)
+    nonisolated static func decodeImage(from payload: Data) -> UIImage? {
+        guard !payload.isEmpty, payload.count <= maxPayloadBytes else { return nil }
+        if let source = CGImageSourceCreateWithData(payload as CFData, nil),
+           let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+           let pixelWidth = props[kCGImagePropertyPixelWidth] as? Int,
+           let pixelHeight = props[kCGImagePropertyPixelHeight] as? Int {
+            guard (1...maxDimension).contains(pixelWidth),
+                  (1...maxDimension).contains(pixelHeight) else {
+                return nil
+            }
+        }
+        guard let image = UIImage(data: payload) else { return nil }
+        let pixelW = Int((image.size.width * image.scale).rounded())
+        let pixelH = Int((image.size.height * image.scale).rounded())
+        guard (1...maxDimension).contains(pixelW),
+              (1...maxDimension).contains(pixelH) else {
+            return nil
+        }
+        return image.preparingForDisplay() ?? image
+    }
+    #endif
+}
 
 /// Manages paired desktop machines, TLS-pinned WebSocket transport, pairing/confirmation,
 /// heartbeat RTT, app lifecycle resync, and edit-arming invariants for Apex Mapper LAN Remote v1.
@@ -50,6 +112,9 @@ final class RemoteSession: ObservableObject {
     /// Last non-fatal command acknowledgement error reported by `{type:"ack", ok:false, error}`, if any.
     @Published private(set) var lastAckError: String? = nil
 
+    /// Latest decoded live desktop preview frame received over the pinned WebSocket.
+    @Published private(set) var previewFrame: RemotePreviewFrame? = nil
+
     /// Returns the currently selected machine metadata (retained even if just revoked so status UI can display its name).
     var selectedMachine: RemoteMachine? {
         guard let selectedID else { return nil }
@@ -71,6 +136,11 @@ final class RemoteSession: ObservableObject {
     private let heartbeatInterval: TimeInterval
     private let heartbeatTimeout: TimeInterval
     private let uptimeNanoseconds: () -> UInt64
+    #if canImport(UIKit)
+    private let previewImageDecoder: @Sendable (Data) -> UIImage?
+    #else
+    private let previewImageDecoder: @Sendable (Data) -> Bool
+    #endif
 
     // MARK: - Internal Session State
 
@@ -143,7 +213,10 @@ final class RemoteSession: ObservableObject {
     private static let maxTrackedInFlightCommands = 512
     private var inFlightCommandIDs = Set<String>()
     private var inFlightCommandOrder: [String] = []
-    private var activeImplicitGestureID: String? = nil
+    // A socket write can complete long before a busy editor processes it.
+    // Bound intermediate deliveries and keep a slot available for release.
+    private var outstandingMoves: [String] = []
+    private var deferredMove: [String: Any]?
     private var inFlightPings: [Int64: UInt64] = [:]
     private var pingOrder: [Int64] = []
     private var lastPingSequenceMs: Int64 = 0
@@ -151,9 +224,15 @@ final class RemoteSession: ObservableObject {
 
     private var shouldAutoResyncOnForeground = false
     private var lifecycleObservers: [NSObjectProtocol] = []
+    private var previewDecodeGeneration: UInt64 = 0
+    private var previewFrameSequence: UInt64 = 0
+    private var nextPreviewDecodeToken: UInt64 = 0
+    private var activePreviewDecodeToken: UInt64? = nil
+    private var pendingPreviewPacket: (width: Int, height: Int, payload: Data)?
 
     // MARK: - Initialization
 
+    #if canImport(UIKit)
     init(
         credentialStore: RemoteCredentialPersisting = KeychainRemoteCredentialStore(),
         transport: RemoteTransport = URLSessionRemoteTransport(),
@@ -162,7 +241,8 @@ final class RemoteSession: ObservableObject {
         heartbeatInterval: TimeInterval = 2.0,
         heartbeatTimeout: TimeInterval = 6.0,
         observeAppLifecycle: Bool = true,
-        uptimeNanoseconds: @escaping () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }
+        uptimeNanoseconds: @escaping () -> UInt64 = { DispatchTime.now().uptimeNanoseconds },
+        previewImageDecoder: @escaping @Sendable (Data) -> UIImage? = { RemotePreviewFrame.decodeImage(from: $0) }
     ) {
         self.credentialStore = credentialStore
         self.transport = transport
@@ -171,6 +251,7 @@ final class RemoteSession: ObservableObject {
         self.heartbeatInterval = heartbeatInterval
         self.heartbeatTimeout = heartbeatTimeout
         self.uptimeNanoseconds = uptimeNanoseconds
+        self.previewImageDecoder = previewImageDecoder
 
         let loaded = credentialStore.load()
         self.credentials = loaded
@@ -180,6 +261,36 @@ final class RemoteSession: ObservableObject {
             registerLifecycleObservers()
         }
     }
+    #else
+    init(
+        credentialStore: RemoteCredentialPersisting = KeychainRemoteCredentialStore(),
+        transport: RemoteTransport = URLSessionRemoteTransport(),
+        deviceName: (() -> String)? = nil,
+        connectTimeout: TimeInterval = 8.0,
+        heartbeatInterval: TimeInterval = 2.0,
+        heartbeatTimeout: TimeInterval = 6.0,
+        observeAppLifecycle: Bool = true,
+        uptimeNanoseconds: @escaping () -> UInt64 = { DispatchTime.now().uptimeNanoseconds },
+        previewImageDecoder: @escaping @Sendable (Data) -> Bool = { !$0.isEmpty }
+    ) {
+        self.credentialStore = credentialStore
+        self.transport = transport
+        self.deviceNameProvider = deviceName ?? Self.defaultDeviceName
+        self.connectTimeout = connectTimeout
+        self.heartbeatInterval = heartbeatInterval
+        self.heartbeatTimeout = heartbeatTimeout
+        self.uptimeNanoseconds = uptimeNanoseconds
+        self.previewImageDecoder = previewImageDecoder
+
+        let loaded = credentialStore.load()
+        self.credentials = loaded
+        self.machines = loaded.map(\.machine)
+
+        if observeAppLifecycle {
+            registerLifecycleObservers()
+        }
+    }
+    #endif
 
     deinit {
         for observer in lifecycleObservers {
@@ -452,14 +563,25 @@ final class RemoteSession: ObservableObject {
             return
         }
 
-        let resolvedID = resolveCommandEnvelopeID(for: command)
+        let moveKey = Self.intermediateGestureCoalesceKey(for: command)
+        if moveKey == nil {
+            deferredMove = nil
+            outstandingMoves.removeAll()
+        } else if outstandingMoves.count >= 8 {
+            deferredMove = command
+            return
+        }
+        // The envelope identifies one delivery. Only the nested gesture ID
+        // spans multiple moves, so a release cannot hit a cached move ack.
+        let deliveryID = UUID().uuidString.lowercased()
         let envelope: [String: Any] = [
             "type": "command",
-            "id": resolvedID.id,
+            "id": deliveryID,
             "command": command,
         ]
-        trackInFlightCommand(resolvedID.id)
-        sendWireObject(envelope, coalesceGestureKey: resolvedID.coalesceKey)
+        trackInFlightCommand(deliveryID)
+        if moveKey != nil { outstandingMoves.append(deliveryID) }
+        sendWireObject(envelope, coalesceGestureKey: moveKey)
     }
 
     // MARK: - App Lifecycle (Background / Lock Disconnect & Foreground Resync)
@@ -637,6 +759,11 @@ final class RemoteSession: ObservableObject {
 
     private func handleIncomingData(_ data: Data, generation: UInt64) {
         guard connectionGeneration == generation, activePurpose != nil else { return }
+        if let parsedFrame = RemotePreviewFrame.parsePacket(data) {
+            guard activePurpose?.isPairing == false else { return }
+            enqueuePreviewDecode(parsedFrame, generation: generation)
+            return
+        }
         guard let rawObject = try? JSONSerialization.jsonObject(with: data, options: []),
               let json = rawObject as? [String: Any],
               let type = json["type"] as? String else {
@@ -652,13 +779,16 @@ final class RemoteSession: ObservableObject {
             message = "Confirm this request on \(name) to finish pairing."
 
         case "paired":
+            guard activePurpose?.isPairing == true else { return }
             handlePairedMessage(json, generation: generation)
 
         case "role":
+            guard activePurpose?.isPairing == false else { return }
             guard let controlling = Self.extractStrictBool(json["controlling"]) else { return }
             handleRoleMessage(controlling: controlling)
 
         case "snapshot":
+            guard activePurpose?.isPairing == false else { return }
             guard let snap = json["snapshot"] as? [String: Any] else { return }
             handleSnapshotMessage(snap)
 
@@ -717,6 +847,7 @@ final class RemoteSession: ObservableObject {
         hasReceivedAnySnapshotOnSocket = false
         disarmEditing()
         snapshot = nil
+        clearPreviewFrame()
 
         state = "syncing"
         message = "Syncing with \(resolvedName)…"
@@ -752,6 +883,10 @@ final class RemoteSession: ObservableObject {
     }
 
     private func handleSnapshotMessage(_ snap: [String: Any]) {
+        if snap["revision"] as? Int != snapshot?["revision"] as? Int {
+            deferredMove = nil
+            outstandingMoves.removeAll()
+        }
         snapshot = snap
         hasReceivedAnySnapshotOnSocket = true
 
@@ -797,6 +932,13 @@ final class RemoteSession: ObservableObject {
         guard inFlightCommandIDs.remove(id) != nil else { return }
         inFlightCommandOrder.removeAll { $0 == id }
         let ok = Self.extractStrictBool(json["ok"]) ?? false
+        if let index = outstandingMoves.firstIndex(of: id) {
+            // The ordered socket can supersede older unsent moves without an ack.
+            outstandingMoves.removeFirst(index + 1)
+            let next = deferredMove
+            deferredMove = nil
+            if ok, let next { send(next) }
+        }
         if ok {
             lastAckError = nil
             return
@@ -821,10 +963,10 @@ final class RemoteSession: ObservableObject {
 
     private func handleServerErrorMessage(_ errorCode: String, generation: UInt64) {
         guard connectionGeneration == generation else { return }
-        let targetName = selectedMachine?.name ?? activePurpose?.targetName ?? "Desktop"
+        let targetName = activePurpose?.targetName ?? selectedMachine?.name ?? "Desktop"
 
-        if errorCode == "revoked" {
-            handleRevocation(machineID: activePurpose?.machineID ?? selectedID, machineName: targetName)
+        if errorCode == "revoked", let id = activePurpose?.machineID {
+            handleRevocation(machineID: id, machineName: targetName)
             return
         }
 
@@ -868,7 +1010,7 @@ final class RemoteSession: ObservableObject {
     private func handleSocketClosed(error: RemoteTransportError?, generation: UInt64) {
         guard connectionGeneration == generation else { return }
         let purpose = activePurpose
-        let targetName = selectedMachine?.name ?? purpose?.targetName ?? "Desktop"
+        let targetName = purpose?.targetName ?? selectedMachine?.name ?? "Desktop"
         let isPairing = purpose?.isPairing ?? (selectedID == nil)
 
         tearDownActiveTransport()
@@ -996,54 +1138,15 @@ final class RemoteSession: ObservableObject {
         socket.sendJSONData(data, coalesceGestureKey: coalesceGestureKey)
     }
 
-    /// Resolves the wire `id` and optional intermediate-move coalescing key for `command`.
-    /// Discrete commands always receive a fresh UUID. Sequenced drag moves (`seq >= 0`) keep one gesture UUID
-    /// from `seq == 0` through `final == true` on the current socket only, never replayed across sockets.
-    private func resolveCommandEnvelopeID(for command: [String: Any]) -> (id: String, coalesceKey: String?) {
-        guard let seq = Self.extractInt64(command["seq"]), seq >= 0 else {
-            return (UUID().uuidString.lowercased(), nil)
-        }
-
-        let explicitGesture = ((command["id"] as? String)
-            ?? (command["gesture"] as? String)
-            ?? (command["gestureId"] as? String)
-            ?? (command["gestureID"] as? String))?
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-
-        let isFinal = Self.extractStrictBool(command["final"]) == true
-        let gestureID: String
-
-        if let explicitGesture, !explicitGesture.isEmpty {
-            gestureID = explicitGesture
-            if isFinal {
-                activeImplicitGestureID = nil
-            }
-        } else if seq == 0 || activeImplicitGestureID == nil {
-            let generated = UUID().uuidString.lowercased()
-            activeImplicitGestureID = isFinal ? nil : generated
-            gestureID = generated
-        } else {
-            gestureID = activeImplicitGestureID!
-            if isFinal {
-                activeImplicitGestureID = nil
-            }
-        }
-
-        var isStrictlyIntermediate = seq > 0 && !isFinal
-        if let rawFinal = command["final"], Self.extractStrictBool(rawFinal) == nil {
-            isStrictlyIntermediate = false
-        }
-        return (gestureID, isStrictlyIntermediate ? gestureID : nil)
-    }
-
     private func disarmEditing() {
         if canEdit || !inFlightCommandIDs.isEmpty {
             gestureCancelGeneration &+= 1
         }
         canEdit = false
-        activeImplicitGestureID = nil
         inFlightCommandIDs.removeAll()
         inFlightCommandOrder.removeAll()
+        outstandingMoves.removeAll()
+        deferredMove = nil
     }
 
     private func tearDownActiveTransport() {
@@ -1071,7 +1174,92 @@ final class RemoteSession: ObservableObject {
         pingOrder.removeAll()
         oldestUnansweredPingNs = nil
         ping = nil
+        clearPreviewFrame()
         disarmEditing()
+    }
+
+    private func clearPreviewFrame() {
+        previewDecodeGeneration &+= 1
+        pendingPreviewPacket = nil
+        activePreviewDecodeToken = nil
+        previewFrame = nil
+    }
+
+    private func enqueuePreviewDecode(
+        _ packet: (width: Int, height: Int, payload: Data),
+        generation: UInt64
+    ) {
+        guard connectionGeneration == generation else { return }
+        pendingPreviewPacket = packet
+        guard activePreviewDecodeToken == nil else { return }
+        nextPreviewDecodeToken &+= 1
+        let token = nextPreviewDecodeToken
+        activePreviewDecodeToken = token
+        let decodeGen = previewDecodeGeneration
+        drainPreviewDecode(connectionGeneration: generation, decodeGeneration: decodeGen, token: token)
+    }
+
+    private func drainPreviewDecode(
+        connectionGeneration: UInt64,
+        decodeGeneration: UInt64,
+        token: UInt64
+    ) {
+        guard self.connectionGeneration == connectionGeneration,
+              self.previewDecodeGeneration == decodeGeneration,
+              self.activePreviewDecodeToken == token else {
+            return
+        }
+        guard let next = pendingPreviewPacket else {
+            self.activePreviewDecodeToken = nil
+            return
+        }
+        pendingPreviewPacket = nil
+        let payload = next.payload
+        let width = next.width
+        let height = next.height
+        let decoder = self.previewImageDecoder
+        Task.detached(priority: .userInitiated) {
+            let decoded = decoder(payload)
+            await MainActor.run { [weak self] in
+                guard let self else { return }
+                guard self.connectionGeneration == connectionGeneration,
+                      self.previewDecodeGeneration == decodeGeneration,
+                      self.activePreviewDecodeToken == token else {
+                    return
+                }
+                #if canImport(UIKit)
+                if let image = decoded {
+                    self.previewFrameSequence &+= 1
+                    self.previewFrame = RemotePreviewFrame(
+                        sequence: self.previewFrameSequence,
+                        width: width,
+                        height: height,
+                        image: image,
+                        byteCount: payload.count
+                    )
+                }
+                #else
+                if decoded {
+                    self.previewFrameSequence &+= 1
+                    self.previewFrame = RemotePreviewFrame(
+                        sequence: self.previewFrameSequence,
+                        width: width,
+                        height: height,
+                        byteCount: payload.count
+                    )
+                }
+                #endif
+                if self.pendingPreviewPacket != nil {
+                    self.drainPreviewDecode(
+                        connectionGeneration: connectionGeneration,
+                        decodeGeneration: decodeGeneration,
+                        token: token
+                    )
+                } else {
+                    self.activePreviewDecodeToken = nil
+                }
+            }
+        }
     }
 
     private func upsertCredential(_ credential: StoredRemoteCredential) {
@@ -1127,7 +1315,7 @@ final class RemoteSession: ObservableObject {
         case "busy":
             return "\(machineName) is busy with another pairing request. Try again."
         default:
-            return "Remote error from \(machineName): \(code)"
+            return code.contains(" ") ? code : "Remote error from \(machineName): \(code)"
         }
     }
 }

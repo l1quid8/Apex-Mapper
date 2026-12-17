@@ -29,6 +29,9 @@ contextBridge.exposeInMainWorld("mapperRemote", {
   publish: (snapshot) => {
     ipcRenderer.send("mapper:remote:publish", snapshot);
   },
+  publishFrame: (bytes, width, height) => {
+    ipcRenderer.send("mapper:remote:frame", bytes, width, height);
+  },
   onCommand(callback) {
     const receive = (_event, payload) => callback(payload);
     ipcRenderer.on("mapper:remote:command", receive);

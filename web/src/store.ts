@@ -409,6 +409,7 @@ export class Studio {
     this.refresh();
   };
   switchMode = (mode: string) => {
+    this.beforeLocalEdit?.();
     this.isPlaying = false;
     this.interrupted = false;
     this.isTimelinePreviewActive = mode === "Show";
@@ -651,7 +652,10 @@ export class Studio {
   get hasVault() {
     return !!this.vault;
   }
+  // A local edit always closes any remote undo group before taking a snapshot.
+  beforeLocalEdit?: () => void;
   begin = () => {
+    this.beforeLocalEdit?.();
     if (!this.grouping) {
       this.grouping = true;
       this.grouped = false;
@@ -683,6 +687,7 @@ export class Studio {
     this.refresh();
   };
   edit = (label: string, mutate: () => void, timeline = false) => {
+    this.beforeLocalEdit?.();
     const snapshot =
       !this.grouping || !this.grouped ? structuredClone(this.doc) : null;
     const live = !timeline && this.editsShow,
@@ -744,6 +749,7 @@ export class Studio {
     );
   }
   private restore(back: boolean) {
+    this.beforeLocalEdit?.();
     if (!(back ? this.canUndo : this.canRedo)) {
       this.toast("No " + (back ? "undo" : "redo") + " available");
       return;
@@ -894,8 +900,37 @@ export class Studio {
     this.follow();
     this.refresh();
   };
+  private transition?: { slots: Slot[]; started: number; fade: boolean };
+  startTransition(kind: string) {
+    this.transition =
+      kind === "Cut"
+        ? undefined
+        : {
+            slots: structuredClone(presentation(this).play.slots),
+            started: performance.now(),
+            fade: kind === "Fade",
+          };
+  }
   current() {
     const doc = presentation(this) as Project;
+    if (this.transition) {
+      const { slots, started, fade } = this.transition;
+      const t = (performance.now() - started) / 600;
+      if (t >= 1) this.transition = undefined;
+      else {
+        // Interpolate only the render copy. The show bank stays at its final values.
+        const outgoing = fade ? Math.max(0, 1 - 2 * t) : 1 - t;
+        const incoming = fade ? Math.max(0, 2 * t - 1) : t;
+        const layers = doc.play.slots.map((s) => ({
+          ...s,
+          opacity: s.opacity * incoming,
+        }));
+        layers.push(
+          ...slots.map((s) => ({ ...s, opacity: s.opacity * outgoing })),
+        );
+        return { ...doc, play: { ...doc.play, slots: layers } };
+      }
+    }
     if (!this.audition) return doc;
     const slots = doc.play.slots.slice();
     slots[doc.play.activeSlotIndex] = this.audition;

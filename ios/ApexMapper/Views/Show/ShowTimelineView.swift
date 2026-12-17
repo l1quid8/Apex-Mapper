@@ -624,8 +624,14 @@ struct ShowTimelineView: View {
                         selectedClipID = nil
                         editingLane = EditingLaneRef(clipID: clip.id, laneID: lane.id)
                     },
+                    onBeginDrag: {
+                        actions.beginTimelineEdit()
+                    },
                     onUpdate: { updatedLane, recordUndo in
                         actions.updateParamLane(clip.id, updatedLane, recordUndo)
+                    },
+                    onEndDrag: {
+                        actions.endTimelineEdit()
                     }
                 )
                 .frame(width: tileWidth)
@@ -1022,7 +1028,9 @@ private struct TimelineParamCurveView: View {
     let tileWidth: CGFloat
     let isExpanded: Bool
     let onSelect: () -> Void
+    var onBeginDrag: () -> Void = {}
     let onUpdate: (ClipParamLane, Bool) -> Void
+    var onEndDrag: () -> Void = {}
 
     @State private var draggedKeyframeID: String?
     /// ID of the keyframe whose outgoing segment is being bent, so one drag is one undo step.
@@ -1195,12 +1203,18 @@ private struct TimelineParamCurveView: View {
                                             bendGrabOffset = grab
                                             draggedBendID = handle.id
                                             onSelect()
+                                            onBeginDrag()
                                         }
                                         let fingerValue = 1.0 - Double(val.location.y) / height
                                         let bend = TimelineCurveBendUI.bend(handle.a, handle.b, draggedTo: fingerValue + grab)
                                         setBend(bend, for: handle, isFirst: isFirst)
                                     }
-                                    .onEnded { _ in draggedBendID = nil }
+                                    .onEnded { _ in
+                                        if draggedBendID != nil {
+                                            draggedBendID = nil
+                                            onEndDrag()
+                                        }
+                                    }
                             )
                             .accessibilityElement()
                             .accessibilityLabel("Bend, segment \(handle.number)")
@@ -1242,6 +1256,7 @@ private struct TimelineParamCurveView: View {
                                         if isFirst {
                                             draggedKeyframeID = kf.id
                                             onSelect()
+                                            onBeginDrag()
                                         }
                                         let nx = SlotAdjustParams.clamp(Double(val.location.x / max(size.width, 1)), 0.0...1.0)
                                         let ny = SlotAdjustParams.clamp(1.0 - Double(val.location.y / max(size.height, 1)), 0.0...1.0)
@@ -1254,7 +1269,12 @@ private struct TimelineParamCurveView: View {
                                             onUpdate(next, isFirst)
                                         }
                                     }
-                                    .onEnded { _ in draggedKeyframeID = nil }
+                                    .onEnded { _ in
+                                        if draggedKeyframeID != nil {
+                                            draggedKeyframeID = nil
+                                            onEndDrag()
+                                        }
+                                    }
                             )
                     }
                 }

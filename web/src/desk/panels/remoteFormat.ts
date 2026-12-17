@@ -15,19 +15,6 @@ export function countdown(expiresAt: number, now: number): string {
   return Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
 }
 
-/** Six-digit code as typed, or "" when it is not six digits yet. */
-export function cleanCode(raw: string): string {
-  return raw.replace(/\D/g, "").slice(0, 6);
-}
-
-/** First and last four hex characters of a fingerprint, for eyeballing. */
-export function shortFingerprint(fingerprint: string): string {
-  const hex = fingerprint.trim().toLowerCase();
-  if (!hex) return "No fingerprint";
-  if (hex.length <= 12) return hex;
-  return hex.slice(0, 4) + " " + hex.slice(-4);
-}
-
 /** A host:port address, or "No address" before the server is up. */
 export function addressLabel(address: string): string {
   const clean = address.trim();
