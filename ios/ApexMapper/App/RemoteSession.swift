@@ -143,7 +143,10 @@ final class RemoteSession: ObservableObject {
     private static let maxTrackedInFlightCommands = 512
     private var inFlightCommandIDs = Set<String>()
     private var inFlightCommandOrder: [String] = []
-    private var activeImplicitGestureID: String? = nil
+    // A socket write can complete long before a busy editor processes it.
+    // Bound intermediate deliveries and keep a slot available for release.
+    private var outstandingMoves: [String] = []
+    private var deferredMove: [String: Any]?
     private var inFlightPings: [Int64: UInt64] = [:]
     private var pingOrder: [Int64] = []
     private var lastPingSequenceMs: Int64 = 0
@@ -452,14 +455,25 @@ final class RemoteSession: ObservableObject {
             return
         }
 
-        let resolvedID = resolveCommandEnvelopeID(for: command)
+        let moveKey = Self.intermediateGestureCoalesceKey(for: command)
+        if moveKey == nil {
+            deferredMove = nil
+            outstandingMoves.removeAll()
+        } else if outstandingMoves.count >= 8 {
+            deferredMove = command
+            return
+        }
+        // The envelope identifies one delivery. Only the nested gesture ID
+        // spans multiple moves, so a release cannot hit a cached move ack.
+        let deliveryID = UUID().uuidString.lowercased()
         let envelope: [String: Any] = [
             "type": "command",
-            "id": resolvedID.id,
+            "id": deliveryID,
             "command": command,
         ]
-        trackInFlightCommand(resolvedID.id)
-        sendWireObject(envelope, coalesceGestureKey: resolvedID.coalesceKey)
+        trackInFlightCommand(deliveryID)
+        if moveKey != nil { outstandingMoves.append(deliveryID) }
+        sendWireObject(envelope, coalesceGestureKey: moveKey)
     }
 
     // MARK: - App Lifecycle (Background / Lock Disconnect & Foreground Resync)
@@ -652,13 +666,16 @@ final class RemoteSession: ObservableObject {
             message = "Confirm this request on \(name) to finish pairing."
 
         case "paired":
+            guard activePurpose?.isPairing == true else { return }
             handlePairedMessage(json, generation: generation)
 
         case "role":
+            guard activePurpose?.isPairing == false else { return }
             guard let controlling = Self.extractStrictBool(json["controlling"]) else { return }
             handleRoleMessage(controlling: controlling)
 
         case "snapshot":
+            guard activePurpose?.isPairing == false else { return }
             guard let snap = json["snapshot"] as? [String: Any] else { return }
             handleSnapshotMessage(snap)
 
@@ -752,6 +769,10 @@ final class RemoteSession: ObservableObject {
     }
 
     private func handleSnapshotMessage(_ snap: [String: Any]) {
+        if snap["revision"] as? Int != snapshot?["revision"] as? Int {
+            deferredMove = nil
+            outstandingMoves.removeAll()
+        }
         snapshot = snap
         hasReceivedAnySnapshotOnSocket = true
 
@@ -797,6 +818,13 @@ final class RemoteSession: ObservableObject {
         guard inFlightCommandIDs.remove(id) != nil else { return }
         inFlightCommandOrder.removeAll { $0 == id }
         let ok = Self.extractStrictBool(json["ok"]) ?? false
+        if let index = outstandingMoves.firstIndex(of: id) {
+            // The ordered socket can supersede older unsent moves without an ack.
+            outstandingMoves.removeFirst(index + 1)
+            let next = deferredMove
+            deferredMove = nil
+            if ok, let next { send(next) }
+        }
         if ok {
             lastAckError = nil
             return
@@ -821,10 +849,10 @@ final class RemoteSession: ObservableObject {
 
     private func handleServerErrorMessage(_ errorCode: String, generation: UInt64) {
         guard connectionGeneration == generation else { return }
-        let targetName = selectedMachine?.name ?? activePurpose?.targetName ?? "Desktop"
+        let targetName = activePurpose?.targetName ?? selectedMachine?.name ?? "Desktop"
 
-        if errorCode == "revoked" {
-            handleRevocation(machineID: activePurpose?.machineID ?? selectedID, machineName: targetName)
+        if errorCode == "revoked", let id = activePurpose?.machineID {
+            handleRevocation(machineID: id, machineName: targetName)
             return
         }
 
@@ -868,7 +896,7 @@ final class RemoteSession: ObservableObject {
     private func handleSocketClosed(error: RemoteTransportError?, generation: UInt64) {
         guard connectionGeneration == generation else { return }
         let purpose = activePurpose
-        let targetName = selectedMachine?.name ?? purpose?.targetName ?? "Desktop"
+        let targetName = purpose?.targetName ?? selectedMachine?.name ?? "Desktop"
         let isPairing = purpose?.isPairing ?? (selectedID == nil)
 
         tearDownActiveTransport()
@@ -996,54 +1024,15 @@ final class RemoteSession: ObservableObject {
         socket.sendJSONData(data, coalesceGestureKey: coalesceGestureKey)
     }
 
-    /// Resolves the wire `id` and optional intermediate-move coalescing key for `command`.
-    /// Discrete commands always receive a fresh UUID. Sequenced drag moves (`seq >= 0`) keep one gesture UUID
-    /// from `seq == 0` through `final == true` on the current socket only, never replayed across sockets.
-    private func resolveCommandEnvelopeID(for command: [String: Any]) -> (id: String, coalesceKey: String?) {
-        guard let seq = Self.extractInt64(command["seq"]), seq >= 0 else {
-            return (UUID().uuidString.lowercased(), nil)
-        }
-
-        let explicitGesture = ((command["id"] as? String)
-            ?? (command["gesture"] as? String)
-            ?? (command["gestureId"] as? String)
-            ?? (command["gestureID"] as? String))?
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-
-        let isFinal = Self.extractStrictBool(command["final"]) == true
-        let gestureID: String
-
-        if let explicitGesture, !explicitGesture.isEmpty {
-            gestureID = explicitGesture
-            if isFinal {
-                activeImplicitGestureID = nil
-            }
-        } else if seq == 0 || activeImplicitGestureID == nil {
-            let generated = UUID().uuidString.lowercased()
-            activeImplicitGestureID = isFinal ? nil : generated
-            gestureID = generated
-        } else {
-            gestureID = activeImplicitGestureID!
-            if isFinal {
-                activeImplicitGestureID = nil
-            }
-        }
-
-        var isStrictlyIntermediate = seq > 0 && !isFinal
-        if let rawFinal = command["final"], Self.extractStrictBool(rawFinal) == nil {
-            isStrictlyIntermediate = false
-        }
-        return (gestureID, isStrictlyIntermediate ? gestureID : nil)
-    }
-
     private func disarmEditing() {
         if canEdit || !inFlightCommandIDs.isEmpty {
             gestureCancelGeneration &+= 1
         }
         canEdit = false
-        activeImplicitGestureID = nil
         inFlightCommandIDs.removeAll()
         inFlightCommandOrder.removeAll()
+        outstandingMoves.removeAll()
+        deferredMove = nil
     }
 
     private func tearDownActiveTransport() {

@@ -196,6 +196,13 @@ final class RemoteSessionTests: XCTestCase {
         }
     }
 
+    func testConnectTimeoutDoesNotLimitShowDuration() {
+        let config = URLSessionRemoteTransport.makeWebSocketConfiguration(timeout: 8)
+        XCTAssertEqual(config.timeoutIntervalForRequest, 8)
+        XCTAssertEqual(config.timeoutIntervalForResource, URLSessionConfiguration.ephemeral.timeoutIntervalForResource)
+        XCTAssertGreaterThan(config.timeoutIntervalForResource, 24 * 3600)
+    }
+
     func testSecTrustLeafDERFingerprintVerification() throws {
         let trustA = try RemoteTestCerts.makeTrust(derBase64: RemoteTestCerts.certADERBase64)
         let extracted = RemoteFingerprint.extractLeaf(from: trustA)
@@ -320,20 +327,104 @@ final class RemoteSessionTests: XCTestCase {
         let discreteID2 = socket.sentPayloads.last?["id"] as? String
         XCTAssertNotEqual(discreteID1, discreteID2, "Discrete commands must each use a unique UUID")
 
-        // Sequenced drag commands keep one gesture UUID across seq 0 -> intermediate -> final: true.
-        session.send(["action": "moveCorner", "seq": 0, "x": 10, "final": false])
-        let dragID0 = socket.sentPayloads.last?["id"] as? String
-        XCTAssertNil(socket.sentCoalesceKeys.last ?? nil, "seq 0 must never be coalesced")
+        let gesture = UUID().uuidString
+        var deliveries = Set<String>()
+        for seq in 0...2 {
+            session.send(["type": "move", "gesture": gesture, "seq": seq, "x": 0.5, "final": seq == 2])
+            guard let delivery = socket.sentPayloads.last?["id"] as? String else {
+                return XCTFail("Missing delivery ID")
+            }
+            XCTAssertTrue(deliveries.insert(delivery).inserted)
+            XCTAssertEqual(socket.sentCoalesceKeys.last ?? nil, seq == 1 ? gesture : nil)
+        }
+    }
 
-        session.send(["action": "moveCorner", "seq": 1, "x": 20, "final": false])
-        let dragID1 = socket.sentPayloads.last?["id"] as? String
-        XCTAssertEqual(dragID0, dragID1)
-        XCTAssertEqual(socket.sentCoalesceKeys.last ?? nil, dragID0, "Intermediate seq > 0 is coalescable by gesture ID")
+    func testDragRejectsUnrelatedControlsAndStaleRevisions() throws {
+        let origin = try XCTUnwrap(RemoteSnapshot.decode([
+            "project": "Studio", "active": "A", "revision": 8, "ticks": 0, "duration": 600,
+            "output": ["x": 1920, "y": 1080], "undo": false, "redo": false, "playing": false,
+            "loop": false, "surfaces": [], "layers": [], "scenes": [], "sources": [],
+            "effects": [], "clips": [], "corner": 0,
+        ]))
+        var drag = RemoteDrag(origin: origin, target: .xy(1))
+        let first = try XCTUnwrap(drag.packet(for: .xy(1), revision: 8, values: ["x": 0.4, "y": 0.1], final: false))
+        XCTAssertEqual(first["seq"] as? Int, 0)
+        for other in [RemoteDrag.Target.xy(2), .opacity, .intensity("blur"), .seek] {
+            XCTAssertNil(drag.packet(for: other, revision: 8, values: [:], final: true))
+        }
+        XCTAssertNil(drag.packet(for: .xy(1), revision: 9, values: [:], final: false))
+        let release = try XCTUnwrap(drag.packet(for: .xy(1), revision: 8, values: drag.latest, final: true))
+        XCTAssertEqual(release["seq"] as? Int, 1)
+        XCTAssertEqual(release["gesture"] as? String, drag.id)
+        XCTAssertEqual(release["pair"] as? Int, 1)
+        XCTAssertEqual(release["x"] as? Double, 0.4)
+        XCTAssertEqual(release["final"] as? Bool, true)
+        var next = RemoteDrag(origin: origin, target: .intensity("glow"))
+        XCTAssertNotEqual(next.id, drag.id)
+        XCTAssertNil(next.packet(for: .intensity("blur"), revision: 8, values: [:], final: false))
+    }
 
-        session.send(["action": "moveCorner", "seq": 2, "x": 30, "final": true])
-        let dragID2 = socket.sentPayloads.last?["id"] as? String
-        XCTAssertEqual(dragID0, dragID2)
-        XCTAssertNil(socket.sentCoalesceKeys.last ?? nil, "final: true must never be coalesced")
+    func testPairingFailureNamesNewMachineAndCannotRevokePreviousMachine() throws {
+        let cred = StoredRemoteCredential(id: "a", name: "Studio", address: "192.168.1.10:8443",
+                                          fingerprint: pinA, token: "saved")
+        let store = InMemoryRemoteCredentialStore(initial: [cred])
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: store, transport: transport)
+        session.select("a")
+        let qr = #"{"v":1,"address":"192.168.1.11:8443","fingerprint":"\#(pinB)","code":"482195","name":"Venue"}"#
+        for failure in ["closed", "denied", "revoked"] {
+            session.pair(qr: qr)
+            let socket = try XCTUnwrap(transport.latestSocket)
+            socket.deliverOpen(verifiedFingerprint: pinB)
+            socket.deliverServerJSON(["type": "role", "controlling": true])
+            socket.deliverServerJSON(["type": "snapshot", "snapshot": ["revision": 1]])
+            XCTAssertFalse(session.canEdit)
+            if failure == "closed" { socket.deliverClose() }
+            else { socket.deliverServerJSON(["type": "error", "error": failure]) }
+            XCTAssertEqual(session.state, "error")
+            XCTAssertTrue(session.message.contains("Venue"))
+            XCTAssertEqual(store.load().map(\.id), ["a"])
+            XCTAssertEqual(session.selectedID, "a")
+            session.select("a")
+            XCTAssertEqual(session.state, "connecting")
+            XCTAssertEqual(transport.connectCalls.last?.expectedFingerprint, pinA)
+        }
+    }
+
+    func testBurstBoundsOutstandingMovesAndNeverSendsPastReleaseOrTransfer() throws {
+        let cred = StoredRemoteCredential(id: "a", name: "Studio", address: "192.168.1.10:8443",
+                                          fingerprint: pinA, token: "saved")
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: InMemoryRemoteCredentialStore(initial: [cred]), transport: transport)
+        session.select("a")
+        let socket = try XCTUnwrap(transport.latestSocket)
+        socket.deliverOpen(verifiedFingerprint: pinA)
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": ["revision": 1]])
+        func send(_ seq: Int, final: Bool = false) {
+            session.send(["type": "seek", "gesture": "scrub", "seq": seq, "ticks": seq, "final": final])
+        }
+        func lastSequence() -> Int? { (socket.sentPayloads.last?["command"] as? [String: Any])?["seq"] as? Int }
+        let start = socket.sentPayloads.count
+        for seq in 0...500 { send(seq) }
+        XCTAssertLessThan(socket.sentPayloads.count - start, 20)
+        let ack = try XCTUnwrap(socket.sentPayloads.last?["id"] as? String)
+        socket.deliverServerJSON(["type": "ack", "id": ack, "ok": true])
+        XCTAssertEqual(lastSequence(), 500)
+        for seq in 501...1000 { send(seq) }
+        let late = try XCTUnwrap(socket.sentPayloads.last?["id"] as? String)
+        send(1001, final: true)
+        XCTAssertEqual(lastSequence(), 1001)
+        socket.deliverServerJSON(["type": "ack", "id": late, "ok": true])
+        XCTAssertEqual(lastSequence(), 1001)
+        for seq in 0...100 { send(seq) }
+        let old = try XCTUnwrap(socket.sentPayloads.last?["id"] as? String)
+        let total = socket.sentPayloads.count
+        socket.deliverServerJSON(["type": "role", "controlling": false])
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": ["revision": 2]])
+        socket.deliverServerJSON(["type": "ack", "id": old, "ok": true])
+        XCTAssertEqual(socket.sentPayloads.count, total)
     }
 
     // MARK: - Manual Host + Code Fingerprint Confirmation Before Sending Code

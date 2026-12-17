@@ -15,3 +15,28 @@ contextBridge.exposeInMainWorld("mapperDisplays", {
     return () => ipcRenderer.off("mapper:change", update);
   },
 });
+contextBridge.exposeInMainWorld("mapperRemote", {
+  status: () => ipcRenderer.invoke("mapper:remote:status"),
+  manage: (action, id) =>
+    ipcRenderer.invoke("mapper:remote:manage", action, id),
+  onStatus(callback) {
+    const update = (_event, status) => callback(status);
+    ipcRenderer.on("mapper:remote:status-changed", update);
+    return () => {
+      ipcRenderer.off("mapper:remote:status-changed", update);
+    };
+  },
+  publish: (snapshot) => {
+    ipcRenderer.send("mapper:remote:publish", snapshot);
+  },
+  onCommand(callback) {
+    const receive = (_event, payload) => callback(payload);
+    ipcRenderer.on("mapper:remote:command", receive);
+    return () => {
+      ipcRenderer.off("mapper:remote:command", receive);
+    };
+  },
+  ack: (id, ok, error) => {
+    ipcRenderer.send("mapper:remote:ack", id, ok, error);
+  },
+});

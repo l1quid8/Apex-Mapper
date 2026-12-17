@@ -25,6 +25,7 @@ import {
 import "@fontsource-variable/space-grotesk/index.css";
 import "@fontsource/jetbrains-mono/latin-400.css";
 import "./style.css";
+import { connectRemote } from "./remote";
 import { Studio } from "./store";
 import { Stage } from "./Stage";
 import { Deck } from "./Deck";
@@ -732,6 +733,7 @@ function Frame() {
   );
 }
 function DesktopRoot() {
+  useEffect(() => connectRemote(app, window.mapperRemote), []);
   const stage = useRef<HTMLCanvasElement>(null),
     screen = useRef<HTMLCanvasElement>(null),
     [failure, fail] = useState("");

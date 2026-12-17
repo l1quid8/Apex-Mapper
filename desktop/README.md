@@ -5,6 +5,25 @@ directly into a second window's canvas, so both views share one timeline, media
 library and WebGL renderer. The display bridge lists connected displays and
 reports changes. Window placement stays in the main process.
 
+An opt-in LAN remote service (`remote.cjs`) runs a pinned self-signed HTTPS
+WebSocket endpoint (`wss://<host>:<port>/remote`) in the main process and
+exposes `window.mapperRemote` exclusively to the editor window. Pairing codes
+are single-use and expire after 120 seconds in memory. TLS identity and hashed
+device tokens persist under the Electron profile's `remote/` folder.
+
+## Connect a phone
+
+In the desktop editor open Project → Phones, turn on Phones and choose Pair a
+phone. In iPhone Focus, tap the Apex mark → General Settings → Remote
+Connections. Scan the QR code or enter the desktop address, port and code.
+Compare the identity and approve the phone on the desktop. A second phone
+joins view only until the editor transfers control.
+
+Use the chevron beneath Play to switch between paired desktops and This
+iPhone. If venue Wi-Fi isolates clients, move both devices to a shared
+network where they can reach each other. Re-pair if the host address changes.
+See [protocol and physical checks](../docs/remote-protocol.md) for validation.
+
 ## Run from the repository root
 
 Use Node 24 and npm. The web build reads shader and catalog sources in `ios/`.
@@ -16,6 +35,7 @@ npm --prefix web run build
 npm --prefix web test
 npm --prefix desktop ci
 npm --prefix desktop test
+node scripts/remote-roundtrip.cjs
 npm --prefix desktop run smoke
 npm --prefix desktop start
 ```

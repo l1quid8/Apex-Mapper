@@ -104,13 +104,38 @@ enum FocusXYPair: String, CaseIterable, Identifiable {
 
 /// Centerpiece 2D XY instrument for Focus Play (`Color`, `Motion`, `Light`).
 struct FocusXYPadView: View {
-    @ObservedObject var store: ProjectStore
     @Binding var selectedPair: FocusXYPair
+    let params: SlotAdjustParams
+    let begin: () -> Void
+    let update: (SlotAdjustParams, Bool) -> Void
+    let end: () -> Void
+
+    init(store: ProjectStore, selectedPair: Binding<FocusXYPair>) {
+        _selectedPair = selectedPair
+        params = store.activeSlot?.adjustParams ?? .default
+        begin = { store.beginUndoGroup() }
+        update = { next, discrete in
+            store.updateActiveSlotAdjust(recordUndo: discrete) { $0 = next }
+        }
+        end = { store.endUndoGroup() }
+    }
+
+    init(selectedPair: Binding<FocusXYPair>, params: SlotAdjustParams,
+         update: @escaping (SlotAdjustParams, Bool) -> Void, end: @escaping () -> Void) {
+        _selectedPair = selectedPair
+        self.params = params
+        self.update = update
+        self.end = end
+        begin = {}
+    }
 
     @State private var isDragging = false
+    @GestureState private var tracking = false
 
-    private var params: SlotAdjustParams {
-        store.activeSlot?.adjustParams ?? .default
+    private func finishDrag() {
+        guard isDragging else { return }
+        isDragging = false
+        end()
     }
 
     var body: some View {
@@ -245,27 +270,25 @@ struct FocusXYPadView: View {
                     .stroke(ApexTheme.Palette.stageWash(isDragging ? 0.28 : 0.13), lineWidth: 1)
             )
             .contentShape(Rectangle())
-            .gesture(
+            .highPriorityGesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($tracking) { _, active, _ in active = true }
                     .onChanged { value in
-                        guard store.activeSlot != nil else { return }
                         if !isDragging {
                             isDragging = true
-                            store.beginUndoGroup()
+                            begin()
                         }
                         let nx = Double((value.location.x - inset) / usableW)
                         let ny = Double(1.0 - (value.location.y - inset) / usableH)
-                        store.updateActiveSlotAdjust(recordUndo: false) { p in
-                            selectedPair.apply(x: nx, y: ny, to: &p)
-                        }
+                        var next = params
+                        selectedPair.apply(x: nx, y: ny, to: &next)
+                        update(next, false)
                     }
-                    .onEnded { _ in
-                        if isDragging {
-                            isDragging = false
-                            store.endUndoGroup()
-                        }
-                    }
+                    .onEnded { _ in finishDrag() }
             )
+            // A cancelled recognizer resets GestureState without calling onEnded.
+            .onChange(of: tracking) { _, active in if !active { finishDrag() } }
+            .onDisappear { finishDrag() }
         }
         .frame(minHeight: 120)
         .accessibilityElement(children: .ignore)
@@ -282,18 +305,14 @@ struct FocusXYPadView: View {
             adjustFromAccessibility(dx: 0, dy: -0.05)
         }
         .accessibilityAction(named: "Reset \(selectedPair.rawValue)") {
-            guard store.activeSlot != nil else { return }
-            store.updateActiveSlotAdjust(recordUndo: true) { p in
-                selectedPair.reset(in: &p)
-            }
+            var next = params
+            selectedPair.reset(in: &next)
+            update(next, true)
         }
     }
 
     private func adjustFromAccessibility(dx: Double, dy: Double) {
-        guard store.activeSlot != nil else { return }
-        store.updateActiveSlotAdjust(recordUndo: true) { p in
-            p = selectedPair.stepped(dx: dx, dy: dy, from: p)
-        }
+        update(selectedPair.stepped(dx: dx, dy: dy, from: params), true)
     }
 
     @ViewBuilder

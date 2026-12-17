@@ -339,12 +339,13 @@ final class URLSessionRemoteTransport: RemoteTransport {
         return request
     }
 
-    private static func makeEphemeralConfiguration(timeout: TimeInterval) -> URLSessionConfiguration {
+    static func makeWebSocketConfiguration(timeout: TimeInterval) -> URLSessionConfiguration {
         let config = URLSessionConfiguration.ephemeral
         config.waitsForConnectivity = false
         config.networkServiceType = .responsiveData
         config.timeoutIntervalForRequest = timeout
-        config.timeoutIntervalForResource = max(timeout * 2, 30)
+        // The resource lifetime covers the entire upgraded WebSocket, including
+        // active shows. Keep the system default. Heartbeats detect dead peers.
         config.urlCache = nil
         config.urlCredentialStorage = nil
         config.httpCookieAcceptPolicy = .never
@@ -357,7 +358,8 @@ final class URLSessionRemoteTransport: RemoteTransport {
         timeout: TimeInterval
     ) async throws -> (fingerprint: String, commonName: String?) {
         let delegate = ProbeSessionDelegate()
-        let config = Self.makeEphemeralConfiguration(timeout: timeout)
+        let config = Self.makeWebSocketConfiguration(timeout: timeout)
+        config.timeoutIntervalForResource = max(timeout * 2, 30)
         let session = URLSession(configuration: config, delegate: delegate, delegateQueue: nil)
         defer {
             session.invalidateAndCancel()
@@ -392,7 +394,7 @@ final class URLSessionRemoteTransport: RemoteTransport {
             return dead
         }
 
-        let config = Self.makeEphemeralConfiguration(timeout: timeout)
+        let config = Self.makeWebSocketConfiguration(timeout: timeout)
         let connection = PinnedURLSessionSocketConnection(
             address: address,
             expectedFingerprint: normalizedExpected,

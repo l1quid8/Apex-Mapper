@@ -1,13 +1,20 @@
 const { _electron } = require("../../web/node_modules/playwright");
 const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
 const fs = require("node:fs");
+const https = require("node:https");
 const os = require("node:os");
 const path = require("node:path");
+const { WebSocket } = require("ws");
 
 async function smoke() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "apex-mapper-"));
   const host = await _electron.launch({
     executablePath: process.env.MAPPER_EXECUTABLE || require("electron"),
+    env: {
+      ...process.env,
+      MAPPER_REMOTE_PORT: process.env.MAPPER_REMOTE_PORT || "0",
+    },
     args: [
       "--user-data-dir=" + profile,
       ...(process.env.MAPPER_EXECUTABLE ? [] : [path.resolve(__dirname, "..")]),
@@ -30,14 +37,19 @@ async function smoke() {
       await page.setViewportSize({ ...viewport, width });
       await page.waitForFunction((compact) => {
         const logo = document.querySelector(".dtBrand img");
-        return logo.naturalWidth > 0 &&
-          (compact ? logo.naturalWidth === logo.naturalHeight
-                   : logo.naturalWidth > logo.naturalHeight);
+        return (
+          logo.naturalWidth > 0 &&
+          (compact
+            ? logo.naturalWidth === logo.naturalHeight
+            : logo.naturalWidth > logo.naturalHeight)
+        );
       }, width === 1024);
       assert.ok(await brand.isVisible());
-      assert.ok(await page.locator(".dtTop").evaluate(
-        (bar) => bar.scrollWidth <= bar.clientWidth,
-      ));
+      assert.ok(
+        await page
+          .locator(".dtTop")
+          .evaluate((bar) => bar.scrollWidth <= bar.clientWidth),
+      );
     }
     await page.setViewportSize(viewport);
     await page.getByRole("tab", { name: "Map", exact: true }).click();
@@ -47,7 +59,10 @@ async function smoke() {
           ?.lastMode === "mapping",
     );
     await page.reload();
-    await page.locator('main.dtRoot[data-mode="stage"] .drawing').first().waitFor();
+    await page
+      .locator('main.dtRoot[data-mode="stage"] .drawing')
+      .first()
+      .waitFor();
     console.log("Restored Stage after reload.");
     for (const name of ["Show", "Deck"])
       await page.getByRole("tab", { name, exact: true }).click();
@@ -88,9 +103,10 @@ async function smoke() {
         return { canceled: false, filePath };
       };
     }, exportPath);
-    const save = () => page.evaluate(() =>
-      window.mapperDisplays.save("smoke.mapping.json", "{}"),
-    );
+    const save = () =>
+      page.evaluate(() =>
+        window.mapperDisplays.save("smoke.mapping.json", "{}"),
+      );
     assert.equal((await save()).status, "cancelled");
     assert.ok(!fs.existsSync(exportPath));
     assert.equal((await save()).status, "saved");
@@ -120,6 +136,104 @@ async function smoke() {
       { timeout: 20000 },
     );
     assert.equal(await output.locator("button").count(), 0);
+    // Projector output window must never receive editor-only bridges.
+    assert.equal(
+      await output.evaluate(() => typeof window.mapperRemote),
+      "undefined",
+    );
+    assert.equal(
+      await output.evaluate(() => typeof window.mapperDisplays),
+      "undefined",
+    );
+
+    // Exercise the real preload -> IPC -> TLS WebSocket remote flow in editor.
+    const initialRemote = await page.evaluate(() =>
+      window.mapperRemote.status(),
+    );
+    assert.equal(initialRemote.enabled, false);
+    assert.match(initialRemote.fingerprint, /^[0-9a-f]{64}$/);
+    const pairRemote = await page.evaluate(() =>
+      window.mapperRemote.manage("pair"),
+    );
+    assert.equal(pairRemote.enabled, true);
+    assert.match(pairRemote.address, /^[^:]+:\d+$/);
+    assert.match(pairRemote.pairing?.code || "", /^\d{6}$/);
+
+    const remotePort = pairRemote.address.split(":").pop();
+    await new Promise((resolve, reject) => {
+      const agent = new https.Agent({ rejectUnauthorized: false });
+      const client = new WebSocket(`wss://127.0.0.1:${remotePort}/remote`, {
+        agent,
+      });
+      const timeout = setTimeout(() => {
+        client.terminate();
+        reject(new Error("Remote nudge timed out"));
+      }, 10000);
+      let original;
+      let acknowledged = false;
+      let moved = false;
+      client.on("upgrade", (res) => {
+        const cert = res.socket.getPeerCertificate();
+        const fp = crypto.createHash("sha256").update(cert.raw).digest("hex");
+        if (fp !== pairRemote.fingerprint) {
+          reject(new Error("Smoke TLS fingerprint mismatch"));
+          client.terminate();
+        }
+      });
+      client.on("error", reject);
+      client.on("open", () => {
+        client.send(
+          JSON.stringify({
+            type: "pair",
+            code: pairRemote.pairing.code,
+            name: "Smoke iPhone",
+          }),
+        );
+      });
+      client.on("message", async (raw) => {
+        try {
+          const msg = JSON.parse(raw.toString("utf8"));
+
+          if (msg.type === "pending") {
+            await page.evaluate(() => window.mapperRemote.manage("approve"));
+          } else if (msg.type === "snapshot") {
+            const { revision, surface, surfaces, output } = msg.snapshot;
+            const corner = surfaces.find((w) => w.id === surface).points[0];
+            if (original === undefined) {
+              original = corner.x;
+              client.send(
+                JSON.stringify({
+                  type: "command",
+                  id: "smoke-cmd-1",
+                  command: {
+                    type: "nudge",
+                    revision,
+                    surface,
+                    corner: 0,
+                    x: 1,
+                    y: 0,
+                  },
+                }),
+              );
+            } else if (Math.abs(corner.x - original - 1 / output.x) < 1e-8)
+              moved = true;
+          } else if (msg.type === "ack" && msg.id === "smoke-cmd-1") {
+            assert.equal(msg.ok, true, msg.error);
+            acknowledged = true;
+          }
+          if (acknowledged && moved) {
+            clearTimeout(timeout);
+            client.close();
+            resolve();
+          }
+        } catch (err) {
+          reject(err);
+        }
+      });
+    });
+    await page.evaluate(() => window.mapperRemote.manage("disable"));
+    assert.equal(await output.locator("button").count(), 0);
+    console.log("Editor-only TLS remote bridge passed.");
     // Change the source while live. A static snapshot cannot pass this check.
     const png = await page.evaluate(() => {
       const source = document.createElement("canvas");
