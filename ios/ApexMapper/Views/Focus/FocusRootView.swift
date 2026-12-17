@@ -174,7 +174,6 @@ struct FocusRootView: View {
     private func toggleProjectSheet() { showProjectSheet = true }
     private func toggleProjectorSheet() { showProjectorSettings = true }
     private func toggleSwitcher() { showSwitcher.toggle() }
-    private func dismissSwitcher() { showSwitcher = false }
 
     private var content: some View {
         ZStack {
@@ -200,8 +199,7 @@ struct FocusRootView: View {
             onOpenProject: toggleProjectSheet,
             onOpenProjector: toggleProjectorSheet,
             onOpenTargets: toggleSwitcher,
-            isSwitcherOpen: showSwitcher,
-            onDismissTargets: dismissSwitcher
+            isSwitcherOpen: showSwitcher
         )
         .zIndex(2)
     }
@@ -571,7 +569,6 @@ struct FocusHeaderView: View {
     let onOpenProjector: () -> Void
     let onOpenTargets: () -> Void
     var isSwitcherOpen: Bool = false
-    var onDismissTargets: () -> Void = {}
 
     /// Body is the native 44; the extra 10 is the moulded lobe under Play.
     private let lobeDrop: CGFloat = 10
