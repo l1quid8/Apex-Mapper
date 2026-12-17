@@ -27,6 +27,7 @@ import {
   PanelRightClose,
   PanelRightOpen,
   SlidersHorizontal,
+  Smartphone,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
@@ -50,6 +51,7 @@ const panelIcons: Record<PanelId, LucideIcon> = {
   surfaces: Grid2x2,
   scenes: Clapperboard,
   project: FolderOpen,
+  phones: Smartphone,
   mixer: SlidersHorizontal,
   tune: Gauge,
   crop: Crop,

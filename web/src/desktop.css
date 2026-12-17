@@ -49,7 +49,10 @@ main.dtRoot {
   gap: 10px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(var(--ui-popover-background), var(--ui-chrome-background));
+  background: linear-gradient(
+    var(--ui-popover-background),
+    var(--ui-chrome-background)
+  );
   flex: none;
   min-width: 0;
 }
@@ -533,7 +536,8 @@ main.dtRoot {
   flex-direction: column;
   min-height: 0;
   background:
-    radial-gradient(var(--fixed-desktop-stage-grid) 0.8px, transparent 1px) center/18px 18px,
+    radial-gradient(var(--fixed-desktop-stage-grid) 0.8px, transparent 1px)
+      center/18px 18px,
     var(--fixed-stage-matte);
 }
 .dtCanvasBar {
@@ -817,4 +821,9 @@ main.dtRoot {
 .dtFreeTier .unlockStatus {
   font-size: 12px;
   color: var(--muted);
+}
+/* Phones: the only remote surface in the editor, so it gets a top-bar entry. */
+.dtPhones svg {
+  width: 16px;
+  height: 16px;
 }
