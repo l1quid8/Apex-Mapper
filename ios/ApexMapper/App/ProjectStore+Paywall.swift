@@ -15,6 +15,7 @@ extension ProjectStore {
     /// Returns false and raises the paywall when that would take a free project past the cap.
     @discardableResult
     func requestShapeCapacity(_ count: Int) -> Bool {
+        if isRemote { return true }
         if ShapeGate.allows(adding: count, existing: document.mapping.warpViews.count, entitlement: entitlement) {
             return true
         }
@@ -31,6 +32,7 @@ extension ProjectStore {
 
     /// Free, and either the projection allowance is used up or the project is over the cap.
     var isWatermarkActive: Bool {
+        if isRemote { return false }
         guard entitlement == .free else { return false }
         return meterStatus.isLocked || isProjectOverCap
     }
@@ -44,7 +46,8 @@ extension ProjectStore {
     /// screen, or on a Mac) carries the mark from the first frame: only a projector scene gets the free
     /// allowance, so ten clean minutes can't be recorded off the editor and looped.
     var previewWatermark: WatermarkStyle {
-        entitlement == .free && isMainSceneCaptured ? .standard : .off
+        if isRemote { return .off }
+        return entitlement == .free && isMainSceneCaptured ? .standard : .off
     }
 
     /// The calibration style the projector draws in Map mode. Free installs get the fixed default, so a

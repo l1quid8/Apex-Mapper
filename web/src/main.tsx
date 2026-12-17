@@ -733,7 +733,7 @@ function Frame() {
   );
 }
 function DesktopRoot() {
-  useEffect(() => connectRemote(app, window.mapperRemote), []);
+  useEffect(() => connectRemote(app, window.mapperRemote, renderer), []);
   const stage = useRef<HTMLCanvasElement>(null),
     screen = useRef<HTMLCanvasElement>(null),
     [failure, fail] = useState("");

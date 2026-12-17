@@ -215,3 +215,120 @@ test("bridge coalesces continuous controls but always applies the start and rele
     globalThis.cancelAnimationFrame = previousCancel;
   }
 });
+
+test("full-suite remote document, warp, preview toggles, and previewSink lifecycle", () => {
+  const { app, editor, send } = session();
+  const initial = editor.snapshot();
+  assert.equal(initial.document.name, app.doc.name);
+  assert.equal(initial.showBorder, false);
+  assert.equal(initial.grid, false);
+
+  // Warp command updates curves/flags on desktop in a single undo group.
+  const curved = structuredClone(app.selected);
+  curved.cornerRadius = 0.2;
+  curved.apexShapeGeometry.uvFlipH = true;
+  curved.apexShapeGeometry.edgePoints.push({
+    id: "edge-1",
+    side: 0,
+    position: { x: 0.5, y: 0.2 },
+    curve: 0.6,
+  });
+  send("warp", {
+    warp: curved,
+    gesture: "bend-1",
+    seq: 0,
+    final: false,
+  });
+  curved.apexShapeGeometry.edgePoints[0].curve = 0.85;
+  send("warp", {
+    warp: curved,
+    gesture: "bend-1",
+    seq: 1,
+    final: true,
+  });
+  assert.equal(app.selected.cornerRadius, 0.2);
+  assert.equal(app.selected.apexShapeGeometry.uvFlipH, true);
+  assert.equal(app.selected.apexShapeGeometry.edgePoints[0].curve, 0.85);
+  assert.equal(app.undoStack.length, 1);
+
+  // Document command adds a surface, creates a scene/clip, and sets editingReturnTicks.
+  const nextDoc = structuredClone(editor.snapshot().document);
+  const newWarp = structuredClone(nextDoc.mapping.warpViews[0]);
+  newWarp.warpID = "added-quad-1";
+  newWarp.isSelected = true;
+  nextDoc.mapping.warpViews.forEach((w) => (w.isSelected = false));
+  nextDoc.mapping.warpViews.push(newWarp);
+  nextDoc.name = "Stage Show";
+  send("document", {
+    doc: nextDoc,
+    selectedWarpID: "added-quad-1",
+    label: "Add shape",
+  });
+  assert.equal(app.doc.name, "Stage Show");
+  assert.equal(app.warps.length, 4);
+  assert.equal(app.selected.warpID, "added-quad-1");
+
+  // Document command rejects injected unapproved media inputs.
+  const badMediaDoc = structuredClone(editor.snapshot().document);
+  badMediaDoc.play.slots[0].input = { kind: "video", name: "evil-local.mp4" };
+  badMediaDoc.play.show.scenes[0].slots[0].input = {
+    kind: "video",
+    name: "evil-local.mp4",
+  };
+  assert.throws(() => send("document", { doc: badMediaDoc }), /Source unavailable/);
+
+  // Border, test pattern, and timelinePreview toggles.
+  send("showBorder", { on: true });
+  assert.equal(app.preferences.showBorder, true);
+  send("testPattern", { on: true });
+  assert.equal(app.grid, true);
+  send("append", { id: editor.snapshot().active });
+  send("timelinePreview", { active: true });
+  assert.equal(app.isTimelinePreviewActive, true);
+  send("timelinePreview", { active: false });
+  assert.equal(app.isTimelinePreviewActive, false);
+
+  // connectRemote attaches renderer.previewSink only while a phone is online.
+  let onStatusCb!: (s: any) => void;
+  const publishedFrames: [number, number, number][] = [];
+  const renderer: { previewSink?: (b: Uint8Array, w: number, h: number) => void } = {};
+  const offline = {
+    enabled: true,
+    name: "Mac",
+    address: "127.0.0.1:45844",
+    fingerprint: "a".repeat(64),
+    devices: [],
+  };
+  const stop = connectRemote(
+    app,
+    {
+      status: async () => offline,
+      manage: async () => offline,
+      onCommand: () => () => {},
+      onStatus: (cb) => {
+        onStatusCb = cb;
+        return () => {};
+      },
+      publish: () => {},
+      publishFrame: (bytes, width, height) =>
+        publishedFrames.push([bytes.length, width, height]),
+      ack: () => {},
+    },
+    renderer,
+  );
+  onStatusCb(offline);
+  assert.equal(renderer.previewSink, undefined);
+  onStatusCb({
+    ...offline,
+    devices: [{ id: "p1", name: "iPhone", online: true, controlling: true }],
+  });
+  const activeSink = renderer.previewSink as
+    | ((b: Uint8Array, w: number, h: number) => void)
+    | undefined;
+  assert.ok(activeSink);
+  activeSink(new Uint8Array([1, 2, 3]), 640, 360);
+  assert.deepEqual(publishedFrames, [[3, 640, 360]]);
+  onStatusCb(offline);
+  assert.equal(renderer.previewSink, undefined);
+  stop?.();
+});

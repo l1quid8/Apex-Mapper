@@ -112,6 +112,12 @@ app.whenReady().then(async () => {
       remote.publish(snapshot);
     } catch {}
   });
+  ipcMain.on("mapper:remote:frame", (event, bytes, width, height) => {
+    if (!isEditorMain(event)) return;
+    try {
+      remote.publishFrame({ bytes, width, height });
+    } catch {}
+  });
   ipcMain.on("mapper:remote:ack", (event, id, ok, error) => {
     if (!isEditorMain(event) || typeof ok !== "boolean") return;
     remote.ack(id, ok, error);

@@ -2,6 +2,10 @@ import XCTest
 import CryptoKit
 import Network
 import Security
+import ApexCore
+#if canImport(UIKit)
+import UIKit
+#endif
 @testable import ApexMapper
 
 // MARK: - Deterministic Mock Transport
@@ -51,6 +55,16 @@ private final class MockSocketConnection: RemoteSocketConnection, @unchecked Sen
         let cb = onEvent
         lock.unlock()
         guard !closed, let data = try? JSONSerialization.data(withJSONObject: object) else { return }
+        cb?(.message(data))
+    }
+
+    @MainActor
+    func deliverBinaryData(_ data: Data) {
+        lock.lock()
+        let closed = isClosed
+        let cb = onEvent
+        lock.unlock()
+        guard !closed else { return }
         cb?(.message(data))
     }
 
@@ -339,29 +353,173 @@ final class RemoteSessionTests: XCTestCase {
         }
     }
 
-    func testDragRejectsUnrelatedControlsAndStaleRevisions() throws {
-        let origin = try XCTUnwrap(RemoteSnapshot.decode([
-            "project": "Studio", "active": "A", "revision": 8, "ticks": 0, "duration": 600,
-            "output": ["x": 1920, "y": 1080], "undo": false, "redo": false, "playing": false,
-            "loop": false, "surfaces": [], "layers": [], "scenes": [], "sources": [],
-            "effects": [], "clips": [], "corner": 0,
-        ]))
-        var drag = RemoteDrag(origin: origin, target: .xy(1))
-        let first = try XCTUnwrap(drag.packet(for: .xy(1), revision: 8, values: ["x": 0.4, "y": 0.1], final: false))
-        XCTAssertEqual(first["seq"] as? Int, 0)
-        for other in [RemoteDrag.Target.xy(2), .opacity, .intensity("blur"), .seek] {
-            XCTAssertNil(drag.packet(for: other, revision: 8, values: [:], final: true))
+    func testPreviewFrameBinaryPacketParsingAndSessionDecode() async throws {
+        // Reject malformed headers, wrong magic, and zero dimensions.
+        XCTAssertNil(RemotePreviewFrame.parsePacket(Data("BAD!000011".utf8)))
+        XCTAssertNil(RemotePreviewFrame.parsePacket(Data("APXF".utf8)))
+        var zeroDim = Data("APXF".utf8)
+        zeroDim.append(contentsOf: [0, 0, 1, 0, 0xFF, 0xD8])
+        XCTAssertNil(RemotePreviewFrame.parsePacket(zeroDim))
+
+        // Build a valid 16x16 JPEG payload wrapped in APXF header.
+        #if canImport(UIKit)
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 16, height: 16))
+        let img = renderer.image { ctx in
+            UIColor.cyan.setFill()
+            ctx.fill(CGRect(x: 0, y: 0, width: 16, height: 16))
         }
-        XCTAssertNil(drag.packet(for: .xy(1), revision: 9, values: [:], final: false))
-        let release = try XCTUnwrap(drag.packet(for: .xy(1), revision: 8, values: drag.latest, final: true))
-        XCTAssertEqual(release["seq"] as? Int, 1)
-        XCTAssertEqual(release["gesture"] as? String, drag.id)
-        XCTAssertEqual(release["pair"] as? Int, 1)
-        XCTAssertEqual(release["x"] as? Double, 0.4)
-        XCTAssertEqual(release["final"] as? Bool, true)
-        var next = RemoteDrag(origin: origin, target: .intensity("glow"))
-        XCTAssertNotEqual(next.id, drag.id)
-        XCTAssertNil(next.packet(for: .intensity("blur"), revision: 8, values: [:], final: false))
+        let jpeg = try XCTUnwrap(img.jpegData(compressionQuality: 0.7))
+        #else
+        let jpeg = Data([0xFF, 0xD8, 0xFF, 0xD9])
+        #endif
+
+        var packet = Data("APXF".utf8)
+        packet.append(contentsOf: [0x02, 0x80, 0x01, 0x68]) // 640 x 360 big-endian
+        packet.append(jpeg)
+
+        let parsed = try XCTUnwrap(RemotePreviewFrame.parsePacket(packet))
+        XCTAssertEqual(parsed.width, 640)
+        XCTAssertEqual(parsed.height, 360)
+        XCTAssertEqual(parsed.payload, jpeg)
+
+        // Live authenticated session decodes and publishes previewFrame; clears on local switch.
+        let cred = StoredRemoteCredential(
+            id: "desk-preview",
+            name: "Studio Mac",
+            address: "192.168.1.10:8443",
+            fingerprint: pinA,
+            token: "tok-preview"
+        )
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: InMemoryRemoteCredentialStore(initial: [cred]), transport: transport)
+        session.select("desk-preview")
+        let socket = try XCTUnwrap(transport.latestSocket)
+        socket.deliverOpen(verifiedFingerprint: pinA)
+        socket.deliverBinaryData(packet)
+
+        // Wait briefly for detached decode to publish on MainActor.
+        for _ in 0..<40 where session.previewFrame == nil {
+            try await Task.sleep(nanoseconds: 10_000_000)
+        }
+        XCTAssertEqual(session.previewFrame?.width, 640)
+        XCTAssertEqual(session.previewFrame?.height, 360)
+        XCTAssertEqual(session.previewFrame?.byteCount, jpeg.count)
+
+        session.select(nil)
+        XCTAssertNil(session.previewFrame)
+    }
+
+    func testRemoteProjectStoreUnifiesFullSuiteEditsAndProtectsLocalRecovery() throws {
+        let cred = StoredRemoteCredential(
+            id: "desk-unified",
+            name: "Stage Mac",
+            address: "192.168.1.20:8443",
+            fingerprint: pinA,
+            token: "tok-unified"
+        )
+        let transport = MockRemoteTransport()
+        let session = makeSession(store: InMemoryRemoteCredentialStore(initial: [cred]), transport: transport)
+
+        let tempRecoveryDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("apex-remote-recovery-test-\(UUID().uuidString)", isDirectory: true)
+        let recoveryStore = ProjectRecoveryStore(directoryURL: tempRecoveryDir)
+        defer { try? FileManager.default.removeItem(at: tempRecoveryDir) }
+
+        let remoteStore = ProjectStore(
+            recoveryStore: recoveryStore,
+            restoreRecovery: false,
+            remoteSession: session
+        )
+        XCTAssertTrue(remoteStore.isRemote)
+
+        session.select("desk-unified")
+        let socket = try XCTUnwrap(transport.latestSocket)
+        socket.deliverOpen(verifiedFingerprint: pinA)
+        socket.deliverServerJSON(["type": "role", "controlling": true])
+
+        var desktopDoc = PresetLoader.makeBuiltIn(.starterCube)
+        desktopDoc.name = "Desktop Show"
+        let docData = try JSONEncoder().encode(desktopDoc)
+        let docObj = try JSONSerialization.jsonObject(with: docData)
+        let firstWarpID = try XCTUnwrap(desktopDoc.mapping.warpViews.first?.warpID)
+
+        let snapPayload: [String: Any] = [
+            "revision": 7,
+            "project": "Desktop Show",
+            "output": ["x": 1920, "y": 1080],
+            "aspect": 16.0 / 9.0,
+            "connected": true,
+            "grid": false,
+            "showBorder": false,
+            "timelinePreview": false,
+            "surface": firstWarpID,
+            "corner": 0,
+            "undo": true,
+            "redo": false,
+            "undoTimeline": false,
+            "redoTimeline": false,
+            "playing": false,
+            "loop": false,
+            "ticks": 0,
+            "sources": [
+                ["name": "flowGradient", "title": "Flow Gradient", "kind": "shader"],
+                ["name": "stage-loop.mp4", "title": "stage-loop.mp4", "kind": "video"],
+            ],
+            "document": docObj,
+        ]
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": snapPayload])
+
+        XCTAssertTrue(session.canEdit)
+        XCTAssertEqual(remoteStore.document.name, "Desktop Show")
+        XCTAssertEqual(remoteStore.selectedWarpID, firstWarpID)
+        XCTAssertTrue(remoteStore.canUndo)
+        XCTAssertFalse(remoteStore.canRedo)
+        XCTAssertTrue(remoteStore.isExternalDisplayConnected)
+        XCTAssertEqual(remoteStore.remoteMediaSources.map(\.name), ["stage-loop.mp4"])
+
+        // 1. Continuous corner drag uses lightweight `warp` packets with seq 0..N and final:true,
+        //    and ignores same-revision 50ms snapshot echoes mid-drag.
+        let beforeDragCount = socket.sentPayloads.count
+        let movedPt = NormalizedPoint(x: 0.22, y: 0.21)
+        remoteStore.updateCorner(warpID: firstWarpID, cornerIndex: 0, rawPoint: movedPt, clampToCanvas: false)
+        // Deliver stale echo of same revision mid-drag -> local drag position must not snap back!
+        socket.deliverServerJSON(["type": "snapshot", "snapshot": snapPayload])
+        XCTAssertEqual(remoteStore.selectedWarp?.points[0].x ?? 0, movedPt.x, accuracy: 0.03)
+        remoteStore.endInteractiveDrag()
+
+        let dragCommands = socket.sentPayloads.dropFirst(beforeDragCount).compactMap { $0["command"] as? [String: Any] }
+        XCTAssertEqual(dragCommands.count, 2)
+        XCTAssertEqual(dragCommands[0]["type"] as? String, "warp")
+        XCTAssertEqual(dragCommands[0]["seq"] as? Int, 0)
+        XCTAssertEqual(dragCommands[0]["final"] as? Bool, false)
+        XCTAssertEqual(dragCommands[1]["type"] as? String, "warp")
+        XCTAssertEqual(dragCommands[1]["seq"] as? Int, 1)
+        XCTAssertEqual(dragCommands[1]["final"] as? Bool, true)
+        XCTAssertEqual(dragCommands[0]["gesture"] as? String, dragCommands[1]["gesture"] as? String)
+
+        // 2. Full-suite actions (Add Shape, Capture Scene, Test Pattern, Border, Undo) emit expected commands.
+        let beforeSuite = socket.sentPayloads.count
+        _ = remoteStore.addStudioShape(.square)
+        _ = remoteStore.captureScene(name: "Chorus")
+        remoteStore.toggleTestPattern()
+        remoteStore.preferences.showBorder = true
+        remoteStore.undo()
+
+        let suiteTypes = socket.sentPayloads.dropFirst(beforeSuite).compactMap {
+            ($0["command"] as? [String: Any])?["type"] as? String
+        }
+        XCTAssertEqual(suiteTypes, ["document", "document", "testPattern", "showBorder", "undo"])
+
+        // 3. Remote store must NEVER write to local iPhone recovery storage.
+        XCTAssertFalse(FileManager.default.fileExists(atPath: tempRecoveryDir.path))
+
+        // 4. Losing control freezes edits immediately with zero outbound commands.
+        socket.deliverServerJSON(["type": "role", "controlling": false])
+        XCTAssertFalse(session.canEdit)
+        let frozenCount = socket.sentPayloads.count
+        _ = remoteStore.addStudioShape(.circle)
+        remoteStore.undo()
+        XCTAssertEqual(socket.sentPayloads.count, frozenCount)
     }
 
     func testPairingFailureNamesNewMachineAndCannotRevokePreviousMachine() throws {

@@ -116,17 +116,24 @@ struct MappingCanvasView: View {
             let vp = currentViewport
             let map = StageMapping(fitted: fitted, viewport: vp)
             ZStack(alignment: .topLeading) {
-                // Live Metal homography/mesh renderer, scaled as a whole by the editor-local viewport.
-                ApexMetalView(
-                    document: store.presentationDocument,
-                    selectedWarpID: nil,
-                    mode: .editor,
-                    videoPool: store.videoPool,
-                    showsTestPattern: store.showsTestPattern,
-                    renderClock: store.renderClock,
-                    syncVideoPool: false,
-                    watermark: store.previewWatermark
-                )
+                // Live Metal renderer locally, or low-latency desktop preview stream when remote,
+                // scaled as a whole by the editor-local viewport.
+                Group {
+                    if let remoteSession = store.remoteSession {
+                        RemoteStagePreviewView(remote: remoteSession, store: store)
+                    } else {
+                        ApexMetalView(
+                            document: store.presentationDocument,
+                            selectedWarpID: nil,
+                            mode: .editor,
+                            videoPool: store.videoPool,
+                            showsTestPattern: store.showsTestPattern,
+                            renderClock: store.renderClock,
+                            syncVideoPool: false,
+                            watermark: store.previewWatermark
+                        )
+                    }
+                }
                 .frame(width: fitted.width, height: fitted.height)
                 .overlay {
                     if viewport != nil {

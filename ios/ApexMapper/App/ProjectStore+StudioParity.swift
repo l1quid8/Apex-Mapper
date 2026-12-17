@@ -381,7 +381,7 @@ extension ProjectStore {
               let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == warpID }) else { return }
         if recordUndo { pushUndoSnapshot() }
         document.mapping.warpViews[idx].cornerRadius = SlotAdjustParams.clamp(radius, 0.0...0.5)
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo, remoteWarpID: warpID)
     }
 
     func toggleSelectedWarpSphere() {
@@ -530,7 +530,7 @@ extension ProjectStore {
         geom.edgePoints[ptIdx].position = snapResult.point
         document.mapping.warpViews[idx].shapeGeometry = geom
         activeSnapTarget = snapResult.target
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false, remoteWarpID: warpID)
     }
 
     func setEdgeControlPointCurve(
@@ -554,7 +554,7 @@ extension ProjectStore {
         geom.edgePoints[ptIdx].inHandleOffset = nil
         geom.edgePoints[ptIdx].outHandleOffset = nil
         document.mapping.warpViews[idx].shapeGeometry = geom
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: recordUndo, remoteWarpID: warpID)
     }
 
     func updateEdgeControlPointHandle(
@@ -588,7 +588,7 @@ extension ProjectStore {
             geom.edgePoints[ptIdx].curve = SlotAdjustParams.clamp(handleLen / (0.36 * chord), 0.02...1.0)
         }
         document.mapping.warpViews[idx].shapeGeometry = geom
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false, remoteWarpID: warpID)
     }
 
     func deleteEdgeControlPoint(warpID: String, pointID: String) {
@@ -605,7 +605,7 @@ extension ProjectStore {
     func replaceWarpGeometry(_ updatedWarp: WarpView) {
         guard let idx = document.mapping.warpViews.firstIndex(where: { $0.warpID == updatedWarp.warpID }) else { return }
         document.mapping.warpViews[idx] = updatedWarp
-        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false)
+        commitDocumentMutation(syncShowFromActiveBank: false, scheduleImmediateRecovery: false, remoteWarpID: updatedWarp.warpID)
     }
 
     // MARK: - Timeline Parameter Automation Lanes & Clip Customization
@@ -702,6 +702,10 @@ extension ProjectStore {
     // MARK: - Timeline Audio Track
 
     func importTimelineAudio(from url: URL) {
+        if isRemote {
+            statusMessage = "Import audio tracks directly on \(remoteTargetName)."
+            return
+        }
         #if canImport(AVFoundation)
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }

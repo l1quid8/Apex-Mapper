@@ -17,6 +17,7 @@ interface MapperRemote {
   manage(action: "enable"|"disable"|"pair"|"cancel"|"approve"|"deny"|"transfer"|"revoke", id?: string): Promise<RemoteStatus>;
   onStatus(callback: (status: RemoteStatus) => void): () => void;
   publish(snapshot: object): void;
+  publishFrame?(bytes: Uint8Array, width: number, height: number): void;
   onCommand(callback: (event: {id: string; command: Record<string, unknown>}) => void): () => void;
   ack(id: string, ok: boolean, error?: string): void;
 }
@@ -45,6 +46,10 @@ Server to client
 - {type:"pong",time}, {type:"ack",id,ok,error?}, {type:"error",error:string}
   errors include "revoked", "denied", "expired", "invalid", "busy".
   Persist pairing credentials separately from short-lived codes.
+- Binary WebSocket frames for live low-latency preview: 4-byte ASCII magic
+  `"APXF"`, uint16 big-endian `width`, uint16 big-endian `height`, followed by
+  JPEG bytes. Best-effort latest-wins: frames are dropped under socket
+  backpressure so control traffic is never stalled.
 
 ## Swift interface
 
@@ -59,7 +64,9 @@ Synchronous entrypoints pair(qr: String), pair(address: String, code: String),
 confirm(), cancel(), select(_ id: String?), reconnect(), requestControl(),
 forget(_ id: String), send(_ command: [String:Any]). Only send after fresh
 snapshot + ownership. Never auto-fallback to local after connection loss.
-RemoteWorkspaceView(tab: FocusTab) uses these properties directly.
+`previewFrame: RemotePreviewFrame?` publishes the latest decoded desktop
+preview frame. Focus workspaces bind to the unified `ProjectStore` (local or
+remote-backed) with no forked remote UI.
 
 ## Editing
 
@@ -72,10 +79,17 @@ and final true with the absolute release position. Intermediate moves may be
 superseded before the next animation frame. The final acknowledgement means
 the editor accepted the geometry. It does not measure projected light.
 
-Desktop snapshots carry normalized surface corners, fitted pixel dimensions,
-layer and visual names, FX, selected scene and clips. Timeline units are 600
-ticks per second. The phone draws a geometry preview locally. It receives no
-video and never imports a desktop document into its recovery store.
+Desktop snapshots carry the sanitized project document (no local file paths or
+raw media blobs), fitted pixel dimensions, output flags, layer/source lists,
+FX, selected scene/clips, and timeline state. Commands include both granular
+controls (`surface`, `corner`, `move`, `nudge`, `warp`, `mask`, `inverse`,
+`layer`, `visibility`, `source`, `xy`, `opacity`, `fx`, `intensity`, `undo`,
+`redo`, `seek`, `playing`, `loop`, `append`, `recall`, `clip`,
+`timelinePreview`, `showBorder`, `testPattern`) and full-suite sanitized
+`document` edits (continuous or discrete) for shapes, curves, scenes, and
+automation lanes. Timeline units are 600 ticks per second. The phone renders
+live streamed desktop preview frames on the Focus stage (never importing a
+desktop document into its local recovery store).
 
 ## Transport evaluation
 

@@ -7,6 +7,40 @@ import UIKit
 
 private let remoteSessionLog = Logger(subsystem: "com.apexmapper.ios", category: "RemoteSession")
 
+/// Decoded live low-latency preview frame streamed from the desktop host (`"APXF"` binary packet).
+struct RemotePreviewFrame: Equatable {
+    let sequence: UInt64
+    let width: Int
+    let height: Int
+    #if canImport(UIKit)
+    let image: UIImage
+    #endif
+    let byteCount: Int
+
+    static func == (lhs: RemotePreviewFrame, rhs: RemotePreviewFrame) -> Bool {
+        lhs.sequence == rhs.sequence &&
+            lhs.width == rhs.width &&
+            lhs.height == rhs.height &&
+            lhs.byteCount == rhs.byteCount
+    }
+
+    static func parsePacket(_ data: Data) -> (width: Int, height: Int, payload: Data)? {
+        guard data.count > 8 else { return nil }
+        let b0 = data[data.startIndex]
+        let b1 = data[data.startIndex + 1]
+        let b2 = data[data.startIndex + 2]
+        let b3 = data[data.startIndex + 3]
+        // "APXF"
+        guard b0 == 0x41, b1 == 0x50, b2 == 0x58, b3 == 0x46 else { return nil }
+        let width = (Int(data[data.startIndex + 4]) << 8) | Int(data[data.startIndex + 5])
+        let height = (Int(data[data.startIndex + 6]) << 8) | Int(data[data.startIndex + 7])
+        guard (1...4096).contains(width), (1...4096).contains(height) else { return nil }
+        let payload = data.subdata(in: (data.startIndex + 8)..<data.endIndex)
+        guard !payload.isEmpty else { return nil }
+        return (width, height, payload)
+    }
+}
+
 /// Manages paired desktop machines, TLS-pinned WebSocket transport, pairing/confirmation,
 /// heartbeat RTT, app lifecycle resync, and edit-arming invariants for Apex Mapper LAN Remote v1.
 @MainActor
@@ -49,6 +83,9 @@ final class RemoteSession: ObservableObject {
 
     /// Last non-fatal command acknowledgement error reported by `{type:"ack", ok:false, error}`, if any.
     @Published private(set) var lastAckError: String? = nil
+
+    /// Latest decoded live desktop preview frame received over the pinned WebSocket.
+    @Published private(set) var previewFrame: RemotePreviewFrame? = nil
 
     /// Returns the currently selected machine metadata (retained even if just revoked so status UI can display its name).
     var selectedMachine: RemoteMachine? {
@@ -154,6 +191,10 @@ final class RemoteSession: ObservableObject {
 
     private var shouldAutoResyncOnForeground = false
     private var lifecycleObservers: [NSObjectProtocol] = []
+    private var previewDecodeGeneration: UInt64 = 0
+    private var previewFrameSequence: UInt64 = 0
+    private var isDecodingPreview = false
+    private var pendingPreviewPacket: (width: Int, height: Int, payload: Data)?
 
     // MARK: - Initialization
 
@@ -651,6 +692,11 @@ final class RemoteSession: ObservableObject {
 
     private func handleIncomingData(_ data: Data, generation: UInt64) {
         guard connectionGeneration == generation, activePurpose != nil else { return }
+        if let parsedFrame = RemotePreviewFrame.parsePacket(data) {
+            guard activePurpose?.isPairing == false else { return }
+            enqueuePreviewDecode(parsedFrame, generation: generation)
+            return
+        }
         guard let rawObject = try? JSONSerialization.jsonObject(with: data, options: []),
               let json = rawObject as? [String: Any],
               let type = json["type"] as? String else {
@@ -734,6 +780,7 @@ final class RemoteSession: ObservableObject {
         hasReceivedAnySnapshotOnSocket = false
         disarmEditing()
         snapshot = nil
+        clearPreviewFrame()
 
         state = "syncing"
         message = "Syncing with \(resolvedName)…"
@@ -1060,7 +1107,83 @@ final class RemoteSession: ObservableObject {
         pingOrder.removeAll()
         oldestUnansweredPingNs = nil
         ping = nil
+        clearPreviewFrame()
         disarmEditing()
+    }
+
+    private func clearPreviewFrame() {
+        previewDecodeGeneration &+= 1
+        pendingPreviewPacket = nil
+        isDecodingPreview = false
+        previewFrame = nil
+    }
+
+    private func enqueuePreviewDecode(
+        _ packet: (width: Int, height: Int, payload: Data),
+        generation: UInt64
+    ) {
+        pendingPreviewPacket = packet
+        guard !isDecodingPreview else { return }
+        isDecodingPreview = true
+        let decodeGen = previewDecodeGeneration
+        drainPreviewDecode(connectionGeneration: generation, decodeGeneration: decodeGen)
+    }
+
+    private func drainPreviewDecode(connectionGeneration: UInt64, decodeGeneration: UInt64) {
+        guard self.connectionGeneration == connectionGeneration,
+              self.previewDecodeGeneration == decodeGeneration,
+              let next = pendingPreviewPacket else {
+            isDecodingPreview = false
+            return
+        }
+        pendingPreviewPacket = nil
+        let payload = next.payload
+        let width = next.width
+        let height = next.height
+        Task.detached(priority: .userInitiated) {
+            #if canImport(UIKit)
+            let decoded: UIImage? = UIImage(data: payload).map { img in
+                img.preparingForDisplay() ?? img
+            }
+            #else
+            let decoded: Bool = !payload.isEmpty
+            #endif
+            await MainActor.run { [weak self] in
+                guard let self else { return }
+                guard self.connectionGeneration == connectionGeneration,
+                      self.previewDecodeGeneration == decodeGeneration else {
+                    self.isDecodingPreview = false
+                    return
+                }
+                #if canImport(UIKit)
+                if let image = decoded {
+                    self.previewFrameSequence &+= 1
+                    self.previewFrame = RemotePreviewFrame(
+                        sequence: self.previewFrameSequence,
+                        width: width,
+                        height: height,
+                        image: image,
+                        byteCount: payload.count
+                    )
+                }
+                #else
+                if decoded {
+                    self.previewFrameSequence &+= 1
+                    self.previewFrame = RemotePreviewFrame(
+                        sequence: self.previewFrameSequence,
+                        width: width,
+                        height: height,
+                        byteCount: payload.count
+                    )
+                }
+                #endif
+                if self.pendingPreviewPacket != nil {
+                    self.drainPreviewDecode(connectionGeneration: connectionGeneration, decodeGeneration: decodeGeneration)
+                } else {
+                    self.isDecodingPreview = false
+                }
+            }
+        }
     }
 
     private func upsertCredential(_ credential: StoredRemoteCredential) {
@@ -1116,7 +1239,7 @@ final class RemoteSession: ObservableObject {
         case "busy":
             return "\(machineName) is busy with another pairing request. Try again."
         default:
-            return "Remote error from \(machineName): \(code)"
+            return code.contains(" ") ? code : "Remote error from \(machineName): \(code)"
         }
     }
 }

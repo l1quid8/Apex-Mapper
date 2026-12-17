@@ -17,8 +17,11 @@ const DEFAULT_HEARTBEAT_INTERVAL_MS = 5_000;
 const DEFAULT_LEASE_TIMEOUT_MS = 15_000;
 const DEFAULT_RATE_LIMIT_MAX_FAILURES = 5;
 const DEFAULT_RATE_LIMIT_WINDOW_MS = 60_000;
-const MAX_CLIENT_PAYLOAD_BYTES = 256 * 1024;
+const MAX_CLIENT_PAYLOAD_BYTES = 2 * 1024 * 1024;
 const MAX_SNAPSHOT_BYTES = 8 * 1024 * 1024;
+const MAX_PREVIEW_FRAME_BYTES = 512 * 1024;
+const MAX_PREVIEW_BUFFERED_BYTES = 64 * 1024;
+const PREVIEW_FRAME_MAGIC = Buffer.from("APXF", "ascii");
 const MAX_SEEN_COMMANDS = 10_000;
 const MAX_SESSION_ACKS = 512;
 
@@ -1303,6 +1306,50 @@ function createRemoteHost(options = {}) {
     }
   }
 
+  function publishFrame(frame) {
+    if (!frame || typeof frame !== "object" || sessions.size === 0) return;
+    const raw = frame.bytes;
+    const width = Number(frame.width);
+    const height = Number(frame.height);
+    if (
+      !Number.isInteger(width) ||
+      !Number.isInteger(height) ||
+      width < 1 ||
+      width > 4096 ||
+      height < 1 ||
+      height > 4096
+    ) {
+      return;
+    }
+    let body;
+    if (Buffer.isBuffer(raw)) {
+      body = raw;
+    } else if (raw instanceof Uint8Array) {
+      body = Buffer.from(raw.buffer, raw.byteOffset, raw.byteLength);
+    } else if (raw instanceof ArrayBuffer) {
+      body = Buffer.from(raw);
+    } else {
+      return;
+    }
+    if (body.length === 0 || body.length > MAX_PREVIEW_FRAME_BYTES) return;
+
+    const header = Buffer.allocUnsafe(8);
+    PREVIEW_FRAME_MAGIC.copy(header, 0);
+    header.writeUInt16BE(width, 4);
+    header.writeUInt16BE(height, 6);
+    const packet = Buffer.concat([header, body]);
+
+    for (const sess of sessions.values()) {
+      if (sess.revoked || sess.replaced) continue;
+      if (!sess.ws || sess.ws.readyState !== WebSocket.OPEN) continue;
+      // Preview frames are best-effort latest-wins: never queue behind or stall control traffic.
+      if (sess.ws.bufferedAmount > MAX_PREVIEW_BUFFERED_BYTES) continue;
+      try {
+        sess.ws.send(packet, { binary: true });
+      } catch {}
+    }
+  }
+
   function ack(id, ok, error) {
     if (typeof id !== "string" || !id || id.length > 128) return;
     const entry = inFlightCommands.get(id);
@@ -1345,6 +1392,7 @@ function createRemoteHost(options = {}) {
     status: () => Promise.resolve(buildStatus()),
     manage,
     publish,
+    publishFrame,
     ack,
     resetRendererState,
     close: stopServer,

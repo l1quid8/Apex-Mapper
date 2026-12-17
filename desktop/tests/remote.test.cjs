@@ -46,8 +46,10 @@ function connectPinnedClient(address, expectedFingerprint, options = {}) {
   const queue = [];
   const waiters = [];
 
-  ws.on("message", (raw) => {
-    const parsed = JSON.parse(raw.toString("utf8"));
+  ws.on("message", (raw, isBinary) => {
+    const parsed = isBinary
+      ? { __binary: Buffer.isBuffer(raw) ? raw : Buffer.from(raw) }
+      : JSON.parse(raw.toString("utf8"));
     if (waiters.length > 0) {
       const next = waiters.shift();
       next.resolve(parsed);
@@ -757,4 +759,54 @@ test("persists paired devices across restarts, enforces heartbeat lease timeout,
     error: "revoked",
   });
   await afterRevokeResume.waitClose();
+});
+
+test("streams binary APXF preview frames to authenticated sessions and drops invalid frames", async (t) => {
+  const dir = makeTempDir();
+  const host = createRemoteHost({
+    storageDir: dir,
+    name: "Preview MacBook",
+    host: "127.0.0.1",
+    port: 0,
+  });
+  t.after(async () => {
+    await host.close();
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+
+  const pair = await host.manage("pair");
+  const phone = connectPinnedClient(pair.address, pair.fingerprint);
+  await phone.waitOpen();
+  phone.send({ type: "pair", code: pair.pairing.code, name: "Stage iPhone" });
+  assert.deepEqual(await phone.nextMessage(), { type: "pending" });
+
+  await host.manage("approve");
+  assert.equal((await phone.nextMessage()).type, "paired");
+  assert.deepEqual(await phone.nextMessage(), {
+    type: "role",
+    controlling: true,
+  });
+
+  // Invalid frames are ignored silently.
+  host.publishFrame({ bytes: new Uint8Array([]), width: 640, height: 360 });
+  host.publishFrame({
+    bytes: new Uint8Array([0xff, 0xd8]),
+    width: 0,
+    height: 360,
+  });
+  host.publishFrame({
+    bytes: new Uint8Array(600 * 1024),
+    width: 640,
+    height: 360,
+  });
+
+  const jpeg = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0xff, 0xd9]);
+  host.publishFrame({ bytes: jpeg, width: 640, height: 360 });
+
+  const frame = await phone.nextMessage();
+  assert.ok(Buffer.isBuffer(frame.__binary));
+  assert.equal(frame.__binary.subarray(0, 4).toString("ascii"), "APXF");
+  assert.equal(frame.__binary.readUInt16BE(4), 640);
+  assert.equal(frame.__binary.readUInt16BE(6), 360);
+  assert.deepEqual(Array.from(frame.__binary.subarray(8)), Array.from(jpeg));
 });
