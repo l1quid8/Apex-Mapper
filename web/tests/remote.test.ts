@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Studio } from "../src/store";
-import { RemoteEditor } from "../src/remote";
+import { connectRemote, RemoteEditor, type MapperRemote } from "../src/remote";
 
 function session() {
   const app = new Studio();
@@ -115,4 +115,103 @@ test("scene recall, clip edits, seek, playback and transitions use the desktop c
   assert.equal(app.isTimelinePreviewActive, false);
   assert.equal(app.current().play.slots.length, 2);
   assert.equal(app.doc.play.slots.length, 1);
+});
+
+test("bridge coalesces continuous controls but always applies the start and release", () => {
+  const previousRAF = globalThis.requestAnimationFrame;
+  const previousCancel = globalThis.cancelAnimationFrame;
+  let frame: FrameRequestCallback | undefined;
+  globalThis.requestAnimationFrame = (cb) => {
+    frame = cb;
+    return 1;
+  };
+  globalThis.cancelAnimationFrame = () => {
+    frame = undefined;
+  };
+  try {
+    for (const type of ["move", "xy", "opacity", "intensity", "seek"]) {
+      const { app, editor, send } = session();
+      const { active: scene, layer, surface, effects } = editor.snapshot();
+      const effect = effects[0].kind;
+      if (type === "intensity") send("fx", { effect });
+      if (type === "seek") send("append", { id: scene });
+      const read = () => {
+        switch (type) {
+          case "move":
+            return app.selected.points[0].x;
+          case "xy":
+            return app.slot.apexAdjust.saturation;
+          case "opacity":
+            return app.slot.opacity;
+          case "intensity":
+            return app.slot.fxStack[0].params.intensity;
+          default:
+            return app.playheadTicks / 1000;
+        }
+      };
+      let receive!: Parameters<MapperRemote["onCommand"]>[0];
+      const acks: [string, boolean, string?][] = [];
+      const offline = {
+        enabled: false,
+        name: "",
+        address: "",
+        fingerprint: "",
+        devices: [],
+      };
+      const stop = connectRemote(app, {
+        status: async () => offline,
+        manage: async () => offline,
+        onCommand: (cb) => {
+          receive = cb;
+          return () => {};
+        },
+        onStatus: () => () => {},
+        publish: () => {},
+        ack: (id, ok, error) => acks.push([id, ok, error]),
+      });
+      function emit(seq: number, value: number, final = false) {
+        receive({
+          id: String(seq),
+          command: {
+            type,
+            revision: 1,
+            surface,
+            corner: 0,
+            layer,
+            scene,
+            pair: 0,
+            effect,
+            gesture: "drag",
+            seq,
+            final,
+            x: value,
+            y: type === "move" ? 0.18 : value,
+            amount: value,
+            ticks: value * 1000,
+          },
+        });
+      }
+      emit(0, 0.51);
+      assert.equal(read(), 0.51, type);
+      emit(1, 0.52);
+      emit(2, 0.53);
+      assert.equal(read(), 0.51, type);
+      frame!(0);
+      assert.equal(read(), 0.53, type);
+      emit(3, 0.54);
+      emit(4, 0.55, true);
+      frame!(0);
+      assert.equal(read(), 0.55, type);
+      assert.equal(app.grouping, false);
+      assert.deepEqual(
+        acks,
+        Array.from({ length: 5 }, (_, i) => [String(i), true, undefined]),
+        type,
+      );
+      stop?.();
+    }
+  } finally {
+    globalThis.requestAnimationFrame = previousRAF;
+    globalThis.cancelAnimationFrame = previousCancel;
+  }
 });

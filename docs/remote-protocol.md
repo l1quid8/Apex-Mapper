@@ -66,7 +66,8 @@ RemoteWorkspaceView(tab: FocusTab) uses these properties directly.
 Every controller command carries the desktop snapshot revision. The editor
 checks surface, layer and scene IDs as applicable. A desktop edit ends the
 phone's undo group and supersedes its revision. Keep one gesture UUID for each
-move, XY, opacity or intensity drag. Send seq 0 first, increasing seq numbers
+move, XY, opacity, intensity or playhead drag. A tap to seek stays discrete.
+Send seq 0 first, increasing seq numbers
 and final true with the absolute release position. Intermediate moves may be
 superseded before the next animation frame. The final acknowledgement means
 the editor accepted the geometry. It does not measure projected light.

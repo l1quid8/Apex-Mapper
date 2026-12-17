@@ -70,7 +70,7 @@ struct RemoteWorkspaceView: View {
 
     var body: some View {
         if let state = RemoteSnapshot.decode(remote.snapshot) {
-            RemoteControls(tab: tab, state: state, remote: remote)
+            RemoteControls(tab: tab, state: state, remote: remote, generation: remote.gestureCancelGeneration)
                 .id([remote.selectedID ?? "", remote.state, String(remote.gestureCancelGeneration), tab.rawValue])
                 .disabled(!remote.canEdit)
                 .opacity(remote.canEdit ? 1 : 0.52)
@@ -82,11 +82,52 @@ struct RemoteWorkspaceView: View {
     }
 }
 
+// A second control must never borrow another finger's sequence or end its drag.
+struct RemoteDrag {
+    enum Target: Equatable {
+        case move(whole: Bool), xy(Int), opacity, intensity(String), seek
+
+        var type: String {
+            switch self {
+            case .move: "move"
+            case .xy: "xy"
+            case .opacity: "opacity"
+            case .intensity: "intensity"
+            case .seek: "seek"
+            }
+        }
+    }
+
+    let id = UUID().uuidString
+    let origin: RemoteSnapshot
+    let target: Target
+    var sequence = 0
+    var latest: [String: Any] = [:]
+
+    mutating func packet(for control: Target, revision: Int, values: [String: Any], final: Bool) -> [String: Any]? {
+        guard target == control, origin.revision == revision else { return nil }
+        latest = values
+        var data = values
+        switch control {
+        case .move(let whole): data["whole"] = whole
+        case .xy(let index): data["pair"] = index
+        case .intensity(let effect): data["effect"] = effect
+        case .opacity, .seek: break
+        }
+        data["gesture"] = id
+        data["seq"] = sequence
+        data["final"] = final
+        sequence += 1
+        return data
+    }
+}
+
 private struct RemoteControls: View {
     typealias Palette = FocusTheme.Palette
     let tab: FocusTab
     let state: RemoteSnapshot
     @ObservedObject var remote: RemoteSession
+    let generation: UInt64
     @Environment(\.verticalSizeClass) private var height
     @State private var mode = "Warp"
     @State private var precision = false
@@ -96,23 +137,15 @@ private struct RemoteControls: View {
     @State private var preview = 0.33
     @State private var showFX = false
     @State private var editing: RemoteSnapshot.Clip?
-    @State private var drag: Drag?
+    @State private var drag: RemoteDrag?
+    @GestureState private var moving = false
     @State private var liveParams: SlotAdjustParams?
-    @State private var scrub: Double?
     private let corners = ["Top left", "Top right", "Bottom right", "Bottom left"]
 
-    // Freeze target, gesture origin and revision at touch-down. A late finger
-    // event must never use a fresh target after an edit, transfer or reconnect.
-    struct Drag {
-        let id = UUID().uuidString
-        let origin: RemoteSnapshot
-        var sequence = 0
-        var latest: [String: Any] = [:]
-    }
-
     private func send(_ type: String, _ values: [String: Any] = [:], origin: RemoteSnapshot? = nil) {
-        guard remote.canEdit else { return }
         let s = origin ?? state
+        guard remote.canEdit, generation == remote.gestureCancelGeneration,
+            remote.snapshot?["revision"] as? Int == s.revision else { return }
         var command: [String: Any] = [
             "type": type, "revision": s.revision, "corner": s.index,
             "scene": s.active, "layer": s.layer ?? "", "surface": s.surface ?? "",
@@ -121,20 +154,17 @@ private struct RemoteControls: View {
         remote.send(command)
     }
 
-    private func sample(_ type: String, _ values: [String: Any], final: Bool = false) {
-        var current = drag ?? Drag(origin: state)
-        var data = values
-        data["gesture"] = current.id
-        data["seq"] = current.sequence
-        data["final"] = final
-        send(type, data, origin: current.origin)
-        current.latest = values
-        current.sequence += 1
+    private func sample(_ target: RemoteDrag.Target, _ values: [String: Any], final: Bool = false) {
+        var current = drag ?? RemoteDrag(origin: state, target: target)
+        guard let data = current.packet(for: target, revision: state.revision, values: values, final: final)
+        else { return }
+        send(target.type, data, origin: current.origin)
         drag = final ? nil : current
     }
 
-    private func finish(_ type: String) {
-        if let drag { sample(type, drag.latest, final: true) }
+    private func finish(_ target: RemoteDrag.Target) {
+        guard let drag, drag.target == target else { return }
+        sample(target, drag.latest, final: true)
         liveParams = nil
     }
 
@@ -154,7 +184,11 @@ private struct RemoteControls: View {
         }
         .padding(.horizontal, 10)
         .tint(Palette.voltSurface)
-        .onChange(of: state.revision) { _, _ in liveParams = nil }
+        .onChange(of: state.revision) { _, _ in
+            drag = nil
+            liveParams = nil
+        }
+        .onDisappear { if let drag { finish(drag.target) } }
     }
 
     private var monitor: some View {
@@ -202,6 +236,7 @@ private struct RemoteControls: View {
                 }
             }.padding(12)
         }
+        .scrollDisabled(moving || drag?.target.type == "xy")
         .background(Palette.deckCard, in: RoundedRectangle(cornerRadius: FocusTheme.Radius.deck))
         .buttonStyle(.bordered)
         .font(.subheadline.weight(.medium))
@@ -247,9 +282,15 @@ private struct RemoteControls: View {
                 .contentShape(Rectangle())
                 .highPriorityGesture(
                     DragGesture(minimumDistance: 0)
+                        .updating($moving) { _, active, _ in active = true }
                         .onChanged { move($0.translation, box.size, false) }
                         .onEnded { move($0.translation, box.size, true) })
-            }.frame(height: height == .compact ? 124 : 155)
+            }
+            .id(state.revision)
+            .onChange(of: moving) { _, active in
+                if !active, let drag, case .move = drag.target { finish(drag.target) }
+            }
+            .frame(height: height == .compact ? 124 : 155)
             HStack {
                 Button("Snap") { snap.toggle() }.tint(snap ? Palette.voltSurface : Palette.textSecondary)
                 if precision {
@@ -274,7 +315,9 @@ private struct RemoteControls: View {
         let gain = precision ? 0.08 : 1.0
         let x = origin.x + gain * delta.width / max(1, size.width)
         let y = origin.y + gain * delta.height / max(1, size.height)
-        sample("move", ["x": x, "y": y, "snap": snap && !precision, "whole": mode == "Position"], final: final)
+        let target = drag?.target ?? .move(whole: mode == "Position")
+        guard case .move = target else { return }
+        sample(target, ["x": x, "y": y, "snap": snap && !precision], final: final)
     }
 
     @ViewBuilder private var play: some View {
@@ -302,17 +345,19 @@ private struct RemoteControls: View {
                 }
                 Button("FX") { showFX = true }
             }
+            let xy = RemoteDrag.Target.xy(FocusXYPair.allCases.firstIndex(of: pair) ?? 0)
             FocusXYPadView(
                 selectedPair: $pair, params: liveParams ?? state.params?.value ?? .default,
                 update: { params, discrete in
                     let point = pair.normalizedPoint(from: params)
-                    let index = FocusXYPair.allCases.firstIndex(of: pair) ?? 0
+                    guard drag == nil || drag?.target == xy else { return }
                     liveParams = discrete ? nil : params
-                    sample("xy", ["pair": index, "x": point.x, "y": point.y], final: discrete)
-                }, end: { finish("xy") }
+                    sample(xy, ["x": point.x, "y": point.y], final: discrete)
+                }, end: { finish(xy) }
             )
+            .id(state.revision)
             .frame(height: 246)
-            amountSlider("Opacity", type: "opacity", value: state.opacity ?? 1)
+            amountSlider("Opacity", target: .opacity, value: state.opacity ?? 1)
                 .sheet(isPresented: $showFX) {
                     NavigationStack {
                         List(state.effects, id: \.kind) { effect in
@@ -323,7 +368,7 @@ private struct RemoteControls: View {
                                     set: { _ in send("fx", ["effect": effect.kind]) }))
                             if effect.enabled {
                                 amountSlider(
-                                    "Intensity", type: "intensity", value: effect.amount, effect: effect.kind)
+                                    "Intensity", target: .intensity(effect.kind), value: effect.amount)
                             }
                         }
                         .navigationTitle("Effects")
@@ -335,18 +380,20 @@ private struct RemoteControls: View {
         }
     }
 
-    private func amountSlider(_ label: String, type: String, value: Double, effect: String = "") -> some View {
+    private func amountSlider(_ label: String, target: RemoteDrag.Target, value: Double) -> some View {
         let amount =
-            drag?.latest["effect"] as? String == effect ? drag?.latest["amount"] as? Double ?? value : value
+            drag?.target == target ? drag?.latest["amount"] as? Double ?? value : value
         return HStack {
             Text(label)
             Slider(
                 value: Binding(
                     get: { amount },
                     set: {
-                        sample(type, ["amount": $0, "effect": effect])
-                    }), in: 0...1, onEditingChanged: { editing in if !editing { finish(type) } }
+                        sample(target, ["amount": $0])
+                    }), in: 0...1, onEditingChanged: { editing in if !editing { finish(target) } }
             )
+            .id(state.revision)
+            .onDisappear { finish(target) }
             .accessibilityLabel(label)
             Text(amount, format: .percent.precision(.fractionLength(0))).monospacedDigit()
         }
@@ -400,15 +447,17 @@ private struct RemoteControls: View {
                 if let audio = state.audio { Label(audio, systemImage: "waveform").lineLimit(1) }
                 Slider(
                     value: Binding(
-                        get: { scrub ?? Double(state.ticks) },
+                        get: { drag?.latest["ticks"] as? Double ?? Double(state.ticks) },
                         set: { value in
-                            scrub = value
-                            send("seek", ["ticks": value])
+                            sample(.seek, ["ticks": value])
                         }), in: 0...Double(state.duration),
                     onEditingChanged: { editing in
-                        if !editing { scrub = nil }
+                        if !editing { finish(.seek) }
                     }
-                ).accessibilityLabel("Playhead")
+                )
+                .id(state.revision)
+                .onDisappear { finish(.seek) }
+                .accessibilityLabel("Playhead")
             } else {
                 Text("Use + to add a scene to the timeline.").foregroundStyle(Palette.textSecondary)
             }

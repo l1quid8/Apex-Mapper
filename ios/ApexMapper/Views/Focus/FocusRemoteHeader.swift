@@ -182,9 +182,7 @@ struct FocusTargetSwitcher: View {
                         .padding(.top, 2)
                     ForEach(remote.machines) { machine in
                         Button {
-                            if remote.selectedID != machine.id || remote.state == "offline" {
-                                remote.select(machine.id)
-                            }
+                            remote.select(machine.id)
                             dismiss()
                         } label: {
                             row(

@@ -130,7 +130,13 @@ struct FocusXYPadView: View {
     }
 
     @State private var isDragging = false
+    @GestureState private var tracking = false
 
+    private func finishDrag() {
+        guard isDragging else { return }
+        isDragging = false
+        end()
+    }
 
     var body: some View {
         let pt = selectedPair.normalizedPoint(from: params)
@@ -264,8 +270,9 @@ struct FocusXYPadView: View {
                     .stroke(ApexTheme.Palette.stageWash(isDragging ? 0.28 : 0.13), lineWidth: 1)
             )
             .contentShape(Rectangle())
-            .gesture(
+            .highPriorityGesture(
                 DragGesture(minimumDistance: 0)
+                    .updating($tracking) { _, active, _ in active = true }
                     .onChanged { value in
                         if !isDragging {
                             isDragging = true
@@ -277,13 +284,11 @@ struct FocusXYPadView: View {
                         selectedPair.apply(x: nx, y: ny, to: &next)
                         update(next, false)
                     }
-                    .onEnded { _ in
-                        if isDragging {
-                            isDragging = false
-                            end()
-                        }
-                    }
+                    .onEnded { _ in finishDrag() }
             )
+            // A cancelled recognizer resets GestureState without calling onEnded.
+            .onChange(of: tracking) { _, active in if !active { finishDrag() } }
+            .onDisappear { finishDrag() }
         }
         .frame(minHeight: 120)
         .accessibilityElement(children: .ignore)

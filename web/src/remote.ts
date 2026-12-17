@@ -21,6 +21,12 @@ export type RemoteStatus = {
   error?: string;
 };
 export type RemoteCommand = Record<string, unknown>;
+function isContinuous(c: RemoteCommand) {
+  return (
+    ["move", "xy", "opacity", "intensity"].includes(String(c.type)) ||
+    (c.type === "seek" && c.gesture !== undefined)
+  );
+}
 export interface MapperRemote {
   status(): Promise<RemoteStatus>;
   manage(
@@ -169,9 +175,7 @@ export class RemoteEditor {
     check(c.revision === this.revision, "Desktop changed. Try again.");
     const a = this.app;
     check(!a.grouping || this.drag, "Desktop gesture in progress");
-    const continuous = ["move", "xy", "opacity", "intensity"].includes(
-      String(c.type),
-    );
+    const continuous = isContinuous(c);
     const target = JSON.stringify([
       c.type,
       c.surface,
@@ -482,7 +486,8 @@ export function connectRemote(app: Studio, api?: MapperRemote) {
   const stop = bridge.onCommand((event) => {
     const c = event.command;
     if (
-      c?.type === "move" &&
+      isContinuous(c) &&
+      typeof c.gesture === "string" &&
       typeof c.seq === "number" &&
       c.seq > 0 &&
       c.final === false
