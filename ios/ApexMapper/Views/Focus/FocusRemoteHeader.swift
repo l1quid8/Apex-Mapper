@@ -30,46 +30,51 @@ struct FocusNavShell: Shape {
     var drop: CGFloat = 10
     var lobeWidth: CGFloat = 64
     var radius: CGFloat = 22
+    /// Grows the silhouette outward on every side (used for the active-connection ring).
+    var outset: CGFloat = 0
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
         let body = min(rect.height - drop, 44)
         let centre = rect.midX
-        let half = lobeWidth / 2
-        let right = rect.maxX
-        let floor = rect.minY + body + drop
-        let r = min(radius, body / 2, rect.width / 2)
+        let half = lobeWidth / 2 + outset
+        let left = rect.minX - outset
+        let right = rect.maxX + outset
+        let top = rect.minY - outset
+        let bodyBottom = rect.minY + body + outset
+        let floor = rect.minY + body + drop + outset
+        let r = min(radius + outset, body / 2 + outset, (right - left) / 2)
 
-        path.move(to: CGPoint(x: rect.minX + r, y: rect.minY))
-        path.addLine(to: CGPoint(x: right - r, y: rect.minY))
+        path.move(to: CGPoint(x: left + r, y: top))
+        path.addLine(to: CGPoint(x: right - r, y: top))
         path.addArc(
-            center: CGPoint(x: right - r, y: rect.minY + r), radius: r,
+            center: CGPoint(x: right - r, y: top + r), radius: r,
             startAngle: .degrees(-90), endAngle: .degrees(0), clockwise: false)
-        path.addLine(to: CGPoint(x: right, y: rect.minY + body - r))
+        path.addLine(to: CGPoint(x: right, y: bodyBottom - r))
         path.addArc(
-            center: CGPoint(x: right - r, y: rect.minY + body - r), radius: r,
+            center: CGPoint(x: right - r, y: bodyBottom - r), radius: r,
             startAngle: .degrees(0), endAngle: .degrees(90), clockwise: false)
 
         // Right shoulder of the lobe: concave fillet from the flat edge into the dip.
-        path.addLine(to: CGPoint(x: centre + half, y: rect.minY + body))
+        path.addLine(to: CGPoint(x: centre + half, y: bodyBottom))
         path.addCurve(
             to: CGPoint(x: centre + half * 0.42, y: floor),
-            control1: CGPoint(x: centre + half * 0.74, y: rect.minY + body),
+            control1: CGPoint(x: centre + half * 0.74, y: bodyBottom),
             control2: CGPoint(x: centre + half * 0.56, y: floor)
         )
         path.addLine(to: CGPoint(x: centre - half * 0.42, y: floor))
         path.addCurve(
-            to: CGPoint(x: centre - half, y: rect.minY + body),
+            to: CGPoint(x: centre - half, y: bodyBottom),
             control1: CGPoint(x: centre - half * 0.56, y: floor),
-            control2: CGPoint(x: centre - half * 0.74, y: rect.minY + body)
+            control2: CGPoint(x: centre - half * 0.74, y: bodyBottom)
         )
 
-        path.addLine(to: CGPoint(x: rect.minX + r, y: rect.minY + body))
+        path.addLine(to: CGPoint(x: left + r, y: bodyBottom))
         path.addArc(
-            center: CGPoint(x: rect.minX + r, y: rect.minY + body - r), radius: r,
+            center: CGPoint(x: left + r, y: bodyBottom - r), radius: r,
             startAngle: .degrees(90), endAngle: .degrees(180), clockwise: false)
         path.addArc(
-            center: CGPoint(x: rect.minX + r, y: rect.minY + r), radius: r,
+            center: CGPoint(x: left + r, y: top + r), radius: r,
             startAngle: .degrees(180), endAngle: .degrees(270), clockwise: false)
         path.closeSubpath()
         return path
@@ -80,15 +85,20 @@ struct FocusNavShell: Shape {
 struct FocusLobeChevron: View {
     var tint: Color
     var glow: Bool
+    /// Points up while the target sheet is open so it reads as "tap to close".
+    var facingUp: Bool = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Path { path in
-            path.move(to: CGPoint(x: 0, y: 0))
-            path.addLine(to: CGPoint(x: 5, y: 5))
-            path.addLine(to: CGPoint(x: 10, y: 0))
+            path.move(to: CGPoint(x: 0, y: 5))
+            path.addLine(to: CGPoint(x: 5, y: 0))
+            path.addLine(to: CGPoint(x: 10, y: 5))
         }
         .stroke(tint, style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round))
         .frame(width: 10, height: 5)
+        .rotationEffect(.degrees(facingUp ? 180 : 0))
+        .animation(reduceMotion ? nil : .easeInOut(duration: 0.18), value: facingUp)
         .shadow(color: glow ? tint.opacity(0.75) : .clear, radius: glow ? 4 : 0)
         .allowsHitTesting(false)
     }
@@ -156,19 +166,20 @@ struct FocusRemoteStatusLine: View {
 }
 
 /// Quick swap. Targets only: no settings, no About, no version.
+/// Opens as a top-anchored sheet that slides down over the workspace; the chevron
+/// turns to point up while it is open, then back down when it closes.
 struct FocusTargetSwitcher: View {
     @ObservedObject var remote: RemoteSession
+    /// Called after a choice is made so the sheet can close.
+    var onPicked: () -> Void = {}
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 10) {
-                Text("CONTROL TARGET")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(FocusTheme.Palette.textSecondary)
-
+            VStack(alignment: .leading, spacing: 8) {
                 Button {
                     remote.select(nil)
+                    onPicked()
                     dismiss()
                 } label: {
                     row("This iPhone", detail: "", tint: FocusTheme.Palette.textPrimary, checked: !remote.isRemote)
@@ -177,12 +188,14 @@ struct FocusTargetSwitcher: View {
 
                 if !remote.machines.isEmpty {
                     Text("PAIRED MACHINES")
-                        .font(.system(size: 12, weight: .semibold))
+                        .font(.system(size: 11, weight: .semibold))
                         .foregroundStyle(FocusTheme.Palette.textSecondary)
-                        .padding(.top, 2)
+                        .padding(.top, 4)
+                        .padding(.leading, 4)
                     ForEach(remote.machines) { machine in
                         Button {
                             remote.select(machine.id)
+                            onPicked()
                             dismiss()
                         } label: {
                             row(
@@ -200,11 +213,15 @@ struct FocusTargetSwitcher: View {
 
                 if remote.machines.isEmpty {
                     Text("Pair a machine in General Settings → Remote Connections.")
+                        .font(.system(size: 13))
                         .foregroundStyle(FocusTheme.Palette.textSecondary)
+                        .padding(.top, 2)
                 }
             }
+            .padding(.horizontal, 16)
+            .padding(.top, 22)
+            .padding(.bottom, 12)
         }
-        .padding(16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         .background(FocusTheme.Palette.obsidian)
     }
@@ -218,11 +235,13 @@ struct FocusTargetSwitcher: View {
             Text(title)
                 .font(.system(size: 15, weight: .medium))
                 .foregroundStyle(FocusTheme.Palette.textPrimary)
+                .lineLimit(1)
             Spacer(minLength: 8)
             if !detail.isEmpty {
                 Text(detail)
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(tint)
+                    .lineLimit(1)
             }
             if checked {
                 Image(systemName: "checkmark")
@@ -230,8 +249,9 @@ struct FocusTargetSwitcher: View {
                     .foregroundStyle(FocusTheme.Palette.voltSurface)
             }
         }
-        .padding(.horizontal, 14)
-        .frame(minHeight: 48)
-        .background(FocusTheme.Palette.navPill, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .padding(.horizontal, 12)
+        .frame(minHeight: 46)
+        .background(FocusTheme.Palette.deckCard, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .contentShape(Rectangle())
     }
 }
