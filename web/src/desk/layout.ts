@@ -36,7 +36,7 @@ const dock = (
 });
 
 const standardTabs: Record<DockId, PanelId[]> = {
-  left: ["media", "surfaces", "scenes", "project"],
+  left: ["media", "surfaces", "scenes", "project", "phones"],
   right: ["mixer", "tune", "crop", "fx"],
   bottom: ["timeline"],
 };
@@ -73,7 +73,7 @@ export const presets: Record<PresetName, Layout> = freeze({
   Mapping: {
     name: "Mapping",
     docks: {
-      left: dock("left", ["surfaces", "media", "project"]),
+      left: dock("left", ["surfaces", "media", "project", "phones"]),
       right: dock("right", ["mixer", "tune", "crop", "fx", "scenes"]),
       bottom: dock("bottom", ["timeline"], { collapsed: true }),
     },

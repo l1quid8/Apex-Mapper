@@ -222,3 +222,194 @@
   padding: 0;
   gap: 0;
 }
+
+/* ── Phones ─────────────────────────────────────────────────────────── */
+.dkPhones {
+  container: dkphones / inline-size;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+.dkPhonesBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  min-width: 0;
+}
+.dkPhonesHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dkPhonesTitle {
+  margin: 0 auto 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.dkPhones button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.dkPhones button.on {
+  background: var(--volt);
+  color: var(--ink);
+}
+.dkPhones button.warn {
+  color: var(--red);
+}
+.dkPhonesWide {
+  justify-content: center;
+  width: 100%;
+}
+.dkPhonesHelp,
+.dkPhonesCount,
+.dkPhonesError,
+.dkPhonesAsk p,
+.dkPhonesPair p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ui-panel-label);
+}
+.dkPhonesError {
+  color: var(--red);
+}
+.dkPhonesSelf {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--ui-veil-3-1);
+  font-size: 11.5px;
+  color: var(--ui-panel-label);
+}
+.dkPhonesSelf b {
+  color: var(--ui-text);
+  font-size: 12.5px;
+}
+.dkPhonesSelf code,
+.dkPhonesCode,
+.dkPhonesFingerprint code {
+  font-family: var(--mono);
+}
+.dkPhonesFingerprint code {
+  color: var(--ui-text);
+  letter-spacing: 0.06em;
+}
+.dkPhonesAsk,
+.dkPhonesPair {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--ui-veil-3-1);
+}
+.dkPhonesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dkPhonesRow button {
+  flex: 1 1 90px;
+  justify-content: center;
+}
+.dkPhonesQr {
+  display: block;
+  width: 168px;
+  height: 168px;
+  max-width: 100%;
+  margin: 0 auto;
+  border-radius: 10px;
+  background: #fff;
+}
+.dkPhonesCode {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  text-align: center;
+}
+.dkPhonesCount {
+  text-align: center;
+}
+.dkPhonesManual {
+  display: grid;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--ui-panel-label);
+}
+.dkPhonesManual summary {
+  cursor: pointer;
+  min-height: 28px;
+}
+.dkPhonesManual label {
+  display: grid;
+  gap: 4px;
+}
+.dkPhonesManual input {
+  min-height: 30px;
+  min-width: 0;
+  padding: 0 8px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--ui-veil-3-1);
+  color: var(--ui-field-text);
+}
+.dkPhonesList ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.dkPhonesDevice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--ui-veil-3-1);
+}
+.dkPhonesDeviceName {
+  display: grid;
+  min-width: 0;
+  flex: 1 1 auto;
+  font-size: 12px;
+}
+.dkPhonesDeviceName small {
+  color: var(--ui-panel-label);
+}
+.dkPhonesDeviceName small.live {
+  color: var(--cyan);
+}
+@container dkphones (width >= 420px) {
+  .dkPhonesQr {
+    width: 196px;
+    height: 196px;
+  }
+}
+@container dkphones (width >= 720px) {
+  .dkPhonesBody {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    align-items: start;
+    column-gap: 20px;
+  }
+  .dkPhonesHead,
+  .dkPhonesHelp,
+  .dkPhonesError {
+    grid-column: 1 / -1;
+  }
+}
+.dkProjectPhones {
+  justify-content: flex-start;
+  min-height: 32px;
+  white-space: normal;
+  text-align: left;
+}

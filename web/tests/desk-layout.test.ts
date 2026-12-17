@@ -64,7 +64,13 @@ test("presets: one per preset name, all well formed", () => {
 
 test("presets: Standard", () => {
   const { docks } = presets.Standard;
-  assert.deepEqual(docks.left.tabs, ["media", "surfaces", "scenes", "project"]);
+  assert.deepEqual(docks.left.tabs, [
+    "media",
+    "surfaces",
+    "scenes",
+    "project",
+    "phones",
+  ]);
   assert.equal(docks.left.active, "media");
   assert.deepEqual(docks.right.tabs, ["mixer", "tune", "crop", "fx"]);
   assert.equal(docks.right.active, "mixer");
@@ -99,7 +105,7 @@ test("presets: Perform collapses both sides with a short bottom", () => {
 
 test("presets: Mapping", () => {
   const { docks } = presets.Mapping;
-  assert.deepEqual(docks.left.tabs, ["surfaces", "media", "project"]);
+  assert.deepEqual(docks.left.tabs, ["surfaces", "media", "project", "phones"]);
   assert.equal(docks.left.active, "surfaces");
   assert.deepEqual(docks.right.tabs, ["mixer", "tune", "crop", "fx", "scenes"]);
   assert.equal(docks.right.active, "mixer");
@@ -116,7 +122,7 @@ test("initialStore is Standard with nothing saved and is a fresh copy", () => {
   assert.deepEqual(store.saved, []);
   store.current.docks.left.tabs.push("timeline");
   assert.deepEqual(initialStore().current, presets.Standard);
-  assert.equal(presets.Standard.docks.left.tabs.length, 4);
+  assert.equal(presets.Standard.docks.left.tabs.length, 5);
 });
 
 /* ── resize / collapse ───────────────────────────────────────────────── */
@@ -251,7 +257,7 @@ test("move refuses docks not in allowedDocks", () => {
 test("move appends to the target, removes from the source and fixes active", () => {
   const next = reduce(fresh(), { type: "move", panel: "media", to: "right" });
   const { left, right } = next.current.docks;
-  assert.deepEqual(left.tabs, ["surfaces", "scenes", "project"]);
+  assert.deepEqual(left.tabs, ["surfaces", "scenes", "project", "phones"]);
   assert.equal(left.active, "surfaces");
   assert.deepEqual(right.tabs, ["mixer", "tune", "crop", "fx", "media"]);
   assert.equal(right.active, "media");
@@ -285,6 +291,7 @@ test("move inserts at index", () => {
     "surfaces",
     "scenes",
     "project",
+    "phones",
   ]);
   assert.deepEqual(next.current.docks.right.tabs, ["mixer", "tune", "crop"]);
   const clamped = reduce(fresh(), {
@@ -332,6 +339,7 @@ test("move within the same dock reorders", () => {
     "scenes",
     "project",
     "media",
+    "phones",
   ]);
   assertWellFormed(next.current);
 });
@@ -602,6 +610,7 @@ test("parse removes duplicates, first wins", () => {
     "surfaces",
     "scenes",
     "project",
+    "phones",
   ]);
   assert.deepEqual(store.current.docks.right.tabs, [
     "mixer",
@@ -627,6 +636,7 @@ test("parse appends missing panels to their Standard dock", () => {
     "media",
     "surfaces",
     "project",
+    "phones",
   ]);
   assert.equal(store.current.docks.left.active, "scenes");
   assert.deepEqual(store.current.docks.bottom.tabs, ["timeline"]);

@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset=utf-8><link rel=stylesheet href="base.css"></head><body style="padding:12px"><figure>
+  <figcaption>Disconnected mid-show</figcaption>
+  <div class="screen phone">
+    <div class="bar tight">
+      <button class="brand" data-link="warn" aria-label="Project and settings">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:21px;height:21px"><path d="M12 3l7 9-7 9-7-9z"/></svg>
+        <span class="tick"></span>
+      </button>
+      <span class="spacer"></span>
+      <div class="tabs">
+        <button aria-selected="true">Map</button>
+        <button aria-selected="false">Play</button>
+        <button aria-selected="false">Show</button>
+      </div>
+      <span class="spacer"></span>
+      <button class="iconbtn proj" data-on="false" aria-label="Projector offline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><circle cx="9" cy="12" r="2.5"/><path d="M15 12h2.5"/></svg>
+        <i></i>
+      </button>
+    </div>
+    <div class="subbar"><button class="chev" data-link="warn" aria-label="Swap machine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div>
+
+    <div class="stage">
+      <div class="frame" style="width:250px;height:140px">
+        <div class="surf" style="left:26px;top:30px;width:86px;height:66px"></div>
+        <div class="surf" style="left:138px;top:36px;width:84px;height:62px">
+          <span class="handle" style="left:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;top:-5px"></span>
+          <span class="handle" style="right:-5px;bottom:-5px"></span>
+          <span class="handle" style="left:-5px;bottom:-5px"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border-top:2px solid var(--amber);opacity:.45">
+      <div class="strip">
+        <button class="chip on" disabled>Top</button>
+        <button class="chip" disabled>Left</button>
+        <button class="chip" disabled>Right</button>
+      </div>
+      <div class="modes">
+        <button aria-pressed="true" disabled>Position</button>
+        <button disabled>Warp</button>
+        <button disabled>Mask</button>
+        <button disabled>•••</button>
+      </div>
+      <div class="targetrow">
+        <button class="chip" style="min-height:36px;font-size:13px" disabled>Surface ⌄</button>
+        <span class="num">X 50%&nbsp;&nbsp; Y 50%</span>
+      </div>
+      <div class="trackpad">
+        <div class="cross"></div>
+        <div class="puck"></div>
+        <div class="hint" style="top:50%;bottom:auto;transform:translate(-50%,-50%)">Frozen — reconnecting</div>
+      </div>
+      <div class="switches">
+        <button class="btn" disabled>Snap</button>
+        <span class="spacer"></span>
+        <button class="btn" disabled>Precision</button>
+      </div>
+    </div>
+
+    <div class="dstatus" style="height:26px;font-size:11px">
+      <span style="width:7px;height:7px;border-radius:50%;background:var(--amber)"></span>
+      <span style="color:var(--amber)">Wall 1 · Offline</span>
+    </div>
+  </div>
+</figure></body></html>
