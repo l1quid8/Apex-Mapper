@@ -114,6 +114,7 @@ final class ProjectStore: ObservableObject {
     internal var remoteRevision: Int = 0
     internal var remoteCancellables: Set<AnyCancellable> = []
     internal var remoteGesture: RemoteGestureState? = nil
+    internal var remotePendingFinalRevision: Int? = nil
     internal var remotePendingUndoIsTimeline: Bool = false
     internal var remoteLastTimelinePreviewActive: Bool = false
     internal var lastAppliedRemoteSnapshot: [String: Any]? = nil

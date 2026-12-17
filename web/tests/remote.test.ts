@@ -268,6 +268,21 @@ test("full-suite remote document, warp, preview toggles, and previewSink lifecyc
   assert.equal(app.warps.length, 4);
   assert.equal(app.selected.warpID, "added-quad-1");
 
+  // Over-cap shape additions are rejected without triggering the desktop paywall modal.
+  const overCapDoc = structuredClone(editor.snapshot().document);
+  for (let i = 0; i < 6; i++) {
+    const extra = structuredClone(overCapDoc.mapping.warpViews[0]);
+    extra.warpID = `over-cap-${i}`;
+    extra.isSelected = false;
+    overCapDoc.mapping.warpViews.push(extra);
+  }
+  assert.equal(app.paywallReason, null);
+  assert.throws(
+    () => send("document", { doc: overCapDoc }),
+    /Shape limit reached on desktop/,
+  );
+  assert.equal(app.paywallReason, null);
+
   // Document command rejects injected unapproved media inputs.
   const badMediaDoc = structuredClone(editor.snapshot().document);
   badMediaDoc.play.slots[0].input = { kind: "video", name: "evil-local.mp4" };

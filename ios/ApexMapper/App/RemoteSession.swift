@@ -3,12 +3,17 @@ import Combine
 import OSLog
 #if canImport(UIKit)
 import UIKit
+import ImageIO
 #endif
 
 private let remoteSessionLog = Logger(subsystem: "com.apexmapper.ios", category: "RemoteSession")
 
 /// Decoded live low-latency preview frame streamed from the desktop host (`"APXF"` binary packet).
 struct RemotePreviewFrame: Equatable {
+    /// Matches desktop host `MAX_PREVIEW_FRAME_BYTES` (512 KB).
+    static let maxPayloadBytes = 512 * 1024
+    static let maxDimension = 4096
+
     let sequence: UInt64
     let width: Int
     let height: Int
@@ -25,7 +30,7 @@ struct RemotePreviewFrame: Equatable {
     }
 
     static func parsePacket(_ data: Data) -> (width: Int, height: Int, payload: Data)? {
-        guard data.count > 8 else { return nil }
+        guard data.count > 8, data.count <= 8 + maxPayloadBytes else { return nil }
         let b0 = data[data.startIndex]
         let b1 = data[data.startIndex + 1]
         let b2 = data[data.startIndex + 2]
@@ -34,11 +39,34 @@ struct RemotePreviewFrame: Equatable {
         guard b0 == 0x41, b1 == 0x50, b2 == 0x58, b3 == 0x46 else { return nil }
         let width = (Int(data[data.startIndex + 4]) << 8) | Int(data[data.startIndex + 5])
         let height = (Int(data[data.startIndex + 6]) << 8) | Int(data[data.startIndex + 7])
-        guard (1...4096).contains(width), (1...4096).contains(height) else { return nil }
+        guard (1...maxDimension).contains(width), (1...maxDimension).contains(height) else { return nil }
         let payload = data.subdata(in: (data.startIndex + 8)..<data.endIndex)
-        guard !payload.isEmpty else { return nil }
+        guard !payload.isEmpty, payload.count <= maxPayloadBytes else { return nil }
         return (width, height, payload)
     }
+
+    #if canImport(UIKit)
+    nonisolated static func decodeImage(from payload: Data) -> UIImage? {
+        guard !payload.isEmpty, payload.count <= maxPayloadBytes else { return nil }
+        if let source = CGImageSourceCreateWithData(payload as CFData, nil),
+           let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+           let pixelWidth = props[kCGImagePropertyPixelWidth] as? Int,
+           let pixelHeight = props[kCGImagePropertyPixelHeight] as? Int {
+            guard (1...maxDimension).contains(pixelWidth),
+                  (1...maxDimension).contains(pixelHeight) else {
+                return nil
+            }
+        }
+        guard let image = UIImage(data: payload) else { return nil }
+        let pixelW = Int((image.size.width * image.scale).rounded())
+        let pixelH = Int((image.size.height * image.scale).rounded())
+        guard (1...maxDimension).contains(pixelW),
+              (1...maxDimension).contains(pixelH) else {
+            return nil
+        }
+        return image.preparingForDisplay() ?? image
+    }
+    #endif
 }
 
 /// Manages paired desktop machines, TLS-pinned WebSocket transport, pairing/confirmation,
@@ -108,6 +136,11 @@ final class RemoteSession: ObservableObject {
     private let heartbeatInterval: TimeInterval
     private let heartbeatTimeout: TimeInterval
     private let uptimeNanoseconds: () -> UInt64
+    #if canImport(UIKit)
+    private let previewImageDecoder: @Sendable (Data) -> UIImage?
+    #else
+    private let previewImageDecoder: @Sendable (Data) -> Bool
+    #endif
 
     // MARK: - Internal Session State
 
@@ -193,11 +226,13 @@ final class RemoteSession: ObservableObject {
     private var lifecycleObservers: [NSObjectProtocol] = []
     private var previewDecodeGeneration: UInt64 = 0
     private var previewFrameSequence: UInt64 = 0
-    private var isDecodingPreview = false
+    private var nextPreviewDecodeToken: UInt64 = 0
+    private var activePreviewDecodeToken: UInt64? = nil
     private var pendingPreviewPacket: (width: Int, height: Int, payload: Data)?
 
     // MARK: - Initialization
 
+    #if canImport(UIKit)
     init(
         credentialStore: RemoteCredentialPersisting = KeychainRemoteCredentialStore(),
         transport: RemoteTransport = URLSessionRemoteTransport(),
@@ -206,7 +241,8 @@ final class RemoteSession: ObservableObject {
         heartbeatInterval: TimeInterval = 2.0,
         heartbeatTimeout: TimeInterval = 6.0,
         observeAppLifecycle: Bool = true,
-        uptimeNanoseconds: @escaping () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }
+        uptimeNanoseconds: @escaping () -> UInt64 = { DispatchTime.now().uptimeNanoseconds },
+        previewImageDecoder: @escaping @Sendable (Data) -> UIImage? = { RemotePreviewFrame.decodeImage(from: $0) }
     ) {
         self.credentialStore = credentialStore
         self.transport = transport
@@ -215,6 +251,7 @@ final class RemoteSession: ObservableObject {
         self.heartbeatInterval = heartbeatInterval
         self.heartbeatTimeout = heartbeatTimeout
         self.uptimeNanoseconds = uptimeNanoseconds
+        self.previewImageDecoder = previewImageDecoder
 
         let loaded = credentialStore.load()
         self.credentials = loaded
@@ -224,6 +261,36 @@ final class RemoteSession: ObservableObject {
             registerLifecycleObservers()
         }
     }
+    #else
+    init(
+        credentialStore: RemoteCredentialPersisting = KeychainRemoteCredentialStore(),
+        transport: RemoteTransport = URLSessionRemoteTransport(),
+        deviceName: (() -> String)? = nil,
+        connectTimeout: TimeInterval = 8.0,
+        heartbeatInterval: TimeInterval = 2.0,
+        heartbeatTimeout: TimeInterval = 6.0,
+        observeAppLifecycle: Bool = true,
+        uptimeNanoseconds: @escaping () -> UInt64 = { DispatchTime.now().uptimeNanoseconds },
+        previewImageDecoder: @escaping @Sendable (Data) -> Bool = { !$0.isEmpty }
+    ) {
+        self.credentialStore = credentialStore
+        self.transport = transport
+        self.deviceNameProvider = deviceName ?? Self.defaultDeviceName
+        self.connectTimeout = connectTimeout
+        self.heartbeatInterval = heartbeatInterval
+        self.heartbeatTimeout = heartbeatTimeout
+        self.uptimeNanoseconds = uptimeNanoseconds
+        self.previewImageDecoder = previewImageDecoder
+
+        let loaded = credentialStore.load()
+        self.credentials = loaded
+        self.machines = loaded.map(\.machine)
+
+        if observeAppLifecycle {
+            registerLifecycleObservers()
+        }
+    }
+    #endif
 
     deinit {
         for observer in lifecycleObservers {
@@ -1114,7 +1181,7 @@ final class RemoteSession: ObservableObject {
     private func clearPreviewFrame() {
         previewDecodeGeneration &+= 1
         pendingPreviewPacket = nil
-        isDecodingPreview = false
+        activePreviewDecodeToken = nil
         previewFrame = nil
     }
 
@@ -1122,37 +1189,42 @@ final class RemoteSession: ObservableObject {
         _ packet: (width: Int, height: Int, payload: Data),
         generation: UInt64
     ) {
+        guard connectionGeneration == generation else { return }
         pendingPreviewPacket = packet
-        guard !isDecodingPreview else { return }
-        isDecodingPreview = true
+        guard activePreviewDecodeToken == nil else { return }
+        nextPreviewDecodeToken &+= 1
+        let token = nextPreviewDecodeToken
+        activePreviewDecodeToken = token
         let decodeGen = previewDecodeGeneration
-        drainPreviewDecode(connectionGeneration: generation, decodeGeneration: decodeGen)
+        drainPreviewDecode(connectionGeneration: generation, decodeGeneration: decodeGen, token: token)
     }
 
-    private func drainPreviewDecode(connectionGeneration: UInt64, decodeGeneration: UInt64) {
+    private func drainPreviewDecode(
+        connectionGeneration: UInt64,
+        decodeGeneration: UInt64,
+        token: UInt64
+    ) {
         guard self.connectionGeneration == connectionGeneration,
               self.previewDecodeGeneration == decodeGeneration,
-              let next = pendingPreviewPacket else {
-            isDecodingPreview = false
+              self.activePreviewDecodeToken == token else {
+            return
+        }
+        guard let next = pendingPreviewPacket else {
+            self.activePreviewDecodeToken = nil
             return
         }
         pendingPreviewPacket = nil
         let payload = next.payload
         let width = next.width
         let height = next.height
+        let decoder = self.previewImageDecoder
         Task.detached(priority: .userInitiated) {
-            #if canImport(UIKit)
-            let decoded: UIImage? = UIImage(data: payload).map { img in
-                img.preparingForDisplay() ?? img
-            }
-            #else
-            let decoded: Bool = !payload.isEmpty
-            #endif
+            let decoded = decoder(payload)
             await MainActor.run { [weak self] in
                 guard let self else { return }
                 guard self.connectionGeneration == connectionGeneration,
-                      self.previewDecodeGeneration == decodeGeneration else {
-                    self.isDecodingPreview = false
+                      self.previewDecodeGeneration == decodeGeneration,
+                      self.activePreviewDecodeToken == token else {
                     return
                 }
                 #if canImport(UIKit)
@@ -1178,9 +1250,13 @@ final class RemoteSession: ObservableObject {
                 }
                 #endif
                 if self.pendingPreviewPacket != nil {
-                    self.drainPreviewDecode(connectionGeneration: connectionGeneration, decodeGeneration: decodeGeneration)
+                    self.drainPreviewDecode(
+                        connectionGeneration: connectionGeneration,
+                        decodeGeneration: decodeGeneration,
+                        token: token
+                    )
                 } else {
-                    self.isDecodingPreview = false
+                    self.activePreviewDecodeToken = nil
                 }
             }
         }

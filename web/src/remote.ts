@@ -14,6 +14,7 @@ import {
   type Warp,
 } from "./geometry";
 import type { PreviewFrameSink } from "./render";
+import { allowsAdding } from "./paywall";
 
 export type RemoteStatus = {
   enabled: boolean;
@@ -590,7 +591,7 @@ export class RemoteEditor {
         const addedShapes = next.mapping.warpViews.length - a.warps.length;
         if (addedShapes > 0) {
           check(
-            a.requestShapeCapacity(addedShapes),
+            allowsAdding(addedShapes, a.warps.length, a.paywall.entitlement),
             "Shape limit reached on desktop",
           );
         }

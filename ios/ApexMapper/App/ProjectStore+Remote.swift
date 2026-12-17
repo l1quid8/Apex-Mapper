@@ -71,6 +71,14 @@ extension ProjectStore {
             }
             .store(in: &remoteCancellables)
 
+        session.$lastAckError
+            .dropFirst()
+            .sink { [weak self] err in
+                guard let self, err != nil else { return }
+                self.remotePendingFinalRevision = nil
+            }
+            .store(in: &remoteCancellables)
+
         session.$selectedID
             .dropFirst()
             .sink { [weak self] id in
@@ -91,6 +99,7 @@ extension ProjectStore {
         isApplyingRemoteSnapshot = true
         defer { isApplyingRemoteSnapshot = false }
         remoteRevision = 0
+        remotePendingFinalRevision = nil
         remoteCanUndo = false
         remoteCanRedo = false
         remoteCanUndoTimeline = false
@@ -120,10 +129,14 @@ extension ProjectStore {
         guard incomingRevision > 0 else { return }
         lastAppliedRemoteSnapshot = snap
 
-        let sameRevisionMidGesture = (remoteGesture?.sentAny == true && incomingRevision == remoteRevision)
-        if !sameRevisionMidGesture && incomingRevision != remoteRevision {
+        let sameRevisionGestureActive = (remoteGesture?.sentAny == true && incomingRevision == remoteRevision)
+        let awaitingFinalRevisionBump = (remotePendingFinalRevision != nil && incomingRevision == remotePendingFinalRevision)
+        let suppressSameRevisionDoc = sameRevisionGestureActive || awaitingFinalRevisionBump
+        if !suppressSameRevisionDoc && incomingRevision != remoteRevision {
             // Desktop superseded our revision (or finished our previous gesture).
             cancelLocalRemoteGesture()
+        } else if remotePendingFinalRevision != nil && incomingRevision != remotePendingFinalRevision {
+            remotePendingFinalRevision = nil
         }
 
         isApplyingRemoteSnapshot = true
@@ -195,9 +208,10 @@ extension ProjectStore {
             }
         }
 
-        // Preserve optimistic local drag geometry while the same revision is in flight so
-        // 50ms desktop snapshot echoes never snap the user's finger back.
-        if !sameRevisionMidGesture,
+        // Preserve optimistic local drag geometry while the same revision is in flight (including
+        // after sending `final: true` until desktop publishes the bumped post-gesture revision) so
+        // 50ms desktop snapshot echoes never snap the user's finger or released geometry back.
+        if !suppressSameRevisionDoc,
            let rawDoc = snap["document"],
            JSONSerialization.isValidJSONObject(rawDoc),
            let data = try? JSONSerialization.data(withJSONObject: rawDoc, options: []),
@@ -270,14 +284,19 @@ extension ProjectStore {
         remoteGesture = nil
         remotePendingUndoIsTimeline = false
         guard gesture.sentAny, var finalPayload = gesture.lastPayload else { return }
+        let revisionForFinal = remoteRevision
         finalPayload["gesture"] = gesture.id
         finalPayload["seq"] = gesture.seq
         finalPayload["final"] = true
+        if canEditRemote {
+            remotePendingFinalRevision = revisionForFinal
+        }
         sendRemoteCommand(finalPayload)
     }
 
     internal func cancelLocalRemoteGesture() {
         remoteGesture = nil
+        remotePendingFinalRevision = nil
         remotePendingUndoIsTimeline = false
         resetUndoGroupDepthForRemote()
     }
