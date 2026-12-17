@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Apex Mapper — Mobile remote, V2</title>
+<style>
+  /* Every colour below is a real token from web/src/style.css, theme.css and
+     accent.ts. Accent is Laser Volt with its dark ink, exactly as the desk
+     draws it; cyan is the patch/tether colour, not the button colour. */
+  :root{
+    --volt:#D8FF3E; --volt-ink:#111609; --volt-onlight:#5B6B1A;
+    --cyan:#22d3ee; --red:#ff3355;
+    --line:rgba(255,255,255,.12); --muted:#98a6b7;
+    --ui-app-background:#080a0e; --ui-chrome-background:#0a0d13;
+    --ui-popover-background:#0d1118; --ui-dialog-background:#10151e;
+    --ui-field-background:#151a23; --ui-panel-background:#101318;
+    --ui-veil-3-9:#ffffff0a; --ui-veil-7-1:#ffffff12; --ui-veil-9:#ffffff17;
+    --ui-emphasis-text:#fff; --ui-text:#f1f5fa; --ui-help-text:#7f8da1;
+    --ui-secondary-text:#b7bec9; --ui-deck-tool-text:#bac8d5;
+    --ui-device-bezel:#191f26; --ui-device-outline:#536071;
+    --ui-sheet-scrim:rgba(4,6,9,.62); --ui-scrim-60:#0009;
+    --ui-shadow-66-7:#000a; --ui-missing-status-text:#ffc46b;
+    --ui-slot-active-background:#22d3ee19;
+    --ui-status-background:#080b10; --ui-ruler-background:#111925;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#05070a;color:var(--ui-text);
+    font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:28px 28px 60px}
+  h1{font-size:18px;margin:0 0 4px}
+  .lede{color:var(--muted);margin:0 0 26px;max-width:74ch}
+  h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ui-help-text);margin:0 0 12px}
+  .sheet{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
+  .note{max-width:36ch;color:var(--muted);font-size:12.5px;line-height:1.5}
+  .note b{color:var(--ui-text);font-weight:600}
+  .note ul{margin:8px 0 0;padding-left:16px}
+  .note li{margin:0 0 6px}
+  .note code{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--ui-secondary-text)}
+
+  /* ── desktop window: real top bar, output bar, status bar ──────────── */
+  .win{width:1000px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    background:var(--ui-app-background);box-shadow:0 30px 80px #000a}
+  .bar{display:flex;align-items:center;gap:10px;padding:8px 12px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(var(--ui-popover-background),var(--ui-chrome-background))}
+  .brand{font-weight:800;font-size:13px;letter-spacing:.02em;color:var(--volt)}
+  .btn{font:inherit;font-size:12.5px;min-height:28px;padding:0 10px;border-radius:9px;
+    border:1px solid var(--line);background:var(--ui-veil-3-9);color:var(--ui-text);
+    display:inline-flex;align-items:center;gap:6px}
+  .btn.icon{width:30px;padding:0;justify-content:center}
+  .seg{display:flex;align-items:center;gap:2px;padding:2px;border-radius:12px;
+    background:var(--ui-veil-3-9);border:1px solid var(--line)}
+  .seg .btn{border:0;background:transparent;border-radius:9px}
+  .seg .btn.on{background:var(--ui-veil-9);color:var(--ui-emphasis-text)}
+  .grow{flex:1}
+  .outbar{display:flex;align-items:center;gap:8px;padding:6px 12px;border-bottom:1px solid var(--line);
+    background:var(--ui-panel-background);font-size:12px;color:var(--ui-secondary-text)}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:0 9px;min-height:26px;border-radius:999px;
+    border:1px solid var(--line)}
+  .chip i{width:7px;height:7px;border-radius:50%;background:#697685}
+  .chip.live i{background:var(--volt);box-shadow:0 0 8px #d8ff3e88}
+  .outbar code{margin-left:auto;font:600 11.5px ui-monospace,Menlo,monospace;color:var(--muted)}
+  .body{position:relative;height:600px;display:flex;
+    background:radial-gradient(700px 300px at 60% 0%,#0d1622,transparent),var(--ui-app-background)}
+  .dock{width:196px;flex:none;border-right:1px solid var(--line);background:#0c0f14;padding:10px;
+    display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted)}
+  .dock h3{margin:0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ui-help-text)}
+  .tabs{display:flex;gap:4px;flex-wrap:wrap}
+  .tabs b{font-weight:600;font-size:11.5px;padding:4px 7px;border-radius:7px;border:1px solid var(--line);color:var(--ui-secondary-text)}
+  .tabs b.on{background:var(--ui-veil-9);color:#fff}
+  .surf{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:9px;border:1px solid var(--line);background:#0f141c}
+  .surf.on{border-color:var(--cyan);background:#22d3ee14}
+  .surf svg{flex:none}
+  .surf span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .centre{flex:1;position:relative;display:flex;align-items:center;justify-content:center}
+  .stage{width:86%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px;background:#000;
+    position:relative;overflow:hidden}
+  .stage svg{position:absolute;inset:0;width:100%;height:100%}
+  .scrim{position:absolute;inset:0;background:var(--ui-scrim-60);display:flex;align-items:center;justify-content:center}
+  .status{display:flex;align-items:center;gap:12px;padding:5px 12px;border-top:1px solid var(--line);
+    background:var(--ui-status-background);font-size:11.5px;color:var(--muted);min-height:28px}
+  .status code{margin-left:auto}
+  .missing{color:var(--ui-missing-status-text)}
+
+  /* dialog: same metrics as web/src/desk/dialog.css */
+  .dlg{width:380px;border:1px solid var(--line);border-radius:18px;
+    background:var(--ui-dialog-background);box-shadow:0 24px 60px var(--ui-shadow-66-7);overflow:hidden}
+  .dlg header{display:flex;align-items:flex-start;gap:10px;padding:20px 20px 0}
+  .dlg h4{margin:0;font-size:15px}
+  .dlg p{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
+  .state{margin-left:auto;font-size:11px;border-radius:999px;padding:3px 9px;white-space:nowrap;
+    color:var(--volt);border:1px solid #d8ff3e55;background:#d8ff3e14}
+  .qrwrap{display:flex;gap:16px;padding:16px 20px}
+  .qr{width:140px;height:140px;flex:none;border-radius:12px;background:#fff;padding:9px;
+    display:grid;grid-template:repeat(21,1fr)/repeat(21,1fr);gap:1px}
+  .qr i{background:#fff}
+  .qr i.b{background:#0b0e13}
+  .side{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:7px}
+  .side b{color:var(--ui-text)}
+  .code{font:700 22px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#fff}
+  .side .fine{color:var(--ui-help-text);font-size:11.5px}
+  .rule{height:1px;background:var(--line)}
+  .dev{display:flex;align-items:center;gap:10px;padding:11px 20px}
+  .dev .dot{width:8px;height:8px;border-radius:50%;background:var(--volt);flex:none;box-shadow:0 0 8px #d8ff3e88}
+  .dev .who{flex:1;min-width:0}
+  .dev .who b{display:block;font-size:13px}
+  .dev .who small{color:var(--ui-help-text);font-size:11.5px}
+  .dev .rt{font:600 11.5px ui-monospace,Menlo,monospace;color:var(--volt)}
+  .dev .who .their{font:600 11px ui-monospace,Menlo,monospace;color:var(--ui-secondary-text)}
+  .dlg footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 20px 18px}
+  .dlg .primary{background:var(--volt);border-color:var(--volt);color:var(--volt-ink);font-weight:600}
+  .dlg .danger{color:var(--red);background:#ff33551f}
+  .fineprint{padding:0 20px 14px;font-size:11.5px;color:var(--ui-help-text)}
+
+  /* ── phone: real bezel tokens, 44 pt targets ───────────────────────── */
+  .phone{width:300px;height:620px;border-radius:42px;padding:9px;flex:none;
+    background:var(--ui-device-bezel);border:1px solid var(--ui-device-outline);box-shadow:0 30px 80px #000b}
+  .screen{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;
+    background:var(--ui-app-background);display:flex;flex-direction:column}
+  .notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:98px;height:22px;
+    border-radius:999px;background:#000;z-index:5}
+  .ph{display:flex;align-items:center;gap:8px;padding:34px 14px 10px;border-bottom:1px solid var(--line)}
+  .ph .nm{flex:1;min-width:0;font-weight:600;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ph .st{width:8px;height:8px;border-radius:50%;background:var(--volt);box-shadow:0 0 8px #d8ff3e88;flex:none}
+  .ph .st.off{background:var(--red);box-shadow:none}
+  .ph .rt{font:600 11px ui-monospace,Menlo,monospace;color:var(--volt)}
+  .phnav{display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line)}
+  .phnav b{flex:1;text-align:center;padding:0;min-height:44px;display:flex;align-items:center;justify-content:center;
+    border-radius:10px;border:1px solid var(--line);background:var(--ui-field-background);font-size:13px;font-weight:600}
+  .phnav b.on{background:var(--volt);border-color:var(--volt);color:var(--volt-ink)}
+  .subtabs{display:flex;gap:4px;padding:8px 12px 0}
+  .subtabs b{flex:1;min-height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+    font-size:12px;font-weight:600;color:var(--ui-secondary-text);border:1px solid transparent}
+  .subtabs b.on{color:var(--volt);border-color:var(--line);background:var(--ui-field-background)}
+  .pbody{flex:1;overflow:hidden;padding:10px 12px 12px;display:flex;flex-direction:column;gap:9px}
+  .card{border:1px solid var(--line);border-radius:12px;background:var(--ui-panel-background);padding:9px}
+  .lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ui-help-text);margin:0 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chips b{font-size:11.5px;font-weight:500;min-height:36px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--ui-field-background)}
+  .chips b.on{border-color:var(--cyan);background:#22d3ee14}
+  .pad{position:relative;aspect-ratio:16/9;border-radius:11px;background:#000;border:1px solid var(--line);overflow:hidden}
+  .pad svg{position:absolute;inset:0;width:100%;height:100%}
+  .pad .hint{position:absolute;left:8px;bottom:5px;font-size:10px;color:#8b95a6}
+  .pad .badge{position:absolute;right:7px;top:7px;font-size:10px;color:#cbd5e1;background:#000a;
+    border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+  .corners{display:flex;gap:5px}
+  .corners b{flex:1;min-height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+    border:1px solid var(--line);background:var(--ui-field-background);font:600 11.5px ui-monospace,Menlo,monospace}
+  .corners b.on{background:var(--volt);border-color:var(--volt);color:var(--volt-ink)}
+  .read{font:600 12px ui-monospace,Menlo,monospace;color:var(--ui-secondary-text)}
+  .nudge{display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px}
+  .nudge b{min-height:38px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+    border:1px solid var(--line);background:var(--ui-field-background);font-size:13px}
+  /* Map frame is the tightest: one readout line, 32 px corner and nudge keys. */
+  .pbody.tight{gap:7px;padding:8px 12px 10px}
+  .tight .card{padding:8px}
+  .tight .corners b{min-height:38px}
+  .tight .read{font-size:11px}
+  .tight .pad{max-height:126px}
+  .nudge b.c{background:#0f141c;color:var(--ui-help-text);font-size:10px}
+  .row{display:flex;gap:7px;align-items:center}
+  .b44{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--ui-field-background);
+    color:var(--ui-text);font:inherit;font-size:12.5px;display:flex;align-items:center;justify-content:center;padding:0 10px}
+  .b44.wide{flex:1;font-weight:600}
+  .b44.go{background:var(--volt);border-color:var(--volt);color:var(--volt-ink);font-weight:700}
+  .b44.danger{color:#ff8497}
+  .slot{display:flex;align-items:center;gap:8px;padding:7px;border-radius:9px;border:1px solid var(--line);background:#0f141c}
+  .slot.on{border-color:var(--cyan);background:var(--ui-slot-active-background)}
+  .slot .th{width:34px;height:22px;border-radius:4px;flex:none;background:linear-gradient(135deg,#22d3ee,#D8FF3E)}
+  .slot .nm{flex:1;min-width:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .slot .nm small{display:block;color:var(--ui-help-text);font-size:10px}
+  .slot .n{font:600 10px ui-monospace,Menlo,monospace;color:var(--ui-help-text)}
+  .slider{position:relative;height:30px;display:flex;align-items:center}
+  .slider .track{height:4px;border-radius:2px;background:#2a3341;width:100%}
+  .slider .fill{position:absolute;height:4px;border-radius:2px;background:var(--volt);left:0}
+  .slider .knob{position:absolute;width:20px;height:20px;border-radius:50%;background:#e8edf1}
+  .val{font:600 12px ui-monospace,Menlo,monospace}
+  .scenes{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .scene{border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--c);background:#0f141c;padding:8px;font-size:12px}
+  .scene.on{border-color:var(--volt)}
+  .scene small{display:block;color:var(--ui-help-text);font-size:10px;margin-top:3px}
+  .transport{display:flex;gap:7px}
+  .transport .play{flex:1;min-height:52px;border-radius:12px;background:var(--volt);color:var(--volt-ink);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+  .transport .sq{width:52px;min-height:52px;border-radius:12px;border:1px solid var(--line);
+    background:var(--ui-field-background);display:flex;align-items:center;justify-content:center}
+  .time{display:flex;justify-content:space-between;font:600 11px ui-monospace,Menlo,monospace;color:var(--ui-help-text)}
+  .tc{font:600 15px ui-monospace,Menlo,monospace;color:#fff}
+  .centrecol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px;text-align:center}
+  .centrecol h4{margin:0;font-size:15px}
+  .centrecol p{margin:0;font-size:12.5px;color:var(--muted);max-width:25ch}
+  .bigcode{font:700 30px/1 ui-monospace,Menlo,monospace;letter-spacing:.28em;color:#fff}
+  .spin{width:26px;height:26px;border-radius:50%;border:2px solid #2a3341;border-top-color:var(--volt);animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .banner{display:flex;gap:8px;align-items:center;background:#ff33551a;border:1px solid #ff335540;color:#ffb4c0;
+    border-radius:9px;padding:8px 10px;font-size:11.5px}
+  .voltink{background:var(--volt);color:var(--volt-ink)}
+</style>
+</head>
+<body>
+<h1>Issue 44 — Mobile remote, mockup V2</h1>
+<p class="lede">Same five frames as V1, redrawn on the real thing: Laser Volt accent with its dark ink, the actual top bar and output bar, the dock panel names, the dialog metrics from <code>dialog.css</code>, the phone's own Map / Play / Show tabs and Play sub-tabs, and the TL/TR/BR/BL precision picker. Nothing here reaches the projector.</p>
+
+<h2>1 · Desktop — pairing dialog, in the editor chrome</h2>
+<div class="sheet">
+  <div class="win">
+    <div class="bar">
+      <span class="brand">Apex Mapper</span>
+      <button class="btn">Untitled</button>
+      <div class="seg"><button class="btn icon">↶</button><button class="btn icon">↷</button></div>
+      <div class="seg">
+        <button class="btn on">◇ Map</button>
+        <button class="btn">▤ Deck</button>
+        <button class="btn">▷ Show</button>
+      </div>
+      <span class="grow"></span>
+      <div class="seg"><button class="btn icon">⏮</button><button class="btn icon">▶</button></div>
+      <span class="grow"></span>
+      <button class="btn">Layout</button>
+      <button class="btn">Help</button>
+    </div>
+    <div class="outbar">
+      <button class="btn">▸ Projector output</button>
+      <span class="chip live"><i></i>Connected</span>
+      <button class="btn">Disconnect</button>
+      <button class="btn">Grid</button>
+      <button class="btn">Watermark on</button>
+      <code>1920×1080 · 16:9 · 0°</code>
+      <code>60 fps</code>
+      <button class="btn">⚙ Output settings</button>
+    </div>
+    <div class="body">
+      <div class="dock">
+        <h3>Docks</h3>
+        <div class="tabs"><b>Media</b><b class="on">Surfaces</b><b>Scenes</b><b>Project</b><b>Mixer</b><b>Tune</b><b>Crop</b><b>FX</b></div>
+        <h3>Surfaces</h3>
+        <div class="surf on"><svg width="30" height="20" viewBox="0 0 30 20"><polygon points="3,3 27,2 28,17 2,18" fill="#22d3ee33" stroke="#22d3ee"/></svg><span>Wall 1</span></div>
+        <div class="surf"><svg width="30" height="20" viewBox="0 0 30 20"><polygon points="4,4 26,4 26,16 4,16" fill="#7897" stroke="#789"/></svg><span>Box 2</span></div>
+        <div class="surf"><svg width="30" height="20" viewBox="0 0 30 20"><polygon points="6,2 24,5 25,18 5,15" fill="#7897" stroke="#789"/></svg><span>Floor 3</span></div>
+      </div>
+      <div class="centre">
+        <div class="stage">
+          <svg viewBox="0 0 100 56.25" preserveAspectRatio="none">
+            <polygon points="16,10 84,8 88,46 12,48" fill="#22d3ee1f" stroke="#22d3ee" stroke-width=".4"/>
+            <circle cx="16" cy="10" r="2.4" fill="#D8FF3E" stroke="#06080c" stroke-width="1.2"/>
+            <circle cx="84" cy="8" r="2.4" fill="#D8FF3E" stroke="#06080c" stroke-width="1.2"/>
+            <circle cx="88" cy="46" r="2.4" fill="#D8FF3E" stroke="#06080c" stroke-width="1.2"/>
+            <circle cx="12" cy="48" r="2.4" fill="#D8FF3E" stroke="#06080c" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="scrim">
+          <div class="dlg">
+            <header>
+              <div>
+                <h4>Connect mobile remote</h4>
+                <p>Scan with the phone camera. One code, two minutes, one phone.</p>
+              </div>
+              <span class="state">Waiting</span>
+            </header>
+            <div class="qrwrap">
+              <div class="qr" id="qr"></div>
+              <div class="side">
+                <b>Same Wi-Fi as this desk</b>
+                <span class="code">7Q4-K2M</span>
+                <span>Or open <b>192.168.1.24:5199/remote</b> and type it there.</span>
+                <span class="fine">No internet needed. If the venue Wi-Fi blocks phone-to-desk traffic, use the desk hotspot.</span>
+              </div>
+            </div>
+            <div class="rule"></div>
+            <div class="dev">
+              <span class="dot"></span>
+              <div class="who"><b>Tyler's iPhone</b><small>Ask to approve · shows <b class="their">K3F-9TP</b></small></div>
+              <button class="btn primary">Approve</button>
+              <button class="btn">Deny</button>
+            </div>
+            <div class="rule"></div>
+            <div class="dev">
+              <span class="dot"></span>
+              <div class="who"><b>Tyler's iPad</b><small>Connected · 24 ms round trip</small></div>
+              <span class="rt">●●●</span>
+              <button class="btn danger">Revoke</button>
+            </div>
+            <div class="fineprint">Only approved phones can move the show. The projector stays clean.</div>
+            <footer>
+              <button class="btn">Copy link</button>
+              <span class="grow"></span>
+              <button class="btn">Done</button>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="status"><span>Ready</span><span class="missing">Missing media · tour-loop.mov</span><code id="fps">– FPS</code></div>
+  </div>
+  <div class="note">
+    <b>What V1 got wrong here</b>
+    <ul>
+      <li>Accent is Laser Volt <code>#D8FF3E</code> with dark ink, not violet. Buttons carry <code>--volt</code>; cyan only marks patched surfaces and tethers.</li>
+      <li>Workspaces are <b>Map / Deck / Show</b>. Media is a dock, not a tab.</li>
+      <li>The dialog is 380 px wide with 20 px padding and an 18 px radius, matching <code>dialog.css</code>.</li>
+      <li>It hangs off the editor, above a live output bar and status bar — never the projector.</li>
+      <li>Code is single use, dies at 2:00, and scanning only asks. A person approves on the desk.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>2 · Phone — waiting, refused, reconnecting</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph"><span class="st off"></span><span class="nm">Apex Mapper</span></div>
+    <div class="centrecol">
+      <div class="spin"></div>
+      <h4>Ask the desk to approve this phone</h4>
+      <p>Your code</p>
+      <div class="bigcode">7Q4-K2M</div>
+      <p style="color:#7f8da1">Tyler's MacBook · Untitled</p>
+    </div>
+  </div></div>
+
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph"><span class="st off"></span><span class="nm">Apex Mapper</span></div>
+    <div class="centrecol">
+      <h4>This phone was removed</h4>
+      <p>Choose Connect mobile remote on the desk and scan a new code.</p>
+      <button class="b44" style="width:100%">Reload</button>
+    </div>
+  </div></div>
+
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph"><span class="st off"></span><span class="nm">Apex Mapper</span></div>
+    <div class="centrecol">
+      <div class="spin"></div>
+      <h4>The desk stopped answering</h4>
+      <p>Desktop playback keeps running. The last position is held until the link is back.</p>
+      <div class="banner">Gesture paused · resync on return</div>
+    </div>
+  </div></div>
+
+  <div class="note">
+    <b>States the page must cover</b>
+    <ul>
+      <li>Connecting, waiting for approval, expired code, revoked phone, desk gone.</li>
+      <li>Lost Wi-Fi mid-drag: hold the last position, stop sending, drop stale moves on return.</li>
+      <li>Lock and unlock comes back to the same tab and surface, never a fresh pairing.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>3 · Phone — Map</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph"><span class="st"></span><span class="nm">Tyler's MacBook</span><span class="rt">24 ms</span></div>
+    <div class="phnav"><b class="on">Map</b><b>Play</b><b>Show</b></div>
+    <div class="pbody tight">
+      <div><p class="lbl">Surface</p><div class="chips"><b class="on">Wall 1</b><b>Box 2</b><b>Floor 3</b></div></div>
+      <div class="card" style="padding:0;background:#000">
+        <div class="pad" style="border:0;border-radius:12px">
+          <svg viewBox="0 0 100 56.25" preserveAspectRatio="none">
+            <polygon points="16,10 84,8 88,46 12,48" fill="#22d3ee1f" stroke="#22d3ee" stroke-width=".5"/>
+            <circle cx="16" cy="10" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="84" cy="8" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="88" cy="46" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="12" cy="48" r="2.8" fill="#D8FF3E" stroke="#06080c" stroke-width="1.4"/>
+            <circle cx="84" cy="8" r="5" fill="none" stroke="#22d3ee" stroke-width="1.6"/>
+          </svg>
+          <span class="badge">Precision</span>
+          <span class="hint">Drag a corner. One undo per gesture.</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><p class="lbl" style="margin:0">Corner</p><span class="read">1284.0, 96.0 px · 1920×1080</span></div>
+        <div class="corners" style="margin-bottom:7px"><b>TL</b><b class="on">TR</b><b>BR</b><b>BL</b><b>All</b></div>
+        <div class="nudge"><b>↖</b><b>↑</b><b>↗</b><b>←</b><b class="c">1 px</b><b>→</b><b>↙</b><b>↓</b><b>↘</b></div>
+      </div>
+      <div class="row"><button class="b44 wide">Precision</button><button class="b44 wide">Undo</button><button class="b44">⋯</button></div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>Gesture rules</b>
+    <ul>
+      <li>Only the newest position of a drag is sent; anything stale is dropped. Release always commits.</li>
+      <li>The pad keeps the surface's real shape, so the corner under the thumb is the corner on the wall.</li>
+      <li>Nudge is exactly one output pixel, read out in the same <code>px</code> numbers as the Precision pad.</li>
+      <li>One gesture, one undo entry, on both ends.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>4 · Phone — Play</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph"><span class="st"></span><span class="nm">Tyler's MacBook</span><span class="rt">24 ms</span></div>
+    <div class="phnav"><b>Map</b><b class="on">Play</b><b>Show</b></div>
+    <div class="subtabs"><b class="on">Shapes</b><b>Adjust</b><b>Fit</b><b>Effects</b></div>
+    <div class="pbody">
+      <div>
+        <div class="slot on"><span class="th"></span><span class="nm">Ocean drift<small>Slot 01 of 03 · shader</small></span><span class="n">01</span></div>
+        <div style="height:5px"></div>
+        <div class="slot"><span class="th" style="background:linear-gradient(135deg,#f59e0b,#ff3355)"></span><span class="nm">Ripple<small>Slot 02 of 03 · hidden</small></span><span class="n">02</span></div>
+      </div>
+      <div class="card">
+        <div class="row"><p class="lbl" style="margin:0">Opacity</p><span class="grow"></span><span class="val">62%</span></div>
+        <div class="slider"><div class="track"></div><div class="fill" style="width:62%"></div><div class="knob" style="left:calc(62% - 10px)"></div></div>
+      </div>
+      <div class="card"><p class="lbl">FX on this slot</p><div class="chips"><b class="on">Glow · 40%</b><b>Blur · 2</b><b>+ Effect</b></div></div>
+      <div class="row"><button class="b44 wide">Replace source</button><button class="b44 danger">Hide</button></div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>Same bank as the desk</b>
+    <ul>
+      <li>Slots keep their thumbnails, <code>Slot 01 of 03</code> numbering and hidden state.</li>
+      <li>Sub-tabs are the phone app's own: Shapes, Adjust, Fit, Effects.</li>
+      <li>Opacity and effect dials are live — no Apply button.</li>
+      <li>Source picking opens the desk's media list, so the phone never invents media.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>5 · Phone — Show</h2>
+<div class="sheet">
+  <div class="phone"><div class="screen">
+    <div class="notch"></div>
+    <div class="ph"><span class="st"></span><span class="nm">Tyler's MacBook</span><span class="rt">24 ms</span></div>
+    <div class="phnav"><b>Map</b><b>Play</b><b class="on">Show</b></div>
+    <div class="pbody">
+      <div><p class="lbl">Scene cues</p>
+        <div class="scenes">
+          <div class="scene on" style="--c:#5eead4">Opening<small>3 visuals · ×2</small></div>
+          <div class="scene" style="--c:#D8FF3E">Verse<small>2 visuals · ×1</small></div>
+          <div class="scene" style="--c:#22d3ee">Chorus<small>4 visuals · ×3</small></div>
+          <div class="scene" style="--c:#f59e0b">Outro<small>1 visual · not on timeline</small></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="transport"><div class="play">Pause</div><div class="sq">↺</div><div class="sq">↻</div></div>
+        <div class="slider" style="margin-top:6px"><div class="track"></div><div class="fill" style="width:34%"></div><div class="knob" style="left:calc(34% - 10px)"></div></div>
+        <div class="time"><span class="tc">0:41</span><span>2:00</span></div>
+      </div>
+      <div class="banner">Next cue <b style="color:#fff">Verse</b> in 0:12</div>
+    </div>
+  </div></div>
+  <div class="note">
+    <b>Show discipline</b>
+    <ul>
+      <li>Scenes show their swatch, visual count and timeline uses, then recall with one tap.</li>
+      <li>Transport is pause-first and scrubbable; the playhead mirrors the desk both ways.</li>
+      <li>Every tap is acknowledged by the desk, so a retry can never fire a cue twice.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+  // Deterministic pseudo QR so the frame reads as a code, not noise.
+  const qr = document.getElementById('qr');
+  let seed = 7;
+  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    const i = document.createElement('i');
+    const finder = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
+    const ring = finder && (x === 0 || y === 0 || x === 6 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4) || (x >= 16 && x <= 18 && y >= 2 && y <= 4) || (x >= 2 && x <= 4 && y >= 16 && y <= 18));
+    if (finder ? !ring : rnd() > 0.55) i.className = 'b';
+    qr.appendChild(i);
+  }
+</script>
+</body>
+</html>
