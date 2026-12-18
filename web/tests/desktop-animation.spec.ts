@@ -641,7 +641,8 @@ test("lanes on different slots get their own rows and their own Remove", async (
 
   // Give the scene a named Foreground and Backdrop slot: clip 1 animates
   // Foreground opacity, clip 2 Backdrop opacity. Sharing one row made the
-  // header say Foreground while its Remove deleted Backdrop's curve.
+  // header act on one slot while its Remove deleted the other's curve. Rows
+  // are named for the parameter alone (no slot name), numbered apart.
   await reseed(page, (doc) => {
     const scene = doc.play.show.scenes[0];
     const foreground = scene.slots[0];
@@ -667,15 +668,15 @@ test("lanes on different slots get their own rows and their own Remove", async (
   });
   await expect(clips(page)).toHaveCount(2);
   await expect(rows(page)).toHaveCount(2);
-  const foregroundRow = header(page, "Foreground Opacity");
-  const backdropRow = header(page, "Backdrop Opacity");
+  const foregroundRow = header(page, "Opacity");
+  const backdropRow = header(page, "Opacity · 2");
   await expect(foregroundRow).toBeVisible();
   await expect(backdropRow).toBeVisible();
 
   // Over clip 2, Backdrop's Remove deletes clip 2's curve and leaves clip 1's.
   await seek(page, CLIP + CLIP / 2);
   await backdropRow
-    .getByRole("button", { name: "Remove Backdrop Opacity animation" })
+    .getByRole("button", { name: "Remove Opacity · 2 animation" })
     .click();
   await expect(rows(page)).toHaveCount(1);
   await expect
@@ -735,8 +736,9 @@ test("two slots sharing a name get numbered rows that Remove keeps apart", async
   await expect(keys(page)).toHaveCount(2);
 
   // Both slots of the scene are called "Layer". Clip 1 animates slot 1's
-  // opacity, clip 2 slot 2's. Two rows only told apart by the slot show the
-  // second as "· 2"; sharing one row let Remove delete the other slot's curve.
+  // opacity, clip 2 slot 2's. Rows show only the parameter name, so the
+  // second is numbered "· 2"; sharing one row let Remove delete the other
+  // slot's curve.
   await reseed(page, (doc) => {
     const scene = doc.play.show.scenes[0];
     const first = scene.slots[0];
@@ -762,8 +764,8 @@ test("two slots sharing a name get numbered rows that Remove keeps apart", async
   });
   await expect(clips(page)).toHaveCount(2);
   await expect(rows(page)).toHaveCount(2);
-  const firstRow = header(page, "Layer Opacity");
-  const secondRow = header(page, "Layer Opacity · 2");
+  const firstRow = header(page, "Opacity");
+  const secondRow = header(page, "Opacity · 2");
   await expect(firstRow).toBeVisible();
   await expect(secondRow).toBeVisible();
 
@@ -771,18 +773,18 @@ test("two slots sharing a name get numbered rows that Remove keeps apart", async
   // then Remove from the selected row: it deletes its own slot's curve only.
   await seek(page, CLIP / 2);
   const firstName = firstRow.getByRole("button", {
-    name: "Layer Opacity",
+    name: "Opacity",
     exact: true,
   });
   await firstName.click();
   await expect(firstName).toHaveAttribute("aria-pressed", "true");
   await seek(page, CLIP + CLIP / 2);
   await firstRow
-    .getByRole("button", { name: "Remove Layer Opacity animation" })
+    .getByRole("button", { name: "Remove Opacity animation" })
     .click();
   await expect(rows(page)).toHaveCount(1);
   // The surviving row is the second slot's, now unnumbered since it is alone.
-  await expect(header(page, "Layer Opacity")).toBeVisible();
+  await expect(header(page, "Opacity")).toBeVisible();
   await expect
     .poll(async () =>
       (await savedClips(page)).map((c) => c.apexParamLanes.length),

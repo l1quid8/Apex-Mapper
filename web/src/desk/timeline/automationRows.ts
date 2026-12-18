@@ -1,7 +1,7 @@
 // Groups animated lanes across clips into shared horizontal rows, so splitting
 // a clip cuts each curve in place at the playhead instead of stacking a second
 // copy of the row underneath. Pure; the Timeline supplies the clip starts.
-import type { Clip, Scene } from "../../document";
+import type { Clip } from "../../document";
 import { isFX, lanesOf, type AnyLane } from "../../timeline";
 import { laneLabel } from "../laneFormat";
 import { starts } from "./clipMath";
@@ -32,18 +32,12 @@ const targetOf = (lane: AnyLane) =>
   lane.slotID;
 
 /**
- * The name a row shows for one lane: its slot's name when the clip's scene has
- * more than one slot, then the parameter or effect label.
+ * The name a row shows for one lane: just the parameter or effect label, so a
+ * header stays short enough to read at a glance. The visual a lane drives is
+ * not part of its name.
  */
-export function laneRowLabel(
-  lane: AnyLane,
-  clip: Clip,
-  scenes: readonly Scene[],
-): string {
-  const scene = scenes.find((s) => s.id === clip.sceneID),
-    many = (scene?.slots.length ?? 0) > 1,
-    slot = scene?.slots.find((s) => s.slotID === lane.slotID);
-  return (many && slot ? slot.name + " " : "") + laneLabel(lane);
+export function laneRowLabel(lane: AnyLane): string {
+  return laneLabel(lane);
 }
 
 /**
@@ -92,15 +86,10 @@ export function automationRows(
 
 /**
  * The rows for a show's clips, named the way the timeline shows them: clip
- * starts from the running total, slot names from the show's scenes.
+ * starts from the running total and each row named for its parameter or effect.
  */
-export function automationRowsFor(
-  clips: readonly Clip[],
-  scenes: readonly Scene[],
-): AutomationRow[] {
-  return automationRows(clips, starts(clips), (lane, clip) =>
-    laneRowLabel(lane, clip, scenes),
-  );
+export function automationRowsFor(clips: readonly Clip[]): AutomationRow[] {
+  return automationRows(clips, starts(clips), (lane) => laneRowLabel(lane));
 }
 
 /** Keyframe tolerance, in clip time, matching `keyAt`/`neighbourKey`. */

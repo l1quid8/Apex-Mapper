@@ -87,7 +87,7 @@ function inside(app: Studio, ref: LaneRef) {
 function rowForLane(app: Studio, laneID: string) {
   const show = app.doc.play.show,
     end = total(show.clips);
-  const row = automationRowsFor(show.clips, show.scenes).find((r) =>
+  const row = automationRowsFor(show.clips).find((r) =>
     r.entries.some((e) => e.lane.id === laneID),
   );
   if (!row) return;
@@ -224,8 +224,9 @@ export function Timeline({
   // One row per animated target and slot across all clips, so a split shows
   // the two halves side by side on one row instead of stacking a second row
   // below, while two different slots never share a row — even two slots with
-  // the same name, which the row numbers apart.
-  const rows = automationRowsFor(clips, show.scenes);
+  // the same name, which the row numbers apart. Rows are named for the
+  // parameter or effect alone, never the visual slot they drive.
+  const rows = automationRowsFor(clips);
   const laneIDs = (row: AutomationRow) => row.entries.map((e) => e.lane.id);
   // Expansion is keyed by the row, not by lane ids, so it survives a split,
   // an undo or deleting one half: the target keeps its row.

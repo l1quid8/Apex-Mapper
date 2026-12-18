@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import type { Clip, Scene } from "../src/document";
+import type { Clip } from "../src/document";
 import { split } from "../src/timeline";
 import {
   automationRows,
@@ -32,15 +32,6 @@ const clip = (
   sourceStartTicks: 0,
   apexParamLanes: lanes,
 });
-/** A scene with named slots; only the parts `laneRowLabel` reads are real. */
-const scene = (id: string, ...slots: [slotID: string, name: string][]) =>
-  ({
-    id,
-    name: id,
-    color: "#000",
-    activeSlotIndex: 0,
-    slots: slots.map(([slotID, name]) => ({ slotID, name })),
-  }) as unknown as Scene;
 const label = (l: { param?: string; effect?: string }) => l.param ?? l.effect!;
 
 /** Rows for `clips`, laid out from tick 0 the way the Timeline lays them out. */
@@ -97,54 +88,42 @@ test("a second lane for one target inside a clip gets its own numbered row", () 
 });
 
 test("clips pair by slot identity; a same-named slot in another scene stays apart", () => {
-  // Clip a animates opacity on both Foreground and Backdrop of scene sa; clip
-  // b animates Backdrop on the same scene, so it joins that row by slot id.
-  // Clip c animates the slot called Backdrop in scene sb: a different slot, so
-  // a row of its own, numbered because its name reads the same.
-  const scenes = [
-    scene("sa", ["a_fg", "Foreground"], ["a_bg", "Backdrop"]),
-    scene("sb", ["b_fg", "Foreground"], ["b_bg", "Backdrop"]),
-  ];
-  const rows = automationRowsFor(
-    [
-      clip(
-        "a",
-        [lane("l1", "opacity", "a_fg"), lane("l2", "opacity", "a_bg")],
-        "sa",
-      ),
-      clip("b", [lane("l3", "opacity", "a_bg")], "sa"),
-      clip("c", [lane("l4", "opacity", "b_bg")], "sb"),
-    ],
-    scenes,
-  );
+  // Clip a animates opacity on two slots of scene sa; clip b animates the
+  // second slot on the same scene, so it joins that row by slot id. Clip c
+  // animates the slot of the same name in scene sb: a different slot, so a
+  // row of its own, numbered because its label reads the same.
+  const rows = automationRowsFor([
+    clip("a", [lane("l1", "opacity", "a_fg"), lane("l2", "opacity", "a_bg")], "sa"),
+    clip("b", [lane("l3", "opacity", "a_bg")], "sa"),
+    clip("c", [lane("l4", "opacity", "b_bg")], "sb"),
+  ]);
   assert.deepEqual(
     rows.map((r) => [
       r.label,
       r.entries.map((e) => e.clip.id + "/" + e.lane.id),
     ]),
     [
-      ["Foreground Opacity", ["a/l1"]],
-      ["Backdrop Opacity", ["a/l2", "b/l3"]],
-      ["Backdrop Opacity · 2", ["c/l4"]],
+      ["Opacity", ["a/l1"]],
+      ["Opacity · 2", ["a/l2", "b/l3"]],
+      ["Opacity · 3", ["c/l4"]],
     ],
   );
 });
 
 test("two slots sharing a name get separate, numbered rows", () => {
-  // Two slots both called "Layer" in one scene, one per clip. Slot identity —
-  // not the name — keeps the rows apart, and the number distinguishes them.
-  const scenes = [scene("s", ["s1", "Layer"], ["s2", "Layer"])];
+  // Two slots in one scene, one per clip. Slot identity — not the name — keeps
+  // the rows apart, and the number distinguishes them.
   const first = clip("c1", [lane("l1", "opacity", "s1")], "s");
   const second = clip("c2", [lane("l2", "opacity", "s2")], "s");
-  const rows = automationRowsFor([first, second], scenes);
+  const rows = automationRowsFor([first, second]);
   assert.deepEqual(
     rows.map((r) => [
       r.label,
       r.entries.map((e) => e.clip.id + "/" + e.lane.id),
     ]),
     [
-      ["Layer Opacity", ["c1/l1"]],
-      ["Layer Opacity · 2", ["c2/l2"]],
+      ["Opacity", ["c1/l1"]],
+      ["Opacity · 2", ["c2/l2"]],
     ],
   );
   // The row holding the selected curve acts on that curve wherever the
@@ -155,58 +134,50 @@ test("two slots sharing a name get separate, numbered rows", () => {
   assert.equal(shown.lane.id, "l1");
 });
 
-test("different slots never share a row, so Remove names the lane it edits", () => {
-  // Clip 1 animates Foreground opacity only, clip 2 Backdrop opacity only.
-  // Grouping them on one row (as occurrence counting did) labelled the row
-  // Foreground while the header acted on clip 2's Backdrop curve.
-  const scenes = [
-    scene("sa", ["fgA", "Foreground"], ["bgA", "Backdrop"]),
-    scene("sb", ["fgB", "Foreground"], ["bgB", "Backdrop"]),
-  ];
+test("different slots never share a row, so Remove acts on its own lane", () => {
+  // Clip 1 animates one slot's opacity only, clip 2 the other slot's opacity
+  // only. Grouping them on one row (as occurrence counting did) made the
+  // header act on clip 2's curve while pointing at clip 1's lane.
   const first = clip("c1", [lane("l1", "opacity", "fgA")], "sa");
   const second = clip("c2", [lane("l2", "opacity", "bgB")], "sb");
-  const rows = automationRowsFor([first, second], scenes);
+  const rows = automationRowsFor([first, second]);
   assert.deepEqual(
     rows.map((r) => [r.label, r.entries.map((e) => e.lane.id)]),
     [
-      ["Foreground Opacity", ["l1"]],
-      ["Backdrop Opacity", ["l2"]],
+      ["Opacity", ["l1"]],
+      ["Opacity · 2", ["l2"]],
     ],
   );
-  // Over clip 2 the Backdrop row acts on Backdrop's lane, and says so.
-  const backdrop = rows.find((r) => r.label === "Backdrop Opacity")!;
-  const shown = pieceAt(backdrop.entries, 700, 1200, null);
+  // Over clip 2 the second row acts on its own lane.
+  const secondRow = rows[1],
+    shown = pieceAt(secondRow.entries, 700, 1200, null);
   assert.equal(shown.lane.id, "l2");
   assert.equal(shown.clip.id, "c2");
 });
 
-test("laneRowLabel names the slot only when the scene has more than one", () => {
-  const two = scene("two", ["fg", "Foreground"], ["bg", "Backdrop"]);
-  const one = scene("one", ["only", "Layer 1"]);
+test("laneRowLabel shows only the parameter or effect", () => {
   const fg = lane("f", "opacity", "fg"),
     bg = lane("b", "opacity", "bg"),
     solo = lane("s", "opacity", "only");
-  assert.equal(
-    laneRowLabel(fg, clip("a", [fg], "two"), [two, one]),
-    "Foreground Opacity",
-  );
-  assert.equal(
-    laneRowLabel(bg, clip("a", [bg], "two"), [two, one]),
-    "Backdrop Opacity",
-  );
-  assert.equal(
-    laneRowLabel(solo, clip("c", [solo], "one"), [two, one]),
-    "Opacity",
-  );
+  assert.equal(laneRowLabel(fg), "Opacity");
+  assert.equal(laneRowLabel(bg), "Opacity");
+  assert.equal(laneRowLabel(solo), "Opacity");
+  const fx = {
+    id: "fx",
+    slotID: "fg",
+    effect: "fx_kaleido",
+    key: "slices",
+    keyframes: lane("fx", "x").keyframes,
+  };
+  assert.equal(laneRowLabel(fx), "Kaleidoscope Slices");
 });
 
 test("the two halves of a split keep their slot and share one row", () => {
-  const scenes = [scene("s", ["fg", "Foreground"], ["bg", "Backdrop"])];
   const a = clip("a", [lane("hue", "hue", "bg")], "s");
   const right = split(a, 300)!;
-  const rows = automationRowsFor([a, right], scenes);
+  const rows = automationRowsFor([a, right]);
   assert.equal(rows.length, 1);
-  assert.equal(rows[0].label, "Backdrop Hue");
+  assert.equal(rows[0].label, "Hue");
   assert.deepEqual(
     rows[0].entries.map((e) => e.clip.id),
     ["a", right.id],
