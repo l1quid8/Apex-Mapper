@@ -172,7 +172,9 @@ test("the audio card draws the waveform inside the bar on the timeline scale", a
         });
       return { loud: span(loud), quiet: span(quiet) };
     });
-  await expect.poll(async () => (await shape()).loud.painted).toBeGreaterThan(0);
+  await expect
+    .poll(async () => (await shape()).loud.painted)
+    .toBeGreaterThan(0);
   const s = await shape();
   expect(s.loud.max).toBeGreaterThan(0.4);
   expect(s.quiet.max).toBeGreaterThan(0);
@@ -261,8 +263,11 @@ test("a track saved without its file offers Reimport", async ({ page }) => {
   await expect(page.getByRole("slider", { name: "Audio volume" })).toHaveValue(
     "0.5",
   );
-  // Without the file there are no samples to draw, so no waveform yet.
+  // Without the file there are no samples yet, so the card points to Reimport.
   await expect(page.getByTestId("audio-waveform")).toHaveCount(0);
+  await expect(page.getByTestId("audio-bar")).toContainText(
+    "Reimport to show waveform",
+  );
   await choose(page, "Reimport audio", {
     name: "gone.wav",
     mimeType: "audio/wav",
@@ -273,6 +278,130 @@ test("a track saved without its file offers Reimport", async ({ page }) => {
     page.getByRole("button", { name: "Reimport audio" }),
   ).toHaveCount(0);
   await expect(page.getByTestId("audio-waveform")).toBeVisible();
+});
+
+test("a saved track's waveform survives a reload before the file returns", async ({
+  page,
+}) => {
+  await page.goto("/?desktop");
+  await expect(page.locator("main.dtRoot")).toBeVisible();
+  await page.getByRole("tab", { name: "Show", exact: true }).click();
+  await choose(page, "Add audio", {
+    name: "tone.wav",
+    mimeType: "audio/wav",
+    buffer: loudQuietWav(2),
+  });
+  await expect(page.locator("footer.dtStatus")).toContainText("Added tone.wav");
+  await expect(page.getByTestId("audio-waveform")).toBeVisible();
+  // Wait until the project itself has been saved, then reopen it.
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const key = Object.keys(localStorage).find((k) =>
+          k.endsWith(".mapping.v1"),
+        );
+        const saved = key ? JSON.parse(localStorage.getItem(key)!) : null;
+        return saved?.play?.show?.apexAudioTrack?.fileName ?? null;
+      }),
+    )
+    .toBe("tone.wav");
+  await page.reload();
+  await expect(page.locator("main.dtRoot")).toBeVisible();
+  await page.getByRole("tab", { name: "Show", exact: true }).click();
+  await expect(page.getByTestId("audio-bar")).toContainText("tone.wav");
+  // The file is gone for this session, so playing asks for Reimport, but the
+  // saved peaks still draw the waveform on the shared timeline scale.
+  await expect(
+    page.getByRole("button", { name: "Reimport audio" }),
+  ).toBeVisible();
+  await expect(page.getByTestId("audio-waveform")).toBeVisible();
+  await expect(page.getByTestId("audio-bar")).not.toContainText(
+    "Reimport to show waveform",
+  );
+});
+
+test("at full zoom the waveform paints the visible slice and follows scrolling", async ({
+  page,
+}) => {
+  await page.goto("/?desktop");
+  await expect(page.locator("main.dtRoot")).toBeVisible();
+  await page.getByRole("tab", { name: "Show", exact: true }).click();
+  await choose(page, "Add audio", {
+    name: "long.wav",
+    mimeType: "audio/wav",
+    buffer: loudQuietWav(160),
+  });
+  await expect(page.locator("footer.dtStatus")).toContainText("Added long.wav");
+  await expect(page.getByTestId("audio-waveform")).toBeVisible();
+
+  // Zoom all the way in: 160 s at 480 px/s is 76,800 px, wider than a canvas
+  // can be, so only the visible slice may be drawn.
+  const slider = page.getByRole("slider", { name: "Timeline zoom" });
+  await slider.focus();
+  await page.keyboard.press("End");
+  await expect(slider).toHaveAttribute("aria-valuetext", "480 px per second");
+
+  const inspect = () =>
+    page.evaluate(() => {
+      const canvas = document.querySelector<HTMLCanvasElement>(
+          '[data-testid="audio-waveform"]',
+        )!,
+        context = canvas.getContext("2d")!,
+        { width: w, height: h } = canvas,
+        data = context.getImageData(0, 0, w, h).data;
+      let painted = 0,
+        max = 0;
+      for (let x = 0; x < w; x++)
+        for (let y = 0; y < h; y++)
+          if (data[(y * w + x) * 4 + 3] > 0) {
+            painted++;
+            max = Math.max(max, Math.abs(y + 0.5 - h / 2) / h);
+          }
+      const scroll = canvas.closest<HTMLElement>(".dkTlScroll")!,
+        sr = scroll.getBoundingClientRect(),
+        cr = canvas.getBoundingClientRect();
+      return {
+        width: w,
+        cssWidth: cr.width,
+        viewportWidth: scroll.clientWidth,
+        dpr: window.devicePixelRatio || 1,
+        painted,
+        max,
+        coversLeft: cr.left <= sr.left + 1,
+        coversRight: cr.right >= sr.left + scroll.clientWidth - 1,
+      };
+    });
+
+  await expect
+    .poll(async () => {
+      const s = await inspect();
+      return s.painted > 0 && s.coversLeft && s.coversRight;
+    })
+    .toBe(true);
+  const start = await inspect();
+  expect(start.cssWidth).toBeLessThanOrEqual(start.viewportWidth + 520);
+  expect(start.width).toBeLessThanOrEqual(
+    Math.ceil((start.viewportWidth + 520) * start.dpr),
+  );
+  // 0–40 s is the loud quarter of the test tone.
+  expect(start.max).toBeGreaterThan(0.4);
+
+  // Scroll into the quiet quarter (40–80 s): the painted window moves with the
+  // viewport and shows the quieter part of the same aligned waveform.
+  await page.evaluate(() => {
+    const scroll = document.querySelector<HTMLElement>(".dkTlScroll")!;
+    scroll.scrollLeft = 50 * 480;
+  });
+  await expect
+    .poll(async () => {
+      const s = await inspect();
+      return s.max < start.max / 2 && s.coversLeft && s.coversRight;
+    })
+    .toBe(true);
+  const scrolled = await inspect();
+  expect(scrolled.painted).toBeGreaterThan(0);
+  expect(scrolled.cssWidth).toBeLessThanOrEqual(scrolled.viewportWidth + 520);
+  expect(scrolled.max).toBeGreaterThan(0);
 });
 
 test("changing the volume keeps the show playing", async ({ page }) => {

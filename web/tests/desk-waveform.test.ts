@@ -4,6 +4,7 @@ import {
   computePeaks,
   waveformBins,
   waveformColumns,
+  waveformRange,
 } from "../src/desk/timeline/waveform";
 
 test("computePeaks keeps the loudest sample in each slice across channels", () => {
@@ -44,4 +45,15 @@ test("waveformBins scales with duration and stays within its limits", () => {
   assert.equal(waveformBins(Number.NaN), 64);
   assert.equal(waveformBins(1), 160);
   assert.equal(waveformBins(600), 32768);
+});
+
+test("waveformRange keeps a visible slice at the same columns as the full draw", () => {
+  const peaks = [0, 0.2, 1, 0.4, 0.1, 0.8],
+    full = waveformColumns(peaks, 12);
+  assert.deepEqual(waveformRange(peaks, 12, 4, 5), full.slice(4, 9));
+  assert.deepEqual(waveformRange(peaks, 12, 0, 0), []);
+  // A range running past the card stops at its last column.
+  assert.deepEqual(waveformRange(peaks, 12, 10, 4), [full[10], full[11], 0, 0]);
+  assert.deepEqual(waveformRange([], 12, 0, 4), [0, 0, 0, 0]);
+  assert.deepEqual(waveformRange(peaks, 0, 0, 3), [0, 0, 0]);
 });
