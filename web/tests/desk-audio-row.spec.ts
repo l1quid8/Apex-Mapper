@@ -318,6 +318,26 @@ test("a saved track's waveform survives a reload before the file returns", async
   await expect(page.getByTestId("audio-bar")).not.toContainText(
     "Reimport to show waveform",
   );
+  // Missing-file styling must not inherit global `.missing` overlay rules
+  // (`max-width: 92%`, `transform: translateX(-50%)`), which would shift and
+  // shrink the audio bar out of sync with the timeline axis.
+  const aligned = await page.evaluate(() => {
+    const bar = document.querySelector<HTMLElement>(
+        '[data-testid="audio-bar"]',
+      )!,
+      scroll = bar.closest<HTMLElement>(".dkTlScroll")!,
+      br = bar.getBoundingClientRect(),
+      sr = scroll.getBoundingClientRect();
+    return {
+      offsetLeft: br.left - (sr.left + scroll.clientLeft - scroll.scrollLeft),
+      width: br.width,
+      expectedWidth: parseFloat(bar.style.width),
+      transform: getComputedStyle(bar).transform,
+    };
+  });
+  expect(aligned.offsetLeft).toBeCloseTo(0, 0);
+  expect(aligned.width).toBeCloseTo(aligned.expectedWidth, 0);
+  expect(aligned.transform).toBe("none");
 });
 
 test("at full zoom the waveform paints the visible slice and follows scrolling", async ({
