@@ -133,6 +133,12 @@ export const metrics = {
   audio: 32,
 } as const;
 
+/** Height limits of the timeline's drag-resizable rows, in CSS px. */
+export const rowLimits = {
+  lane: { min: metrics.lane, max: 480, expanded: metrics.curve },
+  audio: { min: metrics.audio, max: 480, initial: metrics.audio },
+} as const;
+
 /** What a slider animates. `effect` and `key` are catalog ids. */
 export type LaneTarget = { slotID: string } & (
   { kind: "param"; param: string } | { kind: "fx"; effect: string; key: string }
@@ -167,6 +173,10 @@ export type LaneRowProps = {
   label: string;
   scale: TimeScale;
   expanded: boolean;
+  /** Draws at this height instead of the collapsed/expanded defaults. */
+  height?: number;
+  /** When given, a resize handle on the row's bottom edge reports new heights. */
+  onResize?: (height: number) => void;
   selected: boolean;
   /** Formats a normalized 0…1 curve value in the parameter's own units. */
   format: (value: number) => string;
@@ -223,7 +233,14 @@ export type ContextMenuProps = {
   onClose: () => void;
 };
 
-export type AudioRowProps = { app: Studio; scale: TimeScale };
+export type AudioRowProps = {
+  app: Studio;
+  scale: TimeScale;
+  /** Draws at this height instead of the default audio row height. */
+  height?: number;
+  /** When given, a resize handle on the row's bottom edge reports new heights. */
+  onResize?: (height: number) => void;
+};
 export type TransportProps = { app: Studio };
 export type ZoomBarProps = {
   scale: TimeScale;

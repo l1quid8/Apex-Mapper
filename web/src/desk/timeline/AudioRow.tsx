@@ -5,9 +5,16 @@
 // itself is not kept, so a reopened project asks for it again.
 import { useEffect, useRef } from "react";
 import { Music2, RotateCcw, X } from "lucide-react";
-import { metrics, ticksToPx, TICKS, type AudioRowProps } from "../contracts";
+import {
+  metrics,
+  rowLimits,
+  ticksToPx,
+  TICKS,
+  type AudioRowProps,
+} from "../contracts";
 import type { Studio } from "../../store";
 import { total, tracks } from "../../timeline";
+import { RowResizer } from "./RowResizer";
 import { decodeWaveform, waveformColumns, waveforms } from "./waveform";
 import "./audio-row.css";
 
@@ -109,16 +116,20 @@ export function removeAudio(app: Studio) {
 function AudioWaveform({
   peaks,
   width,
+  height,
   appearance,
 }: {
   peaks: readonly number[];
   width: number;
+  /** Redraws when the row is dragged taller or shorter. */
+  height: number;
   /** Redraws in the new theme's cyan when Light/Dark changes. */
   appearance: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     void appearance;
+    void height;
     const canvas = ref.current;
     if (!canvas) return;
     const cssWidth = Math.max(1, canvas.clientWidth || width),
@@ -140,7 +151,7 @@ function AudioWaveform({
       const amp = Math.max(0.5, values[col] * maxAmp);
       context.fillRect(col, mid - amp, 1, amp * 2);
     }
-  }, [peaks, width, appearance]);
+  }, [peaks, width, height, appearance]);
   return (
     <canvas
       ref={ref}
@@ -152,7 +163,12 @@ function AudioWaveform({
 }
 
 /** The track on the shared time axis: a bar from 0 to its duration. */
-export function AudioRow({ app, scale }: AudioRowProps) {
+export function AudioRow({
+  app,
+  scale,
+  height = metrics.audio,
+  onResize,
+}: AudioRowProps) {
   const track = app.doc.play.show.apexAudioTrack,
     showPx = ticksToPx(total(app.doc.play.show.clips), scale),
     audioPx = track ? ticksToPx(track.durationSeconds * TICKS, scale) : 0,
@@ -163,7 +179,7 @@ export function AudioRow({ app, scale }: AudioRowProps) {
       className="dkAudioRow"
       role="group"
       aria-label="Audio track"
-      style={{ height: metrics.audio, width: Math.max(showPx, audioPx) }}
+      style={{ height, width: Math.max(showPx, audioPx) }}
     >
       {track && (
         <div
@@ -182,6 +198,7 @@ export function AudioRow({ app, scale }: AudioRowProps) {
             <AudioWaveform
               peaks={peaks}
               width={audioPx}
+              height={height}
               appearance={app.preferences.appearance}
             />
           )}
@@ -199,12 +216,28 @@ export function AudioRow({ app, scale }: AudioRowProps) {
           style={{ left: showPx, width: audioPx - showPx }}
         />
       )}
+      {onResize && (
+        <RowResizer
+          height={height}
+          min={rowLimits.audio.min}
+          max={rowLimits.audio.max}
+          initial={rowLimits.audio.initial}
+          label="Resize audio track"
+          onResize={onResize}
+        />
+      )}
     </div>
   );
 }
 
 /** Header cell (`metrics.header` wide): add, or name + volume + remove. */
-export function AudioHeader({ app }: { app: Studio }) {
+export function AudioHeader({
+  app,
+  height = metrics.audio,
+}: {
+  app: Studio;
+  height?: number;
+}) {
   const input = useRef<HTMLInputElement>(null),
     add = useRef<HTMLButtonElement>(null),
     track = app.doc.play.show.apexAudioTrack,
@@ -225,7 +258,7 @@ export function AudioHeader({ app }: { app: Studio }) {
       className="dkAudioHeader"
       role="group"
       aria-label="Audio header"
-      style={{ width: metrics.header, height: metrics.audio }}
+      style={{ width: metrics.header, height }}
     >
       <input
         ref={input}

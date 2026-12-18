@@ -13,7 +13,7 @@ import {
 } from "react";
 import type { Clip } from "../../document";
 import { evaluate, sampleSegment, type AnyLane } from "../../timeline";
-import { metrics, ticksToPx, type LaneRowProps } from "../contracts";
+import { metrics, rowLimits, ticksToPx, type LaneRowProps } from "../contracts";
 import {
   BEND_HALF,
   bendHandles,
@@ -34,6 +34,7 @@ import {
   type Point,
   type Size,
 } from "./laneGeometry";
+import { RowResizer } from "./RowResizer";
 import "./lane-row.css";
 
 /** Vertical inset of the expanded plot so handles at 0 and 1 stay visible. */
@@ -71,8 +72,8 @@ const seconds = (time: number, clip: Clip) =>
   ((time * clip.durationTicks) / 600).toFixed(2) + " s";
 
 export function LaneRow(props: LaneRowProps) {
-  const { entries, scale, expanded, selected, format } = props;
-  const height = expanded ? metrics.curve : metrics.lane;
+  const { entries, scale, expanded, selected, format, onResize } = props;
+  const height = props.height ?? (expanded ? metrics.curve : metrics.lane);
   const top = expanded ? PAD : height / 2;
   const plot = expanded ? height - 2 * PAD : 0;
   const pieces: Piece[] = entries.map((entry) => {
@@ -405,6 +406,16 @@ export function LaneRow(props: LaneRowProps) {
           </div>
         );
       })}
+      {onResize && (
+        <RowResizer
+          height={height}
+          min={rowLimits.lane.min}
+          max={rowLimits.lane.max}
+          initial={expanded ? rowLimits.lane.expanded : rowLimits.lane.min}
+          label={"Resize " + props.label + " row"}
+          onResize={onResize}
+        />
+      )}
     </div>
   );
 }
