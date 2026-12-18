@@ -946,7 +946,9 @@ final class RemoteSession: ObservableObject {
 
         let errCode = (json["error"] as? String) ?? "command_failed"
         lastAckError = errCode
-        let targetName = selectedMachine?.name ?? activePurpose?.targetName ?? "Desktop"
+        let targetName = activePurpose?.isPairing == true
+            ? (activePurpose?.targetName ?? "Desktop")
+            : (selectedMachine?.name ?? activePurpose?.targetName ?? "Desktop")
 
         if errCode == "revoked" {
             handleRevocation(machineID: activePurpose?.machineID ?? selectedID, machineName: targetName)
@@ -1010,8 +1012,11 @@ final class RemoteSession: ObservableObject {
     private func handleSocketClosed(error: RemoteTransportError?, generation: UInt64) {
         guard connectionGeneration == generation else { return }
         let purpose = activePurpose
-        let targetName = purpose?.targetName ?? selectedMachine?.name ?? "Desktop"
         let isPairing = purpose?.isPairing ?? (selectedID == nil)
+        // While pairing, the machine being paired names the error, not the one still selected.
+        let targetName = isPairing
+            ? (purpose?.targetName ?? "Desktop")
+            : (selectedMachine?.name ?? purpose?.targetName ?? "Desktop")
 
         tearDownActiveTransport()
 
