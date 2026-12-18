@@ -2,11 +2,12 @@
 // initial zoom, so an imported file longer than that shows its overrun.
 import { useState } from "react";
 import type { Studio } from "../../store";
-import { zoomLimits } from "../contracts";
+import { metrics, zoomLimits } from "../contracts";
 import { AudioHeader, AudioRow } from "../timeline/AudioRow";
 import { uid } from "../../timeline";
 
 export default function AudioRowLab({ app }: { app: Studio }) {
+  const [height, setHeight] = useState<number>(metrics.audio);
   useState(() => {
     const show = app.doc.play.show;
     show.clips = [
@@ -24,9 +25,14 @@ export default function AudioRowLab({ app }: { app: Studio }) {
   return (
     <div style={{ padding: 16 }}>
       <div style={{ display: "flex", alignItems: "stretch" }}>
-        <AudioHeader app={app} />
+        <AudioHeader app={app} height={height} />
         <div style={{ overflowX: "auto", flex: 1 }}>
-          <AudioRow app={app} scale={scale} />
+          <AudioRow
+            app={app}
+            scale={scale}
+            height={height}
+            onResize={setHeight}
+          />
         </div>
       </div>
       <p role="status">{app.status}</p>

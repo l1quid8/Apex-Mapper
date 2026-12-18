@@ -18,6 +18,7 @@ import { evaluate, isFX, lanesOf, total, type AnyLane } from "../../timeline";
 import { ContextMenu } from "../ContextMenu";
 import {
   metrics,
+  rowLimits,
   ticksToPx,
   type MenuItem,
   type Selection,
@@ -197,7 +198,13 @@ export function Timeline({
     end = total(clips);
   const scroll = useRef<HTMLDivElement>(null),
     heads = useRef<HTMLDivElement>(null);
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  // Row heights are owned here so the header column, the rows and the
+  // playhead always agree. A missing entry means the default 26px row; a
+  // taller entry is an expanded row. The audio row is always present.
+  const [rowHeights, setRowHeights] = useState<ReadonlyMap<string, number>>(
+    new Map(),
+  );
+  const [audioHeight, setAudioHeight] = useState<number>(metrics.audio);
   const [menu, setMenu] = useState<Menu | null>(null);
   const { scale, setScale, fit } = useViewport(
     scroll,
@@ -230,7 +237,9 @@ export function Timeline({
   const laneIDs = (row: AutomationRow) => row.entries.map((e) => e.lane.id);
   // Expansion is keyed by the row, not by lane ids, so it survives a split,
   // an undo or deleting one half: the target keeps its row.
-  const isOpen = (row: AutomationRow) => expanded.has(row.key);
+  const rowHeight = (row: AutomationRow) =>
+    rowHeights.get(row.key) ?? metrics.lane;
+  const isOpen = (row: AutomationRow) => rowHeight(row) > metrics.lane;
   const isRowSelected = (row: AutomationRow) =>
     laneIDs(row).some((id) => id === selection.laneID);
   /** The piece a header action acts on, and the playhead as 0…1 inside it. */
@@ -255,9 +264,7 @@ export function Timeline({
     };
   };
   const rowsHeight =
-    metrics.clip +
-    rows.reduce((h, r) => h + (isOpen(r) ? metrics.curve : metrics.lane), 0) +
-    metrics.audio;
+    metrics.clip + rows.reduce((h, r) => h + rowHeight(r), 0) + audioHeight;
   const track = show.apexAudioTrack;
   const width = Math.max(
     Math.ceil(ticksToPx(end, scale)) + rulerTail,
@@ -267,12 +274,21 @@ export function Timeline({
   const select = (clipID: string | null, laneID: string | null = null) =>
     onSelection({ clipID, laneID });
   // Expanding a row opens every piece on it, so both halves of a split stay
-  // visible and the row keeps one height.
+  // visible and the row keeps one height. Dragging the bottom edge sets any
+  // height in between; toggling resets to the default collapsed/expanded size.
   const toggle = (key: string) =>
-    setExpanded((set) => {
-      const next = new Set(set);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
+    setRowHeights((set) => {
+      const next = new Map(set);
+      const current = next.get(key) ?? metrics.lane;
+      if (current > metrics.lane) next.delete(key);
+      else next.set(key, rowLimits.lane.expanded);
+      return next;
+    });
+  const resizeRow = (key: string, height: number) =>
+    setRowHeights((set) => {
+      const next = new Map(set);
+      if (height <= metrics.lane) next.delete(key);
+      else next.set(key, height);
       return next;
     });
   const laneClip = (row: AutomationRow, lane: AnyLane) =>
@@ -368,13 +384,10 @@ export function Timeline({
             {rows.map((row) => {
               const { ref, index, local, rawLocal } = pieceAt(row);
               const open = isOpen(row),
+                height = rowHeight(row),
                 time = inside(app, ref);
               return (
-                <div
-                  key={row.key}
-                  className="dkTlHeadCell"
-                  style={{ height: open ? metrics.curve : metrics.lane }}
-                >
+                <div key={row.key} className="dkTlHeadCell" style={{ height }}>
                   <LaneHeader
                     label={row.label}
                     readout={laneFormat(ref.lane)(evaluate(ref.lane, local))}
@@ -407,7 +420,7 @@ export function Timeline({
                 </div>
               );
             })}
-            <AudioHeader app={app} />
+            <AudioHeader app={app} height={audioHeight} />
           </div>
         </div>
         <div
@@ -451,6 +464,8 @@ export function Timeline({
                   label={row.label}
                   scale={scale}
                   expanded={isOpen(row)}
+                  height={rowHeight(row)}
+                  onResize={(height) => resizeRow(row.key, height)}
                   selected={isRowSelected(row)}
                   format={laneFormat(row.entries[0].lane)}
                   onAddKey={(lane, time, value) =>
@@ -492,7 +507,12 @@ export function Timeline({
                   onSelect={(lane) => select(laneClip(row, lane), lane.id)}
                 />
               ))}
-              <AudioRow app={app} scale={scale} />
+              <AudioRow
+                app={app}
+                scale={scale}
+                height={audioHeight}
+                onResize={setAudioHeight}
+              />
               {end > 0 && (
                 <Playhead
                   scale={scale}
