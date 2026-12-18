@@ -165,10 +165,20 @@ function AudioWaveform({
       host = canvas?.parentElement;
     if (!canvas || !host) return;
 
+    let disposed = false;
+    let last = {
+      start: -1,
+      span: -1,
+      contentWidth: -1,
+      contentHeight: -1,
+      dpr: -1,
+    };
+
     const draw = () => {
       const contentWidth = Math.max(0, host.clientWidth),
         contentHeight = Math.max(0, host.clientHeight);
       if (!contentWidth || !contentHeight) {
+        last.span = -1;
         canvas.style.visibility = "hidden";
         return;
       }
@@ -187,6 +197,7 @@ function AudioWaveform({
           Math.ceil(viewRight - contentLeft),
         );
       if (visibleRight <= visibleLeft) {
+        last.span = -1;
         canvas.style.visibility = "hidden";
         return;
       }
@@ -194,15 +205,26 @@ function AudioWaveform({
         end = Math.min(contentWidth, visibleRight + WAVE_OVERSCAN),
         span = end - start;
       if (span <= 0) {
+        last.span = -1;
         canvas.style.visibility = "hidden";
         return;
       }
+      const dpr = window.devicePixelRatio || 1;
+      if (
+        start === last.start &&
+        span === last.span &&
+        contentWidth === last.contentWidth &&
+        contentHeight === last.contentHeight &&
+        dpr === last.dpr
+      )
+        return;
+      last = { start, span, contentWidth, contentHeight, dpr };
+
       canvas.style.visibility = "";
       canvas.style.left = start + "px";
       canvas.style.width = span + "px";
 
-      const dpr = window.devicePixelRatio || 1,
-        scale = Math.min(dpr, MAX_BACKING / span),
+      const scale = Math.min(dpr, MAX_BACKING / span),
         backingWidth = Math.max(1, Math.round(span * scale)),
         backingHeight = Math.max(1, Math.round(contentHeight * scale));
       if (canvas.width !== backingWidth) canvas.width = backingWidth;
@@ -226,6 +248,12 @@ function AudioWaveform({
     };
 
     draw();
+    // Parent `useViewport` updates `scrollLeft` in its own layout effect, which
+    // runs after child layout effects. Re-check in a microtask before paint so
+    // zooming never flashes a stale slice.
+    queueMicrotask(() => {
+      if (!disposed) draw();
+    });
     const scroller = scrollParent(host);
     scroller?.addEventListener("scroll", draw, { passive: true });
     window.addEventListener("resize", draw);
@@ -234,6 +262,7 @@ function AudioWaveform({
     observer?.observe(host);
     if (scroller) observer?.observe(scroller);
     return () => {
+      disposed = true;
       scroller?.removeEventListener("scroll", draw);
       window.removeEventListener("resize", draw);
       observer?.disconnect();
@@ -272,7 +301,7 @@ export function AudioRow({
     >
       {track && (
         <div
-          className={"dkAudioBar" + (missing ? " missing" : "")}
+          className={"dkAudioBar" + (missing ? " dkAudioBarMissing" : "")}
           data-testid="audio-bar"
           style={{ width: audioPx }}
           title={

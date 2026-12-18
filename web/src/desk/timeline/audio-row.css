@@ -16,7 +16,7 @@
   font-size: 11px;
   white-space: nowrap;
 }
-.dkAudioBar.missing {
+.dkAudioBar.dkAudioBarMissing {
   border-style: dashed;
   color: var(--muted);
 }
