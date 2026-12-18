@@ -3,7 +3,7 @@
 // HTMLAudioElement is registered in `tracks` (timeline.ts plays it from
 // `tick`), only the track's metadata goes into the project, and the file
 // itself is not kept, so a reopened project asks for it again.
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { Music2, RotateCcw, X } from "lucide-react";
 import {
   metrics,
@@ -19,8 +19,8 @@ import {
   decodeWaveform,
   forgetWaveform,
   rememberWaveform,
-  waveformColumns,
   waveformFor,
+  waveformRange,
 } from "./waveform";
 import "./audio-row.css";
 
@@ -119,11 +119,30 @@ export function removeAudio(app: Studio) {
   });
 }
 
+/** Extra width painted past each edge of the viewport while scrolling. */
+const WAVE_OVERSCAN = 256;
+/** Keeps the backing store under every browser's maximum canvas dimension. */
+const MAX_BACKING = 16384;
+
+/** Nearest ancestor that scrolls horizontally, or null for the window. */
+function scrollParent(el: HTMLElement | null): HTMLElement | null {
+  for (let p = el?.parentElement; p; p = p.parentElement) {
+    const overflow = getComputedStyle(p).overflowX;
+    if (overflow === "auto" || overflow === "scroll" || overflow === "overlay")
+      return p;
+  }
+  return null;
+}
+
 /**
  * Draws the track's peaks across the full width of the audio card with one
  * column per CSS pixel, so the spikes stay aligned with the shared timeline
- * axis as the zoom changes. Redraws only when the peaks or card width change,
- * never on the playhead's per-frame refresh.
+ * axis as the zoom changes. Only the columns near the visible viewport are
+ * painted: at full zoom a long track is tens of thousands of pixels wide, and
+ * a canvas that wide goes blank in Chromium (and wastes memory). The canvas is
+ * moved and redrawn as the timeline scrolls, while the peaks stay mapped to
+ * the card's full width. Redraws only when the peaks, card size, theme or
+ * scroll position change, never on the playhead's per-frame refresh.
  */
 function AudioWaveform({
   peaks,
@@ -139,30 +158,86 @@ function AudioWaveform({
   appearance: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    void appearance;
+  useLayoutEffect(() => {
+    void width;
     void height;
-    const canvas = ref.current;
-    if (!canvas) return;
-    const cssWidth = Math.max(1, canvas.clientWidth || width),
-      cssHeight = Math.max(1, canvas.clientHeight || metrics.audio - 8),
-      dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.max(1, Math.round(cssWidth * dpr));
-    canvas.height = Math.max(1, Math.round(cssHeight * dpr));
-    const context = canvas.getContext("2d");
-    if (!context) return;
-    context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    context.clearRect(0, 0, cssWidth, cssHeight);
-    const columns = Math.max(1, Math.floor(cssWidth)),
-      values = waveformColumns(peaks, columns),
-      mid = cssHeight / 2,
-      maxAmp = Math.max(1, mid - 1);
-    context.fillStyle = getComputedStyle(canvas).color || "currentColor";
-    for (let col = 0; col < columns; col++) {
-      // Keep a thin baseline in silent gaps so the track reads as present.
-      const amp = Math.max(0.5, values[col] * maxAmp);
-      context.fillRect(col, mid - amp, 1, amp * 2);
-    }
+    const canvas = ref.current,
+      host = canvas?.parentElement;
+    if (!canvas || !host) return;
+
+    const draw = () => {
+      const contentWidth = Math.max(0, host.clientWidth),
+        contentHeight = Math.max(0, host.clientHeight);
+      if (!contentWidth || !contentHeight) {
+        canvas.style.visibility = "hidden";
+        return;
+      }
+      const box = host.getBoundingClientRect(),
+        contentLeft = box.left + host.clientLeft,
+        scroller = scrollParent(host),
+        viewLeft = scroller
+          ? scroller.getBoundingClientRect().left + scroller.clientLeft
+          : 0,
+        viewRight = scroller
+          ? viewLeft + scroller.clientWidth
+          : window.innerWidth;
+      const visibleLeft = Math.max(0, Math.floor(viewLeft - contentLeft)),
+        visibleRight = Math.min(
+          contentWidth,
+          Math.ceil(viewRight - contentLeft),
+        );
+      if (visibleRight <= visibleLeft) {
+        canvas.style.visibility = "hidden";
+        return;
+      }
+      const start = Math.max(0, visibleLeft - WAVE_OVERSCAN),
+        end = Math.min(contentWidth, visibleRight + WAVE_OVERSCAN),
+        span = end - start;
+      if (span <= 0) {
+        canvas.style.visibility = "hidden";
+        return;
+      }
+      canvas.style.visibility = "";
+      canvas.style.left = start + "px";
+      canvas.style.width = span + "px";
+
+      const dpr = window.devicePixelRatio || 1,
+        scale = Math.min(dpr, MAX_BACKING / span),
+        backingWidth = Math.max(1, Math.round(span * scale)),
+        backingHeight = Math.max(1, Math.round(contentHeight * scale));
+      if (canvas.width !== backingWidth) canvas.width = backingWidth;
+      if (canvas.height !== backingHeight) canvas.height = backingHeight;
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      context.setTransform(scale, 0, 0, scale, 0, 0);
+      context.clearRect(0, 0, span, contentHeight);
+
+      const totalColumns = Math.max(1, Math.floor(contentWidth)),
+        columns = Math.min(totalColumns - start, Math.ceil(span)),
+        values = waveformRange(peaks, totalColumns, start, columns),
+        mid = contentHeight / 2,
+        maxAmp = Math.max(1, mid - 1);
+      context.fillStyle = getComputedStyle(canvas).color || "currentColor";
+      for (let col = 0; col < columns; col++) {
+        // Keep a thin baseline in silent gaps so the track reads as present.
+        const amp = Math.max(0.5, values[col] * maxAmp);
+        context.fillRect(col, mid - amp, 1, amp * 2);
+      }
+    };
+
+    draw();
+    const scroller = scrollParent(host);
+    scroller?.addEventListener("scroll", draw, { passive: true });
+    window.addEventListener("resize", draw);
+    const observer =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(draw);
+    observer?.observe(host);
+    if (scroller) observer?.observe(scroller);
+    return () => {
+      scroller?.removeEventListener("scroll", draw);
+      window.removeEventListener("resize", draw);
+      observer?.disconnect();
+    };
   }, [peaks, width, height, appearance]);
   return (
     <canvas

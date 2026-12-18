@@ -61,6 +61,42 @@ export function computePeaks(
 }
 
 /**
+ * Max peak for each of `count` columns starting at column `from` on a track
+ * that is `columns` columns wide. A visible slice of a zoomed-in waveform uses
+ * this so it draws only the columns on screen at the same positions as the
+ * full-width drawing would, without allocating a canvas thousands of pixels
+ * wide.
+ */
+export function waveformRange(
+  peaks: readonly number[],
+  columns: number,
+  from: number,
+  count: number,
+): number[] {
+  const total = Math.max(0, Math.floor(columns)),
+    first = Math.max(0, Math.floor(from)),
+    size = Math.max(0, Math.floor(count)),
+    out = new Array<number>(size).fill(0);
+  if (!total || !peaks.length) return out;
+  for (let i = 0; i < size; i++) {
+    const col = first + i;
+    if (col >= total) break;
+    const start = Math.floor((col * peaks.length) / total),
+      end = Math.min(
+        peaks.length,
+        Math.max(start + 1, Math.floor(((col + 1) * peaks.length) / total)),
+      );
+    let peak = 0;
+    for (let j = start; j < end; j++) {
+      const v = peaks[j];
+      if (Number.isFinite(v) && v > peak) peak = v;
+    }
+    out[i] = peak;
+  }
+  return out;
+}
+
+/**
  * Max peak for each of `columns` evenly spaced columns of `peaks`. Drawing
  * maps one column to one CSS pixel, so a narrow card still shows every spike
  * in the bins it covers while a zoomed-in card repeats the bin under it.
@@ -69,23 +105,8 @@ export function waveformColumns(
   peaks: readonly number[],
   columns: number,
 ): number[] {
-  const count = Math.max(0, Math.floor(columns)),
-    out = new Array<number>(count).fill(0);
-  if (!count || !peaks.length) return out;
-  for (let col = 0; col < count; col++) {
-    const start = Math.floor((col * peaks.length) / count),
-      end = Math.min(
-        peaks.length,
-        Math.max(start + 1, Math.floor(((col + 1) * peaks.length) / count)),
-      );
-    let peak = 0;
-    for (let i = start; i < end; i++) {
-      const v = peaks[i];
-      if (Number.isFinite(v) && v > peak) peak = v;
-    }
-    out[col] = peak;
-  }
-  return out;
+  const count = Math.max(0, Math.floor(columns));
+  return waveformRange(peaks, count, 0, count);
 }
 
 /** Cache key for a file's waveform: its name and length identify the track. */
