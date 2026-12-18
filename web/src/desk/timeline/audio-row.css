@@ -7,11 +7,7 @@
 .dkAudioBar {
   position: absolute;
   inset: 4px auto 4px 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
   box-sizing: border-box;
-  padding: 0 8px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent);
   border-radius: 6px;
@@ -24,11 +20,33 @@
   border-style: dashed;
   color: var(--muted);
 }
+.dkAudioWave {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--cyan-surface);
+  pointer-events: none;
+}
+/* Filename sits on a small scrim so it stays readable over the waveform. */
+.dkAudioLabel {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  max-width: calc(100% - 12px);
+  margin: 4px 0 0 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ui-chrome-background) 76%, transparent);
+}
 .dkAudioBar svg {
   flex: none;
   color: var(--cyan-surface);
 }
 .dkAudioBar span {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }

@@ -3,11 +3,12 @@
 // HTMLAudioElement is registered in `tracks` (timeline.ts plays it from
 // `tick`), only the track's metadata goes into the project, and the file
 // itself is not kept, so a reopened project asks for it again.
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Music2, RotateCcw, X } from "lucide-react";
 import { metrics, ticksToPx, TICKS, type AudioRowProps } from "../contracts";
 import type { Studio } from "../../store";
 import { total, tracks } from "../../timeline";
+import { decodeWaveform, waveformColumns, waveforms } from "./waveform";
 import "./audio-row.css";
 
 /** Same file filter as the phone picker. */
@@ -44,7 +45,10 @@ export function importAudio(app: Studio, file: File): Promise<void> {
   }
   return new Promise((resolve) => {
     const url = URL.createObjectURL(file),
-      audio = new Audio(url);
+      audio = new Audio(url),
+      // Decode the waveform in parallel with reading the metadata. A file the
+      // browser can play but not decode into samples simply gets no waveform.
+      waveform = decodeWaveform(file);
     audio.onloadedmetadata = () => {
       if (!Number.isFinite(audio.duration)) {
         URL.revokeObjectURL(url);
@@ -53,6 +57,7 @@ export function importAudio(app: Studio, file: File): Promise<void> {
       }
       tracks.get(file.name)?.pause();
       tracks.set(file.name, audio);
+      waveforms.delete(file.name);
       timelineEdit(
         app,
         "Import audio",
@@ -65,7 +70,13 @@ export function importAudio(app: Studio, file: File): Promise<void> {
           }),
       );
       app.toast("Added " + file.name);
-      resolve();
+      void waveform.then((peaks) => {
+        if (peaks && app.doc.play.show.apexAudioTrack?.fileName === file.name) {
+          waveforms.set(file.name, peaks);
+          app.refresh();
+        }
+        resolve();
+      });
     };
     audio.onerror = () => {
       URL.revokeObjectURL(url);
@@ -83,8 +94,61 @@ export function setVolume(app: Studio, volume: number) {
 
 export function removeAudio(app: Studio) {
   timelineEdit(app, "Remove audio", () => {
+    const track = app.doc.play.show.apexAudioTrack;
+    if (track) waveforms.delete(track.fileName);
     delete app.doc.play.show.apexAudioTrack;
   });
+}
+
+/**
+ * Draws the track's peaks across the full width of the audio card with one
+ * column per CSS pixel, so the spikes stay aligned with the shared timeline
+ * axis as the zoom changes. Redraws only when the peaks or card width change,
+ * never on the playhead's per-frame refresh.
+ */
+function AudioWaveform({
+  peaks,
+  width,
+  appearance,
+}: {
+  peaks: readonly number[];
+  width: number;
+  /** Redraws in the new theme's cyan when Light/Dark changes. */
+  appearance: string;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    void appearance;
+    const canvas = ref.current;
+    if (!canvas) return;
+    const cssWidth = Math.max(1, canvas.clientWidth || width),
+      cssHeight = Math.max(1, canvas.clientHeight || metrics.audio - 8),
+      dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.max(1, Math.round(cssWidth * dpr));
+    canvas.height = Math.max(1, Math.round(cssHeight * dpr));
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.clearRect(0, 0, cssWidth, cssHeight);
+    const columns = Math.max(1, Math.floor(cssWidth)),
+      values = waveformColumns(peaks, columns),
+      mid = cssHeight / 2,
+      maxAmp = Math.max(1, mid - 1);
+    context.fillStyle = getComputedStyle(canvas).color || "currentColor";
+    for (let col = 0; col < columns; col++) {
+      // Keep a thin baseline in silent gaps so the track reads as present.
+      const amp = Math.max(0.5, values[col] * maxAmp);
+      context.fillRect(col, mid - amp, 1, amp * 2);
+    }
+  }, [peaks, width, appearance]);
+  return (
+    <canvas
+      ref={ref}
+      className="dkAudioWave"
+      data-testid="audio-waveform"
+      aria-hidden
+    />
+  );
 }
 
 /** The track on the shared time axis: a bar from 0 to its duration. */
@@ -92,7 +156,8 @@ export function AudioRow({ app, scale }: AudioRowProps) {
   const track = app.doc.play.show.apexAudioTrack,
     showPx = ticksToPx(total(app.doc.play.show.clips), scale),
     audioPx = track ? ticksToPx(track.durationSeconds * TICKS, scale) : 0,
-    missing = !!track && !tracks.has(track.fileName);
+    missing = !!track && !tracks.has(track.fileName),
+    peaks = track && !missing ? waveforms.get(track.fileName) : undefined;
   return (
     <div
       className="dkAudioRow"
@@ -113,8 +178,17 @@ export function AudioRow({ app, scale }: AudioRowProps) {
             (missing ? " · Reimport to play" : "")
           }
         >
-          <Music2 aria-hidden size={12} />
-          <span>{track.displayName}</span>
+          {peaks && (
+            <AudioWaveform
+              peaks={peaks}
+              width={audioPx}
+              appearance={app.preferences.appearance}
+            />
+          )}
+          <div className="dkAudioLabel">
+            <Music2 aria-hidden size={12} />
+            <span>{track.displayName}</span>
+          </div>
         </div>
       )}
       {track && audioPx > showPx && (

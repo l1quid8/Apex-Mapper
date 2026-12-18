@@ -33,6 +33,23 @@ function silentWav(seconds: number, rate = 8000): Buffer {
   return b;
 }
 
+/**
+ * A WAV whose amplitude alternates loud and quiet every quarter. The wave is
+ * a 500 Hz square (an 8-sample half-period at 8 kHz) so it sits well below
+ * the decode resampler's cut-off instead of fading out as a Nyquist tone.
+ */
+function loudQuietWav(seconds: number, rate = 8000): Buffer {
+  const b = silentWav(seconds, rate),
+    samples = Math.round(seconds * rate),
+    quarter = Math.max(1, Math.floor(samples / 4));
+  for (let i = 0; i < samples; i++) {
+    const amp = Math.floor(i / quarter) % 2 === 0 ? 24000 : 4000;
+    const sign = Math.floor(i / 8) % 2 === 0 ? 1 : -1;
+    b.writeInt16LE(sign * amp, 44 + i * 2);
+  }
+  return b;
+}
+
 const track = (page: Page) =>
   page.evaluate(
     () =>
@@ -102,6 +119,64 @@ test("imports a WAV, draws it on the shared axis and hatches the overrun", async
     barBox = (await bar.boundingBox())!;
   expect(box.x - barBox.x).toBeCloseTo(72, 0);
   expect(box.width).toBeCloseTo(72, 0);
+});
+
+test("the audio card draws the waveform inside the bar on the timeline scale", async ({
+  page,
+}) => {
+  await choose(page, "Add audio", {
+    name: "tone.wav",
+    mimeType: "audio/wav",
+    buffer: loudQuietWav(2),
+  });
+  await expect(page.getByRole("status")).toHaveText("Added tone.wav");
+  const bar = page.getByTestId("audio-bar");
+  const wave = page.getByTestId("audio-waveform");
+  await expect(wave).toBeVisible();
+  const barBox = (await bar.boundingBox())!;
+  const waveBox = (await wave.boundingBox())!;
+  // The waveform fills the card inside its 1px border, so its time axis
+  // matches the bar's width (2 s at 72 px per second).
+  expect(waveBox.x - barBox.x).toBeCloseTo(1, 0);
+  expect(waveBox.y - barBox.y).toBeCloseTo(1, 0);
+  expect(waveBox.width).toBeCloseTo(barBox.width - 2, 0);
+  expect(waveBox.height).toBeCloseTo(barBox.height - 2, 0);
+  expect(barBox.width).toBeCloseTo(144, 0);
+
+  // Loud quarters reach near the card's top and bottom; quiet quarters stay
+  // short, so the spikes follow the song's loudness over time.
+  const shape = () =>
+    page.evaluate(() => {
+      const canvas = document.querySelector<HTMLCanvasElement>(
+          '[data-testid="audio-waveform"]',
+        )!,
+        ctx = canvas.getContext("2d")!,
+        { width: w, height: h } = canvas,
+        data = ctx.getImageData(0, 0, w, h).data;
+      const extent = (from: number, to: number) => {
+        let max = 0,
+          painted = 0;
+        for (let x = Math.floor(w * from); x < Math.ceil(w * to); x++)
+          for (let y = 0; y < h; y++)
+            if (data[(y * w + x) * 4 + 3] > 0) {
+              painted++;
+              max = Math.max(max, Math.abs(y + 0.5 - h / 2));
+            }
+        return { max, painted };
+      };
+      const loud = [extent(0.05, 0.2), extent(0.55, 0.7)],
+        quiet = [extent(0.3, 0.45), extent(0.8, 0.95)],
+        span = (parts: { max: number; painted: number }[]) => ({
+          max: Math.max(...parts.map((p) => p.max)) / h,
+          painted: parts.reduce((n, p) => n + p.painted, 0),
+        });
+      return { loud: span(loud), quiet: span(quiet) };
+    });
+  await expect.poll(async () => (await shape()).loud.painted).toBeGreaterThan(0);
+  const s = await shape();
+  expect(s.loud.max).toBeGreaterThan(0.4);
+  expect(s.quiet.max).toBeGreaterThan(0);
+  expect(s.loud.max).toBeGreaterThan(s.quiet.max * 2);
 });
 
 test("volume moves by keyboard and one drag is one undo step", async ({
@@ -186,6 +261,8 @@ test("a track saved without its file offers Reimport", async ({ page }) => {
   await expect(page.getByRole("slider", { name: "Audio volume" })).toHaveValue(
     "0.5",
   );
+  // Without the file there are no samples to draw, so no waveform yet.
+  await expect(page.getByTestId("audio-waveform")).toHaveCount(0);
   await choose(page, "Reimport audio", {
     name: "gone.wav",
     mimeType: "audio/wav",
@@ -195,6 +272,7 @@ test("a track saved without its file offers Reimport", async ({ page }) => {
   await expect(
     page.getByRole("button", { name: "Reimport audio" }),
   ).toHaveCount(0);
+  await expect(page.getByTestId("audio-waveform")).toBeVisible();
 });
 
 test("changing the volume keeps the show playing", async ({ page }) => {
