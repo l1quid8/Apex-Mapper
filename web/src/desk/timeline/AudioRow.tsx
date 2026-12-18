@@ -15,7 +15,13 @@ import {
 import type { Studio } from "../../store";
 import { total, tracks } from "../../timeline";
 import { RowResizer } from "./RowResizer";
-import { decodeWaveform, waveformColumns, waveforms } from "./waveform";
+import {
+  decodeWaveform,
+  forgetWaveform,
+  rememberWaveform,
+  waveformColumns,
+  waveformFor,
+} from "./waveform";
 import "./audio-row.css";
 
 /** Same file filter as the phone picker. */
@@ -64,7 +70,13 @@ export function importAudio(app: Studio, file: File): Promise<void> {
       }
       tracks.get(file.name)?.pause();
       tracks.set(file.name, audio);
-      waveforms.delete(file.name);
+      const previous = app.doc.play.show.apexAudioTrack;
+      if (
+        previous &&
+        (previous.fileName !== file.name ||
+          Math.abs(previous.durationSeconds - audio.duration) > 0.001)
+      )
+        forgetWaveform(previous.fileName, previous.durationSeconds);
       timelineEdit(
         app,
         "Import audio",
@@ -79,7 +91,7 @@ export function importAudio(app: Studio, file: File): Promise<void> {
       app.toast("Added " + file.name);
       void waveform.then((peaks) => {
         if (peaks && app.doc.play.show.apexAudioTrack?.fileName === file.name) {
-          waveforms.set(file.name, peaks);
+          rememberWaveform(file.name, audio.duration, peaks);
           app.refresh();
         }
         resolve();
@@ -102,7 +114,7 @@ export function setVolume(app: Studio, volume: number) {
 export function removeAudio(app: Studio) {
   timelineEdit(app, "Remove audio", () => {
     const track = app.doc.play.show.apexAudioTrack;
-    if (track) waveforms.delete(track.fileName);
+    if (track) forgetWaveform(track.fileName, track.durationSeconds);
     delete app.doc.play.show.apexAudioTrack;
   });
 }
@@ -173,7 +185,9 @@ export function AudioRow({
     showPx = ticksToPx(total(app.doc.play.show.clips), scale),
     audioPx = track ? ticksToPx(track.durationSeconds * TICKS, scale) : 0,
     missing = !!track && !tracks.has(track.fileName),
-    peaks = track && !missing ? waveforms.get(track.fileName) : undefined;
+    peaks = track
+      ? waveformFor(track.fileName, track.durationSeconds)
+      : undefined;
   return (
     <div
       className="dkAudioRow"
@@ -191,7 +205,11 @@ export function AudioRow({
             " · " +
             track.durationSeconds.toFixed(2) +
             "s" +
-            (missing ? " · Reimport to play" : "")
+            (missing
+              ? peaks
+                ? " · Reimport to play"
+                : " · Reimport to play and show the waveform"
+              : "")
           }
         >
           {peaks && (
@@ -205,6 +223,9 @@ export function AudioRow({
           <div className="dkAudioLabel">
             <Music2 aria-hidden size={12} />
             <span>{track.displayName}</span>
+            {missing && !peaks && (
+              <em className="dkAudioHint">Reimport to show waveform</em>
+            )}
           </div>
         </div>
       )}

@@ -50,6 +50,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.dkAudioHint {
+  flex: none;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--muted);
+}
 /* Audio that runs past the end of the show. */
 .dkAudioOverrun {
   position: absolute;
