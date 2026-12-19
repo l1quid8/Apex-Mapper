@@ -4,13 +4,16 @@ name: retry stuck runners
 # 15 minutes and is cancelled before running a single step, which fails the whole run even
 # though no code ran. This re-runs those jobs automatically, up to two more times.
 #
+# Both workflows that can ask for a macOS runner are watched: the ios job in tests and the
+# macos-15 leg of desktop.
+#
 # Only runs GitHub marked as failed are looked at. A run cancelled because a newer push
 # replaced it ends as "cancelled", not "failure", so it is left alone. A job that started
 # any step is a real result and is never retried.
 
 on:
   workflow_run:
-    workflows: [tests]
+    workflows: [tests, desktop]
     types: [completed]
 
 permissions:
