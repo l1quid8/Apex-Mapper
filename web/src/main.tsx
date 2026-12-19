@@ -37,6 +37,7 @@ import { position, type Props } from "./controls";
 import { fitted, dist, pt, sub, type Point } from "./geometry";
 import { FocusUI } from "./Focus";
 import { Paywall } from "./PaywallSheet";
+import { DialogHost } from "./desk/Dialog";
 import { focusView } from "./focusView";
 import { nudge } from "./controls";
 import { Desktop } from "./Desktop";
@@ -713,6 +714,7 @@ function Frame() {
               </>
             )}
             <Paywall app={app} />
+            <DialogHost app={app} />
             {failure && <pre role="alert">{failure}</pre>}
           </div>
         </div>

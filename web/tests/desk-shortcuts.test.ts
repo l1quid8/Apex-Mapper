@@ -109,6 +109,7 @@ test("the platform modifier is Meta on Mac and Ctrl elsewhere", () => {
     assert.equal(match(ev("1", mod(mac)), mac), "toggleLeft");
     assert.equal(match(ev("2", mod(mac)), mac), "toggleBottom");
     assert.equal(match(ev("3", mod(mac)), mac), "toggleRight");
+    assert.equal(match(ev(",", mod(mac), "Comma"), mac), "openSettings");
   }
   assert.equal(match(ev("y", { ctrlKey: true }), false), "redo");
   assert.equal(match(ev("y", { metaKey: true }), true), null);
@@ -175,6 +176,7 @@ test("the binding list covers every command once and in the plan's order", () =>
       "toggleLeft",
       "toggleBottom",
       "toggleRight",
+      "openSettings",
       "blackout",
       "escape",
     ],

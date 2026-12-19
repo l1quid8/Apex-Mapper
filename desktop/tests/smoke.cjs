@@ -81,9 +81,10 @@ async function smoke() {
     console.log("Displays:", displays.length);
     assert.ok(displays.length);
     assert.equal(await page.locator(".dkTimeline").count(), 1);
-    // The Project panel carries the free-tier status, never the debug
-    // switches, and the brand footer with the app version.
-    await page.getByRole("tab", { name: "Project", exact: true }).click();
+    // Settings -> License & About carries the free-tier status, never the
+    // debug switches, and the brand footer with the app version.
+    await page.getByRole("button", { name: "Apex Mapper menu" }).click();
+    await page.getByRole("menuitem", { name: /Free tier/ }).click();
     await page.locator(".dtFreeTier").waitFor();
     assert.equal(await page.locator(".dtFreeTier input").count(), 0);
     assert.ok(await page.locator(".dtBrandFooter img").isVisible());
@@ -91,6 +92,7 @@ async function smoke() {
       await page.locator(".dtBrandFooter code").textContent(),
       /^Version \d+\.\d+\.\d+/,
     );
+    await page.getByRole("button", { name: "Close settings" }).click();
     // Stub only the OS picker. Exercise the real preload, IPC and disk write.
     const exportPath = path.join(profile, "smoke.mapping.json");
     await host.evaluate(({ dialog }, filePath) => {
@@ -242,7 +244,13 @@ async function smoke() {
       ctx.fillRect(0, 0, source.width, source.height);
       return source.toDataURL().split(",")[1];
     });
-    await page.getByRole("tab", { name: "Media", exact: true }).click();
+    // Opening Settings never displaced the active Media tab in the left dock.
+    assert.equal(
+      await page
+        .getByRole("tab", { name: "Media", exact: true })
+        .getAttribute("aria-selected"),
+      "true",
+    );
     await page
       .locator(".dtImport input[type=file][accept*='video']")
       .setInputFiles({

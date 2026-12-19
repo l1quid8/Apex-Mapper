@@ -17,7 +17,7 @@ import { type Scene, type Slot } from "./document";
 import { dials, effects, type Dial, type Spec } from "./catalog";
 import { clamp } from "./geometry";
 import { Pod, type Props } from "./controls";
-import { DialogHost, notice } from "./desk/Dialog";
+import { notice } from "./desk/Dialog";
 import {
   params,
   laneFor,
@@ -362,7 +362,6 @@ export function Show({ app }: Props) {
   const first = Math.floor(scroll / zoom / step);
   return (
     <>
-      <DialogHost app={app} />
       {app.mode === "Deck" &&
         app.editingReturnTicks !== null &&
         (!app.focus || !app.panel) && (

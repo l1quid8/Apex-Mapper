@@ -20,7 +20,7 @@ const start: Docks = {
   left: {
     size: 200,
     collapsed: false,
-    tabs: ["media", "surfaces", "scenes", "project"],
+    tabs: ["media", "surfaces", "scenes"],
     active: "media",
   },
   right: {
@@ -95,9 +95,7 @@ function Body({ app, panel }: { app: Studio; panel: PanelId }) {
         ? app.doc.mapping.warpViews.map(
             (w, i) => w.apexFaceName || `Surface ${i + 1}`,
           )
-        : panel === "project"
-          ? [app.doc.name, `${show.clips.length} clips`]
-          : [];
+        : [];
   // Pad with filler so every body is tall enough to scroll.
   const filler = Array.from(
     { length: 40 },

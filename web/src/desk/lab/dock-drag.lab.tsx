@@ -20,7 +20,7 @@ const initial: Docks = {
   left: {
     size: 340,
     collapsed: false,
-    tabs: ["media", "surfaces", "scenes", "project"],
+    tabs: ["media", "surfaces", "scenes"],
     active: "media",
   },
   right: {

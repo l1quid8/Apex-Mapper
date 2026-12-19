@@ -26,7 +26,7 @@ const docks = [
   {
     dock: "left" as const,
     rect: rect(0, 40, 300, 660),
-    tabs: strip("left", 8, 44, ["media", "surfaces", "scenes", "project"]),
+    tabs: strip("left", 8, 44, ["media", "surfaces", "scenes"]),
   },
   {
     dock: "right" as const,
@@ -76,8 +76,8 @@ test("the index ignores the dragged tab, matching a remove-then-insert move", ()
     dock: "left",
     index: 0,
   });
-  // project at the end, dragged to the far left of its own strip.
-  assert.deepEqual(dropTarget({ x: 2, y: 300 }, docks, "project"), {
+  // scenes at the end, dragged to the far left of its own strip.
+  assert.deepEqual(dropTarget({ x: 2, y: 300 }, docks, "scenes"), {
     dock: "left",
     index: 0,
   });

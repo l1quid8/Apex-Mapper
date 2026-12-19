@@ -12,9 +12,6 @@ const PNG = {
 
 type Lab = {
   slot: { input: { name: string } };
-  doc: { name: string };
-  preferences: Record<string, unknown>;
-  undo: () => void;
 };
 const lab = <T>(page: Page, read: (app: Lab) => T) =>
   page.evaluate(
@@ -32,13 +29,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/?desktop&lab=panels-a");
 });
 
-async function show(
-  page: Page,
-  panel: "Media" | "Project",
-  w: number,
-  h: number,
-) {
-  await page.getByRole("radio", { name: panel, exact: true }).check();
+async function show(page: Page, w: number, h: number) {
   await page.getByLabel("Panel width").fill(String(w));
   await page.getByLabel("Panel height").fill(String(h));
   const frame = page.getByTestId("panel-frame");
@@ -109,7 +100,7 @@ const sizes: [number, number][] = [
 ];
 
 test("media panel works without its own heading", async ({ page }) => {
-  const frame = await show(page, "Media", 288, 900);
+  const frame = await show(page, 288, 900);
   const panel = frame.getByRole("region", { name: "Media library" });
   await expect(panel).toBeVisible();
   await expect(panel.getByRole("heading")).toHaveCount(0);
@@ -135,7 +126,7 @@ test("media panel works without its own heading", async ({ page }) => {
 test("media panel imports, lists, removes and relinks a file", async ({
   page,
 }) => {
-  const frame = await show(page, "Media", 288, 900);
+  const frame = await show(page, 288, 900);
   const panel = frame.getByRole("region", { name: "Media library" });
   await panel.locator(".dtFile input").first().setInputFiles(PNG);
   await expect
@@ -160,40 +151,12 @@ test("media panel imports, lists, removes and relinks a file", async ({
   await expect(panel.getByLabel("Missing · wall.png")).toHaveCount(0);
 });
 
-test("project panel renames, sets preferences and stays one undo step", async ({
-  page,
-}) => {
-  const frame = await show(page, "Project", 288, 900);
-  const panel = frame.getByRole("region", { name: "Project settings" });
-  await expect(panel.getByRole("heading", { name: "Project" })).toHaveCount(0);
-  const name = panel.getByLabel("Name", { exact: true });
-  await name.fill("Gala");
-  await name.press("Enter");
-  expect(await lab(page, (app) => app.doc.name)).toBe("Gala");
-  await lab(page, (app) => app.undo());
-  await expect(name).toHaveValue(await lab(page, (app) => app.doc.name));
-  expect(await lab(page, (app) => app.doc.name)).not.toBe("Gala");
-
-  await panel.getByRole("button", { name: "30 fps" }).click();
-  await expect(panel.getByRole("button", { name: "30 fps" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
-  expect(await lab(page, (app) => app.preferences.targetFPS)).toBe(30);
-  const border = panel.getByRole("checkbox", { name: "Outer border" });
-  const before = await border.isChecked();
-  await border.press("Space");
-  await expect(border).toBeChecked({ checked: !before });
-  expect(await lab(page, (app) => app.preferences.showBorder)).toBe(!before);
-  await expect(panel.getByRole("button", { name: "Export" })).toBeVisible();
-});
-
 test("media panel fits every dock size and reflows its tiles", async ({
   page,
 }) => {
   let last = 0;
   for (const [w, h] of sizes) {
-    const frame = await show(page, "Media", w, h);
+    const frame = await show(page, w, h);
     const panel = frame.getByRole("region", { name: "Media library" });
     expect(await overflow(frame), `${w}x${h} overflow`).toEqual([]);
     for (const control of [
@@ -213,30 +176,14 @@ test("media panel fits every dock size and reflows its tiles", async ({
       last = count;
     }
   }
-  await show(page, "Media", 200, 720);
+  await show(page, 200, 720);
   expect(await columns(page)).toBe(2);
-  await show(page, "Media", 560, 900);
+  await show(page, 560, 900);
   expect(await columns(page)).toBeGreaterThanOrEqual(4);
 });
 
-test("project panel fits every dock size", async ({ page }) => {
-  for (const [w, h] of sizes) {
-    const frame = await show(page, "Project", w, h);
-    const panel = frame.getByRole("region", { name: "Project settings" });
-    expect(await overflow(frame), `${w}x${h} overflow`).toEqual([]);
-    for (const control of [
-      panel.getByLabel("Name", { exact: true }),
-      panel.getByRole("button", { name: "30 fps" }),
-      panel.getByRole("button", { name: "60 fps" }),
-      panel.getByRole("checkbox", { name: "Disable animations" }),
-      panel.getByRole("button", { name: "Export" }),
-    ])
-      await reachable(frame, control);
-  }
-});
-
-test("both panels are operable from the keyboard", async ({ page }) => {
-  let frame = await show(page, "Media", 288, 900);
+test("media panel is operable from the keyboard", async ({ page }) => {
+  const frame = await show(page, 288, 900);
   const search = frame.getByPlaceholder("Search visuals and media");
   await search.focus();
   await page.keyboard.press("Tab");
@@ -245,14 +192,4 @@ test("both panels are operable from the keyboard", async ({ page }) => {
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
   await expect(all).toHaveAttribute("aria-pressed", "false");
-
-  frame = await show(page, "Project", 288, 900);
-  const name = frame.getByLabel("Name", { exact: true });
-  await name.focus();
-  await page.keyboard.press("Tab");
-  const fps30 = frame.getByRole("button", { name: "30 fps" });
-  await expect(fps30).toBeFocused();
-  await page.keyboard.press("Enter");
-  await expect(fps30).toHaveAttribute("aria-pressed", "true");
-  expect(await lab(page, (app) => app.preferences.targetFPS)).toBe(30);
 });

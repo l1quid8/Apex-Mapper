@@ -1,15 +1,11 @@
-// Bench for the Media and Project dock panels: pick a panel and give it any
-// dock size, from a 200px side dock to a 92px-high full-width bottom dock.
+// Bench for the Media dock panel: give it any dock size, from a 200px side
+// dock to a 92px-high full-width bottom dock.
 import { useState } from "react";
 import type { Studio } from "../../store";
 import { MediaPanel } from "../panels/MediaPanel";
-import { ProjectPanel } from "../panels/ProjectPanel";
-
-const panels = ["Media", "Project"] as const;
 
 export default function PanelsALab({ app }: { app: Studio }) {
-  const [panel, setPanel] = useState<(typeof panels)[number]>("Media"),
-    [width, setWidth] = useState(288),
+  const [width, setWidth] = useState(288),
     [height, setHeight] = useState(900);
   const size = (label: string, value: number, set: (n: number) => void) => (
     <label className="dtField">
@@ -27,22 +23,6 @@ export default function PanelsALab({ app }: { app: Studio }) {
       <div
         style={{ display: "flex", gap: 12, padding: "4px 8px", flex: "none" }}
       >
-        <fieldset
-          style={{ display: "flex", gap: 8, border: 0, margin: 0, padding: 0 }}
-        >
-          <legend className="srOnly">Panel</legend>
-          {panels.map((name) => (
-            <label key={name} className="dtField">
-              <input
-                type="radio"
-                name="panel"
-                checked={panel === name}
-                onChange={() => setPanel(name)}
-              />
-              {name}
-            </label>
-          ))}
-        </fieldset>
         {size("Panel width", width, setWidth)}
         {size("Panel height", height, setHeight)}
       </div>
@@ -57,11 +37,7 @@ export default function PanelsALab({ app }: { app: Studio }) {
           outline: "1px solid var(--line)",
         }}
       >
-        {panel === "Media" ? (
-          <MediaPanel app={app} />
-        ) : (
-          <ProjectPanel app={app} />
-        )}
+        <MediaPanel app={app} />
       </div>
     </>
   );

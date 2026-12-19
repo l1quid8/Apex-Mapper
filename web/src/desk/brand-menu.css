@@ -1,0 +1,72 @@
+/* Brand lockup launcher button and jump-to-section menu in the desktop top bar. */
+.dkBrandWrap {
+  flex: none;
+}
+.dtRoot .dkBrandTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px 2px 4px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+}
+.dtRoot .dkBrandTrigger:hover,
+.dtRoot .dkBrandTrigger.on {
+  background: var(--ui-veil-3-9);
+  border-color: var(--line);
+}
+.dtRoot .dkBrandChevron {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.dtRoot .dkBrandTrigger.on .dkBrandChevron {
+  transform: rotate(180deg);
+}
+.dkBrandMenu {
+  width: 272px;
+}
+.dkBrandItemLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.dkBrandPill {
+  flex: none;
+  padding: 2px 7px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--muted);
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dkBrandPill.live {
+  border-color: var(--volt);
+  color: var(--ui-text);
+}
+.dkBrandKbd {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.dkBrandLicense {
+  font-size: 12px;
+  color: var(--ui-panel-label);
+}
+.dkBrandVersion {
+  padding: 6px 10px 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  user-select: text;
+}

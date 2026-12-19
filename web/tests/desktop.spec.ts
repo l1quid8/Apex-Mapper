@@ -152,8 +152,10 @@ test("surfaces list adds, duplicates and deletes a mapped surface", async ({
   page,
 }) => {
   // Unlocked, so the free-tier shape cap stays out of the way (paywall.spec.ts covers it).
-  await page.getByRole("tab", { name: "Project", exact: true }).click();
+  await page.getByRole("button", { name: "Apex Mapper menu" }).click();
+  await page.getByRole("menuitem", { name: /Free tier/ }).click();
   await page.getByLabel("Pretend unlocked").check();
+  await page.getByRole("button", { name: "Close settings" }).click();
   await page.getByRole("tab", { name: "Surfaces", exact: true }).click();
   const surfaces = page.getByRole("region", { name: "Surfaces" });
   const count = surfaces.locator(".dtSurface");

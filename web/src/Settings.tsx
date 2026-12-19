@@ -8,7 +8,12 @@ import { Pod, Ticks, type Props } from "./controls";
 import { formatBytes } from "./media";
 import type { Studio } from "./store";
 import { noticeOverCap, UnlockRows } from "./PaywallSheet";
-import { ask, DialogHost } from "./desk/Dialog";
+import { ask } from "./desk/Dialog";
+import {
+  frameRateNote,
+  frameRateOptions,
+  preferenceToggles,
+} from "./preferencesSchema";
 export function download(app: Studio): Promise<void> {
   const bridge = window.mapperDisplays;
   return exportDoc(
@@ -47,16 +52,6 @@ export function rename(app: Studio) {
     app.edit("Rename project", () => (app.doc.name = name)),
   );
 }
-const bools = {
-  showBorder: "Outer border",
-  miniMapThumbnails: "Mini map thumbnails",
-  disableAppAnimations: "Disable app animations",
-  showProjectNameInTopBar: "Show project name",
-  enableMaskMode: "Mask mode",
-  showShapeOutlineInCrop: "Crop outline",
-  muteImportedVideos: "Mute imported videos",
-  invertedLayerOrder: "Invert layer order",
-} as const;
 export function MediaLibrary({ app }: Props) {
   const rows = [...app.mediaEntries.values()].sort(
     (a, b) =>
@@ -122,12 +117,7 @@ export function MediaLibrary({ app }: Props) {
   );
 }
 export function Settings(props: Props & { openBench?: () => void }) {
-  return (
-    <>
-      <DialogHost app={props.app} />
-      <Panel {...props} />
-    </>
-  );
+  return <Panel {...props} />;
 }
 function Panel({ app, openBench }: Props & { openBench?: () => void }) {
   const p = app.preferences,
@@ -328,33 +318,22 @@ function Panel({ app, openBench }: Props & { openBench?: () => void }) {
       <AppearancePicker app={app} />
       <h4>Accent color</h4>
       <AccentPicker app={app} />
-      {(Object.keys(bools) as (keyof typeof bools)[]).map((k) => (
-        <label key={k}>
-          {bools[k]}
+      {preferenceToggles.map(({ key, label }) => (
+        <label key={key}>
+          {label}
           <input
             type="checkbox"
-            checked={p[k]}
+            checked={p[key]}
             onChange={() => {
-              p[k] = !p[k];
+              p[key] = !p[key];
               app.savePrefs();
             }}
           />
         </label>
       ))}
       {orientation}
-      <label>
-        Frame rate
-        <select
-          value={p.targetFPS}
-          onChange={(e) => {
-            p.targetFPS = +e.target.value;
-            app.savePrefs();
-          }}
-        >
-          <option>30</option>
-          <option>60</option>
-        </select>
-      </label>
+      <h4>Target frame rate</h4>
+      <FrameRatePicker app={app} />
       <label>
         Resolution
         <select
@@ -435,6 +414,41 @@ function Panel({ app, openBench }: Props & { openBench?: () => void }) {
   );
 }
 
+/**
+ * 30 or 60 fps target for the render loop, with a plain note on render cost.
+ * Shared by mobile/web Preferences and the desktop Settings dialog.
+ */
+export function FrameRatePicker({
+  app,
+  segmented = false,
+}: {
+  app: Studio;
+  segmented?: boolean;
+}) {
+  const p = app.preferences;
+  return (
+    <div className="fpsField" role="group" aria-label="Target frame rate">
+      <div className={segmented ? "dtSeg" : "row"}>
+        {frameRateOptions.map((fps) => (
+          <button
+            key={fps}
+            type="button"
+            className={p.targetFPS === fps ? "on" : ""}
+            aria-pressed={p.targetFPS === fps}
+            onClick={() => {
+              p.targetFPS = fps;
+              app.savePrefs();
+            }}
+          >
+            {fps} fps
+          </button>
+        ))}
+      </div>
+      <p className="fpsNote">{frameRateNote}</p>
+    </div>
+  );
+}
+
 const appearanceOptions: { id: Appearance; label: string }[] = [
   { id: "light", label: "Light" },
   { id: "dark", label: "Dark" },
@@ -448,7 +462,11 @@ const appearanceOptions: { id: Appearance; label: string }[] = [
 export function AppearancePicker({ app }: { app: Studio }) {
   const p = app.preferences;
   return (
-    <div className="row appearanceRow" role="radiogroup" aria-label="Appearance">
+    <div
+      className="row appearanceRow"
+      role="radiogroup"
+      aria-label="Appearance"
+    >
       {appearanceOptions.map((option) => (
         <button
           key={option.id}
