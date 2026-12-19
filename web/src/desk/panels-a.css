@@ -258,7 +258,7 @@
 }
 .dkPhones button.on {
   background: var(--volt);
-  color: var(--ink);
+  color: var(--volt-ink);
 }
 .dkPhones button.warn {
   color: var(--red);
@@ -394,7 +394,8 @@
   overflow-wrap: anywhere;
   white-space: normal;
 }
-.dkPhonesSelf, .dkPhonesAsk {
+.dkPhonesSelf,
+.dkPhonesAsk {
   overflow-wrap: anywhere;
   min-width: 0;
 }

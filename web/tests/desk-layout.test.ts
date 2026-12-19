@@ -64,13 +64,7 @@ test("presets: one per preset name, all well formed", () => {
 
 test("presets: Standard", () => {
   const { docks } = presets.Standard;
-  assert.deepEqual(docks.left.tabs, [
-    "media",
-    "surfaces",
-    "scenes",
-    "project",
-    "phones",
-  ]);
+  assert.deepEqual(docks.left.tabs, ["media", "surfaces", "scenes"]);
   assert.equal(docks.left.active, "media");
   assert.deepEqual(docks.right.tabs, ["mixer", "tune", "crop", "fx"]);
   assert.equal(docks.right.active, "mixer");
@@ -105,7 +99,7 @@ test("presets: Perform collapses both sides with a short bottom", () => {
 
 test("presets: Mapping", () => {
   const { docks } = presets.Mapping;
-  assert.deepEqual(docks.left.tabs, ["surfaces", "media", "project", "phones"]);
+  assert.deepEqual(docks.left.tabs, ["surfaces", "media"]);
   assert.equal(docks.left.active, "surfaces");
   assert.deepEqual(docks.right.tabs, ["mixer", "tune", "crop", "fx", "scenes"]);
   assert.equal(docks.right.active, "mixer");
@@ -122,7 +116,7 @@ test("initialStore is Standard with nothing saved and is a fresh copy", () => {
   assert.deepEqual(store.saved, []);
   store.current.docks.left.tabs.push("timeline");
   assert.deepEqual(initialStore().current, presets.Standard);
-  assert.equal(presets.Standard.docks.left.tabs.length, 5);
+  assert.equal(presets.Standard.docks.left.tabs.length, 3);
 });
 
 /* ── resize / collapse ───────────────────────────────────────────────── */
@@ -257,7 +251,7 @@ test("move refuses docks not in allowedDocks", () => {
 test("move appends to the target, removes from the source and fixes active", () => {
   const next = reduce(fresh(), { type: "move", panel: "media", to: "right" });
   const { left, right } = next.current.docks;
-  assert.deepEqual(left.tabs, ["surfaces", "scenes", "project", "phones"]);
+  assert.deepEqual(left.tabs, ["surfaces", "scenes"]);
   assert.equal(left.active, "surfaces");
   assert.deepEqual(right.tabs, ["mixer", "tune", "crop", "fx", "media"]);
   assert.equal(right.active, "media");
@@ -273,9 +267,9 @@ test("move keeps the source's active tab when another tab leaves", () => {
 
 test("move of the last-but-active tab picks its left neighbour", () => {
   let store = fresh();
-  store = reduce(store, { type: "activate", dock: "left", panel: "project" });
-  store = reduce(store, { type: "move", panel: "project", to: "right" });
-  assert.equal(store.current.docks.left.active, "scenes");
+  store = reduce(store, { type: "activate", dock: "left", panel: "scenes" });
+  store = reduce(store, { type: "move", panel: "scenes", to: "right" });
+  assert.equal(store.current.docks.left.active, "surfaces");
 });
 
 test("move inserts at index", () => {
@@ -290,8 +284,6 @@ test("move inserts at index", () => {
     "fx",
     "surfaces",
     "scenes",
-    "project",
-    "phones",
   ]);
   assert.deepEqual(next.current.docks.right.tabs, ["mixer", "tune", "crop"]);
   const clamped = reduce(fresh(), {
@@ -332,14 +324,12 @@ test("move within the same dock reorders", () => {
     type: "move",
     panel: "media",
     to: "left",
-    index: 3,
+    index: 2,
   });
   assert.deepEqual(next.current.docks.left.tabs, [
     "surfaces",
     "scenes",
-    "project",
     "media",
-    "phones",
   ]);
   assertWellFormed(next.current);
 });
@@ -609,8 +599,6 @@ test("parse removes duplicates, first wins", () => {
     "media",
     "surfaces",
     "scenes",
-    "project",
-    "phones",
   ]);
   assert.deepEqual(store.current.docks.right.tabs, [
     "mixer",
@@ -635,12 +623,48 @@ test("parse appends missing panels to their Standard dock", () => {
     "scenes",
     "media",
     "surfaces",
-    "project",
-    "phones",
   ]);
   assert.equal(store.current.docks.left.active, "scenes");
   assert.deepEqual(store.current.docks.bottom.tabs, ["timeline"]);
   assert.equal(store.current.docks.bottom.active, "timeline");
+});
+
+test("parse strips retired project and phones panels from saved layouts", () => {
+  const legacy = JSON.stringify({
+    version: 1,
+    current: {
+      name: "Standard",
+      docks: {
+        left: {
+          size: 288,
+          collapsed: false,
+          tabs: ["media", "surfaces", "scenes", "project", "phones"],
+          active: "phones",
+        },
+        right: {
+          size: 320,
+          collapsed: false,
+          tabs: ["mixer", "tune", "crop", "fx"],
+          active: "mixer",
+        },
+        bottom: {
+          size: 280,
+          collapsed: false,
+          tabs: ["timeline"],
+          active: "timeline",
+        },
+      },
+    },
+    saved: [],
+  });
+  const store = parse(legacy);
+  assertWellFormed(store.current);
+  assert.deepEqual(store.current.docks.left.tabs, [
+    "media",
+    "surfaces",
+    "scenes",
+  ]);
+  assert.equal(store.current.docks.left.active, "media");
 });
 
 test("parse moves a panel out of a dock it is not allowed in", () => {

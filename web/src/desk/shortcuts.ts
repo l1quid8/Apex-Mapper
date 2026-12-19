@@ -26,6 +26,7 @@ export type Command =
   | "toggleLeft"
   | "toggleRight"
   | "toggleBottom"
+  | "openSettings"
   | "blackout"
   | "escape";
 
@@ -56,6 +57,7 @@ export const bindings: { command: Command; keys: string; label: string }[] = [
     label: "Show / hide bottom dock",
   },
   { command: "toggleRight", keys: "⌘/Ctrl+3", label: "Show / hide right dock" },
+  { command: "openSettings", keys: "⌘/Ctrl+,", label: "Settings" },
   { command: "blackout", keys: "H", label: "Hide / show HUD" },
   { command: "escape", keys: "Escape", label: "Close / deselect" },
 ];
@@ -94,6 +96,7 @@ export function match(e: KeyLike, mac: boolean): Command | null {
     if (e.shiftKey) return null;
     if (l === "y" && !mac) return "redo";
     if (l === "d") return "duplicate";
+    if (e.key === "," || e.code === "Comma") return "openSettings";
     const digit = /^Digit[0-9]$/.test(e.code) ? e.code.slice(5) : e.key;
     if (digit === "1") return "toggleLeft";
     if (digit === "2") return "toggleBottom";

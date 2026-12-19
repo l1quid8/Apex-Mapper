@@ -12,15 +12,19 @@ test.beforeEach(async ({ page }) => {
 // notice lives in the output bar: a short chip there and the full line inside
 // the Output settings popover.
 async function showNotice(page: Page) {
-  // The debug unlock is in the Project panel, the surface list in Surfaces.
-  await page.getByRole("tab", { name: "Project", exact: true }).click();
+  // The debug unlock is in Settings -> License & About, the surface list in Surfaces.
+  await page.getByRole("button", { name: "Apex Mapper menu" }).click();
+  await page.getByRole("menuitem", { name: /Free tier/ }).click();
   await page.getByLabel("Pretend unlocked").check();
+  await page.getByRole("button", { name: "Close settings" }).click();
   await page.getByRole("tab", { name: "Surfaces", exact: true }).click();
   const surfaces = page.getByRole("region", { name: "Surfaces" });
   const add = surfaces.getByRole("button", { name: "Add", exact: true });
   for (let i = 0; i < 3; i++) await add.click();
-  await page.getByRole("tab", { name: "Project", exact: true }).click();
+  await page.getByRole("button", { name: "Apex Mapper menu" }).click();
+  await page.getByRole("menuitem", { name: /Unlocked/ }).click();
   await page.getByLabel("Pretend unlocked").uncheck();
+  await page.getByRole("button", { name: "Close settings" }).click();
   const output = page.getByRole("region", { name: "Projector output" });
   const chip = output.getByRole("button", { name: /^Watermark on/ });
   await expect(chip).toBeVisible();

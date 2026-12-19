@@ -19,7 +19,6 @@ import {
   Minus,
   Plus,
   Redo2,
-  Smartphone,
   Sparkles,
   Trash2,
   Undo2,
@@ -31,9 +30,6 @@ import { resolve, total } from "./timeline";
 import type { Studio } from "./store";
 import { Projector } from "./Projector";
 import { OutputBar } from "./desk/OutputBar";
-import lockup from "../../ios/ApexMapper/Resources/Assets.xcassets/ApexMapperHorizontal.imageset/ApexMapperHorizontal@2x.png";
-import mark from "../../ios/ApexMapper/Resources/Assets.xcassets/ApexMapperMark.imageset/ApexMapperMark@1x.png";
-import { version } from "../../desktop/package.json";
 import { Import, download, rename } from "./Settings";
 import { Paywall, noticeOverCap } from "./PaywallSheet";
 import { Stage } from "./Stage";
@@ -42,8 +38,10 @@ import { Tune } from "./Tune";
 import { Crop } from "./Crop";
 import { Effects } from "./Effects";
 import { MediaPanel } from "./desk/panels/MediaPanel";
-import { ProjectPanel } from "./desk/panels/ProjectPanel";
-import { PhonesPanel } from "./desk/panels/PhonesPanel";
+import { BrandMenu } from "./desk/BrandMenu";
+import { PhonesPopover } from "./desk/PhonesPopover";
+import { SettingsDialog, type SettingsSection } from "./desk/SettingsDialog";
+import { useRemote } from "./desk/useRemote";
 import "./desktop.css";
 import "./desktop-mixer-animate.css";
 import { AnimateButton } from "./AnimateButton";
@@ -53,7 +51,7 @@ import { animated, setAnimated } from "./desk/keys";
 import "./desktop-fx.css";
 import "./desktop-watermark.css";
 import "./desktop-fx-animate.css";
-import { dockIds, type PanelId, type Selection } from "./desk/contracts";
+import { type PanelId, type Selection } from "./desk/contracts";
 import { ask, DialogHost } from "./desk/Dialog";
 import { LayoutMenu } from "./desk/LayoutMenu";
 import { isModified } from "./desk/layout";
@@ -261,22 +259,6 @@ function Scenes({ app }: { app: Studio }) {
       <ScenesPanel app={app} />
     </section>
   );
-}
-
-/* ── Project settings ─────────────────────────────────────────────────── */
-
-function Project({ app, onPhones }: { app: Studio; onPhones: () => void }) {
-  return (
-    <div className="dtPanel dkHost">
-      <ProjectPanel app={app} onPhones={onPhones} />
-    </div>
-  );
-}
-
-/* ── Phones ───────────────────────────────────────────────────────────── */
-
-function Phones() {
-  return <PhonesPanel />;
 }
 
 /* ── Surfaces ─────────────────────────────────────────────────────────── */
@@ -589,18 +571,23 @@ function Canvas({
 
 /* ── Help ─────────────────────────────────────────────────────────────── */
 
-function Help() {
-  const [open, setOpen] = useState(false);
+function Help({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
     const away = (e: Event) => {
-      if (!box.current?.contains(e.target as Node)) setOpen(false);
+      if (!box.current?.contains(e.target as Node)) onOpenChange(false);
     };
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.stopPropagation();
-      setOpen(false);
+      onOpenChange(false);
     };
     document.addEventListener("pointerdown", away);
     window.addEventListener("keydown", key, true);
@@ -608,7 +595,7 @@ function Help() {
       document.removeEventListener("pointerdown", away);
       window.removeEventListener("keydown", key, true);
     };
-  }, [open]);
+  }, [open, onOpenChange]);
   return (
     <div className="dkHelp" ref={box}>
       <button
@@ -616,7 +603,7 @@ function Help() {
         aria-label="Keyboard shortcuts"
         title="Keyboard shortcuts"
         aria-expanded={open}
-        onClick={() => setOpen(!open)}
+        onClick={() => onOpenChange(!open)}
       >
         <Keyboard />
       </button>
@@ -647,10 +634,16 @@ export function Desktop({
   const frame = useRef<HTMLDivElement>(null),
     [, bump] = useReducer((n: number) => n + 1, 0),
     [picked, setSelection] = useState<Selection>(noSelection),
+    [settingsSection, setSettingsSection] = useState<SettingsSection | null>(
+      null,
+    ),
+    [phonesOpen, setPhonesOpen] = useState(false),
+    [helpOpen, setHelpOpen] = useState(false),
     zoom = useRef<TimelineControls | null>(null);
   // The store talks back through app.refresh; in the desktop shell that is a
   // re-render of this component, exactly like the phone shell does it.
   app.refresh = bump;
+  const remote = useRemote();
   const { store, dispatch, close } = useLayout(app);
   useLayoutEffect(() => {
     app.frame = frame.current!;
@@ -693,19 +686,18 @@ export function Desktop({
       dock,
       collapsed: !store.current.docks[dock].collapsed,
     });
-  // Phones lives in a dock already, so the top-bar button only reveals its tab
-  // and opens the dock if it was folded away.
-  const showPhones = () => {
-    const dock = dockIds.find((id) =>
-      store.current.docks[id].tabs.includes("phones"),
-    );
-    if (!dock) return;
-    const state = store.current.docks[dock];
-    // `activate` folds an already-active tab away; the top-bar button should
-    // only ever reveal Phones, never hide it.
-    if (state.collapsed) dispatch({ type: "collapse", dock, collapsed: false });
-    if (state.active !== "phones")
-      dispatch({ type: "activate", dock, panel: "phones" });
+  const openSettings = (section: SettingsSection) => {
+    setPhonesOpen(false);
+    setHelpOpen(false);
+    setSettingsSection(section);
+  };
+  const openPhones = (next: boolean) => {
+    if (next) setHelpOpen(false);
+    setPhonesOpen(next);
+  };
+  const openHelp = (next: boolean) => {
+    if (next) setPhonesOpen(false);
+    setHelpOpen(next);
   };
   // Stepping the playhead previews the show; Stage keeps its handles instead.
   const go = (ticks: number) => {
@@ -756,6 +748,7 @@ export function Desktop({
       toggleLeft: () => toggleDock("left"),
       toggleRight: () => toggleDock("right"),
       toggleBottom: () => toggleDock("bottom"),
+      openSettings: () => openSettings("general"),
       blackout: () => {
         app.black = !app.black;
         app.refresh();
@@ -782,18 +775,6 @@ export function Desktop({
         return <Surfaces app={app} />;
       case "scenes":
         return <Scenes app={app} />;
-      case "project":
-        return (
-          <>
-            <Project app={app} onPhones={showPhones} />
-            <footer className="dtBrandFooter">
-              <img src={lockup} alt="Apex Mapper" height="40" />
-              <code>Version {version}</code>
-            </footer>
-          </>
-        );
-      case "phones":
-        return <Phones />;
       case "mixer":
         return (
           <div className="dtInspectorBody">
@@ -836,30 +817,31 @@ export function Desktop({
   return (
     <main className="dtRoot" data-mode={app.mode.toLowerCase()}>
       <header className="dtTop">
-        <picture className="dtBrand">
-          <source media="(max-width: 1180px)" srcSet={mark} />
-          <img src={lockup} alt="Apex Mapper" height="36" />
-        </picture>
+        <BrandMenu
+          app={app}
+          remote={remote}
+          onOpenSettings={openSettings}
+          onOpenShortcuts={() => openHelp(true)}
+        />
         <ProjectMenu app={app} />
         <History app={app} />
         <Workspaces app={app} />
         <span className="dtGrow" />
         <Transport app={app} />
         <span className="dtGrow" />
-        <button
-          className="dtIcon dtPhones"
-          aria-label="Phones"
-          title="Phones"
-          onClick={showPhones}
-        >
-          <Smartphone />
-        </button>
+        <PhonesPopover
+          remote={remote}
+          open={phonesOpen}
+          onOpenChange={openPhones}
+          modalOpen={!!app.paywallReason || settingsSection !== null}
+          onOpenSettings={() => openSettings("phones")}
+        />
         <LayoutMenu
           store={store}
           dispatch={dispatch}
           modified={isModified(store)}
         />
-        <Help />
+        <Help open={helpOpen} onOpenChange={openHelp} />
       </header>
       <Output app={app} screen={screen} />
       <Workspace store={store} dispatch={dispatch} render={panel}>
@@ -869,6 +851,14 @@ export function Desktop({
       {!window.mapperDisplays && (
         <canvas ref={screen} className="dtClean" aria-hidden="true" />
       )}
+      <SettingsDialog
+        app={app}
+        remote={remote}
+        section={settingsSection}
+        onSection={setSettingsSection}
+        onClose={() => setSettingsSection(null)}
+        onOpenPhonesPopover={() => openPhones(true)}
+      />
       <Paywall app={app} />
       <DialogHost app={app} />
       <footer className="dtStatus" role="status">

@@ -1,14 +1,12 @@
-// Electron has no window.prompt. Keep the native prompt in browser layouts.
+// Non-blocking rename dialog used in both Electron and browser layouts.
+// Native window.prompt() stalls the projector render loop and does not exist
+// in Electron, so every rename uses a modal <dialog>.
 export function requestName(
   label: string,
   current: string,
   save: (name: string) => void,
 ) {
-  if (!window.mapperDisplays) {
-    const name = prompt(label, current)?.trim();
-    if (name) save(name);
-    return;
-  }
+  const prior = document.activeElement as HTMLElement | null;
   const dialog = document.createElement("dialog");
   const form = document.createElement("form");
   const caption = document.createElement("label");
@@ -37,7 +35,10 @@ export function requestName(
     save(name);
   };
   dialog.append(form);
-  dialog.onclose = () => dialog.remove();
+  dialog.onclose = () => {
+    dialog.remove();
+    if (prior?.isConnected && prior !== document.body) prior.focus();
+  };
   document.body.append(dialog);
   dialog.showModal();
   input.select();

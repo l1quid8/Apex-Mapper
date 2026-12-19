@@ -1,0 +1,98 @@
+/* Floating Phones pairing popover, top-bar trigger, and incoming approval
+   banner. Mirrors OutputBar's popover surface and elevation. */
+.dkPhonesWrap {
+  position: relative;
+  flex: none;
+}
+.dkPhonesTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dkPhonesTrigger.pending {
+  border-color: var(--volt);
+}
+.dkPhonesTriggerDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ui-output-idle-dot);
+  flex: none;
+}
+.dkPhonesTriggerDot.live {
+  background: var(--volt);
+  box-shadow: 0 0 8px var(--volt);
+}
+.dkPhonesTriggerDot.pending {
+  background: var(--volt);
+  box-shadow: 0 0 10px var(--volt);
+}
+.dkPhonesTriggerLabel {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+/* Keep the top bar free of horizontal overflow on compact desktop widths. */
+@media (max-width: 1260px) {
+  .dkPhonesTriggerLabel {
+    display: none;
+  }
+}
+.dkPhonesPopover {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 45;
+  width: min(332px, calc(100vw - 24px));
+  max-height: min(620px, calc(100dvh - 76px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--ui-popover-background);
+  box-shadow: 0 16px 40px var(--ui-shadow-66-7);
+}
+.dkPhonesPopover .dkPhonesBody {
+  padding: 12px 14px;
+}
+.dkPhonesBanner {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 44;
+  width: min(312px, calc(100vw - 24px));
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--volt);
+  background: var(--ui-popover-background);
+  box-shadow: 0 16px 40px var(--ui-shadow-66-7);
+}
+.dkPhonesBannerCopy {
+  display: grid;
+  gap: 3px;
+}
+.dkPhonesBannerCopy b {
+  font-size: 12.5px;
+  color: var(--ui-text);
+}
+.dkPhonesBannerCopy span {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ui-panel-label);
+}
+.dkPhonesFoot {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.dkPhonesSettingsBtn {
+  width: 100%;
+  justify-content: flex-start;
+  color: var(--ui-panel-label);
+}
+.dkPhonesSettingsBtn:hover {
+  color: var(--ui-text);
+}

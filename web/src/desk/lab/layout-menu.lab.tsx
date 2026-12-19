@@ -25,11 +25,7 @@ const dock = (
 const preset = (name: string, collapsed: Partial<Record<string, boolean>>) => ({
   name,
   docks: {
-    left: dock(
-      "left",
-      ["media", "surfaces", "scenes", "project"],
-      collapsed.left,
-    ),
+    left: dock("left", ["media", "surfaces", "scenes"], collapsed.left),
     right: dock("right", ["mixer", "tune", "crop", "fx"], collapsed.right),
     bottom: dock("bottom", ["timeline"], collapsed.bottom),
   },

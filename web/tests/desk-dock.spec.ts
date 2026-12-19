@@ -17,7 +17,7 @@ test("each dock shows its tabs and mounts only the active panel", async ({
   const left = dock(page, "Left");
   await expect(left).toHaveAttribute("data-dock", "left");
   const tabs = left.getByRole("tab");
-  await expect(tabs).toHaveText(["Media", "Surfaces", "Scenes", "Project"]);
+  await expect(tabs).toHaveText(["Media", "Surfaces", "Scenes"]);
   await expect(left.getByRole("tab", { name: "Media" })).toHaveAttribute(
     "aria-selected",
     "true",
@@ -101,11 +101,11 @@ test("tabs use a roving tabindex with arrow keys, Home and End", async ({
   );
   await expect(media).toHaveAttribute("tabindex", "-1");
   await page.keyboard.press("End");
-  await expect(left.getByRole("tab", { name: "Project" })).toBeFocused();
+  await expect(left.getByRole("tab", { name: "Scenes" })).toBeFocused();
   await page.keyboard.press("ArrowRight");
   await expect(media).toBeFocused();
   await page.keyboard.press("ArrowLeft");
-  await expect(left.getByRole("tab", { name: "Project" })).toBeFocused();
+  await expect(left.getByRole("tab", { name: "Scenes" })).toBeFocused();
   await page.keyboard.press("Home");
   await expect(media).toBeFocused();
   await page.keyboard.press("ArrowRight");
@@ -187,12 +187,12 @@ test("the timeline offers no other dock", async ({ page }) => {
 
 test("an empty dock renders nothing", async ({ page }) => {
   const left = dock(page, "Left");
-  for (const name of ["Media", "Surfaces", "Scenes", "Project"]) {
+  for (const name of ["Media", "Surfaces", "Scenes"]) {
     await left.getByRole("button", { name: "Move " + name }).click();
     await page.getByRole("menuitem", { name: "Move to right" }).click();
   }
   await expect(page.locator('[data-dock="left"]')).toHaveCount(0);
-  await expect(dock(page, "Right").getByRole("tab")).toHaveCount(8);
+  await expect(dock(page, "Right").getByRole("tab")).toHaveCount(7);
 });
 
 test("tabs that do not fit scroll horizontally without wrapping", async ({

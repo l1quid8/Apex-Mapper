@@ -103,24 +103,28 @@ test("a light accent still reads as accent text on a light panel", async ({
   expect(text).toBe("rgb(91, 107, 26)");
 });
 
-test("desktop Project panel places Appearance directly above Accent color", async ({
+test("desktop Settings Appearance places Appearance directly above Accent color", async ({
   page: p,
 }) => {
   await p.goto("/?desktop");
-  await p.getByRole("tab", { name: "Project" }).click();
-  const fields = p.locator(".dtField.wide > span");
+  await p.getByRole("button", { name: "Apex Mapper menu" }).click();
+  await p.getByRole("menuitem", { name: "Appearance & Accent" }).click();
+  const dialog = p.getByRole("dialog", { name: "Settings", exact: true });
+  await expect(dialog).toBeVisible();
+  const fields = dialog.locator(".dtField.wide > span");
   const labels = await fields.allTextContents();
   const appIdx = labels.indexOf("Appearance");
   const accIdx = labels.indexOf("Accent color");
   expect(appIdx).toBeGreaterThanOrEqual(0);
   expect(accIdx).toBe(appIdx + 1);
 
-  await p
+  await dialog
     .getByRole("radiogroup", { name: "Appearance" })
     .getByRole("radio", { name: "Light" })
     .click();
   expect(await theme(p)).toBe("light");
   expect(await bg(p)).toBe("rgb(242, 243, 245)");
+  await dialog.getByRole("button", { name: "Close settings" }).click();
 
   // Desktop Layout selection checkmark clears 4.5:1 contrast in Light mode.
   await p.getByRole("button", { name: /^Layout:/ }).click();

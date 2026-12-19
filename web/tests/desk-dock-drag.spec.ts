@@ -24,12 +24,7 @@ test.beforeEach(async ({ page }) => {
     throw error;
   });
   await page.goto("/?desktop&lab=dock-drag");
-  await expect(tabs(page, "Left")).toHaveText([
-    "Media",
-    "Surfaces",
-    "Scenes",
-    "Project",
-  ]);
+  await expect(tabs(page, "Left")).toHaveText(["Media", "Surfaces", "Scenes"]);
 });
 
 test("a click on a tab still activates it and starts no drag", async ({
@@ -76,11 +71,7 @@ test("dragging a tab between two tabs of another dock moves it there", async ({
     "Crop",
     "FX",
   ]);
-  await expect(tabs(page, "Left")).toHaveText([
-    "Surfaces",
-    "Scenes",
-    "Project",
-  ]);
+  await expect(tabs(page, "Left")).toHaveText(["Surfaces", "Scenes"]);
   await expect(log(page).getByRole("listitem")).toHaveText([
     '{"type":"move","panel":"media","to":"right","index":2}',
   ]);
@@ -96,18 +87,13 @@ test("dragging a tab between two tabs of another dock moves it there", async ({
 
 test("a tab can be reordered inside its own dock", async ({ page }) => {
   const media = dock(page, "Left").getByRole("tab", { name: "Media" });
-  const project = dock(page, "Left").getByRole("tab", { name: "Project" });
-  const p = await project.boundingBox();
-  await press(page, media, { x: p!.x + p!.width - 2, y: p!.y + p!.height / 2 });
+  const scenes = dock(page, "Left").getByRole("tab", { name: "Scenes" });
+  const s = await scenes.boundingBox();
+  await press(page, media, { x: s!.x + s!.width - 2, y: s!.y + s!.height / 2 });
   await page.mouse.up();
-  await expect(tabs(page, "Left")).toHaveText([
-    "Surfaces",
-    "Scenes",
-    "Project",
-    "Media",
-  ]);
+  await expect(tabs(page, "Left")).toHaveText(["Surfaces", "Scenes", "Media"]);
   await expect(log(page).getByRole("listitem")).toHaveText([
-    '{"type":"move","panel":"media","to":"left","index":3}',
+    '{"type":"move","panel":"media","to":"left","index":2}',
   ]);
 });
 
@@ -131,7 +117,7 @@ test("Escape cancels a drag with no move", async ({ page }) => {
   await expect(dock(page, "Right")).not.toHaveAttribute("data-drop", /.*/);
   await expect(page.getByTestId("dragging")).toHaveText("none");
   await page.mouse.up();
-  await expect(tabs(page, "Left")).toHaveCount(4);
+  await expect(tabs(page, "Left")).toHaveCount(3);
   await expect(log(page).getByRole("listitem")).toHaveCount(0);
 });
 
@@ -154,7 +140,7 @@ test("pointercancel cancels a drag with no move", async ({ page }) => {
   );
   await expect(page.locator(".dkTabGhost")).toHaveCount(0);
   await page.mouse.up();
-  await expect(tabs(page, "Left")).toHaveCount(4);
+  await expect(tabs(page, "Left")).toHaveCount(3);
   await expect(log(page).getByRole("listitem")).toHaveCount(0);
 });
 
