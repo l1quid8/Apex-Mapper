@@ -113,8 +113,8 @@ projected corner in the same high-speed frame. Compare a local desktop drag
 with the phone at identical load. Include repeated starts, reversals, pauses,
 and releases. Match visible direction changes and compute delay as frame gap
 times 1000 divided by camera fps. Report sample count, median, p95, worst,
-dropped frames and any movement after release. Confirm the proposed p95 of
-50 ms at 60 Hz with operators. Do not substitute ping or simulator timing.
+dropped frames and any movement after release. Pass requires p95 of
+50 ms or less at 60 Hz (agreed 2026-12-21). Do not substitute ping or simulator timing.
 
 For each host, pair by camera and by manual entry. Try expired and reused
 codes, wrong identity, denial, an isolated access point and missing local
