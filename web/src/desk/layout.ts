@@ -1,7 +1,6 @@
 // Layout model for the desktop workspace: built-in layouts, the pure
 // reducer behind every dock change, repair of whatever localStorage holds,
 // and fitting dock sizes to the window so the preview keeps minPreview.
-// Plan: docs/superpowers/plans/2026-12-15-desktop-workspace-v2.md (Task 1)
 import {
   allowedDocks,
   dockIds,

@@ -1,6 +1,5 @@
 // Shared contracts for the desktop workspace v2 (customizable docks and the
 // one-axis timeline). Every module in web/src/desk codes against these names.
-// Plan: docs/superpowers/plans/2026-12-15-desktop-workspace-v2.md
 import type { HTMLAttributes, ReactNode } from "react";
 import type { Clip } from "../document";
 import type { Studio } from "../store";
