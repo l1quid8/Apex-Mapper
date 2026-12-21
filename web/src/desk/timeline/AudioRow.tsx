@@ -328,12 +328,15 @@ function AudioCurveOverlay({
   width,
   height,
   appearance,
+  accent,
 }: {
   overlay: WaveOverlay;
   scale: TimeScale;
   width: number;
   height: number;
   appearance: string;
+  /** Repaints the curve when the accent colour changes live. */
+  accent: string | null;
 }) {
   const ref = useRef<HTMLCanvasElement>(null),
     signature = overlaySignature(overlay);
@@ -372,7 +375,7 @@ function AudioCurveOverlay({
         context.stroke();
       }
     },
-    [signature, scale.pxPerSecond, width, height, appearance],
+    [signature, scale.pxPerSecond, width, height, appearance, accent],
   );
   return (
     <canvas
@@ -441,6 +444,7 @@ export function AudioRow({
               width={audioPx}
               height={height}
               appearance={app.preferences.appearance}
+              accent={app.preferences.accentHex}
             />
           )}
           <div className="dkAudioLabel">

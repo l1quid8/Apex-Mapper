@@ -36,6 +36,29 @@ function painted(canvas: Locator) {
   });
 }
 
+/** Most common opaque pixel colour currently painted on a canvas. */
+function strokeColor(canvas: Locator) {
+  return canvas.evaluate((c: HTMLCanvasElement) => {
+    const ctx = c.getContext("2d");
+    if (!ctx || !c.width || !c.height) return "";
+    const data = ctx.getImageData(0, 0, c.width, c.height).data;
+    const counts = new Map<string, number>();
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 250) continue;
+      const key = `${data[i]},${data[i + 1]},${data[i + 2]}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    let best = "",
+      top = 0;
+    for (const [key, count] of counts)
+      if (count > top) {
+        best = key;
+        top = count;
+      }
+    return best;
+  });
+}
+
 async function aligned(a: Locator, b: Locator) {
   const [ra, rb] = await Promise.all([a.boundingBox(), b.boundingBox()]);
   if (!ra || !rb) return false;
@@ -116,6 +139,19 @@ test("overlays the selected curve on the waveform, aligning at full zoom, and re
   await expect(page.getByTestId("audio-overlay-label")).toHaveText(
     "Brightness",
   );
+
+  // Picking a new accent colour repaints the drawn curve right away.
+  await expect.poll(() => strokeColor(overlay)).toBe("216,255,62");
+  await page.getByRole("button", { name: "Apex Mapper menu" }).click();
+  await page
+    .getByRole("menu", { name: "Apex Mapper" })
+    .getByRole("menuitem", { name: "Appearance & Accent" })
+    .click();
+  await page
+    .getByRole("radio", { name: "Accent #22D3EE", exact: true })
+    .click();
+  await page.keyboard.press("Escape");
+  await expect.poll(() => strokeColor(overlay)).toBe("34,211,238");
 
   // Full zoom and a scroll: the visible slice stays painted and aligned.
   const slider = page.getByRole("slider", { name: "Timeline zoom" });
