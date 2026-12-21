@@ -4,7 +4,13 @@
 // `tick`), only the track's metadata goes into the project, and the file
 // itself is not kept, so a reopened project asks for it again.
 import { useLayoutEffect, useRef, type RefObject } from "react";
-import { Music2, RotateCcw, Spline, X } from "lucide-react";
+import {
+  AudioWaveform as FollowIcon,
+  Music2,
+  RotateCcw,
+  Spline,
+  X,
+} from "lucide-react";
 import { clamp } from "../../geometry";
 import {
   metrics,
@@ -487,11 +493,12 @@ export function AudioRow({
   );
 }
 
-/** Header cell (`metrics.header` wide): add, or name + overlay + volume + remove. */
+/** Header cell (`metrics.header` wide): add, or name + overlay + follow + volume + remove. */
 export function AudioHeader({
   app,
   height = metrics.audio,
   overlay,
+  follow,
 }: {
   app: Studio;
   height?: number;
@@ -502,6 +509,13 @@ export function AudioHeader({
     /** Name of the curve drawn (or selected), for the tooltip. */
     label?: string;
     onToggle: () => void;
+  };
+  /** Traces the selected curve from the song; omitted with no curve rows. */
+  follow?: {
+    disabled: boolean;
+    /** Tooltip: what a click does, or why it cannot. */
+    title: string;
+    onFollow: () => void;
   };
 }) {
   const input = useRef<HTMLInputElement>(null),
@@ -587,6 +601,18 @@ export function AudioHeader({
               onClick={overlay.onToggle}
             >
               <Spline aria-hidden />
+            </button>
+          )}
+          {follow && (
+            <button
+              type="button"
+              className="dkAudioFollowBtn"
+              aria-label="Follow song"
+              disabled={follow.disabled}
+              title={follow.title}
+              onClick={follow.onFollow}
+            >
+              <FollowIcon aria-hidden />
             </button>
           )}
           <input
