@@ -736,11 +736,14 @@ struct ShowTimelineView: View {
     @ViewBuilder
     private var bottomContextBar: some View {
         if let activeLane = editingLane {
-            // Parameter curve editing toolbar: Flatten | Delete | Done
+            // Parameter curve editing toolbar: Flatten | Follow song | Delete | Done
             HStack(spacing: 24) {
                 Spacer(minLength: 0)
                 contextBarButton("Flatten", icon: "minus") {
                     actions.flattenParamLane(activeLane.clipID, activeLane.laneID)
+                }
+                contextBarButton("Follow song", icon: "waveform", enabled: state.canFollowSong) {
+                    actions.followSong(activeLane.clipID, activeLane.laneID)
                 }
                 contextBarButton("Delete", icon: "trash", destructive: true) {
                     actions.removeParamLane(activeLane.clipID, activeLane.laneID)

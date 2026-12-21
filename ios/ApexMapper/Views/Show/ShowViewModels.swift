@@ -73,6 +73,8 @@ struct ShowActions {
     var addEffectLane: (String, String, EffectCurveTarget) -> Void = { _, _, _ in }
     var updateParamLane: (String, ClipParamLane, Bool) -> Void = { _, _, _ in }
     var flattenParamLane: (String, String) -> Void = { _, _ in }
+    /// Replaces a lane's keyframes with a curve traced from the song's loudness over the clip.
+    var followSong: (String, String) -> Void = { _, _ in }
     var removeParamLane: (String, String) -> Void = { _, _ in }
 
     var importAudio: (URL) -> Void = { _ in }
@@ -97,6 +99,8 @@ struct ShowViewState: Equatable {
     var clips: [TimelineClipModel]
     var transport: TransportState
     var audioTrack: ShowAudioTrack? = nil
+    /// The audio track's file is on this device and readable, so "Follow song" can trace it.
+    var canFollowSong = false
     var canUndo = false
     var canRedo = false
     var totalTicks: Int64 { clips.map { $0.startTicks + $0.durationTicks }.max() ?? 0 }

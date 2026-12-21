@@ -59,6 +59,7 @@ enum ShowBinding {
                 isLooping: store.isLooping
             ),
             audioTrack: store.document.play.show?.audioTrack,
+            canFollowSong: store.canFollowSong,
             canUndo: store.canUndoTimeline,
             canRedo: store.canRedoTimeline
         )
@@ -112,6 +113,9 @@ enum ShowBinding {
             },
             flattenParamLane: { clipID, laneID in
                 store.flattenClipParamLane(clipID: clipID, laneID: laneID)
+            },
+            followSong: { clipID, laneID in
+                store.followSongClipParamLane(clipID: clipID, laneID: laneID)
             },
             removeParamLane: { clipID, laneID in
                 store.removeClipParamLane(clipID: clipID, laneID: laneID)

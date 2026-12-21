@@ -132,20 +132,22 @@
   text-overflow: ellipsis;
 }
 .dkAudioHeader input[type="range"] {
-  flex: 0 0 56px;
-  width: 56px;
+  flex: 0 0 40px;
+  width: 40px;
   margin: 0;
   accent-color: var(--cyan);
 }
 .dtRoot .dkAudioHeader .dkAudioRemove,
-.dtRoot .dkAudioHeader .dkAudioOverlayBtn {
+.dtRoot .dkAudioHeader .dkAudioOverlayBtn,
+.dtRoot .dkAudioHeader .dkAudioFollowBtn {
   padding: 0;
 }
 .dtRoot .dkAudioHeader .dkAudioOverlayBtn[aria-pressed="true"] {
   color: var(--volt-surface);
   border-color: color-mix(in srgb, var(--volt-surface) 50%, transparent);
 }
-.dtRoot .dkAudioHeader .dkAudioOverlayBtn:disabled {
+.dtRoot .dkAudioHeader .dkAudioOverlayBtn:disabled,
+.dtRoot .dkAudioHeader .dkAudioFollowBtn:disabled {
   opacity: 0.4;
   cursor: default;
 }

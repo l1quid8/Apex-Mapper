@@ -14,7 +14,14 @@ import { EllipsisVertical } from "lucide-react";
 import type { Clip } from "../../document";
 import { clamp } from "../../geometry";
 import type { Studio } from "../../store";
-import { evaluate, isFX, lanesOf, total, type AnyLane } from "../../timeline";
+import {
+  evaluate,
+  isFX,
+  lanesOf,
+  total,
+  uid,
+  type AnyLane,
+} from "../../timeline";
 import { ContextMenu } from "../ContextMenu";
 import {
   metrics,
@@ -46,7 +53,9 @@ import { DurationField } from "./DurationField";
 import { LaneHeader } from "./LaneHeader";
 import { LaneRow } from "./LaneRow";
 import { Playhead, Ruler, rulerTail } from "./Ruler";
+import { clipLoudness, followRange, traceSong } from "./songFollow";
 import { clampScale, useViewport, ZOOM_STEP } from "./viewport";
+import { waveformFor } from "./waveform";
 import {
   loadWaveOverlay,
   saveWaveOverlay,
@@ -173,6 +182,58 @@ export function stepLaneKey(app: Studio, ref: LaneRef, dir: -1 | 1) {
   const key = neighbourKey(ref.lane, local, dir);
   if (key)
     app.seek(ref.startTicks + Math.round(key.time * ref.clip.durationTicks));
+}
+
+/**
+ * Replaces every piece of a curve row with keyframes traced from the song's
+ * loudness, as one undoable edit. All pieces share one value range and one
+ * loudness scale, so the halves of a split still meet at the cut.
+ */
+export function followSong(
+  app: Studio,
+  row: AutomationRow,
+  peaks: readonly number[],
+  trackSeconds: number,
+) {
+  const first = row.entries[0]?.lane;
+  if (!first) return;
+  const range = followRange(
+      row.entries.flatMap((e) => e.lane.keyframes.map((k) => k.value)),
+      isFX(first) ? undefined : first.param,
+    ),
+    spans = row.entries.map((e) => ({
+      lane: e.lane,
+      start: e.startTicks / 600,
+      seconds: e.clip.durationTicks / 600,
+    })),
+    loudest = Math.max(
+      0,
+      ...spans.map((s) =>
+        clipLoudness(peaks, trackSeconds, s.start, s.seconds),
+      ),
+    );
+  if (loudest <= 1e-6) {
+    app.toast("The song is silent under this curve");
+    return;
+  }
+  app.edit(
+    "Follow song · " + row.label,
+    () => {
+      for (const s of spans) {
+        const keys = traceSong(
+          peaks,
+          trackSeconds,
+          s.start,
+          s.seconds,
+          range,
+          loudest,
+        );
+        if (keys.length >= 2)
+          s.lane.keyframes = keys.map((k) => ({ id: uid(), ...k }));
+      }
+    },
+    true,
+  );
 }
 
 function removeLane(app: Studio, ref: LaneRef) {
@@ -317,6 +378,21 @@ export function Timeline({
         })),
       }
     : null;
+  const peaks = track
+    ? waveformFor(track.fileName, track.durationSeconds)
+    : undefined;
+  const follow = {
+    disabled: !selectedRow || !peaks?.length,
+    title: !selectedRow
+      ? "Select a curve to make it follow the song"
+      : !peaks?.length
+        ? "Reimport the audio so the song can be read"
+        : "Make the " + selectedRow.label + " curve follow the song",
+    onFollow: () => {
+      if (selectedRow && track && peaks?.length)
+        followSong(app, selectedRow, peaks, track.durationSeconds);
+    },
+  };
   const toggleOverlay = () => {
     const on = !overlayOn;
     setOverlayOn(on);
@@ -463,6 +539,7 @@ export function Timeline({
                 label: (overlayRow ?? selectedRow)?.label,
                 onToggle: toggleOverlay,
               }}
+              follow={rows.length ? follow : undefined}
             />
           </div>
         </div>
