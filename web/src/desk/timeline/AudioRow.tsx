@@ -3,14 +3,16 @@
 // HTMLAudioElement is registered in `tracks` (timeline.ts plays it from
 // `tick`), only the track's metadata goes into the project, and the file
 // itself is not kept, so a reopened project asks for it again.
-import { useLayoutEffect, useRef } from "react";
-import { Music2, RotateCcw, X } from "lucide-react";
+import { useLayoutEffect, useRef, type RefObject } from "react";
+import { Music2, RotateCcw, Spline, X } from "lucide-react";
+import { clamp } from "../../geometry";
 import {
   metrics,
   rowLimits,
   ticksToPx,
   TICKS,
   type AudioRowProps,
+  type TimeScale,
 } from "../contracts";
 import type { Studio } from "../../store";
 import { total, tracks } from "../../timeline";
@@ -22,6 +24,11 @@ import {
   waveformFor,
   waveformRange,
 } from "./waveform";
+import {
+  overlaySignature,
+  visibleCurvePoints,
+  type WaveOverlay,
+} from "./waveOverlay";
 import "./audio-row.css";
 
 /** Same file filter as the phone picker. */
@@ -134,34 +141,32 @@ function scrollParent(el: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
-/**
- * Draws the track's peaks across the full width of the audio card with one
- * column per CSS pixel, so the spikes stay aligned with the shared timeline
- * axis as the zoom changes. Only the columns near the visible viewport are
- * painted: at full zoom a long track is tens of thousands of pixels wide, and
- * a canvas that wide goes blank in Chromium (and wastes memory). The canvas is
- * moved and redrawn as the timeline scrolls, while the peaks stay mapped to
- * the card's full width. Redraws only when the peaks, card size, theme or
- * scroll position change, never on the playhead's per-frame refresh.
- */
-function AudioWaveform({
-  peaks,
-  width,
-  height,
-  appearance,
-}: {
-  peaks: readonly number[];
+type PaintView = {
+  /** Left edge of the painted slice, in px from the card's left edge. */
+  start: number;
+  /** Width of the painted slice, in px. */
+  span: number;
+  /** Full card width and height in CSS px. */
   width: number;
-  /** Redraws when the row is dragged taller or shorter. */
   height: number;
-  /** Redraws in the new theme's cyan when Light/Dark changes. */
-  appearance: string;
-}) {
-  const ref = useRef<HTMLCanvasElement>(null);
+};
+
+/**
+ * Paints a canvas across the full width of the audio card, but only over the
+ * columns near the visible viewport: at full zoom a long track is tens of
+ * thousands of pixels wide, and a canvas that wide goes blank in Chromium (and
+ * wastes memory). The canvas is moved and repainted as the timeline scrolls,
+ * while geometry stays mapped to the card's full width. Repaints only when
+ * `deps` change (the peaks/curve, card size, theme) or the viewport scrolls,
+ * never on the playhead's per-frame refresh.
+ */
+function useVisibleCanvas(
+  canvasRef: RefObject<HTMLCanvasElement | null>,
+  paint: (context: CanvasRenderingContext2D, view: PaintView) => void,
+  deps: readonly unknown[],
+) {
   useLayoutEffect(() => {
-    void width;
-    void height;
-    const canvas = ref.current,
+    const canvas = canvasRef.current,
       host = canvas?.parentElement;
     if (!canvas || !host) return;
 
@@ -233,18 +238,12 @@ function AudioWaveform({
       if (!context) return;
       context.setTransform(scale, 0, 0, scale, 0, 0);
       context.clearRect(0, 0, span, contentHeight);
-
-      const totalColumns = Math.max(1, Math.floor(contentWidth)),
-        columns = Math.min(totalColumns - start, Math.ceil(span)),
-        values = waveformRange(peaks, totalColumns, start, columns),
-        mid = contentHeight / 2,
-        maxAmp = Math.max(1, mid - 1);
-      context.fillStyle = getComputedStyle(canvas).color || "currentColor";
-      for (let col = 0; col < columns; col++) {
-        // Keep a thin baseline in silent gaps so the track reads as present.
-        const amp = Math.max(0.5, values[col] * maxAmp);
-        context.fillRect(col, mid - amp, 1, amp * 2);
-      }
+      paint(context, {
+        start,
+        span,
+        width: contentWidth,
+        height: contentHeight,
+      });
     };
 
     draw();
@@ -267,12 +266,120 @@ function AudioWaveform({
       window.removeEventListener("resize", draw);
       observer?.disconnect();
     };
-  }, [peaks, width, height, appearance]);
+    // `deps` is supplied per caller and always the same length for that caller.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
+/**
+ * Draws the track's peaks with one column per CSS pixel, so the spikes stay
+ * aligned with the shared timeline axis as the zoom changes.
+ */
+function AudioWaveform({
+  peaks,
+  width,
+  height,
+  appearance,
+}: {
+  peaks: readonly number[];
+  width: number;
+  /** Redraws when the row is dragged taller or shorter. */
+  height: number;
+  /** Redraws in the new theme's cyan when Light/Dark changes. */
+  appearance: string;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useVisibleCanvas(
+    ref,
+    (context, view) => {
+      const totalColumns = Math.max(1, Math.floor(view.width)),
+        columns = Math.min(totalColumns - view.start, Math.ceil(view.span)),
+        values = waveformRange(peaks, totalColumns, view.start, columns),
+        mid = view.height / 2,
+        maxAmp = Math.max(1, mid - 1);
+      context.fillStyle =
+        getComputedStyle(ref.current!).color || "currentColor";
+      for (let col = 0; col < columns; col++) {
+        // Keep a thin baseline in silent gaps so the track reads as present.
+        const amp = Math.max(0.5, values[col] * maxAmp);
+        context.fillRect(col, mid - amp, 1, amp * 2);
+      }
+    },
+    [peaks, width, height, appearance],
+  );
   return (
     <canvas
       ref={ref}
       className="dkAudioWave"
       data-testid="audio-waveform"
+      aria-hidden
+    />
+  );
+}
+
+/**
+ * Draws the selected parameter or effect curve over the waveform, on the same
+ * time axis as the rows below it and clipped to the visible slice like the
+ * waveform. Distinct in colour from the waveform so both stay readable.
+ */
+function AudioCurveOverlay({
+  overlay,
+  scale,
+  width,
+  height,
+  appearance,
+}: {
+  overlay: WaveOverlay;
+  scale: TimeScale;
+  width: number;
+  height: number;
+  appearance: string;
+}) {
+  const ref = useRef<HTMLCanvasElement>(null),
+    signature = overlaySignature(overlay);
+  useVisibleCanvas(
+    ref,
+    (context, view) => {
+      const color = getComputedStyle(ref.current!).color || "currentColor";
+      context.strokeStyle = color;
+      context.fillStyle = color;
+      context.lineWidth = 2;
+      context.lineJoin = "round";
+      context.lineCap = "round";
+      const pad = clamp(view.height * 0.12, 2, 6),
+        from = view.start,
+        to = view.start + view.span;
+      for (const entry of overlay.entries) {
+        const points = visibleCurvePoints(
+          entry.lane,
+          ticksToPx(entry.startTicks, scale),
+          ticksToPx(entry.durationTicks, scale),
+          from,
+          to,
+          view.height,
+          pad,
+        );
+        if (!points.length) continue;
+        context.beginPath();
+        if (points.length === 1) {
+          context.arc(points[0].x, points[0].y, 1.5, 0, Math.PI * 2);
+          context.fill();
+          continue;
+        }
+        context.moveTo(points[0].x, points[0].y);
+        for (let i = 1; i < points.length; i++)
+          context.lineTo(points[i].x, points[i].y);
+        context.stroke();
+      }
+    },
+    [signature, scale.pxPerSecond, width, height, appearance],
+  );
+  return (
+    <canvas
+      ref={ref}
+      className="dkAudioOverlay"
+      data-testid="audio-curve-overlay"
+      data-overlay-label={overlay.label}
       aria-hidden
     />
   );
@@ -284,6 +391,7 @@ export function AudioRow({
   scale,
   height = metrics.audio,
   onResize,
+  overlay,
 }: AudioRowProps) {
   const track = app.doc.play.show.apexAudioTrack,
     showPx = ticksToPx(total(app.doc.play.show.clips), scale),
@@ -292,6 +400,7 @@ export function AudioRow({
     peaks = track
       ? waveformFor(track.fileName, track.durationSeconds)
       : undefined;
+  const shown = overlay && overlay.entries.length ? overlay : undefined;
   return (
     <div
       className="dkAudioRow"
@@ -309,6 +418,7 @@ export function AudioRow({
             " · " +
             track.durationSeconds.toFixed(2) +
             "s" +
+            (shown ? " · Curve: " + shown.label : "") +
             (missing
               ? peaks
                 ? " · Reimport to play"
@@ -324,9 +434,27 @@ export function AudioRow({
               appearance={app.preferences.appearance}
             />
           )}
+          {shown && (
+            <AudioCurveOverlay
+              overlay={shown}
+              scale={scale}
+              width={audioPx}
+              height={height}
+              appearance={app.preferences.appearance}
+            />
+          )}
           <div className="dkAudioLabel">
             <Music2 aria-hidden size={12} />
             <span>{track.displayName}</span>
+            {shown && (
+              <em
+                className="dkAudioOverlayTag"
+                data-testid="audio-overlay-label"
+                title={"Curve on waveform: " + shown.label}
+              >
+                {shown.label}
+              </em>
+            )}
             {missing && !peaks && (
               <em className="dkAudioHint">Reimport to show waveform</em>
             )}
@@ -355,13 +483,22 @@ export function AudioRow({
   );
 }
 
-/** Header cell (`metrics.header` wide): add, or name + volume + remove. */
+/** Header cell (`metrics.header` wide): add, or name + overlay + volume + remove. */
 export function AudioHeader({
   app,
   height = metrics.audio,
+  overlay,
 }: {
   app: Studio;
   height?: number;
+  /** Curve-on-waveform toggle; omitted where the header is shown on its own. */
+  overlay?: {
+    on: boolean;
+    disabled?: boolean;
+    /** Name of the curve drawn (or selected), for the tooltip. */
+    label?: string;
+    onToggle: () => void;
+  };
 }) {
   const input = useRef<HTMLInputElement>(null),
     add = useRef<HTMLButtonElement>(null),
@@ -426,6 +563,27 @@ export function AudioHeader({
             >
               {track.displayName}
             </span>
+          )}
+          {overlay && (
+            <button
+              type="button"
+              className="dkAudioOverlayBtn"
+              aria-label="Curve on waveform"
+              aria-pressed={overlay.on}
+              disabled={overlay.disabled}
+              title={
+                overlay.disabled
+                  ? "Animate a parameter or effect to show its curve on the waveform"
+                  : overlay.on && overlay.label
+                    ? "Curve on waveform: " + overlay.label
+                    : overlay.label
+                      ? "Show the " + overlay.label + " curve on the waveform"
+                      : "Show the selected curve on the waveform"
+              }
+              onClick={overlay.onToggle}
+            >
+              <Spline aria-hidden />
+            </button>
           )}
           <input
             type="range"

@@ -20,15 +20,22 @@
   border-style: dashed;
   color: var(--muted);
 }
-.dkAudioWave {
+.dkAudioWave,
+.dkAudioOverlay {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  color: var(--cyan-surface);
   pointer-events: none;
+}
+.dkAudioWave {
+  color: var(--cyan-surface);
+}
+/* The selected curve sits on top of the waveform in the lane's key colour. */
+.dkAudioOverlay {
+  color: var(--volt-surface);
 }
 /* Filename sits on a small scrim so it stays readable over the waveform. */
 .dkAudioLabel {
@@ -57,6 +64,13 @@
   font-style: normal;
   font-size: 10px;
   color: var(--muted);
+}
+/* Names the curve drawn over this track, in the same colour as the line. */
+.dkAudioOverlayTag {
+  flex: none;
+  font-style: normal;
+  font-size: 10px;
+  color: var(--volt-surface);
 }
 /* Audio that runs past the end of the show. */
 .dkAudioOverrun {
@@ -123,6 +137,15 @@
   margin: 0;
   accent-color: var(--cyan);
 }
-.dtRoot .dkAudioHeader .dkAudioRemove {
+.dtRoot .dkAudioHeader .dkAudioRemove,
+.dtRoot .dkAudioHeader .dkAudioOverlayBtn {
   padding: 0;
+}
+.dtRoot .dkAudioHeader .dkAudioOverlayBtn[aria-pressed="true"] {
+  color: var(--volt-surface);
+  border-color: color-mix(in srgb, var(--volt-surface) 50%, transparent);
+}
+.dtRoot .dkAudioHeader .dkAudioOverlayBtn:disabled {
+  opacity: 0.4;
+  cursor: default;
 }

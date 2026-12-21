@@ -47,6 +47,11 @@ import { LaneHeader } from "./LaneHeader";
 import { LaneRow } from "./LaneRow";
 import { Playhead, Ruler, rulerTail } from "./Ruler";
 import { clampScale, useViewport, ZOOM_STEP } from "./viewport";
+import {
+  loadWaveOverlay,
+  saveWaveOverlay,
+  type WaveOverlay,
+} from "./waveOverlay";
 import { ZoomBar } from "./ZoomBar";
 import "./timeline.css";
 
@@ -205,6 +210,9 @@ export function Timeline({
     new Map(),
   );
   const [audioHeight, setAudioHeight] = useState<number>(metrics.audio);
+  // The curve-on-waveform option is a viewing preference, remembered across
+  // reloads; the selected row supplies the curve whenever there is one.
+  const [overlayOn, setOverlayOn] = useState<boolean>(() => loadWaveOverlay());
   const [menu, setMenu] = useState<Menu | null>(null);
   const { scale, setScale, fit } = useViewport(
     scroll,
@@ -293,6 +301,32 @@ export function Timeline({
     });
   const laneClip = (row: AutomationRow, lane: AnyLane) =>
     row.entries.find((e) => e.lane === lane)?.clip.id ?? selection.clipID;
+  const selectedRow = selection.laneID
+    ? rows.find((row) => laneIDs(row).some((id) => id === selection.laneID))
+    : undefined;
+  // With the option on, the selected row's curve is drawn; before any row is
+  // picked (or after a reload with the option still on) the first row stands in.
+  const overlayRow = overlayOn ? (selectedRow ?? rows[0]) : undefined;
+  const overlay: WaveOverlay | null = overlayRow
+    ? {
+        label: overlayRow.label,
+        entries: overlayRow.entries.map((e) => ({
+          lane: e.lane,
+          startTicks: e.startTicks,
+          durationTicks: e.clip.durationTicks,
+        })),
+      }
+    : null;
+  const toggleOverlay = () => {
+    const on = !overlayOn;
+    setOverlayOn(on);
+    saveWaveOverlay(on);
+    if (!on || selectedRow || !rows.length) return;
+    // Picking nothing yet: select the piece under the playhead so the toggle
+    // immediately shows a curve instead of an empty card.
+    const picked = pieceAt(rows[0]);
+    select(picked.ref.clip.id, picked.ref.lane.id);
+  };
 
   // On the desktop a scene is edited where it plays: "Open scene" brings the
   // playhead onto the clip, which recalls its scene into the Inspector.
@@ -420,7 +454,16 @@ export function Timeline({
                 </div>
               );
             })}
-            <AudioHeader app={app} height={audioHeight} />
+            <AudioHeader
+              app={app}
+              height={audioHeight}
+              overlay={{
+                on: overlayOn,
+                disabled: rows.length === 0,
+                label: (overlayRow ?? selectedRow)?.label,
+                onToggle: toggleOverlay,
+              }}
+            />
           </div>
         </div>
         <div
@@ -512,6 +555,7 @@ export function Timeline({
                 scale={scale}
                 height={audioHeight}
                 onResize={setAudioHeight}
+                overlay={overlay}
               />
               {end > 0 && (
                 <Playhead
