@@ -5,6 +5,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import type { Clip } from "../document";
 import type { Studio } from "../store";
 import type { AnyLane } from "../timeline";
+import type { WaveOverlay } from "./timeline/waveOverlay";
 
 /* ── Layout ───────────────────────────────────────────────────────────── */
 
@@ -234,6 +235,8 @@ export type AudioRowProps = {
   height?: number;
   /** When given, a resize handle on the row's bottom edge reports new heights. */
   onResize?: (height: number) => void;
+  /** Curve drawn over the waveform when the person turns the overlay on. */
+  overlay?: WaveOverlay | null;
 };
 export type TransportProps = { app: Studio };
 export type ZoomBarProps = {
