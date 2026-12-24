@@ -46,14 +46,15 @@ function defaultMachineName() {
 }
 
 function isVirtualInterface(name) {
-  return /^(utun|awdl|llw|lo|docker|veth|br-|vmnet|vboxnet|tailscale|tun|tap|wg)/i.test(
+  // "veth" also covers vEthernet, the Windows name for Hyper-V and WSL adapters.
+  return /^(utun|awdl|llw|lo|docker|veth|br-|vmnet|vboxnet|tailscale|tun|tap|wg|vmware|virtualbox|openvpn|wireguard|zerotier|nordlynx|bluetooth)/i.test(
     name,
   );
 }
 
 function scoreIpv4(name, address) {
   let score = isVirtualInterface(name) ? -100 : 0;
-  if (/^(en0|en1|eth0|wlan0|wi-?fi|ethernet)/i.test(name)) score += 20;
+  if (/^(en0|en1|eth0|wlan|wi-?fi|ethernet)/i.test(name)) score += 20;
   if (address.startsWith("192.168.")) score += 30;
   else if (address.startsWith("10.")) score += 25;
   else if (/^172\.(1[6-9]|2\d|3[0-1])\./.test(address)) score += 20;

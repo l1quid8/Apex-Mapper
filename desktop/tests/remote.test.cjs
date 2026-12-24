@@ -8,7 +8,7 @@ const https = require("node:https");
 const os = require("node:os");
 const path = require("node:path");
 const { WebSocket } = require("ws");
-const { createRemoteHost } = require("../remote.cjs");
+const { createRemoteHost, detectLanAddresses } = require("../remote.cjs");
 
 function makeTempDir() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "apex-remote-test-"));
@@ -809,4 +809,17 @@ test("streams binary APXF preview frames to authenticated sessions and drops inv
   assert.equal(frame.__binary.readUInt16BE(4), 640);
   assert.equal(frame.__binary.readUInt16BE(6), 360);
   assert.deepEqual(Array.from(frame.__binary.subarray(8)), Array.from(jpeg));
+});
+
+test("advertises the real Windows adapter over VPN and virtual machine ones", (t) => {
+  const ipv4 = (address) => [{ family: "IPv4", internal: false, address }];
+  t.mock.method(os, "networkInterfaces", () => ({
+    "VMware Network Adapter VMnet8": ipv4("192.168.80.1"),
+    "VirtualBox Host-Only Network": ipv4("192.168.56.1"),
+    "vEthernet (WSL (Hyper-V firewall))": ipv4("172.28.0.1"),
+    "OpenVPN Data Channel Offload": ipv4("10.8.0.2"),
+    Tailscale: ipv4("100.91.0.1"),
+    WLAN: ipv4("10.0.0.7"),
+  }));
+  assert.equal(detectLanAddresses()[0], "10.0.0.7");
 });

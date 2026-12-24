@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Studio } from "./store";
 import type { SaveResult } from "./exportDoc";
+import { setOutputWindow } from "./frames";
 
 type Display = { name: string; label: string; width: number; height: number };
 declare global {
@@ -40,6 +41,7 @@ export function Projector({
   // Keep Start disabled until the host has released the window.
   function closed() {
     child.current = null;
+    setOutputWindow(null);
     screen.current = null;
     app.connected = false;
     app.fullPixels = false;
@@ -82,7 +84,9 @@ export function Projector({
     win.addEventListener(
       "pagehide",
       () => {
-        if (child.current === win) screen.current = null;
+        if (child.current !== win) return;
+        screen.current = null;
+        setOutputWindow(null);
       },
       { once: true },
     );
@@ -95,6 +99,7 @@ export function Projector({
       "display:block;width:100vw;height:100vh;object-fit:contain";
     doc.body.append(canvas);
     screen.current = canvas;
+    setOutputWindow(win);
     app.resolution = [display.width, display.height];
     app.fullPixels = true;
     app.connected = true;

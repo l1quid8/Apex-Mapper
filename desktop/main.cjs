@@ -25,7 +25,14 @@ function restrict(contents) {
   contents.setWindowOpenHandler(() => ({ action: "deny" }));
 }
 
+// Two copies on one profile would fight over the project and media stores.
+const primary = app.requestSingleInstanceLock();
+if (!primary) app.quit();
+// Match the installer's shortcut so Windows groups and pins one taskbar icon.
+app.setAppUserModelId("com.apexmapper.studio");
+
 app.whenReady().then(async () => {
+  if (!primary) return;
   const html = await require("node:fs/promises").readFile(
     path.join(__dirname, "studio.html"),
   );
@@ -53,6 +60,12 @@ app.whenReady().then(async () => {
       nodeIntegration: false,
       backgroundThrottling: false,
     },
+  });
+  app.on("second-instance", () => {
+    if (editor.isDestroyed()) return;
+    if (editor.isMinimized()) editor.restore();
+    editor.show();
+    editor.focus();
   });
   const ui = editor.webContents;
   restrict(ui);

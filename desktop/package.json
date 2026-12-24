@@ -37,7 +37,15 @@
       "category": "public.app-category.video"
     },
     "win": {
-      "target": "portable"
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "artifactName": "Apex-Mapper-Windows-${version}.${ext}",
+      "compression": "normal"
+    },
+    "nsis": {
+      "artifactName": "Apex-Mapper-Setup-${version}.${ext}"
     },
     "linux": {
       "target": "AppImage",

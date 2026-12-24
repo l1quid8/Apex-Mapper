@@ -115,10 +115,30 @@ jobs:
           test -n "$app"
           MAPPER_EXECUTABLE="$PWD/$app/Contents/MacOS/Apex Mapper" node tests/smoke.cjs
 
+      # Installs for real, so a broken installer fails here and not on someone's PC.
+      - name: Test installed Windows app
+        if: runner.os == 'Windows'
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          $setup = Get-Item release/Apex-Mapper-Setup-*.exe
+          Start-Process $setup.FullName -ArgumentList '/S' -Wait
+          $app = "$env:LOCALAPPDATA\Programs\apex-mapper"
+          $env:MAPPER_EXECUTABLE = "$app\Apex Mapper.exe"
+          node tests/smoke.cjs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Start-Process "$app\Uninstall Apex Mapper.exe" -ArgumentList '/S' -Wait
+          # The uninstaller hands off to a temporary copy of itself and returns early.
+          foreach ($i in 1..30) { if (-not (Test-Path $env:MAPPER_EXECUTABLE)) { exit 0 }; Start-Sleep 1 }
+          throw 'The uninstaller left the app behind'
+
       - name: Upload the unsigned ${{ matrix.name }} build
         uses: actions/upload-artifact@v4
         with:
           name: apex-mapper-${{ matrix.artifact }}
-          path: ${{ matrix.files }}
+          # Windows ships a ZIP beside its installer.
+          path: |
+            ${{ matrix.files }}
+            desktop/release/*.zip
           if-no-files-found: error
           retention-days: 14
