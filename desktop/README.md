@@ -49,10 +49,10 @@ and native window closure. Renderer errors fail the test.
 ## Install on Windows
 
 Run `Apex-Mapper-Setup-<version>.exe`. It installs for the current user, needs
-no administrator rights and adds Start menu and desktop shortcuts. Builds are
-unsigned, so SmartScreen may warn first: choose **More info**, then **Run
-anyway**. Uninstalling keeps your projects, which live in
-`%APPDATA%\Apex Mapper`.
+no administrator rights and adds Start menu and desktop shortcuts. SmartScreen
+may warn first: choose **More info**, then **Run anyway**. Signed builds can
+show this too until enough people have downloaded them. Uninstalling keeps your
+projects, which live in `%APPDATA%\Apex Mapper`.
 
 To run without installing, unzip `Apex-Mapper-Windows-<version>.zip` and open
 `Apex Mapper.exe`. Both use the same projects.
@@ -86,3 +86,30 @@ changes, video playback, reconnect and sleep behavior on a real extended
 display. Test representative files and sustained playback at the actual
 output resolution. A preview smoke test does not establish frame rate or
 codec compatibility.
+
+## Sign the Windows app
+
+GitHub Actions signs the Windows installer and app on every push to `main`,
+using [Azure Artifact Signing](https://learn.microsoft.com/en-us/azure/artifact-signing/).
+Download it from the run's `apex-mapper-windows-signed` artifact. Until
+`AZURE_SIGNING_ACCOUNT` is set, the signing job is skipped. After that, a signing
+problem fails the run. Pull request builds are never signed.
+
+In Azure, create a signing account, a Public Trust certificate profile and an
+app registration. Give the app registration the **Artifact Signing Certificate
+Profile Signer** role on the signing account, and a federated credential with
+this exact subject (GitHub includes this repository's numeric IDs):
+
+```text
+repo:l1quid8@101296448/Apex-Mapper@1494601169:ref:refs/heads/main
+```
+
+Then set these repository variables. None of them is a password.
+
+| Variable | Value |
+| --- | --- |
+| `AZURE_CLIENT_ID` | The app registration's application ID |
+| `AZURE_TENANT_ID` | Its directory (tenant) ID |
+| `AZURE_SIGNING_ENDPOINT` | The account's region, such as `https://eus.codesigning.azure.net` |
+| `AZURE_SIGNING_ACCOUNT` | The signing account's name |
+| `AZURE_SIGNING_PROFILE` | The certificate profile's name |

@@ -11,7 +11,8 @@
     "start": "npm run prepare-ui && electron .",
     "test": "node --test tests/*.test.cjs",
     "smoke": "npm run prepare-ui && node tests/smoke.cjs",
-    "package": "npm run prepare-ui && electron-builder --publish never"
+    "package": "npm run prepare-ui && electron-builder --publish never",
+    "package:signed": "npm run prepare-ui && electron-builder --config sign-config.cjs --publish never"
   },
   "devDependencies": {
     "electron": "45.7.0",
