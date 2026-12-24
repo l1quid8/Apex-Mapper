@@ -46,6 +46,24 @@ nonblack 1920×1080 frame, updates on photo import, stops, reopens and closes
 on Escape. It also checks project rename, reload during projection, rapid restart
 and native window closure. Renderer errors fail the test.
 
+## Install on Windows
+
+Run `Apex-Mapper-Setup-<version>.exe`. It installs for the current user, needs
+no administrator rights and adds Start menu and desktop shortcuts. Builds are
+unsigned, so SmartScreen may warn first: choose **More info**, then **Run
+anyway**. Uninstalling keeps your projects, which live in
+`%APPDATA%\Apex Mapper`.
+
+`Apex-Mapper-Portable-<version>.exe` runs without installing. It unpacks itself
+on every launch, so it starts slower. Both use the same projects.
+
+The first time you turn on Phones, Windows may ask about network access. Choose
+**Allow**. If you dismissed it, open Windows Security → Firewall & network
+protection → Allow an app through firewall and tick Apex Mapper for the network
+you are on.
+
+You can minimize the editor during a show; the projector keeps running.
+
 ## Project a show
 
 Start with **Window preview**. For a projector, configure the OS to extend the
@@ -58,8 +76,8 @@ Verify the calibration grid on the intended screen before a live performance.
 ## Build for testing
 
 Run `npm --prefix desktop run package` on the target OS after building the web
-app. Look in `desktop/release/` for a macOS ZIP, Windows portable executable
-or Linux AppImage. These are local test artifacts without distribution signing
+app. Look in `desktop/release/` for a macOS ZIP, Windows installer and
+portable executable, or Linux AppImage. These are local test artifacts without distribution signing
 or notarization. Set `MAPPER_EXECUTABLE` to an absolute path to the packaged
 binary to run the smoke test against that build.
 

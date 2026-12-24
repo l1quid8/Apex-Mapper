@@ -10,6 +10,7 @@ import {
   errorWord,
   quality,
 } from "./panels/remoteFormat";
+import { isWindows } from "./shortcuts";
 import type { RemoteState } from "./useRemote";
 import "./panels-a.css";
 import "./phones-popover.css";
@@ -303,6 +304,12 @@ export function PhonesPopover({
                           {countdown(pairing.expiresAt, remote.now)}
                         </span>
                       </p>
+                      {isWindows() && (
+                        <p>
+                          Phone can't connect? Allow Apex Mapper in Windows
+                          Security → Firewall → Allow an app.
+                        </p>
+                      )}
                       <div className="dkPhonesRow">
                         <button
                           type="button"

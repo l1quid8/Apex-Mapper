@@ -233,12 +233,18 @@ export function handleKey<E extends ShortcutEvent>(
   return command;
 }
 
-export function isMac() {
-  if (typeof navigator === "undefined") return false;
+function platform() {
+  if (typeof navigator === "undefined") return "";
   const nav = navigator as Navigator & { userAgentData?: { platform: string } };
-  return /mac|iphone|ipad|ipod/i.test(
-    nav.userAgentData?.platform || nav.platform || nav.userAgent,
-  );
+  return nav.userAgentData?.platform || nav.platform || nav.userAgent;
+}
+
+export function isMac() {
+  return /mac|iphone|ipad|ipod/i.test(platform());
+}
+
+export function isWindows() {
+  return /^win/i.test(platform());
 }
 
 /**

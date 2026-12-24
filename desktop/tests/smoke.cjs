@@ -1,5 +1,6 @@
 const { _electron } = require("../../web/node_modules/playwright");
 const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 const https = require("node:https");
@@ -9,16 +10,18 @@ const { WebSocket } = require("ws");
 
 async function smoke() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), "apex-mapper-"));
+  const executable = process.env.MAPPER_EXECUTABLE || require("electron");
+  const args = [
+    "--user-data-dir=" + profile,
+    ...(process.env.MAPPER_EXECUTABLE ? [] : [path.resolve(__dirname, "..")]),
+  ];
   const host = await _electron.launch({
-    executablePath: process.env.MAPPER_EXECUTABLE || require("electron"),
+    executablePath: executable,
     env: {
       ...process.env,
       MAPPER_REMOTE_PORT: process.env.MAPPER_REMOTE_PORT || "0",
     },
-    args: [
-      "--user-data-dir=" + profile,
-      ...(process.env.MAPPER_EXECUTABLE ? [] : [path.resolve(__dirname, "..")]),
-    ],
+    args,
   });
   try {
     const page = await host.firstWindow();
@@ -268,6 +271,46 @@ async function smoke() {
     };
     await output.waitForFunction(hasPhoto);
     console.log("Imported photo reached the running projector.");
+    // The editor paints the projector, and Windows drops a minimized window to
+    // about 1 fps. The projector must keep moving through that.
+    await output.evaluate(() => {
+      const ctx = document.querySelector("canvas").getContext("2d");
+      const draw = ctx.drawImage;
+      window.paints = 0;
+      ctx.drawImage = function (...args) {
+        window.paints++;
+        return draw.apply(this, args);
+      };
+    });
+    const editor = (action) =>
+      host.evaluate(({ BrowserWindow }, action) => {
+        BrowserWindow.getAllWindows()
+          .find((w) => w.webContents.getURL().startsWith("mapper:"))
+          [action]();
+      }, action);
+    await editor("minimize");
+    await page.waitForTimeout(1500);
+    const before = await output.evaluate(() => window.paints);
+    await page.waitForTimeout(3000);
+    const paints = (await output.evaluate(() => window.paints)) - before;
+    console.log("Projector paints in 3 s, editor minimized:", paints);
+    assert.ok(paints > 8, "The projector froze while the editor was minimized");
+    // Opening the app again must hand over to the running copy, not start a
+    // second one on the same project storage.
+    const again = spawn(executable, args, { stdio: "ignore" });
+    const exited = await Promise.race([
+      new Promise((resolve) => again.once("exit", () => resolve(true))),
+      page.waitForTimeout(15000).then(() => false),
+    ]);
+    if (!exited) again.kill();
+    assert.ok(exited, "A second copy started on the same profile");
+    assert.equal(
+      await host.evaluate(({ BrowserWindow }) =>
+        BrowserWindow.getAllWindows().some((w) => w.isMinimized()),
+      ),
+      false,
+    );
+    console.log("Second launch restored the running editor.");
     const closed = output.waitForEvent("close", { timeout: 15000 });
     await page
       .getByRole("button", { name: "Stop output", exact: true })

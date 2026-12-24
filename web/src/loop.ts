@@ -2,6 +2,7 @@ import { useEffect, type RefObject } from "react";
 import type { Studio } from "./store";
 import type { Renderer } from "./render";
 import { sourceTime, tick } from "./timeline";
+import { nextFrame } from "./frames";
 
 /**
  * The single render loop. The phone shell and the desktop workspace each mount
@@ -17,7 +18,7 @@ export function useStudioLoop(
   onFail: (message: string) => void,
 ) {
   useEffect(() => {
-    let raf = 0,
+    let cancel = () => {},
       then = performance.now(),
       elapsed = 0,
       frames = 0,
@@ -107,9 +108,9 @@ export function useStudioLoop(
           }
         }
       }
-      raf = requestAnimationFrame(loop);
+      cancel = nextFrame(loop);
     };
-    raf = requestAnimationFrame(loop);
+    cancel = nextFrame(loop);
     function visible() {
       if (document.hidden) {
         app.interrupt();
@@ -124,7 +125,7 @@ export function useStudioLoop(
     window.addEventListener("pagehide", save);
     document.addEventListener("visibilitychange", visible);
     return () => {
-      cancelAnimationFrame(raf);
+      cancel();
       window.removeEventListener("pagehide", save);
       document.removeEventListener("visibilitychange", visible);
     };

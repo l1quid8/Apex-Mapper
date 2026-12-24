@@ -15,6 +15,7 @@ import {
 } from "./geometry";
 import type { PreviewFrameSink } from "./render";
 import { allowsAdding } from "./paywall";
+import { nextFrame } from "./frames";
 
 export type RemoteStatus = {
   enabled: boolean;
@@ -739,7 +740,7 @@ export function connectRemote(
     if (!observed) update(s);
   });
   let pending: { id: string; command: RemoteCommand } | undefined,
-    frame = 0;
+    frame: (() => void) | undefined;
   function dispatch({ id, command }: { id: string; command: RemoteCommand }) {
     try {
       editor.apply(command);
@@ -770,8 +771,8 @@ export function connectRemote(
       }
       pending = event;
       if (!frame)
-        frame = requestAnimationFrame(() => {
-          frame = 0;
+        frame = nextFrame(() => {
+          frame = undefined;
           if (pending) dispatch(pending);
           pending = undefined;
         });
@@ -790,7 +791,7 @@ export function connectRemote(
     closed = true;
     stop();
     unsubscribe();
-    if (frame) cancelAnimationFrame(frame);
+    frame?.();
     clearInterval(timer);
     if (renderer && renderer.previewSink === frameSink) {
       renderer.previewSink = undefined;
