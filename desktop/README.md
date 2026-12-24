@@ -91,8 +91,9 @@ codec compatibility.
 
 GitHub Actions signs the Windows installer and app on every push to `main`,
 using [Azure Artifact Signing](https://learn.microsoft.com/en-us/azure/artifact-signing/).
-Until `AZURE_SIGNING_ACCOUNT` is set, those builds stay unsigned. After that, a
-signing problem fails the build. Pull request builds are never signed.
+Download it from the run's `apex-mapper-windows-signed` artifact. Until
+`AZURE_SIGNING_ACCOUNT` is set, the signing job is skipped. After that, a signing
+problem fails the run. Pull request builds are never signed.
 
 In Azure, create a signing account, a Public Trust certificate profile and an
 app registration. Give the app registration the **Artifact Signing Certificate

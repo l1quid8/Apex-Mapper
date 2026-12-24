@@ -1,8 +1,8 @@
 name: desktop
 
 # Builds the macOS, Windows and Linux desktop app on every pull request and uploads
-# the results. Windows builds from main are signed once Azure is set up (see "Sign the
-# Windows app" in desktop/README.md). Everything else is unsigned and for testing only.
+# the results. These are unsigned and for testing only. Once Azure is set up, main also
+# gets a signed Windows build (see "Sign the Windows app" in desktop/README.md).
 
 on:
   push:
@@ -72,19 +72,15 @@ jobs:
             files: desktop/release/*.AppImage
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
-    permissions:
-      contents: read
-      # Lets Azure check that a build comes from main, so no password is stored here.
-      # Azure itself refuses every other branch and pull request.
-      id-token: write
-    env:
-      SIGN: ${{ matrix.name == 'windows' && github.ref == 'refs/heads/main' && vars.AZURE_SIGNING_ACCOUNT != '' }}
     steps:
-      - uses: actions/checkout@v4
+      # The sign-windows job below reuses the steps marked with &.
+      - &checkout
+        uses: actions/checkout@v4
         with:
           lfs: false
 
-      - uses: actions/setup-node@v4
+      - &setup-node
+        uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
@@ -94,15 +90,18 @@ jobs:
 
       # The desktop build embeds web/dist, so every platform rebuilds it here. The web
       # job above already ran the web tests once; this only needs the built output.
-      - name: Install the web dependencies
+      - &install-web
+        name: Install the web dependencies
         working-directory: web
         run: npm ci
 
-      - name: Build the web app
+      - &build-web
+        name: Build the web app
         working-directory: web
         run: npm run build
 
-      - name: Install the desktop dependencies
+      - &install-desktop
+        name: Install the desktop dependencies
         working-directory: desktop
         run: npm ci
 
@@ -111,32 +110,8 @@ jobs:
         run: npm test
 
       - name: Package the desktop app
-        if: env.SIGN != 'true'
         working-directory: desktop
         run: npm run package
-
-      - name: Sign in to Azure
-        if: env.SIGN == 'true'
-        uses: azure/login@v3
-        with:
-          client-id: ${{ vars.AZURE_CLIENT_ID }}
-          tenant-id: ${{ vars.AZURE_TENANT_ID }}
-          allow-no-subscriptions: true
-
-      # GitHub's proof of identity expires within minutes, maybe before packaging reaches
-      # the installer. Asking for the signing token now caches it for the whole build.
-      - name: Package and sign the Windows app
-        if: env.SIGN == 'true'
-        working-directory: desktop
-        shell: pwsh
-        env:
-          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
-          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
-          AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
-        run: |
-          az account get-access-token --resource https://codesigning.azure.net --output none
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          npm run package:signed
 
       - name: Test packaged Mac app
         if: runner.os == 'macOS'
@@ -147,7 +122,8 @@ jobs:
           MAPPER_EXECUTABLE="$PWD/$app/Contents/MacOS/Apex Mapper" node tests/smoke.cjs
 
       # Installs for real, so a broken installer fails here and not on someone's PC.
-      - name: Test installed Windows app
+      - &test-installed
+        name: Test installed Windows app
         if: runner.os == 'Windows'
         working-directory: desktop
         shell: pwsh
@@ -156,7 +132,7 @@ jobs:
           Start-Process $setup.FullName -ArgumentList '/S' -Wait
           $app = "$env:LOCALAPPDATA\Programs\apex-mapper"
           $env:MAPPER_EXECUTABLE = "$app\Apex Mapper.exe"
-          if ($env:SIGN -eq 'true') {
+          if ($env:REQUIRE_SIGNATURE -eq 'true') {
             foreach ($file in $setup.FullName, $env:MAPPER_EXECUTABLE, "$app\Uninstall Apex Mapper.exe") {
               $signature = Get-AuthenticodeSignature $file
               if ($signature.Status -ne 'Valid') { throw "$file is not signed: $($signature.StatusMessage)" }
@@ -178,6 +154,60 @@ jobs:
           # Windows ships a ZIP beside its installer.
           path: |
             ${{ matrix.files }}
+            desktop/release/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  # A separate job because it is the only one that may ask Azure to sign. It waits for
+  # every build above to pass, so nothing broken gets signed.
+  sign-windows:
+    needs: package
+    if: github.ref == 'refs/heads/main' && vars.AZURE_SIGNING_ACCOUNT != ''
+    runs-on: windows-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      # Lets Azure check that a build comes from main, so no password is stored here.
+      # Azure itself refuses every other branch and pull request.
+      id-token: write
+    env:
+      REQUIRE_SIGNATURE: 'true'
+    steps:
+      - *checkout
+      - *setup-node
+      - *install-web
+      - *build-web
+      - *install-desktop
+
+      - name: Sign in to Azure
+        uses: azure/login@v3
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      # GitHub's proof of identity expires within minutes, maybe before packaging reaches
+      # the installer. Asking for the signing token now caches it for the whole build.
+      - name: Package and sign the Windows app
+        working-directory: desktop
+        shell: pwsh
+        env:
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: |
+          az account get-access-token --resource https://codesigning.azure.net --output none
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          npm run package:signed
+
+      - *test-installed
+
+      - name: Upload the signed Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: apex-mapper-windows-signed
+          path: |
+            desktop/release/*.exe
             desktop/release/*.zip
           if-no-files-found: error
           retention-days: 14
