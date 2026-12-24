@@ -39,15 +39,13 @@
     "win": {
       "target": [
         "nsis",
-        "portable"
+        "zip"
       ],
+      "artifactName": "Apex-Mapper-Windows-${version}.${ext}",
       "compression": "normal"
     },
     "nsis": {
       "artifactName": "Apex-Mapper-Setup-${version}.${ext}"
-    },
-    "portable": {
-      "artifactName": "Apex-Mapper-Portable-${version}.${ext}"
     },
     "linux": {
       "target": "AppImage",

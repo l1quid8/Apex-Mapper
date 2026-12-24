@@ -54,8 +54,8 @@ unsigned, so SmartScreen may warn first: choose **More info**, then **Run
 anyway**. Uninstalling keeps your projects, which live in
 `%APPDATA%\Apex Mapper`.
 
-`Apex-Mapper-Portable-<version>.exe` runs without installing. It unpacks itself
-on every launch, so it starts slower. Both use the same projects.
+To run without installing, unzip `Apex-Mapper-Windows-<version>.zip` and open
+`Apex Mapper.exe`. Both use the same projects.
 
 The first time you turn on Phones, Windows may ask about network access. Choose
 **Allow**. If you dismissed it, open Windows Security → Firewall & network
@@ -76,9 +76,9 @@ Verify the calibration grid on the intended screen before a live performance.
 ## Build for testing
 
 Run `npm --prefix desktop run package` on the target OS after building the web
-app. Look in `desktop/release/` for a macOS ZIP, Windows installer and
-portable executable, or Linux AppImage. These are local test artifacts without distribution signing
-or notarization. Set `MAPPER_EXECUTABLE` to an absolute path to the packaged
+app. Look in `desktop/release/` for a macOS ZIP, Windows installer and ZIP, or
+Linux AppImage. These are local test artifacts without distribution signing or
+notarization. Set `MAPPER_EXECUTABLE` to an absolute path to the packaged
 binary to run the smoke test against that build.
 
 For hardware acceptance, check the calibration grid, corner edits, scene
